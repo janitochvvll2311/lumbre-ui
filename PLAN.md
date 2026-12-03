@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **planificación**. Contratos de Fase 0 redactados; no hay código todavía.
+> Estado: **Fase 0 en curso**. Scaffolding, tokens, core y `<lm-button>` listos; faltan calidad de browser, CEM y docs.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -483,34 +483,38 @@ OverlayController → tooltip/dialog/dropdown/select
 
 **0.2 Repositorio e infraestructura**
 
-- [ ] Monorepo Bun con `packages/{tokens,core,components,icons,react}` y `apps/{docs,playground}`; `bun.lock` versionado.
-- [ ] TypeScript estricto con `tsconfig.base.json`.
-- [ ] Vite library mode, entry por componente y `exports` map.
-- [ ] ESLint + `eslint-plugin-lit-a11y` + Prettier.
-- [ ] CI con lint, typecheck, test, build y `bun pm pack`; `main` protegida; `oven-sh/setup-bun`.
-- [ ] Changesets y `bun publish --recursive --dry-run`.
+- [x] Monorepo Bun con `packages/{tokens,core,components}` y `apps/playground`; `bun.lock` versionado.
+- [ ] Añadir `packages/{icons,react}` y `apps/docs` en fases posteriores.
+- [x] TypeScript estricto con `tsconfig.base.json`.
+- [x] Vite library mode, entry por componente y `exports` map.
+- [x] ESLint + `eslint-plugin-lit-a11y` + Prettier.
+- [x] CI con lint, typecheck, test, build y `bun pm pack`; `oven-sh/setup-bun`.
+- [ ] Protección de `main` en GitHub.
+- [x] Changesets configurado.
+- [ ] `bun publish --recursive --dry-run` (requiere login en el registro).
 
 **0.3 Tokens y base visual**
 
-- [ ] Fuente DTCG y build a `tokens.css` + `tokens.ts`.
-- [ ] Capa primitiva y semántica con `--lm-*` documentadas.
-- [ ] Reset/base: `box-sizing`, tipografía, defaults de `:host`, `:focus-visible` y reduced motion.
-- [ ] Escalas de espacio, tipografía, radios, elevación y movimiento.
-- [ ] Tema claro/oscuro con `light-dark()`.
-- [ ] Capa de tokens por modo (`[data-viewport]`) para densidad y medidas.
-- [ ] Especificación visual aplicada (`docs/visual-direction.md`) y tokens base generados.
+- [x] Fuente DTCG y build a `tokens.css` + `tokens.ts`.
+- [x] Capa primitiva y semántica con `--lm-*` documentadas.
+- [x] Reset/base: `box-sizing`, tipografía, `:focus-visible` y reduced motion.
+- [x] Escalas de espacio, tipografía, radios, elevación y movimiento.
+- [x] Tema claro/oscuro con `light-dark()`.
+- [x] Capa de tokens por modo (`[data-viewport]`) para densidad y medidas.
+- [x] Especificación visual aplicada (`docs/visual-direction.md`) y tokens base generados.
 - [ ] Integración de Lucide (ISC) detrás de `lm-icon` y pipeline SVG → Lit para el set propio.
 
 **0.4 Runtime core**
 
-- [ ] `LumbreElement` con raíz shadow, estilos compartidos y guardas SSR.
-- [ ] `defineElement()` idempotente y `emit()` tipado.
-- [ ] `FormControlController` y esqueleto de `OverlayController`.
-- [ ] `resolveViewport()`, `ViewportController` y esqueleto de `PresentationController`.
+- [x] `LumbreElement` con raíz shadow y guardas SSR.
+- [x] `defineElement()` idempotente y `emit()` tipado.
+- [x] `resolveViewport()` y `ViewportController`.
+- [ ] `FormControlController`, `OverlayController` y esqueleto de `PresentationController`.
 - [ ] Utilidades: IDs, `prefers-reduced-motion`, `visually-hidden` y configuración de `@lit/localize`.
 
 **0.5 Calidad**
 
+- [x] Vitest unitario (happy-dom) para core y botón.
 - [ ] Vitest browser + Playwright en Chromium, Firefox y WebKit.
 - [ ] axe y tests de teclado; cero violaciones como criterio.
 - [ ] Smoke test de SSR.
@@ -521,16 +525,17 @@ OverlayController → tooltip/dialog/dropdown/select
 **0.6 Docs y DX**
 
 - [ ] Custom Elements Manifest generado en cada build.
-- [ ] Playground con historias.
-- [ ] Selector de viewport en playground/docs (`auto`, `desktop`, `tablet`, `mobile`).
+- [x] Playground con demos de botón.
+- [x] Selector de tema y viewport en playground.
 - [ ] Esqueleto de docs con tablas de API automáticas.
 - [ ] Publicación de un `0.0.0` de reserva en `@lumbre-ui`.
 
 **0.7 Primitivas y vertical slice**
 
 - [ ] `lm-icon` y `lm-spinner`.
-- [ ] `<lm-button>`: variantes, tamaños, `loading`, `disabled`, slots de icono y `::part`.
-- [ ] Tests, axe, historia y documentación del botón.
+- [x] `<lm-button>`: variantes, tonos, tamaños, `loading`, `disabled`, slots de icono y `::part`.
+- [x] Tests unitarios del botón.
+- [ ] axe, historia y documentación del botón.
 
 **Criterio de salida:** `bun install && bun run build && bun run test` en verde en local y CI; `<lm-button>` usable por CDN; cero violaciones de axe; manifiesto y docs generados.
 

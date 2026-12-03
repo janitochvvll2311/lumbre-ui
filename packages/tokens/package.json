@@ -1,0 +1,19 @@
+{
+  "name": "@lumbre-ui/tokens",
+  "version": "0.0.0",
+  "type": "module",
+  "files": ["dist"],
+  "sideEffects": ["./dist/tokens.css", "./dist/base.css"],
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./base.css": "./dist/base.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "bun run scripts/build.ts"
+  }
+}

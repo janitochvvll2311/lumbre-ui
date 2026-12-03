@@ -2,7 +2,7 @@
 
 Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 
-**Estado:** planificación. Decisiones cerradas y contratos redactados; la Fase 0 (scaffolding) todavía no ha comenzado.
+**Estado:** Fase 0 en curso. Scaffolding, tokens, core y `<lm-button>` listos; faltan calidad de browser, CEM y docs.
 
 - Paquetes previstos: `@lumbre-ui/*`
 - Etiquetas: `<lm-*>`
@@ -13,6 +13,21 @@ Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 - Dirección visual: [docs/visual-direction.md](./docs/visual-direction.md)
 - Contribución: [CONTRIBUTING.md](./CONTRIBUTING.md)
 - Seguridad: [SECURITY.md](./SECURITY.md)
+
+## Desarrollo
+
+```bash
+bun install
+bun run dev     # playground
+bun run test
+bun run build
+```
+
+## Paquetes
+
+- `@lumbre-ui/tokens` — tokens DTCG, `tokens.css`, `base.css` y `tokens.ts`.
+- `@lumbre-ui/core` — `LumbreElement`, `defineElement`, `emit` y `ViewportController`.
+- `@lumbre-ui/components` — componentes publicados; hoy incluye `lm-button`.
 
 ## Licencia
 
