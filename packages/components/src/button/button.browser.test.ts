@@ -17,6 +17,7 @@ async function renderButton(content = 'Save'): Promise<LmButton> {
 
 afterEach(() => {
   document.body.replaceChildren();
+  document.head.querySelectorAll('style[data-test]').forEach((style) => style.remove());
   document.documentElement.removeAttribute('data-lm-theme');
   delete document.documentElement.dataset.viewport;
 });
@@ -83,6 +84,63 @@ describe('lm-button in the browser', () => {
 
     expect(capture.submitter?.getAttribute('name')).toBe('intent');
     expect(capture.data?.get('intent')).toBe('search');
+    expect(capture.data?.get('query')).toBe('lumbre');
+  });
+
+  it('keeps the hidden submitter invisible against author button rules', async () => {
+    const style = document.createElement('style');
+    style.dataset.test = 'true';
+    style.textContent = 'button { display: inline-flex; }';
+    document.head.append(style);
+
+    const form = document.createElement('form');
+    const button = document.createElement('lm-button') as LmButton;
+    button.textContent = 'Save';
+    button.type = 'submit';
+    button.name = 'intent';
+    button.value = 'save';
+    form.append(button);
+    document.body.append(form);
+    await button.updateComplete;
+
+    const submitter = form.querySelector<HTMLElement>('[data-lm-submitter]');
+
+    expect(submitter).not.toBeNull();
+    expect(getComputedStyle(submitter as HTMLElement).display).toBe('none');
+    expect(submitter?.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('creates the submitter when the form is associated late', async () => {
+    const button = document.createElement('lm-button') as LmButton;
+    button.textContent = 'Save';
+    button.type = 'submit';
+    button.name = 'intent';
+    button.value = 'save';
+    button.setAttribute('form', 'late-form');
+    document.body.append(button);
+    await button.updateComplete;
+
+    const form = document.createElement('form');
+    form.id = 'late-form';
+    const input = document.createElement('input');
+    input.name = 'query';
+    input.value = 'lumbre';
+    form.append(input);
+    document.body.append(form);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(form.querySelector('[data-lm-submitter]')).not.toBeNull();
+
+    const capture: { data?: FormData } = {};
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      capture.data = new FormData(form, (event as SubmitEvent).submitter ?? undefined);
+    });
+
+    input.focus();
+    await userEvent.keyboard('{Enter}');
+
+    expect(capture.data?.get('intent')).toBe('save');
     expect(capture.data?.get('query')).toBe('lumbre');
   });
 

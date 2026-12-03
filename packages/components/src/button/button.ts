@@ -103,6 +103,10 @@ export class LmButton extends LumbreElement {
     return this.disabled || this.formDisabled;
   }
 
+  formAssociatedCallback(): void {
+    this.syncSubmitter();
+  }
+
   formDisabledCallback(disabled: boolean): void {
     this.formDisabled = disabled;
     this.requestUpdate();
@@ -171,6 +175,9 @@ export class LmButton extends LumbreElement {
       submitter.type = 'submit';
       submitter.hidden = true;
       submitter.tabIndex = -1;
+      // Author `button { display: ... }` rules beat the `hidden` attribute.
+      submitter.style.display = 'none';
+      submitter.setAttribute('aria-hidden', 'true');
       submitter.dataset.lmSubmitter = 'true';
       form.append(submitter);
       this.submitter = submitter;

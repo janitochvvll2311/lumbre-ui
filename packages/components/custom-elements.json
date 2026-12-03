@@ -242,6 +242,15 @@
             },
             {
               "kind": "method",
+              "name": "formAssociatedCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "formDisabledCallback",
               "return": {
                 "type": {

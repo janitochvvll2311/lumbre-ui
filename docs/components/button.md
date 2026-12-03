@@ -108,7 +108,9 @@ Component properties fall back to semantic tokens, so a theme override at the ap
 
 ## Forms
 
-`type="submit"` calls `requestSubmit()` on the associated form and forwards `name`/`value` through a temporary submitter. `type="reset"` resets the form. The component is form-associated and participates in `formDisabledCallback`.
+`type="submit"` calls `requestSubmit()` on the associated form. While the component is connected to a form, it keeps a persistent hidden native submit button in sync with its `name`, `value` and disabled state, so both explicit clicks and implicit submission (pressing Enter in a field) include the button as the submitter. The hidden button is removed on `disconnectedCallback` and is recreated when the form association changes via `formAssociatedCallback`.
+
+`type="reset"` resets the form. The component is form-associated and participates in `formDisabledCallback`.
 
 ## Theming
 
