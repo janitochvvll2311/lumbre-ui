@@ -72,8 +72,17 @@ lumbre-ui/
 ├─ apps/
 │  ├─ docs/          documentación pública (no se publica en npm)
 │  └─ playground/    desarrollo visual y pruebas manuales
+├─ docs/
+│  ├─ api-guidelines.md
+│  ├─ accessibility.md
+│  ├─ theming.md
+│  ├─ ssr.md
+│  ├─ i18n.md
+│  ├─ browser-support.md
+│  └─ adr/
 ├─ .changeset/
 ├─ .github/workflows/
+├─ CONTRIBUTING.md
 ├─ THIRD_PARTY_NOTICES.md
 └─ package.json
 ```
@@ -166,7 +175,114 @@ packages/components/src/button/
 - Cero violaciones de axe como criterio de merge.
 - Focus visible propio y respeto a `prefers-reduced-motion`.
 
-## 7. Convenciones de API
+## 7. Fundamentos previos a los componentes
+
+Antes del primer componente tienen que existir tres capas: **contratos** (decisiones escritas), **infraestructura** (repo, calidad, distribución) y **primitivas** (tokens, runtime y UI de apoyo). Un componente escrito sin ellas fija patrones que después se copian a todos los demás.
+
+### 7.1 Contratos
+
+Se documentan antes de escribir código y viven en `docs/`:
+
+| Documento | Qué fija |
+|---|---|
+| `docs/api-guidelines.md` | Atributos, propiedades, eventos, slots, `::part` y uso de `reflect` |
+| `docs/browser-support.md` | Baseline widely available; últimas dos versiones de Chrome, Edge, Firefox y Safari; sin IE |
+| `docs/accessibility.md` | WCAG 2.2 AA, teclado, foco visible y `prefers-reduced-motion` |
+| `docs/theming.md` | Solo tokens semánticos; estructura personalizable vía `::part` |
+| `docs/ssr.md` | Componentes isomorfos; prohibido `window`/`document` en constructores |
+| `docs/i18n.md` | Ninguna cadena visible hardcodeada |
+| `docs/versioning.md` | SemVer, `0.x` hasta congelar la API y política de deprecación |
+
+Además: `LICENSE` (MIT) y `THIRD_PARTY_NOTICES.md` para el código portado de Shoelace.
+
+### 7.2 Fundamento visual
+
+- **Tokens DTCG** en dos capas: primitiva (escalas) → semántica (`--lm-color-surface`, `--lm-space-3`).
+- **Reset/base**: `box-sizing`, tipografía base, defaults de `:host`, `:focus-visible` y reduced motion.
+- **Escalas**: espacio con base de 4 px, tipografía, radios, elevación, duración y easing.
+- **Temas**: claro/oscuro con `light-dark()` y override por marca.
+- **Estados**: hover, active, disabled, invalid, selected y loading.
+- **Iconografía**: set base y pipeline SVG → plantilla Lit.
+- **Contraste**: pares de color aprobados; nada de decisiones ad hoc por componente.
+
+### 7.3 Runtime core
+
+- `LumbreElement`: raíz de todos los componentes.
+- `defineElement()`: registro seguro e idempotente.
+- `emit()`: eventos tipados con `bubbles` y `composed` por convención.
+- **Controllers**:
+  - `FormControlController`: asociación, validación, reset y restauración.
+  - `OverlayController`: apertura, foco, Escape, click fuera y scroll lock.
+  - `RovingTabindexController`: tabs, menu y radio-group.
+  - Utilidades de slots y ARIA.
+- **Utilidades**: generador de IDs, guardas SSR, detección de `prefers-reduced-motion`, estilos compartidos de `visually-hidden` y focus ring, y registro de cadenas i18n.
+
+### 7.4 Infraestructura de calidad
+
+- Vitest en modo browser + Playwright en Chromium, Firefox y WebKit.
+- axe-core y pruebas de teclado.
+- Regresión visual con capturas.
+- Smoke tests de SSR.
+- Presupuesto de tamaño por entry con `size-limit`.
+- Utilidades de test y fixtures compartidos.
+- CI con lint, typecheck, test, build y `npm pack`; `main` protegida.
+- Changesets, tags y provenance de npm.
+
+### 7.5 Docs y DX
+
+- Custom Elements Manifest generado en cada build.
+- Playground o Storybook desde el primer componente.
+- Esqueleto del sitio de docs con tablas de API automáticas.
+- Ejemplos vivos y guía de contribución.
+- Publicación de un `0.0.0` de reserva en `@lumbre-ui`.
+
+### 7.6 Componentes fundacionales
+
+| Primitiva | Por qué es fundacional | La usan |
+|---|---|---|
+| `lm-icon` | Casi todo componente necesita iconos | button, input, select, toast, dialog |
+| `lm-spinner` | Estado de carga consistente | button, select, toast |
+| Utilidad `visually-hidden` (CSS, no elemento) | Etiquetas accesibles sin texto visible | field, checkbox, switch |
+| `lm-field` + `lm-label` + `lm-help-text` | Base común de los controles de formulario | input, textarea, select, checkbox, radio, switch, slider |
+| `lm-overlay-surface` (interno) | Superficie, foco y posicionamiento compartidos | tooltip, dropdown, select, dialog, drawer |
+| `lm-button` | Primer componente **público**, no fundacional | — |
+
+### 7.7 Orden de construcción
+
+```
+Contratos
+   ↓
+Repo + CI + Changesets
+   ↓
+Tokens + reset
+   ↓
+LumbreElement + define + emit + guardas SSR
+   ↓
+Test harness + CEM + docs shell
+   ↓
+lm-icon + lm-spinner
+   ↓
+lm-button (vertical slice completo)
+   ↓
+lm-field/label/help-text → controles de formulario
+   ↓
+OverlayController → tooltip/dialog/dropdown/select
+```
+
+### 7.8 Qué puede esperar
+
+- `OverlayController` completo: hasta la Fase 2.
+- Catálogos i18n: basta el registro y los textos del botón en Fase 0.
+- Wrappers React/Vue: Fase 5.
+- Regresión visual en los tres motores: empezar con Chromium.
+- Hidratación SSR: basta un smoke test al principio.
+- Set completo de iconos: solo los que use cada componente.
+
+### 7.9 Regla
+
+**Ningún componente define su propio color, espaciado, foco, evento ni cadena de texto.** Si lo necesita, se añade al fundamento y se documenta una vez.
+
+## 8. Convenciones de API
 
 - Atributos en kebab-case; propiedades en camelCase.
 - Booleanos como atributos presenciales.
@@ -176,7 +292,7 @@ packages/components/src/button/
 - Sin API de configuración global mutable; el theming va por tokens.
 - SemVer estricto. Mientras la API no sea estable, versiones `0.x`.
 
-## 8. Distribución y DX
+## 9. Distribución y DX
 
 - Publicación ESM sin bundling, con entry por componente.
 - `exports` map explícito y `sideEffects: false` salvo módulos de registro.
@@ -188,7 +304,7 @@ packages/components/src/button/
 - Wrappers React con `@lit/react` y codegen desde el CEM.
 - Releases con Changesets, tags y provenance de npm.
 
-## 9. Testing y CI
+## 10. Testing y CI
 
 - **Unitarios**: lógica pura y controllers con Vitest.
 - **Browser**: renderizado, eventos, formularios, foco y overlays en los tres motores.
@@ -198,19 +314,63 @@ packages/components/src/button/
 - **Tamaño**: `size-limit` por entry para evitar regresiones.
 - **CI**: lint, typecheck, test, build y `npm pack` en cada PR; publicación manual desde `main`.
 
-## 10. Roadmap
+## 11. Roadmap
 
-### Fase 0 — Bootstrap y vertical slice
+### Fase 0 — Fundamentos y vertical slice
 
-- Monorepo pnpm, TypeScript estricto, Vite y estructura de paquetes.
-- `@lumbre-ui/tokens` con capa primitiva y semántica.
-- `@lumbre-ui/core` con `LumbreElement` y `FormControlController`.
-- `<lm-button>` completo: variantes, tamaños, `loading`, `disabled`, slots de icono, `::part`.
-- Tests, axe, historia y documentación del botón.
-- CI, Changesets y publish en `dry-run`.
-- Esqueleto de docs con API generada desde el CEM.
+**0.1 Contratos**
 
-**Criterio de salida:** `pnpm install && pnpm build && pnpm test` en verde en local y CI; botón usable por CDN; cero violaciones de axe.
+- [ ] `docs/api-guidelines.md`, `accessibility.md`, `theming.md`, `ssr.md`, `i18n.md`, `browser-support.md` y `versioning.md`.
+- [ ] `LICENSE` (MIT) y `THIRD_PARTY_NOTICES.md`.
+- [ ] `CONTRIBUTING.md` con flujo de PR, convención de commits y criterios de merge.
+
+**0.2 Repositorio e infraestructura**
+
+- [ ] Monorepo pnpm con `packages/{tokens,core,components,icons,react}` y `apps/{docs,playground}`.
+- [ ] TypeScript estricto con `tsconfig.base.json`.
+- [ ] Vite library mode, entry por componente y `exports` map.
+- [ ] ESLint + `eslint-plugin-lit-a11y` + Prettier.
+- [ ] CI con lint, typecheck, test, build y `npm pack`; `main` protegida.
+- [ ] Changesets y publish en `dry-run`.
+
+**0.3 Tokens y base visual**
+
+- [ ] Fuente DTCG y build a `tokens.css` + `tokens.ts`.
+- [ ] Capa primitiva y semántica con `--lm-*` documentadas.
+- [ ] Reset/base: `box-sizing`, tipografía, defaults de `:host`, `:focus-visible` y reduced motion.
+- [ ] Escalas de espacio, tipografía, radios, elevación y movimiento.
+- [ ] Tema claro/oscuro con `light-dark()`.
+- [ ] Pipeline de iconos SVG → Lit.
+
+**0.4 Runtime core**
+
+- [ ] `LumbreElement` con raíz shadow, estilos compartidos y guardas SSR.
+- [ ] `defineElement()` idempotente y `emit()` tipado.
+- [ ] `FormControlController` y esqueleto de `OverlayController`.
+- [ ] Utilidades: IDs, `prefers-reduced-motion`, `visually-hidden` y registro i18n.
+
+**0.5 Calidad**
+
+- [ ] Vitest browser + Playwright en Chromium, Firefox y WebKit.
+- [ ] axe y tests de teclado; cero violaciones como criterio.
+- [ ] Smoke test de SSR.
+- [ ] `size-limit` por entry.
+- [ ] Utilidades de test y fixtures.
+
+**0.6 Docs y DX**
+
+- [ ] Custom Elements Manifest generado en cada build.
+- [ ] Playground con historias.
+- [ ] Esqueleto de docs con tablas de API automáticas.
+- [ ] Publicación de un `0.0.0` de reserva en `@lumbre-ui`.
+
+**0.7 Primitivas y vertical slice**
+
+- [ ] `lm-icon` y `lm-spinner`.
+- [ ] `<lm-button>`: variantes, tamaños, `loading`, `disabled`, slots de icono y `::part`.
+- [ ] Tests, axe, historia y documentación del botón.
+
+**Criterio de salida:** `pnpm install && pnpm build && pnpm test` en verde en local y CI; `<lm-button>` usable por CDN; cero violaciones de axe; manifiesto y docs generados.
 
 ### Fase 1 — Formularios
 
@@ -242,7 +402,7 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 - Documentación pública.
 - Congelación de API y release `1.0.0`.
 
-## 11. MVP: 8–10 componentes públicos
+## 12. MVP: 8–10 componentes públicos
 
 1. `lm-button`
 2. `lm-input`
@@ -255,9 +415,9 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 9. `lm-card`
 10. `lm-toast`
 
-`lm-field`, `lm-label` y `lm-help-text` son primitivas de apoyo y no cuentan en el total.
+`lm-icon`, `lm-spinner`, `lm-field`, `lm-label`, `lm-help-text` y `lm-overlay-surface` son primitivas de apoyo y no cuentan en el total.
 
-## 12. Riesgos y mitigaciones
+## 13. Riesgos y mitigaciones
 
 | Riesgo | Mitigación |
 |---|---|
@@ -269,14 +429,14 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 | API prematura | Mantener `0.x`, documentar deprecaciones y congelar en `1.0` |
 | Confusión de marca con `lumbre` sin scope | Publicar siempre bajo `@lumbre-ui/*` y registrar la org pronto |
 
-## 13. Próximos pasos
+## 14. Próximos pasos
 
 1. Confirmar licencia (MIT) antes del primer release público.
 2. Crear la organización `lumbre-ui` en npm y publicar un `0.0.0` de reserva.
-3. Ejecutar la Fase 0.
+3. Ejecutar la Fase 0 en orden: contratos → repo/CI → tokens → core → calidad → primitivas → botón.
 4. Abrir el primer PR con el vertical slice de `<lm-button>`.
 
-## 14. Registro de decisiones
+## 15. Registro de decisiones
 
 | Fecha | Decisión | Motivo |
 |---|---|---|
@@ -284,3 +444,5 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 | 2026-12-03 | Estrategia híbrida con core propio | Evita heredar el build archivado de Shoelace sin renunciar a código MIT probado |
 | 2026-12-03 | MVP de 10 componentes | Entrega realista frente a la paridad completa |
 | 2026-12-03 | Repo privado con `main` como rama principal | Trabajo previo a la publicación |
+| 2026-12-03 | Fundamentos antes de componentes | Evita que el primer componente fije contratos implícitos y difíciles de cambiar |
+| 2026-12-03 | `lm-icon` y `lm-spinner` como primitivas de Fase 0 | El botón los necesita y marcan el patrón de componentes simples |
