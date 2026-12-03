@@ -18,8 +18,9 @@ Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 
 ```bash
 bun install
-bun run dev     # playground
-bun run test
+bun run dev          # playground
+bun run test         # unit tests
+bun run test:browser # Chromium + axe
 bun run build
 ```
 

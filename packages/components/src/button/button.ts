@@ -7,6 +7,29 @@ export type ButtonTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger
 export type ButtonSize = 'sm' | 'md' | 'lg';
 export type ButtonType = 'button' | 'submit' | 'reset';
 
+/**
+ * A button for actions, navigation and form submission.
+ *
+ * @summary Action button with variants, tones, sizes and a loading state.
+ *
+ * @customElement lm-button
+ *
+ * @slot - The button label.
+ * @slot icon-start - Optional icon before the label.
+ * @slot icon-end - Optional icon after the label.
+ *
+ * @part base - The native button element.
+ * @part label - The wrapper around the default slot.
+ * @part spinner - The loading indicator.
+ * @part icon-start - The start icon slot.
+ * @part icon-end - The end icon slot.
+ *
+ * @cssprop --lm-button-bg - Background color.
+ * @cssprop --lm-button-fg - Foreground color.
+ * @cssprop --lm-button-border - Border color.
+ *
+ * @fires click - Native click event. It bubbles and is composed.
+ */
 export class LmButton extends LumbreElement {
   static formAssociated = true;
 
@@ -24,14 +47,23 @@ export class LmButton extends LumbreElement {
     ariaLabel: { attribute: 'aria-label', type: String },
   };
 
+  /** Visual structure of the button. */
   declare variant: ButtonVariant;
+  /** Semantic intent of the button. */
   declare tone: ButtonTone;
+  /** Control size. */
   declare size: ButtonSize;
+  /** Disables interaction and form submission. */
   declare disabled: boolean;
+  /** Shows a spinner and blocks interaction. */
   declare loading: boolean;
+  /** Native form behavior. */
   declare type: ButtonType;
+  /** Form field name used when submitting. */
   declare name: string;
+  /** Form field value used when submitting. */
   declare value: string;
+  /** Accessible name for icon-only buttons. */
   declare ariaLabel: string;
 
   private readonly internals: ElementInternals | undefined =

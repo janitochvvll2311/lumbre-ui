@@ -516,8 +516,9 @@ OverlayController → tooltip/dialog/dropdown/select
 **0.5 Calidad**
 
 - [x] Vitest unitario (happy-dom) para core y botón.
-- [ ] Vitest browser + Playwright en Chromium, Firefox y WebKit.
-- [ ] axe y tests de teclado; cero violaciones como criterio.
+- [x] Vitest browser + Playwright en Chromium.
+- [ ] Vitest browser en Firefox y WebKit.
+- [x] axe y tests de teclado en el botón; extender a cada componente.
 - [ ] Smoke test de SSR.
 - [ ] `size-limit` por entry.
 - [ ] Utilidades de test y fixtures.
@@ -525,10 +526,11 @@ OverlayController → tooltip/dialog/dropdown/select
 
 **0.6 Docs y DX**
 
-- [ ] Custom Elements Manifest generado en cada build.
+- [x] Custom Elements Manifest generado en cada build.
 - [x] Playground con demos de botón.
 - [x] Selector de tema y viewport en playground.
-- [ ] Esqueleto de docs con tablas de API automáticas.
+- [x] Documentación del botón con tabla de API.
+- [ ] Esqueleto del sitio de docs con tablas generadas desde el CEM.
 - [x] Crear la org npm `@lumbre-ui` y un token con acceso.
 - [x] Publicación de un `0.0.0` de reserva en `@lumbre-ui`.
 
@@ -536,8 +538,9 @@ OverlayController → tooltip/dialog/dropdown/select
 
 - [ ] `lm-icon` y `lm-spinner`.
 - [x] `<lm-button>`: variantes, tonos, tamaños, `loading`, `disabled`, slots de icono y `::part`.
-- [x] Tests unitarios del botón.
-- [ ] axe, historia y documentación del botón.
+- [x] Tests unitarios y de browser del botón.
+- [x] axe y documentación del botón.
+- [ ] Historia del botón en el playground.
 
 **Criterio de salida:** `bun install && bun run build && bun run test` en verde en local y CI; `<lm-button>` usable por CDN; cero violaciones de axe; manifiesto y docs generados.
 
