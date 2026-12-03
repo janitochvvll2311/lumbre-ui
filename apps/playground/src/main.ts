@@ -2,6 +2,7 @@ import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/button';
 import '@lumbre-ui/components/icon';
+import '@lumbre-ui/components/input';
 import '@lumbre-ui/components/spinner';
 import './styles.css';
 
@@ -27,7 +28,7 @@ app.innerHTML = `
           <option value="mobile">Mobile</option>
         </select>
       </label>
-      <span class="muted">Lumbre UI · Phase 0 vertical slice</span>
+      <span class="muted">Lumbre UI · Phase 1 forms</span>
     </header>
 
     <section class="section">
@@ -66,6 +67,30 @@ app.innerHTML = `
         <lm-button disabled>Disabled</lm-button>
         <lm-button loading>Loading</lm-button>
         <lm-button aria-label="Close" variant="outline">×</lm-button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Input</h2>
+      <div class="fields">
+        <lm-input label="Email" name="email" type="email" placeholder="you@example.com"></lm-input>
+        <lm-input
+          label="Email"
+          name="email-help"
+          type="email"
+          help-text="We never share your email."
+        ></lm-input>
+        <lm-input label="Company" name="company" required></lm-input>
+        <lm-input
+          label="Email"
+          name="email-invalid"
+          type="email"
+          invalid
+          error-message="Use a company address."
+        ></lm-input>
+        <lm-input label="Search" name="search" type="search" size="sm">
+          <lm-icon slot="prefix" name="search"></lm-icon>
+        </lm-input>
       </div>
     </section>
 

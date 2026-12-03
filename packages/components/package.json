@@ -9,6 +9,7 @@
     "./dist/index.js",
     "./dist/button/index.js",
     "./dist/icon/index.js",
+    "./dist/input/index.js",
     "./dist/spinner/index.js",
     "./dist/*-*.js"
   ],
@@ -24,6 +25,10 @@
     "./icon": {
       "types": "./dist/icon/index.d.ts",
       "import": "./dist/icon/index.js"
+    },
+    "./input": {
+      "types": "./dist/input/index.d.ts",
+      "import": "./dist/input/index.js"
     },
     "./spinner": {
       "types": "./dist/spinner/index.d.ts",

@@ -2,7 +2,7 @@
 
 Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 
-**Estado:** Fase 0 casi cerrada. Tokens, core, `lm-button`, `lm-icon`, `lm-spinner`, tests de browser, CEM y docs listos. Faltan Firefox/WebKit, sitio de docs, Lucide y arrancar Fase 1.
+**Estado:** Fase 0 fusionada. Fase 1 en curso: `lm-input` listo; le siguen el resto de controles de formulario. Pendientes de Fase 0: Firefox/WebKit, sitio de docs y Lucide.
 
 - Paquetes previstos: `@lumbre-ui/*`
 - Etiquetas: `<lm-*>`
@@ -30,7 +30,7 @@ The playground is served at `http://0.0.0.0:5179` and through the HTTPS proxy at
 
 - `@lumbre-ui/tokens` — tokens DTCG, `tokens.css`, `base.css`, `tokens.js` y `tokens.d.ts`.
 - `@lumbre-ui/core` — `LumbreElement`, `defineElement`, `emit` y `ViewportController`.
-- `@lumbre-ui/components` — componentes publicados; hoy incluye `lm-button`, `lm-icon` y `lm-spinner`.
+- `@lumbre-ui/components` — componentes publicados; hoy incluye `lm-button`, `lm-icon`, `lm-input` y `lm-spinner`.
 
 ## Licencia
 
