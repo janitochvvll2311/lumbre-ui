@@ -22,6 +22,7 @@ Normative contracts live here. They are written in English because they are part
 
 - [Button](./components/button.md)
 - [Icon](./components/icon.md)
+- [Input](./components/input.md)
 - [Spinner](./components/spinner.md)
 
 ## Design

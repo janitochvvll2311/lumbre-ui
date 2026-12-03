@@ -51,6 +51,12 @@ body {
   gap: var(--lm-space-3);
 }
 
+.fields {
+  display: grid;
+  gap: var(--lm-space-4);
+  max-width: 24rem;
+}
+
 .muted {
   color: var(--lm-color-text-muted);
   font-size: var(--lm-text-sm-size);
