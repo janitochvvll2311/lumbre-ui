@@ -1,0 +1,19 @@
+# Third-party notices
+
+Lumbre UI does not bundle the following packages into the published `@lumbre-ui/*` tarballs. They are installed by the consumer or used as build-time dependencies.
+
+## Runtime dependencies
+
+### Lit
+
+- License: BSD-3-Clause
+- Copyright: Google LLC
+- Source: https://github.com/lit/lit
+
+## Planned dependencies
+
+These are not distributed yet. Update this file and the package tarballs before they are bundled.
+
+- **Lucide** — ISC — icon set.
+- **@floating-ui/dom** — MIT — overlay positioning fallback.
+- **@lit/localize** — BSD-3-Clause — localization.

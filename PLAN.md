@@ -29,7 +29,7 @@
 | Responsive | `data-viewport` heredado, container queries y `ViewportController` |
 | Overlays adaptativos | `presentation` con `auto`, `popover` o `sheet`; sheet en mobile |
 | Diálogo | `layout` con `dialog`, `task`, `fullscreen` o `sheet` |
-| Licencia | MIT declarada en `0.0.0`; confirmar antes de `0.1.0` |
+| Licencia | MIT |
 
 ## 2. Objetivo
 
@@ -479,7 +479,8 @@ OverlayController → tooltip/dialog/dropdown/select
 - [x] `docs/adr/README.md`, `0001-implementacion-propia.md`, `0002-contrato-de-viewport.md` y `0003-presentaciones-adaptativas.md`.
 - [x] `CONTRIBUTING.md` con flujo de PR, convención de commits y criterios de merge.
 - [x] `SECURITY.md` con divulgación privada y política de dependencias.
-- [ ] `THIRD_PARTY_NOTICES.md` para dependencias; la licencia del proyecto se decide antes de publicar.
+- [x] `THIRD_PARTY_NOTICES.md` para dependencias.
+- [x] `LICENSE` MIT en la raíz y en cada paquete.
 
 **0.2 Repositorio e infraestructura**
 
@@ -662,14 +663,14 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | Ciclo de vida | `experimental → beta → stable → deprecated`; `stable` solo desde `1.0`; promoción mediante checklist y DoD. |
 | Definition of Done | CEM, variantes y estados, teclado/ARIA/axe, tests unitarios, browser y SSR, captura visual, RTL, i18n, docs, historia, presupuesto, changeset y cero warnings. |
 | Umbrales | Cobertura 90/85 en core y 80/100 en rutas críticas; axe 0; diff visual del 1 %; tamaño medido en Fase 0 con ratchet del 5 %; SSR y consola limpios. |
-| Licencia | MIT declarada en los paquetes `0.0.0`; confirmar la licencia y el DCO antes de `0.1.0`. Al no portar Shoelace no hay licencia heredada. |
+| Licencia | MIT, con `LICENSE` en la raíz y en cada paquete. DCO para contribuciones. Al no portar Shoelace no hay licencia heredada. |
 | Toolchain | Bun 1.4+ para workspaces, scripts, tests y empaquetado; npm CLI 11.5.1+ solo en el job de publicación para OIDC/provenance, activo cuando el repo sea público. |
 | Capacidad | Variable por ahora; sin fecha de MVP y con la calidad como prioridad. Las estimaciones se revisan al cerrar la Fase 0. |
 
 ### 15.5 Pendientes
 
 1. **Capacidad y calendario**: definir cuando haya disponibilidad real.
-2. **Licencia y política de contribución**: confirmar MIT/DCO antes de `0.1.0`; el `0.0.0` ya se publicó como MIT.
+2. **Política de contribución**: confirmar el DCO y la plantilla de PR antes de `0.1.0`.
 3. **Set de iconos propio**: sustituir Lucide antes de `1.0`.
 4. **Detalles de implementación a validar en Fase 1**: umbrales de sheet (28rem) y task (40rem), búsqueda por defecto en el select, disparador táctil del tooltip, hidratación SSR de la superficie y overlays anidados.
 
@@ -693,3 +694,4 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-03 | Dry-run de publicación validado con token local | El token anterior solo tenía acceso a `@anth-panel` |
 | 2026-12-03 | Token npm de `@lumbre-ui` configurado | La cuenta es owner de `@lumbre-ui`; dry-run con `Access: public` |
 | 2026-12-03 | Publicados `@lumbre-ui/{tokens,core,components}@0.0.0` | Reserva de nombres; `license: MIT` como supuesto de trabajo |
+| 2026-12-03 | Licencia MIT confirmada | Se añade `LICENSE` a la raíz y a cada paquete; DCO para contribuciones |
