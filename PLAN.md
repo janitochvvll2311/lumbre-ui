@@ -23,6 +23,7 @@
 | i18n | `@lit/localize` runtime, `en` + `es` |
 | Iconos | Lucide temporal tras API propia; set propio antes de `1.0` |
 | Versionado | Lockstep, trunk-based, canales `latest`/`next` |
+| Toolchain | Bun 1.4+, `bun.lock`, `bun run` y `bun publish` |
 | Calidad | axe 0; cobertura y tamaño con ratchet |
 | Responsive | `data-viewport` heredado, container queries y `ViewportController` |
 | Overlays adaptativos | `presentation` con `auto`, `popover` o `sheet`; sheet en mobile |
@@ -60,7 +61,7 @@ Shoelace y Web Awesome se usan como referencia conceptual y de UX, nunca como de
 ## 4. Stack
 
 - **Lit 3** + **TypeScript** en modo estricto.
-- **pnpm** como gestor de workspace.
+- **Bun** como gestor de workspaces, scripts y runtime de herramientas; lockfile `bun.lock`.
 - **Vite** en library mode, con múltiples entries por componente.
 - **Vitest** en modo browser con **Playwright** (Chromium, Firefox, WebKit).
 - **axe-core** para accesibilidad; Playwright para regresión visual.
@@ -107,6 +108,7 @@ lumbre-ui/
 ├─ CONTRIBUTING.md
 ├─ SECURITY.md
 ├─ THIRD_PARTY_NOTICES.md
+├─ bun.lock
 └─ package.json
 ```
 
@@ -362,8 +364,8 @@ Además: `THIRD_PARTY_NOTICES.md` para dependencias reales (Lit, Lucide, `@float
 - Smoke tests de SSR.
 - Presupuesto de tamaño por entry con `size-limit`.
 - Utilidades de test y fixtures compartidos.
-- CI con lint, typecheck, test, build y `npm pack`; `main` protegida.
-- Changesets, tags y provenance de npm.
+- CI con lint, typecheck, test, build y `bun pm pack`; `main` protegida.
+- Changesets, tags y `bun publish`; OIDC/provenance según soporte de Bun.
 
 ### 7.5 Docs y DX
 
@@ -449,7 +451,7 @@ OverlayController → tooltip/dialog/dropdown/select
 - **Versionado lockstep**: todos los `@lumbre-ui/*` comparten versión.
 - **Canales**: `latest` para estable y `next` para pre-releases; releases bajo demanda con Changesets.
 - **Deprecación**: aviso durante al menos un minor y 90 días antes de eliminar.
-- Publicación con trusted publishing (OIDC), tags y provenance de npm.
+- Publicación con `bun publish` y tags; OIDC/provenance todavía no está soportado por Bun (alternativa: npm CLI solo en el job de release).
 
 ## 10. Testing y CI
 
@@ -463,7 +465,7 @@ OverlayController → tooltip/dialog/dropdown/select
 - **Consola**: 0 warnings en tests.
 - **Responsive**: cada componente en los tres modos y con contenedor estrecho; sin `window.innerWidth` ni `@media` de layout; RTL incluido.
 - **Overlays**: suites separadas para popover y sheet; nested select dentro de diálogo; restauración de foco.
-- **CI**: lint, typecheck, test, build y `npm pack` en cada PR; publicación manual desde `main`.
+- **CI**: lint, typecheck, test, build y `bun pm pack` en cada PR; publicación manual desde `main`.
 
 ## 11. Roadmap
 
@@ -479,12 +481,12 @@ OverlayController → tooltip/dialog/dropdown/select
 
 **0.2 Repositorio e infraestructura**
 
-- [ ] Monorepo pnpm con `packages/{tokens,core,components,icons,react}` y `apps/{docs,playground}`.
+- [ ] Monorepo Bun con `packages/{tokens,core,components,icons,react}` y `apps/{docs,playground}`; `bun.lock` versionado.
 - [ ] TypeScript estricto con `tsconfig.base.json`.
 - [ ] Vite library mode, entry por componente y `exports` map.
 - [ ] ESLint + `eslint-plugin-lit-a11y` + Prettier.
-- [ ] CI con lint, typecheck, test, build y `npm pack`; `main` protegida.
-- [ ] Changesets y publish en `dry-run`.
+- [ ] CI con lint, typecheck, test, build y `bun pm pack`; `main` protegida; `oven-sh/setup-bun`.
+- [ ] Changesets y `bun publish --recursive --dry-run`.
 
 **0.3 Tokens y base visual**
 
@@ -527,7 +529,7 @@ OverlayController → tooltip/dialog/dropdown/select
 - [ ] `<lm-button>`: variantes, tamaños, `loading`, `disabled`, slots de icono y `::part`.
 - [ ] Tests, axe, historia y documentación del botón.
 
-**Criterio de salida:** `pnpm install && pnpm build && pnpm test` en verde en local y CI; `<lm-button>` usable por CDN; cero violaciones de axe; manifiesto y docs generados.
+**Criterio de salida:** `bun install && bun run build && bun run test` en verde en local y CI; `<lm-button>` usable por CDN; cero violaciones de axe; manifiesto y docs generados.
 
 ### Fase 1 — Formularios
 
@@ -622,7 +624,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 |---|---|
 | API pública | Atributos, propiedades, eventos, slots, `::part`, CSS vars, custom states y tipos exportados. Lo no documentado es privado; el CEM marca lo público y `@internal` lo demás. |
 | Taxonomía | `variant` (`solid`, `outline`, `ghost`, `plain`), `tone` (`neutral`, `primary`, `success`, `warning`, `danger`) y `size` (`sm`, `md`, `lg`). Sin `appearance`. Nombres alineados con HTML, eventos `lm-{acción}`, slots y partes en kebab-case, tokens `--lm-{categoría}-{rol}-{estado}`. |
-| Compatibilidad | Baseline 2024, últimas dos versiones, iOS 17.5+, Node 20/22, pnpm 9+, TypeScript 5.x, ES2022 y Lit `^3`. SSR validado primero en Astro y Next.js. |
+| Compatibilidad | Baseline 2024, últimas dos versiones, iOS 17.5+, Bun 1.4+, TypeScript 5.x, ES2022 y Lit `^3`. Node 22.14+ solo si se publica con OIDC vía npm CLI. SSR validado primero en Astro y Next.js. |
 | Features de plataforma | Sin polyfill: `ElementInternals`, Popover, `<dialog>`, `light-dark()`, `:state()` y `adoptedStyleSheets`. Anchor positioning con fallback a floating-ui. Polyfills solo como excepción documentada. |
 | RTL y contraste | Propiedades lógicas, espejado de iconos direccionales, `forced-colors`, `prefers-contrast` y reduced motion desde la v1, con tests. |
 | Versionado | Lockstep, SemVer y `0.x` con roturas documentadas en minor. Canales `latest`/`next`, trunk-based y tags `vX.Y.Z`. Deprecación de al menos un minor y 90 días. Docs versionadas desde `1.0`. |
@@ -652,6 +654,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | Definition of Done | CEM, variantes y estados, teclado/ARIA/axe, tests unitarios, browser y SSR, captura visual, RTL, i18n, docs, historia, presupuesto, changeset y cero warnings. |
 | Umbrales | Cobertura 90/85 en core y 80/100 en rutas críticas; axe 0; diff visual del 1 %; tamaño medido en Fase 0 con ratchet del 5 %; SSR y consola limpios. |
 | Licencia | Aplazada a antes del primer release público. Supuesto de trabajo: MIT + DCO. Al no portar Shoelace no hay licencia heredada. |
+| Toolchain | Bun 1.4+ para workspaces, scripts y tests; `bun.lock`; publicación con `bun publish`. OIDC/provenance pendiente de soporte. |
 | Capacidad | Variable por ahora; sin fecha de MVP y con la calidad como prioridad. Las estimaciones se revisan al cerrar la Fase 0. |
 
 ### 15.5 Pendientes
@@ -661,6 +664,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 3. **Set de iconos propio**: sustituir Lucide antes de `1.0`.
 4. **Dirección visual concreta**: paleta y tipografía como entregable de Fase 0.
 5. **Detalles de implementación a validar en Fase 1**: umbrales de sheet (28rem) y task (40rem), búsqueda por defecto en el select, disparador táctil del tooltip, hidratación SSR de la superficie y overlays anidados.
+6. **Mecanismo de publicación**: `bun publish` con token (sin provenance) o npm CLI 11.5.1+ solo en el job de release para conservar OIDC/provenance.
 
 ## 16. Registro de decisiones
 
@@ -676,3 +680,4 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-03 | Contrato de viewport `data-viewport` + container queries | Un frame mobile se comporta como mobile aunque el navegador sea ancho |
 | 2026-12-03 | Overlays con `presentation` y diálogo con `layout` | Contrato único, presentación adaptativa y sin ramificar la app por viewport |
 | 2026-12-03 | Contratos de Fase 0 redactados | Guían la implementación y evitan decisiones implícitas |
+| 2026-12-03 | Bun como gestor de workspaces, scripts y tests | Sustituye a pnpm; `bun.lock` y `bun publish` como flujo base |

@@ -57,10 +57,10 @@ Consumers are responsible for their own CSP. If SSR requires nonces for styles, 
 ## Dependencies
 
 - New runtime dependencies require justification and review.
-- `pnpm audit` runs in CI.
+- `bun audit` runs in CI.
 - GitHub Actions are pinned by SHA.
-- Publishing uses OIDC trusted publishing and provenance.
-- npm organization requires 2FA.
+- Publishing uses `bun publish` with a scoped token; OIDC/provenance is used when the toolchain supports it, or npm CLI only for the release step.
+- The npm registry organization requires 2FA.
 
 ## Safe harbor
 

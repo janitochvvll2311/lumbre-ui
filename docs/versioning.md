@@ -34,17 +34,29 @@ Changes to these surfaces follow SemVer. Internal DOM, classes, controllers and 
 - CI fails when a public change has no changeset.
 
 ```bash
-pnpm changeset
+bunx changeset
 ```
 
 ## 5. Release flow
 
 1. Merge the PR into `main`.
 2. Changesets opens or updates the release PR.
-3. CI runs lint, typecheck, test, build and `npm pack`.
+3. CI runs lint, typecheck, test, build and `bun pm pack`.
 4. Merge the release PR.
-5. Changesets publishes and creates the `vX.Y.Z` tag.
+5. `bun publish --recursive` publishes the packages and `changeset tag` creates the `vX.Y.Z` tag.
 6. Docs are deployed from the tag.
+
+Bun resolves `workspace:*` during publish. Changesets does not always do it, so the version step runs `changeset version && bun update` before publishing:
+
+```json
+{
+  "scripts": {
+    "version-packages": "changeset version && bun update",
+    "publish-packages": "bun publish --recursive",
+    "release": "bun run build && bun run publish-packages && changeset tag"
+  }
+}
+```
 
 Releases are on demand, not on a fixed calendar.
 
@@ -89,12 +101,19 @@ A breaking change requires:
 
 ## 11. Publishing
 
-- npm organization: `@lumbre-ui`.
-- Trusted publishing with OIDC.
-- Provenance enabled.
-- 2FA required for the organization.
+- npm registry organization: `@lumbre-ui`.
+- Publish with `bun publish --recursive`.
+- Authentication: a granular access token in `NPM_CONFIG_TOKEN`, stored as a CI secret.
+- 2FA required for the npm organization.
 - GitHub Actions are pinned by SHA.
-- The lockfile is committed.
+- `bun.lock` is committed.
+
+**Provenance caveat:** `bun publish` does not support npm OIDC trusted publishing or provenance as of Bun 1.4.x. Two options:
+
+1. Publish with `bun publish` and a token, without provenance.
+2. Use npm CLI 11.5.1+ only for the publish step to keep OIDC and provenance; Bun still builds and tests.
+
+The decision is tracked as an open item in the plan.
 
 ## 12. Hotfixes
 

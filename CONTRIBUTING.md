@@ -10,19 +10,20 @@ Thanks for helping. This project is a Lit-based web component library with a sma
 
 ## 2. Prerequisites
 
-- Node.js 20 or 22.
-- pnpm 9 or newer.
+- Bun 1.4 or newer.
 - A browser for local testing (Playwright installs the engines).
+
+Bun is the only package manager. Do not commit `package-lock.json`, `yarn.lock` or `pnpm-lock.yaml`; the lockfile is `bun.lock`.
 
 ## 3. Setup
 
 ```bash
-pnpm install
-pnpm dev          # playground
-pnpm test         # unit and browser tests
-pnpm build
-pnpm lint
-pnpm typecheck
+bun install
+bun run dev          # playground
+bun run test         # unit and browser tests
+bun run build
+bun run lint
+bun run typecheck
 ```
 
 ## 4. Repository layout
@@ -103,7 +104,7 @@ Use the checklist in [docs/api-guidelines.md](./docs/api-guidelines.md#15-defini
 ## 12. Review and merge
 
 - `main` is protected.
-- CI must be green: lint, typecheck, test, build and `npm pack`.
+- CI must be green: lint, typecheck, test, build and `bun pm pack`.
 - One approval is required.
 - PRs are squash-merged.
 - Keep PRs small and focused.

@@ -13,11 +13,13 @@ Status: **normative**. The baseline is deliberately modern; polyfills are except
 
 | Tool | Version |
 |---|---|
-| Node.js | 20 or 22 LTS |
-| pnpm | 9+ |
+| Bun | 1.4+ |
+| Node.js | 22.14+ only for OIDC publishing via npm CLI |
 | TypeScript | 5.x |
 | Target | ES2022 |
 | Lit | `^3` (peer dependency) |
+
+Package manager: Bun. The lockfile is `bun.lock`; no other lockfiles are committed.
 
 ## 3. Platform features
 

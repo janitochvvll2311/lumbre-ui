@@ -6,6 +6,7 @@ Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 
 - Paquetes previstos: `@lumbre-ui/*`
 - Etiquetas: `<lm-*>`
+- Toolchain: Bun + Lit + TypeScript
 - Plan completo: [PLAN.md](./PLAN.md)
 - Decisiones: [PLAN.md §15](./PLAN.md#15-decisiones-de-diseño-y-proceso)
 - Contratos y ADRs: [docs](./docs/README.md)
