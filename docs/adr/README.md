@@ -50,3 +50,5 @@ Qué se gana, qué se pierde y qué trabajo implica.
 | ADR | Título | Estado |
 |---|---|---|
 | [0001](./0001-implementacion-propia.md) | Implementación propia, sin portar Shoelace | Aceptado |
+| [0002](./0002-contrato-de-viewport.md) | Contrato de viewport y responsividad | Aceptado |
+| [0003](./0003-presentaciones-adaptativas.md) | Presentaciones adaptativas de overlays | Aceptado |

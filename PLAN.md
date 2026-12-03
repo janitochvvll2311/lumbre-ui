@@ -24,6 +24,9 @@
 | Iconos | Lucide temporal tras API propia; set propio antes de `1.0` |
 | Versionado | Lockstep, trunk-based, canales `latest`/`next` |
 | Calidad | axe 0; cobertura y tamaño con ratchet |
+| Responsive | `data-viewport` heredado, container queries y `ViewportController` |
+| Overlays adaptativos | `presentation` con `auto`, `popover` o `sheet`; sheet en mobile |
+| Diálogo | `layout` con `dialog`, `task`, `fullscreen` o `sheet` |
 | Licencia | Por decidir antes del primer release público (supuesto de trabajo: MIT + DCO) |
 
 ## 2. Objetivo
@@ -92,9 +95,12 @@ lumbre-ui/
 │  ├─ i18n.md
 │  ├─ browser-support.md
 │  ├─ versioning.md
+│  ├─ responsive.md
 │  └─ adr/
 │     ├─ README.md
-│     └─ 0001-implementacion-propia.md
+│     ├─ 0001-implementacion-propia.md
+│     ├─ 0002-contrato-de-viewport.md
+│     └─ 0003-presentaciones-adaptativas.md
 ├─ .changeset/
 ├─ .github/workflows/
 ├─ CONTRIBUTING.md
@@ -126,6 +132,7 @@ packages/components/src/button/
   - **Semántica**: `--lm-color-surface`, `--lm-color-text-muted`, `--lm-space-3`, etc.
 - Los componentes solo consumen tokens semánticos. Prohibido hardcodear colores.
 - Tema oscuro con `light-dark()` y override por marca mediante un contenedor con clase o atributo.
+- Capa de modo bajo `[data-viewport]` para densidad, altura de control, gutters y anchos; la tipografía no cambia por viewport.
 
 ### 6.2 Core
 
@@ -135,7 +142,10 @@ packages/components/src/button/
   - Convención de `static styles` y `adoptedStyleSheets`.
 - Controllers reutilizables:
   - `FormControlController` (asociación, validación, reset, restauración).
+  - `ViewportController` (modo heredado, cambios y fallback por ancho).
   - `OverlayController` (apertura, cierre, foco, Escape, click fuera).
+  - `PresentationController` (popover o sheet, según modo y contenedor).
+  - `ListboxController` (teclado, typeahead y ARIA de listas).
   - Utilidades de slots, partes y ARIA.
 - Reglas SSR: nada de `window`/`document` en constructores; guardas con `isServer`.
 
@@ -161,6 +171,7 @@ packages/components/src/button/
 - Popover API para tooltips, dropdowns y menús.
 - Posicionamiento con CSS anchor positioning cuando esté disponible; fallback a `@floating-ui/dom`.
 - Gestión de foco, scroll lock, Escape y restauración de foco centralizada en `OverlayController`.
+- La elección entre popover y sheet se describe en 6.11; `lm-dialog` usa `layout` en lugar de `presentation`.
 
 ### 6.6 SSR
 
@@ -189,6 +200,115 @@ packages/components/src/button/
 - `eslint-plugin-lit-a11y` en lint y axe en tests de browser.
 - Cero violaciones de axe como criterio de merge.
 - Focus visible propio y respeto a `prefers-reduced-motion`.
+
+### 6.10 Responsive y modos de viewport
+
+**Contrato heredado.** Los modos son `desktop`, `tablet` y `mobile`; `auto` es el selector que pide seguir el ancho. El host publica:
+
+```html
+<html data-viewport="desktop|tablet|mobile"
+      data-viewport-mode="auto|desktop|tablet|mobile">
+```
+
+- `data-viewport-mode` es la petición; `data-viewport` es el modo efectivo.
+- Vale en `<html>` o en cualquier ancestro; el más cercano gana. Así se puede fijar un modo en un subárbol, un panel o un iframe.
+- Breakpoints por defecto: `700` y `1100`, exportados como constantes y configurables.
+- En iframes hay que copiar ambos atributos al documento del frame; el ancho del iframe no basta.
+
+**Core.** `@lumbre-ui/core` exporta:
+
+- `TABLET_MIN`, `DESKTOP_MIN`, `resolveViewport(mode, width, breakpoints?)`.
+- `ViewportController`, que lee el ancestro, observa cambios, resuelve por ancho si no hay atributo y, con `reflect`, copia el modo al host para que el shadow CSS use `:host([data-viewport="mobile"])`.
+- No se usa `:host-context`, poco fiable entre motores.
+
+**Tokens por modo.** Solo cambian densidad y medidas, no la tipografía:
+
+```css
+[data-viewport="tablet"] { --lm-page-gutter: 1.25rem; --lm-sidebar-width: 15rem; }
+[data-viewport="mobile"] { --lm-control-height: 2.75rem; --lm-page-gutter: 1rem; }
+```
+
+**Container queries.** Cada componente y el frame de la app declaran `container-type: inline-size`. El ajuste local se hace por ancho de contenedor; el modo decide la estructura.
+
+**Precedencia:**
+
+1. Modo heredado para decisiones estructurales.
+2. Contenedor para el ajuste local y el desbordamiento.
+3. `@media` solo para preferencias del sistema (`prefers-reduced-motion`, `prefers-contrast`, `color-scheme`).
+
+**Prohibido:** `window.innerWidth` y `@media` para layout interno de componentes. El frame de la app también es un contenedor, así que un panel mobile dentro de un navegador ancho se comporta como mobile.
+
+**Primitivas de layout:** `lm-stack`, `lm-cluster` y `lm-grid` en Fase 1; `lm-sidebar` después. No conocen modos: usan container queries.
+
+**SSR:** `data-viewport` va en el HTML inicial. Si se usa `auto`, un script inline en `<head>` evita el salto de layout; el controller recalcula después de conectar sin cambiar el markup.
+
+### 6.11 Presentaciones adaptativas
+
+**Principio:** contrato único, presentación intercambiable. El componente conserva propiedades, eventos, slots y partes; solo cambia cómo se muestra.
+
+```
+lm-select
+├─ Núcleo semántico: value, opciones, teclado, ARIA, formulario
+├─ Popover → desktop
+└─ Sheet   → mobile
+```
+
+**API.** Los controles con overlay aceptan `presentation="auto|popover|sheet"`:
+
+- `auto` (por defecto) resuelve así:
+  1. `presentation` explícito.
+  2. `data-viewport="mobile"` → sheet.
+  3. Contenedor menor que `--lm-overlay-sheet-min` (28rem por defecto) → sheet.
+  4. Resto → popover.
+- El umbral es un token configurable que el controller lee del computed style.
+- El ancho se observa con `ResizeObserver` sobre el trigger, nunca con `window.innerWidth`.
+- `presentation` es la petición; `data-presentation` en el host es la efectiva.
+- `lm-open` incluye `detail.presentation`.
+
+**Alcance:**
+
+| Componente | Fase | Presentación |
+|---|---|---|
+| `lm-select` | 1 | Popover ↔ sheet |
+| `lm-dropdown` | 2 | Popover ↔ sheet |
+| `lm-menu` | 3 | Popover ↔ sheet |
+| `lm-combobox` | 4 | Popover ↔ sheet a pantalla completa con búsqueda |
+| `lm-date-picker` | 4 | Popover con calendario ↔ sheet |
+| `lm-tooltip` | 2 | Sin modal; `trigger="hover\|focus\|click"` |
+| `lm-dialog` | 2 | `layout`, no `presentation` |
+| `lm-tabs` | 3 | Scroll horizontal, sin dropdown |
+| `lm-table` | 4 | Tabla ↔ tarjetas, receta responsive |
+| `lm-toast` | 2 | Fijo con safe-area |
+
+**Diálogo.** Usa `layout="dialog|task|fullscreen|sheet"`:
+
+- `dialog` (por defecto): decisión o confirmación; centrado y legible en todos los modos. Nunca pasa a pantalla completa.
+- `task`: formulario o información compleja; grande en desktop y pantalla completa en mobile (modo mobile o contenedor menor que 40rem).
+- `fullscreen` y `sheet`: variantes explícitas.
+- Las acciones se apilan solas en mobile; header y footer quedan fijos y el body scrollea.
+
+**Contrato común entre presentaciones:**
+
+- Propiedades: `value`, `open`, `disabled`, `required`, `name`.
+- Eventos: `lm-change`, `lm-open`, `lm-close`.
+- Slots: `label`, `help-text`, `footer`, `empty`.
+- Partes: `trigger`, `surface`, `listbox`, `option`, `backdrop`, `header`, `search`, `footer`.
+- Formulario: mismo `ElementInternals`, validación y reset.
+- `placement` solo aplica a popover; en sheet se ignora y se documenta.
+
+**Implementación:**
+
+- Núcleo compartido: `ListboxController`/`SelectionController`, `OverlayController` y `PresentationController`.
+- Dos adaptadores con el mismo listbox interno: popover (`<div popover="auto">`) y sheet (`<dialog>` modal), ambos en top layer.
+- El sheet usa foco atrapado, backdrop, `aria-modal`, scroll lock y `prefers-reduced-motion`.
+- Mismo evento de cierre y misma restauración de foco al trigger.
+- Nested overlays obligatorios: select dentro de diálogo en mobile.
+
+**SSR:** el trigger y el valor se renderizan en servidor; la superficie se monta en cliente. Hay que validar el límite de hidratación en Fase 1; si Lit SSR se queja, se usa una superficie neutra y se cambia el comportamiento, no la etiqueta.
+
+**`lm-popover` genérico:** sigue siendo una primitiva; `presentation` vive en los controles semánticos.
+
+**Prohibido:** props `mobile`/`isMobile`, duplicar lógica de teclado por presentación y convertir tooltips o tabs en modales.
 
 ## 7. Fundamentos previos a los componentes
 
@@ -311,6 +431,8 @@ OverlayController → tooltip/dialog/dropdown/select
 - **Composición:** props para estado, slots para contenido. `label` y `help-text` admiten ambos; si coexisten, gana el slot. No se infiere estado del contenido sloteado.
 - **Estado:** no controlado con eventos. El componente posee el estado, lo refleja en la propiedad y emite `lm-*`; el consumidor puede sobrescribir. Sin flag `controlled`.
 - **CSS:** capas `lm.reset`, `lm.tokens`, `lm.base`, `lm.components` y `lm.utilities`; reset en `:where()`.
+- **Responsive:** el modo se hereda; prohibido `window.innerWidth` y `@media` para layout interno. Container queries para el ajuste local.
+- **Presentación:** los controles con overlay aceptan `presentation`; props, eventos, slots y partes no cambian entre presentaciones. `lm-dialog` usa `layout` y `lm-tabs` resuelve con scroll, no con otro componente.
 
 ## 9. Distribución y DX
 
@@ -337,6 +459,8 @@ OverlayController → tooltip/dialog/dropdown/select
 - **SSR**: render en servidor sin errores y markup estable.
 - **Tamaño**: medir la base en Fase 0, congelar el presupuesto y aplicar ratchet; una regresión superior al 5 % bloquea.
 - **Consola**: 0 warnings en tests.
+- **Responsive**: cada componente en los tres modos y con contenedor estrecho; sin `window.innerWidth` ni `@media` de layout; RTL incluido.
+- **Overlays**: suites separadas para popover y sheet; nested select dentro de diálogo; restauración de foco.
 - **CI**: lint, typecheck, test, build y `npm pack` en cada PR; publicación manual desde `main`.
 
 ## 11. Roadmap
@@ -345,8 +469,8 @@ OverlayController → tooltip/dialog/dropdown/select
 
 **0.1 Contratos**
 
-- [ ] `docs/api-guidelines.md`, `accessibility.md`, `theming.md`, `ssr.md`, `i18n.md`, `browser-support.md` y `versioning.md`.
-- [ ] `docs/adr/README.md` y `docs/adr/0001-implementacion-propia.md`.
+- [ ] `docs/api-guidelines.md`, `accessibility.md`, `theming.md`, `ssr.md`, `i18n.md`, `browser-support.md`, `versioning.md` y `responsive.md`.
+- [ ] `docs/adr/README.md`, `0001-implementacion-propia.md`, `0002-contrato-de-viewport.md` y `0003-presentaciones-adaptativas.md`.
 - [ ] `THIRD_PARTY_NOTICES.md` para dependencias; la licencia del proyecto se decide antes de publicar.
 - [ ] `CONTRIBUTING.md` con flujo de PR, convención de commits y criterios de merge.
 
@@ -366,6 +490,7 @@ OverlayController → tooltip/dialog/dropdown/select
 - [ ] Reset/base: `box-sizing`, tipografía, defaults de `:host`, `:focus-visible` y reduced motion.
 - [ ] Escalas de espacio, tipografía, radios, elevación y movimiento.
 - [ ] Tema claro/oscuro con `light-dark()`.
+- [ ] Capa de tokens por modo (`[data-viewport]`) para densidad y medidas.
 - [ ] Integración de Lucide (ISC) detrás de `lm-icon` y pipeline SVG → Lit para el set propio.
 
 **0.4 Runtime core**
@@ -373,6 +498,7 @@ OverlayController → tooltip/dialog/dropdown/select
 - [ ] `LumbreElement` con raíz shadow, estilos compartidos y guardas SSR.
 - [ ] `defineElement()` idempotente y `emit()` tipado.
 - [ ] `FormControlController` y esqueleto de `OverlayController`.
+- [ ] `resolveViewport()`, `ViewportController` y esqueleto de `PresentationController`.
 - [ ] Utilidades: IDs, `prefers-reduced-motion`, `visually-hidden` y configuración de `@lit/localize`.
 
 **0.5 Calidad**
@@ -382,11 +508,13 @@ OverlayController → tooltip/dialog/dropdown/select
 - [ ] Smoke test de SSR.
 - [ ] `size-limit` por entry.
 - [ ] Utilidades de test y fixtures.
+- [ ] Helper de Playwright para los tres modos y matriz de viewport.
 
 **0.6 Docs y DX**
 
 - [ ] Custom Elements Manifest generado en cada build.
 - [ ] Playground con historias.
+- [ ] Selector de viewport en playground/docs (`auto`, `desktop`, `tablet`, `mobile`).
 - [ ] Esqueleto de docs con tablas de API automáticas.
 - [ ] Publicación de un `0.0.0` de reserva en `@lumbre-ui`.
 
@@ -402,23 +530,25 @@ OverlayController → tooltip/dialog/dropdown/select
 
 `lm-field`, `lm-label`, `lm-help-text`, `lm-input`, `lm-textarea`, `lm-checkbox`, `lm-radio-group`, `lm-switch`, `lm-select`, `lm-slider`.
 
-Incluye validación, estados de error, asociación de formulario y soporte de teclado.
+Incluye validación, estados de error, asociación de formulario y soporte de teclado. `lm-select` estrena `presentation="auto"` (popover ↔ sheet) y se añaden las primitivas `lm-stack`, `lm-cluster` y `lm-grid`.
 
 ### Fase 2 — Overlays
 
 `lm-popover`, `lm-tooltip`, `lm-dropdown`, `lm-dialog`, `lm-drawer`, `lm-toast`.
 
-Incluye `OverlayController`, foco atrapado, scroll lock, Escape y posicionamiento con fallback.
+Incluye `OverlayController`, foco atrapado, scroll lock, Escape y posicionamiento con fallback. `lm-dialog` usa `layout="dialog|task|fullscreen|sheet"`; `lm-dropdown` usa `presentation`; `lm-tooltip` expone `trigger` para táctil.
 
 ### Fase 3 — Navegación y layout
 
 `lm-tabs`, `lm-accordion`, `lm-menu`, `lm-breadcrumb`, `lm-pagination`, `lm-card`, `lm-badge`, `lm-divider`.
 
+`lm-tabs` adapta con scroll horizontal, sin convertirse en dropdown; `lm-menu` usa `presentation`.
+
 ### Fase 4 — Componentes complejos
 
 `lm-combobox`, `lm-date-picker`, `lm-table`, `lm-tree`.
 
-Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y mantenimiento.
+Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y mantenimiento. Combobox y date-picker son adaptativos; `lm-table` documenta la receta tabla ↔ tarjetas.
 
 ### Fase 5 — Ecosistema y v1.0
 
@@ -441,7 +571,9 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 9. `lm-card`
 10. `lm-toast`
 
-`lm-icon`, `lm-spinner`, `lm-field`, `lm-label`, `lm-help-text` y `lm-overlay-surface` son primitivas de apoyo y no cuentan en el total.
+`lm-icon`, `lm-spinner`, `lm-field`, `lm-label`, `lm-help-text` y `lm-overlay-surface` son primitivas de apoyo y no cuentan en el total. `lm-stack`, `lm-cluster` y `lm-grid` también son primitivas de apoyo.
+
+Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layout`; `lm-tabs` se adapta con scroll horizontal; `lm-tooltip` cambia el disparador en táctil.
 
 ## 13. Riesgos y mitigaciones
 
@@ -454,6 +586,10 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 | Regresiones visuales | Tests de captura y revisión en PR |
 | API prematura | Mantener `0.x`, documentar deprecaciones y congelar en `1.0` |
 | Confusión de marca con `lumbre` sin scope | Publicar siempre bajo `@lumbre-ui/*` y registrar la org pronto |
+| Doble presentación popover/sheet | Núcleo semántico compartido y suites de test por presentación |
+| Hidratación de overlays en SSR | Trigger y valor en servidor, superficie en cliente; validar el límite en Fase 1 |
+| Overlays anidados | Test obligatorio de select dentro de diálogo en mobile, con foco y cierre |
+| Conflicto modo/contenedor | Precedencia documentada: modo para estructura, contenedor para ajuste local |
 
 ## 14. Próximos pasos
 
@@ -499,6 +635,10 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 | Theming | `light-dark()` con `data-lm-theme` (`light` o `dark`) para forzar. Tres niveles: global, marca y componente. Solo CSS, sin API JS. |
 | i18n | `@lit/localize` en runtime con auto-detección de `lang` y helper `configureLumbreLocalization()`. `en` fuente y `es` objetivo, XLIFF en build y tests en ambos idiomas. |
 | Iconos | Lucide (ISC) temporal detrás de API propia (`lm-icon`, módulos ESM y `registerIcon`). Set propio antes de `1.0`. SVG inline, `currentColor` y metadato direccional. |
+| Responsive | `data-viewport` heredado, cortes 700/1100, `ViewportController`, tokens por modo y container queries. Prohibido `window.innerWidth` y `@media` para layout. |
+| Overlays adaptativos | Un componente con `presentation="auto\|popover\|sheet"`. `auto`: mobile o contenedor < 28rem → sheet; resto → popover. Mismo contrato en ambas. |
+| Diálogo | `layout="dialog\|task\|fullscreen\|sheet"`. `dialog` para decisiones (nunca fullscreen); `task` para formularios/complejo (grande en desktop, fullscreen en mobile). |
+| Tabs | Scroll horizontal en contenedor estrecho; sin conversión automática a dropdown. |
 
 ### 15.4 Proceso, calidad y entrega
 
@@ -517,6 +657,7 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 2. **Licencia y política de contribución**: cerrar antes de publicar en npm.
 3. **Set de iconos propio**: sustituir Lucide antes de `1.0`.
 4. **Dirección visual concreta**: paleta y tipografía como entregable de Fase 0.
+5. **Detalles de implementación a validar en Fase 1**: umbrales de sheet (28rem) y task (40rem), búsqueda por defecto en el select, disparador táctil del tooltip, hidratación SSR de la superficie y overlays anidados.
 
 ## 16. Registro de decisiones
 
@@ -529,3 +670,5 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 | 2026-12-03 | Fundamentos antes de componentes | Evita que el primer componente fije contratos implícitos y difíciles de cambiar |
 | 2026-12-03 | `lm-icon` y `lm-spinner` como primitivas de Fase 0 | El botón los necesita y marcan el patrón de componentes simples |
 | 2026-12-03 | Cierre de las 22 decisiones de diseño y proceso | Se documentan en la sección 15 para que la Fase 0 no las improvise |
+| 2026-12-03 | Contrato de viewport `data-viewport` + container queries | Un frame mobile se comporta como mobile aunque el navegador sea ancho |
+| 2026-12-03 | Overlays con `presentation` y diálogo con `layout` | Contrato único, presentación adaptativa y sin ramificar la app por viewport |
