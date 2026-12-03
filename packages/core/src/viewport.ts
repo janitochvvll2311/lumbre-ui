@@ -43,11 +43,13 @@ export function resolveViewport(
 }
 
 type ViewportHost = ReactiveControllerHost & HTMLElement;
+export type ViewportListener = (viewport: Viewport, mode: ViewportMode) => void;
 
 export class ViewportController implements ReactiveController {
   private readonly host: ViewportHost;
   private readonly reflect: boolean;
   private readonly breakpoints: ViewportBreakpoints;
+  private readonly listeners = new Set<ViewportListener>();
 
   private currentValue: Viewport = 'desktop';
   private modeValue: ViewportMode = 'auto';
@@ -68,6 +70,14 @@ export class ViewportController implements ReactiveController {
 
   get mode(): ViewportMode {
     return this.modeValue;
+  }
+
+  subscribe(listener: ViewportListener): () => void {
+    this.listeners.add(listener);
+    listener(this.currentValue, this.modeValue);
+    return () => {
+      this.listeners.delete(listener);
+    };
   }
 
   hostConnected(): void {
@@ -128,6 +138,9 @@ export class ViewportController implements ReactiveController {
 
     if (changed) {
       this.host.requestUpdate();
+      for (const listener of this.listeners) {
+        listener(current, mode);
+      }
     }
   }
 }

@@ -511,8 +511,9 @@ OverlayController → tooltip/dialog/dropdown/select
 - [x] `defineElement()` idempotente y `emit()` tipado.
 - [x] `resolveViewport()` y `ViewportController`.
 - [x] `FormControlController` y esqueleto de `OverlayController`.
-- [ ] Esqueleto de `PresentationController`.
-- [ ] Utilidades: IDs, `prefers-reduced-motion`, `visually-hidden` y configuración de `@lit/localize`.
+- [x] `PresentationController` con resolución por modo y contenedor.
+- [x] Utilidades: `createId`, `prefersReducedMotion`, `prefersContrast` y `visuallyHiddenStyles`.
+- [ ] Configuración de `@lit/localize` y catálogos.
 
 **0.5 Calidad**
 

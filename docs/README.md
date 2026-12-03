@@ -15,6 +15,7 @@ Normative contracts live here. They are written in English because they are part
 
 ## Guides
 
+- [Core](./core.md)
 - [Form controls](./form-controls.md)
 
 ## Components
