@@ -16,6 +16,14 @@
 | Alcance de la primera versión | 8–10 componentes públicos esenciales |
 | Integraciones previstas | Tema claro/oscuro, SSR, i18n, wrappers React/Vue |
 | Contexto de uso | Librería independiente y base de apps propias |
+| Idioma | Inglés público (código, API, tests, commits, docs); español interno (plan, ADRs, notas) |
+| Posicionamiento | Styled y themeable, densidad cómoda, `sm/md/lg`; sin capa headless en v1 |
+| Compatibilidad | Baseline 2024, últimas 2 versiones, iOS 17.5+, Lit `^3` |
+| API pública | Contrato explícito; lo no documentado es privado |
+| i18n | `@lit/localize` runtime, `en` + `es` |
+| Iconos | Lucide temporal tras API propia; set propio antes de `1.0` |
+| Versionado | Lockstep, trunk-based, canales `latest`/`next` |
+| Calidad | axe 0; cobertura y tamaño con ratchet |
 | Licencia | Por decidir antes del primer release público (supuesto de trabajo: MIT + DCO) |
 
 ## 2. Objetivo
@@ -52,7 +60,11 @@ Shoelace y Web Awesome se usan como referencia conceptual y de UX, nunca como de
 - **pnpm** como gestor de workspace.
 - **Vite** en library mode, con múltiples entries por componente.
 - **Vitest** en modo browser con **Playwright** (Chromium, Firefox, WebKit).
-- **axe-core** para accesibilidad y pruebas de regresión visual con Playwright.
+- **axe-core** para accesibilidad; Playwright para regresión visual.
+- **@lit/localize** en modo runtime para i18n, con `en` como fuente y `es` como objetivo.
+- **@floating-ui/dom** solo como fallback de posicionamiento.
+- **Lucide** (ISC) como set temporal de iconos hasta el set propio.
+- **size-limit** para presupuestos por entry.
 - **ESLint** + `eslint-plugin-lit-a11y` + **Prettier**.
 - **Custom Elements Manifest** (`@custom-elements-manifest/analyzer`) como fuente de verdad para docs y wrappers.
 - **Changesets** para versionado y releases.
@@ -79,7 +91,10 @@ lumbre-ui/
 │  ├─ ssr.md
 │  ├─ i18n.md
 │  ├─ browser-support.md
+│  ├─ versioning.md
 │  └─ adr/
+│     ├─ README.md
+│     └─ 0001-implementacion-propia.md
 ├─ .changeset/
 ├─ .github/workflows/
 ├─ CONTRIBUTING.md
@@ -291,6 +306,11 @@ OverlayController → tooltip/dialog/dropdown/select
 - Nombres de slots y partes en kebab-case y documentados.
 - Sin API de configuración global mutable; el theming va por tokens.
 - SemVer estricto. Mientras la API no sea estable, versiones `0.x`.
+- **Contrato público:** atributos, propiedades, eventos, slots, `::part`, CSS custom properties, custom states y tipos exportados. Lo no documentado es privado.
+- **Ejes:** `variant` (`solid`, `outline`, `ghost`, `plain`), `tone` (`neutral`, `primary`, `success`, `warning`, `danger`) y `size` (`sm`, `md`, `lg`). Sin `appearance`.
+- **Composición:** props para estado, slots para contenido. `label` y `help-text` admiten ambos; si coexisten, gana el slot. No se infiere estado del contenido sloteado.
+- **Estado:** no controlado con eventos. El componente posee el estado, lo refleja en la propiedad y emite `lm-*`; el consumidor puede sobrescribir. Sin flag `controlled`.
+- **CSS:** capas `lm.reset`, `lm.tokens`, `lm.base`, `lm.components` y `lm.utilities`; reset en `:where()`.
 
 ## 9. Distribución y DX
 
@@ -302,16 +322,21 @@ OverlayController → tooltip/dialog/dropdown/select
   - Autocompletado y tipos en editores.
   - Generación de wrappers React/Vue.
 - Wrappers React con `@lit/react` y codegen desde el CEM.
-- Releases con Changesets, tags y provenance de npm.
+- **Versionado lockstep**: todos los `@lumbre-ui/*` comparten versión.
+- **Canales**: `latest` para estable y `next` para pre-releases; releases bajo demanda con Changesets.
+- **Deprecación**: aviso durante al menos un minor y 90 días antes de eliminar.
+- Publicación con trusted publishing (OIDC), tags y provenance de npm.
 
 ## 10. Testing y CI
 
 - **Unitarios**: lógica pura y controllers con Vitest.
 - **Browser**: renderizado, eventos, formularios, foco y overlays en los tres motores.
-- **Accesibilidad**: axe en cada componente y pruebas de teclado.
-- **Visual**: capturas de regresión con Playwright.
+- **Cobertura**: 90 % líneas / 85 % ramas en core y lógica pura; 80 % en componentes y 100 % en rutas críticas (foco, validación, teclado).
+- **Accesibilidad**: axe con 0 violaciones en todos los estados y pruebas de teclado.
+- **Visual**: capturas con Playwright y `maxDiffPixelRatio: 0.01`.
 - **SSR**: render en servidor sin errores y markup estable.
-- **Tamaño**: `size-limit` por entry para evitar regresiones.
+- **Tamaño**: medir la base en Fase 0, congelar el presupuesto y aplicar ratchet; una regresión superior al 5 % bloquea.
+- **Consola**: 0 warnings en tests.
 - **CI**: lint, typecheck, test, build y `npm pack` en cada PR; publicación manual desde `main`.
 
 ## 11. Roadmap
@@ -321,6 +346,7 @@ OverlayController → tooltip/dialog/dropdown/select
 **0.1 Contratos**
 
 - [ ] `docs/api-guidelines.md`, `accessibility.md`, `theming.md`, `ssr.md`, `i18n.md`, `browser-support.md` y `versioning.md`.
+- [ ] `docs/adr/README.md` y `docs/adr/0001-implementacion-propia.md`.
 - [ ] `THIRD_PARTY_NOTICES.md` para dependencias; la licencia del proyecto se decide antes de publicar.
 - [ ] `CONTRIBUTING.md` con flujo de PR, convención de commits y criterios de merge.
 
@@ -340,14 +366,14 @@ OverlayController → tooltip/dialog/dropdown/select
 - [ ] Reset/base: `box-sizing`, tipografía, defaults de `:host`, `:focus-visible` y reduced motion.
 - [ ] Escalas de espacio, tipografía, radios, elevación y movimiento.
 - [ ] Tema claro/oscuro con `light-dark()`.
-- [ ] Pipeline de iconos SVG → Lit.
+- [ ] Integración de Lucide (ISC) detrás de `lm-icon` y pipeline SVG → Lit para el set propio.
 
 **0.4 Runtime core**
 
 - [ ] `LumbreElement` con raíz shadow, estilos compartidos y guardas SSR.
 - [ ] `defineElement()` idempotente y `emit()` tipado.
 - [ ] `FormControlController` y esqueleto de `OverlayController`.
-- [ ] Utilidades: IDs, `prefers-reduced-motion`, `visually-hidden` y registro i18n.
+- [ ] Utilidades: IDs, `prefers-reduced-motion`, `visually-hidden` y configuración de `@lit/localize`.
 
 **0.5 Calidad**
 
@@ -398,7 +424,7 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 
 - Wrappers React/Vue generados.
 - SSR completo e hidratación.
-- i18n con catálogos de locale.
+- Catálogos de locale completos y traducciones adicionales.
 - Documentación pública.
 - Congelación de API y release `1.0.0`.
 
@@ -436,7 +462,63 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 3. Ejecutar la Fase 0 en orden: contratos → repo/CI → tokens → core → calidad → primitivas → botón.
 4. Abrir el primer PR con el vertical slice de `<lm-button>`.
 
-## 15. Registro de decisiones
+## 15. Decisiones de diseño y proceso
+
+> Cerradas el 2026-12-03. El historial cronológico está en la sección 16.
+
+### 15.1 Producto y alcance
+
+| Decisión | Detalle |
+|---|---|
+| Idioma | Inglés público (código, API, tests, commits, docs); español interno (plan, ADRs, notas). Los textos de interfaz van por i18n. |
+| Posicionamiento | Styled y themeable, no headless. Densidad cómoda por defecto, `size` `sm/md/lg` y estética neutra rebrandeable. |
+| Fuente de tokens | Código primero: JSON DTCG en `packages/tokens`; build a CSS, TS y docs. Figma, si existe, consume los tokens. |
+| Dirección visual | Neutra y de producto; la paleta y la tipografía concretas se definen en Fase 0. |
+| App piloto | Anthracite Panel al terminar la Fase 1: pantalla real, 6+ componentes y sin CSS de parche. |
+| Éxito del MVP | 10 componentes en `beta`, piloto sin parches, axe 0, teclado 100 %, docs 100 % en el CEM, presupuesto y dos apps antes de `1.0`. |
+
+### 15.2 Contrato público y compatibilidad
+
+| Decisión | Detalle |
+|---|---|
+| API pública | Atributos, propiedades, eventos, slots, `::part`, CSS vars, custom states y tipos exportados. Lo no documentado es privado; el CEM marca lo público y `@internal` lo demás. |
+| Taxonomía | `variant` (`solid`, `outline`, `ghost`, `plain`), `tone` (`neutral`, `primary`, `success`, `warning`, `danger`) y `size` (`sm`, `md`, `lg`). Sin `appearance`. Nombres alineados con HTML, eventos `lm-{acción}`, slots y partes en kebab-case, tokens `--lm-{categoría}-{rol}-{estado}`. |
+| Compatibilidad | Baseline 2024, últimas dos versiones, iOS 17.5+, Node 20/22, pnpm 9+, TypeScript 5.x, ES2022 y Lit `^3`. SSR validado primero en Astro y Next.js. |
+| Features de plataforma | Sin polyfill: `ElementInternals`, Popover, `<dialog>`, `light-dark()`, `:state()` y `adoptedStyleSheets`. Anchor positioning con fallback a floating-ui. Polyfills solo como excepción documentada. |
+| RTL y contraste | Propiedades lógicas, espejado de iconos direccionales, `forced-colors`, `prefers-contrast` y reduced motion desde la v1, con tests. |
+| Versionado | Lockstep, SemVer y `0.x` con roturas documentadas en minor. Canales `latest`/`next`, trunk-based y tags `vX.Y.Z`. Deprecación de al menos un minor y 90 días. Docs versionadas desde `1.0`. |
+
+### 15.3 Arquitectura
+
+| Decisión | Detalle |
+|---|---|
+| Composición | Props para estado y configuración; slots para contenido. Doble API solo en `label` y `help-text` (gana el slot). No se infiere estado del contenido sloteado. |
+| Compuestos | El padre orquesta hijos directos (`slotchange`/`MutationObserver`), asigna roles, `aria-*` y roving tabindex. El hijo expone `selected`, `disabled` y `value`. `@lit/context` solo como optimización interna. |
+| Estado | No controlado con eventos: el componente posee el estado, lo refleja en la propiedad y emite `lm-*`; el consumidor puede sobrescribir. Sin flag `controlled`. |
+| CSS | Capas `lm.reset`, `lm.tokens`, `lm.base`, `lm.components` y `lm.utilities`; reset en `:where()`; overrides del consumidor en capa posterior. |
+| Theming | `light-dark()` con `data-lm-theme` (`light` o `dark`) para forzar. Tres niveles: global, marca y componente. Solo CSS, sin API JS. |
+| i18n | `@lit/localize` en runtime con auto-detección de `lang` y helper `configureLumbreLocalization()`. `en` fuente y `es` objetivo, XLIFF en build y tests en ambos idiomas. |
+| Iconos | Lucide (ISC) temporal detrás de API propia (`lm-icon`, módulos ESM y `registerIcon`). Set propio antes de `1.0`. SVG inline, `currentColor` y metadato direccional. |
+
+### 15.4 Proceso, calidad y entrega
+
+| Decisión | Detalle |
+|---|---|
+| Gobernanza | ADRs, RFC de componente en issue, Conventional Commits en inglés, `main` protegida, CODEOWNERS y etiquetas. |
+| Ciclo de vida | `experimental → beta → stable → deprecated`; `stable` solo desde `1.0`; promoción mediante checklist y DoD. |
+| Definition of Done | CEM, variantes y estados, teclado/ARIA/axe, tests unitarios, browser y SSR, captura visual, RTL, i18n, docs, historia, presupuesto, changeset y cero warnings. |
+| Umbrales | Cobertura 90/85 en core y 80/100 en rutas críticas; axe 0; diff visual del 1 %; tamaño medido en Fase 0 con ratchet del 5 %; SSR y consola limpios. |
+| Licencia | Aplazada a antes del primer release público. Supuesto de trabajo: MIT + DCO. Al no portar Shoelace no hay licencia heredada. |
+| Capacidad | Variable por ahora; sin fecha de MVP y con la calidad como prioridad. Las estimaciones se revisan al cerrar la Fase 0. |
+
+### 15.5 Pendientes
+
+1. **Capacidad y calendario**: definir cuando haya disponibilidad real.
+2. **Licencia y política de contribución**: cerrar antes de publicar en npm.
+3. **Set de iconos propio**: sustituir Lucide antes de `1.0`.
+4. **Dirección visual concreta**: paleta y tipografía como entregable de Fase 0.
+
+## 16. Registro de decisiones
 
 | Fecha | Decisión | Motivo |
 |---|---|---|
@@ -446,3 +528,4 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 | 2026-12-03 | Repo privado con `main` como rama principal | Trabajo previo a la publicación |
 | 2026-12-03 | Fundamentos antes de componentes | Evita que el primer componente fije contratos implícitos y difíciles de cambiar |
 | 2026-12-03 | `lm-icon` y `lm-spinner` como primitivas de Fase 0 | El botón los necesita y marcan el patrón de componentes simples |
+| 2026-12-03 | Cierre de las 22 decisiones de diseño y proceso | Se documentan en la sección 15 para que la Fase 0 no las improvise |
