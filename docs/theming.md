@@ -1,6 +1,6 @@
 # Theming
 
-Status: **normative**. Theming is CSS-only; there is no JavaScript theme API.
+Status: **normative**. Theming is CSS-only; there is no JavaScript theme API. The palette and scales come from [visual-direction.md](./visual-direction.md).
 
 ## 1. Principles
 

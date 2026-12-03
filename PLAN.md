@@ -25,6 +25,7 @@
 | Versionado | Lockstep, trunk-based, canales `latest`/`next` |
 | Toolchain | Bun 1.4+, `bun.lock`, `bun run` y `bun publish` |
 | Calidad | axe 0; cobertura y tamaño con ratchet |
+| Dirección visual | Neutra técnica, system UI, radio 10, densidad 40 y paleta en `docs/visual-direction.md` |
 | Responsive | `data-viewport` heredado, container queries y `ViewportController` |
 | Overlays adaptativos | `presentation` con `auto`, `popover` o `sheet`; sheet en mobile |
 | Diálogo | `layout` con `dialog`, `task`, `fullscreen` o `sheet` |
@@ -98,6 +99,7 @@ lumbre-ui/
 │  ├─ browser-support.md
 │  ├─ versioning.md
 │  ├─ responsive.md
+│  ├─ visual-direction.md
 │  └─ adr/
 │     ├─ README.md
 │     ├─ 0001-implementacion-propia.md
@@ -496,6 +498,7 @@ OverlayController → tooltip/dialog/dropdown/select
 - [ ] Escalas de espacio, tipografía, radios, elevación y movimiento.
 - [ ] Tema claro/oscuro con `light-dark()`.
 - [ ] Capa de tokens por modo (`[data-viewport]`) para densidad y medidas.
+- [ ] Especificación visual aplicada (`docs/visual-direction.md`) y tokens base generados.
 - [ ] Integración de Lucide (ISC) detrás de `lm-icon` y pipeline SVG → Lit para el set propio.
 
 **0.4 Runtime core**
@@ -614,7 +617,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | Idioma | Inglés público (código, API, tests, commits, docs); español interno (plan, ADRs, notas). Los textos de interfaz van por i18n. |
 | Posicionamiento | Styled y themeable, no headless. Densidad cómoda por defecto, `size` `sm/md/lg` y estética neutra rebrandeable. |
 | Fuente de tokens | Código primero: JSON DTCG en `packages/tokens`; build a CSS, TS y docs. Figma, si existe, consume los tokens. |
-| Dirección visual | Neutra y de producto; la paleta y la tipografía concretas se definen en Fase 0. |
+| Dirección visual | Neutra técnica con acento frío, system UI, radio 10 y densidad cómoda de 40. Paleta, escala y contrastes en `docs/visual-direction.md`. |
 | App piloto | Anthracite Panel al terminar la Fase 1: pantalla real, 6+ componentes y sin CSS de parche. |
 | Éxito del MVP | 10 componentes en `beta`, piloto sin parches, axe 0, teclado 100 %, docs 100 % en el CEM, presupuesto y dos apps antes de `1.0`. |
 
@@ -662,8 +665,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 1. **Capacidad y calendario**: definir cuando haya disponibilidad real.
 2. **Licencia y política de contribución**: cerrar antes de publicar en npm.
 3. **Set de iconos propio**: sustituir Lucide antes de `1.0`.
-4. **Dirección visual concreta**: paleta y tipografía como entregable de Fase 0.
-5. **Detalles de implementación a validar en Fase 1**: umbrales de sheet (28rem) y task (40rem), búsqueda por defecto en el select, disparador táctil del tooltip, hidratación SSR de la superficie y overlays anidados.
+4. **Detalles de implementación a validar en Fase 1**: umbrales de sheet (28rem) y task (40rem), búsqueda por defecto en el select, disparador táctil del tooltip, hidratación SSR de la superficie y overlays anidados.
 
 ## 16. Registro de decisiones
 
@@ -681,3 +683,4 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-03 | Contratos de Fase 0 redactados | Guían la implementación y evitan decisiones implícitas |
 | 2026-12-03 | Bun como gestor de workspaces, scripts y tests | Sustituye a pnpm; `bun.lock` y `bun pm pack` como flujo base |
 | 2026-12-03 | npm CLI solo en el job de publicación | Bun aún no soporta OIDC/provenance; se usa npm 11.5.1+ para la cadena de suministro |
+| 2026-12-03 | Dirección visual neutra técnica | System UI, radio 10, densidad 40 y acento frío; las marcas sobrescriben tokens |

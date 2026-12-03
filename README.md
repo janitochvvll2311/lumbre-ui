@@ -10,6 +10,7 @@ Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 - Plan completo: [PLAN.md](./PLAN.md)
 - Decisiones: [PLAN.md §15](./PLAN.md#15-decisiones-de-diseño-y-proceso)
 - Contratos y ADRs: [docs](./docs/README.md)
+- Dirección visual: [docs/visual-direction.md](./docs/visual-direction.md)
 - Contribución: [CONTRIBUTING.md](./CONTRIBUTING.md)
 - Seguridad: [SECURITY.md](./SECURITY.md)
 
