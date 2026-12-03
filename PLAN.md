@@ -451,7 +451,7 @@ OverlayController → tooltip/dialog/dropdown/select
 - **Versionado lockstep**: todos los `@lumbre-ui/*` comparten versión.
 - **Canales**: `latest` para estable y `next` para pre-releases; releases bajo demanda con Changesets.
 - **Deprecación**: aviso durante al menos un minor y 90 días antes de eliminar.
-- Publicación con `bun publish` y tags; OIDC/provenance todavía no está soportado por Bun (alternativa: npm CLI solo en el job de release).
+- Desarrollo con Bun; release con `bun pm pack` y npm CLI 11.5.1+ solo en el job de publicación para OIDC/provenance. Mientras el repo sea privado no hay provenance; se publica con token y se activa al hacerlo público.
 
 ## 10. Testing y CI
 
@@ -654,7 +654,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | Definition of Done | CEM, variantes y estados, teclado/ARIA/axe, tests unitarios, browser y SSR, captura visual, RTL, i18n, docs, historia, presupuesto, changeset y cero warnings. |
 | Umbrales | Cobertura 90/85 en core y 80/100 en rutas críticas; axe 0; diff visual del 1 %; tamaño medido en Fase 0 con ratchet del 5 %; SSR y consola limpios. |
 | Licencia | Aplazada a antes del primer release público. Supuesto de trabajo: MIT + DCO. Al no portar Shoelace no hay licencia heredada. |
-| Toolchain | Bun 1.4+ para workspaces, scripts y tests; `bun.lock`; publicación con `bun publish`. OIDC/provenance pendiente de soporte. |
+| Toolchain | Bun 1.4+ para workspaces, scripts, tests y empaquetado; npm CLI 11.5.1+ solo en el job de publicación para OIDC/provenance, activo cuando el repo sea público. |
 | Capacidad | Variable por ahora; sin fecha de MVP y con la calidad como prioridad. Las estimaciones se revisan al cerrar la Fase 0. |
 
 ### 15.5 Pendientes
@@ -664,7 +664,6 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 3. **Set de iconos propio**: sustituir Lucide antes de `1.0`.
 4. **Dirección visual concreta**: paleta y tipografía como entregable de Fase 0.
 5. **Detalles de implementación a validar en Fase 1**: umbrales de sheet (28rem) y task (40rem), búsqueda por defecto en el select, disparador táctil del tooltip, hidratación SSR de la superficie y overlays anidados.
-6. **Mecanismo de publicación**: `bun publish` con token (sin provenance) o npm CLI 11.5.1+ solo en el job de release para conservar OIDC/provenance.
 
 ## 16. Registro de decisiones
 
@@ -680,4 +679,5 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-03 | Contrato de viewport `data-viewport` + container queries | Un frame mobile se comporta como mobile aunque el navegador sea ancho |
 | 2026-12-03 | Overlays con `presentation` y diálogo con `layout` | Contrato único, presentación adaptativa y sin ramificar la app por viewport |
 | 2026-12-03 | Contratos de Fase 0 redactados | Guían la implementación y evitan decisiones implícitas |
-| 2026-12-03 | Bun como gestor de workspaces, scripts y tests | Sustituye a pnpm; `bun.lock` y `bun publish` como flujo base |
+| 2026-12-03 | Bun como gestor de workspaces, scripts y tests | Sustituye a pnpm; `bun.lock` y `bun pm pack` como flujo base |
+| 2026-12-03 | npm CLI solo en el job de publicación | Bun aún no soporta OIDC/provenance; se usa npm 11.5.1+ para la cadena de suministro |

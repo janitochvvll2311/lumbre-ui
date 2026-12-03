@@ -21,6 +21,8 @@ Status: **normative**. The baseline is deliberately modern; polyfills are except
 
 Package manager: Bun. The lockfile is `bun.lock`; no other lockfiles are committed.
 
+Publishing uses npm CLI 11.5.1+ only in the release job, for OIDC and provenance. Provenance requires a public repository; while the repository is private, publishing uses a scoped token.
+
 ## 3. Platform features
 
 Allowed without polyfill:

@@ -43,20 +43,25 @@ bunx changeset
 2. Changesets opens or updates the release PR.
 3. CI runs lint, typecheck, test, build and `bun pm pack`.
 4. Merge the release PR.
-5. `bun publish --recursive` publishes the packages and `changeset tag` creates the `vX.Y.Z` tag.
-6. Docs are deployed from the tag.
+5. Version with `changeset version && bun update`, then build.
+6. Pack each workspace with `bun pm pack`, which resolves `workspace:*`.
+7. Publish the tarballs with npm CLI 11.5.1+ under GitHub Actions: OIDC authentication, and provenance when the repository is public.
+8. `changeset tag` creates the `vX.Y.Z` tag and docs are deployed from it.
 
-Bun resolves `workspace:*` during publish. Changesets does not always do it, so the version step runs `changeset version && bun update` before publishing:
+Example scripts:
 
 ```json
 {
   "scripts": {
     "version-packages": "changeset version && bun update",
-    "publish-packages": "bun publish --recursive",
-    "release": "bun run build && bun run publish-packages && changeset tag"
+    "pack-packages": "for dir in packages/*; do (cd \"$dir\" && bun pm pack --destination ../../.pack); done",
+    "publish-packages": "for tgz in .pack/*.tgz; do npm publish \"$tgz\" --provenance --access public; done",
+    "release": "bun run build && bun run pack-packages && bun run publish-packages && changeset tag"
   }
 }
 ```
+
+`bun pm pack` is the step that replaces `workspace:*` with the real version; npm CLI is only the publishing client.
 
 Releases are on demand, not on a fixed calendar.
 
@@ -102,18 +107,15 @@ A breaking change requires:
 ## 11. Publishing
 
 - npm registry organization: `@lumbre-ui`.
-- Publish with `bun publish --recursive`.
-- Authentication: a granular access token in `NPM_CONFIG_TOKEN`, stored as a CI secret.
-- 2FA required for the npm organization.
+- Bun builds, tests and packs; npm CLI 11.5.1+ publishes.
+- Authentication: OIDC trusted publishing from GitHub Actions. No long-lived token in the repository.
+- 2FA is required for the npm organization.
 - GitHub Actions are pinned by SHA.
 - `bun.lock` is committed.
 
-**Provenance caveat:** `bun publish` does not support npm OIDC trusted publishing or provenance as of Bun 1.4.x. Two options:
+**Bun and provenance:** `bun publish` does not support npm OIDC or provenance as of Bun 1.4.x. The release job therefore packs with `bun pm pack` and publishes the tarballs with npm CLI. This keeps Bun as the package manager and the toolchain, while npm CLI is only the publishing client.
 
-1. Publish with `bun publish` and a token, without provenance.
-2. Use npm CLI 11.5.1+ only for the publish step to keep OIDC and provenance; Bun still builds and tests.
-
-The decision is tracked as an open item in the plan.
+**Private repository limitation:** npm only generates provenance from public repositories. While this repository is private, publish with `bun publish --recursive` and a scoped token (or `npm publish --no-provenance`); enable OIDC and provenance when the repository becomes public. `bun publish --recursive` resolves `workspace:*` and skips private or already-published packages.
 
 ## 12. Hotfixes
 
