@@ -1,0 +1,24 @@
+# Documentation
+
+Normative contracts live here. They are written in English because they are part of the public project documentation; the plan and ADRs remain in Spanish.
+
+## Contracts
+
+- [API guidelines](./api-guidelines.md) — public surface, naming, state, events, composition, DoD.
+- [Accessibility](./accessibility.md) — WCAG 2.2 AA, keyboard, focus, ARIA, testing.
+- [Theming](./theming.md) — token layers, light/dark, scopes, cascade layers.
+- [Responsive](./responsive.md) — viewport modes, controller, container queries, adaptive presentations.
+- [SSR](./ssr.md) — server rendering, hydration, overlays, frameworks.
+- [i18n](./i18n.md) — `@lit/localize`, XLIFF, locales, RTL.
+- [Browser support](./browser-support.md) — baseline, features, polyfills, test matrix.
+- [Versioning](./versioning.md) — lockstep, SemVer, changesets, deprecation.
+
+## Architecture decisions
+
+- [ADR index](./adr/README.md)
+
+## Project-level documents
+
+- [Plan](../PLAN.md) (Spanish)
+- [Contributing](../CONTRIBUTING.md)
+- [Security](../SECURITY.md)

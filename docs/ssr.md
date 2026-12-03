@@ -1,0 +1,96 @@
+# Server-side rendering
+
+Status: **normative**. Every component must render on the server and hydrate without mismatch.
+
+## 1. Goals
+
+- Render usable markup without JavaScript.
+- Hydrate without layout shift or console errors.
+- Keep the same component API on server and client.
+- Support declarative shadow DOM.
+- Work with Astro and Next.js App Router first.
+
+## 2. Constraints
+
+- No `window`, `document` or `matchMedia` access in constructors or module scope.
+- Use `isServer` guards for browser-only work.
+- Generate IDs deterministically or use a hydration-safe ID strategy.
+- Do not read the viewport during render; use CSS and the inherited mode.
+- Do not render different DOM structures on server and client.
+
+## 3. Rendering flow
+
+1. The host renders the component with `@lit-labs/ssr`.
+2. Declarative shadow DOM is emitted with the component styles.
+3. The client imports `@lit-labs/ssr-client`.
+4. Lit hydrates the existing DOM instead of re-rendering it.
+
+## 4. Hydration
+
+- Hydration must not add or remove top-level nodes in the shadow root.
+- Client-only surfaces (overlay panels) mount after hydration, inside a stable container.
+- If a surface needs a different element on mobile, keep the tag stable and change behavior, not the tag.
+- Validate the hydration boundary in Phase 1 with the select overlay.
+
+## 5. Viewport
+
+- The host renders `data-viewport` and `data-viewport-mode` in the initial HTML.
+- For `auto`, an inline script in `<head>` may set the mode before first paint.
+- Components use the inherited attribute; they do not compute layout from `window.innerWidth`.
+- A mismatch between server and client mode must not change the markup, only CSS and behavior after hydration.
+
+## 6. Overlays
+
+- The trigger and the selected value render on the server.
+- `aria-expanded="false"` is present initially.
+- The overlay surface mounts on the client.
+- Options remain in the light DOM; they are not displayed until slotted into the surface.
+- Focus is never moved during hydration.
+
+## 7. Localization
+
+- The server renders the locale resolved from the request or `lang`.
+- `@lit/localize` runs in runtime mode.
+- The initial HTML carries the correct `lang` and `dir`.
+- Do not load locale modules during SSR.
+
+## 8. Forms
+
+- Form-associated components hydrate with their initial value.
+- `ElementInternals` is set up on connect.
+- Validation state is not rendered until the client is ready.
+- Reset and restore callbacks must be safe on the server.
+
+## 9. Framework integration
+
+Astro:
+
+```astro
+---
+import "@lumbre-ui/components/button";
+---
+<lm-button>Save</lm-button>
+```
+
+Next.js App Router:
+
+- Import component registration in a client boundary.
+- Render the custom element in the server component.
+- Do not access browser APIs in the server component.
+
+Nuxt is validated after the Vue wrapper exists.
+
+## 10. Testing
+
+- SSR smoke test for every component.
+- Markup snapshot for stable components.
+- Hydration test: no mismatch warnings, no duplicated nodes, no lost focus.
+- Overlay test: trigger renders on the server, surface mounts on the client.
+- Viewport test: correct `data-viewport` in the initial HTML.
+
+## 11. Known limitations
+
+- No streaming hydration in v1.
+- Locale modules are loaded on the client.
+- Declarative shadow DOM support depends on the host framework.
+- Interactive components require JavaScript; the library does not ship native fallbacks.

@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **planificación**. No hay código todavía.
+> Estado: **planificación**. Contratos de Fase 0 redactados; no hay código todavía.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -88,6 +88,7 @@ lumbre-ui/
 │  ├─ docs/          documentación pública (no se publica en npm)
 │  └─ playground/    desarrollo visual y pruebas manuales
 ├─ docs/
+│  ├─ README.md
 │  ├─ api-guidelines.md
 │  ├─ accessibility.md
 │  ├─ theming.md
@@ -104,6 +105,7 @@ lumbre-ui/
 ├─ .changeset/
 ├─ .github/workflows/
 ├─ CONTRIBUTING.md
+├─ SECURITY.md
 ├─ THIRD_PARTY_NOTICES.md
 └─ package.json
 ```
@@ -469,10 +471,11 @@ OverlayController → tooltip/dialog/dropdown/select
 
 **0.1 Contratos**
 
-- [ ] `docs/api-guidelines.md`, `accessibility.md`, `theming.md`, `ssr.md`, `i18n.md`, `browser-support.md`, `versioning.md` y `responsive.md`.
-- [ ] `docs/adr/README.md`, `0001-implementacion-propia.md`, `0002-contrato-de-viewport.md` y `0003-presentaciones-adaptativas.md`.
+- [x] `docs/api-guidelines.md`, `accessibility.md`, `theming.md`, `ssr.md`, `i18n.md`, `browser-support.md`, `versioning.md` y `responsive.md`.
+- [x] `docs/adr/README.md`, `0001-implementacion-propia.md`, `0002-contrato-de-viewport.md` y `0003-presentaciones-adaptativas.md`.
+- [x] `CONTRIBUTING.md` con flujo de PR, convención de commits y criterios de merge.
+- [x] `SECURITY.md` con divulgación privada y política de dependencias.
 - [ ] `THIRD_PARTY_NOTICES.md` para dependencias; la licencia del proyecto se decide antes de publicar.
-- [ ] `CONTRIBUTING.md` con flujo de PR, convención de commits y criterios de merge.
 
 **0.2 Repositorio e infraestructura**
 
@@ -595,7 +598,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 
 1. Definir la licencia antes del primer release público (supuesto de trabajo: MIT + DCO).
 2. Crear la organización `lumbre-ui` en npm y publicar un `0.0.0` de reserva.
-3. Ejecutar la Fase 0 en orden: contratos → repo/CI → tokens → core → calidad → primitivas → botón.
+3. Continuar la Fase 0: contratos (redactados) → repo/CI → tokens → core → calidad → primitivas → botón.
 4. Abrir el primer PR con el vertical slice de `<lm-button>`.
 
 ## 15. Decisiones de diseño y proceso
@@ -672,3 +675,4 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-03 | Cierre de las 22 decisiones de diseño y proceso | Se documentan en la sección 15 para que la Fase 0 no las improvise |
 | 2026-12-03 | Contrato de viewport `data-viewport` + container queries | Un frame mobile se comporta como mobile aunque el navegador sea ancho |
 | 2026-12-03 | Overlays con `presentation` y diálogo con `layout` | Contrato único, presentación adaptativa y sin ramificar la app por viewport |
+| 2026-12-03 | Contratos de Fase 0 redactados | Guían la implementación y evitan decisiones implícitas |
