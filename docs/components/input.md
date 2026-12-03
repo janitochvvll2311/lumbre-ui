@@ -114,7 +114,7 @@ Both events bubble and are composed.
 
 `<lm-input>` is form-associated. `name` reflects to the attribute so its value is submitted as `name=value`, and it implements `formResetCallback`, `formStateRestoreCallback` and `formDisabledCallback`.
 
-Validation covers `required`, native type constraints (`min`, `max`, `step`), `pattern`, `minlength` and `maxlength`, plus custom errors from `setCustomValidity()`. Invalid controls set `aria-invalid="true"` and expose the message with `aria-describedby`. The error text uses an `aria-live="polite"` region, so it is announced without stealing focus, and the inline error also appears when a real form submit is blocked.
+Validation covers `required`, native type constraints (`min`, `max`, `step`), `pattern`, `minlength` and `maxlength`, plus custom errors from `setCustomValidity()`. Invalid controls set `aria-invalid="true"` and expose the message with `aria-describedby`. The error text is announced through a persistent polite status region without stealing focus, and the inline error also appears when a real form submit is blocked. `checkValidity()` validates without revealing the inline error; `reportValidity()` does reveal it.
 
 ## Accessibility
 

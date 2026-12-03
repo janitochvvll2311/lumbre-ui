@@ -3,6 +3,7 @@ import axe from 'axe-core';
 import { userEvent } from 'vitest/browser';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
+import '../icon/index.js';
 import './input.js';
 import type { LmInput } from './input.js';
 
@@ -99,8 +100,7 @@ describe('lm-input in the browser', () => {
     const onSubmit = vi.fn((event: Event) => event.preventDefault());
     form.addEventListener('submit', onSubmit);
 
-    expect(form.checkValidity()).toBe(false);
-    expect(input.checkValidity()).toBe(false);
+    expect(input.shadowRoot?.querySelector('.help.error')).toBeNull();
 
     form.requestSubmit();
     await input.updateComplete;
@@ -132,9 +132,45 @@ describe('lm-input in the browser', () => {
     input.pattern = '[0-9]+';
 
     expect(input.checkValidity()).toBe(false);
+    await input.updateComplete;
+
+    expect(input.shadowRoot?.querySelector('.help.error')).toBeNull();
+    expect(input.shadowRoot?.querySelector('input')?.getAttribute('aria-invalid')).toBeNull();
 
     input.pattern = '';
     expect(input.checkValidity()).toBe(true);
+
+    input.value = '';
+    expect(input.checkValidity()).toBe(false);
+    await input.updateComplete;
+
+    input.reportValidity();
+    await input.updateComplete;
+    expect(input.shadowRoot?.querySelector('.help.error')).not.toBeNull();
+  });
+
+  it('keeps prefix and suffix elements without text', async () => {
+    const input = createInput();
+    const prefix = document.createElement('lm-icon');
+    prefix.setAttribute('slot', 'prefix');
+    prefix.setAttribute('name', 'search');
+    const suffix = document.createElement('lm-icon');
+    suffix.setAttribute('slot', 'suffix');
+    suffix.setAttribute('name', 'check');
+    input.append(prefix, suffix);
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await input.updateComplete;
+
+    expect(input.shadowRoot?.querySelector('.prefix')).not.toBeNull();
+    expect(input.shadowRoot?.querySelector('.suffix')).not.toBeNull();
+
+    const prefixSlot = input.shadowRoot?.querySelector<HTMLSlotElement>('.prefix slot');
+    const suffixSlot = input.shadowRoot?.querySelector<HTMLSlotElement>('.suffix slot');
+
+    expect(prefixSlot?.assignedElements()).toHaveLength(1);
+    expect(suffixSlot?.assignedElements()).toHaveLength(1);
+    expect(getComputedStyle(prefixSlot as HTMLSlotElement).display).not.toBe('none');
   });
 
   it('does not reserve gap space when prefix and suffix are empty', async () => {

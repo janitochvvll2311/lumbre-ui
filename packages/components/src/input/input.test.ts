@@ -118,6 +118,9 @@ describe('lm-input', () => {
     expect(element.invalid).toBe(true);
     expect(input?.getAttribute('aria-invalid')).toBe('true');
     expect(error?.textContent).toContain('Use a company address.');
-    expect(error?.getAttribute('aria-live')).toBe('polite');
+
+    const live = element.shadowRoot?.querySelector('.live');
+    expect(live?.getAttribute('role')).toBe('status');
+    expect(live?.textContent).toContain('Use a company address.');
   });
 });

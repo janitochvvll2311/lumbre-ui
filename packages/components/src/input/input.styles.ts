@@ -128,6 +128,18 @@ export const inputStyles = css`
     color: var(--lm-color-danger-text, #b42333);
   }
 
+  .live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .prefix,
   .suffix {
     display: inline-flex;

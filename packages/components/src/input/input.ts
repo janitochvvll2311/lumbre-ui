@@ -113,6 +113,7 @@ export class LmInput extends LumbreElement {
   private hasPrefixSlot = false;
   private hasSuffixSlot = false;
   private lastValidationMessage = '';
+  private suppressInvalidEvent = false;
 
   constructor() {
     super();
@@ -177,8 +178,14 @@ export class LmInput extends LumbreElement {
   }
 
   checkValidity(): boolean {
-    this.validate();
-    return this.formControl.checkValidity();
+    this.suppressInvalidEvent = true;
+
+    try {
+      this.validate();
+      return this.formControl.checkValidity();
+    } finally {
+      this.suppressInvalidEvent = false;
+    }
   }
 
   reportValidity(): boolean {
@@ -266,31 +273,38 @@ export class LmInput extends LumbreElement {
   };
 
   private readonly handleInvalid = (): void => {
+    if (this.suppressInvalidEvent) return;
+
     this.touched = true;
     this.validate();
     this.requestUpdate();
   };
 
   private readonly handleHelpSlot = (event: Event): void => {
-    this.updateSlotPresence('hasHelpSlot', event);
+    this.updateSlotPresence('hasHelpSlot', event, true);
   };
 
   private readonly handlePrefixSlot = (event: Event): void => {
-    this.updateSlotPresence('hasPrefixSlot', event);
+    this.updateSlotPresence('hasPrefixSlot', event, false);
   };
 
   private readonly handleSuffixSlot = (event: Event): void => {
-    this.updateSlotPresence('hasSuffixSlot', event);
+    this.updateSlotPresence('hasSuffixSlot', event, false);
   };
 
   private updateSlotPresence(
     key: 'hasHelpSlot' | 'hasPrefixSlot' | 'hasSuffixSlot',
     event: Event,
+    requireText: boolean,
   ): void {
     const slot = event.target as HTMLSlotElement;
-    const hasContent = slot
-      .assignedNodes({ flatten: true })
-      .some((node) => (node.textContent ?? '').trim().length > 0);
+    const nodes = slot.assignedNodes({ flatten: true });
+    const hasContent = requireText
+      ? nodes.some((node) => (node.textContent ?? '').trim().length > 0)
+      : nodes.some(
+          (node) =>
+            node.nodeType === Node.ELEMENT_NODE || (node.textContent ?? '').trim().length > 0,
+        );
 
     if (hasContent !== this[key]) {
       this[key] = hasContent;
@@ -445,9 +459,7 @@ export class LmInput extends LumbreElement {
 
         ${
           errorText
-            ? html`<div part="help-text" id=${this.errorId} class="help error" aria-live="polite">
-                ${errorText}
-              </div>`
+            ? html`<div part="help-text" id=${this.errorId} class="help error">${errorText}</div>`
             : helpVisible
               ? html`<div part="help-text" id=${this.helpId} class="help">
                   <slot name="help-text" @slotchange=${this.handleHelpSlot}>${this.helpText}</slot>
@@ -458,6 +470,7 @@ export class LmInput extends LumbreElement {
                   @slotchange=${this.handleHelpSlot}
                 ></slot>`
         }
+        <div class="live" role="status">${errorText}</div>
       </div>
     `;
   }
