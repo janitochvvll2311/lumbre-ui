@@ -510,7 +510,8 @@ OverlayController → tooltip/dialog/dropdown/select
 - [x] `LumbreElement` con raíz shadow y guardas SSR.
 - [x] `defineElement()` idempotente y `emit()` tipado.
 - [x] `resolveViewport()` y `ViewportController`.
-- [ ] `FormControlController`, `OverlayController` y esqueleto de `PresentationController`.
+- [x] `FormControlController` y esqueleto de `OverlayController`.
+- [ ] Esqueleto de `PresentationController`.
 - [ ] Utilidades: IDs, `prefers-reduced-motion`, `visually-hidden` y configuración de `@lit/localize`.
 
 **0.5 Calidad**
