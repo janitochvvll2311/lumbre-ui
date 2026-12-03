@@ -70,6 +70,7 @@ export class LmButton extends LumbreElement {
     typeof this.attachInternals === 'function' ? this.attachInternals() : undefined;
 
   private formDisabled = false;
+  private submitter: HTMLButtonElement | null = null;
 
   constructor() {
     super();
@@ -82,6 +83,20 @@ export class LmButton extends LumbreElement {
     this.name = '';
     this.value = '';
     this.ariaLabel = '';
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.syncSubmitter();
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.removeSubmitter();
+  }
+
+  protected override updated(): void {
+    this.syncSubmitter();
   }
 
   get isDisabled(): boolean {
@@ -131,23 +146,44 @@ export class LmButton extends LumbreElement {
     const form = this.form;
     if (!form) return;
 
-    if (!this.name) {
+    this.syncSubmitter();
+    if (this.submitter) {
+      form.requestSubmit(this.submitter);
+    } else {
       form.requestSubmit();
+    }
+  }
+
+  private syncSubmitter(): void {
+    const form = this.form;
+
+    if (!form || this.type !== 'submit') {
+      this.removeSubmitter();
       return;
     }
 
-    const submitter = document.createElement('button');
-    submitter.type = 'submit';
-    submitter.name = this.name;
-    submitter.value = this.value;
-    submitter.hidden = true;
-    form.append(submitter);
-
-    try {
-      form.requestSubmit(submitter);
-    } finally {
-      submitter.remove();
+    if (this.submitter && this.submitter.form !== form) {
+      this.removeSubmitter();
     }
+
+    if (!this.submitter) {
+      const submitter = document.createElement('button');
+      submitter.type = 'submit';
+      submitter.hidden = true;
+      submitter.tabIndex = -1;
+      submitter.dataset.lmSubmitter = 'true';
+      form.append(submitter);
+      this.submitter = submitter;
+    }
+
+    this.submitter.name = this.name;
+    this.submitter.value = this.value;
+    this.submitter.disabled = this.isDisabled || this.loading;
+  }
+
+  private removeSubmitter(): void {
+    this.submitter?.remove();
+    this.submitter = null;
   }
 
   protected render() {

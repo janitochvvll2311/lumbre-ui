@@ -132,7 +132,7 @@ packages/components/src/button/
 - Formato **DTCG** (JSON) como fuente.
 - Pipeline propio (script de build o Style Dictionary) que genera:
   - `tokens.css` con custom properties.
-  - `tokens.ts` con tipos y valores para consumidores JS.
+  - `tokens.js` y `tokens.d.ts` con tipos y valores para consumidores JS.
 - Dos capas:
   - **Primitiva**: escalas de color, espacio, tipografía, radios, sombras, duración.
   - **Semántica**: `--lm-color-surface`, `--lm-color-text-muted`, `--lm-space-3`, etc.
@@ -231,7 +231,7 @@ packages/components/src/button/
 
 ```css
 [data-viewport="tablet"] { --lm-page-gutter: 1.25rem; --lm-sidebar-width: 15rem; }
-[data-viewport="mobile"] { --lm-control-height: 2.75rem; --lm-page-gutter: 1rem; }
+[data-viewport="mobile"] { --lm-control-height-md: 2.75rem; --lm-page-gutter: 1rem; }
 ```
 
 **Container queries.** Cada componente y el frame de la app declaran `container-type: inline-size`. El ajuste local se hace por ancho de contenedor; el modo decide la estructura.
@@ -496,7 +496,7 @@ OverlayController → tooltip/dialog/dropdown/select
 
 **0.3 Tokens y base visual**
 
-- [x] Fuente DTCG y build a `tokens.css` + `tokens.ts`.
+- [x] Fuente DTCG y build a `tokens.css` + `tokens.js` + `tokens.d.ts`.
 - [x] Capa primitiva y semántica con `--lm-*` documentadas.
 - [x] Reset/base: `box-sizing`, tipografía, `:focus-visible` y reduced motion.
 - [x] Escalas de espacio, tipografía, radios, elevación y movimiento.

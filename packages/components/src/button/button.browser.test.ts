@@ -56,6 +56,36 @@ describe('lm-button in the browser', () => {
     expect(clicks).toBe(1);
   });
 
+  it('includes name and value when submitting implicitly with Enter', async () => {
+    const form = document.createElement('form');
+    const input = document.createElement('input');
+    input.name = 'query';
+    input.value = 'lumbre';
+
+    const button = document.createElement('lm-button') as LmButton;
+    button.textContent = 'Search';
+    button.type = 'submit';
+    button.name = 'intent';
+    button.value = 'search';
+    form.append(input, button);
+    document.body.append(form);
+    await button.updateComplete;
+
+    const capture: { submitter?: HTMLElement | null; data?: FormData } = {};
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      capture.submitter = (event as SubmitEvent).submitter;
+      capture.data = new FormData(form, capture.submitter ?? undefined);
+    });
+
+    input.focus();
+    await userEvent.keyboard('{Enter}');
+
+    expect(capture.submitter?.getAttribute('name')).toBe('intent');
+    expect(capture.data?.get('intent')).toBe('search');
+    expect(capture.data?.get('query')).toBe('lumbre');
+  });
+
   it('meets the touch target on mobile for size sm', async () => {
     document.documentElement.dataset.viewport = 'mobile';
     const button = await renderButton();
