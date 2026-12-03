@@ -98,7 +98,7 @@ Use the checklist in [docs/api-guidelines.md](./docs/api-guidelines.md#15-defini
 ## 11. DCO and license
 
 - All commits must be signed off: `git commit -s`.
-- The project license is decided before the first public release; the working assumption is MIT.
+- The `0.0.0` packages are published under MIT. The final license and DCO policy are confirmed before `0.1.0`.
 - By contributing, you confirm you have the right to submit the work.
 
 ## 12. Review and merge

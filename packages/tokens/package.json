@@ -1,6 +1,8 @@
 {
   "name": "@lumbre-ui/tokens",
   "version": "0.0.0",
+  "description": "Design tokens for Lumbre UI.",
+  "license": "MIT",
   "type": "module",
   "files": ["dist"],
   "sideEffects": ["./dist/tokens.css", "./dist/base.css"],

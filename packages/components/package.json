@@ -1,6 +1,8 @@
 {
   "name": "@lumbre-ui/components",
   "version": "0.0.0",
+  "description": "Web components for Lumbre UI.",
+  "license": "MIT",
   "type": "module",
   "files": ["dist"],
   "sideEffects": ["./dist/index.js", "./dist/button/index.js", "./dist/button-*.js"],

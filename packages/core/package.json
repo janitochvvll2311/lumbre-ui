@@ -1,6 +1,8 @@
 {
   "name": "@lumbre-ui/core",
   "version": "0.0.0",
+  "description": "Core primitives for Lumbre UI.",
+  "license": "MIT",
   "type": "module",
   "files": ["dist"],
   "exports": {

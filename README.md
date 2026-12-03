@@ -31,4 +31,4 @@ bun run build
 
 ## Licencia
 
-Por decidir antes del primer release público. Supuesto de trabajo: MIT + DCO.
+MIT. El `0.0.0` se publicó con esta licencia como supuesto de trabajo; confirmar antes de `0.1.0`.
