@@ -12,11 +12,11 @@
 | Etiquetas de componentes | `<lm-*>`, por ejemplo `<lm-button>` |
 | Prefijo de tokens CSS | `--lm-*` |
 | Clase base | `LumbreElement` |
-| Estrategia de arranque | Híbrida: core propio + portar de Shoelace (MIT) solo lo necesario |
+| Estrategia de arranque | Implementación propia; Shoelace como inspiración conceptual, sin código portado |
 | Alcance de la primera versión | 8–10 componentes públicos esenciales |
 | Integraciones previstas | Tema claro/oscuro, SSR, i18n, wrappers React/Vue |
 | Contexto de uso | Librería independiente y base de apps propias |
-| Licencia | MIT al publicar (por confirmar antes del primer release) |
+| Licencia | Por decidir antes del primer release público (supuesto de trabajo: MIT + DCO) |
 
 ## 2. Objetivo
 
@@ -37,14 +37,14 @@ Construir un conjunto propio, mantenible y accesible de Web Components basados e
 - Editor visual o generador de temas en la primera versión.
 - Framework propio: los wrappers se generan, no se escriben a mano.
 
-## 3. Estrategia híbrida
+## 3. Estrategia: implementación propia
 
 1. **Core propio y pequeño**: clase base, utilidades, controllers y convenciones modernas. Nada de heredar el build ni la estructura de Shoelace.
-2. **Portar componentes puntuales** de Shoelace 2.x cuando aporten valor (por ejemplo, lógica de formularios o de overlay), adaptándolos a los tokens y a la API de Lumbre.
-3. **Conservar la licencia MIT y los avisos de copyright** de cualquier código portado, en `THIRD_PARTY_NOTICES.md`.
+2. **Shoelace como inspiración, no como fuente**: se estudian sus patrones de API, su enfoque de accesibilidad, la organización de componentes y la experiencia de documentación. Las ideas se reinterpretan; el código se escribe desde cero.
+3. **Sin código de terceros en los componentes**: no se copia ni se adapta implementación de Shoelace. `THIRD_PARTY_NOTICES.md` se reserva para dependencias reales (Lit, Lucide, `@floating-ui/dom`, etc.).
 4. **Usar la plataforma antes que JavaScript**: `<dialog>` para modales, Popover API para capas flotantes, `ElementInternals` para formularios, `light-dark()` para temas.
 
-Shoelace es MIT: se puede reutilizar conservando el aviso. Web Awesome no se usa como dependencia.
+Shoelace y Web Awesome se usan como referencia conceptual y de UX, nunca como dependencia ni como origen de código. La independencia es total.
 
 ## 4. Stack
 
@@ -193,7 +193,7 @@ Se documentan antes de escribir código y viven en `docs/`:
 | `docs/i18n.md` | Ninguna cadena visible hardcodeada |
 | `docs/versioning.md` | SemVer, `0.x` hasta congelar la API y política de deprecación |
 
-Además: `LICENSE` (MIT) y `THIRD_PARTY_NOTICES.md` para el código portado de Shoelace.
+Además: `THIRD_PARTY_NOTICES.md` para dependencias reales (Lit, Lucide, `@floating-ui/dom`...) y la licencia del proyecto, que se decide antes del primer release público. No hay avisos de Shoelace porque no se porta su código.
 
 ### 7.2 Fundamento visual
 
@@ -321,7 +321,7 @@ OverlayController → tooltip/dialog/dropdown/select
 **0.1 Contratos**
 
 - [ ] `docs/api-guidelines.md`, `accessibility.md`, `theming.md`, `ssr.md`, `i18n.md`, `browser-support.md` y `versioning.md`.
-- [ ] `LICENSE` (MIT) y `THIRD_PARTY_NOTICES.md`.
+- [ ] `THIRD_PARTY_NOTICES.md` para dependencias; la licencia del proyecto se decide antes de publicar.
 - [ ] `CONTRIBUTING.md` con flujo de PR, convención de commits y criterios de merge.
 
 **0.2 Repositorio e infraestructura**
@@ -424,14 +424,14 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 | Overlays y posicionamiento | Usar plataforma (`<dialog>`, Popover API) y aislar el fallback en un controller |
 | Combobox y date-picker son caros | Posponerlos a Fase 4 y validar necesidad real |
 | Cross-browser (Safari/Firefox) | Matriz Playwright desde Fase 0 |
-| Mantenimiento a largo plazo | Catálogo acotado; portar de Shoelace en vez de reescribir |
+| Mantenimiento a largo plazo | Catálogo acotado; inspiración en patrones probados con implementación propia |
 | Regresiones visuales | Tests de captura y revisión en PR |
 | API prematura | Mantener `0.x`, documentar deprecaciones y congelar en `1.0` |
 | Confusión de marca con `lumbre` sin scope | Publicar siempre bajo `@lumbre-ui/*` y registrar la org pronto |
 
 ## 14. Próximos pasos
 
-1. Confirmar licencia (MIT) antes del primer release público.
+1. Definir la licencia antes del primer release público (supuesto de trabajo: MIT + DCO).
 2. Crear la organización `lumbre-ui` en npm y publicar un `0.0.0` de reserva.
 3. Ejecutar la Fase 0 en orden: contratos → repo/CI → tokens → core → calidad → primitivas → botón.
 4. Abrir el primer PR con el vertical slice de `<lm-button>`.
@@ -441,7 +441,7 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 | Fecha | Decisión | Motivo |
 |---|---|---|
 | 2026-12-03 | Nombre Lumbre, paquetes `@lumbre-ui/*`, etiquetas `<lm-*>` | Disponibilidad en npm y coherencia de prefijo |
-| 2026-12-03 | Estrategia híbrida con core propio | Evita heredar el build archivado de Shoelace sin renunciar a código MIT probado |
+| 2026-12-03 | Implementación propia con Shoelace como inspiración | Se busca independencia total del código y del build archivado; se reutilizan ideas, no código |
 | 2026-12-03 | MVP de 10 componentes | Entrega realista frente a la paridad completa |
 | 2026-12-03 | Repo privado con `main` como rama principal | Trabajo previo a la publicación |
 | 2026-12-03 | Fundamentos antes de componentes | Evita que el primer componente fije contratos implícitos y difíciles de cambiar |
