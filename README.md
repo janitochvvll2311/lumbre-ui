@@ -28,7 +28,7 @@ bun run build
 
 - `@lumbre-ui/tokens` — tokens DTCG, `tokens.css`, `base.css` y `tokens.ts`.
 - `@lumbre-ui/core` — `LumbreElement`, `defineElement`, `emit` y `ViewportController`.
-- `@lumbre-ui/components` — componentes publicados; hoy incluye `lm-button`.
+- `@lumbre-ui/components` — componentes publicados; hoy incluye `lm-button`, `lm-icon` y `lm-spinner`.
 
 ## Licencia
 

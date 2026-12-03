@@ -8,6 +8,9 @@ const systemChromium =
   (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
 
 export default defineConfig({
+  optimizeDeps: {
+    include: ['axe-core', 'lit/directives/unsafe-svg.js'],
+  },
   resolve: {
     alias: {
       '@lumbre-ui/core': fileURLToPath(new URL('./packages/core/src/index.ts', import.meta.url)),

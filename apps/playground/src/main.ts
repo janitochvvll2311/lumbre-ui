@@ -1,6 +1,8 @@
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/button';
+import '@lumbre-ui/components/icon';
+import '@lumbre-ui/components/spinner';
 import './styles.css';
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -64,6 +66,21 @@ app.innerHTML = `
         <lm-button disabled>Disabled</lm-button>
         <lm-button loading>Loading</lm-button>
         <lm-button aria-label="Close" variant="outline">×</lm-button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Primitives</h2>
+      <div class="row">
+        <lm-icon name="search" label="Search"></lm-icon>
+        <lm-icon name="check" label="Saved"></lm-icon>
+        <lm-icon name="chevron-down"></lm-icon>
+        <lm-spinner size="sm" label="Loading"></lm-spinner>
+        <lm-spinner label="Loading"></lm-spinner>
+        <lm-button>
+          <lm-icon slot="icon-start" name="plus"></lm-icon>
+          Add account
+        </lm-button>
       </div>
     </section>
   </main>

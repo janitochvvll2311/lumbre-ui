@@ -529,18 +529,18 @@ OverlayController → tooltip/dialog/dropdown/select
 - [x] Custom Elements Manifest generado en cada build.
 - [x] Playground con demos de botón.
 - [x] Selector de tema y viewport en playground.
-- [x] Documentación del botón con tabla de API.
+- [x] Documentación de botón, icono y spinner con tablas de API.
 - [ ] Esqueleto del sitio de docs con tablas generadas desde el CEM.
 - [x] Crear la org npm `@lumbre-ui` y un token con acceso.
 - [x] Publicación de un `0.0.0` de reserva en `@lumbre-ui`.
 
 **0.7 Primitivas y vertical slice**
 
-- [ ] `lm-icon` y `lm-spinner`.
+- [x] `lm-icon` y `lm-spinner`.
 - [x] `<lm-button>`: variantes, tonos, tamaños, `loading`, `disabled`, slots de icono y `::part`.
 - [x] Tests unitarios y de browser del botón.
-- [x] axe y documentación del botón.
-- [ ] Historia del botón en el playground.
+- [x] axe y documentación de botón, icono y spinner.
+- [ ] Historias de los componentes en el playground.
 
 **Criterio de salida:** `bun install && bun run build && bun run test` en verde en local y CI; `<lm-button>` usable por CDN; cero violaciones de axe; manifiesto y docs generados.
 
