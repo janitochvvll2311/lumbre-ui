@@ -528,7 +528,7 @@ OverlayController → tooltip/dialog/dropdown/select
 - [x] Playground con demos de botón.
 - [x] Selector de tema y viewport en playground.
 - [ ] Esqueleto de docs con tablas de API automáticas.
-- [ ] Crear la org npm `@lumbre-ui` y un token con acceso (el token actual es de `@anth-panel`).
+- [x] Crear la org npm `@lumbre-ui` y un token con acceso.
 - [ ] Publicación de un `0.0.0` de reserva en `@lumbre-ui`.
 
 **0.7 Primitivas y vertical slice**
@@ -672,7 +672,6 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 2. **Licencia y política de contribución**: cerrar antes de publicar en npm.
 3. **Set de iconos propio**: sustituir Lucide antes de `1.0`.
 4. **Detalles de implementación a validar en Fase 1**: umbrales de sheet (28rem) y task (40rem), búsqueda por defecto en el select, disparador táctil del tooltip, hidratación SSR de la superficie y overlays anidados.
-5. **Scope npm**: crear la org `@lumbre-ui` y un token con acceso. El token de `/tools` autentica y el dry-run pasa, pero solo tiene acceso a `@anth-panel`.
 
 ## 16. Registro de decisiones
 
@@ -691,4 +690,5 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-03 | Bun como gestor de workspaces, scripts y tests | Sustituye a pnpm; `bun.lock` y `bun pm pack` como flujo base |
 | 2026-12-03 | npm CLI solo en el job de publicación | Bun aún no soporta OIDC/provenance; se usa npm 11.5.1+ para la cadena de suministro |
 | 2026-12-03 | Dirección visual neutra técnica | System UI, radio 10, densidad 40 y acento frío; las marcas sobrescriben tokens |
-| 2026-12-03 | Dry-run de publicación validado con token local | El scope `@lumbre-ui` todavía no existe en npm; el token actual es de `@anth-panel` |
+| 2026-12-03 | Dry-run de publicación validado con token local | El token anterior solo tenía acceso a `@anth-panel` |
+| 2026-12-03 | Token npm de `@lumbre-ui` configurado | La cuenta es owner de `@lumbre-ui`; dry-run con `Access: public` |
