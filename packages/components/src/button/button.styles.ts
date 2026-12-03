@@ -27,7 +27,7 @@ export const buttonStyles = css`
     --lm-button-tone: var(--lm-color-text, #16181d);
     --lm-button-bg: var(--lm-color-surface-raised, #ffffff);
     --lm-button-fg: var(--lm-color-text, #16181d);
-    --lm-button-border: var(--lm-color-border, #dfe3ea);
+    --lm-button-border: var(--lm-color-text-muted, #5b6472);
   }
 
   :host([tone='success']) {
@@ -69,7 +69,7 @@ export const buttonStyles = css`
   :host([variant='outline']) {
     --lm-button-bg: transparent;
     --lm-button-fg: var(--lm-button-tone);
-    --lm-button-border: color-mix(in srgb, var(--lm-button-tone) 55%, transparent);
+    --lm-button-border: var(--lm-button-tone);
     --lm-button-bg-hover: color-mix(in srgb, var(--lm-button-tone) 10%, transparent);
     --lm-button-bg-active: color-mix(in srgb, var(--lm-button-tone) 16%, transparent);
   }
@@ -114,6 +114,7 @@ export const buttonStyles = css`
     gap: var(--lm-button-gap);
     width: 100%;
     min-width: 0;
+    min-inline-size: var(--lm-touch-target, 0);
     height: var(--lm-button-height);
     padding-inline: var(--lm-button-padding-inline);
     border: 1px solid var(--lm-button-border);

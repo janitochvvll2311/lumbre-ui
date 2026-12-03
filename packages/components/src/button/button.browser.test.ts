@@ -18,6 +18,7 @@ async function renderButton(content = 'Save'): Promise<LmButton> {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  delete document.documentElement.dataset.viewport;
 });
 
 describe('lm-button in the browser', () => {
@@ -53,5 +54,18 @@ describe('lm-button in the browser', () => {
     await userEvent.keyboard('{Enter}');
 
     expect(clicks).toBe(1);
+  });
+
+  it('meets the touch target on mobile for size sm', async () => {
+    document.documentElement.dataset.viewport = 'mobile';
+    const button = await renderButton();
+    button.size = 'sm';
+    await button.updateComplete;
+
+    const native = button.shadowRoot?.querySelector('button');
+    const rect = native?.getBoundingClientRect();
+
+    expect(rect?.height).toBeGreaterThanOrEqual(44);
+    expect(rect?.width).toBeGreaterThanOrEqual(44);
   });
 });

@@ -16,6 +16,7 @@
     "build:components": "cd packages/components && bun run build",
     "build:cem": "cem analyze --config custom-elements-manifest.config.mjs",
     "build:playground": "cd apps/playground && bun run build",
+    "pack:check": "for dir in packages/*; do (cd \"$dir\" && bun pm pack --dry-run); done",
     "dev": "bun run build:tokens && bun run build:core && bun run build:components && cd apps/playground && bun run dev",
     "test": "bun run test:unit",
     "test:unit": "vitest run --config vitest.config.ts",

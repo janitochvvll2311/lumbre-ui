@@ -63,9 +63,9 @@ Mode tokens change density and measurements only:
 }
 
 [data-viewport="mobile"] {
-  --lm-control-height: 2.75rem;
+  --lm-control-height-md: 2.75rem;
   --lm-page-gutter: 1rem;
-  --lm-content-max-width: 100%;
+  --lm-content-max: 100%;
 }
 ```
 

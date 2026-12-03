@@ -117,9 +117,13 @@ export class LmButton extends LumbreElement {
     }
 
     if (this.type === 'submit') {
-      this.submit();
+      queueMicrotask(() => {
+        if (!event.defaultPrevented) this.submit();
+      });
     } else if (this.type === 'reset') {
-      this.form?.reset();
+      queueMicrotask(() => {
+        if (!event.defaultPrevented) this.form?.reset();
+      });
     }
   };
 

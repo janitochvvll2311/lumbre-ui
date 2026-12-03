@@ -78,6 +78,24 @@ describe('lm-button', () => {
     await element.updateComplete;
 
     element.click();
+    await Promise.resolve();
     expect(listener).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not submit when the click is prevented', async () => {
+    const form = document.createElement('form');
+    const element = createButton('Submit');
+    element.type = 'submit';
+    form.append(element);
+    document.body.append(form);
+
+    const listener = vi.fn((event: Event) => event.preventDefault());
+    form.addEventListener('submit', listener);
+    element.addEventListener('click', (event) => event.preventDefault());
+    await element.updateComplete;
+
+    element.click();
+    await Promise.resolve();
+    expect(listener).not.toHaveBeenCalled();
   });
 });

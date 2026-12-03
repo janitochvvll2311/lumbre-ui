@@ -45,6 +45,54 @@ export function resolveViewport(
 type ViewportHost = ReactiveControllerHost & HTMLElement;
 export type ViewportListener = (viewport: Viewport, mode: ViewportMode) => void;
 
+type SharedListener = () => void;
+
+const sharedListeners = new Set<SharedListener>();
+let sharedObserver: MutationObserver | undefined;
+let sharedResizeHandler: (() => void) | undefined;
+
+function notifySharedListeners(): void {
+  for (const listener of [...sharedListeners]) {
+    listener();
+  }
+}
+
+function subscribeShared(listener: SharedListener): () => void {
+  sharedListeners.add(listener);
+
+  if (typeof window !== 'undefined') {
+    if (!sharedResizeHandler) {
+      sharedResizeHandler = () => notifySharedListeners();
+      window.addEventListener('resize', sharedResizeHandler, { passive: true });
+    }
+
+    if (
+      !sharedObserver &&
+      typeof MutationObserver !== 'undefined' &&
+      typeof document !== 'undefined'
+    ) {
+      sharedObserver = new MutationObserver(() => notifySharedListeners());
+      sharedObserver.observe(document.documentElement, {
+        attributes: true,
+        subtree: true,
+        attributeFilter: ['data-viewport', 'data-viewport-mode'],
+      });
+    }
+  }
+
+  return () => {
+    sharedListeners.delete(listener);
+    if (sharedListeners.size > 0) return;
+
+    if (sharedResizeHandler && typeof window !== 'undefined') {
+      window.removeEventListener('resize', sharedResizeHandler);
+      sharedResizeHandler = undefined;
+    }
+    sharedObserver?.disconnect();
+    sharedObserver = undefined;
+  };
+}
+
 export class ViewportController implements ReactiveController {
   private readonly host: ViewportHost;
   private readonly reflect: boolean;
@@ -53,9 +101,7 @@ export class ViewportController implements ReactiveController {
 
   private currentValue: Viewport = 'desktop';
   private modeValue: ViewportMode = 'auto';
-
-  private observer?: MutationObserver;
-  private resizeHandler?: () => void;
+  private unsubscribe?: () => void;
 
   constructor(host: ViewportHost, options: ViewportControllerOptions = {}) {
     this.host = host;
@@ -83,32 +129,19 @@ export class ViewportController implements ReactiveController {
   hostConnected(): void {
     if (typeof window === 'undefined') return;
 
-    this.resizeHandler = () => this.update();
-    window.addEventListener('resize', this.resizeHandler, { passive: true });
-
-    if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined') {
-      this.observer = new MutationObserver(() => this.update());
-      this.observer.observe(document.documentElement, {
-        attributes: true,
-        subtree: true,
-        attributeFilter: ['data-viewport', 'data-viewport-mode'],
-      });
-    }
-
+    this.unsubscribe = subscribeShared(() => this.update());
     this.update();
   }
 
   hostDisconnected(): void {
-    if (typeof window !== 'undefined' && this.resizeHandler) {
-      window.removeEventListener('resize', this.resizeHandler);
-      this.resizeHandler = undefined;
-    }
-    this.observer?.disconnect();
-    this.observer = undefined;
+    this.unsubscribe?.();
+    this.unsubscribe = undefined;
   }
 
   private viewportElement(): HTMLElement {
-    const closest = this.host.closest?.('[data-viewport]');
+    // The host's own reflected attribute must not pin the controller.
+    const parent = this.host.parentElement;
+    const closest = parent?.closest('[data-viewport]');
     return (closest as HTMLElement | null) ?? document.documentElement;
   }
 
@@ -132,7 +165,7 @@ export class ViewportController implements ReactiveController {
     this.currentValue = current;
     this.modeValue = mode;
 
-    if (this.reflect) {
+    if (this.reflect && this.host.dataset.viewport !== current) {
       this.host.dataset.viewport = current;
     }
 
