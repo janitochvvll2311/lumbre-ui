@@ -37,6 +37,9 @@ describe('lm-input', () => {
     element.disabled = true;
     element.readonly = true;
     element.placeholder = 'you@example.com';
+    element.min = '1';
+    element.max = '10';
+    element.step = '2';
     await element.updateComplete;
 
     const input = element.shadowRoot?.querySelector('input');
@@ -47,6 +50,9 @@ describe('lm-input', () => {
     expect(input?.disabled).toBe(true);
     expect(input?.readOnly).toBe(true);
     expect(input?.placeholder).toBe('you@example.com');
+    expect(input?.min).toBe('1');
+    expect(input?.max).toBe('10');
+    expect(input?.step).toBe('2');
   });
 
   it('emits lm-input and lm-change with the current value', async () => {
@@ -112,6 +118,6 @@ describe('lm-input', () => {
     expect(element.invalid).toBe(true);
     expect(input?.getAttribute('aria-invalid')).toBe('true');
     expect(error?.textContent).toContain('Use a company address.');
-    expect(error?.getAttribute('role')).toBe('alert');
+    expect(error?.getAttribute('aria-live')).toBe('polite');
   });
 });

@@ -86,7 +86,7 @@ describe('lm-input in the browser', () => {
     expect(new FormData(form).get('email')).toBe('initial@example.com');
   });
 
-  it('blocks submission when required and clears the error once filled', async () => {
+  it('shows the error when a real form submit is blocked', async () => {
     const form = document.createElement('form');
     const input = document.createElement('lm-input') as LmInput;
     input.label = 'Email';
@@ -96,17 +96,19 @@ describe('lm-input in the browser', () => {
     document.body.append(form);
     await input.updateComplete;
 
-    form.addEventListener('submit', (event) => event.preventDefault());
+    const onSubmit = vi.fn((event: Event) => event.preventDefault());
+    form.addEventListener('submit', onSubmit);
 
     expect(form.checkValidity()).toBe(false);
     expect(input.checkValidity()).toBe(false);
 
-    input.reportValidity();
+    form.requestSubmit();
     await input.updateComplete;
 
     const native = input.shadowRoot?.querySelector('input');
     const error = input.shadowRoot?.querySelector('.help.error');
 
+    expect(onSubmit).not.toHaveBeenCalled();
     expect(native?.getAttribute('aria-invalid')).toBe('true');
     expect(error).not.toBeNull();
 
@@ -116,5 +118,37 @@ describe('lm-input in the browser', () => {
 
     expect(form.checkValidity()).toBe(true);
     expect(input.shadowRoot?.querySelector('.help.error')).toBeNull();
+
+    form.requestSubmit();
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+
+  it('validates immediately after property changes', async () => {
+    const input = createInput();
+    await input.updateComplete;
+
+    input.value = 'ada@example.com';
+    input.required = true;
+    input.pattern = '[0-9]+';
+
+    expect(input.checkValidity()).toBe(false);
+
+    input.pattern = '';
+    expect(input.checkValidity()).toBe(true);
+  });
+
+  it('does not reserve gap space when prefix and suffix are empty', async () => {
+    const input = createInput();
+    await input.updateComplete;
+
+    const control = input.shadowRoot?.querySelector('.control');
+    const native = input.shadowRoot?.querySelector('input');
+
+    const controlRect = control?.getBoundingClientRect();
+    const inputRect = native?.getBoundingClientRect();
+
+    expect(inputRect?.left).toBeDefined();
+    expect(controlRect?.left).toBeDefined();
+    expect((inputRect?.left ?? 0) - (controlRect?.left ?? 0)).toBeLessThan(16);
   });
 });

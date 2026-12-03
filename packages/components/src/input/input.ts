@@ -51,6 +51,9 @@ export class LmInput extends LumbreElement {
     autocomplete: { type: String },
     inputmode: { attribute: 'inputmode', type: String },
     pattern: { type: String },
+    min: { type: String },
+    max: { type: String },
+    step: { type: String },
     minlength: { type: Number },
     maxlength: { type: Number },
     required: { type: Boolean, reflect: true },
@@ -82,6 +85,12 @@ export class LmInput extends LumbreElement {
   declare inputmode: string;
   /** Native validation pattern. */
   declare pattern: string;
+  /** Minimum value for numeric and date types. */
+  declare min: string;
+  /** Maximum value for numeric and date types. */
+  declare max: string;
+  /** Step for numeric types. */
+  declare step: string;
   /** Minimum length. */
   declare minlength: number | undefined;
   /** Maximum length. */
@@ -101,6 +110,8 @@ export class LmInput extends LumbreElement {
   private readonly generatedId = createId('lm-input');
   private touched = false;
   private hasHelpSlot = false;
+  private hasPrefixSlot = false;
+  private hasSuffixSlot = false;
   private lastValidationMessage = '';
 
   constructor() {
@@ -116,11 +127,15 @@ export class LmInput extends LumbreElement {
     this.autocomplete = '';
     this.inputmode = '';
     this.pattern = '';
+    this.min = '';
+    this.max = '';
+    this.step = '';
     this.required = false;
     this.disabled = false;
     this.readonly = false;
     this.invalid = false;
     this.ariaLabel = '';
+    this.addEventListener('invalid', this.handleInvalid);
   }
 
   /** The associated form, when available. */
@@ -131,10 +146,6 @@ export class LmInput extends LumbreElement {
   /** Current validity message. */
   get validationMessage(): string {
     return this.formControl.validationMessage;
-  }
-
-  get controlId(): string {
-    return this.generatedId;
   }
 
   private get helpId(): string {
@@ -215,6 +226,9 @@ export class LmInput extends LumbreElement {
       'invalid',
       'errorMessage',
       'pattern',
+      'min',
+      'max',
+      'step',
       'minlength',
       'maxlength',
       'readonly',
@@ -251,17 +265,76 @@ export class LmInput extends LumbreElement {
     this.requestUpdate();
   };
 
+  private readonly handleInvalid = (): void => {
+    this.touched = true;
+    this.validate();
+    this.requestUpdate();
+  };
+
   private readonly handleHelpSlot = (event: Event): void => {
+    this.updateSlotPresence('hasHelpSlot', event);
+  };
+
+  private readonly handlePrefixSlot = (event: Event): void => {
+    this.updateSlotPresence('hasPrefixSlot', event);
+  };
+
+  private readonly handleSuffixSlot = (event: Event): void => {
+    this.updateSlotPresence('hasSuffixSlot', event);
+  };
+
+  private updateSlotPresence(
+    key: 'hasHelpSlot' | 'hasPrefixSlot' | 'hasSuffixSlot',
+    event: Event,
+  ): void {
     const slot = event.target as HTMLSlotElement;
     const hasContent = slot
       .assignedNodes({ flatten: true })
       .some((node) => (node.textContent ?? '').trim().length > 0);
 
-    if (hasContent !== this.hasHelpSlot) {
-      this.hasHelpSlot = hasContent;
+    if (hasContent !== this[key]) {
+      this[key] = hasContent;
       this.requestUpdate();
     }
-  };
+  }
+
+  /**
+   * Copies host properties into the native input before reading its validity.
+   * `checkValidity()` may be called before Lit has flushed the pending update.
+   */
+  private syncNativeInput(input: HTMLInputElement): void {
+    if (input.value !== this.value) input.value = this.value;
+    if (input.type !== this.type) input.type = this.type;
+    if (input.required !== this.required) input.required = this.required;
+    if (input.readOnly !== this.readonly) input.readOnly = this.readonly;
+    if (input.disabled !== this.isDisabled) input.disabled = this.isDisabled;
+    if (input.placeholder !== this.placeholder) input.placeholder = this.placeholder;
+    const autocomplete = this.autocomplete || null;
+    if (input.getAttribute('autocomplete') !== autocomplete) {
+      if (autocomplete) {
+        input.setAttribute('autocomplete', autocomplete);
+      } else {
+        input.removeAttribute('autocomplete');
+      }
+    }
+    if (input.inputMode !== this.inputmode) input.inputMode = this.inputmode;
+    if (this.pattern) {
+      if (input.getAttribute('pattern') !== this.pattern) {
+        input.setAttribute('pattern', this.pattern);
+      }
+    } else if (input.hasAttribute('pattern')) {
+      input.removeAttribute('pattern');
+    }
+    if (input.min !== this.min) input.min = this.min;
+    if (input.max !== this.max) input.max = this.max;
+    if (input.step !== this.step) input.step = this.step;
+
+    const minlength = this.minlength ?? -1;
+    if (input.minLength !== minlength) input.minLength = minlength;
+
+    const maxlength = this.maxlength ?? -1;
+    if (input.maxLength !== maxlength) input.maxLength = maxlength;
+  }
 
   private validate(): void {
     const input = this.input;
@@ -271,6 +344,7 @@ export class LmInput extends LumbreElement {
       return;
     }
 
+    this.syncNativeInput(input);
     const validity = input.validity;
     const flags: ValidityStateFlags = {};
 
@@ -306,7 +380,7 @@ export class LmInput extends LumbreElement {
 
     return html`
       <div part="field" class="field">
-        <label part="label" class="label" for=${this.controlId}>
+        <label part="label" class="label" for=${this.generatedId}>
           <slot name="label">${this.label}</slot>
           ${
             this.required
@@ -319,11 +393,21 @@ export class LmInput extends LumbreElement {
           part="control"
           class="control ${invalid ? 'invalid' : ''} ${this.isDisabled ? 'disabled' : ''}"
         >
-          <span part="prefix" class="prefix"><slot name="prefix"></slot></span>
+          ${
+            this.hasPrefixSlot
+              ? html`<span part="prefix" class="prefix"
+                  ><slot name="prefix" @slotchange=${this.handlePrefixSlot}></slot
+                ></span>`
+              : html`<slot
+                  name="prefix"
+                  style="display: none"
+                  @slotchange=${this.handlePrefixSlot}
+                ></slot>`
+          }
           <input
             part="input"
             class="input"
-            id=${this.controlId}
+            id=${this.generatedId}
             type=${this.type}
             .value=${this.value}
             name=${this.name}
@@ -331,6 +415,9 @@ export class LmInput extends LumbreElement {
             autocomplete=${this.autocomplete || nothing}
             inputmode=${this.inputmode || nothing}
             pattern=${this.pattern || nothing}
+            min=${this.min || nothing}
+            max=${this.max || nothing}
+            step=${this.step || nothing}
             minlength=${this.minlength ?? nothing}
             maxlength=${this.maxlength ?? nothing}
             aria-label=${this.ariaLabel || nothing}
@@ -343,12 +430,22 @@ export class LmInput extends LumbreElement {
             @change=${this.handleChange}
             @blur=${this.handleBlur}
           />
-          <span part="suffix" class="suffix"><slot name="suffix"></slot></span>
+          ${
+            this.hasSuffixSlot
+              ? html`<span part="suffix" class="suffix"
+                  ><slot name="suffix" @slotchange=${this.handleSuffixSlot}></slot
+                ></span>`
+              : html`<slot
+                  name="suffix"
+                  style="display: none"
+                  @slotchange=${this.handleSuffixSlot}
+                ></slot>`
+          }
         </div>
 
         ${
           errorText
-            ? html`<div part="help-text" id=${this.errorId} class="help error" role="alert">
+            ? html`<div part="help-text" id=${this.errorId} class="help error" aria-live="polite">
                 ${errorText}
               </div>`
             : helpVisible

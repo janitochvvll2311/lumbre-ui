@@ -44,6 +44,9 @@ import '@lumbre-ui/components/input';
 | `autocomplete`  | `autocomplete` | `string`                                                      | `""`    | Native autocomplete hint                      |
 | `inputmode`     | `inputmode`    | `string`                                                      | `""`    | Native input mode hint                        |
 | `pattern`       | `pattern`      | `string`                                                      | `""`    | Native validation pattern                     |
+| `min`           | `min`          | `string`                                                      | `""`    | Minimum value for numeric types               |
+| `max`           | `max`          | `string`                                                      | `""`    | Maximum value for numeric types               |
+| `step`          | `step`         | `string`                                                      | `""`    | Step for numeric types                        |
 | `minlength`     | `minlength`    | `number`                                                      | —       | Minimum length                                |
 | `maxlength`     | `maxlength`    | `number`                                                      | —       | Maximum length                                |
 | `required`      | `required`     | `boolean`                                                     | `false` | Marks the field as required                   |
@@ -73,6 +76,8 @@ Both events bubble and are composed.
 | `checkValidity()`            | Validates without reporting          |
 | `reportValidity()`           | Validates and shows the message      |
 | `setCustomValidity(message)` | Sets a custom error; empty clears it |
+| `form`                       | Associated form, or `null`           |
+| `validationMessage`          | Current validation message           |
 
 ### Slots
 
@@ -109,7 +114,7 @@ Both events bubble and are composed.
 
 `<lm-input>` is form-associated. `name` reflects to the attribute so its value is submitted as `name=value`, and it implements `formResetCallback`, `formStateRestoreCallback` and `formDisabledCallback`.
 
-Validation covers `required`, native type constraints, `pattern`, `minlength` and `maxlength`, plus custom errors from `setCustomValidity()`. Invalid controls set `aria-invalid="true"`, expose the message with `aria-describedby` and use `role="alert"` for the error text.
+Validation covers `required`, native type constraints (`min`, `max`, `step`), `pattern`, `minlength` and `maxlength`, plus custom errors from `setCustomValidity()`. Invalid controls set `aria-invalid="true"` and expose the message with `aria-describedby`. The error text uses an `aria-live="polite"` region, so it is announced without stealing focus, and the inline error also appears when a real form submit is blocked.
 
 ## Accessibility
 
