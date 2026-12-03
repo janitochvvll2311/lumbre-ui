@@ -18,11 +18,13 @@ Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 
 ```bash
 bun install
-bun run dev          # playground
+bun run dev          # playground on 0.0.0.0:5179
 bun run test         # unit tests
 bun run test:browser # Chromium + axe
 bun run build
 ```
+
+The playground is served at `http://0.0.0.0:5179` and through the HTTPS proxy at `https://lumbre.kolibsoftware.com/`.
 
 ## Paquetes
 
