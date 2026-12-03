@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **planificación**. Contratos de Fase 0 redactados; no hay código todavía.
+> Estado: **Fase 0 en curso**. Scaffolding, tokens, core y `<lm-button>` listos; faltan calidad de browser, CEM y docs.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -29,7 +29,7 @@
 | Responsive | `data-viewport` heredado, container queries y `ViewportController` |
 | Overlays adaptativos | `presentation` con `auto`, `popover` o `sheet`; sheet en mobile |
 | Diálogo | `layout` con `dialog`, `task`, `fullscreen` o `sheet` |
-| Licencia | Por decidir antes del primer release público (supuesto de trabajo: MIT + DCO) |
+| Licencia | MIT |
 
 ## 2. Objetivo
 
@@ -132,7 +132,7 @@ packages/components/src/button/
 - Formato **DTCG** (JSON) como fuente.
 - Pipeline propio (script de build o Style Dictionary) que genera:
   - `tokens.css` con custom properties.
-  - `tokens.ts` con tipos y valores para consumidores JS.
+  - `tokens.js` y `tokens.d.ts` con tipos y valores para consumidores JS.
 - Dos capas:
   - **Primitiva**: escalas de color, espacio, tipografía, radios, sombras, duración.
   - **Semántica**: `--lm-color-surface`, `--lm-color-text-muted`, `--lm-space-3`, etc.
@@ -231,7 +231,7 @@ packages/components/src/button/
 
 ```css
 [data-viewport="tablet"] { --lm-page-gutter: 1.25rem; --lm-sidebar-width: 15rem; }
-[data-viewport="mobile"] { --lm-control-height: 2.75rem; --lm-page-gutter: 1rem; }
+[data-viewport="mobile"] { --lm-control-height-md: 2.75rem; --lm-page-gutter: 1rem; }
 ```
 
 **Container queries.** Cada componente y el frame de la app declaran `container-type: inline-size`. El ajuste local se hace por ancho de contenedor; el modo decide la estructura.
@@ -479,40 +479,48 @@ OverlayController → tooltip/dialog/dropdown/select
 - [x] `docs/adr/README.md`, `0001-implementacion-propia.md`, `0002-contrato-de-viewport.md` y `0003-presentaciones-adaptativas.md`.
 - [x] `CONTRIBUTING.md` con flujo de PR, convención de commits y criterios de merge.
 - [x] `SECURITY.md` con divulgación privada y política de dependencias.
-- [ ] `THIRD_PARTY_NOTICES.md` para dependencias; la licencia del proyecto se decide antes de publicar.
+- [x] `THIRD_PARTY_NOTICES.md` para dependencias.
+- [x] `LICENSE` MIT en la raíz y en cada paquete.
 
 **0.2 Repositorio e infraestructura**
 
-- [ ] Monorepo Bun con `packages/{tokens,core,components,icons,react}` y `apps/{docs,playground}`; `bun.lock` versionado.
-- [ ] TypeScript estricto con `tsconfig.base.json`.
-- [ ] Vite library mode, entry por componente y `exports` map.
-- [ ] ESLint + `eslint-plugin-lit-a11y` + Prettier.
-- [ ] CI con lint, typecheck, test, build y `bun pm pack`; `main` protegida; `oven-sh/setup-bun`.
-- [ ] Changesets y `bun publish --recursive --dry-run`.
+- [x] Monorepo Bun con `packages/{tokens,core,components}` y `apps/playground`; `bun.lock` versionado.
+- [ ] Añadir `packages/{icons,react}` y `apps/docs` en fases posteriores.
+- [x] TypeScript estricto con `tsconfig.base.json`.
+- [x] Vite library mode, entry por componente y `exports` map.
+- [x] ESLint + `eslint-plugin-lit-a11y` + Prettier.
+- [x] CI con lint, typecheck, test, build y `bun pm pack`; `oven-sh/setup-bun`.
+- [ ] Protección de `main` en GitHub.
+- [x] Changesets configurado.
+- [x] `bun publish --recursive --dry-run` validado con el token de `/tools`.
 
 **0.3 Tokens y base visual**
 
-- [ ] Fuente DTCG y build a `tokens.css` + `tokens.ts`.
-- [ ] Capa primitiva y semántica con `--lm-*` documentadas.
-- [ ] Reset/base: `box-sizing`, tipografía, defaults de `:host`, `:focus-visible` y reduced motion.
-- [ ] Escalas de espacio, tipografía, radios, elevación y movimiento.
-- [ ] Tema claro/oscuro con `light-dark()`.
-- [ ] Capa de tokens por modo (`[data-viewport]`) para densidad y medidas.
-- [ ] Especificación visual aplicada (`docs/visual-direction.md`) y tokens base generados.
+- [x] Fuente DTCG y build a `tokens.css` + `tokens.js` + `tokens.d.ts`.
+- [x] Capa primitiva y semántica con `--lm-*` documentadas.
+- [x] Reset/base: `box-sizing`, tipografía, `:focus-visible` y reduced motion.
+- [x] Escalas de espacio, tipografía, radios, elevación y movimiento.
+- [x] Tema claro/oscuro con `light-dark()`.
+- [x] Capa de tokens por modo (`[data-viewport]`) para densidad y medidas.
+- [x] Especificación visual aplicada (`docs/visual-direction.md`) y tokens base generados.
 - [ ] Integración de Lucide (ISC) detrás de `lm-icon` y pipeline SVG → Lit para el set propio.
 
 **0.4 Runtime core**
 
-- [ ] `LumbreElement` con raíz shadow, estilos compartidos y guardas SSR.
-- [ ] `defineElement()` idempotente y `emit()` tipado.
-- [ ] `FormControlController` y esqueleto de `OverlayController`.
-- [ ] `resolveViewport()`, `ViewportController` y esqueleto de `PresentationController`.
-- [ ] Utilidades: IDs, `prefers-reduced-motion`, `visually-hidden` y configuración de `@lit/localize`.
+- [x] `LumbreElement` con raíz shadow y guardas SSR.
+- [x] `defineElement()` idempotente y `emit()` tipado.
+- [x] `resolveViewport()` y `ViewportController`.
+- [x] `FormControlController` y esqueleto de `OverlayController`.
+- [x] `PresentationController` con resolución por modo y contenedor.
+- [x] Utilidades: `createId`, `prefersReducedMotion`, `prefersContrast` y `visuallyHiddenStyles`.
+- [ ] Configuración de `@lit/localize` y catálogos.
 
 **0.5 Calidad**
 
-- [ ] Vitest browser + Playwright en Chromium, Firefox y WebKit.
-- [ ] axe y tests de teclado; cero violaciones como criterio.
+- [x] Vitest unitario (happy-dom) para core y botón.
+- [x] Vitest browser + Playwright en Chromium.
+- [ ] Vitest browser en Firefox y WebKit.
+- [x] axe y tests de teclado en el botón; extender a cada componente.
 - [ ] Smoke test de SSR.
 - [ ] `size-limit` por entry.
 - [ ] Utilidades de test y fixtures.
@@ -520,17 +528,21 @@ OverlayController → tooltip/dialog/dropdown/select
 
 **0.6 Docs y DX**
 
-- [ ] Custom Elements Manifest generado en cada build.
-- [ ] Playground con historias.
-- [ ] Selector de viewport en playground/docs (`auto`, `desktop`, `tablet`, `mobile`).
-- [ ] Esqueleto de docs con tablas de API automáticas.
-- [ ] Publicación de un `0.0.0` de reserva en `@lumbre-ui`.
+- [x] Custom Elements Manifest generado en cada build.
+- [x] Playground con demos de botón.
+- [x] Selector de tema y viewport en playground.
+- [x] Documentación de botón, icono y spinner con tablas de API.
+- [ ] Esqueleto del sitio de docs con tablas generadas desde el CEM.
+- [x] Crear la org npm `@lumbre-ui` y un token con acceso.
+- [x] Publicación de un `0.0.0` de reserva en `@lumbre-ui`.
 
 **0.7 Primitivas y vertical slice**
 
-- [ ] `lm-icon` y `lm-spinner`.
-- [ ] `<lm-button>`: variantes, tamaños, `loading`, `disabled`, slots de icono y `::part`.
-- [ ] Tests, axe, historia y documentación del botón.
+- [x] `lm-icon` y `lm-spinner`.
+- [x] `<lm-button>`: variantes, tonos, tamaños, `loading`, `disabled`, slots de icono y `::part`.
+- [x] Tests unitarios y de browser del botón.
+- [x] axe y documentación de botón, icono y spinner.
+- [ ] Historias de los componentes en el playground.
 
 **Criterio de salida:** `bun install && bun run build && bun run test` en verde en local y CI; `<lm-button>` usable por CDN; cero violaciones de axe; manifiesto y docs generados.
 
@@ -656,14 +668,14 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | Ciclo de vida | `experimental → beta → stable → deprecated`; `stable` solo desde `1.0`; promoción mediante checklist y DoD. |
 | Definition of Done | CEM, variantes y estados, teclado/ARIA/axe, tests unitarios, browser y SSR, captura visual, RTL, i18n, docs, historia, presupuesto, changeset y cero warnings. |
 | Umbrales | Cobertura 90/85 en core y 80/100 en rutas críticas; axe 0; diff visual del 1 %; tamaño medido en Fase 0 con ratchet del 5 %; SSR y consola limpios. |
-| Licencia | Aplazada a antes del primer release público. Supuesto de trabajo: MIT + DCO. Al no portar Shoelace no hay licencia heredada. |
+| Licencia | MIT, con `LICENSE` en la raíz y en cada paquete. DCO para contribuciones. Al no portar Shoelace no hay licencia heredada. |
 | Toolchain | Bun 1.4+ para workspaces, scripts, tests y empaquetado; npm CLI 11.5.1+ solo en el job de publicación para OIDC/provenance, activo cuando el repo sea público. |
 | Capacidad | Variable por ahora; sin fecha de MVP y con la calidad como prioridad. Las estimaciones se revisan al cerrar la Fase 0. |
 
 ### 15.5 Pendientes
 
 1. **Capacidad y calendario**: definir cuando haya disponibilidad real.
-2. **Licencia y política de contribución**: cerrar antes de publicar en npm.
+2. **Política de contribución**: confirmar el DCO y la plantilla de PR antes de `0.1.0`.
 3. **Set de iconos propio**: sustituir Lucide antes de `1.0`.
 4. **Detalles de implementación a validar en Fase 1**: umbrales de sheet (28rem) y task (40rem), búsqueda por defecto en el select, disparador táctil del tooltip, hidratación SSR de la superficie y overlays anidados.
 
@@ -684,3 +696,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-03 | Bun como gestor de workspaces, scripts y tests | Sustituye a pnpm; `bun.lock` y `bun pm pack` como flujo base |
 | 2026-12-03 | npm CLI solo en el job de publicación | Bun aún no soporta OIDC/provenance; se usa npm 11.5.1+ para la cadena de suministro |
 | 2026-12-03 | Dirección visual neutra técnica | System UI, radio 10, densidad 40 y acento frío; las marcas sobrescriben tokens |
+| 2026-12-03 | Dry-run de publicación validado con token local | El token anterior solo tenía acceso a `@anth-panel` |
+| 2026-12-03 | Token npm de `@lumbre-ui` configurado | La cuenta es owner de `@lumbre-ui`; dry-run con `Access: public` |
+| 2026-12-03 | Publicados `@lumbre-ui/{tokens,core,components}@0.0.0` | Reserva de nombres; `license: MIT` como supuesto de trabajo |
+| 2026-12-03 | Licencia MIT confirmada | Se añade `LICENSE` a la raíz y a cada paquete; DCO para contribuciones |

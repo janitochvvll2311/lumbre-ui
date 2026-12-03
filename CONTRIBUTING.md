@@ -20,7 +20,8 @@ Bun is the only package manager. Do not commit `package-lock.json`, `yarn.lock` 
 ```bash
 bun install
 bun run dev          # playground
-bun run test         # unit and browser tests
+bun run test         # unit tests
+bun run test:browser # Chromium + axe
 bun run build
 bun run lint
 bun run typecheck
@@ -98,7 +99,8 @@ Use the checklist in [docs/api-guidelines.md](./docs/api-guidelines.md#15-defini
 ## 11. DCO and license
 
 - All commits must be signed off: `git commit -s`.
-- The project license is decided before the first public release; the working assumption is MIT.
+- The project is licensed under MIT. See [LICENSE](./LICENSE).
+- All commits must be signed off (DCO).
 - By contributing, you confirm you have the right to submit the work.
 
 ## 12. Review and merge

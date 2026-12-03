@@ -13,6 +13,17 @@ Normative contracts live here. They are written in English because they are part
 - [Browser support](./browser-support.md) — baseline, features, polyfills, test matrix.
 - [Versioning](./versioning.md) — lockstep, SemVer, changesets, deprecation.
 
+## Guides
+
+- [Core](./core.md)
+- [Form controls](./form-controls.md)
+
+## Components
+
+- [Button](./components/button.md)
+- [Icon](./components/icon.md)
+- [Spinner](./components/spinner.md)
+
 ## Design
 
 - [Visual direction](./visual-direction.md) — personality, palette, type, shape, density, motion.

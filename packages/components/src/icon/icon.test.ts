@@ -1,0 +1,65 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { registerIcon } from './icons.js';
+import './icon.js';
+import type { LmIcon } from './icon.js';
+
+function createIcon(): LmIcon {
+  const icon = document.createElement('lm-icon') as LmIcon;
+  document.body.append(icon);
+  return icon;
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+describe('lm-icon', () => {
+  it('renders a registered icon', async () => {
+    registerIcon('test-dot', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></svg>');
+    const icon = createIcon();
+    icon.name = 'test-dot';
+    await icon.updateComplete;
+
+    expect(icon.shadowRoot?.querySelector('svg')).not.toBeNull();
+  });
+
+  it('is decorative without a label', async () => {
+    const icon = createIcon();
+    icon.name = 'check';
+    await icon.updateComplete;
+
+    const base = icon.shadowRoot?.querySelector('.base');
+    expect(base?.getAttribute('aria-hidden')).toBe('true');
+    expect(base?.getAttribute('role')).toBeNull();
+  });
+
+  it('exposes an accessible name when label is set', async () => {
+    const icon = createIcon();
+    icon.name = 'check';
+    icon.label = 'Saved';
+    await icon.updateComplete;
+
+    const base = icon.shadowRoot?.querySelector('.base');
+    expect(base?.getAttribute('role')).toBe('img');
+    expect(base?.getAttribute('aria-label')).toBe('Saved');
+    expect(base?.getAttribute('aria-hidden')).toBeNull();
+  });
+
+  it('reflects size and flip', async () => {
+    const icon = createIcon();
+    icon.size = 'sm';
+    icon.flip = true;
+    await icon.updateComplete;
+
+    expect(icon.getAttribute('size')).toBe('sm');
+    expect(icon.hasAttribute('flip')).toBe(true);
+  });
+
+  it('renders nothing for an unknown icon', async () => {
+    const icon = createIcon();
+    icon.name = 'does-not-exist';
+    await icon.updateComplete;
+
+    expect(icon.shadowRoot?.querySelector('svg')).toBeNull();
+  });
+});

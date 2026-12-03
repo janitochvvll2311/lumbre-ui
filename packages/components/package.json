@@ -1,0 +1,55 @@
+{
+  "name": "@lumbre-ui/components",
+  "version": "0.0.0",
+  "description": "Web components for Lumbre UI.",
+  "license": "MIT",
+  "type": "module",
+  "files": ["dist", "custom-elements.json"],
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/button/index.js",
+    "./dist/icon/index.js",
+    "./dist/spinner/index.js",
+    "./dist/*-*.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./button": {
+      "types": "./dist/button/index.d.ts",
+      "import": "./dist/button/index.js"
+    },
+    "./icon": {
+      "types": "./dist/icon/index.d.ts",
+      "import": "./dist/icon/index.js"
+    },
+    "./spinner": {
+      "types": "./dist/spinner/index.d.ts",
+      "import": "./dist/spinner/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@lumbre-ui/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "lit": "^3.0.0"
+  },
+  "devDependencies": {
+    "lit": "^3.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/janitochvvll2311/lumbre-ui.git",
+    "directory": "packages/components"
+  }
+}

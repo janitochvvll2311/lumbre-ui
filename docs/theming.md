@@ -50,7 +50,7 @@ Use kebab-case and no abbreviations beyond the established scale names.
 - Source: DTCG JSON in `packages/tokens/src`.
 - Build outputs:
   - `tokens.css` with custom properties.
-  - `tokens.ts` with typed values.
+  - `tokens.js` and `tokens.d.ts` with typed values.
   - Documentation tables generated from the same source.
 - The build validates references and fails on missing tokens.
 - Tokens are reviewed like code; changes need a changeset.
@@ -118,9 +118,9 @@ Viewport mode changes density and measurements, not typography:
 }
 
 [data-viewport="mobile"] {
-  --lm-control-height: 2.75rem;
+  --lm-control-height-md: 2.75rem;
   --lm-page-gutter: 1rem;
-  --lm-content-max-width: 100%;
+  --lm-content-max: 100%;
 }
 ```
 
