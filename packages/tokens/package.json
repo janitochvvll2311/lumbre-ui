@@ -15,5 +15,14 @@
   },
   "scripts": {
     "build": "bun run scripts/build.ts"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/janitochvvll2311/lumbre-ui.git",
+    "directory": "packages/tokens"
   }
 }
