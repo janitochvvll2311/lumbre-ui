@@ -16,6 +16,7 @@ export default defineConfig({
       entry: {
         index: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
         'button/index': fileURLToPath(new URL('./src/button/index.ts', import.meta.url)),
+        'checkbox/index': fileURLToPath(new URL('./src/checkbox/index.ts', import.meta.url)),
         'icon/index': fileURLToPath(new URL('./src/icon/index.ts', import.meta.url)),
         'input/index': fileURLToPath(new URL('./src/input/index.ts', import.meta.url)),
         'spinner/index': fileURLToPath(new URL('./src/spinner/index.ts', import.meta.url)),

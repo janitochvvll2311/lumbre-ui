@@ -30,7 +30,7 @@ The playground is served at `http://0.0.0.0:5179` and through the HTTPS proxy at
 
 - `@lumbre-ui/tokens` — tokens DTCG, `tokens.css`, `base.css`, `tokens.js` y `tokens.d.ts`.
 - `@lumbre-ui/core` — `LumbreElement`, `defineElement`, `emit` y `ViewportController`.
-- `@lumbre-ui/components` — componentes publicados; hoy incluye `lm-button`, `lm-icon`, `lm-input`, `lm-spinner` y `lm-textarea`.
+- `@lumbre-ui/components` — componentes publicados; hoy incluye `lm-button`, `lm-checkbox`, `lm-icon`, `lm-input`, `lm-spinner` y `lm-textarea`.
 
 ## Licencia
 
