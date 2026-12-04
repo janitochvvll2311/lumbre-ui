@@ -1,6 +1,7 @@
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/button';
+import '@lumbre-ui/components/checkbox';
 import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
 import '@lumbre-ui/components/spinner';
@@ -112,6 +113,25 @@ app.innerHTML = `
           invalid
           error-message="Add at least one line."
         ></lm-textarea>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Checkbox</h2>
+      <div class="fields">
+        <lm-checkbox label="Subscribe to updates"></lm-checkbox>
+        <lm-checkbox
+          label="Subscribe"
+          help-text="One email per week."
+          checked
+        ></lm-checkbox>
+        <lm-checkbox label="Accept terms" required></lm-checkbox>
+        <lm-checkbox
+          label="Accept terms"
+          invalid
+          error-message="You must accept the terms."
+        ></lm-checkbox>
+        <lm-checkbox label="Select all" indeterminate></lm-checkbox>
       </div>
     </section>
 

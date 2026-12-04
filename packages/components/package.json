@@ -8,6 +8,7 @@
   "sideEffects": [
     "./dist/index.js",
     "./dist/button/index.js",
+    "./dist/checkbox/index.js",
     "./dist/icon/index.js",
     "./dist/input/index.js",
     "./dist/spinner/index.js",
@@ -22,6 +23,10 @@
     "./button": {
       "types": "./dist/button/index.d.ts",
       "import": "./dist/button/index.js"
+    },
+    "./checkbox": {
+      "types": "./dist/checkbox/index.d.ts",
+      "import": "./dist/checkbox/index.js"
     },
     "./icon": {
       "types": "./dist/icon/index.d.ts",
