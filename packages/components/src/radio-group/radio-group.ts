@@ -24,6 +24,9 @@ export type RadioGroupSize = 'sm' | 'md' | 'lg';
  * @part options - The options wrapper.
  * @part help-text - The help or error message.
  *
+ * @cssprop --lm-radio-group-gap - Gap between vertical options.
+ * @cssprop --lm-radio-group-font-family - Label and help font.
+ *
  * @fires lm-change - Emitted when the selected option changes. `detail.value` contains the value.
  */
 export class LmRadioGroup extends LumbreElement {

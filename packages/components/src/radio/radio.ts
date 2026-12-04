@@ -14,12 +14,22 @@ export type RadioSize = 'sm' | 'md' | 'lg';
  * @slot - Label content. Takes precedence over the `label` property.
  *
  * @part control - The radio and label row.
- * @part input - The native radio.
+ * @part indicator - The visual radio wrapper.
+ * @part dot - The selected inner dot.
+ * @part input - The native radio overlay.
  * @part label - The visible label.
  *
  * @cssprop --lm-radio-size - Radio width and height.
+ * @cssprop --lm-radio-gap - Gap between radio and label.
+ * @cssprop --lm-radio-font-family - Label font.
+ * @cssprop --lm-radio-font-size - Label size.
+ * @cssprop --lm-radio-line-height - Label line height.
+ * @cssprop --lm-radio-duration - Transition duration.
+ * @cssprop --lm-radio-easing - Transition easing.
+ * @cssprop --lm-radio-fg - Label color.
+ * @cssprop --lm-radio-bg - Unchecked background.
  * @cssprop --lm-radio-border - Unchecked border color.
- * @cssprop --lm-radio-accent - Checked dot color.
+ * @cssprop --lm-radio-accent - Selected border and dot color.
  */
 export class LmRadio extends LumbreElement {
   static styles = radioStyles;

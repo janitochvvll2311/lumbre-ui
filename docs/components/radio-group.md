@@ -118,6 +118,7 @@ Required and invalid:
 
 | Part        | Description                            |
 | ----------- | -------------------------------------- |
+| `control`   | Radio and label row                    |
 | `indicator` | Visual radio wrapper                   |
 | `dot`       | Selected inner dot                     |
 | `input`     | Native radio (visually hidden overlay) |

@@ -89,6 +89,16 @@
           "kind": "class",
           "description": "A group of radio options with a shared name, value and validation.",
           "name": "LmRadioGroup",
+          "cssProperties": [
+            {
+              "description": "Gap between vertical options.",
+              "name": "--lm-radio-group-gap"
+            },
+            {
+              "description": "Label and help font.",
+              "name": "--lm-radio-group-font-family"
+            }
+          ],
           "cssParts": [
             {
               "description": "The fieldset wrapper.",
@@ -2970,11 +2980,43 @@
               "name": "--lm-radio-size"
             },
             {
+              "description": "Gap between radio and label.",
+              "name": "--lm-radio-gap"
+            },
+            {
+              "description": "Label font.",
+              "name": "--lm-radio-font-family"
+            },
+            {
+              "description": "Label size.",
+              "name": "--lm-radio-font-size"
+            },
+            {
+              "description": "Label line height.",
+              "name": "--lm-radio-line-height"
+            },
+            {
+              "description": "Transition duration.",
+              "name": "--lm-radio-duration"
+            },
+            {
+              "description": "Transition easing.",
+              "name": "--lm-radio-easing"
+            },
+            {
+              "description": "Label color.",
+              "name": "--lm-radio-fg"
+            },
+            {
+              "description": "Unchecked background.",
+              "name": "--lm-radio-bg"
+            },
+            {
               "description": "Unchecked border color.",
               "name": "--lm-radio-border"
             },
             {
-              "description": "Checked dot color.",
+              "description": "Selected border and dot color.",
               "name": "--lm-radio-accent"
             }
           ],
@@ -2984,7 +3026,15 @@
               "name": "control"
             },
             {
-              "description": "The native radio.",
+              "description": "The visual radio wrapper.",
+              "name": "indicator"
+            },
+            {
+              "description": "The selected inner dot.",
+              "name": "dot"
+            },
+            {
+              "description": "The native radio overlay.",
               "name": "input"
             },
             {
