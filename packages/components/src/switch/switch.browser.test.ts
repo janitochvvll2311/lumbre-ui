@@ -160,6 +160,15 @@ describe('lm-switch in the browser', () => {
     expect(element.shadowRoot?.querySelector('input')?.getAttribute('aria-invalid')).toBeNull();
   });
 
+  it('preserves the large inline gap', async () => {
+    const element = createSwitch();
+    element.size = 'lg';
+    await element.updateComplete;
+
+    const control = element.shadowRoot?.querySelector('.control') as HTMLElement;
+    expect(getComputedStyle(control).columnGap).toBe('12px');
+  });
+
   it('wires help text supplied through a slot', async () => {
     const element = createSwitch();
     const help = document.createElement('span');

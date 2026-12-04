@@ -205,6 +205,15 @@ describe('lm-checkbox in the browser', () => {
     expect(checkbox.shadowRoot?.querySelector('input')?.getAttribute('aria-invalid')).toBeNull();
   });
 
+  it('preserves the large inline gap', async () => {
+    const checkbox = createCheckbox();
+    checkbox.size = 'lg';
+    await checkbox.updateComplete;
+
+    const control = checkbox.shadowRoot?.querySelector('.control') as HTMLElement;
+    expect(getComputedStyle(control).columnGap).toBe('12px');
+  });
+
   it('wires help text supplied through a slot', async () => {
     const checkbox = createCheckbox();
     const help = document.createElement('span');

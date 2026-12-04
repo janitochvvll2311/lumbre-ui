@@ -13,11 +13,13 @@ export type RadioSize = 'sm' | 'md' | 'lg';
  *
  * @slot - Label content. Takes precedence over the `label` property.
  *
+ * @part field - The field wrapper.
  * @part control - The radio and label row.
  * @part indicator - The visual radio wrapper.
  * @part dot - The selected inner dot.
  * @part input - The native radio overlay.
  * @part label - The visible label.
+ * @part help-text - The help or error message.
  *
  * @cssprop --lm-radio-size - Radio width and height.
  * @cssprop --lm-radio-gap - Gap between radio and label.
