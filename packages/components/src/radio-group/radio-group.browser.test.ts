@@ -161,22 +161,23 @@ describe('lm-radio-group in the browser', () => {
   it('marks radios invalid and uses the danger focus ring', async () => {
     const group = createGroup();
     group.required = true;
-    group.value = 'free';
     await group.updateComplete;
 
-    await userEvent.click(radio(group, 'free'));
+    group.reportValidity();
     await group.updateComplete;
 
     const option = radio(group, 'free');
     expect(option.hasAttribute('invalid')).toBe(true);
 
-    const styles = Array.from(option.shadowRoot?.adoptedStyleSheets ?? [])
-      .flatMap((sheet) => Array.from(sheet.cssRules))
-      .map((rule) => rule.cssText)
-      .join('\n');
+    const before = document.createElement('button');
+    before.textContent = 'Before';
+    group.parentElement?.prepend(before);
+    before.focus();
+    await userEvent.keyboard('{Tab}');
+    await option.updateComplete;
 
-    expect(styles).toContain(':host([invalid])');
-    expect(styles).toContain('--lm-color-danger-text');
+    const box = option.shadowRoot?.querySelector('.box') as HTMLElement;
+    expect(getComputedStyle(box).outlineColor).toBe('rgb(180, 35, 51)');
   });
 
   it('keeps working after deselecting and reselecting', async () => {
