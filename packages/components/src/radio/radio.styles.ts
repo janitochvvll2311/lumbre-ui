@@ -120,7 +120,8 @@ export const radioStyles = css`
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .radio {
+    .box,
+    .dot {
       transition: none;
     }
   }

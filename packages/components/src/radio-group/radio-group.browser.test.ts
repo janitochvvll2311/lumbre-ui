@@ -225,6 +225,43 @@ describe('lm-radio-group in the browser', () => {
     expect(fieldset?.getAttribute('aria-describedby')).toBe(helpRegion?.id);
   });
 
+  it('initializes when inserted into an already connected container', async () => {
+    const main = document.createElement('main');
+    document.body.append(main);
+    main.innerHTML = `
+      <lm-radio-group label="Plan">
+        <lm-radio value="free">Free</lm-radio>
+        <lm-radio value="pro">Pro</lm-radio>
+      </lm-radio-group>
+    `;
+
+    const group = main.querySelector('lm-radio-group') as LmRadioGroup;
+    await group.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(group.radios).toHaveLength(2);
+    expect(radio(group, 'free').shadowRoot?.querySelector('input')).not.toBeNull();
+  });
+
+  it('delegates blur and exposes the required state', async () => {
+    const group = createGroup();
+    group.required = true;
+    await group.updateComplete;
+
+    const fieldset = group.shadowRoot?.querySelector('fieldset');
+    expect(fieldset?.getAttribute('role')).toBe('radiogroup');
+    expect(fieldset?.getAttribute('aria-required')).toBe('true');
+    expect(fieldset?.getAttribute('aria-labelledby')).toBe(
+      group.shadowRoot?.querySelector('legend')?.id,
+    );
+
+    group.focus();
+    expect(document.activeElement).toBe(radio(group, 'free'));
+
+    group.blur();
+    expect(document.activeElement).not.toBe(radio(group, 'free'));
+  });
+
   it('validates without revealing the error', async () => {
     const group = createGroup();
     group.required = true;

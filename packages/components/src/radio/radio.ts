@@ -114,9 +114,9 @@ export class LmRadio extends LumbreElement {
   protected render() {
     return html`
       <label part="control" class="control ${this.isDisabled ? 'disabled' : ''}">
-        <span class="indicator">
+        <span part="indicator" class="indicator">
           <span class="box ${this.checked ? 'checked' : ''}" aria-hidden="true">
-            <span class="dot"></span>
+            <span part="dot" class="dot"></span>
           </span>
           <input
             part="input"

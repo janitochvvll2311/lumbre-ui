@@ -1,7 +1,7 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { createId, defineElement, FormControlController, LumbreElement } from '@lumbre-ui/core';
 import '../radio/radio.js';
-import type { LmRadio } from '../radio/radio.js';
+import { LmRadio } from '../radio/radio.js';
 import { radioGroupStyles } from './radio-group.styles.js';
 
 export type RadioGroupOrientation = 'vertical' | 'horizontal';
@@ -133,7 +133,8 @@ export class LmRadioGroup extends LumbreElement {
   /** Radio options owned by this group. */
   get radios(): LmRadio[] {
     return Array.from(this.querySelectorAll<LmRadio>('lm-radio')).filter(
-      (radio) => radio.closest('lm-radio-group') === this,
+      (radio): radio is LmRadio =>
+        radio instanceof LmRadio && radio.closest('lm-radio-group') === this,
     );
   }
 
@@ -164,8 +165,13 @@ export class LmRadioGroup extends LumbreElement {
   }
 
   override blur(): void {
-    const active = this.shadowRoot?.activeElement as LmRadio | null;
-    active?.blur();
+    const active = document.activeElement as LmRadio | null;
+    const target =
+      active && this.radios.includes(active)
+        ? active
+        : this.radios.find((radio) => radio.matches(':focus-within'));
+
+    target?.blur();
   }
 
   checkValidity(): boolean {
@@ -392,7 +398,10 @@ export class LmRadioGroup extends LumbreElement {
       <fieldset
         part="field"
         class="field"
+        role="radiogroup"
         aria-label=${this.ariaLabel || nothing}
+        aria-labelledby=${this.ariaLabel ? nothing : this.labelId}
+        aria-required=${this.required ? 'true' : nothing}
         aria-invalid=${invalid ? 'true' : nothing}
         aria-describedby=${describedBy || nothing}
         @keydown=${this.handleKeydown}

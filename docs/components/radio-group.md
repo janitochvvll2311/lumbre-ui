@@ -114,18 +114,52 @@ Required and invalid:
 | `options`   | Options wrapper       |
 | `help-text` | Help or error message |
 
+### `lm-radio` parts
+
+| Part        | Description                            |
+| ----------- | -------------------------------------- |
+| `indicator` | Visual radio wrapper                   |
+| `dot`       | Selected inner dot                     |
+| `input`     | Native radio (visually hidden overlay) |
+| `label`     | Visible label                          |
+
+### CSS custom properties
+
+Group:
+
+| Property                       | Description                  |
+| ------------------------------ | ---------------------------- |
+| `--lm-radio-group-gap`         | Gap between vertical options |
+| `--lm-radio-group-font-family` | Label and help font          |
+
+`lm-radio`:
+
+| Property                 | Description                   |
+| ------------------------ | ----------------------------- |
+| `--lm-radio-size`        | Radio width and height        |
+| `--lm-radio-gap`         | Gap between radio and label   |
+| `--lm-radio-font-family` | Label font                    |
+| `--lm-radio-font-size`   | Label size                    |
+| `--lm-radio-line-height` | Label line height             |
+| `--lm-radio-duration`    | Transition duration           |
+| `--lm-radio-easing`      | Transition easing             |
+| `--lm-radio-fg`          | Label color                   |
+| `--lm-radio-bg`          | Unchecked background          |
+| `--lm-radio-border`      | Unchecked border color        |
+| `--lm-radio-accent`      | Selected border and dot color |
+
 ## Forms
 
 `<lm-radio-group>` is form-associated. The selected option submits `name=value`; no selection submits nothing. It implements `formResetCallback`, `formStateRestoreCallback` and `formDisabledCallback`.
 
-Clicking the selected option again clears the selection and emits `lm-change` with `value: ""`. Validation covers `required` and custom errors. Invalid groups set `aria-invalid="true"` and expose the message with `aria-describedby`. Errors are announced through a persistent polite status region.
+Clicking the selected option again clears the selection and emits `lm-change` with `value: ""`; keyboard activation does not clear it. Validation covers `required` and custom errors. Invalid groups set `aria-invalid="true"` and expose the message with `aria-describedby`. Errors are announced through a persistent polite status region.
 
 ## Keyboard and accessibility
 
 - The group uses a roving tabindex: Tab enters at the selected option or the first enabled one.
 - Arrow keys move to the next/previous enabled option and select it.
 - Home and End jump to the first and last enabled option.
-- Clicking or activating the selected option again deselects it.
+- Clicking the selected option again deselects it; keyboard activation keeps the selection, following the ARIA radio pattern.
 - Disabled options are skipped and removed from the tab order.
 - The fieldset/legend relationship provides the group name; options are native radio inputs.
 - `prefers-reduced-motion`, `forced-colors` and RTL are supported.
