@@ -110,7 +110,7 @@ export class LmCheckbox extends LumbreFormControl {
   }
 
   protected override get isFieldInvalid(): boolean {
-    return super.isFieldInvalid || (this.required && !this.checked);
+    return !(this.formControl.validity?.valid ?? true) || (this.required && !this.checked);
   }
 
   override formResetCallback(): void {

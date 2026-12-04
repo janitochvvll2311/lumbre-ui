@@ -178,15 +178,31 @@ describe('lm-checkbox in the browser', () => {
     await checkbox.updateComplete;
 
     const native = checkbox.shadowRoot?.querySelector('input') as HTMLInputElement;
+    const label = checkbox.shadowRoot?.querySelector('.label') as HTMLElement;
     expect(native.disabled).toBe(false);
+    expect(getComputedStyle(label).fontWeight).toBe('400');
 
     fieldset.disabled = true;
     await checkbox.updateComplete;
     expect(native.disabled).toBe(true);
+    expect(getComputedStyle(label).cursor).toBe('not-allowed');
+    expect(getComputedStyle(label).opacity).toBe('0.55');
 
     fieldset.disabled = false;
     await checkbox.updateComplete;
     expect(native.disabled).toBe(false);
+  });
+
+  it('does not mark a checked control invalid when its payload value is empty', async () => {
+    const checkbox = createCheckbox();
+    checkbox.required = true;
+    checkbox.value = '';
+    checkbox.checked = true;
+    checkbox.markTouched();
+    await checkbox.updateComplete;
+
+    expect(checkbox.shadowRoot?.querySelector('.help.error')).toBeNull();
+    expect(checkbox.shadowRoot?.querySelector('input')?.getAttribute('aria-invalid')).toBeNull();
   });
 
   it('wires help text supplied through a slot', async () => {

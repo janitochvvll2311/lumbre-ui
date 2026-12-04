@@ -184,6 +184,7 @@ export abstract class LumbreFormControl extends LumbreElement {
       field: this.field,
       control: this.renderControl(),
       inline: this.inlineLabel,
+      disabled: this.isDisabled,
     });
   }
 }

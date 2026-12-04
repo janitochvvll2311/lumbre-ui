@@ -134,6 +134,8 @@ export interface FormFieldRenderOptions {
   control: unknown;
   /** Renders the label beside the control instead of above it. */
   inline?: boolean;
+  /** Adds the disabled class to the inline control wrapper. */
+  disabled?: boolean;
 }
 
 /**
@@ -151,7 +153,12 @@ export interface FormFieldRenderOptions {
  * />`;
  * ```
  */
-export function renderFormField({ field, control, inline = false }: FormFieldRenderOptions) {
+export function renderFormField({
+  field,
+  control,
+  inline = false,
+  disabled = false,
+}: FormFieldRenderOptions) {
   const errorText = field.errorText;
 
   const label = html`
@@ -181,7 +188,9 @@ export function renderFormField({ field, control, inline = false }: FormFieldRen
     <div part="field" class="field ${inline ? 'inline' : ''}">
       ${
         inline
-          ? html`<div part="control" class="control">${control}${label}</div>`
+          ? html`<div part="control" class="control ${disabled ? 'disabled' : ''}">
+              ${control}${label}
+            </div>`
           : html`${label}${control}`
       }
       ${messages}
@@ -200,6 +209,8 @@ export const formFieldStyles = css`
     --lm-field-label-color: var(--lm-color-text, #16181d);
     --lm-field-label-size: var(--lm-text-sm-size, 0.8125rem);
     --lm-field-label-line: var(--lm-text-sm-line, 1.125rem);
+    --lm-field-label-weight: var(--lm-weight-medium, 500);
+    --lm-field-inline-gap: var(--lm-space-2, 0.5rem);
     --lm-field-help-color: var(--lm-color-text-muted, #5b6472);
     --lm-field-help-size: var(--lm-text-sm-size, 0.8125rem);
     --lm-field-help-line: var(--lm-text-sm-line, 1.125rem);
@@ -215,7 +226,7 @@ export const formFieldStyles = css`
   .field.inline > .control {
     display: flex;
     align-items: center;
-    gap: var(--lm-field-inline-gap, var(--lm-space-2, 0.5rem));
+    gap: var(--lm-field-inline-gap);
     min-block-size: var(--lm-touch-target, 0);
   }
 
@@ -223,7 +234,7 @@ export const formFieldStyles = css`
     color: var(--lm-field-label-color);
     font-family: var(--lm-field-font-family);
     font-size: var(--lm-field-label-size);
-    font-weight: var(--lm-weight-medium, 500);
+    font-weight: var(--lm-field-label-weight);
     line-height: var(--lm-field-label-line);
   }
 

@@ -11,6 +11,8 @@ export const radioStyles = css`
     --lm-radio-line-height: var(--lm-text-base-line, 1.25rem);
     --lm-radio-duration: var(--lm-duration-fast, 120ms);
     --lm-radio-easing: var(--lm-easing, cubic-bezier(0.2, 0, 0, 1));
+    --lm-field-label-weight: var(--lm-weight-regular, 400);
+    --lm-field-inline-gap: var(--lm-radio-gap);
 
     --lm-radio-fg: var(--lm-color-text, #16181d);
     --lm-radio-bg: var(--lm-color-surface-raised, #ffffff);
