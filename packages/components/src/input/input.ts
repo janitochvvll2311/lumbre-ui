@@ -1,5 +1,5 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { createId, defineElement, FormControlController, LumbreElement } from '@lumbre-ui/core';
+import { defineElement, formFieldStyles, LumbreFormControl } from '@lumbre-ui/core';
 import { inputStyles } from './input.styles.js';
 
 export type InputSize = 'sm' | 'md' | 'lg';
@@ -34,19 +34,13 @@ export type InputType = 'text' | 'email' | 'password' | 'search' | 'tel' | 'url'
  * @fires lm-input - Emitted on every user edit. `detail.value` contains the value.
  * @fires lm-change - Emitted when the user commits a value. `detail.value` contains the value.
  */
-export class LmInput extends LumbreElement {
-  static formAssociated = true;
-
-  static styles = inputStyles;
+export class LmInput extends LumbreFormControl {
+  static styles = [formFieldStyles, inputStyles];
 
   static properties = {
+    ...LumbreFormControl.properties,
     type: { type: String, reflect: true },
     size: { type: String, reflect: true },
-    name: { type: String, reflect: true },
-    value: { type: String },
-    label: { type: String },
-    helpText: { attribute: 'help-text', type: String },
-    errorMessage: { attribute: 'error-message', type: String },
     placeholder: { type: String },
     autocomplete: { type: String },
     inputmode: { attribute: 'inputmode', type: String },
@@ -56,10 +50,7 @@ export class LmInput extends LumbreElement {
     step: { type: String },
     minlength: { type: Number },
     maxlength: { type: Number },
-    required: { type: Boolean, reflect: true },
-    disabled: { type: Boolean, reflect: true },
     readonly: { type: Boolean, reflect: true },
-    invalid: { type: Boolean, reflect: true },
     ariaLabel: { attribute: 'aria-label', type: String },
   };
 
@@ -67,16 +58,6 @@ export class LmInput extends LumbreElement {
   declare type: InputType;
   /** Control size. */
   declare size: InputSize;
-  /** Form field name. */
-  declare name: string;
-  /** Current value. */
-  declare value: string;
-  /** Visible label. */
-  declare label: string;
-  /** Help text shown below the control. */
-  declare helpText: string;
-  /** Error message shown when the field is invalid. */
-  declare errorMessage: string;
   /** Native placeholder. */
   declare placeholder: string;
   /** Native autocomplete hint. */
@@ -95,35 +76,19 @@ export class LmInput extends LumbreElement {
   declare minlength: number | undefined;
   /** Maximum length. */
   declare maxlength: number | undefined;
-  /** Whether the field is required. */
-  declare required: boolean;
-  /** Disables interaction and form submission. */
-  declare disabled: boolean;
   /** Prevents editing while keeping the value. */
   declare readonly: boolean;
-  /** Forces the invalid state and message. */
-  declare invalid: boolean;
   /** Accessible name when no visible label is rendered. */
   declare ariaLabel: string;
 
-  private readonly formControl = new FormControlController(this);
-  private readonly generatedId = createId('lm-input');
-  private touched = false;
-  private hasHelpSlot = false;
   private hasPrefixSlot = false;
   private hasSuffixSlot = false;
   private lastValidationMessage = '';
-  private suppressInvalidEvent = false;
 
   constructor() {
     super();
     this.type = 'text';
     this.size = 'md';
-    this.name = '';
-    this.value = '';
-    this.label = '';
-    this.helpText = '';
-    this.errorMessage = '';
     this.placeholder = '';
     this.autocomplete = '';
     this.inputmode = '';
@@ -131,12 +96,8 @@ export class LmInput extends LumbreElement {
     this.min = '';
     this.max = '';
     this.step = '';
-    this.required = false;
-    this.disabled = false;
     this.readonly = false;
-    this.invalid = false;
     this.ariaLabel = '';
-    this.addEventListener('invalid', this.handleInvalid);
   }
 
   /** The associated form, when available. */
@@ -149,20 +110,8 @@ export class LmInput extends LumbreElement {
     return this.formControl.validationMessage;
   }
 
-  private get helpId(): string {
-    return `${this.generatedId}-help`;
-  }
-
-  private get errorId(): string {
-    return `${this.generatedId}-error`;
-  }
-
   private get input(): HTMLInputElement | null {
     return this.renderRoot.querySelector('input');
-  }
-
-  private get isDisabled(): boolean {
-    return this.formControl.disabled;
   }
 
   override focus(options?: FocusOptions): void {
@@ -177,24 +126,6 @@ export class LmInput extends LumbreElement {
     this.input?.select();
   }
 
-  checkValidity(): boolean {
-    this.suppressInvalidEvent = true;
-
-    try {
-      this.validate();
-      return this.formControl.checkValidity();
-    } finally {
-      this.suppressInvalidEvent = false;
-    }
-  }
-
-  reportValidity(): boolean {
-    this.touched = true;
-    this.validate();
-    this.requestUpdate();
-    return this.formControl.reportValidity();
-  }
-
   setCustomValidity(message: string): void {
     this.invalid = message.length > 0;
     this.errorMessage = message;
@@ -202,36 +133,19 @@ export class LmInput extends LumbreElement {
     this.requestUpdate();
   }
 
-  formResetCallback(): void {
-    this.touched = false;
-    this.hasHelpSlot = false;
-    this.formControl.reset();
-  }
-
-  formStateRestoreCallback(state: string | File | FormData | null): void {
-    this.touched = false;
-    this.formControl.restore(state);
-  }
-
-  formDisabledCallback(disabled: boolean): void {
-    this.formControl.formDisabledCallback(disabled);
-  }
-
-  protected override firstUpdated(): void {
-    this.validate();
+  protected override get isFieldInvalid(): boolean {
+    return this.input?.validity.valid === false || super.isFieldInvalid;
   }
 
   protected override updated(changed: PropertyValues<this>): void {
-    if (changed.has('value')) {
-      this.formControl.sync();
-    }
+    const input = this.input;
+    if (input) this.syncNativeInput(input);
+
+    const previousMessage = this.lastValidationMessage;
+    super.updated(changed);
 
     const needsValidation = [
-      'value',
       'type',
-      'required',
-      'invalid',
-      'errorMessage',
       'pattern',
       'min',
       'max',
@@ -241,70 +155,48 @@ export class LmInput extends LumbreElement {
       'readonly',
     ].some((property) => changed.has(property as keyof LmInput));
 
-    if (needsValidation) {
-      const previousMessage = this.lastValidationMessage;
-      this.validate();
-      if (previousMessage !== this.lastValidationMessage && (this.touched || this.invalid)) {
-        this.requestUpdate();
-      }
+    if (needsValidation) this.validate();
+
+    if (previousMessage !== this.lastValidationMessage && (this.field.touched || this.invalid)) {
+      this.requestUpdate();
     }
   }
 
   private readonly handleInput = (event: InputEvent): void => {
     this.value = (event.target as HTMLInputElement).value;
-    this.formControl.sync();
+    this.syncFormValue();
     this.validate();
     this.emit('lm-input', { value: this.value });
   };
 
   private readonly handleChange = (event: Event): void => {
     this.value = (event.target as HTMLInputElement).value;
-    this.touched = true;
-    this.formControl.sync();
+    this.markTouched();
+    this.syncFormValue();
     this.validate();
     this.emit('lm-change', { value: this.value });
-    this.requestUpdate();
   };
 
   private readonly handleBlur = (): void => {
-    this.touched = true;
+    this.markTouched();
     this.validate();
-    this.requestUpdate();
-  };
-
-  private readonly handleInvalid = (): void => {
-    if (this.suppressInvalidEvent) return;
-
-    this.touched = true;
-    this.validate();
-    this.requestUpdate();
-  };
-
-  private readonly handleHelpSlot = (event: Event): void => {
-    this.updateSlotPresence('hasHelpSlot', event, true);
   };
 
   private readonly handlePrefixSlot = (event: Event): void => {
-    this.updateSlotPresence('hasPrefixSlot', event, false);
+    this.updateSlotPresence('hasPrefixSlot', event);
   };
 
   private readonly handleSuffixSlot = (event: Event): void => {
-    this.updateSlotPresence('hasSuffixSlot', event, false);
+    this.updateSlotPresence('hasSuffixSlot', event);
   };
 
-  private updateSlotPresence(
-    key: 'hasHelpSlot' | 'hasPrefixSlot' | 'hasSuffixSlot',
-    event: Event,
-    requireText: boolean,
-  ): void {
+  private updateSlotPresence(key: 'hasPrefixSlot' | 'hasSuffixSlot', event: Event): void {
     const slot = event.target as HTMLSlotElement;
-    const nodes = slot.assignedNodes({ flatten: true });
-    const hasContent = requireText
-      ? nodes.some((node) => (node.textContent ?? '').trim().length > 0)
-      : nodes.some(
-          (node) =>
-            node.nodeType === Node.ELEMENT_NODE || (node.textContent ?? '').trim().length > 0,
-        );
+    const hasContent = slot
+      .assignedNodes({ flatten: true })
+      .some(
+        (node) => node.nodeType === Node.ELEMENT_NODE || (node.textContent ?? '').trim().length > 0,
+      );
 
     if (hasContent !== this[key]) {
       this[key] = hasContent;
@@ -350,11 +242,11 @@ export class LmInput extends LumbreElement {
     if (input.maxLength !== maxlength) input.maxLength = maxlength;
   }
 
-  private validate(): void {
+  protected override validate(): void {
     const input = this.input;
 
     if (!input) {
-      this.formControl.validate();
+      super.validate();
       return;
     }
 
@@ -383,100 +275,64 @@ export class LmInput extends LumbreElement {
     this.formControl.setValidity(flags, message, input);
   }
 
-  protected render() {
-    const inputInvalid = this.input?.validity.valid === false;
-    const invalid = this.invalid || (this.touched && inputInvalid);
-    const errorText = invalid
-      ? this.errorMessage ||
-        this.lastValidationMessage ||
-        (this.invalid ? 'Invalid value' : '') ||
-        this.input?.validationMessage ||
-        ''
-      : '';
-    const helpVisible = this.helpText.length > 0 || this.hasHelpSlot;
-    const describedBy = errorText ? this.errorId : helpVisible ? this.helpId : '';
+  protected override renderControl() {
+    const input = html`<input
+      part="input"
+      class="input"
+      id=${this.field.id}
+      type=${this.type}
+      .value=${this.value}
+      name=${this.name}
+      placeholder=${this.placeholder || nothing}
+      autocomplete=${this.autocomplete || nothing}
+      inputmode=${this.inputmode || nothing}
+      pattern=${this.pattern || nothing}
+      min=${this.min || nothing}
+      max=${this.max || nothing}
+      step=${this.step || nothing}
+      minlength=${this.minlength ?? nothing}
+      maxlength=${this.maxlength ?? nothing}
+      aria-label=${this.ariaLabel || nothing}
+      aria-invalid=${this.field.invalid ? 'true' : nothing}
+      aria-describedby=${this.field.describedBy || nothing}
+      ?required=${this.required}
+      ?disabled=${this.isDisabled}
+      ?readonly=${this.readonly}
+      @input=${this.handleInput}
+      @change=${this.handleChange}
+      @blur=${this.handleBlur}
+    />`;
 
-    return html`
-      <div part="field" class="field">
-        <label part="label" class="label" for=${this.generatedId}>
-          <slot name="label">${this.label}</slot>
-          ${
-            this.required
-              ? html`<span part="required" class="required" aria-hidden="true">*</span>`
-              : nothing
-          }
-        </label>
+    const control = html`<div
+      part="control"
+      class="control ${this.field.invalid ? 'invalid' : ''} ${this.isDisabled ? 'disabled' : ''}"
+    >
+      ${
+        this.hasPrefixSlot
+          ? html`<span part="prefix" class="prefix"
+              ><slot name="prefix" @slotchange=${this.handlePrefixSlot}></slot
+            ></span>`
+          : html`<slot
+              name="prefix"
+              style="display: none"
+              @slotchange=${this.handlePrefixSlot}
+            ></slot>`
+      }
+      ${input}
+      ${
+        this.hasSuffixSlot
+          ? html`<span part="suffix" class="suffix"
+              ><slot name="suffix" @slotchange=${this.handleSuffixSlot}></slot
+            ></span>`
+          : html`<slot
+              name="suffix"
+              style="display: none"
+              @slotchange=${this.handleSuffixSlot}
+            ></slot>`
+      }
+    </div>`;
 
-        <div
-          part="control"
-          class="control ${invalid ? 'invalid' : ''} ${this.isDisabled ? 'disabled' : ''}"
-        >
-          ${
-            this.hasPrefixSlot
-              ? html`<span part="prefix" class="prefix"
-                  ><slot name="prefix" @slotchange=${this.handlePrefixSlot}></slot
-                ></span>`
-              : html`<slot
-                  name="prefix"
-                  style="display: none"
-                  @slotchange=${this.handlePrefixSlot}
-                ></slot>`
-          }
-          <input
-            part="input"
-            class="input"
-            id=${this.generatedId}
-            type=${this.type}
-            .value=${this.value}
-            name=${this.name}
-            placeholder=${this.placeholder || nothing}
-            autocomplete=${this.autocomplete || nothing}
-            inputmode=${this.inputmode || nothing}
-            pattern=${this.pattern || nothing}
-            min=${this.min || nothing}
-            max=${this.max || nothing}
-            step=${this.step || nothing}
-            minlength=${this.minlength ?? nothing}
-            maxlength=${this.maxlength ?? nothing}
-            aria-label=${this.ariaLabel || nothing}
-            aria-invalid=${invalid ? 'true' : nothing}
-            aria-describedby=${describedBy || nothing}
-            ?required=${this.required}
-            ?disabled=${this.isDisabled}
-            ?readonly=${this.readonly}
-            @input=${this.handleInput}
-            @change=${this.handleChange}
-            @blur=${this.handleBlur}
-          />
-          ${
-            this.hasSuffixSlot
-              ? html`<span part="suffix" class="suffix"
-                  ><slot name="suffix" @slotchange=${this.handleSuffixSlot}></slot
-                ></span>`
-              : html`<slot
-                  name="suffix"
-                  style="display: none"
-                  @slotchange=${this.handleSuffixSlot}
-                ></slot>`
-          }
-        </div>
-
-        ${
-          errorText
-            ? html`<div part="help-text" id=${this.errorId} class="help error">${errorText}</div>`
-            : helpVisible
-              ? html`<div part="help-text" id=${this.helpId} class="help">
-                  <slot name="help-text" @slotchange=${this.handleHelpSlot}>${this.helpText}</slot>
-                </div>`
-              : html`<slot
-                  name="help-text"
-                  style="display: none"
-                  @slotchange=${this.handleHelpSlot}
-                ></slot>`
-        }
-        <div class="live" role="status">${errorText}</div>
-      </div>
-    `;
+    return control;
   }
 }
 

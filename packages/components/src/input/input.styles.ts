@@ -17,6 +17,10 @@ export const inputStyles = css`
     --lm-input-fg: var(--lm-color-text, #16181d);
     --lm-input-border: var(--lm-color-border-strong, #c9cfda);
     --lm-input-border-hover: var(--lm-color-text-muted, #5b6472);
+
+    --lm-field-font-family: var(--lm-input-font-family);
+    --lm-field-label-color: var(--lm-input-fg);
+    --lm-field-help-color: var(--lm-color-text-muted, #5b6472);
   }
 
   :host([size='sm']) {
@@ -31,26 +35,6 @@ export const inputStyles = css`
     --lm-input-padding-inline: var(--lm-space-4, 1rem);
     --lm-input-font-size: var(--lm-text-md-size, 1rem);
     --lm-input-line-height: var(--lm-text-md-line, 1.5rem);
-  }
-
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: var(--lm-space-1, 0.25rem);
-    min-inline-size: 0;
-  }
-
-  .label {
-    color: var(--lm-input-fg);
-    font-family: var(--lm-input-font-family);
-    font-size: var(--lm-text-sm-size, 0.8125rem);
-    font-weight: var(--lm-weight-medium, 500);
-    line-height: var(--lm-text-sm-line, 1.125rem);
-  }
-
-  .required {
-    margin-inline-start: 0.125rem;
-    color: var(--lm-color-danger-text, #b42333);
   }
 
   .control {
@@ -115,29 +99,6 @@ export const inputStyles = css`
 
   .input:disabled {
     cursor: not-allowed;
-  }
-
-  .help {
-    color: var(--lm-color-text-muted, #5b6472);
-    font-family: var(--lm-input-font-family);
-    font-size: var(--lm-text-sm-size, 0.8125rem);
-    line-height: var(--lm-text-sm-line, 1.125rem);
-  }
-
-  .help.error {
-    color: var(--lm-color-danger-text, #b42333);
-  }
-
-  .live {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
   }
 
   .prefix,

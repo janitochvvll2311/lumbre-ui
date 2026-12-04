@@ -1,10 +1,9 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import {
-  createId,
   defineElement,
-  FormControlController,
+  formFieldStyles,
+  LumbreFormControl,
   type FormControlControllerOptions,
-  LumbreElement,
 } from '@lumbre-ui/core';
 import { textareaStyles } from './textarea.styles.js';
 
@@ -36,28 +35,19 @@ export type TextareaResize = 'none' | 'vertical' | 'horizontal' | 'both';
  * @fires lm-input - Emitted on every user edit. `detail.value` contains the value.
  * @fires lm-change - Emitted when the user commits a value. `detail.value` contains the value.
  */
-export class LmTextarea extends LumbreElement {
-  static formAssociated = true;
-
-  static styles = textareaStyles;
+export class LmTextarea extends LumbreFormControl {
+  static styles = [formFieldStyles, textareaStyles];
 
   static properties = {
+    ...LumbreFormControl.properties,
     size: { type: String, reflect: true },
     resize: { type: String, reflect: true },
-    name: { type: String, reflect: true },
-    value: { type: String },
-    label: { type: String },
-    helpText: { attribute: 'help-text', type: String },
-    errorMessage: { attribute: 'error-message', type: String },
     placeholder: { type: String },
     autocomplete: { type: String },
     rows: { type: Number },
     minlength: { type: Number },
     maxlength: { type: Number },
-    required: { type: Boolean, reflect: true },
-    disabled: { type: Boolean, reflect: true },
     readonly: { type: Boolean, reflect: true },
-    invalid: { type: Boolean, reflect: true },
     ariaLabel: { attribute: 'aria-label', type: String },
   };
 
@@ -65,16 +55,6 @@ export class LmTextarea extends LumbreElement {
   declare size: TextareaSize;
   /** Resize behavior. */
   declare resize: TextareaResize;
-  /** Form field name. */
-  declare name: string;
-  /** Current value. */
-  declare value: string;
-  /** Visible label. */
-  declare label: string;
-  /** Help text shown below the control. */
-  declare helpText: string;
-  /** Error message shown when the field is invalid. */
-  declare errorMessage: string;
   /** Native placeholder. */
   declare placeholder: string;
   /** Native autocomplete hint. */
@@ -85,44 +65,28 @@ export class LmTextarea extends LumbreElement {
   declare minlength: number | undefined;
   /** Maximum length. */
   declare maxlength: number | undefined;
-  /** Whether the field is required. */
-  declare required: boolean;
-  /** Disables interaction and form submission. */
-  declare disabled: boolean;
   /** Prevents editing while keeping the value. */
   declare readonly: boolean;
-  /** Forces the invalid state and message. */
-  declare invalid: boolean;
   /** Accessible name when no visible label is rendered. */
   declare ariaLabel: string;
 
-  private readonly formControlOptions: FormControlControllerOptions = {};
-  private readonly formControl = new FormControlController(this, this.formControlOptions);
-  private readonly generatedId = createId('lm-textarea');
+  private readonly formControlOptions: FormControlControllerOptions;
   private initialised = false;
-  private touched = false;
-  private hasHelpSlot = false;
   private lastValidationMessage = '';
-  private suppressInvalidEvent = false;
 
   constructor() {
-    super();
+    const options: FormControlControllerOptions = {};
+    super(options);
+
+    this.formControlOptions = options;
     this.size = 'md';
     this.resize = 'vertical';
-    this.name = '';
     this.value = this.getAttribute('value') ?? '';
-    this.label = '';
-    this.helpText = '';
-    this.errorMessage = '';
     this.placeholder = '';
     this.autocomplete = '';
     this.rows = 3;
-    this.required = false;
-    this.disabled = false;
     this.readonly = false;
-    this.invalid = false;
     this.ariaLabel = '';
-    this.addEventListener('invalid', this.handleInvalid);
   }
 
   override connectedCallback(): void {
@@ -138,7 +102,7 @@ export class LmTextarea extends LumbreElement {
       this.value = initial;
     }
 
-    this.formControl.sync();
+    this.syncFormValue();
   }
 
   /** The associated form, when available. */
@@ -149,14 +113,6 @@ export class LmTextarea extends LumbreElement {
   /** Current validity message. */
   get validationMessage(): string {
     return this.formControl.validationMessage;
-  }
-
-  private get helpId(): string {
-    return `${this.generatedId}-help`;
-  }
-
-  private get errorId(): string {
-    return `${this.generatedId}-error`;
   }
 
   /** Slot content must not become the field value. */
@@ -176,10 +132,6 @@ export class LmTextarea extends LumbreElement {
     return this.renderRoot.querySelector('textarea');
   }
 
-  private get isDisabled(): boolean {
-    return this.formControl.disabled;
-  }
-
   override focus(options?: FocusOptions): void {
     this.textarea?.focus(options);
   }
@@ -192,24 +144,6 @@ export class LmTextarea extends LumbreElement {
     this.textarea?.select();
   }
 
-  checkValidity(): boolean {
-    this.suppressInvalidEvent = true;
-
-    try {
-      this.validate();
-      return this.formControl.checkValidity();
-    } finally {
-      this.suppressInvalidEvent = false;
-    }
-  }
-
-  reportValidity(): boolean {
-    this.touched = true;
-    this.validate();
-    this.requestUpdate();
-    return this.formControl.reportValidity();
-  }
-
   setCustomValidity(message: string): void {
     this.invalid = message.length > 0;
     this.errorMessage = message;
@@ -217,89 +151,46 @@ export class LmTextarea extends LumbreElement {
     this.requestUpdate();
   }
 
-  formResetCallback(): void {
-    this.touched = false;
-    this.hasHelpSlot = false;
-    this.formControl.reset();
-  }
-
-  formStateRestoreCallback(state: string | File | FormData | null): void {
-    this.touched = false;
-    this.formControl.restore(state);
-  }
-
-  formDisabledCallback(disabled: boolean): void {
-    this.formControl.formDisabledCallback(disabled);
-  }
-
-  protected override firstUpdated(): void {
-    this.validate();
+  protected override get isFieldInvalid(): boolean {
+    return this.textarea?.validity.valid === false || super.isFieldInvalid;
   }
 
   protected override updated(changed: PropertyValues<this>): void {
-    if (changed.has('value')) {
-      this.formControl.sync();
-    }
+    const textarea = this.textarea;
+    if (textarea) this.syncNativeTextarea(textarea);
 
-    const needsValidation = [
-      'value',
-      'required',
-      'invalid',
-      'errorMessage',
-      'minlength',
-      'maxlength',
-      'readonly',
-    ].some((property) => changed.has(property as keyof LmTextarea));
+    const previousMessage = this.lastValidationMessage;
+    super.updated(changed);
 
-    if (needsValidation) {
-      const previousMessage = this.lastValidationMessage;
-      this.validate();
-      if (previousMessage !== this.lastValidationMessage && (this.touched || this.invalid)) {
-        this.requestUpdate();
-      }
+    const needsValidation = ['minlength', 'maxlength', 'readonly'].some((property) =>
+      changed.has(property as keyof LmTextarea),
+    );
+
+    if (needsValidation) this.validate();
+
+    if (previousMessage !== this.lastValidationMessage && (this.field.touched || this.invalid)) {
+      this.requestUpdate();
     }
   }
 
   private readonly handleInput = (event: InputEvent): void => {
     this.value = (event.target as HTMLTextAreaElement).value;
-    this.formControl.sync();
+    this.syncFormValue();
     this.validate();
     this.emit('lm-input', { value: this.value });
   };
 
   private readonly handleChange = (event: Event): void => {
     this.value = (event.target as HTMLTextAreaElement).value;
-    this.touched = true;
-    this.formControl.sync();
+    this.markTouched();
+    this.syncFormValue();
     this.validate();
     this.emit('lm-change', { value: this.value });
-    this.requestUpdate();
   };
 
   private readonly handleBlur = (): void => {
-    this.touched = true;
+    this.markTouched();
     this.validate();
-    this.requestUpdate();
-  };
-
-  private readonly handleInvalid = (): void => {
-    if (this.suppressInvalidEvent) return;
-
-    this.touched = true;
-    this.validate();
-    this.requestUpdate();
-  };
-
-  private readonly handleHelpSlot = (event: Event): void => {
-    const slot = event.target as HTMLSlotElement;
-    const hasContent = slot
-      .assignedNodes({ flatten: true })
-      .some((node) => (node.textContent ?? '').trim().length > 0);
-
-    if (hasContent !== this.hasHelpSlot) {
-      this.hasHelpSlot = hasContent;
-      this.requestUpdate();
-    }
   };
 
   /**
@@ -330,11 +221,11 @@ export class LmTextarea extends LumbreElement {
     if (textarea.maxLength !== maxlength) textarea.maxLength = maxlength;
   }
 
-  private validate(): void {
+  protected override validate(): void {
     const textarea = this.textarea;
 
     if (!textarea) {
-      this.formControl.validate();
+      super.validate();
       return;
     }
 
@@ -357,73 +248,37 @@ export class LmTextarea extends LumbreElement {
     this.formControl.setValidity(flags, message, textarea);
   }
 
-  protected render() {
-    const inputInvalid = this.textarea?.validity.valid === false;
-    const invalid = this.invalid || (this.touched && inputInvalid);
-    const errorText = invalid
-      ? this.errorMessage ||
-        this.lastValidationMessage ||
-        (this.invalid ? 'Invalid value' : '') ||
-        this.textarea?.validationMessage ||
-        ''
-      : '';
-    const helpVisible = this.helpText.length > 0 || this.hasHelpSlot;
-    const describedBy = errorText ? this.errorId : helpVisible ? this.helpId : '';
+  protected override renderControl() {
+    const textarea = html`<textarea
+      part="textarea"
+      class="textarea"
+      id=${this.field.id}
+      .value=${this.value}
+      name=${this.name}
+      placeholder=${this.placeholder || nothing}
+      autocomplete=${this.autocomplete || nothing}
+      rows=${this.rows}
+      minlength=${this.minlength ?? nothing}
+      maxlength=${this.maxlength ?? nothing}
+      aria-label=${this.ariaLabel || nothing}
+      aria-invalid=${this.field.invalid ? 'true' : nothing}
+      aria-describedby=${this.field.describedBy || nothing}
+      ?required=${this.required}
+      ?disabled=${this.isDisabled}
+      ?readonly=${this.readonly}
+      @input=${this.handleInput}
+      @change=${this.handleChange}
+      @blur=${this.handleBlur}
+    ></textarea>`;
 
-    return html`
-      <div part="field" class="field">
-        <label part="label" class="label" for=${this.generatedId}>
-          <slot name="label">${this.label}</slot>
-          ${
-            this.required
-              ? html`<span part="required" class="required" aria-hidden="true">*</span>`
-              : nothing
-          }
-        </label>
+    const control = html`<div
+      part="control"
+      class="control ${this.field.invalid ? 'invalid' : ''} ${this.isDisabled ? 'disabled' : ''}"
+    >
+      ${textarea}
+    </div>`;
 
-        <div
-          part="control"
-          class="control ${invalid ? 'invalid' : ''} ${this.isDisabled ? 'disabled' : ''}"
-        >
-          <textarea
-            part="textarea"
-            class="textarea"
-            id=${this.generatedId}
-            .value=${this.value}
-            name=${this.name}
-            .rows=${this.rows}
-            placeholder=${this.placeholder || nothing}
-            autocomplete=${this.autocomplete || nothing}
-            minlength=${this.minlength ?? nothing}
-            maxlength=${this.maxlength ?? nothing}
-            aria-label=${this.ariaLabel || nothing}
-            aria-invalid=${invalid ? 'true' : nothing}
-            aria-describedby=${describedBy || nothing}
-            ?required=${this.required}
-            ?disabled=${this.isDisabled}
-            ?readonly=${this.readonly}
-            @input=${this.handleInput}
-            @change=${this.handleChange}
-            @blur=${this.handleBlur}
-          ></textarea>
-        </div>
-
-        ${
-          errorText
-            ? html`<div part="help-text" id=${this.errorId} class="help error">${errorText}</div>`
-            : helpVisible
-              ? html`<div part="help-text" id=${this.helpId} class="help">
-                  <slot name="help-text" @slotchange=${this.handleHelpSlot}>${this.helpText}</slot>
-                </div>`
-              : html`<slot
-                  name="help-text"
-                  style="display: none"
-                  @slotchange=${this.handleHelpSlot}
-                ></slot>`
-        }
-        <div class="live" role="status">${errorText}</div>
-      </div>
-    `;
+    return control;
   }
 }
 

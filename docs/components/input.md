@@ -68,16 +68,18 @@ Both events bubble and are composed.
 
 ### Methods
 
-| Method                       | Description                          |
-| ---------------------------- | ------------------------------------ |
-| `focus(options?)`            | Focuses the native input             |
-| `blur()`                     | Blurs the native input               |
-| `select()`                   | Selects the input text               |
-| `checkValidity()`            | Validates without reporting          |
-| `reportValidity()`           | Validates and shows the message      |
-| `setCustomValidity(message)` | Sets a custom error; empty clears it |
-| `form`                       | Associated form, or `null`           |
-| `validationMessage`          | Current validation message           |
+| Method                       | Description                                                  |
+| ---------------------------- | ------------------------------------------------------------ |
+| `focus(options?)`            | Focuses the native input                                     |
+| `blur()`                     | Blurs the native input                                       |
+| `select()`                   | Selects the input text                                       |
+| `checkValidity()`            | Validates without reporting                                  |
+| `reportValidity()`           | Validates and shows the message                              |
+| `setCustomValidity(message)` | Sets a custom error; empty clears it                         |
+| `markTouched()`              | Reveals validation errors after interaction                  |
+| `isDisabled`                 | Effective disabled state, including a disabled fieldset/form |
+| `form`                       | Associated form, or `null`                                   |
+| `validationMessage`          | Current validation message                                   |
 
 ### Slots
 

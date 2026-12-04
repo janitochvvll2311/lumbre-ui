@@ -1,4 +1,4 @@
-import type { PropertyValues } from 'lit';
+import type { CSSResultGroup, PropertyValues } from 'lit';
 import { LumbreElement } from './lumbre-element.js';
 import { FormControlController, type FormControlControllerOptions } from './form-control.js';
 import { FormFieldController, formFieldStyles, renderFormField } from './form-field.js';
@@ -21,7 +21,7 @@ import { FormFieldController, formFieldStyles, renderFormField } from './form-fi
  */
 export abstract class LumbreFormControl extends LumbreElement {
   static formAssociated = true;
-  static styles = formFieldStyles;
+  static styles: CSSResultGroup = formFieldStyles;
 
   static properties = {
     name: { type: String, reflect: true },
