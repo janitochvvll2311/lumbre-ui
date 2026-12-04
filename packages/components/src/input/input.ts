@@ -387,7 +387,11 @@ export class LmInput extends LumbreElement {
     const inputInvalid = this.input?.validity.valid === false;
     const invalid = this.invalid || (this.touched && inputInvalid);
     const errorText = invalid
-      ? this.errorMessage || this.lastValidationMessage || this.input?.validationMessage || ''
+      ? this.errorMessage ||
+        this.lastValidationMessage ||
+        (this.invalid ? 'Invalid value' : '') ||
+        this.input?.validationMessage ||
+        ''
       : '';
     const helpVisible = this.helpText.length > 0 || this.hasHelpSlot;
     const describedBy = errorText ? this.errorId : helpVisible ? this.helpId : '';

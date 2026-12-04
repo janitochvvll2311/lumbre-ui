@@ -62,6 +62,24 @@ describe('lm-textarea in the browser', () => {
     });
   });
 
+  it('does not use slotted label or help text as the value', async () => {
+    const form = document.createElement('form');
+    const textarea = document.createElement('lm-textarea') as LmTextarea;
+    textarea.name = 'notes';
+    textarea.innerHTML =
+      '<span slot="label">Notes</span><span slot="help-text">Markdown supported.</span>';
+    form.append(textarea);
+    document.body.append(form);
+    await textarea.updateComplete;
+
+    const labelSlot = textarea.shadowRoot?.querySelector<HTMLSlotElement>('label slot');
+
+    expect(labelSlot?.assignedElements()[0]?.textContent).toBe('Notes');
+    expect(textarea.value).toBe('');
+    expect(textarea.shadowRoot?.querySelector('textarea')?.value).toBe('');
+    expect(new FormData(form).get('notes')).toBe('');
+  });
+
   it('participates in form submission and reset', async () => {
     const form = document.createElement('form');
     const textarea = document.createElement('lm-textarea') as LmTextarea;

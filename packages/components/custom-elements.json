@@ -2029,6 +2029,17 @@
               "readonly": true
             },
             {
+              "kind": "method",
+              "name": "getInitialValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Slot content must not become the field value."
+            },
+            {
               "kind": "field",
               "name": "textarea",
               "type": {

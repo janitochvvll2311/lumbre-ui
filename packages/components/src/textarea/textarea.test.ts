@@ -111,6 +111,33 @@ describe('lm-textarea', () => {
     expect(live?.textContent).toContain('Add at least one line.');
   });
 
+  it('does not use slotted label or help text as the value', async () => {
+    const element = document.createElement('lm-textarea') as LmTextarea;
+    element.innerHTML =
+      '<span slot="label">Notes</span><span slot="help-text">Markdown supported.</span>';
+    document.body.append(element);
+    await element.updateComplete;
+
+    expect(element.value).toBe('');
+    expect(element.shadowRoot?.querySelector('textarea')?.value).toBe('');
+  });
+
+  it('shows a default error for declarative invalid without a message', async () => {
+    const element = createTextarea();
+    element.label = 'Notes';
+    element.invalid = true;
+    await element.updateComplete;
+
+    const error = element.shadowRoot?.querySelector('.help.error');
+    const live = element.shadowRoot?.querySelector('.live');
+
+    expect(error?.textContent).toContain('Invalid value');
+    expect(live?.textContent).toContain('Invalid value');
+    expect(element.shadowRoot?.querySelector('textarea')?.getAttribute('aria-invalid')).toBe(
+      'true',
+    );
+  });
+
   it('initialises from text content and delegates focus', async () => {
     const element = document.createElement('lm-textarea') as LmTextarea;
     element.textContent = 'Initial note';

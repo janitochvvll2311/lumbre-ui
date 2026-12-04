@@ -131,8 +131,7 @@ export class LmTextarea extends LumbreElement {
     if (this.initialised) return;
     this.initialised = true;
 
-    const text = this.textContent ?? '';
-    const initial = this.getAttribute('value') ?? (text.trim() ? text : '');
+    const initial = this.getInitialValue();
     this.formControlOptions.defaultValue = initial;
 
     if (!this.value && initial) {
@@ -158,6 +157,19 @@ export class LmTextarea extends LumbreElement {
 
   private get errorId(): string {
     return `${this.generatedId}-error`;
+  }
+
+  /** Slot content must not become the field value. */
+  private getInitialValue(): string {
+    const attribute = this.getAttribute('value');
+    if (attribute !== null) return attribute;
+
+    const text = Array.from(this.childNodes)
+      .filter((node) => node.nodeType === Node.TEXT_NODE)
+      .map((node) => node.textContent ?? '')
+      .join('');
+
+    return text.trim() ? text.trim() : '';
   }
 
   private get textarea(): HTMLTextAreaElement | null {
@@ -349,7 +361,11 @@ export class LmTextarea extends LumbreElement {
     const inputInvalid = this.textarea?.validity.valid === false;
     const invalid = this.invalid || (this.touched && inputInvalid);
     const errorText = invalid
-      ? this.errorMessage || this.lastValidationMessage || this.textarea?.validationMessage || ''
+      ? this.errorMessage ||
+        this.lastValidationMessage ||
+        (this.invalid ? 'Invalid value' : '') ||
+        this.textarea?.validationMessage ||
+        ''
       : '';
     const helpVisible = this.helpText.length > 0 || this.hasHelpSlot;
     const describedBy = errorText ? this.errorId : helpVisible ? this.helpId : '';
