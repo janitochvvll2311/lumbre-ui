@@ -188,8 +188,7 @@ export const selectStyles = css`
     font-weight: var(--lm-weight-medium, 500);
   }
 
-  .option.selected::after {
-    content: '✓';
+  .check {
     margin-inline-start: auto;
     color: var(--lm-color-accent, #4666e0);
   }
@@ -244,6 +243,10 @@ export const selectStyles = css`
     .option.active,
     .option.selected {
       background: Highlight;
+      color: HighlightText;
+    }
+
+    .check {
       color: HighlightText;
     }
 

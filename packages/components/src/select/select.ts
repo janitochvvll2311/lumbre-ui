@@ -280,7 +280,7 @@ export class LmSelect extends LumbreElement {
         void this.updateComplete.then(() => this.focusListbox());
       } else {
         this.unlockScroll();
-        if (this.open) this.focus();
+        this.focus();
       }
     }
 
@@ -660,6 +660,11 @@ export class LmSelect extends LumbreElement {
               @pointermove=${() => this.handleOptionPointerMove(index)}
             >
               ${option.label}
+              ${
+                option.value === this.value
+                  ? html`<span class="check" aria-hidden="true">✓</span>`
+                  : nothing
+              }
             </div>
           `,
         )}

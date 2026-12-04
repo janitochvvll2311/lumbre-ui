@@ -87,6 +87,38 @@ describe('lm-select in the browser', () => {
     expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
   });
 
+  it('keeps the selected check out of the accessible name', async () => {
+    const select = createSelect({ value: 'free' });
+    await select.updateComplete;
+
+    select.click();
+    await select.updateComplete;
+
+    const selected = select.shadowRoot?.querySelector('.option.selected') as HTMLElement;
+    const check = selected.querySelector('.check');
+
+    expect(check?.getAttribute('aria-hidden')).toBe('true');
+    expect(getComputedStyle(selected, '::after').content).not.toContain('✓');
+  });
+
+  it('restores focus when closing the sheet through the property', async () => {
+    document.documentElement.dataset.viewport = 'mobile';
+    const select = createSelect();
+    await select.updateComplete;
+
+    select.open = true;
+    await select.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(select.shadowRoot?.activeElement?.classList.contains('listbox')).toBe(true);
+
+    select.open = false;
+    await select.updateComplete;
+
+    expect(select.shadowRoot?.activeElement?.classList.contains('trigger')).toBe(true);
+    expect(document.body.style.overflow).toBe('');
+  });
+
   it('reconciles modal state when open or presentation changes directly', async () => {
     const select = createSelect();
     select.presentation = 'sheet';
