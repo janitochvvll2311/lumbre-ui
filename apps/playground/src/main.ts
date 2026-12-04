@@ -1,3 +1,4 @@
+import { resolveViewport, type ViewportMode } from '@lumbre-ui/core';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/button';
@@ -218,28 +219,10 @@ theme?.addEventListener('change', () => {
   }
 });
 
-const TABLET_MIN = 700;
-const DESKTOP_MIN = 1100;
-
-type ViewportMode = 'auto' | 'desktop' | 'tablet' | 'mobile';
-
-function resolveViewport(width: number): Exclude<ViewportMode, 'auto'> {
-  if (width < TABLET_MIN) return 'mobile';
-  if (width < DESKTOP_MIN) return 'tablet';
-  return 'desktop';
-}
-
 function applyViewport(mode: ViewportMode): void {
   const root = document.documentElement;
-
-  if (mode === 'auto') {
-    root.dataset.viewport = resolveViewport(window.innerWidth);
-    delete root.dataset.viewportMode;
-    return;
-  }
-
-  root.dataset.viewport = mode;
   root.dataset.viewportMode = mode;
+  root.dataset.viewport = mode === 'auto' ? resolveViewport('auto', window.innerWidth) : mode;
 }
 
 let viewportMode: ViewportMode = 'auto';
