@@ -60,6 +60,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/page-grid/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/radio/index.js"
           }
         },
@@ -123,50 +131,157 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/switch/switch.ts",
+      "path": "packages/components/src/page-grid/page-grid.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A switch for boolean settings, with a label, help text and native form support.",
-          "name": "LmSwitch",
+          "description": "Lays out a page in 12 columns on desktop, 8 on tablet and 4 on mobile.\n\nDirect children span the full width by default. Use `data-span` on a child\nto occupy columns; the span is clamped to the current mode.",
+          "name": "LmPageGrid",
           "cssProperties": [
             {
-              "description": "Track width.",
-              "name": "--lm-switch-width"
+              "description": "Column count override. Defaults to 12/8/4 by mode.",
+              "name": "--lm-page-columns"
             },
             {
-              "description": "Track height.",
-              "name": "--lm-switch-height"
+              "description": "Space between rows and columns.",
+              "name": "--lm-page-grid-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Page sections.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutGap | undefined"
+              },
+              "description": "Space between rows and columns. Defaults to the mode spacing.",
+              "attribute": "gap",
+              "reflects": true
             },
             {
-              "description": "Unchecked track color.",
-              "name": "--lm-switch-off"
+              "kind": "field",
+              "name": "container",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "attribute": "container",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "gap",
+              "type": {
+                "text": "LayoutGap | undefined"
+              },
+              "description": "Space between rows and columns. Defaults to the mode spacing.",
+              "fieldName": "gap"
             },
             {
-              "description": "Checked track color.",
-              "name": "--lm-switch-on"
+              "name": "container",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "fieldName": "container"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-page-grid",
+          "customElement": true,
+          "summary": "Twelve-column page grid driven by the inherited viewport mode."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPageGrid",
+          "declaration": {
+            "name": "LmPageGrid",
+            "module": "packages/components/src/page-grid/page-grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/page-grid/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPageGrid",
+          "declaration": {
+            "name": "LmPageGrid",
+            "module": "./page-grid.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutContainer",
+          "declaration": {
+            "name": "LayoutContainer",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutGap",
+          "declaration": {
+            "name": "LayoutGap",
+            "module": "../layout/shared.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/radio-group/radio-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A group of radio options with a shared name, value and validation.",
+          "name": "LmRadioGroup",
+          "cssProperties": [
+            {
+              "description": "Gap between vertical options.",
+              "name": "--lm-radio-group-gap"
+            },
+            {
+              "description": "Label and help font.",
+              "name": "--lm-radio-group-font-family"
             }
           ],
           "cssParts": [
             {
-              "description": "The control and help text wrapper.",
+              "description": "The fieldset wrapper.",
               "name": "field"
             },
             {
-              "description": "The switch and label row.",
-              "name": "control"
-            },
-            {
-              "description": "The native checkbox with switch semantics.",
-              "name": "input"
-            },
-            {
-              "description": "The visible label.",
+              "description": "The legend.",
               "name": "label"
             },
             {
               "description": "The required indicator.",
               "name": "required"
+            },
+            {
+              "description": "The options wrapper.",
+              "name": "options"
             },
             {
               "description": "The help or error message.",
@@ -175,7 +290,11 @@
           ],
           "slots": [
             {
-              "description": "Label content. Takes precedence over the `label` property.",
+              "description": "`lm-radio` options.",
+              "name": ""
+            },
+            {
+              "description": "Group label. Takes precedence over the `label` property.",
               "name": "label"
             },
             {
@@ -195,12 +314,24 @@
             },
             {
               "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "RadioGroupOrientation"
+              },
+              "description": "Layout direction.",
+              "default": "'vertical'",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "size",
               "privacy": "public",
               "type": {
-                "text": "SwitchSize"
+                "text": "RadioGroupSize"
               },
-              "description": "Control size.",
+              "description": "Control size, forwarded to the options.",
               "default": "'md'",
               "attribute": "size",
               "reflects": true
@@ -224,21 +355,9 @@
               "type": {
                 "text": "string"
               },
-              "description": "Value submitted when checked.",
-              "default": "'on'",
+              "description": "Selected value.",
+              "default": "''",
               "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "checked",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Checked state.",
-              "default": "false",
-              "attribute": "checked",
-              "reflects": true
             },
             {
               "kind": "field",
@@ -247,7 +366,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Visible label.",
+              "description": "Visible group label.",
               "default": "''",
               "attribute": "label"
             },
@@ -258,7 +377,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Help text shown below the control.",
+              "description": "Help text shown below the options.",
               "default": "''",
               "attribute": "help-text"
             },
@@ -269,7 +388,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Error message shown when the field is invalid.",
+              "description": "Error message shown when the group is invalid.",
               "default": "''",
               "attribute": "error-message"
             },
@@ -280,7 +399,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the switch is required.",
+              "description": "Whether a selection is required.",
               "default": "false",
               "attribute": "required",
               "reflects": true
@@ -292,7 +411,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Disables interaction and form submission.",
+              "description": "Disables the group and its options.",
               "default": "false",
               "attribute": "disabled",
               "reflects": true
@@ -322,12 +441,12 @@
             },
             {
               "kind": "field",
-              "name": "defaultChecked",
+              "name": "defaultValue",
               "type": {
-                "text": "boolean"
+                "text": "string"
               },
               "privacy": "private",
-              "default": "false"
+              "default": "''"
             },
             {
               "kind": "field",
@@ -350,6 +469,19 @@
               "name": "generatedId",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "boundRadios",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakSet<LmRadio>()"
             },
             {
               "kind": "field",
@@ -407,6 +539,24 @@
             },
             {
               "kind": "field",
+              "name": "radios",
+              "type": {
+                "text": "LmRadio[]"
+              },
+              "description": "Radio options owned by this group.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "enabledRadios",
+              "type": {
+                "text": "LmRadio[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "helpId",
               "type": {
                 "text": "string"
@@ -425,9 +575,9 @@
             },
             {
               "kind": "field",
-              "name": "input",
+              "name": "labelId",
               "type": {
-                "text": "HTMLInputElement | null"
+                "text": "string"
               },
               "privacy": "private",
               "readonly": true
@@ -435,6 +585,15 @@
             {
               "kind": "field",
               "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "isInvalid",
               "type": {
                 "text": "boolean"
               },
@@ -462,15 +621,6 @@
             {
               "kind": "method",
               "name": "blur",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "click",
               "return": {
                 "type": {
                   "text": "void"
@@ -557,7 +707,25 @@
             },
             {
               "kind": "field",
-              "name": "handleChange",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleRadioSelect",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleRadioDeselect",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
               "privacy": "private",
               "readonly": true
             },
@@ -572,6 +740,34 @@
               "name": "handleHelpSlot",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "selectValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncRadios",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
@@ -596,17 +792,26 @@
           ],
           "events": [
             {
-              "description": "Emitted when the checked state changes. `detail` contains `checked` and `value`.",
+              "description": "Emitted when the selected option changes. `detail.value` contains the value.",
               "name": "lm-change"
             }
           ],
           "attributes": [
             {
+              "name": "orientation",
+              "type": {
+                "text": "RadioGroupOrientation"
+              },
+              "description": "Layout direction.",
+              "default": "'vertical'",
+              "fieldName": "orientation"
+            },
+            {
               "name": "size",
               "type": {
-                "text": "SwitchSize"
+                "text": "RadioGroupSize"
               },
-              "description": "Control size.",
+              "description": "Control size, forwarded to the options.",
               "default": "'md'",
               "fieldName": "size"
             },
@@ -624,25 +829,16 @@
               "type": {
                 "text": "string"
               },
-              "description": "Value submitted when checked.",
-              "default": "'on'",
+              "description": "Selected value.",
+              "default": "''",
               "fieldName": "value"
-            },
-            {
-              "name": "checked",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Checked state.",
-              "default": "false",
-              "fieldName": "checked"
             },
             {
               "name": "label",
               "type": {
                 "text": "string"
               },
-              "description": "Visible label.",
+              "description": "Visible group label.",
               "default": "''",
               "fieldName": "label"
             },
@@ -651,7 +847,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Help text shown below the control.",
+              "description": "Help text shown below the options.",
               "default": "''",
               "fieldName": "helpText"
             },
@@ -660,7 +856,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Error message shown when the field is invalid.",
+              "description": "Error message shown when the group is invalid.",
               "default": "''",
               "fieldName": "errorMessage"
             },
@@ -669,7 +865,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the switch is required.",
+              "description": "Whether a selection is required.",
               "default": "false",
               "fieldName": "required"
             },
@@ -678,7 +874,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Disables interaction and form submission.",
+              "description": "Disables the group and its options.",
               "default": "false",
               "fieldName": "disabled"
             },
@@ -705,41 +901,65 @@
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-switch",
+          "tagName": "lm-radio-group",
           "customElement": true,
-          "summary": "Form-associated switch built on a native checkbox with `role=\"switch\"`."
+          "summary": "Form-associated radio group with roving tabindex and arrow-key navigation."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmSwitch",
+          "name": "LmRadioGroup",
           "declaration": {
-            "name": "LmSwitch",
-            "module": "packages/components/src/switch/switch.ts"
+            "name": "LmRadioGroup",
+            "module": "packages/components/src/radio-group/radio-group.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/switch/index.ts",
+      "path": "packages/components/src/radio-group/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmSwitch",
+          "name": "LmRadioGroup",
           "declaration": {
-            "name": "LmSwitch",
-            "module": "./switch.js"
+            "name": "LmRadioGroup",
+            "module": "./radio-group.js"
           }
         },
         {
           "kind": "js",
-          "name": "SwitchSize",
+          "name": "RadioGroupOrientation",
           "declaration": {
-            "name": "SwitchSize",
-            "module": "./switch.js"
+            "name": "RadioGroupOrientation",
+            "module": "./radio-group.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RadioGroupSize",
+          "declaration": {
+            "name": "RadioGroupSize",
+            "module": "./radio-group.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmRadio",
+          "declaration": {
+            "name": "LmRadio",
+            "module": "../radio/radio.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RadioSize",
+          "declaration": {
+            "name": "RadioSize",
+            "module": "../radio/radio.js"
           }
         }
       ]
@@ -1479,38 +1699,50 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/radio-group/radio-group.ts",
+      "path": "packages/components/src/switch/switch.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A group of radio options with a shared name, value and validation.",
-          "name": "LmRadioGroup",
+          "description": "A switch for boolean settings, with a label, help text and native form support.",
+          "name": "LmSwitch",
           "cssProperties": [
             {
-              "description": "Gap between vertical options.",
-              "name": "--lm-radio-group-gap"
+              "description": "Track width.",
+              "name": "--lm-switch-width"
             },
             {
-              "description": "Label and help font.",
-              "name": "--lm-radio-group-font-family"
+              "description": "Track height.",
+              "name": "--lm-switch-height"
+            },
+            {
+              "description": "Unchecked track color.",
+              "name": "--lm-switch-off"
+            },
+            {
+              "description": "Checked track color.",
+              "name": "--lm-switch-on"
             }
           ],
           "cssParts": [
             {
-              "description": "The fieldset wrapper.",
+              "description": "The control and help text wrapper.",
               "name": "field"
             },
             {
-              "description": "The legend.",
+              "description": "The switch and label row.",
+              "name": "control"
+            },
+            {
+              "description": "The native checkbox with switch semantics.",
+              "name": "input"
+            },
+            {
+              "description": "The visible label.",
               "name": "label"
             },
             {
               "description": "The required indicator.",
               "name": "required"
-            },
-            {
-              "description": "The options wrapper.",
-              "name": "options"
             },
             {
               "description": "The help or error message.",
@@ -1519,11 +1751,7 @@
           ],
           "slots": [
             {
-              "description": "`lm-radio` options.",
-              "name": ""
-            },
-            {
-              "description": "Group label. Takes precedence over the `label` property.",
+              "description": "Label content. Takes precedence over the `label` property.",
               "name": "label"
             },
             {
@@ -1543,24 +1771,12 @@
             },
             {
               "kind": "field",
-              "name": "orientation",
-              "privacy": "public",
-              "type": {
-                "text": "RadioGroupOrientation"
-              },
-              "description": "Layout direction.",
-              "default": "'vertical'",
-              "attribute": "orientation",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "size",
               "privacy": "public",
               "type": {
-                "text": "RadioGroupSize"
+                "text": "SwitchSize"
               },
-              "description": "Control size, forwarded to the options.",
+              "description": "Control size.",
               "default": "'md'",
               "attribute": "size",
               "reflects": true
@@ -1584,9 +1800,21 @@
               "type": {
                 "text": "string"
               },
-              "description": "Selected value.",
-              "default": "''",
+              "description": "Value submitted when checked.",
+              "default": "'on'",
               "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Checked state.",
+              "default": "false",
+              "attribute": "checked",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -1595,7 +1823,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Visible group label.",
+              "description": "Visible label.",
               "default": "''",
               "attribute": "label"
             },
@@ -1606,7 +1834,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Help text shown below the options.",
+              "description": "Help text shown below the control.",
               "default": "''",
               "attribute": "help-text"
             },
@@ -1617,7 +1845,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Error message shown when the group is invalid.",
+              "description": "Error message shown when the field is invalid.",
               "default": "''",
               "attribute": "error-message"
             },
@@ -1628,7 +1856,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether a selection is required.",
+              "description": "Whether the switch is required.",
               "default": "false",
               "attribute": "required",
               "reflects": true
@@ -1640,7 +1868,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Disables the group and its options.",
+              "description": "Disables interaction and form submission.",
               "default": "false",
               "attribute": "disabled",
               "reflects": true
@@ -1670,12 +1898,12 @@
             },
             {
               "kind": "field",
-              "name": "defaultValue",
+              "name": "defaultChecked",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
               "privacy": "private",
-              "default": "''"
+              "default": "false"
             },
             {
               "kind": "field",
@@ -1698,19 +1926,6 @@
               "name": "generatedId",
               "privacy": "private",
               "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "observer",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "boundRadios",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new WeakSet<LmRadio>()"
             },
             {
               "kind": "field",
@@ -1768,24 +1983,6 @@
             },
             {
               "kind": "field",
-              "name": "radios",
-              "type": {
-                "text": "LmRadio[]"
-              },
-              "description": "Radio options owned by this group.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "enabledRadios",
-              "type": {
-                "text": "LmRadio[]"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
               "name": "helpId",
               "type": {
                 "text": "string"
@@ -1804,9 +2001,9 @@
             },
             {
               "kind": "field",
-              "name": "labelId",
+              "name": "input",
               "type": {
-                "text": "string"
+                "text": "HTMLInputElement | null"
               },
               "privacy": "private",
               "readonly": true
@@ -1814,15 +2011,6 @@
             {
               "kind": "field",
               "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "isInvalid",
               "type": {
                 "text": "boolean"
               },
@@ -1850,6 +2038,15 @@
             {
               "kind": "method",
               "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "click",
               "return": {
                 "type": {
                   "text": "void"
@@ -1936,25 +2133,7 @@
             },
             {
               "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleRadioSelect",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleRadioDeselect",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
+              "name": "handleChange",
               "privacy": "private",
               "readonly": true
             },
@@ -1969,34 +2148,6 @@
               "name": "handleHelpSlot",
               "privacy": "private",
               "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "selectValue",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "syncRadios",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
             },
             {
               "kind": "method",
@@ -2021,26 +2172,17 @@
           ],
           "events": [
             {
-              "description": "Emitted when the selected option changes. `detail.value` contains the value.",
+              "description": "Emitted when the checked state changes. `detail` contains `checked` and `value`.",
               "name": "lm-change"
             }
           ],
           "attributes": [
             {
-              "name": "orientation",
-              "type": {
-                "text": "RadioGroupOrientation"
-              },
-              "description": "Layout direction.",
-              "default": "'vertical'",
-              "fieldName": "orientation"
-            },
-            {
               "name": "size",
               "type": {
-                "text": "RadioGroupSize"
+                "text": "SwitchSize"
               },
-              "description": "Control size, forwarded to the options.",
+              "description": "Control size.",
               "default": "'md'",
               "fieldName": "size"
             },
@@ -2058,16 +2200,25 @@
               "type": {
                 "text": "string"
               },
-              "description": "Selected value.",
-              "default": "''",
+              "description": "Value submitted when checked.",
+              "default": "'on'",
               "fieldName": "value"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Checked state.",
+              "default": "false",
+              "fieldName": "checked"
             },
             {
               "name": "label",
               "type": {
                 "text": "string"
               },
-              "description": "Visible group label.",
+              "description": "Visible label.",
               "default": "''",
               "fieldName": "label"
             },
@@ -2076,7 +2227,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Help text shown below the options.",
+              "description": "Help text shown below the control.",
               "default": "''",
               "fieldName": "helpText"
             },
@@ -2085,7 +2236,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Error message shown when the group is invalid.",
+              "description": "Error message shown when the field is invalid.",
               "default": "''",
               "fieldName": "errorMessage"
             },
@@ -2094,7 +2245,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether a selection is required.",
+              "description": "Whether the switch is required.",
               "default": "false",
               "fieldName": "required"
             },
@@ -2103,7 +2254,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Disables the group and its options.",
+              "description": "Disables interaction and form submission.",
               "default": "false",
               "fieldName": "disabled"
             },
@@ -2130,65 +2281,41 @@
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-radio-group",
+          "tagName": "lm-switch",
           "customElement": true,
-          "summary": "Form-associated radio group with roving tabindex and arrow-key navigation."
+          "summary": "Form-associated switch built on a native checkbox with `role=\"switch\"`."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmRadioGroup",
+          "name": "LmSwitch",
           "declaration": {
-            "name": "LmRadioGroup",
-            "module": "packages/components/src/radio-group/radio-group.ts"
+            "name": "LmSwitch",
+            "module": "packages/components/src/switch/switch.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/radio-group/index.ts",
+      "path": "packages/components/src/switch/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmRadioGroup",
+          "name": "LmSwitch",
           "declaration": {
-            "name": "LmRadioGroup",
-            "module": "./radio-group.js"
+            "name": "LmSwitch",
+            "module": "./switch.js"
           }
         },
         {
           "kind": "js",
-          "name": "RadioGroupOrientation",
+          "name": "SwitchSize",
           "declaration": {
-            "name": "RadioGroupOrientation",
-            "module": "./radio-group.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "RadioGroupSize",
-          "declaration": {
-            "name": "RadioGroupSize",
-            "module": "./radio-group.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmRadio",
-          "declaration": {
-            "name": "LmRadio",
-            "module": "../radio/radio.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "RadioSize",
-          "declaration": {
-            "name": "RadioSize",
-            "module": "../radio/radio.js"
+            "name": "SwitchSize",
+            "module": "./switch.js"
           }
         }
       ]
@@ -5366,6 +5493,236 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/icon/icon.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Renders an inline SVG from the icon registry.",
+          "name": "LmIcon",
+          "cssProperties": [
+            {
+              "description": "Icon width and height.",
+              "name": "--lm-icon-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The icon wrapper.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Registered icon name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "IconSize"
+              },
+              "description": "Icon size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name. When omitted, the icon is decorative.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "flip",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Mirrors the icon horizontally for RTL or directional use.",
+              "default": "false",
+              "attribute": "flip",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Registered icon name.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "IconSize"
+              },
+              "description": "Icon size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name. When omitted, the icon is decorative.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "flip",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Mirrors the icon horizontally for RTL or directional use.",
+              "default": "false",
+              "fieldName": "flip"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-icon",
+          "customElement": true,
+          "summary": "Inline icon with an accessible name or decorative semantics."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmIcon",
+          "declaration": {
+            "name": "LmIcon",
+            "module": "packages/components/src/icon/icon.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerIcon",
+          "declaration": {
+            "name": "registerIcon",
+            "module": "packages/components/src/icon/icon.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/icon/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmIcon",
+          "declaration": {
+            "name": "LmIcon",
+            "module": "./icon.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerIcon",
+          "declaration": {
+            "name": "registerIcon",
+            "module": "./icon.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "IconSize",
+          "declaration": {
+            "name": "IconSize",
+            "module": "./icon.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/icon/icons.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "registerIcon",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "svg",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "getIcon",
+          "return": {
+            "type": {
+              "text": "string | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "registerIcon",
+          "declaration": {
+            "name": "registerIcon",
+            "module": "packages/components/src/icon/icons.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getIcon",
+          "declaration": {
+            "name": "getIcon",
+            "module": "packages/components/src/icon/icons.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/button/button.ts",
       "declarations": [
         {
@@ -5831,236 +6188,6 @@
           "declaration": {
             "name": "ButtonVariant",
             "module": "./button.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/icon/icon.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Renders an inline SVG from the icon registry.",
-          "name": "LmIcon",
-          "cssProperties": [
-            {
-              "description": "Icon width and height.",
-              "name": "--lm-icon-size"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The icon wrapper.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Registered icon name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "IconSize"
-              },
-              "description": "Icon size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name. When omitted, the icon is decorative.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "flip",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Mirrors the icon horizontally for RTL or directional use.",
-              "default": "false",
-              "attribute": "flip",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Registered icon name.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "IconSize"
-              },
-              "description": "Icon size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name. When omitted, the icon is decorative.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "flip",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Mirrors the icon horizontally for RTL or directional use.",
-              "default": "false",
-              "fieldName": "flip"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-icon",
-          "customElement": true,
-          "summary": "Inline icon with an accessible name or decorative semantics."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmIcon",
-          "declaration": {
-            "name": "LmIcon",
-            "module": "packages/components/src/icon/icon.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "registerIcon",
-          "declaration": {
-            "name": "registerIcon",
-            "module": "packages/components/src/icon/icon.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/icon/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmIcon",
-          "declaration": {
-            "name": "LmIcon",
-            "module": "./icon.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "registerIcon",
-          "declaration": {
-            "name": "registerIcon",
-            "module": "./icon.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "IconSize",
-          "declaration": {
-            "name": "IconSize",
-            "module": "./icon.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/icon/icons.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "registerIcon",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "svg",
-              "type": {
-                "text": "string"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "getIcon",
-          "return": {
-            "type": {
-              "text": "string | undefined"
-            }
-          },
-          "parameters": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "registerIcon",
-          "declaration": {
-            "name": "registerIcon",
-            "module": "packages/components/src/icon/icons.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "getIcon",
-          "declaration": {
-            "name": "getIcon",
-            "module": "packages/components/src/icon/icons.ts"
           }
         }
       ]
