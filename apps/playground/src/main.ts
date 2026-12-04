@@ -7,6 +7,7 @@ import '@lumbre-ui/components/cluster';
 import '@lumbre-ui/components/grid';
 import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
+import '@lumbre-ui/components/page-grid';
 import '@lumbre-ui/components/radio-group';
 import '@lumbre-ui/components/select';
 import '@lumbre-ui/components/slider';
@@ -275,6 +276,17 @@ app.innerHTML = `
           <div class="demo-item">Fixed 3</div>
         </lm-grid>
       </lm-stack>
+    </section>
+
+    <section class="section">
+      <h2>Page grid</h2>
+      <lm-page-grid gap="md" class="demo-page-grid">
+        <div class="demo-item" data-span="8">Main · 8/12</div>
+        <aside class="demo-item" data-span="4">Aside · 4/12</aside>
+        <div class="demo-item" data-span="4">Card · 4/12</div>
+        <div class="demo-item" data-span="4">Card · 4/12</div>
+        <div class="demo-item" data-span="4">Card · 4/12</div>
+      </lm-page-grid>
     </section>
 
     <section class="section">

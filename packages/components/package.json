@@ -16,6 +16,7 @@
     "./dist/grid/index.js",
     "./dist/icon/index.js",
     "./dist/input/index.js",
+    "./dist/page-grid/index.js",
     "./dist/radio/index.js",
     "./dist/radio-group/index.js",
     "./dist/select/index.js",
@@ -54,6 +55,10 @@
     "./input": {
       "types": "./dist/input/index.d.ts",
       "import": "./dist/input/index.js"
+    },
+    "./page-grid": {
+      "types": "./dist/page-grid/index.d.ts",
+      "import": "./dist/page-grid/index.js"
     },
     "./radio": {
       "types": "./dist/radio/index.d.ts",

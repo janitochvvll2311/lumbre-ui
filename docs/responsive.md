@@ -104,12 +104,13 @@ If mode and container disagree, mode wins for structure and the container still 
 
 ## 7. Layout primitives
 
+- `lm-page-grid`: page-level 12/8/4 column grid. Uses the inherited mode, not container queries.
 - `lm-stack`: vertical flow with a gap.
 - `lm-cluster`: wrapping row.
 - `lm-grid`: automatic columns based on container width.
 - `lm-sidebar`: sidebar plus content, collapses to one column. Post-MVP.
 
-They do not know about viewport modes; they use container queries.
+`lm-stack`, `lm-cluster` and `lm-grid` do not know about viewport modes; they use container queries. `lm-page-grid` is the exception because page structure is a mode decision.
 
 ## 8. Adaptive presentations
 
