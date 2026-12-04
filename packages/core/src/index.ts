@@ -13,16 +13,20 @@ export {
 } from './presentation.js';
 export { visuallyHiddenStyles } from './styles.js';
 export {
+  FormFieldController,
+  formFieldStyles,
+  renderFormField,
+  type FormFieldControllerOptions,
+  type FormFieldHost,
+  type FormFieldRenderOptions,
+} from './form-field.js';
+export {
   FormControlController,
   type FormControlControllerOptions,
   type FormControlHost,
 } from './form-control.js';
 export { LumbreElement } from './lumbre-element.js';
-export {
-  OverlayController,
-  type OverlayControllerOptions,
-  type OverlayHost,
-} from './overlay.js';
+export { OverlayController, type OverlayControllerOptions, type OverlayHost } from './overlay.js';
 export {
   DESKTOP_MIN,
   TABLET_MIN,
