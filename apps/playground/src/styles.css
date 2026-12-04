@@ -61,3 +61,11 @@ body {
   color: var(--lm-color-text-muted);
   font-size: var(--lm-text-sm-size);
 }
+
+.demo-item {
+  padding: var(--lm-space-3);
+  border: 1px solid var(--lm-color-border);
+  border-radius: var(--lm-radius-sm);
+  background: var(--lm-color-surface-raised);
+  font-size: var(--lm-text-sm-size);
+}

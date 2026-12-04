@@ -4,11 +4,16 @@
   "description": "Web components for Lumbre UI.",
   "license": "MIT",
   "type": "module",
-  "files": ["dist", "custom-elements.json"],
+  "files": [
+    "dist",
+    "custom-elements.json"
+  ],
   "sideEffects": [
     "./dist/index.js",
     "./dist/button/index.js",
     "./dist/checkbox/index.js",
+    "./dist/cluster/index.js",
+    "./dist/grid/index.js",
     "./dist/icon/index.js",
     "./dist/input/index.js",
     "./dist/radio/index.js",
@@ -16,6 +21,7 @@
     "./dist/select/index.js",
     "./dist/slider/index.js",
     "./dist/spinner/index.js",
+    "./dist/stack/index.js",
     "./dist/switch/index.js",
     "./dist/textarea/index.js",
     "./dist/*-*.js"
@@ -32,6 +38,14 @@
     "./checkbox": {
       "types": "./dist/checkbox/index.d.ts",
       "import": "./dist/checkbox/index.js"
+    },
+    "./cluster": {
+      "types": "./dist/cluster/index.d.ts",
+      "import": "./dist/cluster/index.js"
+    },
+    "./grid": {
+      "types": "./dist/grid/index.d.ts",
+      "import": "./dist/grid/index.js"
     },
     "./icon": {
       "types": "./dist/icon/index.d.ts",
@@ -60,6 +74,10 @@
     "./spinner": {
       "types": "./dist/spinner/index.d.ts",
       "import": "./dist/spinner/index.js"
+    },
+    "./stack": {
+      "types": "./dist/stack/index.d.ts",
+      "import": "./dist/stack/index.js"
     },
     "./switch": {
       "types": "./dist/switch/index.d.ts",

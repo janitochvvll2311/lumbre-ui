@@ -3,12 +3,15 @@ import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/button';
 import '@lumbre-ui/components/checkbox';
+import '@lumbre-ui/components/cluster';
+import '@lumbre-ui/components/grid';
 import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
 import '@lumbre-ui/components/radio-group';
 import '@lumbre-ui/components/select';
 import '@lumbre-ui/components/slider';
 import '@lumbre-ui/components/spinner';
+import '@lumbre-ui/components/stack';
 import '@lumbre-ui/components/switch';
 import '@lumbre-ui/components/textarea';
 import './styles.css';
@@ -247,6 +250,31 @@ app.innerHTML = `
           error-message="Value out of range."
         ></lm-slider>
       </div>
+    </section>
+
+    <section class="section">
+      <h2>Layout primitives</h2>
+      <lm-stack gap="lg">
+        <lm-cluster gap="sm" justify="between">
+          <strong>Cluster</strong>
+          <lm-cluster gap="xs">
+            <lm-button size="sm">Save</lm-button>
+            <lm-button size="sm" variant="outline">Cancel</lm-button>
+            <lm-button size="sm" variant="ghost">Reset</lm-button>
+          </lm-cluster>
+        </lm-cluster>
+        <lm-grid min="12rem" gap="sm">
+          <div class="demo-item">Auto 1</div>
+          <div class="demo-item">Auto 2</div>
+          <div class="demo-item">Auto 3</div>
+          <div class="demo-item">Auto 4</div>
+        </lm-grid>
+        <lm-grid columns="3" gap="sm">
+          <div class="demo-item">Fixed 1</div>
+          <div class="demo-item">Fixed 2</div>
+          <div class="demo-item">Fixed 3</div>
+        </lm-grid>
+      </lm-stack>
     </section>
 
     <section class="section">
