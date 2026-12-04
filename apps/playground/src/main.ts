@@ -1,3 +1,4 @@
+import { resolveViewport, type ViewportMode } from '@lumbre-ui/core';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/button';
@@ -27,6 +28,7 @@ app.innerHTML = `
       <label>
         Viewport
         <select id="viewport">
+          <option value="auto" selected>Auto</option>
           <option value="desktop">Desktop</option>
           <option value="tablet">Tablet</option>
           <option value="mobile">Mobile</option>
@@ -217,8 +219,25 @@ theme?.addEventListener('change', () => {
   }
 });
 
+function applyViewport(mode: ViewportMode): void {
+  const root = document.documentElement;
+  root.dataset.viewportMode = mode;
+  root.dataset.viewport = mode === 'auto' ? resolveViewport('auto', window.innerWidth) : mode;
+}
+
+let viewportMode: ViewportMode = 'auto';
+
 viewport?.addEventListener('change', () => {
-  const value = viewport.value;
-  document.documentElement.dataset.viewport = value;
-  document.documentElement.dataset.viewportMode = value;
+  viewportMode = viewport.value as ViewportMode;
+  applyViewport(viewportMode);
 });
+
+window.addEventListener(
+  'resize',
+  () => {
+    if (viewportMode === 'auto') applyViewport('auto');
+  },
+  { passive: true },
+);
+
+applyViewport(viewportMode);

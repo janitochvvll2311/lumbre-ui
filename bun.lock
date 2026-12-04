@@ -29,6 +29,7 @@
       "name": "@lumbre-ui/playground",
       "dependencies": {
         "@lumbre-ui/components": "workspace:*",
+        "@lumbre-ui/core": "workspace:*",
         "@lumbre-ui/tokens": "workspace:*",
         "lit": "^3.0.0",
       },
