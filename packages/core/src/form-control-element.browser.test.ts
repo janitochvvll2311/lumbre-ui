@@ -173,10 +173,26 @@ describe('LumbreFormControl in the browser', () => {
 
     expect(control.checkValidity()).toBe(false);
 
+    const internals = (control as unknown as { formControl: { validity: ValidityState } })
+      .formControl;
     form.reset();
     await control.updateComplete;
 
-    expect(control.checkValidity()).toBe(false);
+    expect(internals.validity.valid).toBe(false);
+  });
+
+  it('reapplies the invalid state after a state restore', async () => {
+    const { control } = createControl();
+    control.invalid = true;
+    await control.updateComplete;
+
+    const internals = (control as unknown as { formControl: { validity: ValidityState } })
+      .formControl;
+    control.formStateRestoreCallback('5');
+    await control.updateComplete;
+
+    expect(control.value).toBe('5');
+    expect(internals.validity.valid).toBe(false);
   });
 
   it('refreshes the internals message when errorMessage changes', async () => {
