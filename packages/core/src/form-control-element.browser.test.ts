@@ -183,11 +183,15 @@ describe('LumbreFormControl in the browser', () => {
 
   it('reapplies the invalid state after a state restore', async () => {
     const { control } = createControl();
+    control.value = '5';
     control.invalid = true;
     await control.updateComplete;
 
     const internals = (control as unknown as { formControl: { validity: ValidityState } })
       .formControl;
+    expect(internals.validity.valid).toBe(false);
+
+    // Restoring the same value must not rely on a property change revalidating.
     control.formStateRestoreCallback('5');
     await control.updateComplete;
 
