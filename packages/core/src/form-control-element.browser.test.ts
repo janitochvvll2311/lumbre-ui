@@ -62,6 +62,10 @@ describe('LumbreFormControl in the browser', () => {
     await control.updateComplete;
 
     expect(new FormData(form).get('rating')).toBe('5');
+
+    control.value = '9';
+    await control.updateComplete;
+    expect(new FormData(form).get('rating')).toBe('9');
   });
 
   it('shows the required error after native form validation', async () => {

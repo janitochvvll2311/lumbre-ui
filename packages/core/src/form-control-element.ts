@@ -168,6 +168,7 @@ export abstract class LumbreFormControl extends LumbreElement {
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated?.(changed);
+    if (changed.has('value')) this.syncFormValue();
     if (
       changed.has('invalid') ||
       changed.has('required') ||
