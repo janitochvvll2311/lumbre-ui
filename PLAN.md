@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **Fase 1 completada**. Vertical slice y formularios entregados; queda deuda de calidad/DX de Fase 0 (Firefox/WebKit, SSR, size-limit, sitio de docs, Lucide). Siguiente: Fase 2 — Overlays.
+> Estado: **Fase 1 completada**. Vertical slice y formularios entregados. Deuda de Fase 0 pendiente: Firefox/WebKit, SSR smoke, size-limit, utilidades de test, helper de viewport, sitio de docs, Lucide, catálogos de localize y protección de `main`. La API de extensión de formularios se implementa en la feature «API de extensión para formularios». Siguiente: Fase 2 — Overlays.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -169,7 +169,7 @@ packages/components/src/button/
 - Validación con `setValidity`, mensajes accesibles y `:state(invalid)`.
 - Ciclo completo: `formResetCallback`, `formStateRestoreCallback`, `formDisabledCallback`.
 - Sin inputs ocultos ni hacks de `name`.
-- Componentes de apoyo compartidos: `lm-field`, `lm-label`, `lm-help-text`.
+- La semántica de campo (label, help, error) vive en cada control. La API de extensión compartida es `FormFieldController` + `renderFormField`, con `LumbreFormControl` como base opcional.
 
 ### 6.5 Overlays
 
@@ -384,7 +384,7 @@ Además: `THIRD_PARTY_NOTICES.md` para dependencias reales (Lit, Lucide, `@float
 | `lm-icon` | Casi todo componente necesita iconos | button, input, select, toast, dialog |
 | `lm-spinner` | Estado de carga consistente | button, select, toast |
 | Utilidad `visually-hidden` (CSS, no elemento) | Etiquetas accesibles sin texto visible | field, checkbox, switch |
-| `lm-field` + `lm-label` + `lm-help-text` | Base común de los controles de formulario | input, textarea, select, checkbox, radio, switch, slider |
+| `FormFieldController` + `renderFormField` | Base común de los controles de formulario | input, textarea, select, checkbox, radio, switch, slider |
 | `lm-overlay-surface` (interno) | Superficie, foco y posicionamiento compartidos | tooltip, dropdown, select, dialog, drawer |
 | `lm-button` | Primer componente **público**, no fundacional | — |
 
@@ -405,7 +405,7 @@ lm-icon + lm-spinner
    ↓
 lm-button (vertical slice completo)
    ↓
-lm-field/label/help-text → controles de formulario
+FormFieldController/renderFormField → controles de formulario
    ↓
 OverlayController → tooltip/dialog/dropdown/select
 ```
@@ -557,7 +557,7 @@ Estado: **completada**.
 - [x] `lm-slider` con pasos, rangos, RTL y form participation.
 - [x] Primitivas de apoyo: `lm-stack`, `lm-cluster` y `lm-grid` con container queries.
 - [x] `lm-page-grid` 12/8/4 para estructura de página con `data-viewport`.
-- [ ] `lm-field`, `lm-label` y `lm-help-text`: decisión pendiente (públicas vs internas).
+- [x] `lm-field`, `lm-label` y `lm-help-text`: no se publican como elementos. La extensión se cubre con `FormFieldController`, `renderFormField` y `LumbreFormControl` (feature «API de extensión para formularios»).
 
 ### Fase 2 — Overlays
 
@@ -598,7 +598,7 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 9. `lm-card` — pendiente (Fase 3).
 10. `lm-toast` — pendiente (Fase 2).
 
-`lm-icon`, `lm-spinner`, `lm-field`, `lm-label`, `lm-help-text` y `lm-overlay-surface` son primitivas de apoyo y no cuentan en el total. `lm-stack`, `lm-cluster`, `lm-grid` y `lm-page-grid` también son primitivas de apoyo.
+`lm-icon`, `lm-spinner` y `lm-overlay-surface` son primitivas de apoyo y no cuentan en el total. `lm-stack`, `lm-cluster`, `lm-grid` y `lm-page-grid` también son primitivas de apoyo.
 
 Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layout`; `lm-tabs` se adapta con scroll horizontal; `lm-tooltip` cambia el disparador en táctil.
 
@@ -621,8 +621,8 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 ## 14. Próximos pasos
 
 1. Mantener actualizado el estado en `PLAN.md` y `README.md`.
-2. Decidir el alcance de `lm-field`, `lm-label` y `lm-help-text`.
-3. Cerrar la deuda de Fase 0: Firefox/WebKit, smoke test de SSR, `size-limit`, utilidades de test, sitio de docs, Lucide y protección de `main`.
+2. Implementar la API de extensión de formularios (`FormFieldController`, `renderFormField`, `LumbreFormControl`) y refactorizar los controles existentes.
+3. Cerrar la deuda de Fase 0: Firefox/WebKit, smoke test de SSR, `size-limit`, utilidades de test y fixtures, helper de Playwright de viewport, sitio de docs, Lucide, catálogos de `@lit/localize` y protección de `main`.
 4. Abrir la Fase 2 (Overlays) por `OverlayController`, `lm-dialog` y `lm-tooltip`; después `lm-dropdown`, `lm-drawer` y `lm-toast`.
 
 ## 15. Decisiones de diseño y proceso
