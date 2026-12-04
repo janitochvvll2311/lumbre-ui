@@ -12,7 +12,8 @@ export type LayoutJustify = 'start' | 'center' | 'end' | 'between' | 'around' | 
 /** Whether the primitive is a size container for its descendants. */
 export type LayoutContainer = 'inline-size' | 'none';
 
-const gaps: Record<LayoutGap, string> = {
+/** Spacing scale shared by the layout primitives. */
+export const layoutGaps: Record<LayoutGap, string> = {
   none: '0',
   xs: 'var(--lm-space-1, 0.25rem)',
   sm: 'var(--lm-space-2, 0.5rem)',
@@ -49,8 +50,8 @@ export function gapAlignmentStyles(
   defaultAlign: LayoutAlign,
   includeJustify = true,
 ): CSSResult {
-  const gapRules = (Object.keys(gaps) as LayoutGap[])
-    .map((gap) => `:host([gap='${gap}']) { --${prefix}-gap: ${gaps[gap]}; }`)
+  const gapRules = (Object.keys(layoutGaps) as LayoutGap[])
+    .map((gap) => `:host([gap='${gap}']) { --${prefix}-gap: ${layoutGaps[gap]}; }`)
     .join('\n');
 
   const alignRules = (Object.keys(aligns) as LayoutAlign[])
@@ -68,7 +69,7 @@ export function gapAlignmentStyles(
 
   return unsafeCSS(`
     :host {
-      --${prefix}-gap: ${gaps.md};
+      --${prefix}-gap: ${layoutGaps.md};
       --${prefix}-align: ${aligns[defaultAlign]};
       ${includeJustify ? `--${prefix}-justify: ${justifies.start};` : ''}
     }

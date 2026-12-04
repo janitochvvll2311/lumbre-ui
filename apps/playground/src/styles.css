@@ -69,3 +69,8 @@ body {
   background: var(--lm-color-surface-raised);
   font-size: var(--lm-text-sm-size);
 }
+
+.demo-page-grid {
+  --lm-content-max: 100%;
+  --lm-page-gutter: 0;
+}

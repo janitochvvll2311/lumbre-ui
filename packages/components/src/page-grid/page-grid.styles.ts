@@ -1,19 +1,12 @@
 import { css, unsafeCSS, type CSSResult } from 'lit';
-
-const gaps = {
-  none: '0',
-  xs: 'var(--lm-space-1, 0.25rem)',
-  sm: 'var(--lm-space-2, 0.5rem)',
-  md: 'var(--lm-space-4, 1rem)',
-  lg: 'var(--lm-space-6, 1.5rem)',
-  xl: 'var(--lm-space-8, 2rem)',
-} as const;
+import { layoutGaps } from '../layout/shared.js';
 
 const columns = 12;
+const columnCount = `var(--lm-page-columns, var(--lm-page-columns-default, ${columns}))`;
 
 function gapRules(): CSSResult {
   return unsafeCSS(
-    Object.entries(gaps)
+    Object.entries(layoutGaps)
       .map(([gap, value]) => `:host([gap='${gap}']) { --lm-page-grid-gap: ${value}; }`)
       .join('\n'),
   );
@@ -29,7 +22,7 @@ function spanRules(): CSSResult {
     Array.from({ length: columns }, (_, index) => index + 1)
       .map(
         (span) =>
-          `::slotted([data-span='${span}']) { grid-column: span min(${span}, var(--lm-page-columns, ${columns})); }`,
+          `::slotted([data-span='${span}']) { grid-column: span min(${span}, ${columnCount}); }`,
       )
       .join('\n'),
   );
@@ -39,8 +32,15 @@ export const pageGridStyles = css`
   :host {
     box-sizing: border-box;
     display: grid;
-    grid-template-columns: repeat(var(--lm-page-columns, ${columns}), minmax(0, 1fr));
-    gap: var(--lm-page-grid-gap, var(--lm-space-6, 1.5rem));
+
+    --lm-page-columns-default: ${columns};
+    --lm-page-grid-gap-default: var(--lm-space-6, 1.5rem);
+
+    grid-template-columns: repeat(
+      var(--lm-page-columns, var(--lm-page-columns-default, 12)),
+      minmax(0, 1fr)
+    );
+    gap: var(--lm-page-grid-gap, var(--lm-page-grid-gap-default));
     align-items: stretch;
     inline-size: 100%;
     max-inline-size: var(--lm-content-max, 72rem);
@@ -50,13 +50,13 @@ export const pageGridStyles = css`
   }
 
   :host([data-viewport='tablet']) {
-    --lm-page-columns: 8;
-    --lm-page-grid-gap: var(--lm-space-5, 1.25rem);
+    --lm-page-columns-default: 8;
+    --lm-page-grid-gap-default: var(--lm-space-5, 1.25rem);
   }
 
   :host([data-viewport='mobile']) {
-    --lm-page-columns: 4;
-    --lm-page-grid-gap: var(--lm-space-4, 1rem);
+    --lm-page-columns-default: 4;
+    --lm-page-grid-gap-default: var(--lm-space-4, 1rem);
   }
 
   :host([container='none']) {

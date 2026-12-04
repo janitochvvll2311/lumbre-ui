@@ -280,7 +280,7 @@ app.innerHTML = `
 
     <section class="section">
       <h2>Page grid</h2>
-      <lm-page-grid gap="md">
+      <lm-page-grid gap="md" class="demo-page-grid">
         <div class="demo-item" data-span="8">Main · 8/12</div>
         <aside class="demo-item" data-span="4">Aside · 4/12</aside>
         <div class="demo-item" data-span="4">Card · 4/12</div>
