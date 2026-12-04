@@ -104,6 +104,7 @@ describe('lm-page-grid in the browser', () => {
       wrapper.style.setProperty('--lm-page-columns', '6');
       wrapper.style.setProperty('--lm-page-grid-gap', '10px');
       const grid = document.createElement('lm-page-grid') as LmPageGrid;
+      grid.gap = 'lg';
       wrapper.append(grid);
       document.body.append(wrapper);
       await grid.updateComplete;
