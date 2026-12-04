@@ -128,6 +128,53 @@ static styles = [formFieldStyles, myControlStyles];
 Custom controls that need a different structure can use the controller getters
 directly and skip `renderFormField`.
 
+## LumbreFormControl
+
+`LumbreFormControl` is the optional base class for custom form controls. It
+composes `FormControlController` and `FormFieldController`, implements the form
+callbacks and renders the standard field chrome.
+
+```ts
+import { html, nothing } from 'lit';
+import { LumbreFormControl } from '@lumbre-ui/core';
+
+class LmRating extends LumbreFormControl {
+  constructor() {
+    super();
+    this.label = 'Rating';
+  }
+
+  protected renderControl() {
+    return html`<input
+      id=${this.field.id}
+      type="number"
+      min="1"
+      max="5"
+      .value=${this.value}
+      ?required=${this.required}
+      aria-invalid=${this.field.invalid ? 'true' : nothing}
+      aria-describedby=${this.field.describedBy || nothing}
+      @input=${this.handleInput}
+      @blur=${this.markTouched}
+    />`;
+  }
+
+  private handleInput(event: InputEvent) {
+    this.value = (event.target as HTMLInputElement).value;
+    this.syncFormValue();
+    this.validate();
+  }
+}
+```
+
+The base provides:
+
+- `name`, `value`, `disabled`, `required`, `label`, `help-text`, `error-message` and `invalid`.
+- `formResetCallback`, `formStateRestoreCallback` and `formDisabledCallback`.
+- `checkValidity()`, `reportValidity()` and `setCustomValidity()`.
+- `markTouched()`, `syncFormValue()` and `validate()`.
+- `isFieldInvalid` and `inlineLabel` hooks for control-specific behavior.
+
 ## OverlayController
 
 Minimal open/close state with optional focus restoration.
