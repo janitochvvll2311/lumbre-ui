@@ -139,13 +139,15 @@ export interface FormFieldRenderOptions {
 /**
  * Renders the standard label, control, help/error and live-region structure.
  *
- * The control is responsible for `aria-invalid` and `aria-describedby`:
+ * The control is responsible for `aria-invalid`, `aria-describedby` and the
+ * programmatic `required` state; the asterisk is only the visual cue.
  *
  * ```ts
  * html`<input
  *   id=${this.field.id}
  *   aria-invalid=${this.field.invalid ? 'true' : nothing}
  *   aria-describedby=${this.field.describedBy || nothing}
+ *   ?required=${this.field.required}
  * />`;
  * ```
  */
