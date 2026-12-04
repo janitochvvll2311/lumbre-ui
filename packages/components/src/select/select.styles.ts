@@ -184,8 +184,14 @@ export const selectStyles = css`
   }
 
   .option.selected {
-    color: var(--lm-color-accent, #4666e0);
+    color: var(--lm-color-text, #16181d);
     font-weight: var(--lm-weight-medium, 500);
+  }
+
+  .option.selected::after {
+    content: '✓';
+    margin-inline-start: auto;
+    color: var(--lm-color-accent, #4666e0);
   }
 
   .option.disabled {

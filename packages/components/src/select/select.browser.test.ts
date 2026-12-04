@@ -43,12 +43,23 @@ describe('lm-select in the browser', () => {
       expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
     }
 
+    document.documentElement.dataset.lmTheme = 'light';
     select.click();
     await select.updateComplete;
 
     const openResults = await axe.run(document.body);
     expect(openResults.violations, JSON.stringify(openResults.violations, null, 2)).toEqual([]);
 
+    select.click();
+    await select.updateComplete;
+    select.presentation = 'sheet';
+    select.click();
+    await select.updateComplete;
+
+    const sheetResults = await axe.run(document.body);
+    expect(sheetResults.violations, JSON.stringify(sheetResults.violations, null, 2)).toEqual([]);
+
+    select.click();
     select.presentation = 'popover';
     select.setCustomValidity('Select a plan to continue.');
     await select.updateComplete;
@@ -56,6 +67,91 @@ describe('lm-select in the browser', () => {
     const invalidResults = await axe.run(document.body);
     expect(invalidResults.violations, JSON.stringify(invalidResults.violations, null, 2)).toEqual(
       [],
+    );
+  });
+
+  it('names the sheet dialog when only aria-label is set', async () => {
+    document.documentElement.dataset.viewport = 'mobile';
+    const select = createSelect();
+    select.label = '';
+    select.ariaLabel = 'Plan';
+    await select.updateComplete;
+
+    select.click();
+    await select.updateComplete;
+
+    const sheet = select.shadowRoot?.querySelector('.sheet');
+    expect(sheet?.getAttribute('aria-label')).toBe('Plan');
+
+    const results = await axe.run(document.body);
+    expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+  });
+
+  it('reconciles modal state when open or presentation changes directly', async () => {
+    const select = createSelect();
+    select.presentation = 'sheet';
+    select.open = true;
+    await select.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(document.body.style.overflow).toBe('hidden');
+    expect(select.shadowRoot?.activeElement?.classList.contains('listbox')).toBe(true);
+
+    select.presentation = 'popover';
+    await select.updateComplete;
+
+    expect(document.body.style.overflow).toBe('');
+
+    select.open = false;
+    await select.updateComplete;
+    expect(document.body.style.overflow).toBe('');
+  });
+
+  it('cycles repeated typeahead characters', async () => {
+    const select = document.createElement('lm-select') as LmSelect;
+    select.label = 'Plan';
+    select.innerHTML = `
+      <option value="free">Free</option>
+      <option value="figma">Figma</option>
+      <option value="pro">Pro</option>
+    `;
+    document.body.append(select);
+    await select.updateComplete;
+
+    select.value = 'free';
+    await select.updateComplete;
+
+    select.focus();
+    await userEvent.keyboard('ff{Enter}');
+    await select.updateComplete;
+
+    expect(select.value).toBe('free');
+  });
+
+  it('scrolls the active option into view', async () => {
+    const select = document.createElement('lm-select') as LmSelect;
+    select.label = 'Plan';
+    select.innerHTML = Array.from(
+      { length: 100 },
+      (_, index) => `<option value="${index}">Option ${index}</option>`,
+    ).join('');
+    document.body.append(select);
+    select.presentation = 'popover';
+    await select.updateComplete;
+
+    select.click();
+    await select.updateComplete;
+
+    await userEvent.keyboard('{End}');
+    await select.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    const container = select.shadowRoot?.querySelector('.popover') as HTMLElement;
+    const active = select.shadowRoot?.querySelector('.option.active') as HTMLElement;
+
+    expect(active).not.toBeNull();
+    expect(active.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      container.getBoundingClientRect().bottom + 1,
     );
   });
 

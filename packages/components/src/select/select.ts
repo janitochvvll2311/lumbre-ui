@@ -110,6 +110,7 @@ export class LmSelect extends LumbreElement {
   private typeahead = '';
   private typeaheadTimer: number | undefined;
   private scrollLock: string | null = null;
+  private modalActive = false;
 
   constructor() {
     super();
@@ -139,6 +140,7 @@ export class LmSelect extends LumbreElement {
   override disconnectedCallback(): void {
     document.removeEventListener('click', this.handleDocumentClick);
     this.open = false;
+    this.modalActive = false;
     this.unlockScroll();
     super.disconnectedCallback();
   }
@@ -269,6 +271,19 @@ export class LmSelect extends LumbreElement {
   protected override updated(changed: PropertyValues<this>): void {
     this.dataset.presentation = this.resolvedPresentation;
 
+    const modal = this.open && this.resolvedPresentation === 'sheet';
+    if (modal !== this.modalActive) {
+      this.modalActive = modal;
+
+      if (modal) {
+        this.lockScroll();
+        void this.updateComplete.then(() => this.focusListbox());
+      } else {
+        this.unlockScroll();
+        if (this.open) this.focus();
+      }
+    }
+
     if (changed.has('value') || changed.has('name') || changed.has('disabled')) {
       this.syncFormValue();
     }
@@ -276,7 +291,10 @@ export class LmSelect extends LumbreElement {
     if (changed.has('value')) {
       this.normalizeValue();
       const selected = this.options.findIndex((option) => option.value === this.value);
-      if (this.open) this.activeIndex = selected >= 0 ? selected : this.firstEnabledIndex();
+      if (this.open) {
+        this.activeIndex = selected >= 0 ? selected : this.firstEnabledIndex();
+        this.scrollActiveIntoView();
+      }
     }
 
     const needsValidation = ['value', 'required', 'invalid', 'errorMessage'].some((property) =>
@@ -335,6 +353,7 @@ export class LmSelect extends LumbreElement {
           this.moveActive(event.key === 'ArrowDown' ? 1 : -1);
         }
         this.requestUpdate();
+        this.scrollActiveIntoView();
         break;
       }
       case 'Enter':
@@ -462,7 +481,8 @@ export class LmSelect extends LumbreElement {
 
   private handleTypeahead(character: string): void {
     window.clearTimeout(this.typeaheadTimer);
-    this.typeahead += character.toLowerCase();
+    const value = character.toLowerCase();
+    this.typeahead = this.typeahead.endsWith(value) ? value : this.typeahead + value;
     this.typeaheadTimer = window.setTimeout(() => {
       this.typeahead = '';
     }, 500);
@@ -478,6 +498,7 @@ export class LmSelect extends LumbreElement {
       if (option && !option.disabled && option.label.toLowerCase().startsWith(this.typeahead)) {
         this.activeIndex = index;
         this.requestUpdate();
+        this.scrollActiveIntoView();
         return;
       }
     }
@@ -485,6 +506,16 @@ export class LmSelect extends LumbreElement {
 
   private focusListbox(): void {
     this.renderRoot.querySelector<HTMLElement>('.listbox')?.focus({ preventScroll: true });
+  }
+
+  private scrollActiveIntoView(): void {
+    if (this.activeIndex < 0) return;
+
+    void this.updateComplete.then(() => {
+      this.renderRoot
+        .querySelector(`#${this.optionId(this.activeIndex)}`)
+        ?.scrollIntoView({ block: 'nearest' });
+    });
   }
 
   private lockScroll(): void {
@@ -512,18 +543,9 @@ export class LmSelect extends LumbreElement {
 
     this.open = true;
     this.activeIndex = preferred;
-    const presentation = this.resolvedPresentation;
-
-    if (presentation === 'sheet') {
-      this.lockScroll();
-    }
-
-    this.emit('lm-open', { presentation });
+    this.emit('lm-open', { presentation: this.resolvedPresentation });
     this.requestUpdate();
-
-    if (presentation === 'sheet') {
-      void this.updateComplete.then(() => this.focusListbox());
-    }
+    this.scrollActiveIntoView();
   }
 
   private close(focusTrigger = false): void {
@@ -617,7 +639,8 @@ export class LmSelect extends LumbreElement {
         id=${this.listboxId}
         role="listbox"
         tabindex="-1"
-        aria-labelledby=${this.labelId}
+        aria-label=${this.ariaLabel || nothing}
+        aria-labelledby=${this.ariaLabel ? nothing : this.labelId}
         aria-activedescendant=${this.activeIndex >= 0 ? this.optionId(this.activeIndex) : nothing}
         @keydown=${this.handleTriggerKeydown}
       >
@@ -704,7 +727,8 @@ export class LmSelect extends LumbreElement {
                     class="sheet"
                     role="dialog"
                     aria-modal="true"
-                    aria-labelledby=${this.labelId}
+                    aria-label=${this.ariaLabel || nothing}
+                    aria-labelledby=${this.ariaLabel ? nothing : this.labelId}
                   >
                     ${this.renderListbox()}
                   </div>
