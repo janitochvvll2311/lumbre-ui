@@ -290,7 +290,7 @@ export class LmSlider extends LumbreElement {
   private normalizeValue(): void {
     const min = this.numeric(this.min, 0);
     const max = this.numeric(this.max, 100);
-    const parsed = Number(this.value);
+    const parsed = this.numeric(this.value, 50);
     const rawStep = this.step as string | null | undefined;
     const stepAny = rawStep === 'any';
     const parsedStep = Number(rawStep);

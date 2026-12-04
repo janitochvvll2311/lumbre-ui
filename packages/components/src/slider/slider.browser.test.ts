@@ -173,6 +173,12 @@ describe('lm-slider in the browser', () => {
     await slider.updateComplete;
 
     expect(slider.value).toBe('4');
+
+    slider.value = '';
+    await slider.updateComplete;
+
+    expect(slider.value).toBe('50');
+    expect(slider.shadowRoot?.querySelector<HTMLInputElement>('input')?.value).toBe('50');
   });
 
   it('does not emit Lit change-in-update warnings when normalizing', async () => {
