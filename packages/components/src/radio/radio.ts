@@ -103,22 +103,24 @@ export class LmRadio extends LumbreElement {
     this.requestUpdate();
   }
 
-  private readonly handleClick = (event: MouseEvent): void => {
-    if (this.isDisabled) return;
+  private readonly handleClick = (): void => {
+    if (this.isDisabled || !this.checked) return;
 
-    event.preventDefault();
-    const input = this.input;
-    if (!input) return;
+    this.checked = false;
+    this.emit('lm-radio-deselect', { value: this.value });
 
-    if (this.checked) {
-      this.checked = false;
-      input.checked = false;
-      this.emit('lm-radio-deselect', { value: this.value });
-      return;
-    }
+    // The browser restores native checkedness after the click default action.
+    queueMicrotask(() => {
+      const input = this.input;
+      if (input && !this.checked) input.checked = false;
+    });
+  };
+
+  private readonly handleChange = (event: Event): void => {
+    const input = event.target as HTMLInputElement;
+    if (!input.checked) return;
 
     this.checked = true;
-    input.checked = true;
     this.emit('lm-radio-select', { value: this.value });
   };
 
@@ -138,6 +140,7 @@ export class LmRadio extends LumbreElement {
             aria-label=${this.ariaLabel || nothing}
             ?disabled=${this.isDisabled}
             @click=${this.handleClick}
+            @change=${this.handleChange}
           />
         </span>
         <span part="label" class="label"><slot>${this.label}</slot></span>

@@ -128,12 +128,16 @@ describe('lm-radio-group in the browser', () => {
 
     expect(group.value).toBe('');
     expect(selected.checked).toBe(false);
+    expect(selected.shadowRoot?.querySelector<HTMLInputElement>('input')?.checked).toBe(false);
 
     await userEvent.click(radio(group, 'pro'));
     await group.updateComplete;
 
     expect(group.value).toBe('pro');
     expect(radio(group, 'pro').checked).toBe(true);
+    expect(radio(group, 'pro').shadowRoot?.querySelector<HTMLInputElement>('input')?.checked).toBe(
+      true,
+    );
   });
 
   it('keeps working after deselecting and reselecting', async () => {
@@ -142,19 +146,23 @@ describe('lm-radio-group in the browser', () => {
     await group.updateComplete;
 
     const free = radio(group, 'free');
+    const freeInput = free.shadowRoot?.querySelector('input') as HTMLInputElement;
 
     await userEvent.click(free);
     await group.updateComplete;
     expect(group.value).toBe('');
+    expect(freeInput.checked).toBe(false);
 
     await userEvent.click(free);
     await group.updateComplete;
     expect(group.value).toBe('free');
     expect(free.checked).toBe(true);
+    expect(freeInput.checked).toBe(true);
 
     await userEvent.click(free);
     await group.updateComplete;
     expect(group.value).toBe('');
+    expect(freeInput.checked).toBe(false);
 
     group.focus();
     await userEvent.keyboard('{ArrowDown}');
