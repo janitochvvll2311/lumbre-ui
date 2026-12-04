@@ -24,6 +24,7 @@ function createSelect(options?: { placeholder?: string; value?: string }): LmSel
 
 afterEach(() => {
   document.body.replaceChildren();
+  document.body.style.overflow = '';
   document.documentElement.removeAttribute('data-lm-theme');
   delete document.documentElement.dataset.viewport;
 });
@@ -155,6 +156,109 @@ describe('lm-select in the browser', () => {
     expect(select.shadowRoot?.querySelector('.sheet')).not.toBeNull();
     expect(select.shadowRoot?.querySelector('.backdrop')).not.toBeNull();
     expect(select.shadowRoot?.querySelector('.popover')).toBeNull();
+  });
+
+  it('supports typeahead navigation', async () => {
+    const select = createSelect({ value: 'free' });
+    await select.updateComplete;
+
+    select.focus();
+    await userEvent.keyboard('p');
+    await select.updateComplete;
+
+    expect(select.open).toBe(true);
+
+    await userEvent.keyboard('{Enter}');
+    await select.updateComplete;
+
+    expect(select.value).toBe('pro');
+  });
+
+  it('initializes when options are added after connection', async () => {
+    const select = document.createElement('lm-select') as LmSelect;
+    select.label = 'Plan';
+    document.body.append(select);
+    await select.updateComplete;
+
+    select.innerHTML = '<option value="free">Free</option><option value="pro">Pro</option>';
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await select.updateComplete;
+
+    expect(select.value).toBe('free');
+  });
+
+  it('keeps the initial default across reconnects', async () => {
+    const select = createSelect();
+    await select.updateComplete;
+
+    select.value = 'pro';
+    await select.updateComplete;
+
+    select.remove();
+    document.body.append(select);
+    await select.updateComplete;
+
+    select.formResetCallback();
+    await select.updateComplete;
+
+    expect(select.value).toBe('free');
+  });
+
+  it('ignores clicks on disabled options and keeps keyboard control', async () => {
+    const select = createSelect();
+    await select.updateComplete;
+
+    select.click();
+    await select.updateComplete;
+
+    const disabled = select.shadowRoot?.querySelectorAll('[role="option"]')[2] as HTMLElement;
+    disabled.click();
+    await select.updateComplete;
+
+    expect(select.open).toBe(true);
+    expect(select.value).toBe('free');
+    expect(select.matches(':focus-within')).toBe(true);
+
+    await userEvent.keyboard('{Escape}');
+    await select.updateComplete;
+
+    expect(select.open).toBe(false);
+  });
+
+  it('locks scroll, traps focus and restores it in sheet mode', async () => {
+    document.documentElement.dataset.viewport = 'mobile';
+    const select = createSelect({ value: 'free' });
+    await select.updateComplete;
+
+    select.click();
+    await select.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    const listbox = select.shadowRoot?.querySelector('.listbox');
+    const backdrop = select.shadowRoot?.querySelector('.backdrop') as HTMLElement;
+
+    expect(document.body.style.overflow).toBe('hidden');
+    expect(select.shadowRoot?.activeElement).toBe(listbox);
+
+    await userEvent.keyboard('{Tab}');
+    expect(select.shadowRoot?.activeElement).toBe(listbox);
+
+    backdrop.click();
+    await select.updateComplete;
+
+    expect(select.open).toBe(false);
+    expect(document.body.style.overflow).toBe('');
+    expect(select.shadowRoot?.activeElement?.classList.contains('trigger')).toBe(true);
+  });
+
+  it('clears values that do not match an option', async () => {
+    const select = createSelect();
+    await select.updateComplete;
+
+    select.value = 'missing';
+    await select.updateComplete;
+
+    expect(select.value).toBe('');
   });
 
   it('validates without revealing the error', async () => {

@@ -135,14 +135,16 @@ If no `value` is set and there is no placeholder, the first enabled option is se
 
 `<lm-select>` is form-associated. It submits `name=value` only when a value is selected, and implements `formResetCallback`, `formStateRestoreCallback` and `formDisabledCallback`.
 
-Validation covers `required` and custom errors. Invalid controls set `aria-invalid="true"` and expose the message with `aria-describedby`. Errors are announced through a persistent polite status region.
+Values that do not match any option are cleared rather than submitted silently. Validation covers `required` and custom errors. Invalid controls set `aria-invalid="true"` and expose the message with `aria-describedby`. Errors are announced through a persistent polite status region.
 
 ## Keyboard and accessibility
 
 - Enter, Space or Arrow Down opens the listbox; Escape closes it and returns focus to the trigger.
 - Arrow keys move the active option; Home and End jump to the edges; disabled options are skipped.
+- Printable characters run typeahead over the option labels.
 - The trigger uses `role="combobox"` with `aria-expanded`, `aria-controls` and `aria-activedescendant`.
 - `presentation="auto"` uses a sheet on mobile and a popover otherwise.
+- The sheet is a modal dialog: it traps focus, locks document scroll, closes with Escape or the backdrop and restores focus to the trigger.
 - `prefers-reduced-motion`, `forced-colors` and RTL are supported.
 
 ## Contract

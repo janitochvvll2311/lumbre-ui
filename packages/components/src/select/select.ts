@@ -15,6 +15,7 @@ interface SelectOption {
   value: string;
   label: string;
   disabled: boolean;
+  selected: boolean;
 }
 
 /**
@@ -106,6 +107,9 @@ export class LmSelect extends LumbreElement {
   private lastValidationMessage = '';
   private suppressInvalidEvent = false;
   private activeIndex = -1;
+  private typeahead = '';
+  private typeaheadTimer: number | undefined;
+  private scrollLock: string | null = null;
 
   constructor() {
     super();
@@ -128,13 +132,14 @@ export class LmSelect extends LumbreElement {
   override connectedCallback(): void {
     super.connectedCallback();
     document.addEventListener('click', this.handleDocumentClick);
-    this.defaultValue = this.getAttribute('value') ?? this.value;
     this.initializeValue();
     this.syncFormValue();
   }
 
   override disconnectedCallback(): void {
     document.removeEventListener('click', this.handleDocumentClick);
+    this.open = false;
+    this.unlockScroll();
     super.disconnectedCallback();
   }
 
@@ -183,6 +188,7 @@ export class LmSelect extends LumbreElement {
       value: option.value,
       label: option.label || option.textContent?.trim() || option.value,
       disabled: option.disabled,
+      selected: option.defaultSelected,
     }));
   }
 
@@ -268,6 +274,7 @@ export class LmSelect extends LumbreElement {
     }
 
     if (changed.has('value')) {
+      this.normalizeValue();
       const selected = this.options.findIndex((option) => option.value === this.value);
       if (this.open) this.activeIndex = selected >= 0 ? selected : this.firstEnabledIndex();
     }
@@ -293,6 +300,7 @@ export class LmSelect extends LumbreElement {
 
   private readonly handleSlotChange = (): void => {
     this.initializeValue();
+    this.normalizeValue();
     this.requestUpdate();
   };
 
@@ -345,14 +353,34 @@ export class LmSelect extends LumbreElement {
         }
         break;
       case 'Tab':
-        this.close();
+        if (this.open && this.resolvedPresentation === 'sheet') {
+          event.preventDefault();
+          this.focusListbox();
+        } else {
+          this.close();
+        }
         break;
       default:
+        if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+          event.preventDefault();
+          this.handleTypeahead(event.key);
+        }
         break;
     }
   };
 
   private readonly handleOptionClick = (index: number): void => {
+    const option = this.options[index];
+
+    if (!option || option.disabled) {
+      if (this.resolvedPresentation === 'sheet') {
+        this.focusListbox();
+      } else {
+        this.focus();
+      }
+      return;
+    }
+
     this.choose(index);
   };
 
@@ -396,18 +424,79 @@ export class LmSelect extends LumbreElement {
 
   private initializeValue(): void {
     if (this.valueInitialised) return;
-    this.valueInitialised = true;
 
-    if (!this.hasAttribute('value') && !this.value) {
-      const options = this.options;
-      const selected = options.find((option) => option.value === this.value);
-      const first = options.find((option) => !option.disabled);
-      this.value = selected?.value ?? (this.placeholder ? '' : (first?.value ?? ''));
+    const attribute = this.getAttribute('value');
+    if (attribute !== null) {
+      this.defaultValue = attribute;
+      this.valueInitialised = true;
+      return;
     }
 
-    this.defaultValue = this.getAttribute('value') ?? this.value;
+    if (this.value) {
+      this.defaultValue = this.value;
+      this.valueInitialised = true;
+      return;
+    }
+
+    const options = this.options;
+    if (options.length === 0) return;
+
+    const selected = options.find((option) => option.selected && !option.disabled);
+    const first = options.find((option) => !option.disabled);
+    this.value = selected?.value ?? (this.placeholder ? '' : (first?.value ?? ''));
+    this.defaultValue = this.value;
+    this.valueInitialised = true;
     this.syncFormValue();
     this.validate();
+  }
+
+  private normalizeValue(): void {
+    if (!this.value || this.options.length === 0) return;
+    if (this.options.some((option) => option.value === this.value)) return;
+
+    this.value = '';
+    this.syncFormValue();
+    this.validate();
+    this.requestUpdate();
+  }
+
+  private handleTypeahead(character: string): void {
+    window.clearTimeout(this.typeaheadTimer);
+    this.typeahead += character.toLowerCase();
+    this.typeaheadTimer = window.setTimeout(() => {
+      this.typeahead = '';
+    }, 500);
+
+    if (!this.open) this.openMenu();
+
+    const options = this.options;
+    const start = this.activeIndex >= 0 ? this.activeIndex + 1 : 0;
+
+    for (let step = 0; step < options.length; step += 1) {
+      const index = (start + step) % options.length;
+      const option = options[index];
+      if (option && !option.disabled && option.label.toLowerCase().startsWith(this.typeahead)) {
+        this.activeIndex = index;
+        this.requestUpdate();
+        return;
+      }
+    }
+  }
+
+  private focusListbox(): void {
+    this.renderRoot.querySelector<HTMLElement>('.listbox')?.focus({ preventScroll: true });
+  }
+
+  private lockScroll(): void {
+    if (this.scrollLock !== null) return;
+    this.scrollLock = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+  }
+
+  private unlockScroll(): void {
+    if (this.scrollLock === null) return;
+    document.body.style.overflow = this.scrollLock;
+    this.scrollLock = null;
   }
 
   private openMenu(direction: 'first' | 'last' = 'first'): void {
@@ -423,14 +512,25 @@ export class LmSelect extends LumbreElement {
 
     this.open = true;
     this.activeIndex = preferred;
-    this.emit('lm-open', { presentation: this.resolvedPresentation });
+    const presentation = this.resolvedPresentation;
+
+    if (presentation === 'sheet') {
+      this.lockScroll();
+    }
+
+    this.emit('lm-open', { presentation });
     this.requestUpdate();
+
+    if (presentation === 'sheet') {
+      void this.updateComplete.then(() => this.focusListbox());
+    }
   }
 
   private close(focusTrigger = false): void {
     if (!this.open) return;
 
     this.open = false;
+    this.unlockScroll();
     this.emit('lm-close', { presentation: this.resolvedPresentation });
     this.requestUpdate();
 
@@ -516,7 +616,10 @@ export class LmSelect extends LumbreElement {
         class="listbox"
         id=${this.listboxId}
         role="listbox"
+        tabindex="-1"
         aria-labelledby=${this.labelId}
+        aria-activedescendant=${this.activeIndex >= 0 ? this.optionId(this.activeIndex) : nothing}
+        @keydown=${this.handleTriggerKeydown}
       >
         ${this.options.map(
           (option, index) => html`
@@ -593,10 +696,18 @@ export class LmSelect extends LumbreElement {
                   <div
                     part="backdrop"
                     class="backdrop"
-                    @click=${() => this.close()}
+                    @click=${() => this.close(true)}
                     @keydown=${this.handleBackdropKeydown}
                   ></div>
-                  <div part="sheet" class="sheet">${this.renderListbox()}</div>
+                  <div
+                    part="sheet"
+                    class="sheet"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby=${this.labelId}
+                  >
+                    ${this.renderListbox()}
+                  </div>
                 `
               : html`<div part="popover" class="popover">${this.renderListbox()}</div>`
             : nothing
