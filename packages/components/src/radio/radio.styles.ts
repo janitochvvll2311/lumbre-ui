@@ -69,8 +69,8 @@ export const radioStyles = css`
   }
 
   .dot {
-    width: 50%;
-    height: 50%;
+    width: calc(var(--lm-radio-size) * 0.5);
+    height: calc(var(--lm-radio-size) * 0.5);
     border-radius: 50%;
     background: var(--lm-radio-accent);
     opacity: 0;
