@@ -52,6 +52,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/switch/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/textarea/index.js"
           }
         }
@@ -703,60 +711,64 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/button/button.ts",
+      "path": "packages/components/src/switch/switch.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A button for actions, navigation and form submission.",
-          "name": "LmButton",
+          "description": "A switch for boolean settings, with a label, help text and native form support.",
+          "name": "LmSwitch",
           "cssProperties": [
             {
-              "description": "Background color.",
-              "name": "--lm-button-bg"
+              "description": "Track width.",
+              "name": "--lm-switch-width"
             },
             {
-              "description": "Foreground color.",
-              "name": "--lm-button-fg"
+              "description": "Track height.",
+              "name": "--lm-switch-height"
             },
             {
-              "description": "Border color.",
-              "name": "--lm-button-border"
+              "description": "Unchecked track color.",
+              "name": "--lm-switch-off"
+            },
+            {
+              "description": "Checked track color.",
+              "name": "--lm-switch-on"
             }
           ],
           "cssParts": [
             {
-              "description": "The native button element.",
-              "name": "base"
+              "description": "The control and help text wrapper.",
+              "name": "field"
             },
             {
-              "description": "The wrapper around the default slot.",
+              "description": "The switch and label row.",
+              "name": "control"
+            },
+            {
+              "description": "The native checkbox with switch semantics.",
+              "name": "input"
+            },
+            {
+              "description": "The visible label.",
               "name": "label"
             },
             {
-              "description": "The loading indicator.",
-              "name": "spinner"
+              "description": "The required indicator.",
+              "name": "required"
             },
             {
-              "description": "The start icon slot.",
-              "name": "icon-start"
-            },
-            {
-              "description": "The end icon slot.",
-              "name": "icon-end"
+              "description": "The help or error message.",
+              "name": "help-text"
             }
           ],
           "slots": [
             {
-              "description": "The button label.",
-              "name": ""
+              "description": "Label content. Takes precedence over the `label` property.",
+              "name": "label"
             },
             {
-              "description": "Optional icon before the label.",
-              "name": "icon-start"
-            },
-            {
-              "description": "Optional icon after the label.",
-              "name": "icon-end"
+              "description": "Help content. Takes precedence over the `help-text` property.",
+              "name": "help-text"
             }
           ],
           "members": [
@@ -771,38 +783,94 @@
             },
             {
               "kind": "field",
-              "name": "variant",
-              "privacy": "public",
-              "type": {
-                "text": "ButtonVariant"
-              },
-              "description": "Visual structure of the button.",
-              "default": "'solid'",
-              "attribute": "variant",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "ButtonTone"
-              },
-              "description": "Semantic intent of the button.",
-              "default": "'primary'",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "size",
               "privacy": "public",
               "type": {
-                "text": "ButtonSize"
+                "text": "SwitchSize"
               },
               "description": "Control size.",
               "default": "'md'",
               "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value submitted when checked.",
+              "default": "'on'",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Checked state.",
+              "default": "false",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "helpText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "attribute": "help-text"
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the field is invalid.",
+              "default": "''",
+              "attribute": "error-message"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the switch is required.",
+              "default": "false",
+              "attribute": "required",
               "reflects": true
             },
             {
@@ -819,48 +887,15 @@
             },
             {
               "kind": "field",
-              "name": "loading",
+              "name": "invalid",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner and blocks interaction.",
+              "description": "Forces the invalid state and message.",
               "default": "false",
-              "attribute": "loading",
+              "attribute": "invalid",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "type",
-              "privacy": "public",
-              "type": {
-                "text": "ButtonType"
-              },
-              "description": "Native form behavior.",
-              "default": "'button'",
-              "attribute": "type"
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name used when submitting.",
-              "default": "''",
-              "attribute": "name"
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value used when submitting.",
-              "default": "''",
-              "attribute": "value"
             },
             {
               "kind": "field",
@@ -869,22 +904,13 @@
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name for icon-only buttons.",
+              "description": "Accessible name when no visible label is rendered.",
               "default": "''",
               "attribute": "aria-label"
             },
             {
               "kind": "field",
-              "name": "internals",
-              "type": {
-                "text": "ElementInternals | undefined"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "formDisabled",
+              "name": "defaultChecked",
               "type": {
                 "text": "boolean"
               },
@@ -893,12 +919,106 @@
             },
             {
               "kind": "field",
-              "name": "submitter",
+              "name": "initialised",
               "type": {
-                "text": "HTMLButtonElement | null"
+                "text": "boolean"
               },
               "privacy": "private",
-              "default": "null"
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "formControl",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new FormControlController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "generatedId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "touched",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasHelpSlot",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "lastValidationMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "suppressInvalidEvent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated form, when available.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current validity message.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "helpId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "errorId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -906,33 +1026,8 @@
               "type": {
                 "text": "boolean"
               },
+              "privacy": "private",
               "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "formAssociatedCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formDisabledCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "disabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
             },
             {
               "kind": "method",
@@ -954,6 +1049,15 @@
             },
             {
               "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "click",
               "return": {
                 "type": {
@@ -962,32 +1066,104 @@
               }
             },
             {
-              "kind": "field",
-              "name": "button",
-              "type": {
-                "text": "HTMLButtonElement | null"
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
               },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleChange",
               "privacy": "private",
               "readonly": true
             },
             {
               "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
+              "name": "handleInvalid",
               "privacy": "private",
               "readonly": true
             },
             {
               "kind": "field",
-              "name": "handleClick",
+              "name": "handleHelpSlot",
               "privacy": "private",
               "readonly": true
             },
             {
               "kind": "method",
-              "name": "submit",
+              "name": "syncFormValue",
               "privacy": "private",
               "return": {
                 "type": {
@@ -997,17 +1173,7 @@
             },
             {
               "kind": "method",
-              "name": "syncSubmitter",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "removeSubmitter",
+              "name": "validate",
               "privacy": "private",
               "return": {
                 "type": {
@@ -1018,37 +1184,82 @@
           ],
           "events": [
             {
-              "description": "Native click event. It bubbles and is composed.",
-              "name": "click"
+              "description": "Emitted when the checked state changes. `detail` contains `checked` and `value`.",
+              "name": "lm-change"
             }
           ],
           "attributes": [
             {
-              "name": "variant",
-              "type": {
-                "text": "ButtonVariant"
-              },
-              "description": "Visual structure of the button.",
-              "default": "'solid'",
-              "fieldName": "variant"
-            },
-            {
-              "name": "tone",
-              "type": {
-                "text": "ButtonTone"
-              },
-              "description": "Semantic intent of the button.",
-              "default": "'primary'",
-              "fieldName": "tone"
-            },
-            {
               "name": "size",
               "type": {
-                "text": "ButtonSize"
+                "text": "SwitchSize"
               },
               "description": "Control size.",
               "default": "'md'",
               "fieldName": "size"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value submitted when checked.",
+              "default": "'on'",
+              "fieldName": "value"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Checked state.",
+              "default": "false",
+              "fieldName": "checked"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "help-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "fieldName": "helpText"
+            },
+            {
+              "name": "error-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the field is invalid.",
+              "default": "''",
+              "fieldName": "errorMessage"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the switch is required.",
+              "default": "false",
+              "fieldName": "required"
             },
             {
               "name": "disabled",
@@ -1060,47 +1271,20 @@
               "fieldName": "disabled"
             },
             {
-              "name": "loading",
+              "name": "invalid",
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner and blocks interaction.",
+              "description": "Forces the invalid state and message.",
               "default": "false",
-              "fieldName": "loading"
-            },
-            {
-              "name": "type",
-              "type": {
-                "text": "ButtonType"
-              },
-              "description": "Native form behavior.",
-              "default": "'button'",
-              "fieldName": "type"
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name used when submitting.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value used when submitting.",
-              "default": "''",
-              "fieldName": "value"
+              "fieldName": "invalid"
             },
             {
               "name": "aria-label",
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name for icon-only buttons.",
+              "description": "Accessible name when no visible label is rendered.",
               "default": "''",
               "fieldName": "ariaLabel"
             }
@@ -1109,65 +1293,41 @@
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-button",
+          "tagName": "lm-switch",
           "customElement": true,
-          "summary": "Action button with variants, tones, sizes and a loading state."
+          "summary": "Form-associated switch built on a native checkbox with `role=\"switch\"`."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmButton",
+          "name": "LmSwitch",
           "declaration": {
-            "name": "LmButton",
-            "module": "packages/components/src/button/button.ts"
+            "name": "LmSwitch",
+            "module": "packages/components/src/switch/switch.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/button/index.ts",
+      "path": "packages/components/src/switch/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmButton",
+          "name": "LmSwitch",
           "declaration": {
-            "name": "LmButton",
-            "module": "./button.js"
+            "name": "LmSwitch",
+            "module": "./switch.js"
           }
         },
         {
           "kind": "js",
-          "name": "ButtonSize",
+          "name": "SwitchSize",
           "declaration": {
-            "name": "ButtonSize",
-            "module": "./button.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ButtonTone",
-          "declaration": {
-            "name": "ButtonTone",
-            "module": "./button.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ButtonType",
-          "declaration": {
-            "name": "ButtonType",
-            "module": "./button.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ButtonVariant",
-          "declaration": {
-            "name": "ButtonVariant",
-            "module": "./button.js"
+            "name": "SwitchSize",
+            "module": "./switch.js"
           }
         }
       ]
@@ -2079,6 +2239,477 @@
           "declaration": {
             "name": "InputType",
             "module": "./input.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/button/button.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A button for actions, navigation and form submission.",
+          "name": "LmButton",
+          "cssProperties": [
+            {
+              "description": "Background color.",
+              "name": "--lm-button-bg"
+            },
+            {
+              "description": "Foreground color.",
+              "name": "--lm-button-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-button-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native button element.",
+              "name": "base"
+            },
+            {
+              "description": "The wrapper around the default slot.",
+              "name": "label"
+            },
+            {
+              "description": "The loading indicator.",
+              "name": "spinner"
+            },
+            {
+              "description": "The start icon slot.",
+              "name": "icon-start"
+            },
+            {
+              "description": "The end icon slot.",
+              "name": "icon-end"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The button label.",
+              "name": ""
+            },
+            {
+              "description": "Optional icon before the label.",
+              "name": "icon-start"
+            },
+            {
+              "description": "Optional icon after the label.",
+              "name": "icon-end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonVariant"
+              },
+              "description": "Visual structure of the button.",
+              "default": "'solid'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonTone"
+              },
+              "description": "Semantic intent of the button.",
+              "default": "'primary'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form submission.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner and blocks interaction.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonType"
+              },
+              "description": "Native form behavior.",
+              "default": "'button'",
+              "attribute": "type"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitting.",
+              "default": "''",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value used when submitting.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for icon-only buttons.",
+              "default": "''",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals | undefined"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "formDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "submitter",
+              "type": {
+                "text": "HTMLButtonElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "formAssociatedCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "button",
+              "type": {
+                "text": "HTMLButtonElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "submit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncSubmitter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "removeSubmitter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Native click event. It bubbles and is composed.",
+              "name": "click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "ButtonVariant"
+              },
+              "description": "Visual structure of the button.",
+              "default": "'solid'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "ButtonTone"
+              },
+              "description": "Semantic intent of the button.",
+              "default": "'primary'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "ButtonSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form submission.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner and blocks interaction.",
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "ButtonType"
+              },
+              "description": "Native form behavior.",
+              "default": "'button'",
+              "fieldName": "type"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitting.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value used when submitting.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for icon-only buttons.",
+              "default": "''",
+              "fieldName": "ariaLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-button",
+          "customElement": true,
+          "summary": "Action button with variants, tones, sizes and a loading state."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmButton",
+          "declaration": {
+            "name": "LmButton",
+            "module": "packages/components/src/button/button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/button/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmButton",
+          "declaration": {
+            "name": "LmButton",
+            "module": "./button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ButtonSize",
+          "declaration": {
+            "name": "ButtonSize",
+            "module": "./button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ButtonTone",
+          "declaration": {
+            "name": "ButtonTone",
+            "module": "./button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ButtonType",
+          "declaration": {
+            "name": "ButtonType",
+            "module": "./button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ButtonVariant",
+          "declaration": {
+            "name": "ButtonVariant",
+            "module": "./button.js"
           }
         }
       ]

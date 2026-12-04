@@ -12,6 +12,7 @@
     "./dist/icon/index.js",
     "./dist/input/index.js",
     "./dist/spinner/index.js",
+    "./dist/switch/index.js",
     "./dist/textarea/index.js",
     "./dist/*-*.js"
   ],
@@ -39,6 +40,10 @@
     "./spinner": {
       "types": "./dist/spinner/index.d.ts",
       "import": "./dist/spinner/index.js"
+    },
+    "./switch": {
+      "types": "./dist/switch/index.d.ts",
+      "import": "./dist/switch/index.js"
     },
     "./textarea": {
       "types": "./dist/textarea/index.d.ts",
