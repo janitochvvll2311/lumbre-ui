@@ -14,6 +14,7 @@
     "./dist/radio/index.js",
     "./dist/radio-group/index.js",
     "./dist/select/index.js",
+    "./dist/slider/index.js",
     "./dist/spinner/index.js",
     "./dist/switch/index.js",
     "./dist/textarea/index.js",
@@ -51,6 +52,10 @@
     "./select": {
       "types": "./dist/select/index.d.ts",
       "import": "./dist/select/index.js"
+    },
+    "./slider": {
+      "types": "./dist/slider/index.d.ts",
+      "import": "./dist/slider/index.js"
     },
     "./spinner": {
       "types": "./dist/spinner/index.d.ts",

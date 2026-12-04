@@ -7,6 +7,7 @@ import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
 import '@lumbre-ui/components/radio-group';
 import '@lumbre-ui/components/select';
+import '@lumbre-ui/components/slider';
 import '@lumbre-ui/components/spinner';
 import '@lumbre-ui/components/switch';
 import '@lumbre-ui/components/textarea';
@@ -221,6 +222,30 @@ app.innerHTML = `
           <option value="free">Free</option>
           <option value="pro">Pro</option>
         </lm-select>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Slider</h2>
+      <div class="fields">
+        <lm-slider label="Volume" name="volume" value="40"></lm-slider>
+        <lm-slider
+          label="Volume"
+          name="volume-help"
+          min="0"
+          max="11"
+          step="1"
+          value="7"
+          help-text="Applies to the current output."
+        ></lm-slider>
+        <lm-slider label="Progress" name="progress" value="60" disabled></lm-slider>
+        <lm-slider
+          label="Volume"
+          name="volume-invalid"
+          value="120"
+          invalid
+          error-message="Value out of range."
+        ></lm-slider>
       </div>
     </section>
 

@@ -1,0 +1,6 @@
+# opencode-workflows pipeline for this repository.
+[modules.review]
+enabled = true
+# The review session starts only after CI has a result, and the watcher waits
+# for the complete review instead of waking on CI progress.
+wait_for_ci = true
