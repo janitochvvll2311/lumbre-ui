@@ -130,6 +130,41 @@ describe('LumbreFormControl in the browser', () => {
     expect(control.checkValidity()).toBe(true);
   });
 
+  it('restores required validity after clearing a custom message', async () => {
+    const { control } = createControl();
+    control.required = true;
+    await control.updateComplete;
+
+    control.setCustomValidity('Custom message.');
+    expect(control.checkValidity()).toBe(false);
+
+    control.setCustomValidity('');
+    expect(control.checkValidity()).toBe(false);
+
+    control.markTouched();
+    await control.updateComplete;
+    expect(control.shadowRoot?.querySelector('.help.error')?.textContent).toBe(
+      'Please fill out this field.',
+    );
+  });
+
+  it('revalidates before checking pending value changes', async () => {
+    const { control } = createControl();
+    await control.updateComplete;
+
+    control.required = true;
+    expect(control.checkValidity()).toBe(false);
+  });
+
+  it('maps the invalid prop to form validity', async () => {
+    const { control } = createControl();
+    control.invalid = true;
+    control.errorMessage = 'Invalid value.';
+
+    expect(control.checkValidity()).toBe(false);
+    expect(control.reportValidity()).toBe(false);
+  });
+
   it('inherits the disabled state from a fieldset', async () => {
     const main = document.createElement('main');
     const form = document.createElement('form');

@@ -108,6 +108,8 @@ export abstract class LumbreFormControl extends LumbreElement {
     this.formControl.validate();
     if (this.customValidityMessage) {
       this.formControl.setValidity({ customError: true }, this.customValidityMessage);
+    } else if (this.invalid) {
+      this.formControl.setValidity({ customError: true }, this.errorMessage || 'Invalid value');
     }
   }
 
@@ -122,6 +124,7 @@ export abstract class LumbreFormControl extends LumbreElement {
   }
 
   checkValidity(): boolean {
+    this.validate();
     this.suppressInvalidEvent = true;
     try {
       return this.formControl.checkValidity();
@@ -131,13 +134,14 @@ export abstract class LumbreFormControl extends LumbreElement {
   }
 
   reportValidity(): boolean {
+    this.validate();
     this.field.markTouched();
     return this.formControl.reportValidity();
   }
 
   setCustomValidity(message: string): void {
     this.customValidityMessage = message;
-    this.formControl.setValidity(message ? { customError: true } : {}, message);
+    this.validate();
     this.requestUpdate();
   }
 
