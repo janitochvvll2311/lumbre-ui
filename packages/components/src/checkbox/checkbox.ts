@@ -38,7 +38,7 @@ export class LmCheckbox extends LumbreElement {
     name: { type: String, reflect: true },
     value: { type: String },
     checked: { type: Boolean, reflect: true },
-    indeterminate: { type: Boolean },
+    indeterminate: { type: Boolean, reflect: true },
     label: { type: String },
     helpText: { attribute: 'help-text', type: String },
     errorMessage: { attribute: 'error-message', type: String },
@@ -64,7 +64,7 @@ export class LmCheckbox extends LumbreElement {
   declare helpText: string;
   /** Error message shown when the field is invalid. */
   declare errorMessage: string;
-  /** Whether at least one checkbox in the group is required. */
+  /** Whether the checkbox is required. */
   declare required: boolean;
   /** Disables interaction and form submission. */
   declare disabled: boolean;

@@ -185,7 +185,8 @@
               },
               "description": "Shows the indeterminate state.",
               "default": "false",
-              "attribute": "indeterminate"
+              "attribute": "indeterminate",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -227,7 +228,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether at least one checkbox in the group is required.",
+              "description": "Whether the checkbox is required.",
               "default": "false",
               "attribute": "required",
               "reflects": true
@@ -625,7 +626,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether at least one checkbox in the group is required.",
+              "description": "Whether the checkbox is required.",
               "default": "false",
               "fieldName": "required"
             },

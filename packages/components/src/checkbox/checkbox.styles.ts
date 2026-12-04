@@ -58,6 +58,7 @@ export const checkboxStyles = css`
     border-radius: var(--lm-checkbox-radius);
     background: var(--lm-checkbox-bg);
     color: var(--lm-checkbox-on-accent);
+    font-size: var(--lm-checkbox-size);
     cursor: pointer;
     appearance: none;
     transition:

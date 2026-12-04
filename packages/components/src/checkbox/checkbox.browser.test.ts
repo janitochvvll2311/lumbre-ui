@@ -130,12 +130,41 @@ describe('lm-checkbox in the browser', () => {
     const native = checkbox.shadowRoot?.querySelector('input') as HTMLInputElement;
 
     expect(native.indeterminate).toBe(true);
+    expect(checkbox.hasAttribute('indeterminate')).toBe(true);
 
     native.click();
     await checkbox.updateComplete;
 
     expect(checkbox.checked).toBe(true);
     expect(checkbox.indeterminate).toBe(false);
+    expect(checkbox.hasAttribute('indeterminate')).toBe(false);
+
+    checkbox.indeterminate = true;
+    await checkbox.updateComplete;
+    expect(checkbox.hasAttribute('indeterminate')).toBe(true);
+
+    checkbox.indeterminate = false;
+    await checkbox.updateComplete;
+    expect(checkbox.hasAttribute('indeterminate')).toBe(false);
+  });
+
+  it('scales the check glyph with the size axis', async () => {
+    const checkbox = createCheckbox();
+    checkbox.checked = true;
+    await checkbox.updateComplete;
+
+    const native = checkbox.shadowRoot?.querySelector('input') as HTMLInputElement;
+    const widths: number[] = [];
+
+    for (const size of ['sm', 'md', 'lg'] as const) {
+      checkbox.size = size;
+      await checkbox.updateComplete;
+      widths.push(parseFloat(getComputedStyle(native, '::after').width));
+    }
+
+    expect(widths[0]!).toBeGreaterThan(0);
+    expect(widths[0]!).toBeLessThan(widths[1]!);
+    expect(widths[1]!).toBeLessThan(widths[2]!);
   });
 
   it('validates without revealing the error', async () => {
