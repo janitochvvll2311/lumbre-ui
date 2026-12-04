@@ -183,20 +183,14 @@ export class LmInput extends LumbreFormControl {
   };
 
   private readonly handlePrefixSlot = (event: Event): void => {
-    const slot = event.target as HTMLSlotElement;
-    const hasContent = slot
-      .assignedNodes({ flatten: true })
-      .some(
-        (node) => node.nodeType === Node.ELEMENT_NODE || (node.textContent ?? '').trim().length > 0,
-      );
-
-    if (hasContent !== this.hasPrefixSlot) {
-      this.hasPrefixSlot = hasContent;
-      this.requestUpdate();
-    }
+    this.updateSlotPresence('hasPrefixSlot', event);
   };
 
   private readonly handleSuffixSlot = (event: Event): void => {
+    this.updateSlotPresence('hasSuffixSlot', event);
+  };
+
+  private updateSlotPresence(key: 'hasPrefixSlot' | 'hasSuffixSlot', event: Event): void {
     const slot = event.target as HTMLSlotElement;
     const hasContent = slot
       .assignedNodes({ flatten: true })
@@ -204,11 +198,11 @@ export class LmInput extends LumbreFormControl {
         (node) => node.nodeType === Node.ELEMENT_NODE || (node.textContent ?? '').trim().length > 0,
       );
 
-    if (hasContent !== this.hasSuffixSlot) {
-      this.hasSuffixSlot = hasContent;
+    if (hasContent !== this[key]) {
+      this[key] = hasContent;
       this.requestUpdate();
     }
-  };
+  }
 
   /**
    * Copies host properties into the native input before reading its validity.

@@ -18,6 +18,10 @@ export const textareaStyles = css`
     --lm-textarea-fg: var(--lm-color-text, #16181d);
     --lm-textarea-border: var(--lm-color-border-strong, #c9cfda);
     --lm-textarea-border-hover: var(--lm-color-text-muted, #5b6472);
+
+    --lm-field-font-family: var(--lm-textarea-font-family);
+    --lm-field-label-color: var(--lm-textarea-fg);
+    --lm-field-help-color: var(--lm-color-text-muted, #5b6472);
   }
 
   :host([size='sm']) {
@@ -51,19 +55,6 @@ export const textareaStyles = css`
     flex-direction: column;
     gap: var(--lm-space-1, 0.25rem);
     min-inline-size: 0;
-  }
-
-  .label {
-    color: var(--lm-textarea-fg);
-    font-family: var(--lm-textarea-font-family);
-    font-size: var(--lm-text-sm-size, 0.8125rem);
-    font-weight: var(--lm-weight-medium, 500);
-    line-height: var(--lm-text-sm-line, 1.125rem);
-  }
-
-  .required {
-    margin-inline-start: 0.125rem;
-    color: var(--lm-color-danger-text, #b42333);
   }
 
   .control {
@@ -127,29 +118,6 @@ export const textareaStyles = css`
 
   .textarea:disabled {
     cursor: not-allowed;
-  }
-
-  .help {
-    color: var(--lm-color-text-muted, #5b6472);
-    font-family: var(--lm-textarea-font-family);
-    font-size: var(--lm-text-sm-size, 0.8125rem);
-    line-height: var(--lm-text-sm-line, 1.125rem);
-  }
-
-  .help.error {
-    color: var(--lm-color-danger-text, #b42333);
-  }
-
-  .live {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
