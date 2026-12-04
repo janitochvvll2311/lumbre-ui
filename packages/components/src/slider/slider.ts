@@ -221,6 +221,12 @@ export class LmSlider extends LumbreElement {
     this.validate();
   }
 
+  protected override willUpdate(changed: PropertyValues<this>): void {
+    if (changed.has('value') || changed.has('min') || changed.has('max') || changed.has('step')) {
+      this.normalizeValue();
+    }
+  }
+
   protected override updated(changed: PropertyValues<this>): void {
     if (
       changed.has('value') ||
@@ -230,7 +236,6 @@ export class LmSlider extends LumbreElement {
       changed.has('max') ||
       changed.has('step')
     ) {
-      this.normalizeValue();
       this.syncFormValue();
     }
 
@@ -288,18 +293,18 @@ export class LmSlider extends LumbreElement {
     const max = Number(this.max);
     const step = Number(this.step);
     const parsed = Number(this.value);
+    const stepAny = this.step === 'any' || !Number.isFinite(step) || step <= 0;
 
     if (!Number.isFinite(min) || !Number.isFinite(max) || max < min) return;
 
     let value = Number.isFinite(parsed) ? parsed : min;
     value = Math.min(max, Math.max(min, value));
 
-    if (Number.isFinite(step) && step > 0) {
+    if (!stepAny) {
       value = min + Math.round((value - min) / step) * step;
+      const decimals = Math.max(this.decimals(min), this.decimals(max), this.decimals(step));
+      value = Number(value.toFixed(Math.min(10, decimals)));
     }
-
-    const decimals = Math.max(this.decimals(min), this.decimals(max), this.decimals(step));
-    value = Number(value.toFixed(Math.min(10, decimals)));
 
     const normalized = String(value);
     if (normalized !== this.value) this.value = normalized;
@@ -350,11 +355,11 @@ export class LmSlider extends LumbreElement {
           class="slider ${invalid ? 'invalid' : ''}"
           id=${this.generatedId}
           type="range"
-          .value=${this.value}
           name=${this.name}
           min=${this.min}
           max=${this.max}
           step=${this.step}
+          .value=${this.value}
           style="--lm-slider-progress: ${this.progress}%"
           aria-label=${this.ariaLabel || nothing}
           aria-invalid=${invalid ? 'true' : nothing}

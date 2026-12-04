@@ -164,6 +164,44 @@ export const sliderStyles = css`
   }
 
   @media (forced-colors: active) {
+    .slider {
+      forced-color-adjust: none;
+    }
+
+    .slider::-webkit-slider-runnable-track {
+      background: linear-gradient(
+        to right,
+        Highlight 0 var(--lm-slider-progress),
+        ButtonText var(--lm-slider-progress) 100%
+      );
+    }
+
+    :host(:dir(rtl)) .slider::-webkit-slider-runnable-track {
+      background: linear-gradient(
+        to left,
+        Highlight 0 var(--lm-slider-progress),
+        ButtonText var(--lm-slider-progress) 100%
+      );
+    }
+
+    .slider::-webkit-slider-thumb {
+      border-color: Canvas;
+      background: Highlight;
+    }
+
+    .slider::-moz-range-track {
+      background: ButtonText;
+    }
+
+    .slider::-moz-range-progress {
+      background: Highlight;
+    }
+
+    .slider::-moz-range-thumb {
+      border-color: Canvas;
+      background: Highlight;
+    }
+
     .help.error {
       color: Mark;
     }

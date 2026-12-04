@@ -129,6 +129,56 @@ describe('lm-slider in the browser', () => {
     expect(new FormData(form).get('volume')).toBe('40');
   });
 
+  it('keeps fractional steps and step="any"', async () => {
+    const slider = document.createElement('lm-slider') as LmSlider;
+    slider.label = 'Opacity';
+    slider.setAttribute('min', '0');
+    slider.setAttribute('max', '1');
+    slider.setAttribute('step', '0.1');
+    slider.setAttribute('value', '0.3');
+    document.body.append(slider);
+    await slider.updateComplete;
+
+    const input = slider.shadowRoot?.querySelector('input') as HTMLInputElement;
+    expect(input.value).toBe('0.3');
+    expect(slider.value).toBe('0.3');
+
+    slider.max = '10';
+    slider.step = 'any';
+    slider.value = '3.7';
+    await slider.updateComplete;
+
+    expect(slider.value).toBe('3.7');
+    expect(input.value).toBe('3.7');
+  });
+
+  it('does not emit Lit change-in-update warnings when normalizing', async () => {
+    const slider = createSlider('40');
+    await slider.updateComplete;
+
+    const warn = vi.spyOn(console, 'warn');
+    slider.value = '120';
+    await slider.updateComplete;
+
+    expect(slider.value).toBe('100');
+    expect(warn.mock.calls.flat().join(' ')).not.toContain('scheduled an update');
+    warn.mockRestore();
+  });
+
+  it('defines forced-colors system colors', async () => {
+    const slider = createSlider('40');
+    await slider.updateComplete;
+
+    const styles = Array.from(slider.shadowRoot?.adoptedStyleSheets ?? [])
+      .flatMap((sheet) => Array.from(sheet.cssRules))
+      .map((rule) => rule.cssText)
+      .join('\n');
+
+    expect(styles).toContain('forced-color-adjust: none');
+    expect(styles).toContain('ButtonText');
+    expect(styles).toContain('Highlight');
+  });
+
   it('mirrors the progress fill in RTL', async () => {
     document.documentElement.dir = 'rtl';
     const slider = createSlider('25');
