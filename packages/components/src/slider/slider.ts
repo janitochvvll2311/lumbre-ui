@@ -145,12 +145,11 @@ export class LmSlider extends LumbreElement {
   }
 
   private get progress(): number {
-    const min = Number(this.min);
-    const max = Number(this.max);
+    const min = this.numeric(this.min, 0);
+    const max = this.numeric(this.max, 100);
     const value = Number(this.value);
 
-    if (!Number.isFinite(min) || !Number.isFinite(max) || max <= min) return 0;
-    if (!Number.isFinite(value)) return 0;
+    if (max <= min || !Number.isFinite(value)) return 0;
 
     return Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100));
   }
@@ -289,13 +288,15 @@ export class LmSlider extends LumbreElement {
   };
 
   private normalizeValue(): void {
-    const min = Number(this.min);
-    const max = Number(this.max);
-    const step = Number(this.step);
+    const min = this.numeric(this.min, 0);
+    const max = this.numeric(this.max, 100);
     const parsed = Number(this.value);
-    const stepAny = this.step === 'any' || !Number.isFinite(step) || step <= 0;
+    const rawStep = this.step as string | null | undefined;
+    const stepAny = rawStep === 'any';
+    const parsedStep = Number(rawStep);
+    const step = !stepAny && Number.isFinite(parsedStep) && parsedStep > 0 ? parsedStep : 1;
 
-    if (!Number.isFinite(min) || !Number.isFinite(max) || max < min) return;
+    if (max < min) return;
 
     let value = Number.isFinite(parsed) ? parsed : min;
     value = Math.min(max, Math.max(min, value));
@@ -313,6 +314,12 @@ export class LmSlider extends LumbreElement {
   private decimals(value: number): number {
     if (!Number.isFinite(value)) return 0;
     return String(value).split('.')[1]?.length ?? 0;
+  }
+
+  private numeric(value: string | null | undefined, fallback: number): number {
+    if (value === null || value === undefined || value.trim() === '') return fallback;
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : fallback;
   }
 
   private syncFormValue(): void {
@@ -356,9 +363,9 @@ export class LmSlider extends LumbreElement {
           id=${this.generatedId}
           type="range"
           name=${this.name}
-          min=${this.min}
-          max=${this.max}
-          step=${this.step}
+          min=${this.min || nothing}
+          max=${this.max || nothing}
+          step=${this.step || nothing}
           .value=${this.value}
           style="--lm-slider-progress: ${this.progress}%"
           aria-label=${this.ariaLabel || nothing}

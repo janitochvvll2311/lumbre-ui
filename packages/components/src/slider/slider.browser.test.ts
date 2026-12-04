@@ -152,6 +152,29 @@ describe('lm-slider in the browser', () => {
     expect(input.value).toBe('3.7');
   });
 
+  it('falls back to defaults when numeric attributes are removed or empty', async () => {
+    const slider = createSlider('7');
+    slider.max = '10';
+    await slider.updateComplete;
+    expect(slider.value).toBe('7');
+
+    slider.max = '';
+    await slider.updateComplete;
+
+    expect(slider.value).toBe('7');
+    expect(slider.shadowRoot?.querySelector<HTMLInputElement>('input')?.value).toBe('7');
+
+    slider.step = '0.1';
+    slider.value = '3.7';
+    await slider.updateComplete;
+    expect(slider.value).toBe('3.7');
+
+    slider.step = '';
+    await slider.updateComplete;
+
+    expect(slider.value).toBe('4');
+  });
+
   it('does not emit Lit change-in-update warnings when normalizing', async () => {
     const slider = createSlider('40');
     await slider.updateComplete;
