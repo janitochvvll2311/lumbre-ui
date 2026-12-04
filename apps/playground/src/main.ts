@@ -5,6 +5,7 @@ import '@lumbre-ui/components/checkbox';
 import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
 import '@lumbre-ui/components/spinner';
+import '@lumbre-ui/components/switch';
 import '@lumbre-ui/components/textarea';
 import './styles.css';
 
@@ -132,6 +133,24 @@ app.innerHTML = `
           error-message="You must accept the terms."
         ></lm-checkbox>
         <lm-checkbox label="Select all" indeterminate></lm-checkbox>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Switch</h2>
+      <div class="fields">
+        <lm-switch label="Notifications"></lm-switch>
+        <lm-switch
+          label="Notifications"
+          help-text="You can change this later."
+          checked
+        ></lm-switch>
+        <lm-switch label="Enable notifications" required></lm-switch>
+        <lm-switch
+          label="Enable notifications"
+          invalid
+          error-message="Enable notifications to continue."
+        ></lm-switch>
       </div>
     </section>
 
