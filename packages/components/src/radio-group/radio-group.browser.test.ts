@@ -1,0 +1,200 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import axe from 'axe-core';
+import { userEvent } from 'vitest/browser';
+import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/tokens/base.css';
+import './radio-group.js';
+import type { LmRadio } from '../radio/radio.js';
+import type { LmRadioGroup } from './radio-group.js';
+
+function createGroup(options = { disabledTeam: false }): LmRadioGroup {
+  const main = document.createElement('main');
+  const group = document.createElement('lm-radio-group') as LmRadioGroup;
+  group.label = 'Plan';
+  group.innerHTML = `
+    <lm-radio value="free">Free</lm-radio>
+    <lm-radio value="pro">Pro</lm-radio>
+    <lm-radio value="team" ${options.disabledTeam ? 'disabled' : ''}>Team</lm-radio>
+  `;
+  main.append(group);
+  document.body.append(main);
+  return group;
+}
+
+function radio(group: LmRadioGroup, value: string): LmRadio {
+  return group.querySelector(`lm-radio[value="${value}"]`) as LmRadio;
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+  document.documentElement.removeAttribute('data-lm-theme');
+});
+
+describe('lm-radio-group in the browser', () => {
+  it('has no axe violations in light, dark and invalid states', async () => {
+    const group = createGroup();
+    group.helpText = 'You can change this later.';
+    await group.updateComplete;
+
+    for (const theme of ['light', 'dark'] as const) {
+      document.documentElement.dataset.lmTheme = theme;
+      await group.updateComplete;
+
+      const results = await axe.run(document.body);
+      expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+    }
+
+    group.setCustomValidity('Select a plan to continue.');
+    await group.updateComplete;
+
+    const invalidResults = await axe.run(document.body);
+    expect(invalidResults.violations, JSON.stringify(invalidResults.violations, null, 2)).toEqual(
+      [],
+    );
+  });
+
+  it('moves through the options with arrow keys and selects them', async () => {
+    const group = createGroup();
+    group.value = 'free';
+    await group.updateComplete;
+
+    const onChange = vi.fn();
+    group.addEventListener('lm-change', onChange);
+
+    group.focus();
+    await userEvent.keyboard('{ArrowDown}');
+
+    expect(group.value).toBe('pro');
+    expect(radio(group, 'pro').checked).toBe(true);
+    expect(radio(group, 'free').checked).toBe(false);
+    expect((onChange.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ value: 'pro' });
+
+    await userEvent.keyboard('{Home}');
+    expect(group.value).toBe('free');
+  });
+
+  it('skips disabled options with the keyboard', async () => {
+    const group = createGroup({ disabledTeam: true });
+    group.value = 'pro';
+    await group.updateComplete;
+
+    group.focus();
+    await userEvent.keyboard('{ArrowDown}');
+
+    expect(group.value).toBe('free');
+  });
+
+  it('participates in form submission and reset', async () => {
+    const form = document.createElement('form');
+    const group = document.createElement('lm-radio-group') as LmRadioGroup;
+    group.label = 'Plan';
+    group.name = 'plan';
+    group.setAttribute('value', 'free');
+    group.innerHTML = `
+      <lm-radio value="free">Free</lm-radio>
+      <lm-radio value="pro">Pro</lm-radio>
+    `;
+    form.append(group);
+    document.body.append(form);
+    await group.updateComplete;
+
+    expect(new FormData(form).get('plan')).toBe('free');
+
+    radio(group, 'pro').click();
+    await group.updateComplete;
+    expect(group.value).toBe('pro');
+    expect(new FormData(form).get('plan')).toBe('pro');
+
+    form.reset();
+    await group.updateComplete;
+    expect(group.value).toBe('free');
+    expect(new FormData(form).get('plan')).toBe('free');
+  });
+
+  it('blocks submission when required and clears the error after selecting', async () => {
+    const form = document.createElement('form');
+    const group = document.createElement('lm-radio-group') as LmRadioGroup;
+    group.label = 'Plan';
+    group.name = 'plan';
+    group.required = true;
+    group.innerHTML = `
+      <lm-radio value="free">Free</lm-radio>
+      <lm-radio value="pro">Pro</lm-radio>
+    `;
+    form.append(group);
+    document.body.append(form);
+    await group.updateComplete;
+
+    const onSubmit = vi.fn((event: Event) => event.preventDefault());
+    form.addEventListener('submit', onSubmit);
+
+    expect(group.shadowRoot?.querySelector('.help.error')).toBeNull();
+
+    form.requestSubmit();
+    await group.updateComplete;
+
+    const fieldset = group.shadowRoot?.querySelector('fieldset');
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(fieldset?.getAttribute('aria-invalid')).toBe('true');
+    expect(group.shadowRoot?.querySelector('.help.error')).not.toBeNull();
+
+    radio(group, 'pro').click();
+    await group.updateComplete;
+
+    expect(form.checkValidity()).toBe(true);
+    expect(group.shadowRoot?.querySelector('.help.error')).toBeNull();
+
+    form.requestSubmit();
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+
+  it('follows the disabled state of an ancestor fieldset', async () => {
+    const form = document.createElement('form');
+    const fieldset = document.createElement('fieldset');
+    const group = createGroup();
+    fieldset.append(group);
+    form.append(fieldset);
+    document.body.append(form);
+    await group.updateComplete;
+
+    expect(radio(group, 'free').shadowRoot?.querySelector('input')?.disabled).toBe(false);
+
+    fieldset.disabled = true;
+    await group.updateComplete;
+    expect(radio(group, 'free').shadowRoot?.querySelector('input')?.disabled).toBe(true);
+
+    fieldset.disabled = false;
+    await group.updateComplete;
+    expect(radio(group, 'free').shadowRoot?.querySelector('input')?.disabled).toBe(false);
+  });
+
+  it('wires help text supplied through a slot', async () => {
+    const group = createGroup();
+    const help = document.createElement('span');
+    help.setAttribute('slot', 'help-text');
+    help.textContent = 'You can change this later.';
+    group.append(help);
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await group.updateComplete;
+
+    const fieldset = group.shadowRoot?.querySelector('fieldset');
+    const helpRegion = group.shadowRoot?.querySelector('.help');
+    const helpSlot = helpRegion?.querySelector<HTMLSlotElement>('slot');
+
+    expect(helpSlot?.assignedElements()[0]?.textContent).toBe('You can change this later.');
+    expect(fieldset?.getAttribute('aria-describedby')).toBe(helpRegion?.id);
+  });
+
+  it('validates without revealing the error', async () => {
+    const group = createGroup();
+    group.required = true;
+    await group.updateComplete;
+
+    expect(group.checkValidity()).toBe(false);
+    await group.updateComplete;
+
+    expect(group.shadowRoot?.querySelector('.help.error')).toBeNull();
+    expect(group.shadowRoot?.querySelector('fieldset')?.getAttribute('aria-invalid')).toBeNull();
+  });
+});

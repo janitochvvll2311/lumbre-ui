@@ -4,6 +4,7 @@ import '@lumbre-ui/components/button';
 import '@lumbre-ui/components/checkbox';
 import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
+import '@lumbre-ui/components/radio-group';
 import '@lumbre-ui/components/spinner';
 import '@lumbre-ui/components/switch';
 import '@lumbre-ui/components/textarea';
@@ -151,6 +152,39 @@ app.innerHTML = `
           invalid
           error-message="Enable notifications to continue."
         ></lm-switch>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Radio group</h2>
+      <div class="fields">
+        <lm-radio-group label="Plan" name="plan">
+          <lm-radio value="free">Free</lm-radio>
+          <lm-radio value="pro">Pro</lm-radio>
+          <lm-radio value="team">Team</lm-radio>
+        </lm-radio-group>
+        <lm-radio-group
+          label="Billing"
+          name="billing"
+          orientation="horizontal"
+          help-text="You can change this later."
+        >
+          <lm-radio value="monthly">Monthly</lm-radio>
+          <lm-radio value="yearly">Yearly</lm-radio>
+        </lm-radio-group>
+        <lm-radio-group label="Required plan" name="plan-required" required>
+          <lm-radio value="free">Free</lm-radio>
+          <lm-radio value="pro">Pro</lm-radio>
+        </lm-radio-group>
+        <lm-radio-group
+          label="Plan"
+          name="plan-invalid"
+          invalid
+          error-message="Select a plan to continue."
+        >
+          <lm-radio value="free">Free</lm-radio>
+          <lm-radio value="pro">Pro</lm-radio>
+        </lm-radio-group>
       </div>
     </section>
 
