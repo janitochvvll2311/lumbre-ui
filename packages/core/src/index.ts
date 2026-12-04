@@ -26,6 +26,7 @@ export {
   type FormControlHost,
 } from './form-control.js';
 export { LumbreElement } from './lumbre-element.js';
+export { LumbreFormControl } from './form-control-element.js';
 export { OverlayController, type OverlayControllerOptions, type OverlayHost } from './overlay.js';
 export {
   DESKTOP_MIN,

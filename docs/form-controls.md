@@ -68,24 +68,24 @@ export class LmInput extends LumbreElement {
 
 ## API
 
-| Member | Description |
-|---|---|
-| `form` | Associated form, with a `closest('form')` fallback |
-| `elementInternals` | `ElementInternals` when the browser supports it |
-| `validity` | Current `ValidityState` or `null` |
-| `validationMessage` | Current validation message |
-| `willValidate` | Whether the control participates in validation |
-| `disabled` | `disabled` prop or form-disabled state |
-| `defaultValue` | Initial value used by reset |
-| `sync()` | Pushes `value` into the form |
-| `validate()` | Applies the required/value-missing rule |
-| `setValidity()` | Sets custom validity and updates `:state(invalid)` |
-| `setFormValue()` | Sets a custom form value (File, FormData, string) |
-| `checkValidity()` | Runs native validation |
-| `reportValidity()` | Runs native validation and reports the message |
-| `reset()` | Restores the default value |
-| `restore()` | Restores a string state |
-| `formDisabledCallback()` | Tracks form-disabled state |
+| Member                   | Description                                        |
+| ------------------------ | -------------------------------------------------- |
+| `form`                   | Associated form, with a `closest('form')` fallback |
+| `elementInternals`       | `ElementInternals` when the browser supports it    |
+| `validity`               | Current `ValidityState` or `null`                  |
+| `validationMessage`      | Current validation message                         |
+| `willValidate`           | Whether the control participates in validation     |
+| `disabled`               | `disabled` prop or form-disabled state             |
+| `defaultValue`           | Initial value used by reset                        |
+| `sync()`                 | Pushes `value` into the form                       |
+| `validate()`             | Applies the required/value-missing rule            |
+| `setValidity()`          | Sets custom validity and updates `:state(invalid)` |
+| `setFormValue()`         | Sets a custom form value (File, FormData, string)  |
+| `checkValidity()`        | Runs native validation                             |
+| `reportValidity()`       | Runs native validation and reports the message     |
+| `reset()`                | Restores the default value                         |
+| `restore()`              | Restores a string state                            |
+| `formDisabledCallback()` | Tracks form-disabled state                         |
 
 ## Custom states
 
@@ -102,6 +102,68 @@ Components can style those states in shadow CSS.
 - Custom validation should call `setValidity()` after `sync()`.
 - The controller does not render or manage focus; that belongs to the component.
 - Browser tests are required for real form submission and validation.
+
+## Building your own control
+
+Extend `LumbreFormControl` and implement `renderControl()`. The base handles
+form association, the form callbacks, validity, reset/restore and the standard
+label/help/error chrome.
+
+```ts
+import { html, nothing } from 'lit';
+import { LumbreFormControl } from '@lumbre-ui/core';
+
+class LmRating extends LumbreFormControl {
+  constructor() {
+    super();
+    this.label = 'Rating';
+    this.value = '3';
+  }
+
+  protected renderControl() {
+    return html`<input
+      id=${this.field.id}
+      type="number"
+      min="1"
+      max="5"
+      .value=${this.value}
+      ?required=${this.required}
+      ?disabled=${this.isDisabled}
+      aria-invalid=${this.field.invalid ? 'true' : nothing}
+      aria-describedby=${this.field.describedBy || nothing}
+      @input=${this.handleInput}
+      @blur=${this.markTouched}
+    />`;
+  }
+
+  private handleInput(event: InputEvent) {
+    this.value = (event.target as HTMLInputElement).value;
+    this.syncFormValue();
+    this.validate();
+  }
+}
+```
+
+Call `syncFormValue()` after every value change and `validate()` after changing
+the value or the validity rules. Override `isFieldInvalid` for controls whose
+invalid state is not `required && !value` (checkbox, switch, radio group).
+Override `inlineLabel` when the label must sit beside the control. Use
+`this.isDisabled` for the native `disabled` attribute so a disabled fieldset or
+form also disables the control.
+
+The base includes `formFieldStyles` through `static styles`. If you override
+styles, compose them with `LumbreFormControl.styles`:
+
+```ts
+static styles = [LumbreFormControl.styles, myStyles];
+```
+
+`setCustomValidity()` messages persist across value changes and are reapplied
+by the base `validate()`. Override `validate()` carefully: call
+`super.validate()` or reapply your custom validity.
+
+For full control over the markup, use `FormFieldController` and
+`renderFormField` directly instead of the base class.
 
 ## Related
 
