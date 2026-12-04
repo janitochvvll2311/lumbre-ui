@@ -140,6 +140,24 @@ describe('lm-radio-group in the browser', () => {
     );
   });
 
+  it('shows the required error after deselecting', async () => {
+    const group = createGroup();
+    group.required = true;
+    group.value = 'free';
+    await group.updateComplete;
+
+    await userEvent.click(radio(group, 'free'));
+    await group.updateComplete;
+
+    const fieldset = group.shadowRoot?.querySelector('fieldset');
+    const error = group.shadowRoot?.querySelector('.help.error');
+
+    expect(group.value).toBe('');
+    expect(fieldset?.getAttribute('aria-invalid')).toBe('true');
+    expect(error).not.toBeNull();
+    expect(error?.textContent).toContain('Please select an option');
+  });
+
   it('keeps working after deselecting and reselecting', async () => {
     const group = createGroup();
     group.value = 'free';

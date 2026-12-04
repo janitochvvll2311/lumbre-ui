@@ -272,6 +272,7 @@ export class LmRadioGroup extends LumbreElement {
     const detail = (event as CustomEvent<{ value: string }>).detail;
     if (this.value !== detail.value) return;
 
+    this.touched = true;
     this.value = '';
     this.syncFormValue();
     this.syncRadios();
