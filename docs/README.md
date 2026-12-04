@@ -22,12 +22,15 @@ Normative contracts live here. They are written in English because they are part
 
 - [Button](./components/button.md)
 - [Checkbox](./components/checkbox.md)
+- [Cluster](./components/cluster.md)
+- [Grid](./components/grid.md)
 - [Icon](./components/icon.md)
+- [Input](./components/input.md)
 - [Radio group](./components/radio-group.md)
 - [Select](./components/select.md)
 - [Slider](./components/slider.md)
-- [Input](./components/input.md)
 - [Spinner](./components/spinner.md)
+- [Stack](./components/stack.md)
 - [Switch](./components/switch.md)
 - [Textarea](./components/textarea.md)
 
