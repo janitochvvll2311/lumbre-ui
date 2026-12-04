@@ -111,6 +111,31 @@ describe('lm-radio-group in the browser', () => {
     expect(new FormData(form).get('plan')).toBe('free');
   });
 
+  it('draws a non-zero dot and toggles with real pointer clicks', async () => {
+    const group = createGroup();
+    group.value = 'free';
+    await group.updateComplete;
+
+    const selected = radio(group, 'free');
+    const dot = selected.shadowRoot?.querySelector('.dot') as HTMLElement;
+    const dotRect = dot.getBoundingClientRect();
+
+    expect(dotRect.width).toBeGreaterThan(2);
+    expect(dotRect.height).toBeGreaterThan(2);
+
+    await userEvent.click(selected);
+    await group.updateComplete;
+
+    expect(group.value).toBe('');
+    expect(selected.checked).toBe(false);
+
+    await userEvent.click(radio(group, 'pro'));
+    await group.updateComplete;
+
+    expect(group.value).toBe('pro');
+    expect(radio(group, 'pro').checked).toBe(true);
+  });
+
   it('deselects the active option when clicked again', async () => {
     const form = document.createElement('form');
     const group = document.createElement('lm-radio-group') as LmRadioGroup;
