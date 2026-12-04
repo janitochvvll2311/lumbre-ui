@@ -11,6 +11,8 @@
     "./dist/checkbox/index.js",
     "./dist/icon/index.js",
     "./dist/input/index.js",
+    "./dist/radio/index.js",
+    "./dist/radio-group/index.js",
     "./dist/spinner/index.js",
     "./dist/switch/index.js",
     "./dist/textarea/index.js",
@@ -36,6 +38,14 @@
     "./input": {
       "types": "./dist/input/index.d.ts",
       "import": "./dist/input/index.js"
+    },
+    "./radio": {
+      "types": "./dist/radio/index.d.ts",
+      "import": "./dist/radio/index.js"
+    },
+    "./radio-group": {
+      "types": "./dist/radio-group/index.d.ts",
+      "import": "./dist/radio-group/index.js"
     },
     "./spinner": {
       "types": "./dist/spinner/index.d.ts",
