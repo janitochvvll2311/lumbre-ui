@@ -165,6 +165,35 @@ describe('LumbreFormControl in the browser', () => {
     expect(control.reportValidity()).toBe(false);
   });
 
+  it('reapplies the invalid state after a form reset', async () => {
+    const { form, control } = createControl();
+    control.invalid = true;
+    control.errorMessage = 'Invalid value.';
+    await control.updateComplete;
+
+    expect(control.checkValidity()).toBe(false);
+
+    form.reset();
+    await control.updateComplete;
+
+    expect(control.checkValidity()).toBe(false);
+  });
+
+  it('refreshes the internals message when errorMessage changes', async () => {
+    const { control } = createControl();
+    control.invalid = true;
+    control.errorMessage = 'First message.';
+    await control.updateComplete;
+
+    const internals = (control as unknown as { formControl: { validationMessage: string } })
+      .formControl;
+    expect(internals.validationMessage).toBe('First message.');
+
+    control.errorMessage = 'Second message.';
+    await control.updateComplete;
+    expect(internals.validationMessage).toBe('Second message.');
+  });
+
   it('inherits the disabled state from a fieldset', async () => {
     const main = document.createElement('main');
     const form = document.createElement('form');

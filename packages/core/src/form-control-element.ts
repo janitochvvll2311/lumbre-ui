@@ -149,11 +149,13 @@ export abstract class LumbreFormControl extends LumbreElement {
     this.customValidityMessage = '';
     this.field.reset();
     this.formControl.reset();
+    this.validate();
   }
 
   formStateRestoreCallback(state: string | File | FormData | null): void {
     this.field.reset();
     this.formControl.restore(state);
+    this.validate();
   }
 
   formDisabledCallback(disabled: boolean): void {
@@ -166,7 +168,12 @@ export abstract class LumbreFormControl extends LumbreElement {
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated?.(changed);
-    if (changed.has('invalid') || changed.has('required') || changed.has('value')) {
+    if (
+      changed.has('invalid') ||
+      changed.has('required') ||
+      changed.has('value') ||
+      changed.has('errorMessage')
+    ) {
       this.validate();
     }
   }
