@@ -2057,6 +2057,477 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/button/button.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A button for actions, navigation and form submission.",
+          "name": "LmButton",
+          "cssProperties": [
+            {
+              "description": "Background color.",
+              "name": "--lm-button-bg"
+            },
+            {
+              "description": "Foreground color.",
+              "name": "--lm-button-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-button-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native button element.",
+              "name": "base"
+            },
+            {
+              "description": "The wrapper around the default slot.",
+              "name": "label"
+            },
+            {
+              "description": "The loading indicator.",
+              "name": "spinner"
+            },
+            {
+              "description": "The start icon slot.",
+              "name": "icon-start"
+            },
+            {
+              "description": "The end icon slot.",
+              "name": "icon-end"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The button label.",
+              "name": ""
+            },
+            {
+              "description": "Optional icon before the label.",
+              "name": "icon-start"
+            },
+            {
+              "description": "Optional icon after the label.",
+              "name": "icon-end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonVariant"
+              },
+              "description": "Visual structure of the button.",
+              "default": "'solid'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonTone"
+              },
+              "description": "Semantic intent of the button.",
+              "default": "'primary'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form submission.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner and blocks interaction.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonType"
+              },
+              "description": "Native form behavior.",
+              "default": "'button'",
+              "attribute": "type"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitting.",
+              "default": "''",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value used when submitting.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for icon-only buttons.",
+              "default": "''",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals | undefined"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "formDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "submitter",
+              "type": {
+                "text": "HTMLButtonElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "formAssociatedCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "button",
+              "type": {
+                "text": "HTMLButtonElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "submit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncSubmitter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "removeSubmitter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Native click event. It bubbles and is composed.",
+              "name": "click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "ButtonVariant"
+              },
+              "description": "Visual structure of the button.",
+              "default": "'solid'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "ButtonTone"
+              },
+              "description": "Semantic intent of the button.",
+              "default": "'primary'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "ButtonSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form submission.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner and blocks interaction.",
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "ButtonType"
+              },
+              "description": "Native form behavior.",
+              "default": "'button'",
+              "fieldName": "type"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitting.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value used when submitting.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for icon-only buttons.",
+              "default": "''",
+              "fieldName": "ariaLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-button",
+          "customElement": true,
+          "summary": "Action button with variants, tones, sizes and a loading state."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmButton",
+          "declaration": {
+            "name": "LmButton",
+            "module": "packages/components/src/button/button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/button/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmButton",
+          "declaration": {
+            "name": "LmButton",
+            "module": "./button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ButtonSize",
+          "declaration": {
+            "name": "ButtonSize",
+            "module": "./button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ButtonTone",
+          "declaration": {
+            "name": "ButtonTone",
+            "module": "./button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ButtonType",
+          "declaration": {
+            "name": "ButtonType",
+            "module": "./button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ButtonVariant",
+          "declaration": {
+            "name": "ButtonVariant",
+            "module": "./button.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/input/input.ts",
       "declarations": [
         {
@@ -2968,6 +3439,236 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/icon/icon.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Renders an inline SVG from the icon registry.",
+          "name": "LmIcon",
+          "cssProperties": [
+            {
+              "description": "Icon width and height.",
+              "name": "--lm-icon-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The icon wrapper.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Registered icon name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "IconSize"
+              },
+              "description": "Icon size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name. When omitted, the icon is decorative.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "flip",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Mirrors the icon horizontally for RTL or directional use.",
+              "default": "false",
+              "attribute": "flip",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Registered icon name.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "IconSize"
+              },
+              "description": "Icon size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name. When omitted, the icon is decorative.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "flip",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Mirrors the icon horizontally for RTL or directional use.",
+              "default": "false",
+              "fieldName": "flip"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-icon",
+          "customElement": true,
+          "summary": "Inline icon with an accessible name or decorative semantics."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmIcon",
+          "declaration": {
+            "name": "LmIcon",
+            "module": "packages/components/src/icon/icon.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerIcon",
+          "declaration": {
+            "name": "registerIcon",
+            "module": "packages/components/src/icon/icon.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/icon/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmIcon",
+          "declaration": {
+            "name": "LmIcon",
+            "module": "./icon.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerIcon",
+          "declaration": {
+            "name": "registerIcon",
+            "module": "./icon.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "IconSize",
+          "declaration": {
+            "name": "IconSize",
+            "module": "./icon.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/icon/icons.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "registerIcon",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "svg",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "getIcon",
+          "return": {
+            "type": {
+              "text": "string | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "registerIcon",
+          "declaration": {
+            "name": "registerIcon",
+            "module": "packages/components/src/icon/icons.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getIcon",
+          "declaration": {
+            "name": "getIcon",
+            "module": "packages/components/src/icon/icons.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/radio/radio.ts",
       "declarations": [
         {
@@ -3196,12 +3897,6 @@
               "name": "handleClick",
               "privacy": "private",
               "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleChange",
-              "privacy": "private",
-              "readonly": true
             }
           ],
           "attributes": [
@@ -3305,516 +4000,33 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/button/button.ts",
+      "path": "packages/components/src/spinner/spinner.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A button for actions, navigation and form submission.",
-          "name": "LmButton",
+          "description": "A loading indicator with a status role.",
+          "name": "LmSpinner",
           "cssProperties": [
             {
-              "description": "Background color.",
-              "name": "--lm-button-bg"
-            },
-            {
-              "description": "Foreground color.",
-              "name": "--lm-button-fg"
-            },
-            {
-              "description": "Border color.",
-              "name": "--lm-button-border"
+              "description": "Spinner width and height.",
+              "name": "--lm-spinner-size"
             }
           ],
           "cssParts": [
             {
-              "description": "The native button element.",
-              "name": "base"
-            },
-            {
-              "description": "The wrapper around the default slot.",
-              "name": "label"
-            },
-            {
-              "description": "The loading indicator.",
-              "name": "spinner"
-            },
-            {
-              "description": "The start icon slot.",
-              "name": "icon-start"
-            },
-            {
-              "description": "The end icon slot.",
-              "name": "icon-end"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The button label.",
-              "name": ""
-            },
-            {
-              "description": "Optional icon before the label.",
-              "name": "icon-start"
-            },
-            {
-              "description": "Optional icon after the label.",
-              "name": "icon-end"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "formAssociated",
-              "type": {
-                "text": "boolean"
-              },
-              "static": true,
-              "default": "true"
-            },
-            {
-              "kind": "field",
-              "name": "variant",
-              "privacy": "public",
-              "type": {
-                "text": "ButtonVariant"
-              },
-              "description": "Visual structure of the button.",
-              "default": "'solid'",
-              "attribute": "variant",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "ButtonTone"
-              },
-              "description": "Semantic intent of the button.",
-              "default": "'primary'",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "ButtonSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form submission.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "loading",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a spinner and blocks interaction.",
-              "default": "false",
-              "attribute": "loading",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "type",
-              "privacy": "public",
-              "type": {
-                "text": "ButtonType"
-              },
-              "description": "Native form behavior.",
-              "default": "'button'",
-              "attribute": "type"
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name used when submitting.",
-              "default": "''",
-              "attribute": "name"
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value used when submitting.",
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "ariaLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for icon-only buttons.",
-              "default": "''",
-              "attribute": "aria-label"
-            },
-            {
-              "kind": "field",
-              "name": "internals",
-              "type": {
-                "text": "ElementInternals | undefined"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "formDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "submitter",
-              "type": {
-                "text": "HTMLButtonElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "formAssociatedCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formDisabledCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "disabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "click",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "button",
-              "type": {
-                "text": "HTMLButtonElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "submit",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncSubmitter",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "removeSubmitter",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Native click event. It bubbles and is composed.",
-              "name": "click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "variant",
-              "type": {
-                "text": "ButtonVariant"
-              },
-              "description": "Visual structure of the button.",
-              "default": "'solid'",
-              "fieldName": "variant"
-            },
-            {
-              "name": "tone",
-              "type": {
-                "text": "ButtonTone"
-              },
-              "description": "Semantic intent of the button.",
-              "default": "'primary'",
-              "fieldName": "tone"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "ButtonSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form submission.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "loading",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a spinner and blocks interaction.",
-              "default": "false",
-              "fieldName": "loading"
-            },
-            {
-              "name": "type",
-              "type": {
-                "text": "ButtonType"
-              },
-              "description": "Native form behavior.",
-              "default": "'button'",
-              "fieldName": "type"
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name used when submitting.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value used when submitting.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "aria-label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for icon-only buttons.",
-              "default": "''",
-              "fieldName": "ariaLabel"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-button",
-          "customElement": true,
-          "summary": "Action button with variants, tones, sizes and a loading state."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmButton",
-          "declaration": {
-            "name": "LmButton",
-            "module": "packages/components/src/button/button.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/button/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmButton",
-          "declaration": {
-            "name": "LmButton",
-            "module": "./button.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ButtonSize",
-          "declaration": {
-            "name": "ButtonSize",
-            "module": "./button.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ButtonTone",
-          "declaration": {
-            "name": "ButtonTone",
-            "module": "./button.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ButtonType",
-          "declaration": {
-            "name": "ButtonType",
-            "module": "./button.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ButtonVariant",
-          "declaration": {
-            "name": "ButtonVariant",
-            "module": "./button.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/icon/icon.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Renders an inline SVG from the icon registry.",
-          "name": "LmIcon",
-          "cssProperties": [
-            {
-              "description": "Icon width and height.",
-              "name": "--lm-icon-size"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The icon wrapper.",
+              "description": "The spinning element.",
               "name": "base"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Registered icon name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "size",
               "privacy": "public",
               "type": {
-                "text": "IconSize"
+                "text": "SpinnerSize"
               },
-              "description": "Icon size.",
+              "description": "Spinner size.",
               "default": "'md'",
               "attribute": "size",
               "reflects": true
@@ -3826,39 +4038,18 @@
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name. When omitted, the icon is decorative.",
-              "default": "''",
+              "description": "Accessible loading message.",
+              "default": "'Loading'",
               "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "flip",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Mirrors the icon horizontally for RTL or directional use.",
-              "default": "false",
-              "attribute": "flip",
-              "reflects": true
             }
           ],
           "attributes": [
             {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Registered icon name.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
               "name": "size",
               "type": {
-                "text": "IconSize"
+                "text": "SpinnerSize"
               },
-              "description": "Icon size.",
+              "description": "Spinner size.",
               "default": "'md'",
               "fieldName": "size"
             },
@@ -3867,139 +4058,50 @@
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name. When omitted, the icon is decorative.",
-              "default": "''",
+              "description": "Accessible loading message.",
+              "default": "'Loading'",
               "fieldName": "label"
-            },
-            {
-              "name": "flip",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Mirrors the icon horizontally for RTL or directional use.",
-              "default": "false",
-              "fieldName": "flip"
             }
           ],
           "superclass": {
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-icon",
+          "tagName": "lm-spinner",
           "customElement": true,
-          "summary": "Inline icon with an accessible name or decorative semantics."
+          "summary": "Accessible loading spinner."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmIcon",
+          "name": "LmSpinner",
           "declaration": {
-            "name": "LmIcon",
-            "module": "packages/components/src/icon/icon.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "registerIcon",
-          "declaration": {
-            "name": "registerIcon",
-            "module": "packages/components/src/icon/icon.ts"
+            "name": "LmSpinner",
+            "module": "packages/components/src/spinner/spinner.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/icon/index.ts",
+      "path": "packages/components/src/spinner/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmIcon",
+          "name": "LmSpinner",
           "declaration": {
-            "name": "LmIcon",
-            "module": "./icon.js"
+            "name": "LmSpinner",
+            "module": "./spinner.js"
           }
         },
         {
           "kind": "js",
-          "name": "registerIcon",
+          "name": "SpinnerSize",
           "declaration": {
-            "name": "registerIcon",
-            "module": "./icon.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "IconSize",
-          "declaration": {
-            "name": "IconSize",
-            "module": "./icon.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/icon/icons.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "registerIcon",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "svg",
-              "type": {
-                "text": "string"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "getIcon",
-          "return": {
-            "type": {
-              "text": "string | undefined"
-            }
-          },
-          "parameters": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "registerIcon",
-          "declaration": {
-            "name": "registerIcon",
-            "module": "packages/components/src/icon/icons.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "getIcon",
-          "declaration": {
-            "name": "getIcon",
-            "module": "packages/components/src/icon/icons.ts"
+            "name": "SpinnerSize",
+            "module": "./spinner.js"
           }
         }
       ]
@@ -4783,114 +4885,6 @@
           "declaration": {
             "name": "TextareaSize",
             "module": "./textarea.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/spinner/spinner.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A loading indicator with a status role.",
-          "name": "LmSpinner",
-          "cssProperties": [
-            {
-              "description": "Spinner width and height.",
-              "name": "--lm-spinner-size"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The spinning element.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "SpinnerSize"
-              },
-              "description": "Spinner size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible loading message.",
-              "default": "'Loading'",
-              "attribute": "label"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "size",
-              "type": {
-                "text": "SpinnerSize"
-              },
-              "description": "Spinner size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible loading message.",
-              "default": "'Loading'",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-spinner",
-          "customElement": true,
-          "summary": "Accessible loading spinner."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSpinner",
-          "declaration": {
-            "name": "LmSpinner",
-            "module": "packages/components/src/spinner/spinner.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/spinner/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSpinner",
-          "declaration": {
-            "name": "LmSpinner",
-            "module": "./spinner.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "SpinnerSize",
-          "declaration": {
-            "name": "SpinnerSize",
-            "module": "./spinner.js"
           }
         }
       ]

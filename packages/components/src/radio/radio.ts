@@ -104,20 +104,21 @@ export class LmRadio extends LumbreElement {
   }
 
   private readonly handleClick = (event: MouseEvent): void => {
-    if (!this.checked) return;
+    if (this.isDisabled) return;
 
     event.preventDefault();
-    this.checked = false;
     const input = this.input;
-    if (input) input.checked = false;
-    this.emit('lm-radio-deselect', { value: this.value });
-  };
+    if (!input) return;
 
-  private readonly handleChange = (event: Event): void => {
-    const input = event.target as HTMLInputElement;
-    if (!input.checked) return;
+    if (this.checked) {
+      this.checked = false;
+      input.checked = false;
+      this.emit('lm-radio-deselect', { value: this.value });
+      return;
+    }
 
     this.checked = true;
+    input.checked = true;
     this.emit('lm-radio-select', { value: this.value });
   };
 
@@ -137,7 +138,6 @@ export class LmRadio extends LumbreElement {
             aria-label=${this.ariaLabel || nothing}
             ?disabled=${this.isDisabled}
             @click=${this.handleClick}
-            @change=${this.handleChange}
           />
         </span>
         <span part="label" class="label"><slot>${this.label}</slot></span>

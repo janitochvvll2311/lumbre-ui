@@ -136,6 +136,33 @@ describe('lm-radio-group in the browser', () => {
     expect(radio(group, 'pro').checked).toBe(true);
   });
 
+  it('keeps working after deselecting and reselecting', async () => {
+    const group = createGroup();
+    group.value = 'free';
+    await group.updateComplete;
+
+    const free = radio(group, 'free');
+
+    await userEvent.click(free);
+    await group.updateComplete;
+    expect(group.value).toBe('');
+
+    await userEvent.click(free);
+    await group.updateComplete;
+    expect(group.value).toBe('free');
+    expect(free.checked).toBe(true);
+
+    await userEvent.click(free);
+    await group.updateComplete;
+    expect(group.value).toBe('');
+
+    group.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await group.updateComplete;
+
+    expect(group.value).toBe('pro');
+  });
+
   it('deselects the active option when clicked again', async () => {
     const form = document.createElement('form');
     const group = document.createElement('lm-radio-group') as LmRadioGroup;
