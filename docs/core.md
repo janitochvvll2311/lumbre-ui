@@ -152,6 +152,7 @@ class LmRating extends LumbreFormControl {
       max="5"
       .value=${this.value}
       ?required=${this.required}
+      ?disabled=${this.isDisabled}
       aria-invalid=${this.field.invalid ? 'true' : nothing}
       aria-describedby=${this.field.describedBy || nothing}
       @input=${this.handleInput}
@@ -173,7 +174,19 @@ The base provides:
 - `formResetCallback`, `formStateRestoreCallback` and `formDisabledCallback`.
 - `checkValidity()`, `reportValidity()` and `setCustomValidity()`.
 - `markTouched()`, `syncFormValue()` and `validate()`.
+- `isDisabled`: effective disabled state, including a disabled fieldset/form.
 - `isFieldInvalid` and `inlineLabel` hooks for control-specific behavior.
+
+The base includes `formFieldStyles` through `static styles`. If you override
+styles, compose them with `LumbreFormControl.styles`:
+
+```ts
+static styles = [LumbreFormControl.styles, myStyles];
+```
+
+Custom validity set with `setCustomValidity()` is reapplied by the base
+`validate()`; subclasses that override `validate()` should call
+`super.validate()` or reapply their own validity.
 
 ## OverlayController
 

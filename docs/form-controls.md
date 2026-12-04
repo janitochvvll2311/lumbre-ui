@@ -128,6 +128,7 @@ class LmRating extends LumbreFormControl {
       max="5"
       .value=${this.value}
       ?required=${this.required}
+      ?disabled=${this.isDisabled}
       aria-invalid=${this.field.invalid ? 'true' : nothing}
       aria-describedby=${this.field.describedBy || nothing}
       @input=${this.handleInput}
@@ -146,7 +147,20 @@ class LmRating extends LumbreFormControl {
 Call `syncFormValue()` after every value change and `validate()` after changing
 the value or the validity rules. Override `isFieldInvalid` for controls whose
 invalid state is not `required && !value` (checkbox, switch, radio group).
-Override `inlineLabel` when the label must sit beside the control.
+Override `inlineLabel` when the label must sit beside the control. Use
+`this.isDisabled` for the native `disabled` attribute so a disabled fieldset or
+form also disables the control.
+
+The base includes `formFieldStyles` through `static styles`. If you override
+styles, compose them with `LumbreFormControl.styles`:
+
+```ts
+static styles = [LumbreFormControl.styles, myStyles];
+```
+
+`setCustomValidity()` messages persist across value changes and are reapplied
+by the base `validate()`. Override `validate()` carefully: call
+`super.validate()` or reapply your custom validity.
 
 For full control over the markup, use `FormFieldController` and
 `renderFormField` directly instead of the base class.

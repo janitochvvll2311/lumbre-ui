@@ -17,7 +17,7 @@ class TestFormControl extends LumbreFormControl {
       type="number"
       .value=${this.value}
       ?required=${this.required}
-      ?disabled=${this.disabled}
+      ?disabled=${this.isDisabled}
       aria-invalid=${this.field.invalid ? 'true' : nothing}
       aria-describedby=${this.field.describedBy || nothing}
       @input=${this.handleInput}
@@ -97,10 +97,62 @@ describe('LumbreFormControl in the browser', () => {
     expect((control.shadowRoot?.querySelector('input') as HTMLInputElement).value).toBe('');
   });
 
+  it('keeps checkValidity silent until the error is reported', async () => {
+    const { control } = createControl();
+    control.required = true;
+    await control.updateComplete;
+
+    expect(control.checkValidity()).toBe(false);
+    await control.updateComplete;
+    expect(control.shadowRoot?.querySelector('.help.error')).toBeNull();
+
+    expect(control.reportValidity()).toBe(false);
+    await control.updateComplete;
+    expect(control.shadowRoot?.querySelector('.help.error')).not.toBeNull();
+  });
+
+  it('keeps a custom validity message across value changes', async () => {
+    const { control } = createControl();
+    control.setCustomValidity('Pick an odd number.');
+    control.markTouched();
+    await control.updateComplete;
+
+    control.value = '4';
+    await control.updateComplete;
+
+    expect(control.checkValidity()).toBe(false);
+    expect(control.shadowRoot?.querySelector('.help.error')?.textContent).toBe(
+      'Pick an odd number.',
+    );
+
+    control.setCustomValidity('');
+    await control.updateComplete;
+    expect(control.checkValidity()).toBe(true);
+  });
+
+  it('inherits the disabled state from a fieldset', async () => {
+    const main = document.createElement('main');
+    const form = document.createElement('form');
+    const fieldset = document.createElement('fieldset');
+    fieldset.disabled = true;
+    const control = document.createElement('test-form-control') as TestFormControl;
+    control.name = 'rating';
+    fieldset.append(control);
+    form.append(fieldset);
+    main.append(form);
+    document.body.append(main);
+    await control.updateComplete;
+
+    expect(control.isDisabled).toBe(true);
+    expect((control.shadowRoot?.querySelector('input') as HTMLInputElement).disabled).toBe(true);
+  });
+
   it('has no axe violations in help and error states', async () => {
     const { control } = createControl();
     control.helpText = 'From 1 to 10.';
     control.required = true;
+    await control.updateComplete;
+    control.reportValidity();
     await control.updateComplete;
 
     const results = await axe.run(document.body);

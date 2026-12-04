@@ -1,7 +1,7 @@
 import type { PropertyValues } from 'lit';
 import { LumbreElement } from './lumbre-element.js';
 import { FormControlController, type FormControlControllerOptions } from './form-control.js';
-import { FormFieldController, renderFormField } from './form-field.js';
+import { FormFieldController, formFieldStyles, renderFormField } from './form-field.js';
 
 /**
  * Base class for form-associated custom controls.
@@ -21,6 +21,7 @@ import { FormFieldController, renderFormField } from './form-field.js';
  */
 export abstract class LumbreFormControl extends LumbreElement {
   static formAssociated = true;
+  static styles = formFieldStyles;
 
   static properties = {
     name: { type: String, reflect: true },
@@ -53,6 +54,9 @@ export abstract class LumbreFormControl extends LumbreElement {
   protected readonly formControl: FormControlController;
   protected readonly field: FormFieldController;
 
+  private customValidityMessage = '';
+  private suppressInvalidEvent = false;
+
   constructor(options: FormControlControllerOptions = {}) {
     super();
 
@@ -76,12 +80,19 @@ export abstract class LumbreFormControl extends LumbreElement {
   }
 
   private readonly handleInvalid = (): void => {
+    if (this.suppressInvalidEvent) return;
     this.field.markTouched();
   };
 
+  /** Effective disabled state, including a disabled fieldset/form. */
+  get isDisabled(): boolean {
+    return this.formControl.disabled;
+  }
+
   /** Control-specific invalid state, combined with `invalid` and `touched`. */
   protected get isFieldInvalid(): boolean {
-    return this.required && !this.value;
+    const internalsInvalid = !(this.formControl.validity?.valid ?? true);
+    return internalsInvalid || (this.required && !this.value);
   }
 
   /** Renders the label beside the control instead of above it. */
@@ -95,6 +106,9 @@ export abstract class LumbreFormControl extends LumbreElement {
   /** Applies the form validity rules. Override for custom validity mapping. */
   protected validate(): void {
     this.formControl.validate();
+    if (this.customValidityMessage) {
+      this.formControl.setValidity({ customError: true }, this.customValidityMessage);
+    }
   }
 
   /** Pushes the current value into the form. */
@@ -108,7 +122,12 @@ export abstract class LumbreFormControl extends LumbreElement {
   }
 
   checkValidity(): boolean {
-    return this.formControl.checkValidity();
+    this.suppressInvalidEvent = true;
+    try {
+      return this.formControl.checkValidity();
+    } finally {
+      this.suppressInvalidEvent = false;
+    }
   }
 
   reportValidity(): boolean {
@@ -117,11 +136,13 @@ export abstract class LumbreFormControl extends LumbreElement {
   }
 
   setCustomValidity(message: string): void {
+    this.customValidityMessage = message;
     this.formControl.setValidity(message ? { customError: true } : {}, message);
     this.requestUpdate();
   }
 
   formResetCallback(): void {
+    this.customValidityMessage = '';
     this.field.reset();
     this.formControl.reset();
   }
