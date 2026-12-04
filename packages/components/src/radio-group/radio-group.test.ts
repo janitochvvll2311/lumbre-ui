@@ -64,6 +64,21 @@ describe('lm-radio-group', () => {
     expect((onChange.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ value: 'pro' });
   });
 
+  it('clears the value when the selected option is clicked again', async () => {
+    const group = createGroup('free');
+    await group.updateComplete;
+
+    const onChange = vi.fn();
+    group.addEventListener('lm-change', onChange);
+
+    radio(group, 'free').click();
+    await group.updateComplete;
+
+    expect(group.value).toBe('');
+    expect(radio(group, 'free').checked).toBe(false);
+    expect((onChange.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ value: '' });
+  });
+
   it('syncs the checked state when value changes programmatically', async () => {
     const group = createGroup();
     await group.updateComplete;

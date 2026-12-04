@@ -118,13 +118,14 @@ Required and invalid:
 
 `<lm-radio-group>` is form-associated. The selected option submits `name=value`; no selection submits nothing. It implements `formResetCallback`, `formStateRestoreCallback` and `formDisabledCallback`.
 
-Validation covers `required` and custom errors. Invalid groups set `aria-invalid="true"` and expose the message with `aria-describedby`. Errors are announced through a persistent polite status region.
+Clicking the selected option again clears the selection and emits `lm-change` with `value: ""`. Validation covers `required` and custom errors. Invalid groups set `aria-invalid="true"` and expose the message with `aria-describedby`. Errors are announced through a persistent polite status region.
 
 ## Keyboard and accessibility
 
 - The group uses a roving tabindex: Tab enters at the selected option or the first enabled one.
 - Arrow keys move to the next/previous enabled option and select it.
 - Home and End jump to the first and last enabled option.
+- Clicking or activating the selected option again deselects it.
 - Disabled options are skipped and removed from the tab order.
 - The fieldset/legend relationship provides the group name; options are native radio inputs.
 - `prefers-reduced-motion`, `forced-colors` and RTL are supported.

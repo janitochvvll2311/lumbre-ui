@@ -38,47 +38,71 @@ export const radioStyles = css`
     min-block-size: var(--lm-touch-target, 0);
   }
 
-  .radio {
-    box-sizing: border-box;
-    display: grid;
+  .indicator {
+    position: relative;
+    display: inline-flex;
     flex: none;
-    place-content: center;
     width: var(--lm-radio-size);
     height: var(--lm-radio-size);
-    margin: 0;
+  }
+
+  .box {
+    box-sizing: border-box;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-content: center;
     border: 1px solid var(--lm-radio-border);
     border-radius: 50%;
     background: var(--lm-radio-bg);
-    cursor: pointer;
-    appearance: none;
     transition:
-      background-color var(--lm-radio-duration) var(--lm-radio-easing),
-      border-color var(--lm-radio-duration) var(--lm-radio-easing);
+      border-color var(--lm-radio-duration) var(--lm-radio-easing),
+      opacity var(--lm-radio-duration) var(--lm-radio-easing);
   }
 
-  .radio:hover:not(:disabled) {
+  .control:hover:not(.disabled) .box {
     border-color: var(--lm-radio-accent);
   }
 
-  .radio:checked {
+  .box.checked {
     border-color: var(--lm-radio-accent);
   }
 
-  .radio:checked::after {
-    content: '';
+  .dot {
     width: 50%;
     height: 50%;
     border-radius: 50%;
     background: var(--lm-radio-accent);
+    opacity: 0;
+    transition: opacity var(--lm-radio-duration) var(--lm-radio-easing);
   }
 
-  .radio:focus-visible {
+  .box.checked .dot {
+    opacity: 1;
+  }
+
+  .radio {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .indicator:has(.radio:focus-visible) .box {
     outline: 2px solid var(--lm-color-focus, #4666e0);
     outline-offset: 2px;
   }
 
   .radio:disabled {
     cursor: not-allowed;
+  }
+
+  .control.disabled .box,
+  .control.disabled .label {
     opacity: 0.55;
   }
 
@@ -102,19 +126,19 @@ export const radioStyles = css`
   }
 
   @media (forced-colors: active) {
-    .radio {
+    .box {
       border: 1px solid ButtonText;
     }
 
-    .radio:checked {
+    .box.checked {
       border-color: Highlight;
     }
 
-    .radio:checked::after {
+    .box.checked .dot {
       background: Highlight;
     }
 
-    .radio:focus-visible {
+    .indicator:has(.radio:focus-visible) .box {
       outline: 2px solid Highlight;
     }
   }

@@ -256,6 +256,21 @@ export class LmRadioGroup extends LumbreElement {
     this.selectValue(detail.value);
   };
 
+  private readonly handleRadioDeselect = (event: Event): void => {
+    event.stopPropagation();
+    if (this.isDisabled) return;
+
+    const detail = (event as CustomEvent<{ value: string }>).detail;
+    if (this.value !== detail.value) return;
+
+    this.value = '';
+    this.syncFormValue();
+    this.syncRadios();
+    this.validate();
+    this.emit('lm-change', { value: '' });
+    this.requestUpdate();
+  };
+
   private readonly handleKeydown = (event: KeyboardEvent): void => {
     const keys = ['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft', 'Home', 'End'];
     if (!keys.includes(event.key)) return;
@@ -325,6 +340,7 @@ export class LmRadioGroup extends LumbreElement {
     for (const radio of radios) {
       if (!this.boundRadios.has(radio)) {
         radio.addEventListener('lm-radio-select', this.handleRadioSelect);
+        radio.addEventListener('lm-radio-deselect', this.handleRadioDeselect);
         this.boundRadios.add(radio);
       }
 

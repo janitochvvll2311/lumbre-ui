@@ -59,6 +59,22 @@ describe('lm-radio', () => {
     expect((onSelect.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ value: 'a' });
   });
 
+  it('deselects when the checked option is clicked again', async () => {
+    const radio = createRadio();
+    radio.value = 'a';
+    radio.checked = true;
+    await radio.updateComplete;
+
+    const onDeselect = vi.fn();
+    radio.addEventListener('lm-radio-deselect', onDeselect);
+
+    radio.click();
+    await radio.updateComplete;
+
+    expect(radio.checked).toBe(false);
+    expect((onDeselect.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ value: 'a' });
+  });
+
   it('delegates focus and click', async () => {
     const radio = createRadio();
     await radio.updateComplete;

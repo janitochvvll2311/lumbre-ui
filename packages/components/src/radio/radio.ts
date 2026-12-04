@@ -93,6 +93,16 @@ export class LmRadio extends LumbreElement {
     this.requestUpdate();
   }
 
+  private readonly handleClick = (event: MouseEvent): void => {
+    if (!this.checked) return;
+
+    event.preventDefault();
+    this.checked = false;
+    const input = this.input;
+    if (input) input.checked = false;
+    this.emit('lm-radio-deselect', { value: this.value });
+  };
+
   private readonly handleChange = (event: Event): void => {
     const input = event.target as HTMLInputElement;
     if (!input.checked) return;
@@ -104,16 +114,22 @@ export class LmRadio extends LumbreElement {
   protected render() {
     return html`
       <label part="control" class="control ${this.isDisabled ? 'disabled' : ''}">
-        <input
-          part="input"
-          class="radio"
-          type="radio"
-          .checked=${this.checked}
-          tabindex=${this.tabIndexValue}
-          aria-label=${this.ariaLabel || nothing}
-          ?disabled=${this.isDisabled}
-          @change=${this.handleChange}
-        />
+        <span class="indicator">
+          <span class="box ${this.checked ? 'checked' : ''}" aria-hidden="true">
+            <span class="dot"></span>
+          </span>
+          <input
+            part="input"
+            class="radio"
+            type="radio"
+            .checked=${this.checked}
+            tabindex=${this.tabIndexValue}
+            aria-label=${this.ariaLabel || nothing}
+            ?disabled=${this.isDisabled}
+            @click=${this.handleClick}
+            @change=${this.handleChange}
+          />
+        </span>
         <span part="label" class="label"><slot>${this.label}</slot></span>
       </label>
     `;

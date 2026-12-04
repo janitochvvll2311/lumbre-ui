@@ -111,6 +111,45 @@ describe('lm-radio-group in the browser', () => {
     expect(new FormData(form).get('plan')).toBe('free');
   });
 
+  it('deselects the active option when clicked again', async () => {
+    const form = document.createElement('form');
+    const group = document.createElement('lm-radio-group') as LmRadioGroup;
+    group.label = 'Plan';
+    group.name = 'plan';
+    group.setAttribute('value', 'free');
+    group.innerHTML = `
+      <lm-radio value="free">Free</lm-radio>
+      <lm-radio value="pro">Pro</lm-radio>
+    `;
+    form.append(group);
+    document.body.append(form);
+    await group.updateComplete;
+
+    expect(new FormData(form).get('plan')).toBe('free');
+
+    radio(group, 'free').click();
+    await group.updateComplete;
+
+    expect(group.value).toBe('');
+    expect(new FormData(form).get('plan')).toBeNull();
+  });
+
+  it('draws the inner dot for the selected option', async () => {
+    const group = createGroup();
+    group.value = 'free';
+    await group.updateComplete;
+
+    const selected = radio(group, 'free');
+    const unselected = radio(group, 'pro');
+    const selectedDot = selected.shadowRoot?.querySelector('.dot');
+    const unselectedDot = unselected.shadowRoot?.querySelector('.dot');
+    const box = selected.shadowRoot?.querySelector('.box');
+
+    expect(box?.getBoundingClientRect().width).toBeGreaterThan(0);
+    expect(getComputedStyle(selectedDot as Element).opacity).toBe('1');
+    expect(getComputedStyle(unselectedDot as Element).opacity).toBe('0');
+  });
+
   it('blocks submission when required and clears the error after selecting', async () => {
     const form = document.createElement('form');
     const group = document.createElement('lm-radio-group') as LmRadioGroup;
