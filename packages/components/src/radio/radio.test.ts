@@ -48,12 +48,10 @@ describe('lm-radio', () => {
     radio.value = 'a';
     await radio.updateComplete;
 
-    const input = radio.shadowRoot?.querySelector('input') as HTMLInputElement;
     const onSelect = vi.fn();
     radio.addEventListener('lm-radio-select', onSelect);
 
-    input.checked = true;
-    input.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    radio.click();
 
     expect(radio.checked).toBe(true);
     expect((onSelect.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ value: 'a' });

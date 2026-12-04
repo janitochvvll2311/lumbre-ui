@@ -54,9 +54,7 @@ describe('lm-radio-group', () => {
     const onChange = vi.fn();
     group.addEventListener('lm-change', onChange);
 
-    const input = radio(group, 'pro').shadowRoot?.querySelector('input') as HTMLInputElement;
-    input.checked = true;
-    input.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    radio(group, 'pro').click();
 
     expect(group.value).toBe('pro');
     expect(radio(group, 'pro').checked).toBe(true);
