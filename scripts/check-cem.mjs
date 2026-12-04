@@ -17,7 +17,12 @@ const SORTED_ARRAYS = new Set([
 function keyOf(value) {
   if (!value || typeof value !== 'object') return String(value);
   if (value.path) return value.path;
-  if (value.kind && value.name) return `${value.kind}:${value.name}`;
+  if (value.kind && value.name) {
+    const declaration = value.declaration
+      ? `${value.declaration.module ?? ''}:${value.declaration.name ?? ''}`
+      : '';
+    return `${value.kind}:${value.name}:${declaration}`;
+  }
   return value.name ?? JSON.stringify(value);
 }
 
