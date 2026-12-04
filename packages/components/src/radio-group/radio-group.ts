@@ -161,6 +161,10 @@ export class LmRadioGroup extends LumbreElement {
     return this.formControl.disabled;
   }
 
+  private get isInvalid(): boolean {
+    return this.invalid || (this.touched && this.required && !this.value);
+  }
+
   override focus(options?: FocusOptions): void {
     const radios = this.enabledRadios;
     const selected = radios.find((radio) => radio.value === this.value) ?? radios[0];
@@ -191,6 +195,7 @@ export class LmRadioGroup extends LumbreElement {
   reportValidity(): boolean {
     this.touched = true;
     this.validate();
+    this.syncRadios();
     this.requestUpdate();
     return this.formControl.reportValidity();
   }
@@ -236,7 +241,13 @@ export class LmRadioGroup extends LumbreElement {
       this.syncFormValue();
     }
 
-    if (changed.has('value') || changed.has('disabled') || changed.has('size')) {
+    if (
+      changed.has('value') ||
+      changed.has('disabled') ||
+      changed.has('size') ||
+      changed.has('invalid') ||
+      changed.has('required')
+    ) {
       this.syncRadios();
     }
 
@@ -272,6 +283,7 @@ export class LmRadioGroup extends LumbreElement {
     const detail = (event as CustomEvent<{ value: string }>).detail;
     if (this.value !== detail.value) return;
 
+    this.touched = true;
     this.value = '';
     this.syncFormValue();
     this.syncRadios();
@@ -316,6 +328,7 @@ export class LmRadioGroup extends LumbreElement {
 
     this.touched = true;
     this.validate();
+    this.syncRadios();
     this.requestUpdate();
   };
 
@@ -345,6 +358,7 @@ export class LmRadioGroup extends LumbreElement {
   private syncRadios(): void {
     const radios = this.radios;
     const disabled = this.isDisabled;
+    const invalid = this.isInvalid;
 
     for (const radio of radios) {
       if (!this.boundRadios.has(radio)) {
@@ -355,6 +369,7 @@ export class LmRadioGroup extends LumbreElement {
 
       radio.size = this.size;
       radio.checked = radio.value === this.value;
+      radio.invalid = invalid;
       radio.setGroupDisabled(disabled);
       radio.setTabIndex(-1);
     }
@@ -390,7 +405,7 @@ export class LmRadioGroup extends LumbreElement {
   }
 
   protected render() {
-    const invalid = this.invalid || (this.touched && this.required && !this.value);
+    const invalid = this.isInvalid;
     const errorText = invalid
       ? this.errorMessage || this.lastValidationMessage || 'Invalid value'
       : '';

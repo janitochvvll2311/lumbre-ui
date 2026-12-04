@@ -39,6 +39,7 @@ export class LmRadio extends LumbreElement {
     value: { type: String, reflect: true },
     checked: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
+    invalid: { type: Boolean, reflect: true },
     label: { type: String },
     ariaLabel: { attribute: 'aria-label', type: String },
   };
@@ -51,6 +52,8 @@ export class LmRadio extends LumbreElement {
   declare checked: boolean;
   /** Disables the option. */
   declare disabled: boolean;
+  /** Marks the option as invalid, normally set by the group. */
+  declare invalid: boolean;
   /** Visible label. */
   declare label: string;
   /** Accessible name when no visible label is rendered. */
@@ -65,6 +68,7 @@ export class LmRadio extends LumbreElement {
     this.value = '';
     this.checked = false;
     this.disabled = false;
+    this.invalid = false;
     this.label = '';
     this.ariaLabel = '';
   }
