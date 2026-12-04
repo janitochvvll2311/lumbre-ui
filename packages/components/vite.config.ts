@@ -21,6 +21,7 @@ export default defineConfig({
         'input/index': fileURLToPath(new URL('./src/input/index.ts', import.meta.url)),
         'radio/index': fileURLToPath(new URL('./src/radio/index.ts', import.meta.url)),
         'radio-group/index': fileURLToPath(new URL('./src/radio-group/index.ts', import.meta.url)),
+        'select/index': fileURLToPath(new URL('./src/select/index.ts', import.meta.url)),
         'spinner/index': fileURLToPath(new URL('./src/spinner/index.ts', import.meta.url)),
         'switch/index': fileURLToPath(new URL('./src/switch/index.ts', import.meta.url)),
         'textarea/index': fileURLToPath(new URL('./src/textarea/index.ts', import.meta.url)),
