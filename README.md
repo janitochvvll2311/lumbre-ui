@@ -2,7 +2,7 @@
 
 Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 
-**Estado:** Fase 0 fusionada. Fase 1 en curso: `lm-input` listo; le siguen el resto de controles de formulario. Pendientes de Fase 0: Firefox/WebKit, sitio de docs y Lucide.
+**Estado:** Fase 1 completada. Formularios, primitivas de layout y `lm-page-grid` entregados. Deuda de Fase 0 pendiente: Firefox/WebKit, SSR smoke, `size-limit`, utilidades de test y fixtures, helper de Playwright de viewport, sitio de docs, Lucide, catálogos de `@lit/localize` y protección de `main`. La API de extensión de formularios está en curso en la feature «API de extensión para formularios». Siguiente: Fase 2 — Overlays.
 
 - Paquetes previstos: `@lumbre-ui/*`
 - Etiquetas: `<lm-*>`
@@ -24,13 +24,13 @@ bun run test:browser # Chromium + axe
 bun run build
 ```
 
-The playground is served at `http://0.0.0.0:5179` and through the HTTPS proxy at `https://lumbre.kolibsoftware.com/`.
+The playground is served at `http://0.0.0.0:5179` and through the HTTPS proxy at `https://lumbre.kolibsoftware.com/` (VPN only).
 
 ## Paquetes
 
 - `@lumbre-ui/tokens` — tokens DTCG, `tokens.css`, `base.css`, `tokens.js` y `tokens.d.ts`.
 - `@lumbre-ui/core` — `LumbreElement`, `defineElement`, `emit` y `ViewportController`.
-- `@lumbre-ui/components` — componentes publicados; hoy incluye `lm-button`, `lm-checkbox`, `lm-cluster`, `lm-grid`, `lm-icon`, `lm-input`, `lm-page-grid`, `lm-radio-group`, `lm-select`, `lm-slider`, `lm-spinner`, `lm-stack`, `lm-switch` y `lm-textarea`.
+- `@lumbre-ui/components` — componentes publicados; hoy incluye `lm-button`, `lm-checkbox`, `lm-cluster`, `lm-grid`, `lm-icon`, `lm-input`, `lm-page-grid`, `lm-radio`, `lm-radio-group`, `lm-select`, `lm-slider`, `lm-spinner`, `lm-stack`, `lm-switch` y `lm-textarea`.
 
 ## Licencia
 
