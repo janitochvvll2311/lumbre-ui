@@ -7,7 +7,7 @@ const columnCount = `var(--lm-page-columns, var(--lm-page-columns-default, ${col
 function gapRules(): CSSResult {
   return unsafeCSS(
     Object.entries(layoutGaps)
-      .map(([gap, value]) => `:host([gap='${gap}']) { --lm-page-grid-gap: ${value}; }`)
+      .map(([gap, value]) => `:host([gap='${gap}']) { --lm-page-grid-gap-default: ${value}; }`)
       .join('\n'),
   );
 }

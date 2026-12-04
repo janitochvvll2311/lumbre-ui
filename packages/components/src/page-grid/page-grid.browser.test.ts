@@ -96,17 +96,22 @@ describe('lm-page-grid in the browser', () => {
     expect(columnCount(grid)).toBe(8);
   });
 
-  it('honors custom property overrides on an ancestor', async () => {
-    const wrapper = document.createElement('div');
-    wrapper.style.setProperty('--lm-page-columns', '6');
-    wrapper.style.setProperty('--lm-page-grid-gap', '10px');
-    const grid = document.createElement('lm-page-grid') as LmPageGrid;
-    wrapper.append(grid);
-    document.body.append(wrapper);
-    await grid.updateComplete;
+  it('honors custom property overrides on an ancestor in tablet and mobile modes', async () => {
+    for (const viewport of ['tablet', 'mobile'] as const) {
+      document.body.replaceChildren();
+      const wrapper = document.createElement('div');
+      wrapper.dataset.viewport = viewport;
+      wrapper.style.setProperty('--lm-page-columns', '6');
+      wrapper.style.setProperty('--lm-page-grid-gap', '10px');
+      const grid = document.createElement('lm-page-grid') as LmPageGrid;
+      wrapper.append(grid);
+      document.body.append(wrapper);
+      await grid.updateComplete;
 
-    expect(columnCount(grid)).toBe(6);
-    expect(getComputedStyle(grid).columnGap).toBe('10px');
+      expect(grid.dataset.viewport).toBe(viewport);
+      expect(columnCount(grid)).toBe(6);
+      expect(getComputedStyle(grid).columnGap).toBe('10px');
+    }
   });
 
   it('can opt out of size containment', async () => {

@@ -66,12 +66,12 @@ Direct children without `data-span` span all available columns.
 
 ### CSS custom properties
 
-| Property             | Description                                                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------------- |
-| `--lm-page-columns`  | Column count override, inherited from the element or any ancestor. Defaults to 12, 8 or 4 by mode |
-| `--lm-page-grid-gap` | Space between rows and columns, inherited from the element or any ancestor. Overrides `gap`       |
-| `--lm-content-max`   | Consumed as the host `max-inline-size`. Defaults to `72rem`                                       |
-| `--lm-page-gutter`   | Consumed as the host inline padding. Defaults to `1.5rem`                                         |
+| Property             | Description                                                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `--lm-page-columns`  | Column count override, inherited from the element or any ancestor. Defaults to 12, 8 or 4 by mode                               |
+| `--lm-page-grid-gap` | Space between rows and columns, inherited from the element or any ancestor. Overrides `gap`                                     |
+| `--lm-content-max`   | Consumed as the host `max-inline-size`. Component fallback is `72rem`; with `tokens.css`, mobile sets `100%`                    |
+| `--lm-page-gutter`   | Consumed as the host inline padding. Component fallback is `1.5rem`; with `tokens.css`, tablet uses `1.25rem` and mobile `1rem` |
 
 ## Page frame behavior
 
