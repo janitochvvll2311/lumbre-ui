@@ -236,7 +236,13 @@ export class LmRadioGroup extends LumbreElement {
       this.syncFormValue();
     }
 
-    if (changed.has('value') || changed.has('disabled') || changed.has('size')) {
+    if (
+      changed.has('value') ||
+      changed.has('disabled') ||
+      changed.has('size') ||
+      changed.has('invalid') ||
+      changed.has('required')
+    ) {
       this.syncRadios();
     }
 
@@ -346,6 +352,7 @@ export class LmRadioGroup extends LumbreElement {
   private syncRadios(): void {
     const radios = this.radios;
     const disabled = this.isDisabled;
+    const invalid = this.invalid || (this.touched && this.required && !this.value);
 
     for (const radio of radios) {
       if (!this.boundRadios.has(radio)) {
@@ -356,6 +363,7 @@ export class LmRadioGroup extends LumbreElement {
 
       radio.size = this.size;
       radio.checked = radio.value === this.value;
+      radio.invalid = invalid;
       radio.setGroupDisabled(disabled);
       radio.setTabIndex(-1);
     }

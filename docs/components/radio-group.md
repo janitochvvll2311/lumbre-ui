@@ -163,6 +163,7 @@ Clicking the selected option again clears the selection and emits `lm-change` wi
 - Clicking the selected option again deselects it; keyboard activation keeps the selection, following the ARIA radio pattern.
 - Disabled options are skipped and removed from the tab order.
 - The fieldset/legend relationship provides the group name; options are native radio inputs.
+- When the group is invalid, focused radios use the danger focus ring.
 - `prefers-reduced-motion`, `forced-colors` and RTL are supported.
 
 ## Contract
