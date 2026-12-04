@@ -27,6 +27,7 @@ app.innerHTML = `
       <label>
         Viewport
         <select id="viewport">
+          <option value="auto" selected>Auto</option>
           <option value="desktop">Desktop</option>
           <option value="tablet">Tablet</option>
           <option value="mobile">Mobile</option>
@@ -217,8 +218,43 @@ theme?.addEventListener('change', () => {
   }
 });
 
+const TABLET_MIN = 700;
+const DESKTOP_MIN = 1100;
+
+type ViewportMode = 'auto' | 'desktop' | 'tablet' | 'mobile';
+
+function resolveViewport(width: number): Exclude<ViewportMode, 'auto'> {
+  if (width < TABLET_MIN) return 'mobile';
+  if (width < DESKTOP_MIN) return 'tablet';
+  return 'desktop';
+}
+
+function applyViewport(mode: ViewportMode): void {
+  const root = document.documentElement;
+
+  if (mode === 'auto') {
+    root.dataset.viewport = resolveViewport(window.innerWidth);
+    delete root.dataset.viewportMode;
+    return;
+  }
+
+  root.dataset.viewport = mode;
+  root.dataset.viewportMode = mode;
+}
+
+let viewportMode: ViewportMode = 'auto';
+
 viewport?.addEventListener('change', () => {
-  const value = viewport.value;
-  document.documentElement.dataset.viewport = value;
-  document.documentElement.dataset.viewportMode = value;
+  viewportMode = viewport.value as ViewportMode;
+  applyViewport(viewportMode);
 });
+
+window.addEventListener(
+  'resize',
+  () => {
+    if (viewportMode === 'auto') applyViewport('auto');
+  },
+  { passive: true },
+);
+
+applyViewport(viewportMode);
