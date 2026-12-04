@@ -4,6 +4,7 @@ import '@lumbre-ui/components/button';
 import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
 import '@lumbre-ui/components/spinner';
+import '@lumbre-ui/components/textarea';
 import './styles.css';
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -91,6 +92,26 @@ app.innerHTML = `
         <lm-input label="Search" name="search" type="search" size="sm">
           <lm-icon slot="prefix" name="search"></lm-icon>
         </lm-input>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Textarea</h2>
+      <div class="fields">
+        <lm-textarea label="Notes" name="notes"></lm-textarea>
+        <lm-textarea
+          label="Notes"
+          name="notes-help"
+          help-text="Markdown is supported."
+          rows="5"
+        ></lm-textarea>
+        <lm-textarea label="Required" name="notes-required" required></lm-textarea>
+        <lm-textarea
+          label="Notes"
+          name="notes-invalid"
+          invalid
+          error-message="Add at least one line."
+        ></lm-textarea>
       </div>
     </section>
 

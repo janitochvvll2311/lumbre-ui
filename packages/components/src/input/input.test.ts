@@ -104,6 +104,20 @@ describe('lm-input', () => {
     expect(input?.getAttribute('aria-describedby')).toBe(help?.id);
   });
 
+  it('shows a default error for declarative invalid without a message', async () => {
+    const element = createInput();
+    element.label = 'Email';
+    element.invalid = true;
+    await element.updateComplete;
+
+    const error = element.shadowRoot?.querySelector('.help.error');
+    const live = element.shadowRoot?.querySelector('.live');
+
+    expect(error?.textContent).toContain('Invalid value');
+    expect(live?.textContent).toContain('Invalid value');
+    expect(element.shadowRoot?.querySelector('input')?.getAttribute('aria-invalid')).toBe('true');
+  });
+
   it('shows an error and marks the input invalid', async () => {
     const element = createInput();
     element.label = 'Email';
