@@ -75,6 +75,59 @@ The effective value is reflected as `data-presentation` on the host. `setPresent
 
 See [Form controls](./form-controls.md).
 
+## FormFieldController
+
+Owns the label, help, error, ids and ARIA wiring shared by form fields. It does
+not render by itself.
+
+```ts
+import { FormFieldController, renderFormField } from '@lumbre-ui/core';
+
+private field = new FormFieldController(this, {
+  idPrefix: 'lm-rating',
+  isInvalid: () => this.required && !this.value,
+  validationMessage: () => this.validityMessage,
+});
+```
+
+- `id`, `labelId`, `helpId`, `errorId`: generated, stable ids.
+- `invalid`: `host.invalid` or `touched` plus the control-specific `isInvalid`.
+- `errorText`: `error-message`, then the validation message, then a fallback.
+- `helpVisible` and `describedBy`: help/error precedence for `aria-describedby`.
+- `markTouched()` and `reset()`: validation lifecycle.
+- `handleHelpSlot`: tracks slotted help content.
+
+`renderFormField({ field, control, inline })` renders the standard field
+structure: label, control, help/error and a visually hidden `role="status"`.
+Use `inline` when the label sits beside the control (checkbox, switch).
+
+```ts
+protected render() {
+  return renderFormField({
+    field: this.field,
+    control: html`<input
+      id=${this.field.id}
+      aria-invalid=${this.field.invalid ? 'true' : nothing}
+      aria-describedby=${this.field.describedBy || nothing}
+      ?required=${this.field.required}
+    />`,
+  });
+}
+```
+
+The control is responsible for `aria-invalid`, `aria-describedby` and the
+programmatic `required` state; the asterisk is only the visual cue.
+
+`formFieldStyles` provides the shared `.field`, `.label`, `.required`, `.help`
+and visually hidden `.live` styles. Add it to the component styles:
+
+```ts
+static styles = [formFieldStyles, myControlStyles];
+```
+
+Custom controls that need a different structure can use the controller getters
+directly and skip `renderFormField`.
+
 ## OverlayController
 
 Minimal open/close state with optional focus restoration.
@@ -87,12 +140,13 @@ It does not position or trap focus; that belongs to the presentation layer.
 
 ## Utilities
 
-| Utility | Description |
-|---|---|
-| `createId(prefix?)` | Unique id for ARIA relationships |
+| Utility                  | Description                            |
+| ------------------------ | -------------------------------------- |
+| `createId(prefix?)`      | Unique id for ARIA relationships       |
 | `prefersReducedMotion()` | Reads `prefers-reduced-motion: reduce` |
-| `prefersContrast()` | Reads `prefers-contrast: more` |
-| `visuallyHiddenStyles` | CSSResult for visually hidden content |
+| `prefersContrast()`      | Reads `prefers-contrast: more`         |
+| `visuallyHiddenStyles`   | CSSResult for visually hidden content  |
+| `formFieldStyles`        | CSSResult for the shared field chrome  |
 
 ```ts
 static styles = [baseStyles, visuallyHiddenStyles];
