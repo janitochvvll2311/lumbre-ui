@@ -91,28 +91,28 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/checkbox/checkbox.ts",
+      "path": "packages/components/src/switch/switch.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A checkbox with a label, help text and native form support.",
-          "name": "LmCheckbox",
+          "description": "A switch for boolean settings, with a label, help text and native form support.",
+          "name": "LmSwitch",
           "cssProperties": [
             {
-              "description": "Checkbox width and height.",
-              "name": "--lm-checkbox-size"
+              "description": "Track width.",
+              "name": "--lm-switch-width"
             },
             {
-              "description": "Unchecked background.",
-              "name": "--lm-checkbox-bg"
+              "description": "Track height.",
+              "name": "--lm-switch-height"
             },
             {
-              "description": "Unchecked border color.",
-              "name": "--lm-checkbox-border"
+              "description": "Unchecked track color.",
+              "name": "--lm-switch-off"
             },
             {
-              "description": "Checked background.",
-              "name": "--lm-checkbox-accent"
+              "description": "Checked track color.",
+              "name": "--lm-switch-on"
             }
           ],
           "cssParts": [
@@ -121,11 +121,11 @@
               "name": "field"
             },
             {
-              "description": "The checkbox and label row.",
+              "description": "The switch and label row.",
               "name": "control"
             },
             {
-              "description": "The native checkbox.",
+              "description": "The native checkbox with switch semantics.",
               "name": "input"
             },
             {
@@ -166,7 +166,7 @@
               "name": "size",
               "privacy": "public",
               "type": {
-                "text": "CheckboxSize"
+                "text": "SwitchSize"
               },
               "description": "Control size.",
               "default": "'md'",
@@ -210,18 +210,6 @@
             },
             {
               "kind": "field",
-              "name": "indeterminate",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the indeterminate state.",
-              "default": "false",
-              "attribute": "indeterminate",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -260,7 +248,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the checkbox is required.",
+              "description": "Whether the switch is required.",
               "default": "false",
               "attribute": "required",
               "reflects": true
@@ -584,7 +572,7 @@
             {
               "name": "size",
               "type": {
-                "text": "CheckboxSize"
+                "text": "SwitchSize"
               },
               "description": "Control size.",
               "default": "'md'",
@@ -618,15 +606,6 @@
               "fieldName": "checked"
             },
             {
-              "name": "indeterminate",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the indeterminate state.",
-              "default": "false",
-              "fieldName": "indeterminate"
-            },
-            {
               "name": "label",
               "type": {
                 "text": "string"
@@ -658,7 +637,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the checkbox is required.",
+              "description": "Whether the switch is required.",
               "default": "false",
               "fieldName": "required"
             },
@@ -694,41 +673,41 @@
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-checkbox",
+          "tagName": "lm-switch",
           "customElement": true,
-          "summary": "Form-associated checkbox with a native input."
+          "summary": "Form-associated switch built on a native checkbox with `role=\"switch\"`."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmCheckbox",
+          "name": "LmSwitch",
           "declaration": {
-            "name": "LmCheckbox",
-            "module": "packages/components/src/checkbox/checkbox.ts"
+            "name": "LmSwitch",
+            "module": "packages/components/src/switch/switch.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/checkbox/index.ts",
+      "path": "packages/components/src/switch/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmCheckbox",
+          "name": "LmSwitch",
           "declaration": {
-            "name": "LmCheckbox",
-            "module": "./checkbox.js"
+            "name": "LmSwitch",
+            "module": "./switch.js"
           }
         },
         {
           "kind": "js",
-          "name": "CheckboxSize",
+          "name": "SwitchSize",
           "declaration": {
-            "name": "CheckboxSize",
-            "module": "./checkbox.js"
+            "name": "SwitchSize",
+            "module": "./switch.js"
           }
         }
       ]
@@ -1442,28 +1421,28 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/switch/switch.ts",
+      "path": "packages/components/src/checkbox/checkbox.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A switch for boolean settings, with a label, help text and native form support.",
-          "name": "LmSwitch",
+          "description": "A checkbox with a label, help text and native form support.",
+          "name": "LmCheckbox",
           "cssProperties": [
             {
-              "description": "Track width.",
-              "name": "--lm-switch-width"
+              "description": "Checkbox width and height.",
+              "name": "--lm-checkbox-size"
             },
             {
-              "description": "Track height.",
-              "name": "--lm-switch-height"
+              "description": "Unchecked background.",
+              "name": "--lm-checkbox-bg"
             },
             {
-              "description": "Unchecked track color.",
-              "name": "--lm-switch-off"
+              "description": "Unchecked border color.",
+              "name": "--lm-checkbox-border"
             },
             {
-              "description": "Checked track color.",
-              "name": "--lm-switch-on"
+              "description": "Checked background.",
+              "name": "--lm-checkbox-accent"
             }
           ],
           "cssParts": [
@@ -1472,11 +1451,11 @@
               "name": "field"
             },
             {
-              "description": "The switch and label row.",
+              "description": "The checkbox and label row.",
               "name": "control"
             },
             {
-              "description": "The native checkbox with switch semantics.",
+              "description": "The native checkbox.",
               "name": "input"
             },
             {
@@ -1517,7 +1496,7 @@
               "name": "size",
               "privacy": "public",
               "type": {
-                "text": "SwitchSize"
+                "text": "CheckboxSize"
               },
               "description": "Control size.",
               "default": "'md'",
@@ -1561,6 +1540,18 @@
             },
             {
               "kind": "field",
+              "name": "indeterminate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the indeterminate state.",
+              "default": "false",
+              "attribute": "indeterminate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -1599,7 +1590,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the switch is required.",
+              "description": "Whether the checkbox is required.",
               "default": "false",
               "attribute": "required",
               "reflects": true
@@ -1923,7 +1914,7 @@
             {
               "name": "size",
               "type": {
-                "text": "SwitchSize"
+                "text": "CheckboxSize"
               },
               "description": "Control size.",
               "default": "'md'",
@@ -1957,6 +1948,15 @@
               "fieldName": "checked"
             },
             {
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the indeterminate state.",
+              "default": "false",
+              "fieldName": "indeterminate"
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string"
@@ -1988,7 +1988,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the switch is required.",
+              "description": "Whether the checkbox is required.",
               "default": "false",
               "fieldName": "required"
             },
@@ -2024,41 +2024,41 @@
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-switch",
+          "tagName": "lm-checkbox",
           "customElement": true,
-          "summary": "Form-associated switch built on a native checkbox with `role=\"switch\"`."
+          "summary": "Form-associated checkbox with a native input."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmSwitch",
+          "name": "LmCheckbox",
           "declaration": {
-            "name": "LmSwitch",
-            "module": "packages/components/src/switch/switch.ts"
+            "name": "LmCheckbox",
+            "module": "packages/components/src/checkbox/checkbox.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/switch/index.ts",
+      "path": "packages/components/src/checkbox/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmSwitch",
+          "name": "LmCheckbox",
           "declaration": {
-            "name": "LmSwitch",
-            "module": "./switch.js"
+            "name": "LmCheckbox",
+            "module": "./checkbox.js"
           }
         },
         {
           "kind": "js",
-          "name": "SwitchSize",
+          "name": "CheckboxSize",
           "declaration": {
-            "name": "SwitchSize",
-            "module": "./switch.js"
+            "name": "CheckboxSize",
+            "module": "./checkbox.js"
           }
         }
       ]
