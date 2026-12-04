@@ -75,16 +75,18 @@ Both events bubble and are composed.
 
 ### Methods
 
-| Method                       | Description                                  |
-| ---------------------------- | -------------------------------------------- |
-| `focus(options?)`            | Focuses the native textarea                  |
-| `blur()`                     | Blurs the native textarea                    |
-| `select()`                   | Selects the textarea text                    |
-| `checkValidity()`            | Validates without revealing the inline error |
-| `reportValidity()`           | Validates and reveals the message            |
-| `setCustomValidity(message)` | Sets a custom error; empty clears it         |
-| `form`                       | Associated form, or `null`                   |
-| `validationMessage`          | Current validation message                   |
+| Method                       | Description                                                  |
+| ---------------------------- | ------------------------------------------------------------ |
+| `focus(options?)`            | Focuses the native textarea                                  |
+| `blur()`                     | Blurs the native textarea                                    |
+| `select()`                   | Selects the textarea text                                    |
+| `checkValidity()`            | Validates without revealing the inline error                 |
+| `reportValidity()`           | Validates and reveals the message                            |
+| `setCustomValidity(message)` | Sets a custom error; empty clears it                         |
+| `markTouched()`              | Reveals validation errors after interaction                  |
+| `isDisabled`                 | Effective disabled state, including a disabled fieldset/form |
+| `form`                       | Associated form, or `null`                                   |
+| `validationMessage`          | Current validation message                                   |
 
 ### Slots
 

@@ -37,13 +37,6 @@ export const inputStyles = css`
     --lm-input-line-height: var(--lm-text-md-line, 1.5rem);
   }
 
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: var(--lm-space-1, 0.25rem);
-    min-inline-size: 0;
-  }
-
   .control {
     box-sizing: border-box;
     display: flex;
