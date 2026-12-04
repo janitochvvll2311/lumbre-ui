@@ -95,6 +95,20 @@ describe('lm-checkbox', () => {
     expect(element.shadowRoot?.querySelector('input')?.getAttribute('aria-invalid')).toBe('true');
   });
 
+  it('restores form state and clears it', async () => {
+    const element = createCheckbox();
+    element.label = 'Subscribe';
+    await element.updateComplete;
+
+    element.formStateRestoreCallback('on');
+    await element.updateComplete;
+    expect(element.checked).toBe(true);
+
+    element.formStateRestoreCallback(null);
+    await element.updateComplete;
+    expect(element.checked).toBe(false);
+  });
+
   it('delegates focus to the native checkbox', async () => {
     const element = createCheckbox();
     element.label = 'Subscribe';

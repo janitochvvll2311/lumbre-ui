@@ -167,6 +167,46 @@ describe('lm-checkbox in the browser', () => {
     expect(widths[1]!).toBeLessThan(widths[2]!);
   });
 
+  it('follows the disabled state of an ancestor fieldset', async () => {
+    const form = document.createElement('form');
+    const fieldset = document.createElement('fieldset');
+    const checkbox = document.createElement('lm-checkbox') as LmCheckbox;
+    checkbox.label = 'Subscribe';
+    fieldset.append(checkbox);
+    form.append(fieldset);
+    document.body.append(form);
+    await checkbox.updateComplete;
+
+    const native = checkbox.shadowRoot?.querySelector('input') as HTMLInputElement;
+    expect(native.disabled).toBe(false);
+
+    fieldset.disabled = true;
+    await checkbox.updateComplete;
+    expect(native.disabled).toBe(true);
+
+    fieldset.disabled = false;
+    await checkbox.updateComplete;
+    expect(native.disabled).toBe(false);
+  });
+
+  it('wires help text supplied through a slot', async () => {
+    const checkbox = createCheckbox();
+    const help = document.createElement('span');
+    help.setAttribute('slot', 'help-text');
+    help.textContent = 'One email per week.';
+    checkbox.append(help);
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await checkbox.updateComplete;
+
+    const native = checkbox.shadowRoot?.querySelector('input');
+    const helpRegion = checkbox.shadowRoot?.querySelector('.help');
+    const helpSlot = helpRegion?.querySelector<HTMLSlotElement>('slot');
+
+    expect(helpSlot?.assignedElements()[0]?.textContent).toBe('One email per week.');
+    expect(native?.getAttribute('aria-describedby')).toBe(helpRegion?.id);
+  });
+
   it('validates without revealing the error', async () => {
     const checkbox = createCheckbox();
     checkbox.required = true;
