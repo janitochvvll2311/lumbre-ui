@@ -1,0 +1,171 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import axe from 'axe-core';
+import { userEvent } from 'vitest/browser';
+import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/tokens/base.css';
+import './select.js';
+import type { LmSelect } from './select.js';
+
+function createSelect(options?: { placeholder?: string; value?: string }): LmSelect {
+  const main = document.createElement('main');
+  const select = document.createElement('lm-select') as LmSelect;
+  select.label = 'Plan';
+  if (options?.placeholder) select.placeholder = options.placeholder;
+  if (options?.value !== undefined) select.setAttribute('value', options.value);
+  select.innerHTML = `
+    <option value="free">Free</option>
+    <option value="pro">Pro</option>
+    <option value="team" disabled>Team</option>
+  `;
+  main.append(select);
+  document.body.append(main);
+  return select;
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+  document.documentElement.removeAttribute('data-lm-theme');
+  delete document.documentElement.dataset.viewport;
+});
+
+describe('lm-select in the browser', () => {
+  it('has no axe violations in light, dark, open and invalid states', async () => {
+    const select = createSelect();
+    select.helpText = 'You can change this later.';
+    await select.updateComplete;
+
+    for (const theme of ['light', 'dark'] as const) {
+      document.documentElement.dataset.lmTheme = theme;
+      await select.updateComplete;
+
+      const results = await axe.run(document.body);
+      expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+    }
+
+    select.click();
+    await select.updateComplete;
+
+    const openResults = await axe.run(document.body);
+    expect(openResults.violations, JSON.stringify(openResults.violations, null, 2)).toEqual([]);
+
+    select.presentation = 'popover';
+    select.setCustomValidity('Select a plan to continue.');
+    await select.updateComplete;
+
+    const invalidResults = await axe.run(document.body);
+    expect(invalidResults.violations, JSON.stringify(invalidResults.violations, null, 2)).toEqual(
+      [],
+    );
+  });
+
+  it('opens with the keyboard and selects an option', async () => {
+    const select = createSelect({ placeholder: 'Choose a plan' });
+    await select.updateComplete;
+
+    const onChange = vi.fn();
+    select.addEventListener('lm-change', onChange);
+
+    select.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await select.updateComplete;
+
+    expect(select.open).toBe(true);
+
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await select.updateComplete;
+
+    expect(select.value).toBe('pro');
+    expect(select.open).toBe(false);
+    expect((onChange.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ value: 'pro' });
+  });
+
+  it('closes when clicking outside', async () => {
+    const select = createSelect();
+    await select.updateComplete;
+
+    select.click();
+    await select.updateComplete;
+    expect(select.open).toBe(true);
+
+    document.body.click();
+    await select.updateComplete;
+    expect(select.open).toBe(false);
+  });
+
+  it('participates in form submission and reset', async () => {
+    const form = document.createElement('form');
+    const select = createSelect({ value: 'free' });
+    select.name = 'plan';
+    form.append(select);
+    document.body.append(form);
+    await select.updateComplete;
+
+    expect(new FormData(form).get('plan')).toBe('free');
+
+    select.value = 'pro';
+    await select.updateComplete;
+    expect(new FormData(form).get('plan')).toBe('pro');
+
+    form.reset();
+    await select.updateComplete;
+    expect(select.value).toBe('free');
+    expect(new FormData(form).get('plan')).toBe('free');
+  });
+
+  it('blocks submission when required and clears the error after selecting', async () => {
+    const form = document.createElement('form');
+    const select = createSelect({ placeholder: 'Choose a plan' });
+    select.name = 'plan';
+    select.required = true;
+    form.append(select);
+    document.body.append(form);
+    await select.updateComplete;
+
+    const onSubmit = vi.fn((event: Event) => event.preventDefault());
+    form.addEventListener('submit', onSubmit);
+
+    form.requestSubmit();
+    await select.updateComplete;
+
+    const trigger = select.shadowRoot?.querySelector('.trigger');
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(trigger?.getAttribute('aria-invalid')).toBe('true');
+    expect(select.shadowRoot?.querySelector('.help.error')).not.toBeNull();
+
+    select.click();
+    await select.updateComplete;
+    (select.shadowRoot?.querySelectorAll('[role="option"]')[0] as HTMLElement).click();
+    await select.updateComplete;
+
+    expect(form.checkValidity()).toBe(true);
+    expect(select.shadowRoot?.querySelector('.help.error')).toBeNull();
+
+    form.requestSubmit();
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+
+  it('uses a sheet on mobile', async () => {
+    document.documentElement.dataset.viewport = 'mobile';
+    const select = createSelect();
+    await select.updateComplete;
+
+    select.click();
+    await select.updateComplete;
+
+    expect(select.shadowRoot?.querySelector('.sheet')).not.toBeNull();
+    expect(select.shadowRoot?.querySelector('.backdrop')).not.toBeNull();
+    expect(select.shadowRoot?.querySelector('.popover')).toBeNull();
+  });
+
+  it('validates without revealing the error', async () => {
+    const select = createSelect({ placeholder: 'Choose' });
+    select.required = true;
+    await select.updateComplete;
+
+    expect(select.checkValidity()).toBe(false);
+    await select.updateComplete;
+
+    expect(select.shadowRoot?.querySelector('.help.error')).toBeNull();
+    expect(select.shadowRoot?.querySelector('.trigger')?.getAttribute('aria-invalid')).toBeNull();
+  });
+});

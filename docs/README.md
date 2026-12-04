@@ -24,6 +24,7 @@ Normative contracts live here. They are written in English because they are part
 - [Checkbox](./components/checkbox.md)
 - [Icon](./components/icon.md)
 - [Radio group](./components/radio-group.md)
+- [Select](./components/select.md)
 - [Input](./components/input.md)
 - [Spinner](./components/spinner.md)
 - [Switch](./components/switch.md)

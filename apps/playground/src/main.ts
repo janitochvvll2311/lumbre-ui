@@ -5,6 +5,7 @@ import '@lumbre-ui/components/checkbox';
 import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
 import '@lumbre-ui/components/radio-group';
+import '@lumbre-ui/components/select';
 import '@lumbre-ui/components/spinner';
 import '@lumbre-ui/components/switch';
 import '@lumbre-ui/components/textarea';
@@ -185,6 +186,39 @@ app.innerHTML = `
           <lm-radio value="free">Free</lm-radio>
           <lm-radio value="pro">Pro</lm-radio>
         </lm-radio-group>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Select</h2>
+      <div class="fields">
+        <lm-select label="Plan" name="plan">
+          <option value="free">Free</option>
+          <option value="pro">Pro</option>
+          <option value="team" disabled>Team</option>
+        </lm-select>
+        <lm-select
+          label="Plan"
+          name="plan-placeholder"
+          placeholder="Choose a plan"
+          help-text="You can change this later."
+        >
+          <option value="free">Free</option>
+          <option value="pro">Pro</option>
+        </lm-select>
+        <lm-select label="Required plan" name="plan-required" required>
+          <option value="free">Free</option>
+          <option value="pro">Pro</option>
+        </lm-select>
+        <lm-select
+          label="Plan"
+          name="plan-invalid"
+          invalid
+          error-message="Select a plan to continue."
+        >
+          <option value="free">Free</option>
+          <option value="pro">Pro</option>
+        </lm-select>
       </div>
     </section>
 
