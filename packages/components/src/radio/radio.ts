@@ -1,5 +1,5 @@
 import { html, nothing } from 'lit';
-import { defineElement, LumbreElement } from '@lumbre-ui/core';
+import { createId, defineElement, formFieldStyles, LumbreElement } from '@lumbre-ui/core';
 import { radioStyles } from './radio.styles.js';
 
 export type RadioSize = 'sm' | 'md' | 'lg';
@@ -32,7 +32,7 @@ export type RadioSize = 'sm' | 'md' | 'lg';
  * @cssprop --lm-radio-accent - Selected border and dot color.
  */
 export class LmRadio extends LumbreElement {
-  static styles = radioStyles;
+  static styles = [formFieldStyles, radioStyles];
 
   static properties = {
     size: { type: String, reflect: true },
@@ -41,6 +41,7 @@ export class LmRadio extends LumbreElement {
     disabled: { type: Boolean, reflect: true },
     invalid: { type: Boolean, reflect: true },
     label: { type: String },
+    errorMessage: { attribute: 'error-message', type: String },
     ariaLabel: { attribute: 'aria-label', type: String },
   };
 
@@ -56,9 +57,12 @@ export class LmRadio extends LumbreElement {
   declare invalid: boolean;
   /** Visible label. */
   declare label: string;
+  /** Error message shown when the option is invalid. */
+  declare errorMessage: string;
   /** Accessible name when no visible label is rendered. */
   declare ariaLabel: string;
 
+  private readonly generatedId = createId('lm-radio');
   private groupDisabled = false;
   private tabIndexValue = 0;
 
@@ -70,7 +74,12 @@ export class LmRadio extends LumbreElement {
     this.disabled = false;
     this.invalid = false;
     this.label = '';
+    this.errorMessage = '';
     this.ariaLabel = '';
+  }
+
+  private get errorId(): string {
+    return `${this.generatedId}-error`;
   }
 
   private get input(): HTMLInputElement | null {
@@ -129,26 +138,38 @@ export class LmRadio extends LumbreElement {
   };
 
   protected render() {
+    const errorText = this.invalid && this.errorMessage ? this.errorMessage : '';
+
     return html`
-      <label part="control" class="control ${this.isDisabled ? 'disabled' : ''}">
-        <span part="indicator" class="indicator">
-          <span class="box ${this.checked ? 'checked' : ''}" aria-hidden="true">
-            <span part="dot" class="dot"></span>
+      <div part="field" class="field">
+        <label part="control" class="control ${this.isDisabled ? 'disabled' : ''}">
+          <span part="indicator" class="indicator">
+            <span class="box ${this.checked ? 'checked' : ''}" aria-hidden="true">
+              <span part="dot" class="dot"></span>
+            </span>
+            <input
+              part="input"
+              class="radio"
+              type="radio"
+              .checked=${this.checked}
+              tabindex=${this.tabIndexValue}
+              aria-label=${this.ariaLabel || nothing}
+              aria-invalid=${this.invalid ? 'true' : nothing}
+              aria-describedby=${errorText ? this.errorId : nothing}
+              ?disabled=${this.isDisabled}
+              @click=${this.handleClick}
+              @change=${this.handleChange}
+            />
           </span>
-          <input
-            part="input"
-            class="radio"
-            type="radio"
-            .checked=${this.checked}
-            tabindex=${this.tabIndexValue}
-            aria-label=${this.ariaLabel || nothing}
-            ?disabled=${this.isDisabled}
-            @click=${this.handleClick}
-            @change=${this.handleChange}
-          />
-        </span>
-        <span part="label" class="label"><slot>${this.label}</slot></span>
-      </label>
+          <span part="label" class="label"><slot>${this.label}</slot></span>
+        </label>
+        ${
+          errorText
+            ? html`<div part="help-text" id=${this.errorId} class="help error">${errorText}</div>`
+            : nothing
+        }
+        <div class="live" role="status">${errorText}</div>
+      </div>
     `;
   }
 }

@@ -101,6 +101,18 @@ export const radioStyles = css`
     outline-color: var(--lm-color-danger-text, #b42333);
   }
 
+  :host([invalid]) .box {
+    border-color: var(--lm-color-danger-text, #b42333);
+  }
+
+  :host([invalid]) .box.checked .dot {
+    background: var(--lm-color-danger-text, #b42333);
+  }
+
+  :host([invalid]) .label {
+    color: var(--lm-color-danger-text, #b42333);
+  }
+
   .radio:disabled {
     cursor: not-allowed;
   }
@@ -137,6 +149,10 @@ export const radioStyles = css`
 
     .box.checked {
       border-color: Highlight;
+    }
+
+    :host([invalid]) .box {
+      border-color: Mark;
     }
 
     .box.checked .dot {
