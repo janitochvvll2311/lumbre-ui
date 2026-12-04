@@ -169,7 +169,7 @@ packages/components/src/button/
 - Validación con `setValidity`, mensajes accesibles y `:state(invalid)`.
 - Ciclo completo: `formResetCallback`, `formStateRestoreCallback`, `formDisabledCallback`.
 - Sin inputs ocultos ni hacks de `name`.
-- La semántica de campo (label, help, error) vive en cada control. La API de extensión compartida es `FormFieldController` + `renderFormField`, con `LumbreFormControl` como base opcional.
+- La semántica de campo (label, help, error) vive en cada control. La API de extensión compartida será `FormFieldController` + `renderFormField`, con `LumbreFormControl` como base opcional; está en curso en la feature «API de extensión para formularios».
 
 ### 6.5 Overlays
 
@@ -557,7 +557,7 @@ Estado: **completada**.
 - [x] `lm-slider` con pasos, rangos, RTL y form participation.
 - [x] Primitivas de apoyo: `lm-stack`, `lm-cluster` y `lm-grid` con container queries.
 - [x] `lm-page-grid` 12/8/4 para estructura de página con `data-viewport`.
-- [x] `lm-field`, `lm-label` y `lm-help-text`: no se publican como elementos. La extensión se cubre con `FormFieldController`, `renderFormField` y `LumbreFormControl` (feature «API de extensión para formularios»).
+- [x] Decisión: `lm-field`, `lm-label` y `lm-help-text` no se publican como elementos. La API de extensión para controles propios queda fuera de esta fase y en curso en la feature «API de extensión para formularios».
 
 ### Fase 2 — Overlays
 

@@ -97,7 +97,7 @@ Form reset restores the initial value. Programmatic updates do not emit user eve
 - No hidden inputs or `name` hacks.
 - Implement `formResetCallback`, `formStateRestoreCallback` and `formDisabledCallback`.
 - Validation uses `setValidity`, `:state(invalid)` and accessible error messages.
-- The field primitives (`FormFieldController` and `renderFormField`) own label, help and error wiring. `LumbreFormControl` is the optional base class for custom controls.
+- The field API (`FormFieldController`, `renderFormField`; `LumbreFormControl` planned) will own label, help and error wiring for custom controls.
 
 ## 10. CSS and theming
 
