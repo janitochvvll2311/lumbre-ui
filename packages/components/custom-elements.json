@@ -1056,6 +1056,15 @@
               "readonly": true
             },
             {
+              "kind": "field",
+              "name": "isInvalid",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
               "kind": "method",
               "name": "focus",
               "return": {
@@ -4146,6 +4155,18 @@
             },
             {
               "kind": "field",
+              "name": "invalid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the option as invalid, normally set by the group.",
+              "default": "false",
+              "attribute": "invalid",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -4287,6 +4308,15 @@
               "description": "Disables the option.",
               "default": "false",
               "fieldName": "disabled"
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the option as invalid, normally set by the group.",
+              "default": "false",
+              "fieldName": "invalid"
             },
             {
               "name": "label",
@@ -4817,344 +4847,6 @@
           "declaration": {
             "name": "ButtonVariant",
             "module": "./button.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/icon/icon.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Renders an inline SVG from the icon registry.",
-          "name": "LmIcon",
-          "cssProperties": [
-            {
-              "description": "Icon width and height.",
-              "name": "--lm-icon-size"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The icon wrapper.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Registered icon name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "IconSize"
-              },
-              "description": "Icon size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name. When omitted, the icon is decorative.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "flip",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Mirrors the icon horizontally for RTL or directional use.",
-              "default": "false",
-              "attribute": "flip",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Registered icon name.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "IconSize"
-              },
-              "description": "Icon size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name. When omitted, the icon is decorative.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "flip",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Mirrors the icon horizontally for RTL or directional use.",
-              "default": "false",
-              "fieldName": "flip"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-icon",
-          "customElement": true,
-          "summary": "Inline icon with an accessible name or decorative semantics."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmIcon",
-          "declaration": {
-            "name": "LmIcon",
-            "module": "packages/components/src/icon/icon.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "registerIcon",
-          "declaration": {
-            "name": "registerIcon",
-            "module": "packages/components/src/icon/icon.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/icon/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmIcon",
-          "declaration": {
-            "name": "LmIcon",
-            "module": "./icon.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "registerIcon",
-          "declaration": {
-            "name": "registerIcon",
-            "module": "./icon.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "IconSize",
-          "declaration": {
-            "name": "IconSize",
-            "module": "./icon.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/icon/icons.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "registerIcon",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "svg",
-              "type": {
-                "text": "string"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "getIcon",
-          "return": {
-            "type": {
-              "text": "string | undefined"
-            }
-          },
-          "parameters": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "registerIcon",
-          "declaration": {
-            "name": "registerIcon",
-            "module": "packages/components/src/icon/icons.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "getIcon",
-          "declaration": {
-            "name": "getIcon",
-            "module": "packages/components/src/icon/icons.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/spinner/spinner.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A loading indicator with a status role.",
-          "name": "LmSpinner",
-          "cssProperties": [
-            {
-              "description": "Spinner width and height.",
-              "name": "--lm-spinner-size"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The spinning element.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "SpinnerSize"
-              },
-              "description": "Spinner size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible loading message.",
-              "default": "'Loading'",
-              "attribute": "label"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "size",
-              "type": {
-                "text": "SpinnerSize"
-              },
-              "description": "Spinner size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible loading message.",
-              "default": "'Loading'",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-spinner",
-          "customElement": true,
-          "summary": "Accessible loading spinner."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSpinner",
-          "declaration": {
-            "name": "LmSpinner",
-            "module": "packages/components/src/spinner/spinner.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/spinner/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSpinner",
-          "declaration": {
-            "name": "LmSpinner",
-            "module": "./spinner.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "SpinnerSize",
-          "declaration": {
-            "name": "SpinnerSize",
-            "module": "./spinner.js"
           }
         }
       ]
@@ -5938,6 +5630,344 @@
           "declaration": {
             "name": "TextareaSize",
             "module": "./textarea.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/spinner/spinner.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A loading indicator with a status role.",
+          "name": "LmSpinner",
+          "cssProperties": [
+            {
+              "description": "Spinner width and height.",
+              "name": "--lm-spinner-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The spinning element.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "SpinnerSize"
+              },
+              "description": "Spinner size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible loading message.",
+              "default": "'Loading'",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "SpinnerSize"
+              },
+              "description": "Spinner size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible loading message.",
+              "default": "'Loading'",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-spinner",
+          "customElement": true,
+          "summary": "Accessible loading spinner."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSpinner",
+          "declaration": {
+            "name": "LmSpinner",
+            "module": "packages/components/src/spinner/spinner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/spinner/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSpinner",
+          "declaration": {
+            "name": "LmSpinner",
+            "module": "./spinner.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SpinnerSize",
+          "declaration": {
+            "name": "SpinnerSize",
+            "module": "./spinner.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/icon/icon.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Renders an inline SVG from the icon registry.",
+          "name": "LmIcon",
+          "cssProperties": [
+            {
+              "description": "Icon width and height.",
+              "name": "--lm-icon-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The icon wrapper.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Registered icon name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "IconSize"
+              },
+              "description": "Icon size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name. When omitted, the icon is decorative.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "flip",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Mirrors the icon horizontally for RTL or directional use.",
+              "default": "false",
+              "attribute": "flip",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Registered icon name.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "IconSize"
+              },
+              "description": "Icon size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name. When omitted, the icon is decorative.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "flip",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Mirrors the icon horizontally for RTL or directional use.",
+              "default": "false",
+              "fieldName": "flip"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-icon",
+          "customElement": true,
+          "summary": "Inline icon with an accessible name or decorative semantics."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmIcon",
+          "declaration": {
+            "name": "LmIcon",
+            "module": "packages/components/src/icon/icon.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerIcon",
+          "declaration": {
+            "name": "registerIcon",
+            "module": "packages/components/src/icon/icon.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/icon/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmIcon",
+          "declaration": {
+            "name": "LmIcon",
+            "module": "./icon.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerIcon",
+          "declaration": {
+            "name": "registerIcon",
+            "module": "./icon.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "IconSize",
+          "declaration": {
+            "name": "IconSize",
+            "module": "./icon.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/icon/icons.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "registerIcon",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "svg",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "getIcon",
+          "return": {
+            "type": {
+              "text": "string | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "registerIcon",
+          "declaration": {
+            "name": "registerIcon",
+            "module": "packages/components/src/icon/icons.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getIcon",
+          "declaration": {
+            "name": "getIcon",
+            "module": "packages/components/src/icon/icons.ts"
           }
         }
       ]

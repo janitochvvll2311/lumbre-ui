@@ -97,6 +97,10 @@ export const radioStyles = css`
     outline-offset: 2px;
   }
 
+  :host([invalid]) .indicator:has(.radio:focus-visible) .box {
+    outline-color: var(--lm-color-danger-text, #b42333);
+  }
+
   .radio:disabled {
     cursor: not-allowed;
   }

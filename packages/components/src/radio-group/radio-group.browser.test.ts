@@ -158,6 +158,28 @@ describe('lm-radio-group in the browser', () => {
     expect(error?.textContent).toContain('Please select an option');
   });
 
+  it('marks radios invalid and uses the danger focus ring', async () => {
+    const group = createGroup();
+    group.required = true;
+    await group.updateComplete;
+
+    group.reportValidity();
+    await group.updateComplete;
+
+    const option = radio(group, 'free');
+    expect(option.hasAttribute('invalid')).toBe(true);
+
+    const before = document.createElement('button');
+    before.textContent = 'Before';
+    group.parentElement?.prepend(before);
+    before.focus();
+    await userEvent.keyboard('{Tab}');
+    await option.updateComplete;
+
+    const box = option.shadowRoot?.querySelector('.box') as HTMLElement;
+    expect(getComputedStyle(box).outlineColor).toBe('rgb(180, 35, 51)');
+  });
+
   it('keeps working after deselecting and reselecting', async () => {
     const group = createGroup();
     group.value = 'free';
