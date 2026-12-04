@@ -72,7 +72,9 @@ export class LmGrid extends LumbreElement {
 
     // Only remove values written by this component, so inline custom
     // properties authored by the consumer survive the first update.
-    if (applied !== undefined) this.style.removeProperty(name);
+    if (applied !== undefined && this.style.getPropertyValue(name).trim() === applied) {
+      this.style.removeProperty(name);
+    }
     return undefined;
   }
 

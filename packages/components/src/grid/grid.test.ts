@@ -52,4 +52,17 @@ describe('lm-grid', () => {
 
     expect(grid.style.getPropertyValue('--lm-grid-min')).toBe('18rem');
   });
+
+  it('does not remove a consumer override of a value it wrote earlier', async () => {
+    const grid = createGrid();
+    grid.min = '18rem';
+    await grid.updateComplete;
+    expect(grid.style.getPropertyValue('--lm-grid-min')).toBe('18rem');
+
+    grid.style.setProperty('--lm-grid-min', '10rem');
+    grid.min = undefined;
+    await grid.updateComplete;
+
+    expect(grid.style.getPropertyValue('--lm-grid-min')).toBe('10rem');
+  });
 });
