@@ -1,2 +1,2 @@
 export { LmGrid } from './grid.js';
-export type { LayoutAlign, LayoutGap, LayoutJustify } from '../layout/shared.js';
+export type { LayoutAlign, LayoutContainer, LayoutGap } from '../layout/shared.js';

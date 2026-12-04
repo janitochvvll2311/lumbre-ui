@@ -14,4 +14,8 @@ export const stackStyles = css`
     min-inline-size: 0;
     container-type: inline-size;
   }
+
+  :host([container='none']) {
+    container-type: normal;
+  }
 `;

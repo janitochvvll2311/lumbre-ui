@@ -1,6 +1,6 @@
 import { html } from 'lit';
 import { defineElement, LumbreElement } from '@lumbre-ui/core';
-import type { LayoutAlign, LayoutGap, LayoutJustify } from '../layout/shared.js';
+import type { LayoutAlign, LayoutContainer, LayoutGap, LayoutJustify } from '../layout/shared.js';
 import { clusterStyles } from './cluster.styles.js';
 
 /**
@@ -21,6 +21,7 @@ export class LmCluster extends LumbreElement {
     gap: { type: String, reflect: true },
     align: { type: String, reflect: true },
     justify: { type: String, reflect: true },
+    container: { type: String, reflect: true },
   };
 
   /** Space between children. */
@@ -29,12 +30,15 @@ export class LmCluster extends LumbreElement {
   declare align: LayoutAlign;
   /** Main-axis distribution of the children. */
   declare justify: LayoutJustify;
+  /** Size-container behavior for descendants. */
+  declare container: LayoutContainer;
 
   constructor() {
     super();
     this.gap = 'md';
     this.align = 'center';
     this.justify = 'start';
+    this.container = 'inline-size';
   }
 
   protected render() {

@@ -2,7 +2,7 @@ import { css } from 'lit';
 import { gapAlignmentStyles } from '../layout/shared.js';
 
 export const gridStyles = css`
-  ${gapAlignmentStyles('lm-grid', 'stretch')}
+  ${gapAlignmentStyles('lm-grid', 'stretch', false)}
 
   :host {
     box-sizing: border-box;
@@ -13,8 +13,11 @@ export const gridStyles = css`
     );
     gap: var(--lm-grid-gap);
     align-items: var(--lm-grid-align);
-    justify-content: var(--lm-grid-justify);
     min-inline-size: 0;
     container-type: inline-size;
+  }
+
+  :host([container='none']) {
+    container-type: normal;
   }
 `;

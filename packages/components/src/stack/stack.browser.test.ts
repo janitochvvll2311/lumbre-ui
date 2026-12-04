@@ -61,6 +61,25 @@ describe('lm-stack in the browser', () => {
     expect(getComputedStyle(cluster).columnGap).toBe('16px');
   });
 
+  it('opts out of size containment when used as a flex item', async () => {
+    const main = document.createElement('main');
+    main.style.display = 'flex';
+    main.style.inlineSize = '640px';
+    const stack = document.createElement('lm-stack') as LmStack;
+    stack.append(document.createTextNode('Intrinsic content'));
+    main.append(stack);
+    document.body.append(main);
+    await stack.updateComplete;
+
+    expect(stack.getBoundingClientRect().width).toBeLessThan(2);
+
+    stack.container = 'none';
+    await stack.updateComplete;
+
+    expect(getComputedStyle(stack).containerType).toBe('normal');
+    expect(stack.getBoundingClientRect().width).toBeGreaterThan(10);
+  });
+
   it('has no axe violations', async () => {
     const stack = createStack();
     await stack.updateComplete;

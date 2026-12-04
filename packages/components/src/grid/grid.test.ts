@@ -19,7 +19,7 @@ describe('lm-grid', () => {
 
     expect(grid.gap).toBe('md');
     expect(grid.align).toBe('stretch');
-    expect(grid.justify).toBe('start');
+    expect(grid.container).toBe('inline-size');
     expect(grid.shadowRoot?.querySelector('slot')).not.toBeNull();
   });
 
@@ -43,5 +43,13 @@ describe('lm-grid', () => {
     grid.columns = 0;
     await grid.updateComplete;
     expect(grid.style.getPropertyValue('--lm-grid-columns')).toBe('');
+  });
+
+  it('keeps consumer inline custom properties on update', async () => {
+    const grid = createGrid();
+    grid.style.setProperty('--lm-grid-min', '18rem');
+    await grid.updateComplete;
+
+    expect(grid.style.getPropertyValue('--lm-grid-min')).toBe('18rem');
   });
 });

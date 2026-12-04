@@ -20,6 +20,7 @@ describe('lm-cluster', () => {
     expect(cluster.gap).toBe('md');
     expect(cluster.align).toBe('center');
     expect(cluster.justify).toBe('start');
+    expect(cluster.container).toBe('inline-size');
     expect(cluster.shadowRoot?.querySelector('slot')).not.toBeNull();
   });
 

@@ -1,2 +1,2 @@
 export { LmCluster } from './cluster.js';
-export type { LayoutAlign, LayoutGap, LayoutJustify } from '../layout/shared.js';
+export type { LayoutAlign, LayoutContainer, LayoutGap, LayoutJustify } from '../layout/shared.js';

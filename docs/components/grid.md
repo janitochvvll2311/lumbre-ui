@@ -4,7 +4,7 @@ Status: **beta**.
 
 `<lm-grid>` lays out its children in a responsive grid. By default it fits as many columns as the container allows, using `min` as the smallest column width. Set `columns` to use a fixed column count.
 
-It declares `container-type: inline-size`, so descendants can adjust themselves with container queries instead of media queries.
+It declares `container-type: inline-size`, so descendants can adjust themselves with container queries instead of media queries. Set `container="none"` to opt out when the host is a flex item that must size to its content.
 
 ## Installation
 
@@ -37,13 +37,13 @@ Fixed columns:
 
 ### Attributes and properties
 
-| Attribute | Property  | Type                                                    | Default   | Description                                  |
-| --------- | --------- | ------------------------------------------------------- | --------- | -------------------------------------------- |
-| `gap`     | `gap`     | `none \| xs \| sm \| md \| lg \| xl`                    | `md`      | Space between items                          |
-| `align`   | `align`   | `start \| center \| end \| stretch \| baseline`         | `stretch` | Cross-axis alignment                         |
-| `justify` | `justify` | `start \| center \| end \| between \| around \| evenly` | `start`   | Main-axis distribution                       |
-| `columns` | `columns` | `number`                                                | auto      | Fixed column count. `0` or omitted auto-fits |
-| `min`     | `min`     | `string`                                                | `16rem`   | Minimum column width when auto-fitting       |
+| Attribute   | Property    | Type                                            | Default       | Description                                  |
+| ----------- | ----------- | ----------------------------------------------- | ------------- | -------------------------------------------- |
+| `gap`       | `gap`       | `none \| xs \| sm \| md \| lg \| xl`            | `md`          | Space between items                          |
+| `align`     | `align`     | `start \| center \| end \| stretch \| baseline` | `stretch`     | Cross-axis alignment                         |
+| `container` | `container` | `inline-size \| none`                           | `inline-size` | Size-container behavior                      |
+| `columns`   | `columns`   | `number`                                        | auto          | Fixed column count. `0` or omitted auto-fits |
+| `min`       | `min`       | `string`                                        | `16rem`       | Minimum column width when auto-fitting       |
 
 Unknown enum values fall back to the defaults. `min` accepts any CSS length.
 
@@ -70,6 +70,8 @@ Auto-fit adapts to the host width, not the viewport:
 ```
 
 A `min` of `16rem` gives two columns in a 640px container and three in a 960px one, accounting for the gap. Use `columns` when the structure must stay fixed.
+
+`container-type: inline-size` applies inline-size containment, so the host has no intrinsic inline size. Inside a row flex container, give it `flex: 1 1 auto` or an explicit inline size. If it must shrink-wrap its content, set `container="none"`.
 
 ## Accessibility
 

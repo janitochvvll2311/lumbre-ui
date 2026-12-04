@@ -1,6 +1,6 @@
 import { html } from 'lit';
 import { defineElement, LumbreElement } from '@lumbre-ui/core';
-import type { LayoutAlign, LayoutGap, LayoutJustify } from '../layout/shared.js';
+import type { LayoutAlign, LayoutContainer, LayoutGap } from '../layout/shared.js';
 import { gridStyles } from './grid.styles.js';
 
 /**
@@ -22,7 +22,7 @@ export class LmGrid extends LumbreElement {
   static properties = {
     gap: { type: String, reflect: true },
     align: { type: String, reflect: true },
-    justify: { type: String, reflect: true },
+    container: { type: String, reflect: true },
     columns: { type: Number, reflect: true },
     min: { type: String },
   };
@@ -31,37 +31,49 @@ export class LmGrid extends LumbreElement {
   declare gap: LayoutGap;
   /** Cross-axis alignment of the items. */
   declare align: LayoutAlign;
-  /** Main-axis distribution of the items. */
-  declare justify: LayoutJustify;
+  /** Size-container behavior for descendants. */
+  declare container: LayoutContainer;
   /** Fixed number of columns. Omit or set `0` to auto-fit by `min`. */
   declare columns?: number;
   /** Minimum column width used by the auto-fitting grid. */
   declare min?: string;
 
+  private appliedMin?: string;
+  private appliedColumns?: string;
+
   constructor() {
     super();
     this.gap = 'md';
     this.align = 'stretch';
-    this.justify = 'start';
+    this.container = 'inline-size';
   }
 
   protected override updated(): void {
-    this.setCustomProperty('--lm-grid-min', this.min);
+    this.appliedMin = this.syncCustomProperty('--lm-grid-min', this.min, this.appliedMin);
 
     const columns = Number(this.columns);
-    this.setCustomProperty(
+    this.appliedColumns = this.syncCustomProperty(
       '--lm-grid-columns',
       Number.isInteger(columns) && columns > 0 ? String(columns) : undefined,
+      this.appliedColumns,
     );
   }
 
-  private setCustomProperty(name: string, value: string | undefined): void {
+  private syncCustomProperty(
+    name: string,
+    value: string | undefined,
+    applied: string | undefined,
+  ): string | undefined {
     const next = value?.trim();
     if (next) {
       this.style.setProperty(name, next);
-    } else {
-      this.style.removeProperty(name);
+      return next;
     }
+
+    // Only remove values written by this component, so inline custom
+    // properties authored by the consumer survive the first update.
+    if (applied !== undefined) this.style.removeProperty(name);
+    return undefined;
   }
 
   protected render() {

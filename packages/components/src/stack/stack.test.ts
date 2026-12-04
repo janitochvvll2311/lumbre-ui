@@ -20,6 +20,7 @@ describe('lm-stack', () => {
     expect(stack.gap).toBe('md');
     expect(stack.align).toBe('stretch');
     expect(stack.justify).toBe('start');
+    expect(stack.container).toBe('inline-size');
     expect(stack.shadowRoot?.querySelector('slot')).not.toBeNull();
   });
 
