@@ -44,9 +44,9 @@ export const sliderStyles = css`
   .label {
     color: var(--lm-color-text, #16181d);
     font-family: var(--lm-slider-font-family);
-    font-size: var(--lm-text-sm-size, 0.8125rem);
+    font-size: var(--lm-slider-font-size);
     font-weight: var(--lm-weight-medium, 500);
-    line-height: var(--lm-text-sm-line, 1.125rem);
+    line-height: var(--lm-slider-line-height);
   }
 
   .required {
@@ -57,8 +57,9 @@ export const sliderStyles = css`
   .value {
     color: var(--lm-color-text-muted, #5b6472);
     font-family: var(--lm-slider-font-family);
-    font-size: var(--lm-text-sm-size, 0.8125rem);
+    font-size: var(--lm-slider-font-size);
     font-variant-numeric: tabular-nums;
+    line-height: var(--lm-slider-line-height);
   }
 
   .slider {
@@ -109,6 +110,14 @@ export const sliderStyles = css`
     box-shadow: var(--lm-shadow-sm, 0 1px 2px rgb(0 0 0 / 0.2));
   }
 
+  :host(:dir(rtl)) .slider::-webkit-slider-runnable-track {
+    background: linear-gradient(
+      to left,
+      var(--lm-slider-accent) 0 var(--lm-slider-progress),
+      var(--lm-slider-track) var(--lm-slider-progress) 100%
+    );
+  }
+
   .slider::-moz-range-track {
     height: var(--lm-slider-track-height);
     border-radius: var(--lm-radius-full, 999px);
@@ -134,8 +143,8 @@ export const sliderStyles = css`
   .help {
     color: var(--lm-color-text-muted, #5b6472);
     font-family: var(--lm-slider-font-family);
-    font-size: var(--lm-text-sm-size, 0.8125rem);
-    line-height: var(--lm-text-sm-line, 1.125rem);
+    font-size: var(--lm-slider-font-size);
+    line-height: var(--lm-slider-line-height);
   }
 
   .help.error {
@@ -155,11 +164,6 @@ export const sliderStyles = css`
   }
 
   @media (forced-colors: active) {
-    .slider {
-      accent-color: Highlight;
-      forced-color-adjust: none;
-    }
-
     .help.error {
       color: Mark;
     }

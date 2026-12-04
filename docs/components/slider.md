@@ -55,7 +55,7 @@ import '@lumbre-ui/components/slider';
 | `invalid`       | `invalid`      | `boolean`        | `false` | Forces the invalid state                      |
 | `aria-label`    | `ariaLabel`    | `string`         | `""`    | Accessible name when no visible label is used |
 
-`valueAsNumber` is available as a convenience property.
+`valueAsNumber` is available as a convenience property. Because `show-value` is a presence boolean, set `showValue = false` from JavaScript to hide the value; `show-value="false"` still counts as present.
 
 ### Events
 
@@ -63,6 +63,14 @@ import '@lumbre-ui/components/slider';
 | ----------- | ------------------------------------------ | ------------------------------------- |
 | `lm-input`  | `{ value: string, valueAsNumber: number }` | Emitted on every value change         |
 | `lm-change` | `{ value: string, valueAsNumber: number }` | Emitted when the user commits a value |
+
+### Properties
+
+| Property            | Type                      | Description                            |
+| ------------------- | ------------------------- | -------------------------------------- |
+| `valueAsNumber`     | `number`                  | Numeric getter/setter; updates `value` |
+| `form`              | `HTMLFormElement \| null` | Associated form                        |
+| `validationMessage` | `string`                  | Current validation message             |
 
 ### Methods
 
@@ -73,8 +81,6 @@ import '@lumbre-ui/components/slider';
 | `checkValidity()`            | Validates without revealing the error |
 | `reportValidity()`           | Validates and reveals the message     |
 | `setCustomValidity(message)` | Sets a custom error; empty clears it  |
-| `form`                       | Associated form, or `null`            |
-| `validationMessage`          | Current validation message            |
 
 ### Slots
 

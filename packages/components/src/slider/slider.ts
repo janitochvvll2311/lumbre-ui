@@ -78,6 +78,7 @@ export class LmSlider extends LumbreElement {
   declare required: boolean;
 
   private defaultValue = '50';
+  private initialised = false;
   private readonly formControl = new FormControlController(this);
   private readonly generatedId = createId('lm-slider');
   private touched = false;
@@ -106,8 +107,13 @@ export class LmSlider extends LumbreElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    const attribute = this.getAttribute('value');
-    this.defaultValue = attribute ?? this.value;
+
+    if (!this.initialised) {
+      this.initialised = true;
+      this.normalizeValue();
+      this.defaultValue = this.value;
+    }
+
     this.syncFormValue();
   }
 
@@ -216,7 +222,15 @@ export class LmSlider extends LumbreElement {
   }
 
   protected override updated(changed: PropertyValues<this>): void {
-    if (changed.has('value') || changed.has('name') || changed.has('disabled')) {
+    if (
+      changed.has('value') ||
+      changed.has('name') ||
+      changed.has('disabled') ||
+      changed.has('min') ||
+      changed.has('max') ||
+      changed.has('step')
+    ) {
+      this.normalizeValue();
       this.syncFormValue();
     }
 
@@ -268,6 +282,33 @@ export class LmSlider extends LumbreElement {
       this.requestUpdate();
     }
   };
+
+  private normalizeValue(): void {
+    const min = Number(this.min);
+    const max = Number(this.max);
+    const step = Number(this.step);
+    const parsed = Number(this.value);
+
+    if (!Number.isFinite(min) || !Number.isFinite(max) || max < min) return;
+
+    let value = Number.isFinite(parsed) ? parsed : min;
+    value = Math.min(max, Math.max(min, value));
+
+    if (Number.isFinite(step) && step > 0) {
+      value = min + Math.round((value - min) / step) * step;
+    }
+
+    const decimals = Math.max(this.decimals(min), this.decimals(max), this.decimals(step));
+    value = Number(value.toFixed(Math.min(10, decimals)));
+
+    const normalized = String(value);
+    if (normalized !== this.value) this.value = normalized;
+  }
+
+  private decimals(value: number): number {
+    if (!Number.isFinite(value)) return 0;
+    return String(value).split('.')[1]?.length ?? 0;
+  }
 
   private syncFormValue(): void {
     this.formControl.sync();

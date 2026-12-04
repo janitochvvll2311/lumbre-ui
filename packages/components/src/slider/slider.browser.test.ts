@@ -19,6 +19,7 @@ function createSlider(initialValue?: string): LmSlider {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
 });
 
 describe('lm-slider in the browser', () => {
@@ -103,6 +104,59 @@ describe('lm-slider in the browser', () => {
     fieldset.disabled = false;
     await slider.updateComplete;
     expect(input.disabled).toBe(false);
+  });
+
+  it('normalizes the value to the range and step', async () => {
+    const form = document.createElement('form');
+    const slider = document.createElement('lm-slider') as LmSlider;
+    slider.label = 'Volume';
+    slider.name = 'volume';
+    slider.setAttribute('value', '120');
+    slider.setAttribute('max', '100');
+    form.append(slider);
+    document.body.append(form);
+    await slider.updateComplete;
+
+    expect(slider.value).toBe('100');
+    expect(new FormData(form).get('volume')).toBe('100');
+
+    slider.step = '10';
+    slider.max = '200';
+    slider.value = '37';
+    await slider.updateComplete;
+
+    expect(slider.value).toBe('40');
+    expect(new FormData(form).get('volume')).toBe('40');
+  });
+
+  it('mirrors the progress fill in RTL', async () => {
+    document.documentElement.dir = 'rtl';
+    const slider = createSlider('25');
+    await slider.updateComplete;
+
+    const styles = Array.from(slider.shadowRoot?.adoptedStyleSheets ?? [])
+      .flatMap((sheet) => Array.from(sheet.cssRules))
+      .map((rule) => rule.cssText)
+      .join('\n');
+
+    expect(slider.matches(':dir(rtl)')).toBe(true);
+    expect(styles).toContain(':dir(rtl)');
+    expect(styles).toContain('to left');
+  });
+
+  it('scales the label with the size axis', async () => {
+    const slider = createSlider('25');
+    slider.size = 'sm';
+    await slider.updateComplete;
+
+    const label = slider.shadowRoot?.querySelector('.label') as HTMLElement;
+    const small = parseFloat(getComputedStyle(label).fontSize);
+
+    slider.size = 'lg';
+    await slider.updateComplete;
+
+    const large = parseFloat(getComputedStyle(label).fontSize);
+    expect(large).toBeGreaterThan(small);
   });
 
   it('updates the progress variable', async () => {
