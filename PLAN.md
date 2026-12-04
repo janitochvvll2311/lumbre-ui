@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **Fase 0 en curso**. Scaffolding, tokens, core y `<lm-button>` listos; faltan calidad de browser, CEM y docs.
+> Estado: **Fase 1 completada**. Vertical slice y formularios entregados; queda deuda de calidad/DX de Fase 0 (Firefox/WebKit, SSR, size-limit, sitio de docs, Lucide). Siguiente: Fase 2 — Overlays.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -473,6 +473,8 @@ OverlayController → tooltip/dialog/dropdown/select
 
 ### Fase 0 — Fundamentos y vertical slice
 
+> Vertical slice cerrado. Los pendientes marcados son deuda de calidad/DX y no bloquean las fases de componentes.
+
 **0.1 Contratos**
 
 - [x] `docs/api-guidelines.md`, `accessibility.md`, `theming.md`, `ssr.md`, `i18n.md`, `browser-support.md`, `versioning.md` y `responsive.md`.
@@ -517,10 +519,10 @@ OverlayController → tooltip/dialog/dropdown/select
 
 **0.5 Calidad**
 
-- [x] Vitest unitario (happy-dom) para core y botón.
+- [x] Vitest unitario (happy-dom) para core y componentes.
 - [x] Vitest browser + Playwright en Chromium.
 - [ ] Vitest browser en Firefox y WebKit.
-- [x] axe y tests de teclado en el botón; extender a cada componente.
+- [x] axe y tests de teclado en cada componente entregado.
 - [ ] Smoke test de SSR.
 - [ ] `size-limit` por entry.
 - [ ] Utilidades de test y fixtures.
@@ -529,9 +531,9 @@ OverlayController → tooltip/dialog/dropdown/select
 **0.6 Docs y DX**
 
 - [x] Custom Elements Manifest generado en cada build.
-- [x] Playground con demos de botón.
+- [x] Playground con demos de todos los componentes entregados.
 - [x] Selector de tema y viewport en playground.
-- [x] Documentación de botón, icono y spinner con tablas de API.
+- [x] Documentación por componente con tablas de API.
 - [ ] Esqueleto del sitio de docs con tablas generadas desde el CEM.
 - [x] Crear la org npm `@lumbre-ui` y un token con acceso.
 - [x] Publicación de un `0.0.0` de reserva en `@lumbre-ui`.
@@ -542,15 +544,20 @@ OverlayController → tooltip/dialog/dropdown/select
 - [x] `<lm-button>`: variantes, tonos, tamaños, `loading`, `disabled`, slots de icono y `::part`.
 - [x] Tests unitarios y de browser del botón.
 - [x] axe y documentación de botón, icono y spinner.
-- [ ] Historias de los componentes en el playground.
+- [x] Historias de los componentes en el playground.
 
 **Criterio de salida:** `bun install && bun run build && bun run test` en verde en local y CI; `<lm-button>` usable por CDN; cero violaciones de axe; manifiesto y docs generados.
 
 ### Fase 1 — Formularios
 
-`lm-field`, `lm-label`, `lm-help-text`, `lm-input`, `lm-textarea`, `lm-checkbox`, `lm-radio-group`, `lm-switch`, `lm-select`, `lm-slider`.
+Estado: **completada**.
 
-Incluye validación, estados de error, asociación de formulario y soporte de teclado. `lm-select` estrena `presentation="auto"` (popover ↔ sheet) y se añaden las primitivas `lm-stack`, `lm-cluster` y `lm-grid`.
+- [x] `lm-input`, `lm-textarea`, `lm-checkbox`, `lm-switch`, `lm-radio` y `lm-radio-group`.
+- [x] `lm-select` con `presentation="auto"` (popover ↔ sheet), teclado y validación.
+- [x] `lm-slider` con pasos, rangos, RTL y form participation.
+- [x] Primitivas de apoyo: `lm-stack`, `lm-cluster` y `lm-grid` con container queries.
+- [x] `lm-page-grid` 12/8/4 para estructura de página con `data-viewport`.
+- [ ] `lm-field`, `lm-label` y `lm-help-text`: decisión pendiente (públicas vs internas).
 
 ### Fase 2 — Overlays
 
@@ -580,18 +587,18 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 
 ## 12. MVP: 8–10 componentes públicos
 
-1. `lm-button`
-2. `lm-input`
-3. `lm-checkbox`
-4. `lm-switch`
-5. `lm-select`
-6. `lm-dialog`
-7. `lm-tooltip`
-8. `lm-tabs`
-9. `lm-card`
-10. `lm-toast`
+1. `lm-button` — hecho.
+2. `lm-input` — hecho.
+3. `lm-checkbox` — hecho.
+4. `lm-switch` — hecho.
+5. `lm-select` — hecho.
+6. `lm-dialog` — pendiente (Fase 2).
+7. `lm-tooltip` — pendiente (Fase 2).
+8. `lm-tabs` — pendiente (Fase 3).
+9. `lm-card` — pendiente (Fase 3).
+10. `lm-toast` — pendiente (Fase 2).
 
-`lm-icon`, `lm-spinner`, `lm-field`, `lm-label`, `lm-help-text` y `lm-overlay-surface` son primitivas de apoyo y no cuentan en el total. `lm-stack`, `lm-cluster` y `lm-grid` también son primitivas de apoyo.
+`lm-icon`, `lm-spinner`, `lm-field`, `lm-label`, `lm-help-text` y `lm-overlay-surface` son primitivas de apoyo y no cuentan en el total. `lm-stack`, `lm-cluster`, `lm-grid` y `lm-page-grid` también son primitivas de apoyo.
 
 Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layout`; `lm-tabs` se adapta con scroll horizontal; `lm-tooltip` cambia el disparador en táctil.
 
@@ -613,10 +620,10 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 
 ## 14. Próximos pasos
 
-1. Definir la licencia antes del primer release público (supuesto de trabajo: MIT + DCO).
-2. Crear la organización `lumbre-ui` en npm y publicar un `0.0.0` de reserva.
-3. Continuar la Fase 0: contratos (redactados) → repo/CI → tokens → core → calidad → primitivas → botón.
-4. Abrir el primer PR con el vertical slice de `<lm-button>`.
+1. Mantener actualizado el estado en `PLAN.md` y `README.md`.
+2. Decidir el alcance de `lm-field`, `lm-label` y `lm-help-text`.
+3. Cerrar la deuda de Fase 0: Firefox/WebKit, smoke test de SSR, `size-limit`, utilidades de test, sitio de docs, Lucide y protección de `main`.
+4. Abrir la Fase 2 (Overlays) por `OverlayController`, `lm-dialog` y `lm-tooltip`; después `lm-dropdown`, `lm-drawer` y `lm-toast`.
 
 ## 15. Decisiones de diseño y proceso
 
