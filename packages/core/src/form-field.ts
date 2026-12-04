@@ -1,6 +1,7 @@
 import { css, html, nothing } from 'lit';
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
 import { createId } from './id.js';
+import { visuallyHiddenStyles } from './styles.js';
 
 export interface FormFieldHost extends ReactiveControllerHost, HTMLElement {
   label: string;
@@ -56,11 +57,11 @@ export class FormFieldController implements ReactiveController {
   hostConnected(): void {}
 
   get label(): string {
-    return this.host.label;
+    return this.host.label ?? '';
   }
 
   get helpText(): string {
-    return this.host.helpText;
+    return this.host.helpText ?? '';
   }
 
   get required(): boolean {
@@ -91,7 +92,7 @@ export class FormFieldController implements ReactiveController {
   }
 
   get helpVisible(): boolean {
-    return this.host.helpText.length > 0 || this.hasHelpSlotState;
+    return this.helpText.length > 0 || this.hasHelpSlotState;
   }
 
   get describedBy(): string {
@@ -149,6 +150,8 @@ export interface FormFieldRenderOptions {
  * ```
  */
 export function renderFormField({ field, control, inline = false }: FormFieldRenderOptions) {
+  const errorText = field.errorText;
+
   const label = html`
     <label part="label" class="label" for=${field.id} id=${field.labelId}>
       <slot name="label">${field.label}</slot>
@@ -160,8 +163,8 @@ export function renderFormField({ field, control, inline = false }: FormFieldRen
     </label>
   `;
 
-  const messages = field.errorText
-    ? html`<div part="help-text" id=${field.errorId} class="help error">${field.errorText}</div>`
+  const messages = errorText
+    ? html`<div part="help-text" id=${field.errorId} class="help error">${errorText}</div>`
     : field.helpVisible
       ? html`<div part="help-text" id=${field.helpId} class="help">
           <slot name="help-text" @slotchange=${field.handleHelpSlot}>${field.helpText}</slot>
@@ -173,20 +176,22 @@ export function renderFormField({ field, control, inline = false }: FormFieldRen
         ></slot>`;
 
   return html`
-    <div part="field" class="field">
+    <div part="field" class="field ${inline ? 'inline' : ''}">
       ${
         inline
           ? html`<div part="control" class="control">${control}${label}</div>`
           : html`${label}${control}`
       }
       ${messages}
-      <div class="live" role="status">${field.errorText}</div>
+      <div class="live lm-visually-hidden" role="status">${errorText}</div>
     </div>
   `;
 }
 
 /** Shared field chrome for label, help, error and the live region. */
 export const formFieldStyles = css`
+  ${visuallyHiddenStyles}
+
   :host {
     --lm-field-gap: var(--lm-space-1, 0.25rem);
     --lm-field-font-family: var(--lm-font-sans, ui-sans-serif, system-ui, sans-serif);
@@ -203,6 +208,13 @@ export const formFieldStyles = css`
     flex-direction: column;
     gap: var(--lm-field-gap);
     min-inline-size: 0;
+  }
+
+  .field.inline > .control {
+    display: flex;
+    align-items: center;
+    gap: var(--lm-field-inline-gap, var(--lm-space-2, 0.5rem));
+    min-block-size: var(--lm-touch-target, 0);
   }
 
   .label {
@@ -228,17 +240,5 @@ export const formFieldStyles = css`
 
   .help.error {
     color: var(--lm-color-danger-text, #b42333);
-  }
-
-  .live {
-    position: absolute !important;
-    width: 1px !important;
-    height: 1px !important;
-    padding: 0 !important;
-    margin: -1px !important;
-    overflow: hidden !important;
-    clip: rect(0, 0, 0, 0) !important;
-    white-space: nowrap !important;
-    border: 0 !important;
   }
 `;

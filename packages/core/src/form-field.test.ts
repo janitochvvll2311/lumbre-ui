@@ -105,6 +105,12 @@ describe('FormFieldController', () => {
     expect(host.field.errorText).toBe('Native message');
   });
 
+  it('tolerates a host with uninitialized help text', () => {
+    const host = createField();
+    host.helpText = undefined as unknown as string;
+    expect(host.field.helpVisible).toBe(false);
+  });
+
   it('tracks help slot content and clears state on reset', async () => {
     const host = createField();
     const slot = {

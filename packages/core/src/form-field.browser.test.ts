@@ -116,9 +116,11 @@ describe('renderFormField in the browser', () => {
     field.inline = true;
     await field.updateComplete;
 
-    const control = field.shadowRoot?.querySelector('.control');
+    const control = field.shadowRoot?.querySelector('.control') as HTMLElement;
     expect(control?.querySelector('label')).not.toBeNull();
     expect(control?.querySelector('input')).not.toBeNull();
+    expect(getComputedStyle(control).display).toBe('flex');
+    expect(getComputedStyle(control).columnGap).toBe('8px');
   });
 
   it('has no axe violations with help and error states', async () => {

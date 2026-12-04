@@ -109,13 +109,17 @@ protected render() {
       id=${this.field.id}
       aria-invalid=${this.field.invalid ? 'true' : nothing}
       aria-describedby=${this.field.describedBy || nothing}
+      ?required=${this.field.required}
     />`,
   });
 }
 ```
 
+The control is responsible for `aria-invalid`, `aria-describedby` and the
+programmatic `required` state; the asterisk is only the visual cue.
+
 `formFieldStyles` provides the shared `.field`, `.label`, `.required`, `.help`
-and `.live` styles. Add it to the component styles:
+and visually hidden `.live` styles. Add it to the component styles:
 
 ```ts
 static styles = [formFieldStyles, myControlStyles];
