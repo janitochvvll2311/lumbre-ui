@@ -8,6 +8,7 @@ Normative contracts live here. They are written in English because they are part
 - [Accessibility](./accessibility.md) — WCAG 2.2 AA, keyboard, focus, ARIA, testing.
 - [Theming](./theming.md) — token layers, light/dark, scopes, cascade layers.
 - [Responsive](./responsive.md) — viewport modes, controller, container queries, adaptive presentations.
+- [Testing](./testing.md) — shared helpers, viewport fixtures and conventions.
 - [SSR](./ssr.md) — server rendering, hydration, overlays, frameworks.
 - [i18n](./i18n.md) — `@lit/localize`, XLIFF, locales, RTL.
 - [Browser support](./browser-support.md) — baseline, features, polyfills, test matrix.

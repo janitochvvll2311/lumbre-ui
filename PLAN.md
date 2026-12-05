@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **Fase 1 completada**. Vertical slice y formularios entregados. Deuda de Fase 0 pendiente: Firefox/WebKit, SSR smoke, size-limit, utilidades de test, helper de viewport, sitio de docs, Lucide, catálogos de localize y protección de `main`. La API de extensión de formularios se implementa en la feature «API de extensión para formularios». Siguiente: Fase 2 — Overlays.
+> Estado: **Fase 1 completada** y feature «Superficies flotantes» completada. Deuda de Fase 0 en curso: Firefox/WebKit, SSR smoke, size-limit, matriz de viewport, sitio de docs, Lucide, catálogos de localize y protección de `main`. Siguiente: Fase 2 — Overlays.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -530,8 +530,9 @@ FloatingController → tooltip/dialog/dropdown/select
 - [x] axe y tests de teclado en cada componente entregado.
 - [ ] Smoke test de SSR.
 - [ ] `size-limit` por entry.
-- [ ] Utilidades de test y fixtures.
-- [ ] Helper de Playwright para los tres modos y matriz de viewport.
+- [x] Utilidades de test y fixtures compartidos (`@test-utils/*`).
+- [x] Helper de viewport (`setViewport`/`resetViewport`) para los tres modos.
+- [ ] Matriz automática de viewport en tests browser.
 
 **0.6 Docs y DX**
 

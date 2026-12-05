@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import axe from 'axe-core';
+import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/tokens/tokens.css';
 import './option.js';
 import type { LmOption } from './option.js';
@@ -39,8 +39,7 @@ describe('lm-option in the browser', () => {
     const option = createOption();
     await option.updateComplete;
 
-    const results = await axe.run(document.body);
-    expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+    await expectAxeClean();
   });
 
   it('exposes the documented parts', async () => {

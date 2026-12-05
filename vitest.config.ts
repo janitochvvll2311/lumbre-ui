@@ -5,6 +5,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@lumbre-ui/core': fileURLToPath(new URL('./packages/core/src/index.ts', import.meta.url)),
+      '@test-utils': fileURLToPath(new URL('./test-utils', import.meta.url)),
     },
   },
   test: {
