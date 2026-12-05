@@ -75,4 +75,18 @@ describe('lm-overlay-surface', () => {
     expect(surface.position).toMatchObject({ y: 88, placement: 'bottom' });
     expect(surface.position?.x).toBeGreaterThan(0);
   });
+
+  it('resets open when disconnected', async () => {
+    const surface = createSurface();
+    const anchor = createAnchor();
+    await surface.updateComplete;
+
+    surface.show(anchor);
+    await surface.updateComplete;
+    expect(surface.open).toBe(true);
+
+    surface.remove();
+
+    expect(surface.open).toBe(false);
+  });
 });

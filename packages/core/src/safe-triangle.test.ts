@@ -111,4 +111,18 @@ describe('SafeTriangleController', () => {
 
     expect(onClose).not.toHaveBeenCalled();
   });
+
+  it('notifies entry even when the submenu was opened without tracking', () => {
+    const submenu = createSubmenu();
+    const onEnter = vi.fn();
+    const controller = new SafeTriangleController({
+      submenu: () => submenu,
+      onClose: vi.fn(),
+      onEnter,
+    });
+
+    controller.enter();
+
+    expect(onEnter).toHaveBeenCalledTimes(1);
+  });
 });

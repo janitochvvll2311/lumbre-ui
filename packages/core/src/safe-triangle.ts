@@ -1,12 +1,18 @@
 export interface SafeTrianglePoint {
+  /** Horizontal viewport coordinate in pixels. */
   x: number;
+  /** Vertical viewport coordinate in pixels. */
   y: number;
 }
 
 export interface SafeTriangleRect {
+  /** Left edge in viewport pixels. */
   left: number;
+  /** Top edge in viewport pixels. */
   top: number;
+  /** Right edge in viewport pixels. */
   right: number;
+  /** Bottom edge in viewport pixels. */
   bottom: number;
 }
 
@@ -15,17 +21,22 @@ export interface SafeTriangleOptions {
   submenu: () => HTMLElement | null;
   /** Called when the pointer does not reach the submenu. */
   onClose: () => void;
-  /** Called when the pointer enters the safe loop or the submenu. */
+  /**
+   * Called when the pointer reaches the submenu, or when `enter()` is invoked
+   * directly after the submenu was opened by other means.
+   */
   onEnter?: () => void;
   /** Grace period after leaving the trigger, in milliseconds. Defaults to 50. */
   delay?: number;
 }
 
+/** Reads the viewport rectangle of an element. */
 export function rectOf(element: Element): SafeTriangleRect {
   const rect = element.getBoundingClientRect();
   return { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom };
 }
 
+/** Tests whether a point is inside a viewport rectangle, edges included. */
 export function isPointInRect(rect: SafeTriangleRect, point: SafeTrianglePoint): boolean {
   return (
     point.x >= rect.left && point.x <= rect.right && point.y >= rect.top && point.y <= rect.bottom
@@ -162,9 +173,8 @@ export class SafeTriangleController {
     }, this.options.delay ?? 50);
   }
 
-  /** The pointer reached the submenu or the safe loop. */
+  /** The pointer reached the submenu. */
   enter(): void {
-    if (!this.tracking && !this.origin) return;
     this.stop();
     this.options.onEnter?.();
   }

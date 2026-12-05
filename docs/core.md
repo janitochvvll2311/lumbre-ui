@@ -337,6 +337,9 @@ trigger.addEventListener('pointerenter', () => safe.cancel());
 | `prefersContrast()`      | Reads `prefers-contrast: more`         |
 | `visuallyHiddenStyles`   | CSSResult for visually hidden content  |
 | `formFieldStyles`        | CSSResult for the shared field chrome  |
+| `rectOf(element)`        | Viewport rectangle of an element       |
+| `isPointInRect(rect, p)` | Point-in-rectangle test                |
+| `isPointInSafeLoop(...)` | Safe-loop test for multi-level menus   |
 
 ```ts
 static styles = [baseStyles, visuallyHiddenStyles];
