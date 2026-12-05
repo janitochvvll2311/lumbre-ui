@@ -63,4 +63,16 @@ describe('lm-overlay-surface', () => {
     await surface.updateComplete;
     expect(surface.hasAttribute('open')).toBe(false);
   });
+
+  it('positions a contextual menu from a point anchor', async () => {
+    const surface = createSurface();
+    await surface.updateComplete;
+
+    surface.show({ x: 120, y: 80 });
+    await surface.updateComplete;
+    surface.reposition();
+
+    expect(surface.position).toMatchObject({ y: 88, placement: 'bottom' });
+    expect(surface.position?.x).toBeGreaterThan(0);
+  });
 });

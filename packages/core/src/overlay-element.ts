@@ -129,4 +129,9 @@ export abstract class LumbreOverlayElement extends LumbreElement {
   protected render() {
     return renderFloatingSurface(this.floating, { content: this.renderSurface() });
   }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.open = false;
+  }
 }
