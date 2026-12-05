@@ -173,10 +173,6 @@ export class LmSelect extends LumbreFormControl {
     return this.selectedOption?.label ?? this.value ?? '';
   }
 
-  private get hasRichValue(): boolean {
-    return Boolean(this.selectedOption && this.selectedOption.element.localName !== 'option');
-  }
-
   override focus(options?: FocusOptions): void {
     this.renderRoot.querySelector<HTMLButtonElement>('.trigger')?.focus(options);
   }
@@ -638,6 +634,9 @@ export class LmSelect extends LumbreFormControl {
     const describedBy = this.field.describedBy;
     const activeId =
       this.open && this.activeIndex >= 0 ? this.optionId(this.activeIndex) : undefined;
+    const hasRichValue = Boolean(
+      this.selectedOption && this.selectedOption.element.localName !== 'option',
+    );
 
     return html`
       <div part="field" class="field">
@@ -671,7 +670,7 @@ export class LmSelect extends LumbreFormControl {
           <span
             part="value"
             class="value ${this.selectedLabel ? '' : 'placeholder'} ${
-              this.hasRichValue ? 'has-rich' : ''
+              hasRichValue ? 'has-rich' : ''
             }"
           >
             <span class="value-fallback">${this.selectedLabel}</span>
