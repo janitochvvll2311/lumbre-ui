@@ -12,13 +12,13 @@ Status: **normative**. Theming is CSS-only; there is no JavaScript theme API. Th
 
 ## 2. Token layers
 
-| Layer | Example | Public | Purpose |
-|---|---|---|---|
-| Primitive | `--lm-color-blue-600`, `--lm-space-3` | No | Raw scales |
-| Semantic | `--lm-color-surface`, `--lm-color-text-muted` | Yes | Meaning |
-| Mode | `[data-viewport="mobile"]` overrides | Yes | Density and measurements |
-| Brand | `[data-lm-brand="acme"]` overrides | Yes | Product identity |
-| Component | `--lm-button-bg` | Yes | Per-component customization |
+| Layer     | Example                                       | Public | Purpose                     |
+| --------- | --------------------------------------------- | ------ | --------------------------- |
+| Primitive | `--lm-color-blue-600`, `--lm-space-3`         | No     | Raw scales                  |
+| Semantic  | `--lm-color-surface`, `--lm-color-text-muted` | Yes    | Meaning                     |
+| Mode      | `[data-viewport="mobile"]` overrides          | Yes    | Density and measurements    |
+| Brand     | `[data-lm-brand="acme"]` overrides            | Yes    | Product identity            |
+| Component | `--lm-button-bg`                              | Yes    | Per-component customization |
 
 Components consume semantic tokens. Component tokens fall back to semantic tokens:
 
@@ -53,7 +53,7 @@ Use kebab-case and no abbreviations beyond the established scale names.
   - `tokens.js` and `tokens.d.ts` with typed values.
   - Documentation tables generated from the same source.
 - The build validates references and fails on missing tokens.
-- Tokens are reviewed like code; changes need a changeset.
+- Tokens are reviewed like code; changes need a changeset once release history starts (`1.0.0`).
 
 ## 5. Light and dark
 
@@ -112,12 +112,12 @@ Declared once in the tokens package:
 Viewport mode changes density and measurements, not typography:
 
 ```css
-[data-viewport="tablet"] {
+[data-viewport='tablet'] {
   --lm-page-gutter: 1.25rem;
   --lm-sidebar-width: 15rem;
 }
 
-[data-viewport="mobile"] {
+[data-viewport='mobile'] {
   --lm-control-height-md: 2.75rem;
   --lm-page-gutter: 1rem;
   --lm-content-max: 100%;
@@ -148,7 +148,7 @@ Force dark mode for a section:
 Brand override:
 
 ```css
-[data-lm-brand="acme"] {
+[data-lm-brand='acme'] {
   --lm-color-primary: #0b6bcb;
   --lm-radius-md: 0.25rem;
 }

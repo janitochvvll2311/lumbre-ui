@@ -28,6 +28,10 @@ Changes to these surfaces follow SemVer. Internal DOM, classes, controllers and 
 
 ## 4. Changesets
 
+Current policy: **changesets and release history are deferred until the first complete release (`1.0.0`)**. Before that, PRs do not add `.changeset` entries and no `CHANGELOG` is generated. The version stays at `0.0.0` and the API may change without a migration note.
+
+From `1.0.0` onward:
+
 - Every PR with a user-visible change includes a changeset.
 - Types: `patch`, `minor`, `major`.
 - The changeset describes the user impact, not the implementation.
@@ -67,10 +71,10 @@ Releases are on demand, not on a fixed calendar.
 
 ## 6. Channels
 
-| Tag | Purpose |
-|---|---|
-| `latest` | Stable releases |
-| `next` | Pre-releases and release candidates |
+| Tag      | Purpose                             |
+| -------- | ----------------------------------- |
+| `latest` | Stable releases                     |
+| `next`   | Pre-releases and release candidates |
 
 A pre-release is published only when a component needs external validation.
 

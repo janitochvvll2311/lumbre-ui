@@ -45,7 +45,7 @@ docs                  Contracts and ADRs
 1. Open or pick an issue.
 2. Create a branch from `main`.
 3. Write the change, tests and docs.
-4. Add a changeset for user-visible changes.
+4. Add a changeset for user-visible changes once release history starts (`1.0.0`); before that, skip it (see [versioning](./docs/versioning.md#4-changesets)).
 5. Sign off your commits (DCO).
 6. Open a PR with a short description and a test plan.
 
