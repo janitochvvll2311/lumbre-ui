@@ -488,6 +488,31 @@ describe('lm-select in the browser', () => {
     expect(select.shadowRoot?.querySelector('[part="popover"]')).not.toBeNull();
   });
 
+  it('rebuilds rich option content after closing and reopening', async () => {
+    const select = document.createElement('lm-select') as LmSelect;
+    select.label = 'Plan';
+    select.presentation = 'popover';
+    select.innerHTML = `
+      <lm-option value="a" label="A"><span slot="label">A</span></lm-option>
+      <lm-option value="b" label="B"><span slot="label">B</span></lm-option>
+    `;
+    document.body.append(select);
+    await select.updateComplete;
+
+    for (let round = 0; round < 2; round += 1) {
+      select.open = true;
+      await select.updateComplete;
+
+      const contents = select.shadowRoot?.querySelectorAll('.option-content');
+      expect(contents).toHaveLength(2);
+      expect(contents?.[0]?.querySelector('lm-option')).not.toBeNull();
+      expect(contents?.[1]?.querySelector('lm-option')).not.toBeNull();
+
+      select.open = false;
+      await select.updateComplete;
+    }
+  });
+
   it('validates without revealing the error', async () => {
     const select = createSelect({ placeholder: 'Choose' });
     select.required = true;

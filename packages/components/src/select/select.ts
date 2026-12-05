@@ -586,6 +586,8 @@ export class LmSelect extends LumbreFormControl {
   }
 
   private syncOptionContent(): void {
+    if (!this.open) this.optionContentSignature = '';
+
     const options = this.options;
     const optionSignature = `${this.open}|${this.resolvedPresentation}|${options.length}|${this.collection.version}`;
     if (this.open && optionSignature !== this.optionContentSignature) {

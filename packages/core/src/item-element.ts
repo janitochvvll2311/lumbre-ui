@@ -35,9 +35,34 @@ export class LumbreItemElement extends LumbreElement {
     return text.replace(/\s+/g, ' ').trim() || this.value;
   }
 
+  protected override firstUpdated(): void {
+    this.syncMediaState();
+  }
+
+  protected override updated(): void {
+    this.syncMediaState();
+  }
+
+  private readonly handleMediaSlotChange = (event: Event): void => {
+    const slot = event.target as HTMLSlotElement;
+    this.setMediaState(slot.assignedNodes({ flatten: true }).length > 0);
+  };
+
+  private syncMediaState(): void {
+    const slot = this.renderRoot.querySelector<HTMLSlotElement>('slot[name="media"]');
+    if (slot) this.setMediaState(slot.assignedNodes({ flatten: true }).length > 0);
+  }
+
+  private setMediaState(hasMedia: boolean): void {
+    if (hasMedia === this.hasAttribute('has-media')) return;
+    this.toggleAttribute('has-media', hasMedia);
+  }
+
   protected render() {
     return html`<div part="base" class="base">
-      <span part="media" class="media"><slot name="media"></slot></span>
+      <span part="media" class="media"
+        ><slot name="media" @slotchange=${this.handleMediaSlotChange}></slot
+      ></span>
       <span part="content" class="content">
         <slot name="label">${this.label}</slot>
         <slot name="description"></slot>

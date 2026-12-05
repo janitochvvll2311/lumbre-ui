@@ -28,7 +28,7 @@ export const optionStyles = css`
     justify-content: center;
   }
 
-  :host(:has([slot='media'])) .media {
+  :host([has-media]) .media {
     display: inline-flex;
   }
 

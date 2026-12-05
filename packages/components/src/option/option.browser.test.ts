@@ -28,8 +28,10 @@ describe('lm-option in the browser', () => {
 
     const base = option.shadowRoot?.querySelector('.base') as HTMLElement;
     const content = option.shadowRoot?.querySelector('.content') as HTMLElement;
+    const media = option.shadowRoot?.querySelector('.media') as HTMLElement;
     expect(getComputedStyle(base).display).toBe('flex');
     expect(getComputedStyle(content).flexDirection).toBe('column');
+    expect(getComputedStyle(media).display).toBe('flex');
     expect(option.text).toBe('Ada Lovelace ada@example.com');
   });
 
@@ -61,5 +63,25 @@ describe('lm-option in the browser', () => {
     const labelSlot = option.shadowRoot?.querySelector('slot[name="label"]');
     expect(getComputedStyle(media).display).toBe('none');
     expect(labelSlot?.textContent).toBe('Free');
+  });
+
+  it('restores media when content is added after the first render', async () => {
+    const option = document.createElement('lm-option') as LmOption;
+    option.value = 'ada';
+    option.label = 'Ada Lovelace';
+    document.body.append(option);
+    await option.updateComplete;
+
+    const media = option.shadowRoot?.querySelector('.media') as HTMLElement;
+    expect(getComputedStyle(media).display).toBe('none');
+
+    const image = document.createElement('span');
+    image.slot = 'media';
+    image.textContent = 'A';
+    option.append(image);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await option.updateComplete;
+
+    expect(getComputedStyle(media).display).toBe('flex');
   });
 });
