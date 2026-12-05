@@ -58,6 +58,18 @@ bun run typecheck
 bun run lint
 ```
 
+## Viewport matrix
+
+`VIEWPORTS` and `setViewport()`/`resetViewport()` drive the three modes without
+resizing the window. `responsive.browser.test.ts` runs the matrix for adaptive
+behaviour:
+
+- select presentation (`popover` on desktop/tablet, `sheet` on mobile);
+- page-grid columns (12/8/4);
+- reflected `data-viewport`.
+
+Add a row to that file when a component gains viewport-dependent behavior.
+
 ## SSR smoke test
 
 `packages/components/src/ssr.test.ts` runs in a Node environment and renders

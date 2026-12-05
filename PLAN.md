@@ -532,7 +532,7 @@ FloatingController → tooltip/dialog/dropdown/select
 - [x] `size-limit` por entry.
 - [x] Utilidades de test y fixtures compartidos (`@test-utils/*`).
 - [x] Helper de viewport (`setViewport`/`resetViewport`) para los tres modos.
-- [ ] Matriz automática de viewport en tests browser.
+- [x] Matriz automática de viewport en tests browser.
 
 **0.6 Docs y DX**
 

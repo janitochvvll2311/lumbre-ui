@@ -1,5 +1,8 @@
 export type TestViewport = 'desktop' | 'tablet' | 'mobile';
 
+/** Viewport modes used by the browser matrix. */
+export const VIEWPORTS: readonly TestViewport[] = ['desktop', 'tablet', 'mobile'];
+
 /**
  * Forces the effective viewport mode through the documented `data-viewport`
  * contract. Pass `null` to clear both `data-viewport` and `data-viewport-mode`.
