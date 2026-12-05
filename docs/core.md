@@ -224,15 +224,51 @@ private items = new ItemCollectionController(this);
 - `version`: increments on light DOM mutations so consumers can invalidate caches.
 - Observes child and attribute changes and requests an update.
 
-## OverlayController
+## FloatingController
 
-Minimal open/close state with optional focus restoration.
+Owns the state and behavior of a floating, anchored surface. It adds no ARIA
+semantics: the consumer decides whether it is a listbox, menu, tooltip, dialog
+or drawer.
 
 ```ts
-private overlay = new OverlayController(this, { restoreFocus: true });
+import { FloatingController, floatingStyles, renderFloatingSurface } from '@lumbre-ui/core';
+
+class LmTooltip extends LumbreElement {
+  static styles = floatingStyles;
+  private floating = new FloatingController(this, {
+    presentation: 'popover',
+    placement: 'top',
+    restoreFocus: false,
+    dismissOnOutsideClick: false,
+  });
+
+  protected render() {
+    return renderFloatingSurface(this.floating, {
+      content: html`<div role="tooltip"><slot></slot></div>`,
+    });
+  }
+}
 ```
 
-It does not position or trap focus; that belongs to the presentation layer.
+Options include `presentation` (`auto`/`popover`/`sheet`), `placement`, `offset`,
+`margin`, `matchAnchorWidth`, `modal`, `dismissOnOutsideClick`,
+`dismissOnEscape`, `lockScroll`, `restoreFocus`, `focusOnOpen` and `trapFocus`.
+
+- `show(anchor?)`, `hide()`, `toggle(anchor?)`, `setAnchor()`, `setPresentation()`, `reposition()`.
+- The anchor is an element or a `{ x, y }` point.
+- Positions flip and clamp inside the viewport; scroll, resize and surface size
+  changes reposition automatically.
+- `modal` defaults to `true` for `sheet` and controls backdrop, scroll lock and
+  the default focus trap.
+- The surface is located through `surface` or `[part~="surface"]` in the shadow root.
+
+`floatingStyles` provides the neutral `backdrop` and `surface` parts.
+`renderFloatingSurface(controller, { content, backdrop })` renders them without
+adding roles or keyboard behavior.
+
+`Data attributes`: `data-presentation` (`popover`/`sheet`) and `data-placement`
+(effective placement). Position is exposed through `--lm-floating-left` and
+`--lm-floating-top` on the host.
 
 ## Utilities
 

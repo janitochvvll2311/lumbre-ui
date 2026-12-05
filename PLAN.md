@@ -149,7 +149,7 @@ packages/components/src/button/
 - Controllers reutilizables:
   - `FormControlController` (asociación, validación, reset, restauración).
   - `ViewportController` (modo heredado, cambios y fallback por ancho).
-  - `OverlayController` (apertura, cierre, foco, Escape, click fuera).
+  - `FloatingController` (apertura, cierre, anclaje, posicionamiento, foco, Escape, click fuera y scroll lock).
   - `PresentationController` (popover o sheet, según modo y contenedor).
   - `ListboxController` (teclado, typeahead y ARIA de listas).
   - Utilidades de slots, partes y ARIA.
@@ -176,7 +176,7 @@ packages/components/src/button/
 - `<dialog>` nativo para modales (`lm-dialog`, `lm-drawer`).
 - Popover API para tooltips, dropdowns y menús.
 - Posicionamiento con CSS anchor positioning cuando esté disponible; fallback a `@floating-ui/dom`.
-- Gestión de foco, scroll lock, Escape y restauración de foco centralizada en `OverlayController`.
+- Gestión de foco, scroll lock, Escape y restauración de foco centralizada en `FloatingController`.
 - La elección entre popover y sheet se describe en 6.11; `lm-dialog` usa `layout` en lugar de `presentation`.
 
 ### 6.6 SSR
@@ -309,7 +309,7 @@ lm-select
 
 **Implementación:**
 
-- Núcleo compartido: `ListboxController`/`SelectionController`, `OverlayController` y `PresentationController`.
+- Núcleo compartido: `ListboxController`/`SelectionController`, `FloatingController` y `PresentationController`.
 - Dos adaptadores con el mismo listbox interno: popover (`<div popover="auto">`) y sheet (`<dialog>` modal), ambos en top layer.
 - El sheet usa foco atrapado, backdrop, `aria-modal`, scroll lock y `prefers-reduced-motion`.
 - Mismo evento de cierre y misma restauración de foco al trigger.
@@ -317,7 +317,7 @@ lm-select
 
 **SSR:** el trigger y el valor se renderizan en servidor; la superficie se monta en cliente. Hay que validar el límite de hidratación en Fase 1; si Lit SSR se queja, se usa una superficie neutra y se cambia el comportamiento, no la etiqueta.
 
-**`lm-popover` genérico:** sigue siendo una primitiva; `presentation` vive en los controles semánticos.
+**Superficie neutra:** `lm-overlay-surface` es interno; `presentation` vive en los controles semánticos y no se publica un `lm-popup` genérico.
 
 **Prohibido:** props `mobile`/`isMobile`, duplicar lógica de teclado por presentación y convertir tooltips o tabs en modales.
 
@@ -358,7 +358,7 @@ Además: `THIRD_PARTY_NOTICES.md` para dependencias reales (Lit, Lucide, `@float
 - `emit()`: eventos tipados con `bubbles` y `composed` por convención.
 - **Controllers**:
   - `FormControlController`: asociación, validación, reset y restauración.
-  - `OverlayController`: apertura, foco, Escape, click fuera y scroll lock.
+  - `FloatingController`: apertura, anclaje, posicionamiento, foco, Escape, click fuera y scroll lock.
   - `RovingTabindexController`: tabs, menu y radio-group.
   - Utilidades de slots y ARIA.
 - **Utilidades**: generador de IDs, guardas SSR, detección de `prefers-reduced-motion`, estilos compartidos de `visually-hidden` y focus ring, y registro de cadenas i18n.
@@ -412,12 +412,12 @@ lm-button (vertical slice completo)
    ↓
 FormFieldController/renderFormField → controles de formulario
    ↓
-OverlayController → tooltip/dialog/dropdown/select
+FloatingController → tooltip/dialog/dropdown/select
 ```
 
 ### 7.8 Qué puede esperar
 
-- `OverlayController` completo: hasta la Fase 2.
+- `FloatingController` completo: base de la Fase 2.
 - Catálogos i18n: basta el registro y los textos del botón en Fase 0.
 - Wrappers React/Vue: Fase 5.
 - Regresión visual en los tres motores: empezar con Chromium.
@@ -517,7 +517,7 @@ OverlayController → tooltip/dialog/dropdown/select
 - [x] `LumbreElement` con raíz shadow y guardas SSR.
 - [x] `defineElement()` idempotente y `emit()` tipado.
 - [x] `resolveViewport()` y `ViewportController`.
-- [x] `FormControlController` y esqueleto de `OverlayController`.
+- [x] `FormControlController`, `FloatingController`, `floatingStyles` y `renderFloatingSurface`.
 - [x] `PresentationController` con resolución por modo y contenedor.
 - [x] Utilidades: `createId`, `prefersReducedMotion`, `prefersContrast` y `visuallyHiddenStyles`.
 - [ ] Configuración de `@lit/localize` y catálogos.
@@ -567,15 +567,17 @@ Estado: **completada**.
 
 ### Fase 2 — Overlays
 
-`lm-popover`, `lm-tooltip`, `lm-dropdown`, `lm-dialog`, `lm-drawer`, `lm-toast`.
+`lm-tooltip`, `lm-dropdown`, `lm-dialog`, `lm-drawer`, `lm-toast`.
 
-Incluye `OverlayController`, foco atrapado, scroll lock, Escape y posicionamiento con fallback. `lm-dialog` usa `layout="dialog|task|fullscreen|sheet"`; `lm-dropdown` usa `presentation`; `lm-tooltip` expone `trigger` para táctil.
+Incluye `FloatingController`, foco atrapado, scroll lock, Escape y posicionamiento con fallback. `lm-dialog` usa `layout="dialog|task|fullscreen|sheet"`; `lm-dropdown` usa `presentation`; `lm-tooltip` expone `trigger` para táctil.
 
 ### Fase 3 — Navegación y layout
 
 `lm-tabs`, `lm-accordion`, `lm-menu`, `lm-breadcrumb`, `lm-pagination`, `lm-card`, `lm-badge`, `lm-divider`.
 
 `lm-tabs` adapta con scroll horizontal, sin convertirse en dropdown; `lm-menu` usa `presentation`.
+
+**Menús multinivel:** la navegación con puntero usa la regla de lazo geométrico entre el cursor y las cuatro esquinas del área del submenú, no un simple `mouseleave`. Si el cursor sale del trigger y no alcanza el submenú en 50 ms, el submenú se cierra; si entra en el lazo, se mantiene abierto aunque cruce otros ítems. Esta regla se implementará y documentará en la fase de menús.
 
 ### Fase 4 — Componentes complejos
 
@@ -629,7 +631,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 1. Mantener actualizado el estado en `PLAN.md` y `README.md`.
 2. Implementar la API de extensión de formularios (`FormFieldController`, `renderFormField`, `LumbreFormControl`) y refactorizar los controles existentes.
 3. Cerrar la deuda de Fase 0: Firefox/WebKit, smoke test de SSR, `size-limit`, utilidades de test y fixtures, helper de Playwright de viewport, sitio de docs, Lucide, catálogos de `@lit/localize` y protección de `main`.
-4. Abrir la Fase 2 (Overlays) por `OverlayController`, `lm-dialog` y `lm-tooltip`; después `lm-dropdown`, `lm-drawer` y `lm-toast`.
+4. Completar `FloatingController` y la feature «Superficies flotantes»; después abrir la Fase 2 (Overlays) por `lm-dialog` y `lm-tooltip`, y luego `lm-dropdown`, `lm-drawer` y `lm-toast`.
 
 ## 15. Decisiones de diseño y proceso
 
