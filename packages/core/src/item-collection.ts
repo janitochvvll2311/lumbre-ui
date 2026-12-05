@@ -56,7 +56,8 @@ export class ItemCollectionController implements ReactiveController {
   }
 
   get items(): ItemCollectionItem[] {
-    return Array.from(this.host.children).flatMap((child) => {
+    const children = this.host.children ?? [];
+    return Array.from(children).flatMap((child) => {
       const item = this.normalize(child);
       return item ? [item] : [];
     });
@@ -100,7 +101,7 @@ export class ItemCollectionController implements ReactiveController {
   }
 
   private normalize(child: Element): ItemCollectionItem | undefined {
-    if (child instanceof HTMLOptionElement) {
+    if (typeof HTMLOptionElement !== 'undefined' && child instanceof HTMLOptionElement) {
       return {
         element: child,
         value: child.value,

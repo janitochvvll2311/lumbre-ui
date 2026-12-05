@@ -528,7 +528,7 @@ FloatingController → tooltip/dialog/dropdown/select
 - [x] Vitest browser + Playwright en Chromium.
 - [x] Vitest browser en Firefox y WebKit.
 - [x] axe y tests de teclado en cada componente entregado.
-- [ ] Smoke test de SSR.
+- [x] Smoke test de SSR.
 - [x] `size-limit` por entry.
 - [x] Utilidades de test y fixtures compartidos (`@test-utils/*`).
 - [x] Helper de viewport (`setViewport`/`resetViewport`) para los tres modos.

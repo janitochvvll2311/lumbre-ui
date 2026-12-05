@@ -1,0 +1,81 @@
+// @vitest-environment node
+
+import { describe, expect, it } from 'vitest';
+import { html, type TemplateResult } from 'lit';
+import { render } from '@lit-labs/ssr';
+import { collectResultSync } from '@lit-labs/ssr/lib/render-result.js';
+
+import './button/button.js';
+import './checkbox/checkbox.js';
+import './cluster/cluster.js';
+import './grid/grid.js';
+import './icon/icon.js';
+import './input/input.js';
+import './option/option.js';
+import './page-grid/page-grid.js';
+import './radio/radio.js';
+import './radio-group/radio-group.js';
+import './select/select.js';
+import './slider/slider.js';
+import './spinner/spinner.js';
+import './stack/stack.js';
+import './switch/switch.js';
+import './textarea/textarea.js';
+
+const cases: Array<[tag: string, template: TemplateResult]> = [
+  ['lm-button', html`<lm-button>Save</lm-button>`],
+  ['lm-checkbox', html`<lm-checkbox>Accept</lm-checkbox>`],
+  ['lm-cluster', html`<lm-cluster><span>A</span></lm-cluster>`],
+  ['lm-grid', html`<lm-grid><span>A</span></lm-grid>`],
+  ['lm-icon', html`<lm-icon name="check"></lm-icon>`],
+  ['lm-input', html`<lm-input label="Name" name="name"></lm-input>`],
+  ['lm-option', html`<lm-option value="a" label="A"></lm-option>`],
+  ['lm-page-grid', html`<lm-page-grid><div>A</div></lm-page-grid>`],
+  ['lm-radio', html`<lm-radio value="a">A</lm-radio>`],
+  [
+    'lm-radio-group',
+    html`<lm-radio-group label="Plan"
+      ><lm-radio value="a">A</lm-radio><lm-radio value="b">B</lm-radio></lm-radio-group
+    >`,
+  ],
+  [
+    'lm-select',
+    html`<lm-select label="Plan" name="plan"
+      ><option value="a">A</option>
+      <option value="b">B</option></lm-select
+    >`,
+  ],
+  ['lm-slider', html`<lm-slider label="Volume" value="40"></lm-slider>`],
+  ['lm-spinner', html`<lm-spinner></lm-spinner>`],
+  ['lm-stack', html`<lm-stack><span>A</span></lm-stack>`],
+  ['lm-switch', html`<lm-switch>Notify</lm-switch>`],
+  ['lm-textarea', html`<lm-textarea label="Note" name="note"></lm-textarea>`],
+];
+
+describe('SSR smoke test', () => {
+  it.each(cases)('renders %s with declarative shadow DOM', (tag, template) => {
+    const output = collectResultSync(render(template));
+
+    expect(output).toContain(`<${tag}`);
+    expect(output).toContain('shadowrootmode="open"');
+    expect(output).not.toContain('undefined');
+  });
+
+  it('renders the select trigger and keeps the surface client-only', () => {
+    const output = collectResultSync(
+      render(html`<lm-select label="Plan" name="plan"><option value="a">A</option></lm-select>`),
+    );
+
+    expect(output).toContain('role="combobox"');
+    expect(output).toContain('aria-expanded="false"');
+    expect(output).toContain('Select an option');
+    expect(output).not.toContain('role="listbox"');
+  });
+
+  it('does not touch browser globals while rendering', () => {
+    expect(typeof window).toBe('undefined');
+    expect(typeof document).toBe('undefined');
+
+    expect(() => collectResultSync(render(html`<lm-input label="Name"></lm-input>`))).not.toThrow();
+  });
+});

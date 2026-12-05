@@ -58,6 +58,19 @@ bun run typecheck
 bun run lint
 ```
 
+## SSR smoke test
+
+`packages/components/src/ssr.test.ts` runs in a Node environment and renders
+every public component with `@lit-labs/ssr`. It checks:
+
+- declarative shadow DOM output for each tag;
+- the select trigger renders on the server while the listbox surface stays
+  client-only;
+- no render path touches `window` or `document`.
+
+Hydration tests remain a separate step; the smoke test catches browser globals
+in constructors, module scope and the render path.
+
 ## Size budget
 
 `.size-limit.json` defines a brotli budget per published entry. Entries are

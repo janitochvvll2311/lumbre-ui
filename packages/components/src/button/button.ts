@@ -121,7 +121,7 @@ export class LmButton extends LumbreElement {
   }
 
   private get button(): HTMLButtonElement | null {
-    return this.renderRoot.querySelector('button');
+    return this.renderRoot?.querySelector('button');
   }
 
   private get form(): HTMLFormElement | null {
@@ -207,9 +207,11 @@ export class LmButton extends LumbreElement {
         aria-label=${this.ariaLabel || nothing}
         @click=${this.handleClick}
       >
-        ${this.loading
-          ? html`<span part="spinner" class="spinner" aria-hidden="true"></span>`
-          : nothing}
+        ${
+          this.loading
+            ? html`<span part="spinner" class="spinner" aria-hidden="true"></span>`
+            : nothing
+        }
         <slot name="icon-start" part="icon-start"></slot>
         <span part="label" class="label"><slot></slot></span>
         <slot name="icon-end" part="icon-end"></slot>

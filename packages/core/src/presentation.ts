@@ -113,7 +113,7 @@ export class PresentationController implements ReactiveController {
       this.options.sheetMinWidth ?? DEFAULT_SHEET_MIN_WIDTH,
     );
 
-    this.host.dataset.presentation = next;
+    if (this.host.dataset) this.host.dataset.presentation = next;
 
     if (next === this.currentValue) return;
 
