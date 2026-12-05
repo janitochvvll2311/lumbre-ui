@@ -46,6 +46,15 @@ export {
 } from './floating.js';
 export { LumbreOverlayElement } from './overlay-element.js';
 export {
+  SafeTriangleController,
+  isPointInSafeLoop,
+  isPointInRect,
+  rectOf,
+  type SafeTriangleOptions,
+  type SafeTrianglePoint,
+  type SafeTriangleRect,
+} from './safe-triangle.js';
+export {
   DESKTOP_MIN,
   TABLET_MIN,
   ViewportController,

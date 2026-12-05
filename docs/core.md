@@ -300,6 +300,34 @@ The internal `lm-overlay-surface` element is a concrete subclass used by future
 semantic components. It is not published as a package entry or documented as
 public API.
 
+## SafeTriangleController
+
+Keeps a multi-level submenu open while the pointer travels from its trigger to
+the submenu area. It implements the geometric loop rule: the safe region is the
+convex hull of the pointer's exit point and the four corners of the submenu.
+
+```ts
+const safe = new SafeTriangleController({
+  submenu: () => this.submenuElement,
+  onClose: () => this.closeSubmenu(),
+  onEnter: () => this.markSubmenuActive(),
+  delay: 50,
+});
+
+trigger.addEventListener('pointerleave', (event) =>
+  safe.leave({ x: event.clientX, y: event.clientY }),
+);
+submenu.addEventListener('pointerenter', () => safe.enter());
+trigger.addEventListener('pointerenter', () => safe.cancel());
+```
+
+- `leave(point)` starts the grace period (50 ms by default).
+- If the pointer reaches the loop or the submenu, the submenu stays open.
+- If the pointer leaves the loop without reaching the submenu, `onClose` runs.
+- `enter()` and `cancel()` stop tracking; `dispose()` releases listeners.
+- The consumer owns opening and closing the submenu; the controller only
+  decides whether the pointer is heading to it.
+
 ## Utilities
 
 | Utility                  | Description                            |
@@ -309,6 +337,9 @@ public API.
 | `prefersContrast()`      | Reads `prefers-contrast: more`         |
 | `visuallyHiddenStyles`   | CSSResult for visually hidden content  |
 | `formFieldStyles`        | CSSResult for the shared field chrome  |
+| `rectOf(element)`        | Viewport rectangle of an element       |
+| `isPointInRect(rect, p)` | Point-in-rectangle test                |
+| `isPointInSafeLoop(...)` | Safe-loop test for multi-level menus   |
 
 ```ts
 static styles = [baseStyles, visuallyHiddenStyles];

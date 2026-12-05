@@ -579,7 +579,7 @@ Base lista: `FloatingController`, `floatingStyles`, `renderFloatingSurface` y `L
 
 `lm-tabs` adapta con scroll horizontal, sin convertirse en dropdown; `lm-menu` usa `presentation`.
 
-**Menús multinivel:** la navegación con puntero usa la regla de lazo geométrico entre el cursor y las cuatro esquinas del área del submenú, no un simple `mouseleave`. Si el cursor sale del trigger y no alcanza el submenú en 50 ms, el submenú se cierra; si entra en el lazo, se mantiene abierto aunque cruce otros ítems. Esta regla se implementará y documentará en la fase de menús.
+**Menús multinivel:** la navegación con puntero usa la regla de lazo geométrico entre el cursor y las cuatro esquinas del área del submenú, no un simple `mouseleave`. Si el cursor sale del trigger y no alcanza el submenú en 50 ms, el submenú se cierra; si entra en el lazo, se mantiene abierto aunque cruce otros ítems. Implementado como `SafeTriangleController` en core.
 
 ### Fase 4 — Componentes complejos
 
