@@ -22,14 +22,14 @@ export const optionStyles = css`
   }
 
   .media {
-    display: inline-flex;
+    display: none;
     flex: none;
     align-items: center;
     justify-content: center;
   }
 
-  .media:empty {
-    display: none;
+  :host(:has([slot='media'])) .media {
+    display: inline-flex;
   }
 
   .content {

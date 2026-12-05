@@ -221,6 +221,7 @@ private items = new ItemCollectionController(this);
 - `items`: normalized `{ element, value, label, disabled, selected }`.
 - `enabledItems`, `findByValue`, `indexOf`.
 - `firstEnabled`, `lastEnabled`, `nextEnabled(value, direction)`.
+- `version`: increments on light DOM mutations so consumers can invalidate caches.
 - Observes child and attribute changes and requests an update.
 
 ## OverlayController

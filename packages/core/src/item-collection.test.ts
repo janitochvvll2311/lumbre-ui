@@ -59,6 +59,14 @@ describe('ItemCollectionController', () => {
     expect(collection.collection.nextEnabled('a', -1)?.value).toBe('c');
   });
 
+  it('starts at the first or last enabled item when the value is unknown', () => {
+    const collection = createCollection();
+    collection.append(createItem('a', 'A'), createItem('b', 'B', true), createItem('c', 'C'));
+
+    expect(collection.collection.nextEnabled('missing', 1)?.value).toBe('a');
+    expect(collection.collection.nextEnabled('missing', -1)?.value).toBe('c');
+  });
+
   it('uses label, then text, then value for the item text', () => {
     const item = createItem('value', '');
     expect(item.text).toBe('value');

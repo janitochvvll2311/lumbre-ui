@@ -40,4 +40,26 @@ describe('lm-option in the browser', () => {
     const results = await axe.run(document.body);
     expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
   });
+
+  it('exposes the documented parts', async () => {
+    const option = createOption();
+    await option.updateComplete;
+
+    expect(option.shadowRoot?.querySelector('[part="base"]')).not.toBeNull();
+    expect(option.shadowRoot?.querySelector('[part="media"]')).not.toBeNull();
+    expect(option.shadowRoot?.querySelector('[part="content"]')).not.toBeNull();
+  });
+
+  it('collapses the media wrapper when there is no media and falls back to label', async () => {
+    const option = document.createElement('lm-option') as LmOption;
+    option.value = 'free';
+    option.label = 'Free';
+    document.body.append(option);
+    await option.updateComplete;
+
+    const media = option.shadowRoot?.querySelector('.media') as HTMLElement;
+    const labelSlot = option.shadowRoot?.querySelector('slot[name="label"]');
+    expect(getComputedStyle(media).display).toBe('none');
+    expect(labelSlot?.textContent).toBe('Free');
+  });
 });

@@ -23,16 +23,25 @@ interface ItemLike extends HTMLElement {
 export class ItemCollectionController implements ReactiveController {
   private readonly host: ItemCollectionHost;
   private observer?: MutationObserver;
+  private currentVersion = 0;
 
   constructor(host: ItemCollectionHost) {
     this.host = host;
     host.addController(this);
   }
 
+  /** Increments whenever the light DOM item collection changes. */
+  get version(): number {
+    return this.currentVersion;
+  }
+
   hostConnected(): void {
     if (typeof MutationObserver === 'undefined') return;
 
-    this.observer = new MutationObserver(() => this.host.requestUpdate());
+    this.observer = new MutationObserver(() => {
+      this.currentVersion += 1;
+      this.host.requestUpdate();
+    });
     this.observer.observe(this.host, {
       childList: true,
       subtree: true,
@@ -77,7 +86,10 @@ export class ItemCollectionController implements ReactiveController {
     const items = this.items;
     if (items.length === 0) return undefined;
 
-    const start = Math.max(0, this.indexOf(value));
+    const index = this.indexOf(value);
+    // Start before the first item when the value is unknown so `+1` returns the
+    // first enabled item, and before the last item for `-1`.
+    const start = index >= 0 ? index : direction === 1 ? -1 : 0;
     for (let step = 1; step <= items.length; step += 1) {
       const index = (start + direction * step + items.length) % items.length;
       const item = items[index];

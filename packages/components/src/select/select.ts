@@ -36,6 +36,7 @@ type SelectOption = ItemCollectionItem;
  * @part option-content - Cloned rich option content.
  * @part value-content - Cloned selected option content.
  * @part help-text - The help or error message.
+ * @part popover - The anchored popover panel.
  * @part backdrop - The sheet backdrop.
  * @part sheet - The sheet panel.
  *
@@ -81,6 +82,9 @@ export class LmSelect extends LumbreFormControl {
   private typeaheadTimer: number | undefined;
   private scrollLock: string | null = null;
   private modalActive = false;
+  private seenCollectionVersion = 0;
+  private optionContentSignature = '';
+  private valueContentSignature = '';
 
   constructor() {
     const options: FormControlControllerOptions = {};
@@ -103,6 +107,8 @@ export class LmSelect extends LumbreFormControl {
 
   override disconnectedCallback(): void {
     document.removeEventListener('click', this.handleDocumentClick);
+    window.clearTimeout(this.typeaheadTimer);
+    this.typeaheadTimer = undefined;
     this.open = false;
     this.modalActive = false;
     this.unlockScroll();
@@ -204,6 +210,13 @@ export class LmSelect extends LumbreFormControl {
         this.unlockScroll();
         this.focus();
       }
+    }
+
+    if (this.collection.version !== this.seenCollectionVersion) {
+      this.seenCollectionVersion = this.collection.version;
+      // Option attributes changed without a slot change event; revalidate the
+      // host value so a stale value is not kept in the form.
+      this.normalizeValue();
     }
 
     if (changed.has('value')) {
@@ -554,7 +567,11 @@ export class LmSelect extends LumbreFormControl {
               ${
                 option.element.localName === 'option'
                   ? option.label
-                  : html`<span class="option-content" data-option-index=${index}></span>`
+                  : html`<span
+                      part="option-content"
+                      class="option-content"
+                      data-option-index=${index}
+                    ></span>`
               }
               ${
                 option.value === this.value
@@ -569,15 +586,24 @@ export class LmSelect extends LumbreFormControl {
   }
 
   private syncOptionContent(): void {
-    const contents = this.renderRoot.querySelectorAll<HTMLElement>('.option-content');
-    for (const content of contents) {
-      const index = Number(content.dataset.optionIndex);
-      const option = this.options[index];
-      content.replaceChildren();
-      if (option && option.element.localName !== 'option') {
-        content.append(option.element.cloneNode(true));
+    const options = this.options;
+    const optionSignature = `${this.open}|${this.resolvedPresentation}|${options.length}|${this.collection.version}`;
+    if (this.open && optionSignature !== this.optionContentSignature) {
+      this.optionContentSignature = optionSignature;
+      const contents = this.renderRoot.querySelectorAll<HTMLElement>('.option-content');
+      for (const content of contents) {
+        const index = Number(content.dataset.optionIndex);
+        const option = options[index];
+        content.replaceChildren();
+        if (option && option.element.localName !== 'option') {
+          content.append(option.element.cloneNode(true));
+        }
       }
     }
+
+    const valueSignature = `${this.value}|${this.collection.version}`;
+    if (valueSignature === this.valueContentSignature) return;
+    this.valueContentSignature = valueSignature;
 
     const selectedContent = this.renderRoot.querySelector<HTMLElement>('.value-content');
     if (!selectedContent) return;
@@ -634,7 +660,7 @@ export class LmSelect extends LumbreFormControl {
           @keydown=${this.handleTriggerKeydown}
         >
           <span part="value" class="value ${this.selectedLabel ? '' : 'placeholder'}">
-            <span class="value-content"></span>
+            <span part="value-content" class="value-content"></span>
             ${this.selectedLabel ? nothing : this.placeholder || 'Select an option'}
           </span>
           <span class="chevron" aria-hidden="true"></span>

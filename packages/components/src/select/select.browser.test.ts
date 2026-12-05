@@ -451,6 +451,43 @@ describe('lm-select in the browser', () => {
     expect(select.value).toBe('');
   });
 
+  it('clears a stale value when the selected option value changes', async () => {
+    const select = document.createElement('lm-select') as LmSelect;
+    select.label = 'Plan';
+    select.innerHTML = `
+      <lm-option value="a" label="A"></lm-option>
+      <lm-option value="b" label="B"></lm-option>
+    `;
+    document.body.append(select);
+    await select.updateComplete;
+
+    select.value = 'a';
+    await select.updateComplete;
+
+    select.querySelector('lm-option[value="a"]')?.setAttribute('value', 'z');
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await select.updateComplete;
+
+    expect(select.value).toBe('');
+  });
+
+  it('exposes the documented rich content parts', async () => {
+    const select = document.createElement('lm-select') as LmSelect;
+    select.label = 'Plan';
+    select.innerHTML = `<lm-option value="a" label="A"><span slot="label">A</span></lm-option>`;
+    document.body.append(select);
+    await select.updateComplete;
+
+    expect(select.shadowRoot?.querySelector('[part="value-content"]')).not.toBeNull();
+
+    select.presentation = 'popover';
+    select.open = true;
+    await select.updateComplete;
+
+    expect(select.shadowRoot?.querySelector('[part="option-content"]')).not.toBeNull();
+    expect(select.shadowRoot?.querySelector('[part="popover"]')).not.toBeNull();
+  });
+
   it('validates without revealing the error', async () => {
     const select = createSelect({ placeholder: 'Choose' });
     select.required = true;

@@ -37,9 +37,9 @@ export class LumbreItemElement extends LumbreElement {
 
   protected render() {
     return html`<div part="base" class="base">
-      <span class="media"><slot name="media"></slot></span>
-      <span class="content">
-        <slot name="label"></slot>
+      <span part="media" class="media"><slot name="media"></slot></span>
+      <span part="content" class="content">
+        <slot name="label">${this.label}</slot>
         <slot name="description"></slot>
         <slot></slot>
       </span>
