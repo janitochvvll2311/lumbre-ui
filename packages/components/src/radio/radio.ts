@@ -85,7 +85,7 @@ export class LmRadio extends LumbreElement {
   }
 
   private get input(): HTMLInputElement | null {
-    return this.renderRoot.querySelector('input');
+    return this.renderRoot?.querySelector('input');
   }
 
   private get isDisabled(): boolean {

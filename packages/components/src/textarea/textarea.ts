@@ -129,7 +129,7 @@ export class LmTextarea extends LumbreFormControl {
   }
 
   private get textarea(): HTMLTextAreaElement | null {
-    return this.renderRoot.querySelector('textarea');
+    return this.renderRoot?.querySelector('textarea');
   }
 
   override focus(options?: FocusOptions): void {

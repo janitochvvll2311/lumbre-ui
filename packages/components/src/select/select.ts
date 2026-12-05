@@ -170,7 +170,7 @@ export class LmSelect extends LumbreFormControl {
   }
 
   private get selectedLabel(): string {
-    return this.selectedOption?.label ?? '';
+    return this.selectedOption?.label ?? this.value ?? '';
   }
 
   override focus(options?: FocusOptions): void {
@@ -599,12 +599,8 @@ export class LmSelect extends LumbreFormControl {
     if (!selectedContent) return;
 
     selectedContent.replaceChildren();
-    if (this.selectedOption) {
-      if (this.selectedOption.element.localName === 'option') {
-        selectedContent.textContent = this.selectedOption.label;
-      } else {
-        selectedContent.append(this.selectedOption.element.cloneNode(true));
-      }
+    if (this.selectedOption && this.selectedOption.element.localName !== 'option') {
+      selectedContent.append(this.selectedOption.element.cloneNode(true));
     }
   }
 
@@ -638,6 +634,9 @@ export class LmSelect extends LumbreFormControl {
     const describedBy = this.field.describedBy;
     const activeId =
       this.open && this.activeIndex >= 0 ? this.optionId(this.activeIndex) : undefined;
+    const hasRichValue = Boolean(
+      this.selectedOption && this.selectedOption.element.localName !== 'option',
+    );
 
     return html`
       <div part="field" class="field">
@@ -668,7 +667,13 @@ export class LmSelect extends LumbreFormControl {
           @click=${this.handleTriggerClick}
           @keydown=${this.handleTriggerKeydown}
         >
-          <span part="value" class="value ${this.selectedLabel ? '' : 'placeholder'}">
+          <span
+            part="value"
+            class="value ${this.selectedLabel ? '' : 'placeholder'} ${
+              hasRichValue ? 'has-rich' : ''
+            }"
+          >
+            <span class="value-fallback">${this.selectedLabel}</span>
             <span part="value-content" class="value-content"></span>
             ${this.selectedLabel ? nothing : this.placeholder || 'Select an option'}
           </span>

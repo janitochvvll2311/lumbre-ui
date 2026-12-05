@@ -111,7 +111,7 @@ export class LmInput extends LumbreFormControl {
   }
 
   private get input(): HTMLInputElement | null {
-    return this.renderRoot.querySelector('input');
+    return this.renderRoot?.querySelector('input');
   }
 
   override focus(options?: FocusOptions): void {

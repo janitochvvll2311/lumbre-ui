@@ -108,7 +108,7 @@ export class LmSlider extends LumbreFormControl {
   }
 
   private get slider(): HTMLInputElement | null {
-    return this.renderRoot.querySelector('input');
+    return this.renderRoot?.querySelector('input');
   }
 
   private get progress(): number {
