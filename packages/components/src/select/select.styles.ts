@@ -134,40 +134,21 @@ export const selectStyles = css`
     transform: translateY(0.125rem) rotate(-135deg);
   }
 
-  .popover {
-    position: absolute;
-    inset-inline: 0;
-    inset-block-start: calc(100% + var(--lm-space-1, 0.25rem));
-    z-index: 30;
-    max-block-size: 16rem;
-    overflow: auto;
-    padding: var(--lm-space-1, 0.25rem);
+  .surface {
+    --lm-floating-surface-radius: var(--lm-select-radius);
+    --lm-floating-z: 30;
+    --lm-floating-max-block: 16rem;
+    --lm-floating-sheet-max-block: 70dvh;
     border: 1px solid var(--lm-color-border, #dfe3ea);
-    border-radius: var(--lm-select-radius);
-    background: var(--lm-color-surface-raised, #ffffff);
-    box-shadow: var(--lm-shadow-md, 0 8px 24px rgb(0 0 0 / 0.16));
   }
 
-  .backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    background: rgb(0 0 0 / 0.4);
+  .popover {
+    padding: var(--lm-space-1, 0.25rem);
   }
 
   .sheet {
-    position: fixed;
-    inset-inline: 0;
-    inset-block-end: 0;
-    z-index: 50;
-    max-block-size: 70dvh;
     padding: var(--lm-space-2, 0.5rem) var(--lm-space-3, 0.75rem)
       calc(var(--lm-space-3, 0.75rem) + env(safe-area-inset-bottom, 0px));
-    border-start-start-radius: var(--lm-radius-lg, 0.875rem);
-    border-start-end-radius: var(--lm-radius-lg, 0.875rem);
-    background: var(--lm-color-surface-raised, #ffffff);
-    box-shadow: var(--lm-shadow-md, 0 8px 24px rgb(0 0 0 / 0.16));
-    overflow: auto;
   }
 
   .listbox {

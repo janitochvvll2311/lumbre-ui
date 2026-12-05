@@ -571,6 +571,8 @@ Estado: **completada**.
 
 Incluye `FloatingController`, foco atrapado, scroll lock, Escape y posicionamiento con fallback. `lm-dialog` usa `layout="dialog|task|fullscreen|sheet"`; `lm-dropdown` usa `presentation`; `lm-tooltip` expone `trigger` para táctil.
 
+Base lista: `FloatingController`, `floatingStyles`, `renderFloatingSurface` y `LumbreOverlayElement` en core; `lm-overlay-surface` interno como superficie neutra; `lm-select` ya compone la superficie flotante sin lógica manual de popover/sheet.
+
 ### Fase 3 — Navegación y layout
 
 `lm-tabs`, `lm-accordion`, `lm-menu`, `lm-breadcrumb`, `lm-pagination`, `lm-card`, `lm-badge`, `lm-divider`.

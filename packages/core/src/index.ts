@@ -44,6 +44,7 @@ export {
   type FloatingPosition,
   type FloatingSurfaceRenderOptions,
 } from './floating.js';
+export { LumbreOverlayElement } from './overlay-element.js';
 export {
   DESKTOP_MIN,
   TABLET_MIN,
