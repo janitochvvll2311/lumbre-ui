@@ -4,3 +4,17 @@ enabled = true
 # The review session starts only after CI has a result, and the watcher waits
 # for the complete review instead of waking on CI progress.
 wait_for_ci = true
+
+[policy]
+# Clean automated reviews are the approval source until a formal reviewer
+# workflow exists; the reviewed head must still have zero findings.
+mode = "auto"
+merge_method = "squash"
+delete_branch = true
+approval = "zero-findings"
+require_zero_findings = true
+require_threads_resolved = true
+require_checks = true
+allow_billing_failures = true
+allow_drafts = false
+max_review_rounds = 5
