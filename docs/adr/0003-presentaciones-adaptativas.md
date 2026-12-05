@@ -24,7 +24,7 @@ Un solo componente, con un contrato semántico único y una presentación interc
   4. Resto → popover.
 - `lm-open` incluye `detail.presentation`; `data-presentation` en el host refleja la presentación efectiva.
 - El contrato no cambia: mismas propiedades, eventos, slots, partes y comportamiento de formulario.
-- El núcleo es compartido: `ListboxController`, `OverlayController` y `PresentationController`.
+- El núcleo es compartido: `ListboxController`, `FloatingController` y `PresentationController`.
 - Dos adaptadores con el mismo listbox interno: popover (`<div popover="auto">`) y sheet (`<dialog>` modal), ambos en top layer.
 - La superficie del overlay se monta en cliente; el trigger y el valor se renderizan en servidor.
 

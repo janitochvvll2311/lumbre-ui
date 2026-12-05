@@ -33,7 +33,17 @@ export {
   type ItemCollectionHost,
   type ItemCollectionItem,
 } from './item-collection.js';
-export { OverlayController, type OverlayControllerOptions, type OverlayHost } from './overlay.js';
+export {
+  FloatingController,
+  floatingStyles,
+  renderFloatingSurface,
+  type FloatingAnchor,
+  type FloatingControllerOptions,
+  type FloatingHost,
+  type FloatingPlacement,
+  type FloatingPosition,
+  type FloatingSurfaceRenderOptions,
+} from './floating.js';
 export {
   DESKTOP_MIN,
   TABLET_MIN,
