@@ -7,9 +7,9 @@ import type { LmPageGrid } from './page-grid/page-grid.js';
 import type { LmSelect } from './select/select.js';
 
 const EXPECTED = {
-  desktop: { columns: 12, presentation: 'popover' },
-  tablet: { columns: 8, presentation: 'popover' },
-  mobile: { columns: 4, presentation: 'sheet' },
+  desktop: { columns: 12, gap: '24px', presentation: 'popover' },
+  tablet: { columns: 8, gap: '20px', presentation: 'popover' },
+  mobile: { columns: 4, gap: '16px', presentation: 'sheet' },
 } as const;
 
 function createMain(): HTMLElement {
@@ -55,12 +55,12 @@ describe.each(VIEWPORTS)('viewport matrix · %s', (mode) => {
     await select.updateComplete;
 
     if (EXPECTED[mode].presentation === 'sheet') {
-      expect(select.shadowRoot?.querySelector('.sheet')).not.toBeNull();
-      expect(select.shadowRoot?.querySelector('.backdrop')).not.toBeNull();
-      expect(select.shadowRoot?.querySelector('.popover')).toBeNull();
+      expect(select.shadowRoot?.querySelector('[part~="sheet"]')).not.toBeNull();
+      expect(select.shadowRoot?.querySelector('[part~="backdrop"]')).not.toBeNull();
+      expect(select.shadowRoot?.querySelector('[part~="popover"]')).toBeNull();
     } else {
-      expect(select.shadowRoot?.querySelector('.popover')).not.toBeNull();
-      expect(select.shadowRoot?.querySelector('.backdrop')).toBeNull();
+      expect(select.shadowRoot?.querySelector('[part~="popover"]')).not.toBeNull();
+      expect(select.shadowRoot?.querySelector('[part~="backdrop"]')).toBeNull();
     }
   });
 
@@ -69,7 +69,10 @@ describe.each(VIEWPORTS)('viewport matrix · %s', (mode) => {
     const grid = createPageGrid(createMain());
     await grid.updateComplete;
 
+    const styles = getComputedStyle(grid);
     expect(grid.dataset.viewport).toBe(mode);
     expect(columnCount(grid)).toBe(EXPECTED[mode].columns);
+    expect(styles.columnGap).toBe(EXPECTED[mode].gap);
+    expect(styles.containerType).toBe('inline-size');
   });
 });

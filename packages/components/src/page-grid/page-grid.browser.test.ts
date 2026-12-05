@@ -32,32 +32,6 @@ afterEach(() => {
 });
 
 describe('lm-page-grid in the browser', () => {
-  it('uses 12 columns on desktop', async () => {
-    const grid = createGrid('desktop');
-    await grid.updateComplete;
-
-    const styles = getComputedStyle(grid);
-    expect(styles.display).toBe('grid');
-    expect(columnCount(grid)).toBe(12);
-    expect(styles.columnGap).toBe('24px');
-    expect(styles.containerType).toBe('inline-size');
-    expect(grid.dataset.viewport).toBe('desktop');
-  });
-
-  it('uses 8 columns on tablet and 4 on mobile', async () => {
-    for (const [viewport, expected, gap] of [
-      ['tablet', 8, '20px'],
-      ['mobile', 4, '16px'],
-    ] as const) {
-      document.body.replaceChildren();
-      const grid = createGrid(viewport);
-      await grid.updateComplete;
-
-      expect(columnCount(grid)).toBe(expected);
-      expect(getComputedStyle(grid).columnGap).toBe(gap);
-    }
-  });
-
   it('spans direct children across the available columns by default', async () => {
     const grid = createGrid('desktop', 1);
     const item = grid.firstElementChild as HTMLElement;

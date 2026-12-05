@@ -328,19 +328,6 @@ describe('lm-select in the browser', () => {
     expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 
-  it('uses a sheet on mobile', async () => {
-    setViewport('mobile');
-    const select = createSelect();
-    await select.updateComplete;
-
-    select.click();
-    await select.updateComplete;
-
-    expect(select.shadowRoot?.querySelector('.sheet')).not.toBeNull();
-    expect(select.shadowRoot?.querySelector('.backdrop')).not.toBeNull();
-    expect(select.shadowRoot?.querySelector('.popover')).toBeNull();
-  });
-
   it('keeps the sheet surface above the backdrop', async () => {
     setViewport('mobile');
     const select = createSelect();
