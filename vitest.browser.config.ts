@@ -3,8 +3,25 @@ import { fileURLToPath } from 'node:url';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
+// In CI always use Playwright's pinned Chromium so the matrix checks the
+// expected engine. Locally, allow an explicit CHROMIUM_PATH or a system
+// Chromium for hosts where Playwright's glibc build cannot run.
 const systemChromium =
-  process.env.CHROMIUM_PATH ?? (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
+  process.env.CHROMIUM_PATH ??
+  (!process.env.CI && existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
+
+if (systemChromium) {
+  console.log(`[vitest] Chromium executable: ${systemChromium}`);
+}
+
+const chromiumLaunchOptions = {
+  args: ['--no-sandbox', '--disable-dev-shm-usage'],
+  ...(systemChromium ? { executablePath: systemChromium } : {}),
+};
+
+function resolve(path: string): string {
+  return fileURLToPath(new URL(path, import.meta.url));
+}
 
 export default defineConfig({
   optimizeDeps: {
@@ -12,14 +29,10 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@lumbre-ui/core': fileURLToPath(new URL('./packages/core/src/index.ts', import.meta.url)),
-      '@test-utils': fileURLToPath(new URL('./test-utils', import.meta.url)),
-      '@lumbre-ui/tokens/tokens.css': fileURLToPath(
-        new URL('./packages/tokens/dist/tokens.css', import.meta.url),
-      ),
-      '@lumbre-ui/tokens/base.css': fileURLToPath(
-        new URL('./packages/tokens/dist/base.css', import.meta.url),
-      ),
+      '@lumbre-ui/core': resolve('./packages/core/src/index.ts'),
+      '@test-utils': resolve('./test-utils'),
+      '@lumbre-ui/tokens/tokens.css': resolve('./packages/tokens/dist/tokens.css'),
+      '@lumbre-ui/tokens/base.css': resolve('./packages/tokens/dist/base.css'),
     },
   },
   test: {
@@ -27,13 +40,12 @@ export default defineConfig({
     browser: {
       enabled: true,
       headless: true,
-      provider: playwright({
-        launchOptions: {
-          ...(systemChromium ? { executablePath: systemChromium } : {}),
-          args: ['--no-sandbox', '--disable-dev-shm-usage'],
-        },
-      }),
-      instances: [{ browser: 'chromium' }],
+      provider: playwright(),
+      instances: [
+        { browser: 'chromium', provider: playwright({ launchOptions: chromiumLaunchOptions }) },
+        { browser: 'firefox' },
+        { browser: 'webkit' },
+      ],
     },
   },
 });

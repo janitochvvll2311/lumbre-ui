@@ -526,7 +526,7 @@ FloatingController → tooltip/dialog/dropdown/select
 
 - [x] Vitest unitario (happy-dom) para core y componentes.
 - [x] Vitest browser + Playwright en Chromium.
-- [ ] Vitest browser en Firefox y WebKit.
+- [x] Vitest browser en Firefox y WebKit.
 - [x] axe y tests de teclado en cada componente entregado.
 - [ ] Smoke test de SSR.
 - [x] `size-limit` por entry.

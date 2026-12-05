@@ -1,7 +1,7 @@
 # Testing
 
-Status: **normative**. Unit tests run in happy-dom; browser tests run in real
-Chromium through Vitest Browser Mode and Playwright.
+Status: **normative**. Unit tests run in happy-dom; browser tests run in
+Chromium, Firefox and WebKit through Vitest Browser Mode and Playwright.
 
 ## Test utilities
 
@@ -37,6 +37,9 @@ tests.
 
 - Unit tests cover controllers, geometry and pure helpers; browser tests cover
   layout, focus, keyboard, axe and adaptive presentation.
+- Install the Playwright engines once with
+  `bun x playwright install chromium firefox webkit`; CI installs them with
+  `--with-deps`.
 - Reset `document.body`, the color theme and the forced viewport after each test.
   `resetViewport()` clears both `data-viewport` and `data-viewport-mode`.
 - Prefer the documented `data-viewport` contract over resizing the window.
@@ -49,7 +52,7 @@ tests.
 
 ```bash
 bun run test          # unit
-bun run test:browser  # Chromium + axe
+bun run test:browser  # Chromium + Firefox + WebKit + axe
 bun run size          # build + per-entry size budget
 bun run typecheck
 bun run lint
