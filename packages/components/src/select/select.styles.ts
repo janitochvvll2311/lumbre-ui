@@ -116,6 +116,10 @@ export const selectStyles = css`
     min-inline-size: 0;
   }
 
+  .value.has-rich .value-fallback {
+    display: none;
+  }
+
   .option-content {
     display: flex;
     flex: 1;

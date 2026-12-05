@@ -72,7 +72,8 @@ describe('SSR smoke test', () => {
 
     expect(output).toContain('role="combobox"');
     expect(output).toContain('aria-expanded="false"');
-    expect(output).toContain('value-content');
+    const text = output.replace(/<!--[\s\S]*?-->/g, '');
+    expect(text).toMatch(/value-fallback[^>]*>\s*a\s*</);
     expect(output).not.toContain('Select an option');
     expect(output).not.toContain('role="listbox"');
   });
