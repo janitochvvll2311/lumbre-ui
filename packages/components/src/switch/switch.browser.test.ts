@@ -133,15 +133,40 @@ describe('lm-switch in the browser', () => {
     await element.updateComplete;
 
     const native = element.shadowRoot?.querySelector('input') as HTMLInputElement;
+    const label = element.shadowRoot?.querySelector('.label') as HTMLElement;
     expect(native.disabled).toBe(false);
+    expect(getComputedStyle(label).fontWeight).toBe('400');
 
     fieldset.disabled = true;
     await element.updateComplete;
     expect(native.disabled).toBe(true);
+    expect(getComputedStyle(label).cursor).toBe('not-allowed');
+    expect(getComputedStyle(label).opacity).toBe('0.55');
 
     fieldset.disabled = false;
     await element.updateComplete;
     expect(native.disabled).toBe(false);
+  });
+
+  it('does not mark an enabled switch invalid when its payload value is empty', async () => {
+    const element = createSwitch();
+    element.required = true;
+    element.value = '';
+    element.checked = true;
+    element.markTouched();
+    await element.updateComplete;
+
+    expect(element.shadowRoot?.querySelector('.help.error')).toBeNull();
+    expect(element.shadowRoot?.querySelector('input')?.getAttribute('aria-invalid')).toBeNull();
+  });
+
+  it('preserves the large inline gap', async () => {
+    const element = createSwitch();
+    element.size = 'lg';
+    await element.updateComplete;
+
+    const control = element.shadowRoot?.querySelector('.control') as HTMLElement;
+    expect(getComputedStyle(control).columnGap).toBe('12px');
   });
 
   it('wires help text supplied through a slot', async () => {

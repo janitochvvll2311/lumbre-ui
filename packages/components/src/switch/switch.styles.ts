@@ -14,6 +14,8 @@ export const switchStyles = css`
     --lm-switch-line-height: var(--lm-text-base-line, 1.25rem);
     --lm-switch-duration: var(--lm-duration-fast, 120ms);
     --lm-switch-easing: var(--lm-easing, cubic-bezier(0.2, 0, 0, 1));
+    --lm-field-label-weight: var(--lm-weight-regular, 400);
+    --lm-field-inline-gap: var(--lm-switch-gap);
 
     --lm-switch-fg: var(--lm-color-text, #16181d);
     --lm-switch-off: var(--lm-color-text-muted, #5b6472);

@@ -69,14 +69,16 @@ Required and invalid:
 
 ### `lm-radio` attributes and properties
 
-| Attribute    | Property    | Type             | Default | Description                                   |
-| ------------ | ----------- | ---------------- | ------- | --------------------------------------------- |
-| `value`      | `value`     | `string`         | `""`    | Value submitted when selected                 |
-| `checked`    | `checked`   | `boolean`        | `false` | Selected state, managed by the group          |
-| `disabled`   | `disabled`  | `boolean`        | `false` | Disables the option                           |
-| `size`       | `size`      | `sm \| md \| lg` | `md`    | Control size                                  |
-| `label`      | `label`     | `string`         | `""`    | Visible label                                 |
-| `aria-label` | `ariaLabel` | `string`         | `""`    | Accessible name when no visible label is used |
+| Attribute       | Property       | Type             | Default | Description                                    |
+| --------------- | -------------- | ---------------- | ------- | ---------------------------------------------- |
+| `value`         | `value`        | `string`         | `""`    | Value submitted when selected                  |
+| `checked`       | `checked`      | `boolean`        | `false` | Selected state, managed by the group           |
+| `disabled`      | `disabled`     | `boolean`        | `false` | Disables the option                            |
+| `invalid`       | `invalid`      | `boolean`        | `false` | Marks the option as invalid                    |
+| `error-message` | `errorMessage` | `string`         | `""`    | Error message shown when the option is invalid |
+| `size`          | `size`         | `sm \| md \| lg` | `md`    | Control size                                   |
+| `label`         | `label`        | `string`         | `""`    | Visible label                                  |
+| `aria-label`    | `ariaLabel`    | `string`         | `""`    | Accessible name when no visible label is used  |
 
 ### Events
 
@@ -118,11 +120,13 @@ Required and invalid:
 
 | Part        | Description                            |
 | ----------- | -------------------------------------- |
+| `field`     | Field wrapper                          |
 | `control`   | Radio and label row                    |
 | `indicator` | Visual radio wrapper                   |
 | `dot`       | Selected inner dot                     |
 | `input`     | Native radio (visually hidden overlay) |
 | `label`     | Visible label                          |
+| `help-text` | Help or error message                  |
 
 ### CSS custom properties
 

@@ -11,6 +11,8 @@ export const radioStyles = css`
     --lm-radio-line-height: var(--lm-text-base-line, 1.25rem);
     --lm-radio-duration: var(--lm-duration-fast, 120ms);
     --lm-radio-easing: var(--lm-easing, cubic-bezier(0.2, 0, 0, 1));
+    --lm-field-label-weight: var(--lm-weight-regular, 400);
+    --lm-field-inline-gap: var(--lm-radio-gap);
 
     --lm-radio-fg: var(--lm-color-text, #16181d);
     --lm-radio-bg: var(--lm-color-surface-raised, #ffffff);
@@ -101,6 +103,18 @@ export const radioStyles = css`
     outline-color: var(--lm-color-danger-text, #b42333);
   }
 
+  :host([invalid]) .box {
+    border-color: var(--lm-color-danger-text, #b42333);
+  }
+
+  :host([invalid]) .box.checked .dot {
+    background: var(--lm-color-danger-text, #b42333);
+  }
+
+  :host([invalid]) .label {
+    color: var(--lm-color-danger-text, #b42333);
+  }
+
   .radio:disabled {
     cursor: not-allowed;
   }
@@ -137,6 +151,10 @@ export const radioStyles = css`
 
     .box.checked {
       border-color: Highlight;
+    }
+
+    :host([invalid]) .box {
+      border-color: Mark;
     }
 
     .box.checked .dot {

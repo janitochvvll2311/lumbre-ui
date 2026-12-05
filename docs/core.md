@@ -97,9 +97,11 @@ private field = new FormFieldController(this, {
 - `markTouched()` and `reset()`: validation lifecycle.
 - `handleHelpSlot`: tracks slotted help content.
 
-`renderFormField({ field, control, inline })` renders the standard field
+`renderFormField({ field, control, inline, disabled })` renders the standard field
 structure: label, control, help/error and a visually hidden `role="status"`.
-Use `inline` when the label sits beside the control (checkbox, switch).
+Use `inline` when the label sits beside the control (checkbox, switch). Use
+`disabled` to add the disabled class to the inline control wrapper; the default
+`LumbreFormControl` render passes it automatically.
 
 ```ts
 protected render() {
