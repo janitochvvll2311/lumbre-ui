@@ -50,6 +50,19 @@ tests.
 ```bash
 bun run test          # unit
 bun run test:browser  # Chromium + axe
+bun run size          # build + per-entry size budget
 bun run typecheck
 bun run lint
 ```
+
+## Size budget
+
+`.size-limit.json` defines a brotli budget per published entry. Entries are
+measured from `dist` with esbuild, with `lit` and `@lumbre-ui/core` external, so
+the number reflects the component code that ships.
+
+- `bun run size` builds the packages and runs the budget locally.
+- CI runs `bun x size-limit` after the build and fails when an entry exceeds its
+  limit.
+- Raise a limit only with a justification in the PR; do not add entries without
+  a budget.

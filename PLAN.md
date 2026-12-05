@@ -529,7 +529,7 @@ FloatingController → tooltip/dialog/dropdown/select
 - [ ] Vitest browser en Firefox y WebKit.
 - [x] axe y tests de teclado en cada componente entregado.
 - [ ] Smoke test de SSR.
-- [ ] `size-limit` por entry.
+- [x] `size-limit` por entry.
 - [x] Utilidades de test y fixtures compartidos (`@test-utils/*`).
 - [x] Helper de viewport (`setViewport`/`resetViewport`) para los tres modos.
 - [ ] Matriz automática de viewport en tests browser.
