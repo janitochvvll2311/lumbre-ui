@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import axe from 'axe-core';
 import { userEvent } from 'vitest/browser';
+import { expectAxeClean } from '@test-utils/axe';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import './button.js';
 import type { LmButton } from './button.js';
@@ -19,7 +20,7 @@ afterEach(() => {
   document.body.replaceChildren();
   document.head.querySelectorAll('style[data-test]').forEach((style) => style.remove());
   document.documentElement.removeAttribute('data-lm-theme');
-  delete document.documentElement.dataset.viewport;
+  resetViewport();
 });
 
 describe('lm-button in the browser', () => {
@@ -30,8 +31,7 @@ describe('lm-button in the browser', () => {
       document.documentElement.dataset.lmTheme = theme;
       await button.updateComplete;
 
-      const results = await axe.run(document.body);
-      expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+      await expectAxeClean();
     }
   });
 
@@ -145,7 +145,7 @@ describe('lm-button in the browser', () => {
   });
 
   it('meets the touch target on mobile for size sm', async () => {
-    document.documentElement.dataset.viewport = 'mobile';
+    setViewport('mobile');
     const button = await renderButton();
     button.size = 'sm';
     await button.updateComplete;

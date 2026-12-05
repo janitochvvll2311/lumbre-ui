@@ -5,11 +5,12 @@ export default defineConfig({
   resolve: {
     alias: {
       '@lumbre-ui/core': fileURLToPath(new URL('./packages/core/src/index.ts', import.meta.url)),
+      '@test-utils': fileURLToPath(new URL('./test-utils', import.meta.url)),
     },
   },
   test: {
     environment: 'happy-dom',
-    include: ['packages/**/*.test.ts'],
+    include: ['packages/**/*.test.ts', 'test-utils/**/*.test.ts'],
     exclude: ['**/*.browser.test.ts', '**/node_modules/**', '**/dist/**'],
     restoreMocks: true,
   },

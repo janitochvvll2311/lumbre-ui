@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import axe from 'axe-core';
 import { userEvent } from 'vitest/browser';
+import { expectAxeClean } from '@test-utils/axe';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './select.js';
@@ -27,7 +28,7 @@ afterEach(() => {
   document.body.replaceChildren();
   document.body.style.overflow = '';
   document.documentElement.removeAttribute('data-lm-theme');
-  delete document.documentElement.dataset.viewport;
+  resetViewport();
 });
 
 describe('lm-select in the browser', () => {
@@ -40,16 +41,14 @@ describe('lm-select in the browser', () => {
       document.documentElement.dataset.lmTheme = theme;
       await select.updateComplete;
 
-      const results = await axe.run(document.body);
-      expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+      await expectAxeClean();
     }
 
     document.documentElement.dataset.lmTheme = 'light';
     select.click();
     await select.updateComplete;
 
-    const openResults = await axe.run(document.body);
-    expect(openResults.violations, JSON.stringify(openResults.violations, null, 2)).toEqual([]);
+    await expectAxeClean();
 
     select.click();
     await select.updateComplete;
@@ -57,22 +56,18 @@ describe('lm-select in the browser', () => {
     select.click();
     await select.updateComplete;
 
-    const sheetResults = await axe.run(document.body);
-    expect(sheetResults.violations, JSON.stringify(sheetResults.violations, null, 2)).toEqual([]);
+    await expectAxeClean();
 
     select.click();
     select.presentation = 'popover';
     select.setCustomValidity('Select a plan to continue.');
     await select.updateComplete;
 
-    const invalidResults = await axe.run(document.body);
-    expect(invalidResults.violations, JSON.stringify(invalidResults.violations, null, 2)).toEqual(
-      [],
-    );
+    await expectAxeClean();
   });
 
   it('names the sheet dialog when only aria-label is set', async () => {
-    document.documentElement.dataset.viewport = 'mobile';
+    setViewport('mobile');
     const select = createSelect();
     select.label = '';
     select.ariaLabel = 'Plan';
@@ -84,8 +79,7 @@ describe('lm-select in the browser', () => {
     const sheet = select.shadowRoot?.querySelector('.sheet');
     expect(sheet?.getAttribute('aria-label')).toBe('Plan');
 
-    const results = await axe.run(document.body);
-    expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+    await expectAxeClean();
   });
 
   it('keeps the selected check out of the accessible name', async () => {
@@ -103,7 +97,7 @@ describe('lm-select in the browser', () => {
   });
 
   it('restores focus when closing the sheet through the property', async () => {
-    document.documentElement.dataset.viewport = 'mobile';
+    setViewport('mobile');
     const select = createSelect();
     await select.updateComplete;
 
@@ -245,8 +239,7 @@ describe('lm-select in the browser', () => {
     select.click();
     await select.updateComplete;
 
-    const results = await axe.run(document.body);
-    expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+    await expectAxeClean();
   });
 
   it('opens with the keyboard and selects an option', async () => {
@@ -336,7 +329,7 @@ describe('lm-select in the browser', () => {
   });
 
   it('uses a sheet on mobile', async () => {
-    document.documentElement.dataset.viewport = 'mobile';
+    setViewport('mobile');
     const select = createSelect();
     await select.updateComplete;
 
@@ -349,7 +342,7 @@ describe('lm-select in the browser', () => {
   });
 
   it('keeps the sheet surface above the backdrop', async () => {
-    document.documentElement.dataset.viewport = 'mobile';
+    setViewport('mobile');
     const select = createSelect();
     await select.updateComplete;
 
@@ -372,7 +365,7 @@ describe('lm-select in the browser', () => {
   });
 
   it('syncs scroll lock and focus when auto presentation changes while open', async () => {
-    document.documentElement.dataset.viewport = 'desktop';
+    setViewport('desktop');
     const select = createSelect();
     select.presentation = 'popover';
     await select.updateComplete;
@@ -382,7 +375,7 @@ describe('lm-select in the browser', () => {
     expect(select.resolvedPresentation).toBe('popover');
     expect(document.body.style.overflow).toBe('');
 
-    document.documentElement.dataset.viewport = 'mobile';
+    setViewport('mobile');
     select.presentation = 'auto';
     await new Promise((resolve) => setTimeout(resolve, 0));
     await select.updateComplete;
@@ -461,7 +454,7 @@ describe('lm-select in the browser', () => {
   });
 
   it('locks scroll, traps focus and restores it in sheet mode', async () => {
-    document.documentElement.dataset.viewport = 'mobile';
+    setViewport('mobile');
     const select = createSelect({ value: 'free' });
     await select.updateComplete;
 

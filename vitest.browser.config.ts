@@ -4,8 +4,7 @@ import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
 const systemChromium =
-  process.env.CHROMIUM_PATH ??
-  (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
+  process.env.CHROMIUM_PATH ?? (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
 
 export default defineConfig({
   optimizeDeps: {
@@ -14,6 +13,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@lumbre-ui/core': fileURLToPath(new URL('./packages/core/src/index.ts', import.meta.url)),
+      '@test-utils': fileURLToPath(new URL('./test-utils', import.meta.url)),
       '@lumbre-ui/tokens/tokens.css': fileURLToPath(
         new URL('./packages/tokens/dist/tokens.css', import.meta.url),
       ),
