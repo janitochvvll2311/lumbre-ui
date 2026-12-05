@@ -20,4 +20,14 @@ describe('viewport helpers', () => {
     expect(document.documentElement.dataset.viewport).toBeUndefined();
     expect(document.documentElement.dataset.viewportMode).toBeUndefined();
   });
+
+  it('treats setViewport(null) as a full reset', () => {
+    document.documentElement.dataset.viewportMode = 'tablet';
+    setViewport('mobile');
+
+    setViewport(null);
+
+    expect(document.documentElement.dataset.viewport).toBeUndefined();
+    expect(document.documentElement.dataset.viewportMode).toBeUndefined();
+  });
 });
