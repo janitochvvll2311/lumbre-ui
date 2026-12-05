@@ -5,6 +5,7 @@ import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './slider.js';
 import type { LmSlider } from './slider.js';
+import { sliderStyles } from './slider.styles.js';
 
 function createSlider(initialValue?: string): LmSlider {
   const main = document.createElement('main');
@@ -198,10 +199,9 @@ describe('lm-slider in the browser', () => {
     const slider = createSlider('40');
     await slider.updateComplete;
 
-    const styles = Array.from(slider.shadowRoot?.adoptedStyleSheets ?? [])
-      .flatMap((sheet) => Array.from(sheet.cssRules))
-      .map((rule) => rule.cssText)
-      .join('\n');
+    // WebKit drops unsupported declarations from the CSSOM, so assert against
+    // the authored styles rather than the serialized adopted stylesheet.
+    const styles = sliderStyles.cssText;
 
     expect(styles).toContain('forced-color-adjust: none');
     expect(styles).toContain('ButtonText');

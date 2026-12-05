@@ -18,6 +18,12 @@ jobs:
       - name: Install
         run: bun install --frozen-lockfile
 
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+
       - name: Install browser
         run: bun x playwright install --with-deps chromium firefox webkit
 

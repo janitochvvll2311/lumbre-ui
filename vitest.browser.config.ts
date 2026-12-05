@@ -3,11 +3,16 @@ import { fileURLToPath } from 'node:url';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
-// Some environments ship a runnable system Chromium but not Playwright's
-// glibc build. Firefox and WebKit always use Playwright's own binaries so CI
-// covers the three engines.
+// In CI always use Playwright's pinned Chromium so the matrix checks the
+// expected engine. Locally, allow an explicit CHROMIUM_PATH or a system
+// Chromium for hosts where Playwright's glibc build cannot run.
 const systemChromium =
-  process.env.CHROMIUM_PATH ?? (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
+  process.env.CHROMIUM_PATH ??
+  (!process.env.CI && existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
+
+if (systemChromium) {
+  console.log(`[vitest] Chromium executable: ${systemChromium}`);
+}
 
 const chromiumLaunchOptions = {
   args: ['--no-sandbox', '--disable-dev-shm-usage'],
