@@ -4,6 +4,7 @@ import { userEvent } from 'vitest/browser';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './select.js';
+import '../option/option.js';
 import type { LmSelect } from './select.js';
 
 function createSelect(options?: { placeholder?: string; value?: string }): LmSelect {
@@ -185,6 +186,67 @@ describe('lm-select in the browser', () => {
     expect(active.getBoundingClientRect().bottom).toBeLessThanOrEqual(
       container.getBoundingClientRect().bottom + 1,
     );
+  });
+
+  it('renders rich option content in the trigger and listbox', async () => {
+    const main = document.createElement('main');
+    const select = document.createElement('lm-select') as LmSelect;
+    select.label = 'Contact';
+    select.innerHTML = `
+      <lm-option value="ada" label="Ada Lovelace">
+        <span slot="media">A</span>
+        <span slot="label">Ada Lovelace</span>
+        <span slot="description">ada@example.com</span>
+      </lm-option>
+      <lm-option value="alan" label="Alan Turing">
+        <span slot="media">B</span>
+        <span slot="label">Alan Turing</span>
+        <span slot="description">alan@example.com</span>
+      </lm-option>
+    `;
+    main.append(select);
+    document.body.append(main);
+    await select.updateComplete;
+
+    const triggerOption = select.shadowRoot?.querySelector('.value-content lm-option');
+    expect(triggerOption?.textContent).toContain('Ada Lovelace');
+    expect(triggerOption?.textContent).toContain('ada@example.com');
+
+    select.click();
+    await select.updateComplete;
+
+    const listOptions = select.shadowRoot?.querySelectorAll('.option-content lm-option');
+    expect(listOptions).toHaveLength(2);
+    expect(listOptions?.[1]?.textContent).toContain('Alan Turing');
+
+    (select.shadowRoot?.querySelectorAll('.option')[1] as HTMLElement).click();
+    await select.updateComplete;
+
+    expect(select.value).toBe('alan');
+    expect(select.shadowRoot?.querySelector('.value-content lm-option')?.textContent).toContain(
+      'Alan Turing',
+    );
+  });
+
+  it('has no axe violations with rich options', async () => {
+    const main = document.createElement('main');
+    const select = document.createElement('lm-select') as LmSelect;
+    select.label = 'Contact';
+    select.innerHTML = `
+      <lm-option value="ada" label="Ada Lovelace">
+        <img slot="media" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" />
+        <span slot="label">Ada Lovelace</span>
+        <span slot="description">ada@example.com</span>
+      </lm-option>
+    `;
+    main.append(select);
+    document.body.append(main);
+    await select.updateComplete;
+    select.click();
+    await select.updateComplete;
+
+    const results = await axe.run(document.body);
+    expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
   });
 
   it('opens with the keyboard and selects an option', async () => {

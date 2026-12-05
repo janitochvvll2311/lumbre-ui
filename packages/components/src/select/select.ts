@@ -1,9 +1,11 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import {
-  createId,
   defineElement,
-  FormControlController,
-  LumbreElement,
+  formFieldStyles,
+  ItemCollectionController,
+  type FormControlControllerOptions,
+  type ItemCollectionItem,
+  LumbreFormControl,
   ViewportController,
 } from '@lumbre-ui/core';
 import { selectStyles } from './select.styles.js';
@@ -11,12 +13,7 @@ import { selectStyles } from './select.styles.js';
 export type SelectSize = 'sm' | 'md' | 'lg';
 export type SelectPresentation = 'auto' | 'popover' | 'sheet';
 
-interface SelectOption {
-  value: string;
-  label: string;
-  disabled: boolean;
-  selected: boolean;
-}
+type SelectOption = ItemCollectionItem;
 
 /**
  * A select with a custom listbox, adaptive popover/sheet presentation and native form support.
@@ -25,7 +22,7 @@ interface SelectOption {
  *
  * @customElement lm-select
  *
- * @slot - Native `<option>` elements used as the data source.
+ * @slot - Native `<option>` or rich `lm-option` elements used as the data source.
  * @slot label - Label content. Takes precedence over the `label` property.
  * @slot help-text - Help content. Takes precedence over the `help-text` property.
  *
@@ -36,6 +33,8 @@ interface SelectOption {
  * @part value - The selected label or placeholder.
  * @part listbox - The option list.
  * @part option - An option.
+ * @part option-content - Cloned rich option content.
+ * @part value-content - Cloned selected option content.
  * @part help-text - The help or error message.
  * @part backdrop - The sheet backdrop.
  * @part sheet - The sheet panel.
@@ -49,23 +48,14 @@ interface SelectOption {
  * @fires lm-open - Emitted when the listbox opens. `detail.presentation` contains the presentation.
  * @fires lm-close - Emitted when the listbox closes. `detail.presentation` contains the presentation.
  */
-export class LmSelect extends LumbreElement {
-  static formAssociated = true;
-
-  static styles = selectStyles;
+export class LmSelect extends LumbreFormControl {
+  static styles = [formFieldStyles, selectStyles];
 
   static properties = {
+    ...LumbreFormControl.properties,
     size: { type: String, reflect: true },
     presentation: { type: String, reflect: true },
-    name: { type: String, reflect: true },
-    value: { type: String },
-    label: { type: String },
-    helpText: { attribute: 'help-text', type: String },
-    errorMessage: { attribute: 'error-message', type: String },
     placeholder: { type: String },
-    required: { type: Boolean, reflect: true },
-    disabled: { type: Boolean, reflect: true },
-    invalid: { type: Boolean, reflect: true },
     open: { type: Boolean, reflect: true },
     ariaLabel: { attribute: 'aria-label', type: String },
   };
@@ -74,38 +64,18 @@ export class LmSelect extends LumbreElement {
   declare size: SelectSize;
   /** Presentation request: auto, popover or sheet. */
   declare presentation: SelectPresentation;
-  /** Form field name. */
-  declare name: string;
-  /** Selected value. */
-  declare value: string;
-  /** Visible label. */
-  declare label: string;
-  /** Help text shown below the trigger. */
-  declare helpText: string;
-  /** Error message shown when the field is invalid. */
-  declare errorMessage: string;
   /** Text shown when nothing is selected. */
   declare placeholder: string;
-  /** Whether a selection is required. */
-  declare required: boolean;
-  /** Disables interaction and form submission. */
-  declare disabled: boolean;
-  /** Forces the invalid state and message. */
-  declare invalid: boolean;
   /** Whether the listbox is open. */
   declare open: boolean;
   /** Accessible name when no visible label is rendered. */
   declare ariaLabel: string;
 
-  private defaultValue = '';
+  private readonly formControlOptions: FormControlControllerOptions;
   private valueInitialised = false;
-  private readonly formControl = new FormControlController(this);
   private readonly viewport = new ViewportController(this);
-  private readonly generatedId = createId('lm-select');
-  private touched = false;
-  private hasHelpSlot = false;
+  private readonly collection = new ItemCollectionController(this);
   private lastValidationMessage = '';
-  private suppressInvalidEvent = false;
   private activeIndex = -1;
   private typeahead = '';
   private typeaheadTimer: number | undefined;
@@ -113,21 +83,15 @@ export class LmSelect extends LumbreElement {
   private modalActive = false;
 
   constructor() {
-    super();
+    const options: FormControlControllerOptions = {};
+    super(options);
+
+    this.formControlOptions = options;
     this.size = 'md';
     this.presentation = 'auto';
-    this.name = '';
-    this.value = '';
-    this.label = '';
-    this.helpText = '';
-    this.errorMessage = '';
     this.placeholder = '';
-    this.required = false;
-    this.disabled = false;
-    this.invalid = false;
     this.open = false;
     this.ariaLabel = '';
-    this.addEventListener('invalid', this.handleInvalid);
   }
 
   override connectedCallback(): void {
@@ -162,36 +126,15 @@ export class LmSelect extends LumbreElement {
   }
 
   private get triggerId(): string {
-    return `${this.generatedId}-trigger`;
-  }
-
-  private get labelId(): string {
-    return `${this.generatedId}-label`;
+    return `${this.field.id}-trigger`;
   }
 
   private get listboxId(): string {
-    return `${this.generatedId}-listbox`;
-  }
-
-  private get helpId(): string {
-    return `${this.generatedId}-help`;
-  }
-
-  private get errorId(): string {
-    return `${this.generatedId}-error`;
-  }
-
-  private get isDisabled(): boolean {
-    return this.formControl.disabled;
+    return `${this.field.id}-listbox`;
   }
 
   private get options(): SelectOption[] {
-    return Array.from(this.querySelectorAll<HTMLOptionElement>('option')).map((option) => ({
-      value: option.value,
-      label: option.label || option.textContent?.trim() || option.value,
-      disabled: option.disabled,
-      selected: option.defaultSelected,
-    }));
+    return this.collection.items;
   }
 
   private get selectedOption(): SelectOption | undefined {
@@ -214,24 +157,6 @@ export class LmSelect extends LumbreElement {
     this.renderRoot.querySelector<HTMLButtonElement>('.trigger')?.click();
   }
 
-  checkValidity(): boolean {
-    this.suppressInvalidEvent = true;
-
-    try {
-      this.validate();
-      return this.formControl.checkValidity();
-    } finally {
-      this.suppressInvalidEvent = false;
-    }
-  }
-
-  reportValidity(): boolean {
-    this.touched = true;
-    this.validate();
-    this.requestUpdate();
-    return this.formControl.reportValidity();
-  }
-
   setCustomValidity(message: string): void {
     this.invalid = message.length > 0;
     this.errorMessage = message;
@@ -239,37 +164,34 @@ export class LmSelect extends LumbreElement {
     this.requestUpdate();
   }
 
-  formResetCallback(): void {
-    this.value = this.defaultValue;
-    this.touched = false;
+  override formResetCallback(): void {
+    super.formResetCallback();
     this.close();
-    this.syncFormValue();
-    this.validate();
     this.requestUpdate();
   }
 
-  formStateRestoreCallback(state: string | File | FormData | null): void {
-    this.value = typeof state === 'string' ? state : '';
-    this.touched = false;
+  override formStateRestoreCallback(state: string | File | FormData | null): void {
+    super.formStateRestoreCallback(state);
     this.close();
-    this.syncFormValue();
-    this.validate();
     this.requestUpdate();
   }
 
-  formDisabledCallback(disabled: boolean): void {
-    this.formControl.formDisabledCallback(disabled);
+  override formDisabledCallback(disabled: boolean): void {
+    super.formDisabledCallback(disabled);
     if (disabled) this.close();
   }
 
   protected override firstUpdated(): void {
     this.dataset.presentation = this.resolvedPresentation;
+    super.firstUpdated();
     this.syncFormValue();
-    this.validate();
   }
 
   protected override updated(changed: PropertyValues<this>): void {
     this.dataset.presentation = this.resolvedPresentation;
+
+    const previousMessage = this.lastValidationMessage;
+    super.updated(changed);
 
     const modal = this.open && this.resolvedPresentation === 'sheet';
     if (modal !== this.modalActive) {
@@ -284,10 +206,6 @@ export class LmSelect extends LumbreElement {
       }
     }
 
-    if (changed.has('value') || changed.has('name') || changed.has('disabled')) {
-      this.syncFormValue();
-    }
-
     if (changed.has('value')) {
       this.normalizeValue();
       const selected = this.options.findIndex((option) => option.value === this.value);
@@ -297,17 +215,11 @@ export class LmSelect extends LumbreElement {
       }
     }
 
-    const needsValidation = ['value', 'required', 'invalid', 'errorMessage'].some((property) =>
-      changed.has(property as keyof LmSelect),
-    );
-
-    if (needsValidation) {
-      const previousMessage = this.lastValidationMessage;
-      this.validate();
-      if (previousMessage !== this.lastValidationMessage && (this.touched || this.invalid)) {
-        this.requestUpdate();
-      }
+    if (previousMessage !== this.lastValidationMessage && (this.field.touched || this.invalid)) {
+      this.requestUpdate();
     }
+
+    this.syncOptionContent();
   }
 
   private readonly handleDocumentClick = (event: MouseEvent): void => {
@@ -421,38 +333,18 @@ export class LmSelect extends LumbreElement {
     }
   };
 
-  private readonly handleInvalid = (): void => {
-    if (this.suppressInvalidEvent) return;
-
-    this.touched = true;
-    this.validate();
-    this.requestUpdate();
-  };
-
-  private readonly handleHelpSlot = (event: Event): void => {
-    const slot = event.target as HTMLSlotElement;
-    const hasContent = slot
-      .assignedNodes({ flatten: true })
-      .some((node) => (node.textContent ?? '').trim().length > 0);
-
-    if (hasContent !== this.hasHelpSlot) {
-      this.hasHelpSlot = hasContent;
-      this.requestUpdate();
-    }
-  };
-
   private initializeValue(): void {
     if (this.valueInitialised) return;
 
     const attribute = this.getAttribute('value');
     if (attribute !== null) {
-      this.defaultValue = attribute;
+      this.formControlOptions.defaultValue = attribute;
       this.valueInitialised = true;
       return;
     }
 
     if (this.value) {
-      this.defaultValue = this.value;
+      this.formControlOptions.defaultValue = this.value;
       this.valueInitialised = true;
       return;
     }
@@ -463,7 +355,7 @@ export class LmSelect extends LumbreElement {
     const selected = options.find((option) => option.selected && !option.disabled);
     const first = options.find((option) => !option.disabled);
     this.value = selected?.value ?? (this.placeholder ? '' : (first?.value ?? ''));
-    this.defaultValue = this.value;
+    this.formControlOptions.defaultValue = this.value;
     this.valueInitialised = true;
     this.syncFormValue();
     this.validate();
@@ -598,11 +490,11 @@ export class LmSelect extends LumbreElement {
     return -1;
   }
 
-  private syncFormValue(): void {
+  override syncFormValue(): void {
     this.formControl.setFormValue(this.value || null);
   }
 
-  private validate(): void {
+  protected override validate(): void {
     const flags: ValidityStateFlags = {};
 
     if (this.required && !this.value) flags.valueMissing = true;
@@ -624,7 +516,7 @@ export class LmSelect extends LumbreElement {
   }
 
   private optionId(index: number): string {
-    return `${this.generatedId}-option-${index}`;
+    return `${this.field.id}-option-${index}`;
   }
 
   private renderListbox() {
@@ -640,7 +532,7 @@ export class LmSelect extends LumbreElement {
         role="listbox"
         tabindex="-1"
         aria-label=${this.ariaLabel || nothing}
-        aria-labelledby=${this.ariaLabel ? nothing : this.labelId}
+        aria-labelledby=${this.ariaLabel ? nothing : this.field.labelId}
         aria-activedescendant=${this.activeIndex >= 0 ? this.optionId(this.activeIndex) : nothing}
         @keydown=${this.handleTriggerKeydown}
       >
@@ -659,7 +551,11 @@ export class LmSelect extends LumbreElement {
               @keydown=${this.handleOptionKeydown}
               @pointermove=${() => this.handleOptionPointerMove(index)}
             >
-              ${option.label}
+              ${
+                option.element.localName === 'option'
+                  ? option.label
+                  : html`<span class="option-content" data-option-index=${index}></span>`
+              }
               ${
                 option.value === this.value
                   ? html`<span class="check" aria-hidden="true">✓</span>`
@@ -672,19 +568,45 @@ export class LmSelect extends LumbreElement {
     `;
   }
 
+  private syncOptionContent(): void {
+    const contents = this.renderRoot.querySelectorAll<HTMLElement>('.option-content');
+    for (const content of contents) {
+      const index = Number(content.dataset.optionIndex);
+      const option = this.options[index];
+      content.replaceChildren();
+      if (option && option.element.localName !== 'option') {
+        content.append(option.element.cloneNode(true));
+      }
+    }
+
+    const selectedContent = this.renderRoot.querySelector<HTMLElement>('.value-content');
+    if (!selectedContent) return;
+
+    selectedContent.replaceChildren();
+    if (this.selectedOption) {
+      if (this.selectedOption.element.localName === 'option') {
+        selectedContent.textContent = this.selectedOption.label;
+      } else {
+        selectedContent.append(this.selectedOption.element.cloneNode(true));
+      }
+    }
+  }
+
+  protected override renderControl() {
+    return nothing;
+  }
+
   protected render() {
-    const invalid = this.invalid || (this.touched && this.required && !this.value);
-    const errorText = invalid
-      ? this.errorMessage || this.lastValidationMessage || 'Invalid value'
-      : '';
-    const helpVisible = this.helpText.length > 0 || this.hasHelpSlot;
-    const describedBy = errorText ? this.errorId : helpVisible ? this.helpId : '';
+    const invalid = this.field.invalid;
+    const errorText = this.field.errorText;
+    const helpVisible = this.field.helpVisible;
+    const describedBy = this.field.describedBy;
     const activeId =
       this.open && this.activeIndex >= 0 ? this.optionId(this.activeIndex) : undefined;
 
     return html`
       <div part="field" class="field">
-        <label part="label" class="label" id=${this.labelId} for=${this.triggerId}>
+        <label part="label" class="label" id=${this.field.labelId} for=${this.triggerId}>
           <slot name="label">${this.label}</slot>
           ${
             this.required
@@ -712,7 +634,8 @@ export class LmSelect extends LumbreElement {
           @keydown=${this.handleTriggerKeydown}
         >
           <span part="value" class="value ${this.selectedLabel ? '' : 'placeholder'}">
-            ${this.selectedLabel || this.placeholder || 'Select an option'}
+            <span class="value-content"></span>
+            ${this.selectedLabel ? nothing : this.placeholder || 'Select an option'}
           </span>
           <span class="chevron" aria-hidden="true"></span>
         </button>
@@ -733,7 +656,7 @@ export class LmSelect extends LumbreElement {
                     role="dialog"
                     aria-modal="true"
                     aria-label=${this.ariaLabel || nothing}
-                    aria-labelledby=${this.ariaLabel ? nothing : this.labelId}
+                    aria-labelledby=${this.ariaLabel ? nothing : this.field.labelId}
                   >
                     ${this.renderListbox()}
                   </div>
@@ -743,15 +666,19 @@ export class LmSelect extends LumbreElement {
         }
         ${
           errorText
-            ? html`<div part="help-text" id=${this.errorId} class="help error">${errorText}</div>`
+            ? html`<div part="help-text" id=${this.field.errorId} class="help error">
+                ${errorText}
+              </div>`
             : helpVisible
-              ? html`<div part="help-text" id=${this.helpId} class="help">
-                  <slot name="help-text" @slotchange=${this.handleHelpSlot}>${this.helpText}</slot>
+              ? html`<div part="help-text" id=${this.field.helpId} class="help">
+                  <slot name="help-text" @slotchange=${this.field.handleHelpSlot}>
+                    ${this.helpText}
+                  </slot>
                 </div>`
               : html`<slot
                   name="help-text"
                   style="display: none"
-                  @slotchange=${this.handleHelpSlot}
+                  @slotchange=${this.field.handleHelpSlot}
                 ></slot>`
         }
         <slot style="display: none" @slotchange=${this.handleSlotChange}></slot>

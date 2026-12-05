@@ -1,0 +1,121 @@
+import type { ReactiveController, ReactiveControllerHost } from 'lit';
+
+export interface ItemCollectionItem {
+  element: HTMLElement;
+  value: string;
+  label: string;
+  disabled: boolean;
+  selected: boolean;
+}
+
+export interface ItemCollectionHost extends ReactiveControllerHost, HTMLElement {}
+
+interface ItemLike extends HTMLElement {
+  value?: string;
+  label?: string;
+  disabled?: boolean;
+}
+
+/**
+ * Discovers and normalizes option-like children for listbox, menu and combobox
+ * controllers. It is semantic-neutral: consumers apply roles and selection.
+ */
+export class ItemCollectionController implements ReactiveController {
+  private readonly host: ItemCollectionHost;
+  private observer?: MutationObserver;
+
+  constructor(host: ItemCollectionHost) {
+    this.host = host;
+    host.addController(this);
+  }
+
+  hostConnected(): void {
+    if (typeof MutationObserver === 'undefined') return;
+
+    this.observer = new MutationObserver(() => this.host.requestUpdate());
+    this.observer.observe(this.host, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['value', 'label', 'disabled'],
+    });
+  }
+
+  hostDisconnected(): void {
+    this.observer?.disconnect();
+    this.observer = undefined;
+  }
+
+  get items(): ItemCollectionItem[] {
+    return Array.from(this.host.children).flatMap((child) => {
+      const item = this.normalize(child);
+      return item ? [item] : [];
+    });
+  }
+
+  get enabledItems(): ItemCollectionItem[] {
+    return this.items.filter((item) => !item.disabled);
+  }
+
+  findByValue(value: string): ItemCollectionItem | undefined {
+    return this.items.find((item) => item.value === value);
+  }
+
+  indexOf(value: string): number {
+    return this.items.findIndex((item) => item.value === value);
+  }
+
+  firstEnabled(): ItemCollectionItem | undefined {
+    return this.enabledItems[0];
+  }
+
+  lastEnabled(): ItemCollectionItem | undefined {
+    return this.enabledItems[this.enabledItems.length - 1];
+  }
+
+  nextEnabled(value: string, direction: 1 | -1): ItemCollectionItem | undefined {
+    const items = this.items;
+    if (items.length === 0) return undefined;
+
+    const start = Math.max(0, this.indexOf(value));
+    for (let step = 1; step <= items.length; step += 1) {
+      const index = (start + direction * step + items.length) % items.length;
+      const item = items[index];
+      if (item && !item.disabled) return item;
+    }
+
+    return undefined;
+  }
+
+  private normalize(child: Element): ItemCollectionItem | undefined {
+    if (child instanceof HTMLOptionElement) {
+      return {
+        element: child,
+        value: child.value,
+        label: child.label || child.textContent?.trim() || child.value,
+        disabled: child.disabled,
+        selected: child.defaultSelected,
+      };
+    }
+
+    const candidate = child as ItemLike;
+    if (typeof candidate.value !== 'string') return undefined;
+    if (typeof candidate.label !== 'string' && typeof candidate.textContent !== 'string') {
+      return undefined;
+    }
+
+    return {
+      element: candidate,
+      value: candidate.value,
+      label:
+        (typeof candidate.label === 'string' && candidate.label) ||
+        candidate.textContent?.trim() ||
+        candidate.value,
+      disabled: candidate.disabled === true,
+      selected:
+        (typeof (candidate as ItemLike & { selected?: boolean }).selected === 'boolean' &&
+          (candidate as ItemLike & { selected?: boolean }).selected === true) ||
+        false,
+    };
+  }
+}

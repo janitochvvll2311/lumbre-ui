@@ -27,6 +27,12 @@ export {
 } from './form-control.js';
 export { LumbreElement } from './lumbre-element.js';
 export { LumbreFormControl } from './form-control-element.js';
+export { LumbreItemElement } from './item-element.js';
+export {
+  ItemCollectionController,
+  type ItemCollectionHost,
+  type ItemCollectionItem,
+} from './item-collection.js';
 export { OverlayController, type OverlayControllerOptions, type OverlayHost } from './overlay.js';
 export {
   DESKTOP_MIN,

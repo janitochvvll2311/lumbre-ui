@@ -5,31 +5,31 @@
 
 ## 1. Decisiones cerradas
 
-| Decisión | Valor |
-|---|---|
-| Nombre del proyecto | Lumbre |
-| Paquetes npm | `@lumbre-ui/*` |
-| Etiquetas de componentes | `<lm-*>`, por ejemplo `<lm-button>` |
-| Prefijo de tokens CSS | `--lm-*` |
-| Clase base | `LumbreElement` |
-| Estrategia de arranque | Implementación propia; Shoelace como inspiración conceptual, sin código portado |
-| Alcance de la primera versión | 8–10 componentes públicos esenciales |
-| Integraciones previstas | Tema claro/oscuro, SSR, i18n, wrappers React/Vue |
-| Contexto de uso | Librería independiente y base de apps propias |
-| Idioma | Inglés público (código, API, tests, commits, docs); español interno (plan, ADRs, notas) |
-| Posicionamiento | Styled y themeable, densidad cómoda, `sm/md/lg`; sin capa headless en v1 |
-| Compatibilidad | Baseline 2024, últimas 2 versiones, iOS 17.5+, Lit `^3` |
-| API pública | Contrato explícito; lo no documentado es privado |
-| i18n | `@lit/localize` runtime, `en` + `es` |
-| Iconos | Lucide temporal tras API propia; set propio antes de `1.0` |
-| Versionado | Lockstep, trunk-based, canales `latest`/`next` |
-| Toolchain | Bun 1.4+, `bun.lock`, `bun run` y `bun publish` |
-| Calidad | axe 0; cobertura y tamaño con ratchet |
-| Dirección visual | Neutra técnica, system UI, radio 10, densidad 40 y paleta en `docs/visual-direction.md` |
-| Responsive | `data-viewport` heredado, container queries y `ViewportController` |
-| Overlays adaptativos | `presentation` con `auto`, `popover` o `sheet`; sheet en mobile |
-| Diálogo | `layout` con `dialog`, `task`, `fullscreen` o `sheet` |
-| Licencia | MIT |
+| Decisión                      | Valor                                                                                   |
+| ----------------------------- | --------------------------------------------------------------------------------------- |
+| Nombre del proyecto           | Lumbre                                                                                  |
+| Paquetes npm                  | `@lumbre-ui/*`                                                                          |
+| Etiquetas de componentes      | `<lm-*>`, por ejemplo `<lm-button>`                                                     |
+| Prefijo de tokens CSS         | `--lm-*`                                                                                |
+| Clase base                    | `LumbreElement`                                                                         |
+| Estrategia de arranque        | Implementación propia; Shoelace como inspiración conceptual, sin código portado         |
+| Alcance de la primera versión | 8–10 componentes públicos esenciales                                                    |
+| Integraciones previstas       | Tema claro/oscuro, SSR, i18n, wrappers React/Vue                                        |
+| Contexto de uso               | Librería independiente y base de apps propias                                           |
+| Idioma                        | Inglés público (código, API, tests, commits, docs); español interno (plan, ADRs, notas) |
+| Posicionamiento               | Styled y themeable, densidad cómoda, `sm/md/lg`; sin capa headless en v1                |
+| Compatibilidad                | Baseline 2024, últimas 2 versiones, iOS 17.5+, Lit `^3`                                 |
+| API pública                   | Contrato explícito; lo no documentado es privado                                        |
+| i18n                          | `@lit/localize` runtime, `en` + `es`                                                    |
+| Iconos                        | Lucide temporal tras API propia; set propio antes de `1.0`                              |
+| Versionado                    | Lockstep, trunk-based, canales `latest`/`next`                                          |
+| Toolchain                     | Bun 1.4+, `bun.lock`, `bun run` y `bun publish`                                         |
+| Calidad                       | axe 0; cobertura y tamaño con ratchet                                                   |
+| Dirección visual              | Neutra técnica, system UI, radio 10, densidad 40 y paleta en `docs/visual-direction.md` |
+| Responsive                    | `data-viewport` heredado, container queries y `ViewportController`                      |
+| Overlays adaptativos          | `presentation` con `auto`, `popover` o `sheet`; sheet en mobile                         |
+| Diálogo                       | `layout` con `dialog`, `task`, `fullscreen` o `sheet`                                   |
+| Licencia                      | MIT                                                                                     |
 
 ## 2. Objetivo
 
@@ -212,8 +212,7 @@ packages/components/src/button/
 **Contrato heredado.** Los modos son `desktop`, `tablet` y `mobile`; `auto` es el selector que pide seguir el ancho. El host publica:
 
 ```html
-<html data-viewport="desktop|tablet|mobile"
-      data-viewport-mode="auto|desktop|tablet|mobile">
+<html data-viewport="desktop|tablet|mobile" data-viewport-mode="auto|desktop|tablet|mobile"></html>
 ```
 
 - `data-viewport-mode` es la petición; `data-viewport` es el modo efectivo.
@@ -230,8 +229,14 @@ packages/components/src/button/
 **Tokens por modo.** Solo cambian densidad y medidas, no la tipografía:
 
 ```css
-[data-viewport="tablet"] { --lm-page-gutter: 1.25rem; --lm-sidebar-width: 15rem; }
-[data-viewport="mobile"] { --lm-control-height-md: 2.75rem; --lm-page-gutter: 1rem; }
+[data-viewport='tablet'] {
+  --lm-page-gutter: 1.25rem;
+  --lm-sidebar-width: 15rem;
+}
+[data-viewport='mobile'] {
+  --lm-control-height-md: 2.75rem;
+  --lm-page-gutter: 1rem;
+}
 ```
 
 **Container queries.** Cada componente y el frame de la app declaran `container-type: inline-size`. El ajuste local se hace por ancho de contenedor; el modo decide la estructura.
@@ -273,18 +278,18 @@ lm-select
 
 **Alcance:**
 
-| Componente | Fase | Presentación |
-|---|---|---|
-| `lm-select` | 1 | Popover ↔ sheet |
-| `lm-dropdown` | 2 | Popover ↔ sheet |
-| `lm-menu` | 3 | Popover ↔ sheet |
-| `lm-combobox` | 4 | Popover ↔ sheet a pantalla completa con búsqueda |
-| `lm-date-picker` | 4 | Popover con calendario ↔ sheet |
-| `lm-tooltip` | 2 | Sin modal; `trigger="hover\|focus\|click"` |
-| `lm-dialog` | 2 | `layout`, no `presentation` |
-| `lm-tabs` | 3 | Scroll horizontal, sin dropdown |
-| `lm-table` | 4 | Tabla ↔ tarjetas, receta responsive |
-| `lm-toast` | 2 | Fijo con safe-area |
+| Componente       | Fase | Presentación                                     |
+| ---------------- | ---- | ------------------------------------------------ |
+| `lm-select`      | 1    | Popover ↔ sheet                                  |
+| `lm-dropdown`    | 2    | Popover ↔ sheet                                  |
+| `lm-menu`        | 3    | Popover ↔ sheet                                  |
+| `lm-combobox`    | 4    | Popover ↔ sheet a pantalla completa con búsqueda |
+| `lm-date-picker` | 4    | Popover con calendario ↔ sheet                   |
+| `lm-tooltip`     | 2    | Sin modal; `trigger="hover\|focus\|click"`       |
+| `lm-dialog`      | 2    | `layout`, no `presentation`                      |
+| `lm-tabs`        | 3    | Scroll horizontal, sin dropdown                  |
+| `lm-table`       | 4    | Tabla ↔ tarjetas, receta responsive              |
+| `lm-toast`       | 2    | Fijo con safe-area                               |
 
 **Diálogo.** Usa `layout="dialog|task|fullscreen|sheet"`:
 
@@ -324,15 +329,15 @@ Antes del primer componente tienen que existir tres capas: **contratos** (decisi
 
 Se documentan antes de escribir código y viven en `docs/`:
 
-| Documento | Qué fija |
-|---|---|
-| `docs/api-guidelines.md` | Atributos, propiedades, eventos, slots, `::part` y uso de `reflect` |
+| Documento                 | Qué fija                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------ |
+| `docs/api-guidelines.md`  | Atributos, propiedades, eventos, slots, `::part` y uso de `reflect`                        |
 | `docs/browser-support.md` | Baseline widely available; últimas dos versiones de Chrome, Edge, Firefox y Safari; sin IE |
-| `docs/accessibility.md` | WCAG 2.2 AA, teclado, foco visible y `prefers-reduced-motion` |
-| `docs/theming.md` | Solo tokens semánticos; estructura personalizable vía `::part` |
-| `docs/ssr.md` | Componentes isomorfos; prohibido `window`/`document` en constructores |
-| `docs/i18n.md` | Ninguna cadena visible hardcodeada |
-| `docs/versioning.md` | SemVer, `0.x` hasta congelar la API y política de deprecación |
+| `docs/accessibility.md`   | WCAG 2.2 AA, teclado, foco visible y `prefers-reduced-motion`                              |
+| `docs/theming.md`         | Solo tokens semánticos; estructura personalizable vía `::part`                             |
+| `docs/ssr.md`             | Componentes isomorfos; prohibido `window`/`document` en constructores                      |
+| `docs/i18n.md`            | Ninguna cadena visible hardcodeada                                                         |
+| `docs/versioning.md`      | SemVer, `0.x` hasta congelar la API y política de deprecación                              |
 
 Además: `THIRD_PARTY_NOTICES.md` para dependencias reales (Lit, Lucide, `@floating-ui/dom`...) y la licencia del proyecto, que se decide antes del primer release público. No hay avisos de Shoelace porque no se porta su código.
 
@@ -379,14 +384,14 @@ Además: `THIRD_PARTY_NOTICES.md` para dependencias reales (Lit, Lucide, `@float
 
 ### 7.6 Componentes fundacionales
 
-| Primitiva | Por qué es fundacional | La usan |
-|---|---|---|
-| `lm-icon` | Casi todo componente necesita iconos | button, input, select, toast, dialog |
-| `lm-spinner` | Estado de carga consistente | button, select, toast |
-| Utilidad `visually-hidden` (CSS, no elemento) | Etiquetas accesibles sin texto visible | field, checkbox, switch |
-| `FormFieldController` + `renderFormField` | Base común de los controles de formulario | input, textarea, select, checkbox, radio, switch, slider |
-| `lm-overlay-surface` (interno) | Superficie, foco y posicionamiento compartidos | tooltip, dropdown, select, dialog, drawer |
-| `lm-button` | Primer componente **público**, no fundacional | — |
+| Primitiva                                     | Por qué es fundacional                         | La usan                                                  |
+| --------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------- |
+| `lm-icon`                                     | Casi todo componente necesita iconos           | button, input, select, toast, dialog                     |
+| `lm-spinner`                                  | Estado de carga consistente                    | button, select, toast                                    |
+| Utilidad `visually-hidden` (CSS, no elemento) | Etiquetas accesibles sin texto visible         | field, checkbox, switch                                  |
+| `FormFieldController` + `renderFormField`     | Base común de los controles de formulario      | input, textarea, select, checkbox, radio, switch, slider |
+| `lm-overlay-surface` (interno)                | Superficie, foco y posicionamiento compartidos | tooltip, dropdown, select, dialog, drawer                |
+| `lm-button`                                   | Primer componente **público**, no fundacional  | —                                                        |
 
 ### 7.7 Orden de construcción
 
@@ -557,6 +562,7 @@ Estado: **completada**.
 - [x] `lm-slider` con pasos, rangos, RTL y form participation.
 - [x] Primitivas de apoyo: `lm-stack`, `lm-cluster` y `lm-grid` con container queries.
 - [x] `lm-page-grid` 12/8/4 para estructura de página con `data-viewport`.
+- [x] `lm-option` con contenido rico y `LumbreItemElement`/`ItemCollectionController` para select y menús.
 - [x] Decisión: `lm-field`, `lm-label` y `lm-help-text` no se publican como elementos. La API de extensión para controles propios queda fuera de esta fase y en curso en la feature «API de extensión para formularios».
 
 ### Fase 2 — Overlays
@@ -598,25 +604,25 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 9. `lm-card` — pendiente (Fase 3).
 10. `lm-toast` — pendiente (Fase 2).
 
-`lm-icon`, `lm-spinner` y `lm-overlay-surface` son primitivas de apoyo y no cuentan en el total. `lm-stack`, `lm-cluster`, `lm-grid` y `lm-page-grid` también son primitivas de apoyo.
+`lm-icon`, `lm-spinner` y `lm-overlay-surface` son primitivas de apoyo y no cuentan en el total. `lm-stack`, `lm-cluster`, `lm-grid`, `lm-page-grid` y `lm-option` también son primitivas de apoyo.
 
 Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layout`; `lm-tabs` se adapta con scroll horizontal; `lm-tooltip` cambia el disparador en táctil.
 
 ## 13. Riesgos y mitigaciones
 
-| Riesgo | Mitigación |
-|---|---|
-| Overlays y posicionamiento | Usar plataforma (`<dialog>`, Popover API) y aislar el fallback en un controller |
-| Combobox y date-picker son caros | Posponerlos a Fase 4 y validar necesidad real |
-| Cross-browser (Safari/Firefox) | Matriz Playwright desde Fase 0 |
-| Mantenimiento a largo plazo | Catálogo acotado; inspiración en patrones probados con implementación propia |
-| Regresiones visuales | Tests de captura y revisión en PR |
-| API prematura | Mantener `0.x`, documentar deprecaciones y congelar en `1.0` |
-| Confusión de marca con `lumbre` sin scope | Publicar siempre bajo `@lumbre-ui/*` y registrar la org pronto |
-| Doble presentación popover/sheet | Núcleo semántico compartido y suites de test por presentación |
-| Hidratación de overlays en SSR | Trigger y valor en servidor, superficie en cliente; validar el límite en Fase 1 |
-| Overlays anidados | Test obligatorio de select dentro de diálogo en mobile, con foco y cierre |
-| Conflicto modo/contenedor | Precedencia documentada: modo para estructura, contenedor para ajuste local |
+| Riesgo                                    | Mitigación                                                                      |
+| ----------------------------------------- | ------------------------------------------------------------------------------- |
+| Overlays y posicionamiento                | Usar plataforma (`<dialog>`, Popover API) y aislar el fallback en un controller |
+| Combobox y date-picker son caros          | Posponerlos a Fase 4 y validar necesidad real                                   |
+| Cross-browser (Safari/Firefox)            | Matriz Playwright desde Fase 0                                                  |
+| Mantenimiento a largo plazo               | Catálogo acotado; inspiración en patrones probados con implementación propia    |
+| Regresiones visuales                      | Tests de captura y revisión en PR                                               |
+| API prematura                             | Mantener `0.x`, documentar deprecaciones y congelar en `1.0`                    |
+| Confusión de marca con `lumbre` sin scope | Publicar siempre bajo `@lumbre-ui/*` y registrar la org pronto                  |
+| Doble presentación popover/sheet          | Núcleo semántico compartido y suites de test por presentación                   |
+| Hidratación de overlays en SSR            | Trigger y valor en servidor, superficie en cliente; validar el límite en Fase 1 |
+| Overlays anidados                         | Test obligatorio de select dentro de diálogo en mobile, con foco y cierre       |
+| Conflicto modo/contenedor                 | Precedencia documentada: modo para estructura, contenedor para ajuste local     |
 
 ## 14. Próximos pasos
 
@@ -631,53 +637,53 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 
 ### 15.1 Producto y alcance
 
-| Decisión | Detalle |
-|---|---|
-| Idioma | Inglés público (código, API, tests, commits, docs); español interno (plan, ADRs, notas). Los textos de interfaz van por i18n. |
-| Posicionamiento | Styled y themeable, no headless. Densidad cómoda por defecto, `size` `sm/md/lg` y estética neutra rebrandeable. |
-| Fuente de tokens | Código primero: JSON DTCG en `packages/tokens`; build a CSS, TS y docs. Figma, si existe, consume los tokens. |
+| Decisión         | Detalle                                                                                                                                 |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Idioma           | Inglés público (código, API, tests, commits, docs); español interno (plan, ADRs, notas). Los textos de interfaz van por i18n.           |
+| Posicionamiento  | Styled y themeable, no headless. Densidad cómoda por defecto, `size` `sm/md/lg` y estética neutra rebrandeable.                         |
+| Fuente de tokens | Código primero: JSON DTCG en `packages/tokens`; build a CSS, TS y docs. Figma, si existe, consume los tokens.                           |
 | Dirección visual | Neutra técnica con acento frío, system UI, radio 10 y densidad cómoda de 40. Paleta, escala y contrastes en `docs/visual-direction.md`. |
-| App piloto | Anthracite Panel al terminar la Fase 1: pantalla real, 6+ componentes y sin CSS de parche. |
-| Éxito del MVP | 10 componentes en `beta`, piloto sin parches, axe 0, teclado 100 %, docs 100 % en el CEM, presupuesto y dos apps antes de `1.0`. |
+| App piloto       | Anthracite Panel al terminar la Fase 1: pantalla real, 6+ componentes y sin CSS de parche.                                              |
+| Éxito del MVP    | 10 componentes en `beta`, piloto sin parches, axe 0, teclado 100 %, docs 100 % en el CEM, presupuesto y dos apps antes de `1.0`.        |
 
 ### 15.2 Contrato público y compatibilidad
 
-| Decisión | Detalle |
-|---|---|
-| API pública | Atributos, propiedades, eventos, slots, `::part`, CSS vars, custom states y tipos exportados. Lo no documentado es privado; el CEM marca lo público y `@internal` lo demás. |
-| Taxonomía | `variant` (`solid`, `outline`, `ghost`, `plain`), `tone` (`neutral`, `primary`, `success`, `warning`, `danger`) y `size` (`sm`, `md`, `lg`). Sin `appearance`. Nombres alineados con HTML, eventos `lm-{acción}`, slots y partes en kebab-case, tokens `--lm-{categoría}-{rol}-{estado}`. |
-| Compatibilidad | Baseline 2024, últimas dos versiones, iOS 17.5+, Bun 1.4+, TypeScript 5.x, ES2022 y Lit `^3`. Node 22.14+ solo si se publica con OIDC vía npm CLI. SSR validado primero en Astro y Next.js. |
-| Features de plataforma | Sin polyfill: `ElementInternals`, Popover, `<dialog>`, `light-dark()`, `:state()` y `adoptedStyleSheets`. Anchor positioning con fallback a floating-ui. Polyfills solo como excepción documentada. |
-| RTL y contraste | Propiedades lógicas, espejado de iconos direccionales, `forced-colors`, `prefers-contrast` y reduced motion desde la v1, con tests. |
-| Versionado | Lockstep, SemVer y `0.x` con roturas documentadas en minor. Canales `latest`/`next`, trunk-based y tags `vX.Y.Z`. Deprecación de al menos un minor y 90 días. Docs versionadas desde `1.0`. |
+| Decisión               | Detalle                                                                                                                                                                                                                                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| API pública            | Atributos, propiedades, eventos, slots, `::part`, CSS vars, custom states y tipos exportados. Lo no documentado es privado; el CEM marca lo público y `@internal` lo demás.                                                                                                               |
+| Taxonomía              | `variant` (`solid`, `outline`, `ghost`, `plain`), `tone` (`neutral`, `primary`, `success`, `warning`, `danger`) y `size` (`sm`, `md`, `lg`). Sin `appearance`. Nombres alineados con HTML, eventos `lm-{acción}`, slots y partes en kebab-case, tokens `--lm-{categoría}-{rol}-{estado}`. |
+| Compatibilidad         | Baseline 2024, últimas dos versiones, iOS 17.5+, Bun 1.4+, TypeScript 5.x, ES2022 y Lit `^3`. Node 22.14+ solo si se publica con OIDC vía npm CLI. SSR validado primero en Astro y Next.js.                                                                                               |
+| Features de plataforma | Sin polyfill: `ElementInternals`, Popover, `<dialog>`, `light-dark()`, `:state()` y `adoptedStyleSheets`. Anchor positioning con fallback a floating-ui. Polyfills solo como excepción documentada.                                                                                       |
+| RTL y contraste        | Propiedades lógicas, espejado de iconos direccionales, `forced-colors`, `prefers-contrast` y reduced motion desde la v1, con tests.                                                                                                                                                       |
+| Versionado             | Lockstep, SemVer y `0.x` con roturas documentadas en minor. Canales `latest`/`next`, trunk-based y tags `vX.Y.Z`. Deprecación de al menos un minor y 90 días. Docs versionadas desde `1.0`.                                                                                               |
 
 ### 15.3 Arquitectura
 
-| Decisión | Detalle |
-|---|---|
-| Composición | Props para estado y configuración; slots para contenido. Doble API solo en `label` y `help-text` (gana el slot). No se infiere estado del contenido sloteado. |
-| Compuestos | El padre orquesta hijos directos (`slotchange`/`MutationObserver`), asigna roles, `aria-*` y roving tabindex. El hijo expone `selected`, `disabled` y `value`. `@lit/context` solo como optimización interna. |
-| Estado | No controlado con eventos: el componente posee el estado, lo refleja en la propiedad y emite `lm-*`; el consumidor puede sobrescribir. Sin flag `controlled`. |
-| CSS | Capas `lm.reset`, `lm.tokens`, `lm.base`, `lm.components` y `lm.utilities`; reset en `:where()`; overrides del consumidor en capa posterior. |
-| Theming | `light-dark()` con `data-lm-theme` (`light` o `dark`) para forzar. Tres niveles: global, marca y componente. Solo CSS, sin API JS. |
-| i18n | `@lit/localize` en runtime con auto-detección de `lang` y helper `configureLumbreLocalization()`. `en` fuente y `es` objetivo, XLIFF en build y tests en ambos idiomas. |
-| Iconos | Lucide (ISC) temporal detrás de API propia (`lm-icon`, módulos ESM y `registerIcon`). Set propio antes de `1.0`. SVG inline, `currentColor` y metadato direccional. |
-| Responsive | `data-viewport` heredado, cortes 700/1100, `ViewportController`, tokens por modo y container queries. Prohibido `window.innerWidth` y `@media` para layout. |
-| Overlays adaptativos | Un componente con `presentation="auto\|popover\|sheet"`. `auto`: mobile o contenedor < 28rem → sheet; resto → popover. Mismo contrato en ambas. |
-| Diálogo | `layout="dialog\|task\|fullscreen\|sheet"`. `dialog` para decisiones (nunca fullscreen); `task` para formularios/complejo (grande en desktop, fullscreen en mobile). |
-| Tabs | Scroll horizontal en contenedor estrecho; sin conversión automática a dropdown. |
+| Decisión             | Detalle                                                                                                                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Composición          | Props para estado y configuración; slots para contenido. Doble API solo en `label` y `help-text` (gana el slot). No se infiere estado del contenido sloteado.                                                 |
+| Compuestos           | El padre orquesta hijos directos (`slotchange`/`MutationObserver`), asigna roles, `aria-*` y roving tabindex. El hijo expone `selected`, `disabled` y `value`. `@lit/context` solo como optimización interna. |
+| Estado               | No controlado con eventos: el componente posee el estado, lo refleja en la propiedad y emite `lm-*`; el consumidor puede sobrescribir. Sin flag `controlled`.                                                 |
+| CSS                  | Capas `lm.reset`, `lm.tokens`, `lm.base`, `lm.components` y `lm.utilities`; reset en `:where()`; overrides del consumidor en capa posterior.                                                                  |
+| Theming              | `light-dark()` con `data-lm-theme` (`light` o `dark`) para forzar. Tres niveles: global, marca y componente. Solo CSS, sin API JS.                                                                            |
+| i18n                 | `@lit/localize` en runtime con auto-detección de `lang` y helper `configureLumbreLocalization()`. `en` fuente y `es` objetivo, XLIFF en build y tests en ambos idiomas.                                       |
+| Iconos               | Lucide (ISC) temporal detrás de API propia (`lm-icon`, módulos ESM y `registerIcon`). Set propio antes de `1.0`. SVG inline, `currentColor` y metadato direccional.                                           |
+| Responsive           | `data-viewport` heredado, cortes 700/1100, `ViewportController`, tokens por modo y container queries. Prohibido `window.innerWidth` y `@media` para layout.                                                   |
+| Overlays adaptativos | Un componente con `presentation="auto\|popover\|sheet"`. `auto`: mobile o contenedor < 28rem → sheet; resto → popover. Mismo contrato en ambas.                                                               |
+| Diálogo              | `layout="dialog\|task\|fullscreen\|sheet"`. `dialog` para decisiones (nunca fullscreen); `task` para formularios/complejo (grande en desktop, fullscreen en mobile).                                          |
+| Tabs                 | Scroll horizontal en contenedor estrecho; sin conversión automática a dropdown.                                                                                                                               |
 
 ### 15.4 Proceso, calidad y entrega
 
-| Decisión | Detalle |
-|---|---|
-| Gobernanza | ADRs, RFC de componente en issue, Conventional Commits en inglés, `main` protegida, CODEOWNERS y etiquetas. |
-| Ciclo de vida | `experimental → beta → stable → deprecated`; `stable` solo desde `1.0`; promoción mediante checklist y DoD. |
+| Decisión           | Detalle                                                                                                                                                        |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gobernanza         | ADRs, RFC de componente en issue, Conventional Commits en inglés, `main` protegida, CODEOWNERS y etiquetas.                                                    |
+| Ciclo de vida      | `experimental → beta → stable → deprecated`; `stable` solo desde `1.0`; promoción mediante checklist y DoD.                                                    |
 | Definition of Done | CEM, variantes y estados, teclado/ARIA/axe, tests unitarios, browser y SSR, captura visual, RTL, i18n, docs, historia, presupuesto, changeset y cero warnings. |
-| Umbrales | Cobertura 90/85 en core y 80/100 en rutas críticas; axe 0; diff visual del 1 %; tamaño medido en Fase 0 con ratchet del 5 %; SSR y consola limpios. |
-| Licencia | MIT, con `LICENSE` en la raíz y en cada paquete. DCO para contribuciones. Al no portar Shoelace no hay licencia heredada. |
-| Toolchain | Bun 1.4+ para workspaces, scripts, tests y empaquetado; npm CLI 11.5.1+ solo en el job de publicación para OIDC/provenance, activo cuando el repo sea público. |
-| Capacidad | Variable por ahora; sin fecha de MVP y con la calidad como prioridad. Las estimaciones se revisan al cerrar la Fase 0. |
+| Umbrales           | Cobertura 90/85 en core y 80/100 en rutas críticas; axe 0; diff visual del 1 %; tamaño medido en Fase 0 con ratchet del 5 %; SSR y consola limpios.            |
+| Licencia           | MIT, con `LICENSE` en la raíz y en cada paquete. DCO para contribuciones. Al no portar Shoelace no hay licencia heredada.                                      |
+| Toolchain          | Bun 1.4+ para workspaces, scripts, tests y empaquetado; npm CLI 11.5.1+ solo en el job de publicación para OIDC/provenance, activo cuando el repo sea público. |
+| Capacidad          | Variable por ahora; sin fecha de MVP y con la calidad como prioridad. Las estimaciones se revisan al cerrar la Fase 0.                                         |
 
 ### 15.5 Pendientes
 
@@ -688,22 +694,22 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 
 ## 16. Registro de decisiones
 
-| Fecha | Decisión | Motivo |
-|---|---|---|
-| 2026-12-03 | Nombre Lumbre, paquetes `@lumbre-ui/*`, etiquetas `<lm-*>` | Disponibilidad en npm y coherencia de prefijo |
-| 2026-12-03 | Implementación propia con Shoelace como inspiración | Se busca independencia total del código y del build archivado; se reutilizan ideas, no código |
-| 2026-12-03 | MVP de 10 componentes | Entrega realista frente a la paridad completa |
-| 2026-12-03 | Repo privado con `main` como rama principal | Trabajo previo a la publicación |
-| 2026-12-03 | Fundamentos antes de componentes | Evita que el primer componente fije contratos implícitos y difíciles de cambiar |
-| 2026-12-03 | `lm-icon` y `lm-spinner` como primitivas de Fase 0 | El botón los necesita y marcan el patrón de componentes simples |
-| 2026-12-03 | Cierre de las 22 decisiones de diseño y proceso | Se documentan en la sección 15 para que la Fase 0 no las improvise |
-| 2026-12-03 | Contrato de viewport `data-viewport` + container queries | Un frame mobile se comporta como mobile aunque el navegador sea ancho |
-| 2026-12-03 | Overlays con `presentation` y diálogo con `layout` | Contrato único, presentación adaptativa y sin ramificar la app por viewport |
-| 2026-12-03 | Contratos de Fase 0 redactados | Guían la implementación y evitan decisiones implícitas |
-| 2026-12-03 | Bun como gestor de workspaces, scripts y tests | Sustituye a pnpm; `bun.lock` y `bun pm pack` como flujo base |
-| 2026-12-03 | npm CLI solo en el job de publicación | Bun aún no soporta OIDC/provenance; se usa npm 11.5.1+ para la cadena de suministro |
-| 2026-12-03 | Dirección visual neutra técnica | System UI, radio 10, densidad 40 y acento frío; las marcas sobrescriben tokens |
-| 2026-12-03 | Dry-run de publicación validado con token local | El token anterior solo tenía acceso a `@anth-panel` |
-| 2026-12-03 | Token npm de `@lumbre-ui` configurado | La cuenta es owner de `@lumbre-ui`; dry-run con `Access: public` |
-| 2026-12-03 | Publicados `@lumbre-ui/{tokens,core,components}@0.0.0` | Reserva de nombres; `license: MIT` como supuesto de trabajo |
-| 2026-12-03 | Licencia MIT confirmada | Se añade `LICENSE` a la raíz y a cada paquete; DCO para contribuciones |
+| Fecha      | Decisión                                                   | Motivo                                                                                        |
+| ---------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Nombre Lumbre, paquetes `@lumbre-ui/*`, etiquetas `<lm-*>` | Disponibilidad en npm y coherencia de prefijo                                                 |
+| 2026-12-03 | Implementación propia con Shoelace como inspiración        | Se busca independencia total del código y del build archivado; se reutilizan ideas, no código |
+| 2026-12-03 | MVP de 10 componentes                                      | Entrega realista frente a la paridad completa                                                 |
+| 2026-12-03 | Repo privado con `main` como rama principal                | Trabajo previo a la publicación                                                               |
+| 2026-12-03 | Fundamentos antes de componentes                           | Evita que el primer componente fije contratos implícitos y difíciles de cambiar               |
+| 2026-12-03 | `lm-icon` y `lm-spinner` como primitivas de Fase 0         | El botón los necesita y marcan el patrón de componentes simples                               |
+| 2026-12-03 | Cierre de las 22 decisiones de diseño y proceso            | Se documentan en la sección 15 para que la Fase 0 no las improvise                            |
+| 2026-12-03 | Contrato de viewport `data-viewport` + container queries   | Un frame mobile se comporta como mobile aunque el navegador sea ancho                         |
+| 2026-12-03 | Overlays con `presentation` y diálogo con `layout`         | Contrato único, presentación adaptativa y sin ramificar la app por viewport                   |
+| 2026-12-03 | Contratos de Fase 0 redactados                             | Guían la implementación y evitan decisiones implícitas                                        |
+| 2026-12-03 | Bun como gestor de workspaces, scripts y tests             | Sustituye a pnpm; `bun.lock` y `bun pm pack` como flujo base                                  |
+| 2026-12-03 | npm CLI solo en el job de publicación                      | Bun aún no soporta OIDC/provenance; se usa npm 11.5.1+ para la cadena de suministro           |
+| 2026-12-03 | Dirección visual neutra técnica                            | System UI, radio 10, densidad 40 y acento frío; las marcas sobrescriben tokens                |
+| 2026-12-03 | Dry-run de publicación validado con token local            | El token anterior solo tenía acceso a `@anth-panel`                                           |
+| 2026-12-03 | Token npm de `@lumbre-ui` configurado                      | La cuenta es owner de `@lumbre-ui`; dry-run con `Access: public`                              |
+| 2026-12-03 | Publicados `@lumbre-ui/{tokens,core,components}@0.0.0`     | Reserva de nombres; `license: MIT` como supuesto de trabajo                                   |
+| 2026-12-03 | Licencia MIT confirmada                                    | Se añade `LICENSE` a la raíz y a cada paquete; DCO para contribuciones                        |
