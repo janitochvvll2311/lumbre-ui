@@ -26,7 +26,7 @@ export type FloatingAnchor = HTMLElement | { x: number; y: number };
 export interface FloatingPosition {
   x: number;
   y: number;
-  placement: FloatingPlacement;
+  placement: FloatingPlacement | 'sheet';
   width: number;
   height: number;
 }
@@ -93,6 +93,88 @@ const PLACEMENTS: readonly FloatingPlacement[] = [
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const openControllers: FloatingController[] = [];
+
+function isTopmost(controller: FloatingController): boolean {
+  return openControllers[openControllers.length - 1] === controller;
+}
+
+function pushController(controller: FloatingController): void {
+  const index = openControllers.indexOf(controller);
+  if (index >= 0) openControllers.splice(index, 1);
+  openControllers.push(controller);
+}
+
+function removeController(controller: FloatingController): void {
+  const index = openControllers.indexOf(controller);
+  if (index >= 0) openControllers.splice(index, 1);
+}
+
+function deepActiveElement(): Element | null {
+  let active = typeof document === 'undefined' ? null : document.activeElement;
+  while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+  return active;
+}
+
+function composedContains(root: Node, target: Node | null): boolean {
+  let node: Node | null = target;
+  while (node) {
+    if (node === root) return true;
+
+    const slot = (node as Element).assignedSlot;
+    if (slot) {
+      node = slot;
+      continue;
+    }
+
+    node = node.parentNode ?? (node instanceof ShadowRoot ? node.host : null);
+  }
+  return false;
+}
+
+function isFocusable(element: HTMLElement): boolean {
+  if (!element.matches(FOCUSABLE)) return false;
+  if (element.hasAttribute('disabled') || element.getAttribute('aria-hidden') === 'true')
+    return false;
+  if (element.getClientRects().length === 0) return false;
+  const style = getComputedStyle(element);
+  return style.visibility !== 'hidden' && style.display !== 'none';
+}
+
+/**
+ * Collects focusable elements across slots and shadow roots in composed order.
+ */
+function collectFocusable(root: Node): HTMLElement[] {
+  const result: HTMLElement[] = [];
+
+  const visit = (node: Node): void => {
+    if (node instanceof HTMLSlotElement) {
+      const assigned = node.assignedElements({ flatten: true });
+      if (assigned.length > 0) {
+        for (const element of assigned) visit(element);
+      } else {
+        for (const child of node.children) visit(child);
+      }
+      return;
+    }
+
+    if (node instanceof HTMLElement) {
+      if (isFocusable(node)) result.push(node);
+
+      const shadow = node.shadowRoot;
+      if (shadow) {
+        for (const child of shadow.children) visit(child);
+        return;
+      }
+    }
+
+    for (const child of node.childNodes) visit(child);
+  };
+
+  visit(root);
+  return result;
+}
 
 interface Rect {
   top: number;
@@ -236,7 +318,7 @@ export class FloatingController implements ReactiveController {
     return this.positionValue;
   }
 
-  get placement(): FloatingPlacement {
+  get placement(): FloatingPlacement | 'sheet' {
     return this.positionValue?.placement ?? this.options.placement ?? 'bottom';
   }
 
@@ -244,6 +326,10 @@ export class FloatingController implements ReactiveController {
     if (anchor !== undefined) this.anchorValue = anchor;
 
     if (this.isOpen) {
+      if (anchor !== undefined) {
+        if (anchor instanceof HTMLElement) this.trigger = anchor;
+        this.observe();
+      }
       this.reposition();
       return;
     }
@@ -255,6 +341,7 @@ export class FloatingController implements ReactiveController {
         : null);
 
     this.isOpen = true;
+    pushController(this);
     this.host.requestUpdate();
     this.attach();
 
@@ -274,6 +361,7 @@ export class FloatingController implements ReactiveController {
     if (!this.isOpen) return;
 
     this.isOpen = false;
+    removeController(this);
     this.detach();
     this.releaseScrollLock?.();
     this.releaseScrollLock = undefined;
@@ -313,20 +401,31 @@ export class FloatingController implements ReactiveController {
     this.lastPresentation = this.presentation.current;
 
     const rect = surface.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
+    let width = rect.width;
+    let height = rect.height;
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
     const margin = this.options.margin ?? 8;
     const offset = this.options.offset ?? 8;
+    const anchor = this.anchorRect();
+
+    this.host.style.setProperty('--lm-floating-margin', `${margin}px`);
 
     if (this.presentation.current === 'sheet') {
-      this.applyStyles({ x: 0, y: 0, placement: 'bottom', width, height });
+      this.host.style.removeProperty('--lm-floating-inline-size');
+      this.applyStyles({ x: 0, y: 0, placement: 'sheet', width, height });
       this.host.dataset.placement = 'sheet';
       return;
     }
 
-    const anchor = this.anchorRect();
+    if (this.options.matchAnchorWidth && anchor && anchor.width > 0) {
+      width = anchor.width;
+      this.host.style.setProperty('--lm-floating-inline-size', `${width}px`);
+      height = surface.getBoundingClientRect().height;
+    } else {
+      this.host.style.removeProperty('--lm-floating-inline-size');
+    }
+
     let x: number;
     let y: number;
     let placement = isPlacement(this.options.placement ?? '')
@@ -363,12 +462,6 @@ export class FloatingController implements ReactiveController {
 
     this.applyStyles({ x, y, placement, width, height });
     this.host.dataset.placement = placement;
-
-    if (this.options.matchAnchorWidth && anchor) {
-      this.host.style.setProperty('--lm-floating-inline-size', `${anchor.width}px`);
-    } else {
-      this.host.style.removeProperty('--lm-floating-inline-size');
-    }
   }
 
   /** Moves focus to the surface or its first focusable descendant. */
@@ -377,13 +470,13 @@ export class FloatingController implements ReactiveController {
     if (!surface) return;
 
     const target =
-      surface.querySelector<HTMLElement>(FOCUSABLE) ??
-      (surface.hasAttribute('tabindex') ? surface : null);
+      collectFocusable(surface)[0] ?? (surface.hasAttribute('tabindex') ? surface : null);
     target?.focus({ preventScroll: true });
   }
 
   hostDisconnected(): void {
     this.isOpen = false;
+    removeController(this);
     this.detach();
     this.releaseScrollLock?.();
     this.releaseScrollLock = undefined;
@@ -478,7 +571,7 @@ export class FloatingController implements ReactiveController {
   };
 
   private readonly handlePointerDown = (event: PointerEvent): void => {
-    if (!this.isOpen) return;
+    if (!this.isOpen || !isTopmost(this)) return;
     if (this.options.dismissOnOutsideClick === false) return;
 
     const path = event.composedPath();
@@ -488,7 +581,7 @@ export class FloatingController implements ReactiveController {
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (!this.isOpen) return;
+    if (!this.isOpen || !isTopmost(this)) return;
 
     if (event.key === 'Escape' && (this.options.dismissOnEscape ?? true)) {
       event.preventDefault();
@@ -501,9 +594,7 @@ export class FloatingController implements ReactiveController {
     const surface = this.getSurface();
     if (!surface) return;
 
-    const focusable = Array.from(surface.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
-      (element) => !element.hasAttribute('disabled') && element.offsetParent !== null,
-    );
+    const focusable = collectFocusable(surface);
 
     if (focusable.length === 0) {
       event.preventDefault();
@@ -511,10 +602,10 @@ export class FloatingController implements ReactiveController {
       return;
     }
 
-    const first = focusable[0]!;
-    const last = focusable[focusable.length - 1]!;
-    const active = document.activeElement;
-    const inside = active instanceof Node && surface.contains(active);
+    const first = focusable[0] as HTMLElement;
+    const last = focusable[focusable.length - 1] as HTMLElement;
+    const active = deepActiveElement();
+    const inside = composedContains(surface, active);
 
     if (!inside) {
       event.preventDefault();
@@ -571,7 +662,6 @@ export function renderFloatingSurface(
 export const floatingStyles = css`
   :host {
     --lm-floating-margin: 0.5rem;
-    --lm-floating-gap: 0.5rem;
     --lm-floating-z: 40;
     --lm-floating-backdrop: rgb(0 0 0 / 0.45);
     --lm-floating-surface-bg: var(--lm-color-surface, #ffffff);

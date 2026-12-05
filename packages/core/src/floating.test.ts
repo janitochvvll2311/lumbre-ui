@@ -78,6 +78,21 @@ describe('FloatingController', () => {
     expect(document.activeElement).toBe(anchor);
   });
 
+  it('updates the focus trigger when shown again with a new anchor', () => {
+    const host = createHost();
+    const first = document.createElement('button');
+    const second = document.createElement('button');
+    document.body.append(first, second);
+    const controller = new FloatingController(host);
+
+    controller.show(first);
+    controller.show(second);
+    expect(controller.triggerElement).toBe(second);
+
+    controller.hide();
+    expect(document.activeElement).toBe(second);
+  });
+
   it('closes on an outside pointer down and ignores the host', () => {
     const host = createHost();
     const controller = new FloatingController(host);
@@ -141,5 +156,36 @@ describe('FloatingController', () => {
     expect(document.body.style.overflow).toBe('');
     pointerDown(document.body);
     expect(controller.open).toBe(false);
+  });
+
+  it('closes only the topmost surface on Escape', () => {
+    const firstHost = createHost();
+    const secondHost = createHost();
+    const first = new FloatingController(firstHost);
+    const second = new FloatingController(secondHost);
+
+    first.show();
+    second.show();
+
+    escape();
+    expect(second.open).toBe(false);
+    expect(first.open).toBe(true);
+
+    escape();
+    expect(first.open).toBe(false);
+  });
+
+  it('lets only the topmost surface react to outside pointer down', () => {
+    const firstHost = createHost();
+    const secondHost = createHost();
+    const first = new FloatingController(firstHost);
+    const second = new FloatingController(secondHost);
+
+    first.show();
+    second.show();
+
+    pointerDown(document.body);
+    expect(second.open).toBe(false);
+    expect(first.open).toBe(true);
   });
 });

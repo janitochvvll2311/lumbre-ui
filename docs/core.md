@@ -260,6 +260,10 @@ Options include `presentation` (`auto`/`popover`/`sheet`), `placement`, `offset`
   changes reposition automatically.
 - `modal` defaults to `true` for `sheet` and controls backdrop, scroll lock and
   the default focus trap.
+- `focus()` and the focus trap traverse slots and shadow roots, so slotted and
+  shadow-DOM controls are reachable.
+- Open controllers form a stack: only the topmost surface closes on Escape or
+  an outside pointer down.
 - The surface is located through `surface` or `[part~="surface"]` in the shadow root.
 
 `floatingStyles` provides the neutral `backdrop` and `surface` parts.
@@ -267,8 +271,10 @@ Options include `presentation` (`auto`/`popover`/`sheet`), `placement`, `offset`
 adding roles or keyboard behavior.
 
 `Data attributes`: `data-presentation` (`popover`/`sheet`) and `data-placement`
-(effective placement). Position is exposed through `--lm-floating-left` and
-`--lm-floating-top` on the host.
+(effective placement; `sheet` for the sheet presentation). Position is exposed
+through `--lm-floating-left` and `--lm-floating-top` on the host. The controller
+sets `--lm-floating-margin` from the `margin` option so the clamp and the CSS
+maximum size stay aligned.
 
 ## Utilities
 

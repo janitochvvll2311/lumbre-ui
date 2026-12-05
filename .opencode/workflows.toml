@@ -1,6 +1,10 @@
 # opencode-workflows pipeline for this repository.
+[core]
+state_dir = "/tools/opencode-workflows/state"
+
 [modules.review]
 enabled = true
+command = ["bun", "run", "typecheck"]
 # The review session starts only after CI has a result, and the watcher waits
 # for the complete review instead of waking on CI progress.
 wait_for_ci = true
@@ -17,4 +21,4 @@ require_threads_resolved = true
 require_checks = true
 allow_billing_failures = true
 allow_drafts = false
-max_review_rounds = 5
+max_review_rounds = 3
