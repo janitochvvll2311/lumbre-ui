@@ -1,12 +1,14 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import {
   defineElement,
+  FloatingController,
+  floatingStyles,
   formFieldStyles,
   ItemCollectionController,
   type FormControlControllerOptions,
   type ItemCollectionItem,
   LumbreFormControl,
-  ViewportController,
+  renderFloatingSurface,
 } from '@lumbre-ui/core';
 import { selectStyles } from './select.styles.js';
 
@@ -36,6 +38,7 @@ type SelectOption = ItemCollectionItem;
  * @part option-content - Cloned rich option content.
  * @part value-content - Cloned selected option content.
  * @part help-text - The help or error message.
+ * @part surface - The floating surface.
  * @part popover - The anchored popover panel.
  * @part backdrop - The sheet backdrop.
  * @part sheet - The sheet panel.
@@ -50,7 +53,7 @@ type SelectOption = ItemCollectionItem;
  * @fires lm-close - Emitted when the listbox closes. `detail.presentation` contains the presentation.
  */
 export class LmSelect extends LumbreFormControl {
-  static styles = [formFieldStyles, selectStyles];
+  static styles = [formFieldStyles, floatingStyles, selectStyles];
 
   static properties = {
     ...LumbreFormControl.properties,
@@ -74,14 +77,38 @@ export class LmSelect extends LumbreFormControl {
 
   private readonly formControlOptions: FormControlControllerOptions;
   private valueInitialised = false;
-  private readonly viewport = new ViewportController(this);
   private readonly collection = new ItemCollectionController(this);
+  private readonly floating = new FloatingController(this, {
+    presentation: 'auto',
+    placement: 'bottom-start',
+    offset: 4,
+    matchAnchorWidth: true,
+    focusOnOpen: false,
+    trapFocus: false,
+    onOpen: () => {
+      if (!this.open) this.open = true;
+      this.emit('lm-open', { presentation: this.resolvedPresentation });
+      if (this.resolvedPresentation === 'sheet') {
+        void this.updateComplete.then(() => this.focusListbox());
+      }
+    },
+    onClose: () => {
+      if (this.open) this.open = false;
+      this.emit('lm-close', { presentation: this.resolvedPresentation });
+    },
+    onPresentationChange: (presentation) => {
+      if (!this.open) return;
+      if (presentation === 'sheet') {
+        void this.updateComplete.then(() => this.focusListbox());
+      } else {
+        this.focus();
+      }
+    },
+  });
   private lastValidationMessage = '';
   private activeIndex = -1;
   private typeahead = '';
   private typeaheadTimer: number | undefined;
-  private scrollLock: string | null = null;
-  private modalActive = false;
   private seenCollectionVersion = 0;
   private optionContentSignature = '';
   private valueContentSignature = '';
@@ -100,18 +127,14 @@ export class LmSelect extends LumbreFormControl {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    document.addEventListener('click', this.handleDocumentClick);
     this.initializeValue();
     this.syncFormValue();
   }
 
   override disconnectedCallback(): void {
-    document.removeEventListener('click', this.handleDocumentClick);
     window.clearTimeout(this.typeaheadTimer);
     this.typeaheadTimer = undefined;
     this.open = false;
-    this.modalActive = false;
-    this.unlockScroll();
     super.disconnectedCallback();
   }
 
@@ -127,8 +150,7 @@ export class LmSelect extends LumbreFormControl {
 
   /** Effective presentation for the current viewport. */
   get resolvedPresentation(): 'popover' | 'sheet' {
-    if (this.presentation !== 'auto') return this.presentation;
-    return this.viewport.current === 'mobile' ? 'sheet' : 'popover';
+    return this.floating.resolvedPresentation;
   }
 
   private get triggerId(): string {
@@ -188,28 +210,24 @@ export class LmSelect extends LumbreFormControl {
   }
 
   protected override firstUpdated(): void {
-    this.dataset.presentation = this.resolvedPresentation;
     super.firstUpdated();
     this.syncFormValue();
   }
 
-  protected override updated(changed: PropertyValues<this>): void {
-    this.dataset.presentation = this.resolvedPresentation;
+  protected override willUpdate(changed: PropertyValues<this>): void {
+    if (changed.has('presentation')) this.floating.setPresentation(this.presentation);
+    if (changed.has('open') && this.open !== this.floating.open) {
+      if (this.open) this.floating.show(this.triggerElement());
+      else this.floating.hide();
+    }
+  }
 
+  protected override updated(changed: PropertyValues<this>): void {
     const previousMessage = this.lastValidationMessage;
     super.updated(changed);
 
-    const modal = this.open && this.resolvedPresentation === 'sheet';
-    if (modal !== this.modalActive) {
-      this.modalActive = modal;
-
-      if (modal) {
-        this.lockScroll();
-        void this.updateComplete.then(() => this.focusListbox());
-      } else {
-        this.unlockScroll();
-        this.focus();
-      }
+    if (changed.has('presentation') && this.open && this.resolvedPresentation === 'sheet') {
+      void this.updateComplete.then(() => this.focusListbox());
     }
 
     if (this.collection.version !== this.seenCollectionVersion) {
@@ -235,11 +253,9 @@ export class LmSelect extends LumbreFormControl {
     this.syncOptionContent();
   }
 
-  private readonly handleDocumentClick = (event: MouseEvent): void => {
-    if (!this.open) return;
-    if (event.composedPath().includes(this)) return;
-    this.close();
-  };
+  private triggerElement(): HTMLElement | null {
+    return this.renderRoot.querySelector<HTMLElement>('.trigger');
+  }
 
   private readonly handleSlotChange = (): void => {
     this.initializeValue();
@@ -339,13 +355,6 @@ export class LmSelect extends LumbreFormControl {
     this.handleTriggerKeydown(event);
   };
 
-  private readonly handleBackdropKeydown = (event: KeyboardEvent): void => {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      this.close(true);
-    }
-  };
-
   private initializeValue(): void {
     if (this.valueInitialised) return;
 
@@ -423,18 +432,6 @@ export class LmSelect extends LumbreFormControl {
     });
   }
 
-  private lockScroll(): void {
-    if (this.scrollLock !== null) return;
-    this.scrollLock = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-  }
-
-  private unlockScroll(): void {
-    if (this.scrollLock === null) return;
-    document.body.style.overflow = this.scrollLock;
-    this.scrollLock = null;
-  }
-
   private openMenu(direction: 'first' | 'last' = 'first'): void {
     if (this.isDisabled || this.options.length === 0) return;
 
@@ -446,22 +443,13 @@ export class LmSelect extends LumbreFormControl {
           ? this.lastEnabledIndex()
           : this.firstEnabledIndex();
 
-    this.open = true;
     this.activeIndex = preferred;
-    this.emit('lm-open', { presentation: this.resolvedPresentation });
-    this.requestUpdate();
+    this.floating.show(this.triggerElement());
     this.scrollActiveIntoView();
   }
 
   private close(focusTrigger = false): void {
-    if (!this.open) return;
-
-    this.open = false;
-    this.unlockScroll();
-    this.emit('lm-close', { presentation: this.resolvedPresentation });
-    this.requestUpdate();
-
-    if (focusTrigger) this.focus();
+    this.floating.hide({ restoreFocus: focusTrigger });
   }
 
   private choose(index: number): void {
@@ -620,6 +608,25 @@ export class LmSelect extends LumbreFormControl {
     }
   }
 
+  private renderSurfaceContent() {
+    if (this.resolvedPresentation === 'sheet') {
+      return html`
+        <div
+          part="sheet"
+          class="sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-label=${this.ariaLabel || nothing}
+          aria-labelledby=${this.ariaLabel ? nothing : this.field.labelId}
+        >
+          ${this.renderListbox()}
+        </div>
+      `;
+    }
+
+    return html`<div part="popover" class="popover">${this.renderListbox()}</div>`;
+  }
+
   protected override renderControl() {
     return nothing;
   }
@@ -668,30 +675,7 @@ export class LmSelect extends LumbreFormControl {
           <span class="chevron" aria-hidden="true"></span>
         </button>
 
-        ${
-          this.open
-            ? this.resolvedPresentation === 'sheet'
-              ? html`
-                  <div
-                    part="backdrop"
-                    class="backdrop"
-                    @click=${() => this.close(true)}
-                    @keydown=${this.handleBackdropKeydown}
-                  ></div>
-                  <div
-                    part="sheet"
-                    class="sheet"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label=${this.ariaLabel || nothing}
-                    aria-labelledby=${this.ariaLabel ? nothing : this.field.labelId}
-                  >
-                    ${this.renderListbox()}
-                  </div>
-                `
-              : html`<div part="popover" class="popover">${this.renderListbox()}</div>`
-            : nothing
-        }
+        ${renderFloatingSurface(this.floating, { content: this.renderSurfaceContent() })}
         ${
           errorText
             ? html`<div part="help-text" id=${this.field.errorId} class="help error">

@@ -74,6 +74,8 @@ export interface FloatingControllerOptions {
   onOpen?: () => void;
   onClose?: () => void;
   onReposition?: (position: FloatingPosition) => void;
+  /** Called when the resolved presentation changes. */
+  onPresentationChange?: (presentation: Presentation) => void;
 }
 
 const PLACEMENTS: readonly FloatingPlacement[] = [
@@ -282,8 +284,12 @@ export class FloatingController implements ReactiveController {
         viewport: options.viewport,
         container: options.container,
         sheetMinWidth: options.sheetMinWidth,
-        onPresentationChange: () => {
-          if (this.isOpen) this.reposition();
+        onPresentationChange: (presentation) => {
+          this.lastPresentation = presentation;
+          if (!this.isOpen) return;
+          this.syncScrollLock();
+          this.reposition();
+          this.options.onPresentationChange?.(presentation);
         },
       });
 
@@ -344,8 +350,7 @@ export class FloatingController implements ReactiveController {
     pushController(this);
     this.host.requestUpdate();
     this.attach();
-
-    if (this.shouldLockScroll) this.releaseScrollLock = lockBodyScroll();
+    this.syncScrollLock();
 
     this.options.onOpen?.();
 
@@ -357,7 +362,7 @@ export class FloatingController implements ReactiveController {
     });
   }
 
-  hide(): void {
+  hide(options: { restoreFocus?: boolean } = {}): void {
     if (!this.isOpen) return;
 
     this.isOpen = false;
@@ -368,7 +373,8 @@ export class FloatingController implements ReactiveController {
     this.options.onClose?.();
     this.host.requestUpdate();
 
-    if (this.options.restoreFocus ?? true) {
+    const restoreFocus = options.restoreFocus ?? this.options.restoreFocus ?? true;
+    if (restoreFocus) {
       const trigger = this.trigger;
       if (trigger?.isConnected) trigger.focus();
     }
@@ -388,7 +394,23 @@ export class FloatingController implements ReactiveController {
   setPresentation(presentation: PresentationRequest): void {
     this.presentation.setPresentation(presentation);
     this.host.requestUpdate();
-    if (this.isOpen) void this.host.updateComplete.then(() => this.reposition());
+    if (this.isOpen) {
+      this.syncScrollLock();
+      void this.host.updateComplete.then(() => this.reposition());
+    }
+  }
+
+  /** Merges new options into the controller. Presentation is re-applied. */
+  configure(options: Partial<FloatingControllerOptions>): void {
+    Object.assign(this.options, options);
+    if (options.presentation !== undefined) {
+      this.presentation.setPresentation(options.presentation);
+    }
+    this.host.requestUpdate();
+    if (this.isOpen) {
+      this.syncScrollLock();
+      this.reposition();
+    }
   }
 
   /** Recomputes the surface position against the current anchor and viewport. */
@@ -486,11 +508,25 @@ export class FloatingController implements ReactiveController {
 
   hostUpdated(): void {
     if (!this.isOpen || this.presentation.current === this.lastPresentation) return;
+    this.lastPresentation = this.presentation.current;
+    this.syncScrollLock();
     this.reposition();
+    this.options.onPresentationChange?.(this.presentation.current);
   }
 
   private get shouldLockScroll(): boolean {
     return this.options.lockScroll ?? this.modal;
+  }
+
+  private syncScrollLock(): void {
+    if (!this.isOpen) return;
+
+    if (this.shouldLockScroll && !this.releaseScrollLock) {
+      this.releaseScrollLock = lockBodyScroll();
+    } else if (!this.shouldLockScroll && this.releaseScrollLock) {
+      this.releaseScrollLock();
+      this.releaseScrollLock = undefined;
+    }
   }
 
   private getSurface(): HTMLElement | null {
@@ -536,6 +572,7 @@ export class FloatingController implements ReactiveController {
     if (this.attached || typeof document === 'undefined') return;
     this.attached = true;
     document.addEventListener('pointerdown', this.handlePointerDown, true);
+    document.addEventListener('click', this.handleClick, true);
     document.addEventListener('keydown', this.handleKeydown, true);
     if (typeof window !== 'undefined') {
       window.addEventListener('resize', this.handleViewportChange, { passive: true });
@@ -547,6 +584,7 @@ export class FloatingController implements ReactiveController {
     if (!this.attached) return;
     this.attached = false;
     document.removeEventListener('pointerdown', this.handlePointerDown, true);
+    document.removeEventListener('click', this.handleClick, true);
     document.removeEventListener('keydown', this.handleKeydown, true);
     if (typeof window !== 'undefined') {
       window.removeEventListener('resize', this.handleViewportChange);
@@ -577,7 +615,17 @@ export class FloatingController implements ReactiveController {
     const path = event.composedPath();
     if (path.includes(this.host)) return;
     if (this.anchorValue instanceof HTMLElement && path.includes(this.anchorValue)) return;
-    this.hide();
+    this.hide({ restoreFocus: false });
+  };
+
+  private readonly handleClick = (event: MouseEvent): void => {
+    if (!this.isOpen || !isTopmost(this)) return;
+    if (this.options.dismissOnOutsideClick === false) return;
+
+    const path = event.composedPath();
+    if (path.includes(this.host)) return;
+    if (this.anchorValue instanceof HTMLElement && path.includes(this.anchorValue)) return;
+    this.hide({ restoreFocus: false });
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
@@ -685,7 +733,7 @@ export const floatingStyles = css`
     inset-inline-start: var(--lm-floating-left, 0);
     inline-size: var(--lm-floating-inline-size, auto);
     max-inline-size: calc(100vw - (2 * var(--lm-floating-margin)));
-    max-block-size: calc(100dvh - (2 * var(--lm-floating-margin)));
+    max-block-size: var(--lm-floating-max-block, calc(100dvh - (2 * var(--lm-floating-margin))));
     overflow: auto;
     border-radius: var(--lm-floating-surface-radius);
     background: var(--lm-floating-surface-bg);
@@ -700,7 +748,10 @@ export const floatingStyles = css`
     inset-inline: 0;
     inline-size: auto;
     max-inline-size: none;
-    max-block-size: min(80dvh, calc(100dvh - var(--lm-floating-margin)));
+    max-block-size: min(
+      var(--lm-floating-sheet-max-block, 80dvh),
+      calc(100dvh - var(--lm-floating-margin))
+    );
     border-end-start-radius: 0;
     border-end-end-radius: 0;
   }

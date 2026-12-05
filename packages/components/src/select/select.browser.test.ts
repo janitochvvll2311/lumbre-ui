@@ -348,6 +348,51 @@ describe('lm-select in the browser', () => {
     expect(select.shadowRoot?.querySelector('.popover')).toBeNull();
   });
 
+  it('keeps the sheet surface above the backdrop', async () => {
+    document.documentElement.dataset.viewport = 'mobile';
+    const select = createSelect();
+    await select.updateComplete;
+
+    select.click();
+    await select.updateComplete;
+
+    const surface = select.shadowRoot?.querySelector('.surface') as HTMLElement;
+    const backdrop = select.shadowRoot?.querySelector('.backdrop') as HTMLElement;
+    const rect = surface.getBoundingClientRect();
+    const hit = select.shadowRoot?.elementFromPoint(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2,
+    );
+
+    expect(hit).not.toBe(backdrop);
+    expect(surface.contains(hit as Node)).toBe(true);
+    expect(Number(getComputedStyle(surface).zIndex)).toBeGreaterThan(
+      Number(getComputedStyle(backdrop).zIndex),
+    );
+  });
+
+  it('syncs scroll lock and focus when auto presentation changes while open', async () => {
+    document.documentElement.dataset.viewport = 'desktop';
+    const select = createSelect();
+    select.presentation = 'popover';
+    await select.updateComplete;
+
+    select.click();
+    await select.updateComplete;
+    expect(select.resolvedPresentation).toBe('popover');
+    expect(document.body.style.overflow).toBe('');
+
+    document.documentElement.dataset.viewport = 'mobile';
+    select.presentation = 'auto';
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await select.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(select.resolvedPresentation).toBe('sheet');
+    expect(document.body.style.overflow).toBe('hidden');
+    expect(select.shadowRoot?.activeElement?.classList.contains('listbox')).toBe(true);
+  });
+
   it('supports typeahead navigation', async () => {
     const select = createSelect({ value: 'free' });
     await select.updateComplete;

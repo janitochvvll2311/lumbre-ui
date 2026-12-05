@@ -137,6 +137,7 @@ If no `value` is set and there is no placeholder, the first enabled option is se
 | `option-content` | Cloned rich option content      |
 | `value-content`  | Cloned selected option content  |
 | `help-text`      | Help or error message           |
+| `surface`        | Floating surface                |
 | `popover`        | Anchored popover panel          |
 | `backdrop`       | Sheet backdrop                  |
 | `sheet`          | Sheet panel                     |

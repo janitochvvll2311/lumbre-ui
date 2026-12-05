@@ -276,6 +276,30 @@ through `--lm-floating-left` and `--lm-floating-top` on the host. The controller
 sets `--lm-floating-margin` from the `margin` option so the clamp and the CSS
 maximum size stay aligned.
 
+## LumbreOverlayElement
+
+Base class for components that render the neutral floating surface. It owns a
+`FloatingController` and exposes the common reactive properties:
+
+```ts
+class LmTooltip extends LumbreOverlayElement {
+  protected renderSurface() {
+    return html`<div role="tooltip"><slot></slot></div>`;
+  }
+}
+```
+
+- `open`, `presentation`, `placement`, `modal`, `match-anchor-width` and `offset`.
+- `anchor` (property) plus `show(anchor?)`, `hide()`, `toggle()`, `reposition()`.
+- `resolvedPresentation` and `position`.
+- Events: `lm-open` and `lm-close` with `detail.presentation`.
+- Subclasses implement `renderSurface()`; the base sets no role or keyboard
+  behavior.
+
+The internal `lm-overlay-surface` element is a concrete subclass used by future
+semantic components. It is not published as a package entry or documented as
+public API.
+
 ## Utilities
 
 | Utility                  | Description                            |
