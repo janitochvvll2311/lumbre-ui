@@ -20,7 +20,7 @@ Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 bun install
 bun run dev          # playground on 0.0.0.0:5179
 bun run test         # unit tests
-bun run test:browser # Chromium + axe
+bun run test:browser # Chromium + Firefox + WebKit + axe
 bun run build
 ```
 

@@ -21,7 +21,7 @@ Bun is the only package manager. Do not commit `package-lock.json`, `yarn.lock` 
 bun install
 bun run dev          # playground
 bun run test         # unit tests
-bun run test:browser # Chromium + axe
+bun run test:browser # Chromium + Firefox + WebKit + axe
 bun run build
 bun run lint
 bun run typecheck
