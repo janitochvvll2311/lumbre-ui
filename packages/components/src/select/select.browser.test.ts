@@ -4,6 +4,7 @@ import { userEvent } from 'vitest/browser';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './select.js';
+import '../option/option.js';
 import type { LmSelect } from './select.js';
 
 function createSelect(options?: { placeholder?: string; value?: string }): LmSelect {
@@ -185,6 +186,67 @@ describe('lm-select in the browser', () => {
     expect(active.getBoundingClientRect().bottom).toBeLessThanOrEqual(
       container.getBoundingClientRect().bottom + 1,
     );
+  });
+
+  it('renders rich option content in the trigger and listbox', async () => {
+    const main = document.createElement('main');
+    const select = document.createElement('lm-select') as LmSelect;
+    select.label = 'Contact';
+    select.innerHTML = `
+      <lm-option value="ada" label="Ada Lovelace">
+        <span slot="media">A</span>
+        <span slot="label">Ada Lovelace</span>
+        <span slot="description">ada@example.com</span>
+      </lm-option>
+      <lm-option value="alan" label="Alan Turing">
+        <span slot="media">B</span>
+        <span slot="label">Alan Turing</span>
+        <span slot="description">alan@example.com</span>
+      </lm-option>
+    `;
+    main.append(select);
+    document.body.append(main);
+    await select.updateComplete;
+
+    const triggerOption = select.shadowRoot?.querySelector('.value-content lm-option');
+    expect(triggerOption?.textContent).toContain('Ada Lovelace');
+    expect(triggerOption?.textContent).toContain('ada@example.com');
+
+    select.click();
+    await select.updateComplete;
+
+    const listOptions = select.shadowRoot?.querySelectorAll('.option-content lm-option');
+    expect(listOptions).toHaveLength(2);
+    expect(listOptions?.[1]?.textContent).toContain('Alan Turing');
+
+    (select.shadowRoot?.querySelectorAll('.option')[1] as HTMLElement).click();
+    await select.updateComplete;
+
+    expect(select.value).toBe('alan');
+    expect(select.shadowRoot?.querySelector('.value-content lm-option')?.textContent).toContain(
+      'Alan Turing',
+    );
+  });
+
+  it('has no axe violations with rich options', async () => {
+    const main = document.createElement('main');
+    const select = document.createElement('lm-select') as LmSelect;
+    select.label = 'Contact';
+    select.innerHTML = `
+      <lm-option value="ada" label="Ada Lovelace">
+        <img slot="media" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" />
+        <span slot="label">Ada Lovelace</span>
+        <span slot="description">ada@example.com</span>
+      </lm-option>
+    `;
+    main.append(select);
+    document.body.append(main);
+    await select.updateComplete;
+    select.click();
+    await select.updateComplete;
+
+    const results = await axe.run(document.body);
+    expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
   });
 
   it('opens with the keyboard and selects an option', async () => {
@@ -387,6 +449,68 @@ describe('lm-select in the browser', () => {
     await select.updateComplete;
 
     expect(select.value).toBe('');
+  });
+
+  it('clears a stale value when the selected option value changes', async () => {
+    const select = document.createElement('lm-select') as LmSelect;
+    select.label = 'Plan';
+    select.innerHTML = `
+      <lm-option value="a" label="A"></lm-option>
+      <lm-option value="b" label="B"></lm-option>
+    `;
+    document.body.append(select);
+    await select.updateComplete;
+
+    select.value = 'a';
+    await select.updateComplete;
+
+    select.querySelector('lm-option[value="a"]')?.setAttribute('value', 'z');
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await select.updateComplete;
+
+    expect(select.value).toBe('');
+  });
+
+  it('exposes the documented rich content parts', async () => {
+    const select = document.createElement('lm-select') as LmSelect;
+    select.label = 'Plan';
+    select.innerHTML = `<lm-option value="a" label="A"><span slot="label">A</span></lm-option>`;
+    document.body.append(select);
+    await select.updateComplete;
+
+    expect(select.shadowRoot?.querySelector('[part="value-content"]')).not.toBeNull();
+
+    select.presentation = 'popover';
+    select.open = true;
+    await select.updateComplete;
+
+    expect(select.shadowRoot?.querySelector('[part="option-content"]')).not.toBeNull();
+    expect(select.shadowRoot?.querySelector('[part="popover"]')).not.toBeNull();
+  });
+
+  it('rebuilds rich option content after closing and reopening', async () => {
+    const select = document.createElement('lm-select') as LmSelect;
+    select.label = 'Plan';
+    select.presentation = 'popover';
+    select.innerHTML = `
+      <lm-option value="a" label="A"><span slot="label">A</span></lm-option>
+      <lm-option value="b" label="B"><span slot="label">B</span></lm-option>
+    `;
+    document.body.append(select);
+    await select.updateComplete;
+
+    for (let round = 0; round < 2; round += 1) {
+      select.open = true;
+      await select.updateComplete;
+
+      const contents = select.shadowRoot?.querySelectorAll('.option-content');
+      expect(contents).toHaveLength(2);
+      expect(contents?.[0]?.querySelector('lm-option')).not.toBeNull();
+      expect(contents?.[1]?.querySelector('lm-option')).not.toBeNull();
+
+      select.open = false;
+      await select.updateComplete;
+    }
   });
 
   it('validates without revealing the error', async () => {

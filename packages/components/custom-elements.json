@@ -60,6 +60,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/option/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/page-grid/index.js"
           }
         },
@@ -905,6 +913,125 @@
           "declaration": {
             "name": "SwitchSize",
             "module": "./switch.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/page-grid/page-grid.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lays out a page in 12 columns on desktop, 8 on tablet and 4 on mobile.\n\nDirect children span the full width by default. Use `data-span` on a child\nto occupy columns; the span is clamped to the current mode.",
+          "name": "LmPageGrid",
+          "cssProperties": [
+            {
+              "description": "Column count override. Defaults to 12/8/4 by mode.",
+              "name": "--lm-page-columns"
+            },
+            {
+              "description": "Space between rows and columns.",
+              "name": "--lm-page-grid-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Page sections.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutGap | undefined"
+              },
+              "description": "Space between rows and columns. Defaults to the mode spacing.",
+              "attribute": "gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "attribute": "container",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "gap",
+              "type": {
+                "text": "LayoutGap | undefined"
+              },
+              "description": "Space between rows and columns. Defaults to the mode spacing.",
+              "fieldName": "gap"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "fieldName": "container"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-page-grid",
+          "customElement": true,
+          "summary": "Twelve-column page grid driven by the inherited viewport mode."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPageGrid",
+          "declaration": {
+            "name": "LmPageGrid",
+            "module": "packages/components/src/page-grid/page-grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/page-grid/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPageGrid",
+          "declaration": {
+            "name": "LmPageGrid",
+            "module": "./page-grid.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutContainer",
+          "declaration": {
+            "name": "LayoutContainer",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutGap",
+          "declaration": {
+            "name": "LayoutGap",
+            "module": "../layout/shared.js"
           }
         }
       ]
@@ -1767,125 +1894,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/page-grid/page-grid.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Lays out a page in 12 columns on desktop, 8 on tablet and 4 on mobile.\n\nDirect children span the full width by default. Use `data-span` on a child\nto occupy columns; the span is clamped to the current mode.",
-          "name": "LmPageGrid",
-          "cssProperties": [
-            {
-              "description": "Column count override. Defaults to 12/8/4 by mode.",
-              "name": "--lm-page-columns"
-            },
-            {
-              "description": "Space between rows and columns.",
-              "name": "--lm-page-grid-gap"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Page sections.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "gap",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutGap | undefined"
-              },
-              "description": "Space between rows and columns. Defaults to the mode spacing.",
-              "attribute": "gap",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "container",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "attribute": "container",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "gap",
-              "type": {
-                "text": "LayoutGap | undefined"
-              },
-              "description": "Space between rows and columns. Defaults to the mode spacing.",
-              "fieldName": "gap"
-            },
-            {
-              "name": "container",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "fieldName": "container"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-page-grid",
-          "customElement": true,
-          "summary": "Twelve-column page grid driven by the inherited viewport mode."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPageGrid",
-          "declaration": {
-            "name": "LmPageGrid",
-            "module": "packages/components/src/page-grid/page-grid.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/page-grid/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPageGrid",
-          "declaration": {
-            "name": "LmPageGrid",
-            "module": "./page-grid.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutContainer",
-          "declaration": {
-            "name": "LayoutContainer",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutGap",
-          "declaration": {
-            "name": "LayoutGap",
-            "module": "../layout/shared.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/slider/slider.ts",
       "declarations": [
         {
@@ -1941,15 +1949,6 @@
           "members": [
             {
               "kind": "field",
-              "name": "formAssociated",
-              "type": {
-                "text": "boolean"
-              },
-              "static": true,
-              "default": "true"
-            },
-            {
-              "kind": "field",
               "name": "size",
               "privacy": "public",
               "type": {
@@ -1959,29 +1958,6 @@
               "default": "'md'",
               "attribute": "size",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Current value.",
-              "default": "'50'",
-              "attribute": "value"
             },
             {
               "kind": "field",
@@ -2018,39 +1994,6 @@
             },
             {
               "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "helpText",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text below the slider.",
-              "default": "''",
-              "attribute": "help-text"
-            },
-            {
-              "kind": "field",
-              "name": "errorMessage",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when invalid.",
-              "default": "''",
-              "attribute": "error-message"
-            },
-            {
-              "kind": "field",
               "name": "showValue",
               "privacy": "public",
               "type": {
@@ -2059,30 +2002,6 @@
               "description": "Shows the numeric value next to the label.",
               "default": "true",
               "attribute": "show-value",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form submission.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "invalid",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state and message.",
-              "default": "false",
-              "attribute": "invalid",
               "reflects": true
             },
             {
@@ -2098,56 +2017,17 @@
             },
             {
               "kind": "field",
-              "name": "required",
+              "name": "formControlOptions",
               "type": {
-                "text": "boolean"
-              },
-              "description": "Required by the form-controller contract; sliders are not required.",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "defaultValue",
-              "type": {
-                "text": "string"
+                "text": "FormControlControllerOptions"
               },
               "privacy": "private",
-              "default": "'50'"
+              "readonly": true,
+              "default": "{}"
             },
             {
               "kind": "field",
               "name": "initialised",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "formControl",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new FormControlController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "generatedId",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "touched",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "hasHelpSlot",
               "type": {
                 "text": "boolean"
               },
@@ -2162,15 +2042,6 @@
               },
               "privacy": "private",
               "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "suppressInvalidEvent",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
             },
             {
               "kind": "field",
@@ -2209,36 +2080,9 @@
             },
             {
               "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
               "name": "progress",
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "helpId",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "errorId",
-              "type": {
-                "text": "string"
               },
               "privacy": "private",
               "readonly": true
@@ -2272,24 +2116,6 @@
             },
             {
               "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "method",
               "name": "setCustomValidity",
               "return": {
                 "type": {
@@ -2303,50 +2129,11 @@
                     "text": "string"
                   }
                 }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
               }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "formDisabledCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "disabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
             },
             {
               "kind": "field",
@@ -2357,18 +2144,6 @@
             {
               "kind": "field",
               "name": "handleChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleInvalid",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleHelpSlot",
               "privacy": "private",
               "readonly": true
             },
@@ -2427,21 +2202,383 @@
             {
               "kind": "method",
               "name": "syncFormValue",
-              "privacy": "private",
+              "privacy": "protected",
               "return": {
                 "type": {
                   "text": "void"
                 }
+              },
+              "description": "Pushes the current value into the form.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
               }
             },
             {
               "kind": "method",
               "name": "validate",
-              "privacy": "private",
+              "privacy": "protected",
               "return": {
                 "type": {
                   "text": "void"
                 }
+              },
+              "description": "Applies the form validity rules. Override for custom validity mapping.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "Subclasses render their native control here.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "'50'",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "helpText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "attribute": "help-text",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "attribute": "error-message",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "invalid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "attribute": "invalid",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formControl",
+              "type": {
+                "text": "FormControlController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormControlController(this, options)",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "field",
+              "type": {
+                "text": "FormFieldController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "suppressInvalidEvent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Effective disabled state, including a disabled fieldset/form.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isFieldInvalid",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Control-specific invalid state, combined with `invalid` and `touched`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inlineLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Renders the label beside the control instead of above it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markTouched",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Marks the field as touched so validation errors become visible.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
               }
             }
           ],
@@ -2464,24 +2601,6 @@
               "description": "Control size.",
               "default": "'md'",
               "fieldName": "size"
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Current value.",
-              "default": "'50'",
-              "fieldName": "value"
             },
             {
               "name": "min",
@@ -2511,33 +2630,6 @@
               "fieldName": "step"
             },
             {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "help-text",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text below the slider.",
-              "default": "''",
-              "fieldName": "helpText"
-            },
-            {
-              "name": "error-message",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when invalid.",
-              "default": "''",
-              "fieldName": "errorMessage"
-            },
-            {
               "name": "show-value",
               "type": {
                 "text": "boolean"
@@ -2547,24 +2639,6 @@
               "fieldName": "showValue"
             },
             {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form submission.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "invalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state and message.",
-              "default": "false",
-              "fieldName": "invalid"
-            },
-            {
               "name": "aria-label",
               "type": {
                 "text": "string"
@@ -2572,10 +2646,114 @@
               "description": "Accessible name when no visible label is rendered.",
               "default": "''",
               "fieldName": "ariaLabel"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "''",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "help-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "fieldName": "helpText",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "error-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "fieldName": "errorMessage",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "fieldName": "invalid",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
             }
           ],
           "superclass": {
-            "name": "LumbreElement",
+            "name": "LumbreFormControl",
             "package": "@lumbre-ui/core"
           },
           "tagName": "lm-slider",
@@ -3649,8 +3827,20 @@
               "name": "option"
             },
             {
+              "description": "Cloned rich option content.",
+              "name": "option-content"
+            },
+            {
+              "description": "Cloned selected option content.",
+              "name": "value-content"
+            },
+            {
               "description": "The help or error message.",
               "name": "help-text"
+            },
+            {
+              "description": "The anchored popover panel.",
+              "name": "popover"
             },
             {
               "description": "The sheet backdrop.",
@@ -3663,7 +3853,7 @@
           ],
           "slots": [
             {
-              "description": "Native `<option>` elements used as the data source.",
+              "description": "Native `<option>` or rich `lm-option` elements used as the data source.",
               "name": ""
             },
             {
@@ -3676,15 +3866,6 @@
             }
           ],
           "members": [
-            {
-              "kind": "field",
-              "name": "formAssociated",
-              "type": {
-                "text": "boolean"
-              },
-              "static": true,
-              "default": "true"
-            },
             {
               "kind": "field",
               "name": "size",
@@ -3711,62 +3892,6 @@
             },
             {
               "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected value.",
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "helpText",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text shown below the trigger.",
-              "default": "''",
-              "attribute": "help-text"
-            },
-            {
-              "kind": "field",
-              "name": "errorMessage",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the field is invalid.",
-              "default": "''",
-              "attribute": "error-message"
-            },
-            {
-              "kind": "field",
               "name": "placeholder",
               "privacy": "public",
               "type": {
@@ -3775,42 +3900,6 @@
               "description": "Text shown when nothing is selected.",
               "default": "''",
               "attribute": "placeholder"
-            },
-            {
-              "kind": "field",
-              "name": "required",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether a selection is required.",
-              "default": "false",
-              "attribute": "required",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form submission.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "invalid",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state and message.",
-              "default": "false",
-              "attribute": "invalid",
-              "reflects": true
             },
             {
               "kind": "field",
@@ -3837,12 +3926,13 @@
             },
             {
               "kind": "field",
-              "name": "defaultValue",
+              "name": "formControlOptions",
               "type": {
-                "text": "string"
+                "text": "FormControlControllerOptions"
               },
               "privacy": "private",
-              "default": "''"
+              "readonly": true,
+              "default": "{}"
             },
             {
               "kind": "field",
@@ -3855,13 +3945,6 @@
             },
             {
               "kind": "field",
-              "name": "formControl",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new FormControlController(this)"
-            },
-            {
-              "kind": "field",
               "name": "viewport",
               "privacy": "private",
               "readonly": true,
@@ -3869,27 +3952,10 @@
             },
             {
               "kind": "field",
-              "name": "generatedId",
+              "name": "collection",
               "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "touched",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "hasHelpSlot",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
+              "readonly": true,
+              "default": "new ItemCollectionController(this)"
             },
             {
               "kind": "field",
@@ -3899,15 +3965,6 @@
               },
               "privacy": "private",
               "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "suppressInvalidEvent",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
             },
             {
               "kind": "field",
@@ -3955,6 +4012,33 @@
             },
             {
               "kind": "field",
+              "name": "seenCollectionVersion",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "optionContentSignature",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "valueContentSignature",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
               "name": "form",
               "type": {
                 "text": "HTMLFormElement | null"
@@ -3991,45 +4075,9 @@
             },
             {
               "kind": "field",
-              "name": "labelId",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
               "name": "listboxId",
               "type": {
                 "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "helpId",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "errorId",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
               },
               "privacy": "private",
               "readonly": true
@@ -4099,24 +4147,6 @@
             },
             {
               "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "method",
               "name": "setCustomValidity",
               "return": {
                 "type": {
@@ -4130,7 +4160,11 @@
                     "text": "string"
                   }
                 }
-              ]
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
             },
             {
               "kind": "method",
@@ -4139,6 +4173,10 @@
                 "type": {
                   "text": "void"
                 }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
               }
             },
             {
@@ -4156,7 +4194,11 @@
                     "text": "string | File | FormData | null"
                   }
                 }
-              ]
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
             },
             {
               "kind": "method",
@@ -4173,7 +4215,11 @@
                     "text": "boolean"
                   }
                 }
-              ]
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
             },
             {
               "kind": "field",
@@ -4220,18 +4266,6 @@
             {
               "kind": "field",
               "name": "handleBackdropKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleInvalid",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleHelpSlot",
               "privacy": "private",
               "readonly": true
             },
@@ -4407,21 +4441,31 @@
             {
               "kind": "method",
               "name": "syncFormValue",
-              "privacy": "private",
+              "privacy": "protected",
               "return": {
                 "type": {
                   "text": "void"
                 }
+              },
+              "description": "Pushes the current value into the form.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
               }
             },
             {
               "kind": "method",
               "name": "validate",
-              "privacy": "private",
+              "privacy": "protected",
               "return": {
                 "type": {
                   "text": "void"
                 }
+              },
+              "description": "Applies the form validity rules. Override for custom validity mapping.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
               }
             },
             {
@@ -4446,6 +4490,313 @@
               "kind": "method",
               "name": "renderListbox",
               "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncOptionContent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "Subclasses render their native control here.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "''",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "helpText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "attribute": "help-text",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "attribute": "error-message",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "invalid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "attribute": "invalid",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formControl",
+              "type": {
+                "text": "FormControlController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormControlController(this, options)",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "field",
+              "type": {
+                "text": "FormFieldController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "suppressInvalidEvent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Effective disabled state, including a disabled fieldset/form.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isFieldInvalid",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Control-specific invalid state, combined with `invalid` and `touched`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inlineLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Renders the label beside the control instead of above it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markTouched",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Marks the field as touched so validation errors become visible.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
             }
           ],
           "events": [
@@ -4482,51 +4833,6 @@
               "fieldName": "presentation"
             },
             {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected value.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "help-text",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text shown below the trigger.",
-              "default": "''",
-              "fieldName": "helpText"
-            },
-            {
-              "name": "error-message",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the field is invalid.",
-              "default": "''",
-              "fieldName": "errorMessage"
-            },
-            {
               "name": "placeholder",
               "type": {
                 "text": "string"
@@ -4534,33 +4840,6 @@
               "description": "Text shown when nothing is selected.",
               "default": "''",
               "fieldName": "placeholder"
-            },
-            {
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether a selection is required.",
-              "default": "false",
-              "fieldName": "required"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form submission.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "invalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state and message.",
-              "default": "false",
-              "fieldName": "invalid"
             },
             {
               "name": "open",
@@ -4579,10 +4858,114 @@
               "description": "Accessible name when no visible label is rendered.",
               "default": "''",
               "fieldName": "ariaLabel"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "''",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "help-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "fieldName": "helpText",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "error-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "fieldName": "errorMessage",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "fieldName": "invalid",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
             }
           ],
           "superclass": {
-            "name": "LumbreElement",
+            "name": "LumbreFormControl",
             "package": "@lumbre-ui/core"
           },
           "tagName": "lm-select",
@@ -6633,6 +7016,96 @@
           "declaration": {
             "name": "ButtonVariant",
             "module": "./button.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/option/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "./option.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/option/option.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A rich option for `lm-select` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout.",
+          "name": "LmOption",
+          "cssProperties": [
+            {
+              "description": "Space between media and content.",
+              "name": "--lm-option-gap"
+            },
+            {
+              "description": "Primary text color.",
+              "name": "--lm-option-label-color"
+            },
+            {
+              "description": "Secondary text color.",
+              "name": "--lm-option-description-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The item row.",
+              "name": "base"
+            },
+            {
+              "description": "The media wrapper.",
+              "name": "media"
+            },
+            {
+              "description": "The label and description wrapper.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Arbitrary option content.",
+              "name": ""
+            },
+            {
+              "description": "Optional visual content such as an avatar or icon.",
+              "name": "media"
+            },
+            {
+              "description": "Primary text.",
+              "name": "label"
+            },
+            {
+              "description": "Secondary text.",
+              "name": "description"
+            }
+          ],
+          "members": [],
+          "superclass": {
+            "name": "LumbreItemElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-option",
+          "customElement": true,
+          "summary": "Rich selectable option with arbitrary content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "packages/components/src/option/option.ts"
           }
         }
       ]

@@ -190,6 +190,40 @@ Custom validity set with `setCustomValidity()` is reapplied by the base
 `validate()`; subclasses that override `validate()` should call
 `super.validate()` or reapply their own validity.
 
+## LumbreItemElement
+
+Base class for rich option-like elements. It provides the shared `value`,
+`label`, `disabled` contract, a normalized `text` getter and the content slots:
+
+```ts
+import { html } from 'lit';
+import { LumbreItemElement } from '@lumbre-ui/core';
+
+class MyItem extends LumbreItemElement {
+  protected render() {
+    return html`<slot></slot>`;
+  }
+}
+```
+
+The parent component owns the ARIA role and selection state. `lm-option` is the
+first public item built on this base; menus will reuse it.
+
+## ItemCollectionController
+
+Discovers and normalizes direct item children for listbox, menu and combobox
+components. It is semantic-neutral: consumers apply roles and selection.
+
+```ts
+private items = new ItemCollectionController(this);
+```
+
+- `items`: normalized `{ element, value, label, disabled, selected }`.
+- `enabledItems`, `findByValue`, `indexOf`.
+- `firstEnabled`, `lastEnabled`, `nextEnabled(value, direction)`.
+- `version`: increments on light DOM mutations so consumers can invalidate caches.
+- Observes child and attribute changes and requests an update.
+
 ## OverlayController
 
 Minimal open/close state with optional focus restoration.

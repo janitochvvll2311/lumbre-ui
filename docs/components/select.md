@@ -2,7 +2,7 @@
 
 Status: **experimental**.
 
-`<lm-select>` is a form-associated select with a custom listbox, keyboard navigation and adaptive presentation. Options are authored as native `<option>` elements and rendered in a listbox that appears as an anchored popover or a bottom sheet.
+`<lm-select>` is a form-associated select with a custom listbox, keyboard navigation and adaptive presentation. Options can be native `<option>` elements or rich `lm-option` elements; both render in a listbox that appears as an anchored popover or a bottom sheet.
 
 ## Installation
 
@@ -55,6 +55,20 @@ Force a presentation:
 <lm-select label="Plan" presentation="sheet">...</lm-select>
 ```
 
+Rich options with media and two lines:
+
+```html
+<lm-select label="Contact" name="contact">
+  <lm-option value="ada" label="Ada Lovelace">
+    <img slot="media" src="/ada.jpg" alt="" />
+    <span slot="label">Ada Lovelace</span>
+    <span slot="description">ada@example.com</span>
+  </lm-option>
+</lm-select>
+```
+
+See [Option](./option.md) for the rich option API.
+
 ## API
 
 ### Attributes and properties
@@ -87,40 +101,45 @@ If no `value` is set and there is no placeholder, the first enabled option is se
 
 ### Methods
 
-| Method                       | Description                           |
-| ---------------------------- | ------------------------------------- |
-| `focus(options?)`            | Focuses the trigger                   |
-| `blur()`                     | Blurs the trigger                     |
-| `click()`                    | Activates the trigger                 |
-| `checkValidity()`            | Validates without revealing the error |
-| `reportValidity()`           | Validates and reveals the message     |
-| `setCustomValidity(message)` | Sets a custom error; empty clears it  |
-| `form`                       | Associated form, or `null`            |
-| `validationMessage`          | Current validation message            |
-| `resolvedPresentation`       | Effective `popover` or `sheet`        |
+| Method                       | Description                                                  |
+| ---------------------------- | ------------------------------------------------------------ |
+| `focus(options?)`            | Focuses the trigger                                          |
+| `blur()`                     | Blurs the trigger                                            |
+| `click()`                    | Activates the trigger                                        |
+| `checkValidity()`            | Validates without revealing the error                        |
+| `reportValidity()`           | Validates and reveals the message                            |
+| `setCustomValidity(message)` | Sets a custom error; empty clears it                         |
+| `markTouched()`              | Reveals validation errors after interaction                  |
+| `isDisabled`                 | Effective disabled state, including a disabled fieldset/form |
+| `form`                       | Associated form, or `null`                                   |
+| `validationMessage`          | Current validation message                                   |
+| `resolvedPresentation`       | Effective `popover` or `sheet`                               |
 
 ### Slots
 
-| Slot        | Description                                        |
-| ----------- | -------------------------------------------------- |
-| default     | Native `<option>` elements used as the data source |
-| `label`     | Label content; wins over `label`                   |
-| `help-text` | Help content; wins over `help-text`                |
+| Slot        | Description                                    |
+| ----------- | ---------------------------------------------- |
+| default     | Native `<option>` or rich `lm-option` elements |
+| `label`     | Label content; wins over `label`               |
+| `help-text` | Help content; wins over `help-text`            |
 
 ### Parts
 
-| Part        | Description                     |
-| ----------- | ------------------------------- |
-| `field`     | Label, trigger and help wrapper |
-| `label`     | Visible label                   |
-| `required`  | Required indicator              |
-| `trigger`   | Trigger button                  |
-| `value`     | Selected label or placeholder   |
-| `listbox`   | Option list                     |
-| `option`    | An option                       |
-| `help-text` | Help or error message           |
-| `backdrop`  | Sheet backdrop                  |
-| `sheet`     | Sheet panel                     |
+| Part             | Description                     |
+| ---------------- | ------------------------------- |
+| `field`          | Label, trigger and help wrapper |
+| `label`          | Visible label                   |
+| `required`       | Required indicator              |
+| `trigger`        | Trigger button                  |
+| `value`          | Selected label or placeholder   |
+| `listbox`        | Option list                     |
+| `option`         | An option                       |
+| `option-content` | Cloned rich option content      |
+| `value-content`  | Cloned selected option content  |
+| `help-text`      | Help or error message           |
+| `popover`        | Anchored popover panel          |
+| `backdrop`       | Sheet backdrop                  |
+| `sheet`          | Sheet panel                     |
 
 ### CSS custom properties
 

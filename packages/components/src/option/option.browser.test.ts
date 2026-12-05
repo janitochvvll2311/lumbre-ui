@@ -1,0 +1,87 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import axe from 'axe-core';
+import '@lumbre-ui/tokens/tokens.css';
+import './option.js';
+import type { LmOption } from './option.js';
+
+function createOption(): LmOption {
+  const main = document.createElement('main');
+  const option = document.createElement('lm-option') as LmOption;
+  option.innerHTML = `
+    <img slot="media" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" />
+    <span slot="label">Ada Lovelace</span>
+    <span slot="description">ada@example.com</span>
+  `;
+  main.append(option);
+  document.body.append(main);
+  return option;
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+describe('lm-option in the browser', () => {
+  it('lays out media and two lines of content', async () => {
+    const option = createOption();
+    await option.updateComplete;
+
+    const base = option.shadowRoot?.querySelector('.base') as HTMLElement;
+    const content = option.shadowRoot?.querySelector('.content') as HTMLElement;
+    const media = option.shadowRoot?.querySelector('.media') as HTMLElement;
+    expect(getComputedStyle(base).display).toBe('flex');
+    expect(getComputedStyle(content).flexDirection).toBe('column');
+    expect(getComputedStyle(media).display).toBe('flex');
+    expect(option.text).toBe('Ada Lovelace ada@example.com');
+  });
+
+  it('has no axe violations', async () => {
+    const option = createOption();
+    await option.updateComplete;
+
+    const results = await axe.run(document.body);
+    expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+  });
+
+  it('exposes the documented parts', async () => {
+    const option = createOption();
+    await option.updateComplete;
+
+    expect(option.shadowRoot?.querySelector('[part="base"]')).not.toBeNull();
+    expect(option.shadowRoot?.querySelector('[part="media"]')).not.toBeNull();
+    expect(option.shadowRoot?.querySelector('[part="content"]')).not.toBeNull();
+  });
+
+  it('collapses the media wrapper when there is no media and falls back to label', async () => {
+    const option = document.createElement('lm-option') as LmOption;
+    option.value = 'free';
+    option.label = 'Free';
+    document.body.append(option);
+    await option.updateComplete;
+
+    const media = option.shadowRoot?.querySelector('.media') as HTMLElement;
+    const labelSlot = option.shadowRoot?.querySelector('slot[name="label"]');
+    expect(getComputedStyle(media).display).toBe('none');
+    expect(labelSlot?.textContent).toBe('Free');
+  });
+
+  it('restores media when content is added after the first render', async () => {
+    const option = document.createElement('lm-option') as LmOption;
+    option.value = 'ada';
+    option.label = 'Ada Lovelace';
+    document.body.append(option);
+    await option.updateComplete;
+
+    const media = option.shadowRoot?.querySelector('.media') as HTMLElement;
+    expect(getComputedStyle(media).display).toBe('none');
+
+    const image = document.createElement('span');
+    image.slot = 'media';
+    image.textContent = 'A';
+    option.append(image);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await option.updateComplete;
+
+    expect(getComputedStyle(media).display).toBe('flex');
+  });
+});

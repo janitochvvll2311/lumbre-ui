@@ -7,6 +7,7 @@ import '@lumbre-ui/components/cluster';
 import '@lumbre-ui/components/grid';
 import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
+import '@lumbre-ui/components/option';
 import '@lumbre-ui/components/page-grid';
 import '@lumbre-ui/components/radio-group';
 import '@lumbre-ui/components/select';
@@ -225,6 +226,18 @@ app.innerHTML = `
         >
           <option value="free">Free</option>
           <option value="pro">Pro</option>
+        </lm-select>
+        <lm-select label="Contact" name="contact">
+          <lm-option value="ada" label="Ada Lovelace">
+            <span slot="media" class="avatar">A</span>
+            <span slot="label">Ada Lovelace</span>
+            <span slot="description">ada@example.com</span>
+          </lm-option>
+          <lm-option value="alan" label="Alan Turing">
+            <span slot="media" class="avatar">B</span>
+            <span slot="label">Alan Turing</span>
+            <span slot="description">alan@example.com</span>
+          </lm-option>
         </lm-select>
       </div>
     </section>

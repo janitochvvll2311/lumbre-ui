@@ -105,6 +105,17 @@ export const selectStyles = css`
     white-space: nowrap;
   }
 
+  .value-content {
+    display: inline-flex;
+    min-inline-size: 0;
+  }
+
+  .option-content {
+    display: flex;
+    flex: 1;
+    min-inline-size: 0;
+  }
+
   .placeholder {
     color: var(--lm-color-text-muted, #5b6472);
   }

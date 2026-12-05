@@ -4,19 +4,19 @@ Status: **normative**. Every `@lumbre-ui/*` component follows this contract. If 
 
 ## 1. Public API contract
 
-| Surface | Public | Notes |
-|---|---|---|
-| Attributes | Yes | Documented in the Custom Elements Manifest |
-| Properties | Yes | camelCase, typed |
-| Events | Yes | `lm-*`, documented `detail` |
-| Slots | Yes | Named slots are stable |
-| `::part()` names | Yes | Stable across presentations |
-| CSS custom properties | Yes | Documented component tokens |
-| Custom states | Yes | `:state(name)` when documented |
-| Exported TypeScript types | Yes | Only from a package entry point |
-| Shadow DOM structure | No | Private |
-| Internal classes and `data-lm-*` attributes | No | Private |
-| Controllers and utilities | No | Private unless exported from an entry point |
+| Surface                                     | Public | Notes                                       |
+| ------------------------------------------- | ------ | ------------------------------------------- |
+| Attributes                                  | Yes    | Documented in the Custom Elements Manifest  |
+| Properties                                  | Yes    | camelCase, typed                            |
+| Events                                      | Yes    | `lm-*`, documented `detail`                 |
+| Slots                                       | Yes    | Named slots are stable                      |
+| `::part()` names                            | Yes    | Stable across presentations                 |
+| CSS custom properties                       | Yes    | Documented component tokens                 |
+| Custom states                               | Yes    | `:state(name)` when documented              |
+| Exported TypeScript types                   | Yes    | Only from a package entry point             |
+| Shadow DOM structure                        | No     | Private                                     |
+| Internal classes and `data-lm-*` attributes | No     | Private                                     |
+| Controllers and utilities                   | No     | Private unless exported from an entry point |
 
 **Rule:** if it is not documented, it is not public, even if it works.
 
@@ -34,11 +34,11 @@ Status: **normative**. Every `@lumbre-ui/*` component follows this contract. If 
 
 Components use three shared axes:
 
-| Axis | Values | Purpose |
-|---|---|---|
-| `variant` | `solid`, `outline`, `ghost`, `plain` | Visual structure |
-| `tone` | `neutral`, `primary`, `success`, `warning`, `danger` | Semantic intent |
-| `size` | `sm`, `md`, `lg` | Density |
+| Axis      | Values                                               | Purpose          |
+| --------- | ---------------------------------------------------- | ---------------- |
+| `variant` | `solid`, `outline`, `ghost`, `plain`                 | Visual structure |
+| `tone`    | `neutral`, `primary`, `success`, `warning`, `danger` | Semantic intent  |
+| `size`    | `sm`, `md`, `lg`                                     | Density          |
 
 - No `appearance` axis: it overlaps with `variant`.
 - A component may document a narrower set of values, but must not invent a fourth global axis.
@@ -149,5 +149,5 @@ A component is done when:
 - [ ] Responsive behavior is tested in the three viewport modes and a narrow container.
 - [ ] Overlay components are tested in both presentations.
 - [ ] Docs, examples and a playground story exist.
-- [ ] Size budget and changeset are present.
+- [ ] Size budget is present; a changeset is present once release history starts (`1.0.0`).
 - [ ] The console is clean.

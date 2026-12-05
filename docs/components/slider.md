@@ -74,13 +74,15 @@ import '@lumbre-ui/components/slider';
 
 ### Methods
 
-| Method                       | Description                           |
-| ---------------------------- | ------------------------------------- |
-| `focus(options?)`            | Focuses the native range              |
-| `blur()`                     | Blurs the native range                |
-| `checkValidity()`            | Validates without revealing the error |
-| `reportValidity()`           | Validates and reveals the message     |
-| `setCustomValidity(message)` | Sets a custom error; empty clears it  |
+| Method                       | Description                                                  |
+| ---------------------------- | ------------------------------------------------------------ |
+| `focus(options?)`            | Focuses the native range                                     |
+| `blur()`                     | Blurs the native range                                       |
+| `checkValidity()`            | Validates without revealing the error                        |
+| `reportValidity()`           | Validates and reveals the message                            |
+| `setCustomValidity(message)` | Sets a custom error; empty clears it                         |
+| `markTouched()`              | Reveals validation errors after interaction                  |
+| `isDisabled`                 | Effective disabled state, including a disabled fieldset/form |
 
 ### Slots
 

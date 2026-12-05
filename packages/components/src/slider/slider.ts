@@ -1,5 +1,10 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { createId, defineElement, FormControlController, LumbreElement } from '@lumbre-ui/core';
+import {
+  defineElement,
+  formFieldStyles,
+  LumbreFormControl,
+  type FormControlControllerOptions,
+} from '@lumbre-ui/core';
 import { sliderStyles } from './slider.styles.js';
 
 export type SliderSize = 'sm' | 'md' | 'lg';
@@ -27,82 +32,48 @@ export type SliderSize = 'sm' | 'md' | 'lg';
  * @fires lm-input - Emitted on every value change. `detail` contains `value` and `valueAsNumber`.
  * @fires lm-change - Emitted when the user commits a value. `detail` contains `value` and `valueAsNumber`.
  */
-export class LmSlider extends LumbreElement {
-  static formAssociated = true;
-
-  static styles = sliderStyles;
+export class LmSlider extends LumbreFormControl {
+  static styles = [formFieldStyles, sliderStyles];
 
   static properties = {
+    ...LumbreFormControl.properties,
     size: { type: String, reflect: true },
-    name: { type: String, reflect: true },
-    value: { type: String },
     min: { type: String },
     max: { type: String },
     step: { type: String },
-    label: { type: String },
-    helpText: { attribute: 'help-text', type: String },
-    errorMessage: { attribute: 'error-message', type: String },
     showValue: { attribute: 'show-value', type: Boolean, reflect: true },
-    disabled: { type: Boolean, reflect: true },
-    invalid: { type: Boolean, reflect: true },
     ariaLabel: { attribute: 'aria-label', type: String },
   };
 
   /** Control size. */
   declare size: SliderSize;
-  /** Form field name. */
-  declare name: string;
-  /** Current value. */
-  declare value: string;
   /** Minimum value. */
   declare min: string;
   /** Maximum value. */
   declare max: string;
   /** Step increment. */
   declare step: string;
-  /** Visible label. */
-  declare label: string;
-  /** Help text below the slider. */
-  declare helpText: string;
-  /** Error message shown when invalid. */
-  declare errorMessage: string;
   /** Shows the numeric value next to the label. */
   declare showValue: boolean;
-  /** Disables interaction and form submission. */
-  declare disabled: boolean;
-  /** Forces the invalid state and message. */
-  declare invalid: boolean;
   /** Accessible name when no visible label is rendered. */
   declare ariaLabel: string;
-  /** Required by the form-controller contract; sliders are not required. */
-  declare required: boolean;
 
-  private defaultValue = '50';
+  private readonly formControlOptions: FormControlControllerOptions;
   private initialised = false;
-  private readonly formControl = new FormControlController(this);
-  private readonly generatedId = createId('lm-slider');
-  private touched = false;
-  private hasHelpSlot = false;
   private lastValidationMessage = '';
-  private suppressInvalidEvent = false;
 
   constructor() {
-    super();
+    const options: FormControlControllerOptions = {};
+    super(options);
+
+    this.formControlOptions = options;
     this.size = 'md';
-    this.name = '';
     this.value = '50';
     this.min = '0';
     this.max = '100';
     this.step = '1';
-    this.label = '';
-    this.helpText = '';
-    this.errorMessage = '';
     this.showValue = true;
-    this.disabled = false;
-    this.invalid = false;
     this.ariaLabel = '';
-    this.required = false;
-    this.addEventListener('invalid', this.handleInvalid);
   }
 
   override connectedCallback(): void {
@@ -111,7 +82,7 @@ export class LmSlider extends LumbreElement {
     if (!this.initialised) {
       this.initialised = true;
       this.normalizeValue();
-      this.defaultValue = this.value;
+      this.formControlOptions.defaultValue = this.value;
     }
 
     this.syncFormValue();
@@ -140,10 +111,6 @@ export class LmSlider extends LumbreElement {
     return this.renderRoot.querySelector('input');
   }
 
-  private get isDisabled(): boolean {
-    return this.formControl.disabled;
-  }
-
   private get progress(): number {
     const min = this.numeric(this.min, 0);
     const max = this.numeric(this.max, 100);
@@ -154,38 +121,12 @@ export class LmSlider extends LumbreElement {
     return Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100));
   }
 
-  private get helpId(): string {
-    return `${this.generatedId}-help`;
-  }
-
-  private get errorId(): string {
-    return `${this.generatedId}-error`;
-  }
-
   override focus(options?: FocusOptions): void {
     this.slider?.focus(options);
   }
 
   override blur(): void {
     this.slider?.blur();
-  }
-
-  checkValidity(): boolean {
-    this.suppressInvalidEvent = true;
-
-    try {
-      this.validate();
-      return this.formControl.checkValidity();
-    } finally {
-      this.suppressInvalidEvent = false;
-    }
-  }
-
-  reportValidity(): boolean {
-    this.touched = true;
-    this.validate();
-    this.requestUpdate();
-    return this.formControl.reportValidity();
   }
 
   setCustomValidity(message: string): void {
@@ -195,29 +136,8 @@ export class LmSlider extends LumbreElement {
     this.requestUpdate();
   }
 
-  formResetCallback(): void {
-    this.value = this.defaultValue;
-    this.touched = false;
-    this.syncFormValue();
-    this.validate();
-    this.requestUpdate();
-  }
-
-  formStateRestoreCallback(state: string | File | FormData | null): void {
-    this.value = typeof state === 'string' ? state : this.min;
-    this.touched = false;
-    this.syncFormValue();
-    this.validate();
-    this.requestUpdate();
-  }
-
-  formDisabledCallback(disabled: boolean): void {
-    this.formControl.formDisabledCallback(disabled);
-  }
-
   protected override firstUpdated(): void {
-    this.syncFormValue();
-    this.validate();
+    super.firstUpdated();
   }
 
   protected override willUpdate(changed: PropertyValues<this>): void {
@@ -227,27 +147,15 @@ export class LmSlider extends LumbreElement {
   }
 
   protected override updated(changed: PropertyValues<this>): void {
-    if (
-      changed.has('value') ||
-      changed.has('name') ||
-      changed.has('disabled') ||
-      changed.has('min') ||
-      changed.has('max') ||
-      changed.has('step')
-    ) {
+    const previousMessage = this.lastValidationMessage;
+    super.updated(changed);
+
+    if (changed.has('min') || changed.has('max') || changed.has('step')) {
       this.syncFormValue();
     }
 
-    const needsValidation = ['value', 'invalid', 'errorMessage'].some((property) =>
-      changed.has(property as keyof LmSlider),
-    );
-
-    if (needsValidation) {
-      const previousMessage = this.lastValidationMessage;
-      this.validate();
-      if (previousMessage !== this.lastValidationMessage && (this.touched || this.invalid)) {
-        this.requestUpdate();
-      }
+    if (previousMessage !== this.lastValidationMessage && (this.field.touched || this.invalid)) {
+      this.requestUpdate();
     }
   }
 
@@ -260,31 +168,10 @@ export class LmSlider extends LumbreElement {
 
   private readonly handleChange = (event: Event): void => {
     this.value = (event.target as HTMLInputElement).value;
-    this.touched = true;
+    this.markTouched();
     this.syncFormValue();
     this.validate();
     this.emit('lm-change', { value: this.value, valueAsNumber: this.valueAsNumber });
-    this.requestUpdate();
-  };
-
-  private readonly handleInvalid = (): void => {
-    if (this.suppressInvalidEvent) return;
-
-    this.touched = true;
-    this.validate();
-    this.requestUpdate();
-  };
-
-  private readonly handleHelpSlot = (event: Event): void => {
-    const slot = event.target as HTMLSlotElement;
-    const hasContent = slot
-      .assignedNodes({ flatten: true })
-      .some((node) => (node.textContent ?? '').trim().length > 0);
-
-    if (hasContent !== this.hasHelpSlot) {
-      this.hasHelpSlot = hasContent;
-      this.requestUpdate();
-    }
   };
 
   private normalizeValue(): void {
@@ -322,11 +209,11 @@ export class LmSlider extends LumbreElement {
     return Number.isFinite(parsed) ? parsed : fallback;
   }
 
-  private syncFormValue(): void {
+  override syncFormValue(): void {
     this.formControl.sync();
   }
 
-  private validate(): void {
+  protected override validate(): void {
     const flags: ValidityStateFlags = {};
 
     if (this.invalid) flags.customError = true;
@@ -336,18 +223,20 @@ export class LmSlider extends LumbreElement {
     this.formControl.setValidity(flags, message, this.slider ?? undefined);
   }
 
-  protected render() {
-    const invalid = this.invalid;
-    const errorText = invalid
-      ? this.errorMessage || this.lastValidationMessage || 'Invalid value'
-      : '';
-    const helpVisible = this.helpText.length > 0 || this.hasHelpSlot;
-    const describedBy = errorText ? this.errorId : helpVisible ? this.helpId : '';
+  protected override renderControl() {
+    return nothing;
+  }
+
+  protected override render() {
+    const invalid = this.field.invalid;
+    const errorText = this.field.errorText;
+    const helpVisible = this.field.helpVisible;
+    const describedBy = this.field.describedBy;
 
     return html`
       <div part="field" class="field">
         <div class="header">
-          <label part="label" class="label" for=${this.generatedId}>
+          <label part="label" class="label" for=${this.field.id}>
             <slot name="label">${this.label}</slot>
           </label>
           ${
@@ -360,7 +249,7 @@ export class LmSlider extends LumbreElement {
         <input
           part="slider"
           class="slider ${invalid ? 'invalid' : ''}"
-          id=${this.generatedId}
+          id=${this.field.id}
           type="range"
           name=${this.name}
           min=${this.min || nothing}
@@ -378,15 +267,19 @@ export class LmSlider extends LumbreElement {
 
         ${
           errorText
-            ? html`<div part="help-text" id=${this.errorId} class="help error">${errorText}</div>`
+            ? html`<div part="help-text" id=${this.field.errorId} class="help error">
+                ${errorText}
+              </div>`
             : helpVisible
-              ? html`<div part="help-text" id=${this.helpId} class="help">
-                  <slot name="help-text" @slotchange=${this.handleHelpSlot}>${this.helpText}</slot>
+              ? html`<div part="help-text" id=${this.field.helpId} class="help">
+                  <slot name="help-text" @slotchange=${this.field.handleHelpSlot}>
+                    ${this.helpText}
+                  </slot>
                 </div>`
               : html`<slot
                   name="help-text"
                   style="display: none"
-                  @slotchange=${this.handleHelpSlot}
+                  @slotchange=${this.field.handleHelpSlot}
                 ></slot>`
         }
         <div class="live" role="status">${errorText}</div>

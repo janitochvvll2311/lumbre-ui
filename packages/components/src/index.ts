@@ -4,6 +4,7 @@ export * from './cluster/index.js';
 export * from './grid/index.js';
 export * from './icon/index.js';
 export * from './input/index.js';
+export * from './option/index.js';
 export * from './page-grid/index.js';
 export * from './radio/index.js';
 export * from './radio-group/index.js';
