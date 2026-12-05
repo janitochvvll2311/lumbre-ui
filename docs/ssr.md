@@ -41,7 +41,11 @@ Status: **normative**. Every component must render on the server and hydrate wit
 
 ## 6. Overlays
 
-- The trigger and the selected value render on the server.
+- The trigger and its selected label render on the server when the element has a
+  `value`; the raw value is used because slotted `<option>` labels are not
+  available to the element instance during SSR.
+- Without `value`, the server renders the placeholder; the first option is
+  selected on the client after hydration.
 - `aria-expanded="false"` is present initially.
 - The overlay surface mounts on the client.
 - Options remain in the light DOM; they are not displayed until slotted into the surface.

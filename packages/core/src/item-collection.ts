@@ -101,13 +101,17 @@ export class ItemCollectionController implements ReactiveController {
   }
 
   private normalize(child: Element): ItemCollectionItem | undefined {
-    if (typeof HTMLOptionElement !== 'undefined' && child instanceof HTMLOptionElement) {
+    if (child.localName === 'option') {
+      const option = child as HTMLOptionElement;
+      const value = option.value ?? child.getAttribute('value') ?? '';
+      const label =
+        option.label || child.getAttribute('label') || child.textContent?.trim() || value;
       return {
-        element: child,
-        value: child.value,
-        label: child.label || child.textContent?.trim() || child.value,
-        disabled: child.disabled,
-        selected: child.defaultSelected,
+        element: option,
+        value,
+        label,
+        disabled: option.disabled ?? child.hasAttribute('disabled'),
+        selected: option.defaultSelected ?? child.hasAttribute('selected'),
       };
     }
 

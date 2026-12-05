@@ -63,12 +63,17 @@ describe('SSR smoke test', () => {
 
   it('renders the select trigger and keeps the surface client-only', () => {
     const output = collectResultSync(
-      render(html`<lm-select label="Plan" name="plan"><option value="a">A</option></lm-select>`),
+      render(
+        html`<lm-select label="Plan" name="plan" value="a"
+          ><option value="a">A</option></lm-select
+        >`,
+      ),
     );
 
     expect(output).toContain('role="combobox"');
     expect(output).toContain('aria-expanded="false"');
-    expect(output).toContain('Select an option');
+    expect(output).toContain('value-content');
+    expect(output).not.toContain('Select an option');
     expect(output).not.toContain('role="listbox"');
   });
 

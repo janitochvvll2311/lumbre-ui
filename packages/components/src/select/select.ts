@@ -170,7 +170,7 @@ export class LmSelect extends LumbreFormControl {
   }
 
   private get selectedLabel(): string {
-    return this.selectedOption?.label ?? '';
+    return this.selectedOption?.label ?? this.value ?? '';
   }
 
   override focus(options?: FocusOptions): void {
