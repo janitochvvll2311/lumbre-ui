@@ -38,6 +38,7 @@ type SelectOption = ItemCollectionItem;
  * @part option-content - Cloned rich option content.
  * @part value-content - Cloned selected option content.
  * @part help-text - The help or error message.
+ * @part surface - The floating surface.
  * @part popover - The anchored popover panel.
  * @part backdrop - The sheet backdrop.
  * @part sheet - The sheet panel.
@@ -94,6 +95,14 @@ export class LmSelect extends LumbreFormControl {
     onClose: () => {
       if (this.open) this.open = false;
       this.emit('lm-close', { presentation: this.resolvedPresentation });
+    },
+    onPresentationChange: (presentation) => {
+      if (!this.open) return;
+      if (presentation === 'sheet') {
+        void this.updateComplete.then(() => this.focusListbox());
+      } else {
+        this.focus();
+      }
     },
   });
   private lastValidationMessage = '';

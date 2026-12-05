@@ -18,6 +18,12 @@ export const selectStyles = css`
     --lm-select-fg: var(--lm-color-text, #16181d);
     --lm-select-border: var(--lm-color-border-strong, #c9cfda);
     --lm-select-border-hover: var(--lm-color-text-muted, #5b6472);
+
+    --lm-floating-z: 30;
+    --lm-floating-surface-bg: var(--lm-select-bg);
+    --lm-floating-surface-radius: var(--lm-select-radius);
+    --lm-floating-max-block: 16rem;
+    --lm-floating-sheet-max-block: 70dvh;
   }
 
   :host([size='sm']) {
@@ -135,10 +141,6 @@ export const selectStyles = css`
   }
 
   .surface {
-    --lm-floating-surface-radius: var(--lm-select-radius);
-    --lm-floating-z: 30;
-    --lm-floating-max-block: 16rem;
-    --lm-floating-sheet-max-block: 70dvh;
     border: 1px solid var(--lm-color-border, #dfe3ea);
   }
 

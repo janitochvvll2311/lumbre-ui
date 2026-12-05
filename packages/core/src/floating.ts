@@ -74,6 +74,8 @@ export interface FloatingControllerOptions {
   onOpen?: () => void;
   onClose?: () => void;
   onReposition?: (position: FloatingPosition) => void;
+  /** Called when the resolved presentation changes. */
+  onPresentationChange?: (presentation: Presentation) => void;
 }
 
 const PLACEMENTS: readonly FloatingPlacement[] = [
@@ -282,8 +284,12 @@ export class FloatingController implements ReactiveController {
         viewport: options.viewport,
         container: options.container,
         sheetMinWidth: options.sheetMinWidth,
-        onPresentationChange: () => {
-          if (this.isOpen) this.reposition();
+        onPresentationChange: (presentation) => {
+          this.lastPresentation = presentation;
+          if (!this.isOpen) return;
+          this.syncScrollLock();
+          this.reposition();
+          this.options.onPresentationChange?.(presentation);
         },
       });
 
@@ -502,7 +508,10 @@ export class FloatingController implements ReactiveController {
 
   hostUpdated(): void {
     if (!this.isOpen || this.presentation.current === this.lastPresentation) return;
+    this.lastPresentation = this.presentation.current;
+    this.syncScrollLock();
     this.reposition();
+    this.options.onPresentationChange?.(this.presentation.current);
   }
 
   private get shouldLockScroll(): boolean {
