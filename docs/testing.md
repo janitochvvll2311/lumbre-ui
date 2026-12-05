@@ -38,6 +38,7 @@ tests.
 - Unit tests cover controllers, geometry and pure helpers; browser tests cover
   layout, focus, keyboard, axe and adaptive presentation.
 - Reset `document.body`, the color theme and the forced viewport after each test.
+  `resetViewport()` clears both `data-viewport` and `data-viewport-mode`.
 - Prefer the documented `data-viewport` contract over resizing the window.
 - Cover the three viewport modes when a component changes layout or
   presentation; use a narrow container when testing container queries.

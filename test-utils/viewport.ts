@@ -9,7 +9,11 @@ export function setViewport(mode: TestViewport | null): void {
   else delete document.documentElement.dataset.viewport;
 }
 
-/** Clears the forced viewport mode. */
+/**
+ * Clears the forced viewport mode and the effective `data-viewport`, so a test
+ * cannot inherit either half of the documented contract.
+ */
 export function resetViewport(): void {
-  setViewport(null);
+  delete document.documentElement.dataset.viewport;
+  delete document.documentElement.dataset.viewportMode;
 }
