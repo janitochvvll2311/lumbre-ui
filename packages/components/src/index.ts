@@ -1,6 +1,7 @@
 export * from './button/index.js';
 export * from './checkbox/index.js';
 export * from './cluster/index.js';
+export * from './dropdown/index.js';
 export * from './grid/index.js';
 export * from './icon/index.js';
 export * from './input/index.js';

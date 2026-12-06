@@ -560,6 +560,132 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-dropdown",
+    "name": "LmDropdown",
+    "summary": "Anchored single-select dropdown with rich options.",
+    "description": "An anchored dropdown of selectable rich options.\n\nThe trigger is supplied through the `trigger` slot. Direct children without\na slot are the options (native `<option>` or `lm-option`).",
+    "attributes": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when the trigger text is not enough."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables opening and selecting."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Selected option value."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when the trigger text is not enough."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables opening and selecting."
+      },
+      {
+        "name": "resolvedPresentation",
+        "type": "'popover' | 'sheet'",
+        "default": "",
+        "description": "Effective presentation for the current viewport."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Selected option value."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the value changes. `detail.value` contains the value."
+      },
+      {
+        "name": "lm-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the dropdown closes. `detail.presentation` is the effective presentation."
+      },
+      {
+        "name": "lm-open",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the dropdown opens. `detail.presentation` is the effective presentation."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "The options, using `lm-option` or native `<option>`."
+      },
+      {
+        "name": "trigger",
+        "type": "",
+        "default": "",
+        "description": "The element that opens the dropdown."
+      }
+    ],
+    "parts": [
+      {
+        "name": "listbox",
+        "type": "",
+        "default": "",
+        "description": "The option list."
+      },
+      {
+        "name": "sheet",
+        "type": "",
+        "default": "",
+        "description": "The sheet panel when the effective presentation is sheet."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "The floating surface."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-dropdown-max-block",
+        "type": "",
+        "default": "",
+        "description": "Maximum panel height."
+      },
+      {
+        "name": "--lm-dropdown-surface-bg",
+        "type": "",
+        "default": "",
+        "description": "Surface background."
+      },
+      {
+        "name": "--lm-dropdown-z",
+        "type": "",
+        "default": "",
+        "description": "Surface z-index."
+      }
+    ]
+  },
+  {
     "tagName": "lm-grid",
     "name": "LmGrid",
     "summary": "Responsive grid that fits as many columns as the container allows.",
