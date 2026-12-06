@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **Fase 1 completada** y feature «Superficies flotantes» completada. Deuda de Fase 0 en curso: solo queda la protección de `main`. Siguiente: Fase 2 — Overlays.
+> Estado: **Fase 1 completada** y feature «Superficies flotantes» completada. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta que el repositorio sea público. Siguiente: Fase 2 — Overlays.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -371,7 +371,7 @@ Además: `THIRD_PARTY_NOTICES.md` para dependencias reales (Lit, Lucide, `@float
 - Smoke tests de SSR.
 - Presupuesto de tamaño por entry con `size-limit`.
 - Utilidades de test y fixtures compartidos.
-- CI con lint, typecheck, test, build y `bun pm pack`; `main` protegida.
+- CI con lint, typecheck, test, build y `bun pm pack`; protección de `main` aplazada hasta que el repositorio sea público.
 - Changesets, tags y `bun publish`; OIDC/provenance según soporte de Bun.
 
 ### 7.5 Docs y DX
@@ -498,7 +498,7 @@ FloatingController → tooltip/dialog/dropdown/select
 - [x] Vite library mode, entry por componente y `exports` map.
 - [x] ESLint + `eslint-plugin-lit-a11y` + Prettier.
 - [x] CI con lint, typecheck, test, build y `bun pm pack`; `oven-sh/setup-bun`.
-- [ ] Protección de `main` en GitHub.
+- [ ] Protección de `main` en GitHub — aplazada hasta que el repositorio sea público.
 - [x] Changesets configurado.
 - [x] `bun publish --recursive --dry-run` validado con el token de `/tools`.
 
@@ -634,7 +634,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 
 1. Mantener actualizado el estado en `PLAN.md` y `README.md`.
 2. Implementar la API de extensión de formularios (`FormFieldController`, `renderFormField`, `LumbreFormControl`) y refactorizar los controles existentes.
-3. Cerrar la deuda de Fase 0: solo queda la protección de `main`; Firefox/WebKit, SSR, size-limit, test-utils, viewport, docs, Lucide e i18n están entregados.
+3. Cerrar la deuda de Fase 0: cerrada salvo la protección de `main`, aplazada hasta que el repositorio sea público.
 4. Completar `FloatingController` y la feature «Superficies flotantes»; después abrir la Fase 2 (Overlays) por `lm-dialog` y `lm-tooltip`, y luego `lm-dropdown`, `lm-drawer` y `lm-toast`.
 
 ## 15. Decisiones de diseño y proceso
@@ -683,7 +683,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 
 | Decisión           | Detalle                                                                                                                                                                      |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gobernanza         | ADRs, RFC de componente en issue, Conventional Commits en inglés, `main` protegida, CODEOWNERS y etiquetas.                                                                  |
+| Gobernanza         | ADRs, RFC de componente en issue, Conventional Commits en inglés, `main` protegida cuando el repositorio sea público, CODEOWNERS y etiquetas.                                |
 | Ciclo de vida      | `experimental → beta → stable → deprecated`; `stable` solo desde `1.0`; promoción mediante checklist y DoD.                                                                  |
 | Definition of Done | CEM, variantes y estados, teclado/ARIA/axe, tests unitarios, browser y SSR, captura visual, RTL, i18n, docs, historia, presupuesto y cero warnings; changeset desde `1.0.0`. |
 | Umbrales           | Cobertura 90/85 en core y 80/100 en rutas críticas; axe 0; diff visual del 1 %; tamaño medido en Fase 0 con ratchet del 5 %; SSR y consola limpios.                          |
