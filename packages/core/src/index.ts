@@ -27,7 +27,6 @@ export {
   type FormControlHost,
 } from './form-control.js';
 export { LumbreElement } from './lumbre-element.js';
-export { LumbreModalElement, modalStyles, type ModalCloseReason } from './modal-element.js';
 export { LumbreFormControl } from './form-control-element.js';
 export { LumbreItemElement } from './item-element.js';
 export {

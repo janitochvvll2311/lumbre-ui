@@ -1,10 +1,6 @@
 import type { PropertyValues } from 'lit';
-import {
-  defineElement,
-  LumbreModalElement,
-  modalStyles,
-  ViewportController,
-} from '@lumbre-ui/core';
+import { defineElement, ViewportController } from '@lumbre-ui/core';
+import { LumbreModalElement, modalStyles } from '@lumbre-ui/core/modal';
 import { msg } from '@lumbre-ui/core/i18n';
 import { dialogStyles } from './dialog.styles.js';
 

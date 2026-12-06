@@ -1,5 +1,6 @@
 import type { PropertyValues } from 'lit';
-import { defineElement, LumbreModalElement, modalStyles } from '@lumbre-ui/core';
+import { defineElement } from '@lumbre-ui/core';
+import { LumbreModalElement, modalStyles } from '@lumbre-ui/core/modal';
 import { msg } from '@lumbre-ui/core/i18n';
 import { drawerStyles } from './drawer.styles.js';
 

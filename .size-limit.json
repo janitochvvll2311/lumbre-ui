@@ -12,6 +12,12 @@
     "ignore": ["lit", "lit/*", "@lit/localize"]
   },
   {
+    "name": "@lumbre-ui/core/modal",
+    "path": "packages/core/dist/modal.js",
+    "limit": "3 kB",
+    "ignore": ["lit", "lit/*", "@lit/localize"]
+  },
+  {
     "name": "lm-button",
     "path": "packages/components/dist/button/index.js",
     "limit": "2.5 kB",
