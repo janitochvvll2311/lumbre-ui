@@ -23,7 +23,9 @@ const ICONS = [
 
 const require = createRequire(import.meta.url);
 const iconsDirectory = dirname(require.resolve('lucide-static/icons/check.svg'));
-const outputPath = fileURLToPath(new globalThis.URL('../src/icon/icons.generated.ts', import.meta.url));
+const outputPath = fileURLToPath(
+  new globalThis.URL('../src/icon/icons.generated.ts', import.meta.url),
+);
 
 function normalize(svg) {
   return svg
@@ -31,8 +33,10 @@ function normalize(svg) {
     .replace(/\sclass="[^"]*"/, '')
     .replace(/\swidth="24"/, '')
     .replace(/\sheight="24"/, '')
+    .replace(/\sxmlns="[^"]*"/, '')
     .replace(/stroke-width="2"/g, 'stroke-width="1.5"')
     .replace(/>\s+</g, '><')
+    .replace(/\s+\/>/g, '/>')
     .replace(/\s+>/g, '>')
     .replace(/\s+/g, ' ')
     .trim();

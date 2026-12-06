@@ -6,7 +6,8 @@
   "type": "module",
   "files": [
     "dist",
-    "custom-elements.json"
+    "custom-elements.json",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "sideEffects": [
     "./dist/index.js",

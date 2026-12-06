@@ -85,9 +85,23 @@ describe('lm-icon', () => {
   });
 
   it('lists the built-in Lucide names', () => {
-    expect(Object.keys(lucideIcons)).toEqual(
-      expect.arrayContaining(['check', 'search', 'triangle-alert']),
-    );
+    expect(Object.keys(lucideIcons).sort()).toEqual([
+      'check',
+      'chevron-down',
+      'chevron-left',
+      'chevron-right',
+      'chevron-up',
+      'circle-check',
+      'circle-x',
+      'info',
+      'loader',
+      'menu',
+      'minus',
+      'plus',
+      'search',
+      'triangle-alert',
+      'x',
+    ]);
   });
 
   it('resolves the alert-triangle alias to the canonical markup', () => {
