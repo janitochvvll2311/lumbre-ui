@@ -371,7 +371,7 @@ Además: `THIRD_PARTY_NOTICES.md` para dependencias reales (Lit, Lucide, `@float
 - Smoke tests de SSR.
 - Presupuesto de tamaño por entry con `size-limit`.
 - Utilidades de test y fixtures compartidos.
-- CI con lint, typecheck, test, build y `bun pm pack`; `main` protegida.
+- CI con lint, typecheck, test, build y `bun pm pack`; protección de `main` aplazada hasta que el repositorio sea público.
 - Changesets, tags y `bun publish`; OIDC/provenance según soporte de Bun.
 
 ### 7.5 Docs y DX
@@ -683,7 +683,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 
 | Decisión           | Detalle                                                                                                                                                                      |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gobernanza         | ADRs, RFC de componente en issue, Conventional Commits en inglés, `main` protegida, CODEOWNERS y etiquetas.                                                                  |
+| Gobernanza         | ADRs, RFC de componente en issue, Conventional Commits en inglés, `main` protegida cuando el repositorio sea público, CODEOWNERS y etiquetas.                                |
 | Ciclo de vida      | `experimental → beta → stable → deprecated`; `stable` solo desde `1.0`; promoción mediante checklist y DoD.                                                                  |
 | Definition of Done | CEM, variantes y estados, teclado/ARIA/axe, tests unitarios, browser y SSR, captura visual, RTL, i18n, docs, historia, presupuesto y cero warnings; changeset desde `1.0.0`. |
 | Umbrales           | Cobertura 90/85 en core y 80/100 en rutas críticas; axe 0; diff visual del 1 %; tamaño medido en Fase 0 con ratchet del 5 %; SSR y consola limpios.                          |
