@@ -2,7 +2,7 @@
 
 Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 
-**Estado:** Fase 1 completada y feature «Superficies flotantes» completada. Deuda de Fase 0 en curso: sitio de docs, Lucide, catálogos de `@lit/localize` y protección de `main`. Siguiente: Fase 2 — Overlays.
+**Estado:** Fase 1 completada y feature «Superficies flotantes» completada. Deuda de Fase 0 en curso: catálogos de `@lit/localize` y protección de `main`. Siguiente: Fase 2 — Overlays.
 
 - Paquetes previstos: `@lumbre-ui/*`
 - Etiquetas: `<lm-*>`

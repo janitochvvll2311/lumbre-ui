@@ -44,30 +44,41 @@ registerIcon(
 
 ### Attributes and properties
 
-| Attribute | Property | Type | Default | Description |
-|---|---|---|---|---|
-| `name` | `name` | `string` | `""` | Registered icon name |
-| `size` | `size` | `sm \| md \| lg` | `md` | Icon size |
-| `label` | `label` | `string` | `""` | Accessible name; omitted means decorative |
-| `flip` | `flip` | `boolean` | `false` | Mirrors the icon horizontally |
+| Attribute | Property | Type             | Default | Description                               |
+| --------- | -------- | ---------------- | ------- | ----------------------------------------- |
+| `name`    | `name`   | `string`         | `""`    | Registered icon name                      |
+| `size`    | `size`   | `sm \| md \| lg` | `md`    | Icon size                                 |
+| `label`   | `label`  | `string`         | `""`    | Accessible name; omitted means decorative |
+| `flip`    | `flip`   | `boolean`        | `false` | Mirrors the icon horizontally             |
 
 ### Parts
 
-| Part | Description |
-|---|---|
+| Part   | Description                     |
+| ------ | ------------------------------- |
 | `base` | Icon wrapper containing the SVG |
 
 ### CSS custom properties
 
-| Property | Description |
-|---|---|
+| Property         | Description      |
+| ---------------- | ---------------- |
 | `--lm-icon-size` | Width and height |
 
 ## Built-in icons
 
-`check`, `chevron-down`, `x`, `search`, `plus`, `minus`, `info`, `alert-triangle`.
+The package ships a curated **Lucide** subset (ISC) generated into the bundle:
 
-This is a temporary set. Lucide will be integrated behind the same API.
+`check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`,
+`circle-check`, `circle-x`, `info`, `loader`, `menu`, `minus`, `plus`, `search`,
+`triangle-alert`, `x`.
+
+Compatibility alias: `alert-triangle` → `triangle-alert`.
+
+The subset lives in `packages/components/scripts/build-icons.mjs` and is
+regenerated with:
+
+```bash
+bun run build:icons
+```
 
 ## Accessibility
 
