@@ -6,6 +6,7 @@ import {
   type PresentationControllerOptions,
   type PresentationRequest,
 } from './presentation.js';
+import { lockBodyScroll } from './scroll-lock.js';
 
 export type FloatingPlacement =
   | 'top'
@@ -185,27 +186,6 @@ interface Rect {
   bottom: number;
   width: number;
   height: number;
-}
-
-let scrollLocks = 0;
-let previousBodyOverflow = '';
-
-function lockBodyScroll(): () => void {
-  if (typeof document === 'undefined' || !document.body) return () => {};
-
-  if (scrollLocks === 0) {
-    previousBodyOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-  }
-  scrollLocks += 1;
-
-  let released = false;
-  return () => {
-    if (released) return;
-    released = true;
-    scrollLocks = Math.max(0, scrollLocks - 1);
-    if (scrollLocks === 0) document.body.style.overflow = previousBodyOverflow;
-  };
 }
 
 function splitPlacement(placement: FloatingPlacement): {

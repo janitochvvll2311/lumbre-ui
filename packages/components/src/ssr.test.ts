@@ -8,6 +8,8 @@ import { collectResultSync } from '@lit-labs/ssr/lib/render-result.js';
 import './button/button.js';
 import './checkbox/checkbox.js';
 import './cluster/cluster.js';
+import './dialog/dialog.js';
+import './drawer/drawer.js';
 import './dropdown/dropdown.js';
 import './grid/grid.js';
 import './icon/icon.js';
@@ -28,6 +30,14 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-button', html`<lm-button>Save</lm-button>`],
   ['lm-checkbox', html`<lm-checkbox>Accept</lm-checkbox>`],
   ['lm-cluster', html`<lm-cluster><span>A</span></lm-cluster>`],
+  [
+    'lm-dialog',
+    html`<lm-dialog label="Confirm"
+      ><p>Body</p>
+      <button slot="footer">OK</button></lm-dialog
+    >`,
+  ],
+  ['lm-drawer', html`<lm-drawer label="Filters" placement="end"><p>Body</p></lm-drawer>`],
   [
     'lm-dropdown',
     html`<lm-dropdown

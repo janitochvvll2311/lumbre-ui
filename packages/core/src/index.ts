@@ -1,6 +1,7 @@
 export { defineElement } from './define-element.js';
 export { emit, type LumbreEventOptions } from './emit.js';
 export { createId } from './id.js';
+export { lockBodyScroll } from './scroll-lock.js';
 export { prefersContrast, prefersReducedMotion } from './media.js';
 export {
   DEFAULT_SHEET_MIN_WIDTH,

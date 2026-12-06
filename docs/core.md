@@ -300,6 +300,22 @@ The internal `lm-overlay-surface` element is a concrete subclass used by future
 semantic components. It is not published as a package entry or documented as
 public API.
 
+## LumbreModalElement
+
+Base class for native modal surfaces, imported from `@lumbre-ui/core/modal`:
+
+```ts
+import { LumbreModalElement, modalStyles } from '@lumbre-ui/core/modal';
+```
+
+- Uses `<dialog>` with `showModal()`: top layer, inert background and focus trap.
+- `open`, `label` and `dismissible`.
+- `show()` and `hide(reason?)`; reasons: `api`, `escape`, `backdrop`, `close`.
+- Events: `lm-open`, cancelable `lm-before-close` and `lm-close`.
+- Reference-counted body scroll lock and focus restoration to the trigger.
+- Subclasses provide the panel structure; `modalStyles` contains the shared
+  header/body/footer defaults.
+
 ## SafeTriangleController
 
 Keeps a multi-level submenu open while the pointer travels from its trigger to

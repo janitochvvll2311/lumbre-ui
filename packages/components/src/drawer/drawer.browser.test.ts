@@ -1,0 +1,94 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { expectAxeClean } from '@test-utils/axe';
+import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/tokens/base.css';
+import './drawer.js';
+import type { LmDrawer } from './drawer.js';
+
+function createDrawer(): { drawer: LmDrawer; trigger: HTMLButtonElement } {
+  const main = document.createElement('main');
+  const trigger = document.createElement('button');
+  trigger.textContent = 'Open';
+  const drawer = document.createElement('lm-drawer') as LmDrawer;
+  drawer.label = 'Filters';
+  drawer.placement = 'end';
+  drawer.innerHTML = '<p>Body content</p><button slot="footer">Apply</button>';
+  main.append(trigger, drawer);
+  document.body.append(main);
+  return { drawer, trigger };
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+  document.body.style.overflow = '';
+});
+
+describe('lm-drawer in the browser', () => {
+  it('opens from the edge, locks scroll and restores focus on Escape', async () => {
+    const { drawer, trigger } = createDrawer();
+    await drawer.updateComplete;
+
+    trigger.focus();
+    drawer.show();
+    await drawer.updateComplete;
+
+    const native = drawer.shadowRoot?.querySelector('dialog') as HTMLDialogElement;
+    expect(native.open).toBe(true);
+    expect(drawer.dataset.placement).toBe('end');
+    expect(document.body.style.overflow).toBe('hidden');
+
+    await userEvent.keyboard('{Escape}');
+    await drawer.updateComplete;
+
+    expect(drawer.open).toBe(false);
+    expect(native.open).toBe(false);
+    expect(document.activeElement).toBe(trigger);
+    expect(document.body.style.overflow).toBe('');
+  });
+
+  it('honors placement and size attributes', async () => {
+    const { drawer } = createDrawer();
+    drawer.placement = 'bottom';
+    drawer.size = 'lg';
+    await drawer.updateComplete;
+
+    drawer.show();
+    await drawer.updateComplete;
+
+    expect(drawer.hasAttribute('placement')).toBe(true);
+    expect(drawer.getAttribute('placement')).toBe('bottom');
+    expect(drawer.getAttribute('size')).toBe('lg');
+    await userEvent.keyboard('{Escape}');
+  });
+
+  it('has no axe violations while open', async () => {
+    const { drawer } = createDrawer();
+    await drawer.updateComplete;
+
+    drawer.show();
+    await drawer.updateComplete;
+
+    await expectAxeClean();
+  });
+
+  it('scrolls a long body and keeps the footer visible', async () => {
+    const { drawer } = createDrawer();
+    drawer.innerHTML = `${'<p>Long content</p>'.repeat(120)}<button slot="footer">Apply</button>`;
+    await drawer.updateComplete;
+
+    drawer.show();
+    await drawer.updateComplete;
+
+    const native = drawer.shadowRoot?.querySelector('dialog') as HTMLDialogElement;
+    const body = drawer.shadowRoot?.querySelector('[part="body"]') as HTMLElement;
+    const footer = drawer.shadowRoot?.querySelector('[part="footer"]') as HTMLElement;
+    const dialogRect = native.getBoundingClientRect();
+    const footerRect = footer.getBoundingClientRect();
+
+    expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+    expect(body.clientHeight).toBeGreaterThan(0);
+    expect(footerRect.bottom).toBeLessThanOrEqual(dialogRect.bottom + 1);
+    await userEvent.keyboard('{Escape}');
+  });
+});

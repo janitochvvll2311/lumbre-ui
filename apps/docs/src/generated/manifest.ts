@@ -560,6 +560,252 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-dialog",
+    "name": "LmDialog",
+    "summary": "Adaptive modal dialog with focus trap, scroll lock and Escape.",
+    "description": "A modal dialog with a native `<dialog>` surface.\n\n`dialog` is a centered decision surface. `task` grows on desktop and becomes\nfullscreen on mobile or in a container below 40rem. `fullscreen` and `sheet`\nare explicit variants.",
+    "attributes": [
+      {
+        "name": "layout",
+        "type": "DialogLayout",
+        "default": "'dialog'",
+        "description": "Requested layout."
+      }
+    ],
+    "properties": [
+      {
+        "name": "layout",
+        "type": "DialogLayout",
+        "default": "'dialog'",
+        "description": "Requested layout."
+      },
+      {
+        "name": "resolvedLayout",
+        "type": "DialogLayout",
+        "default": "",
+        "description": "Effective layout after the mobile/container fallback."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-before-close",
+        "type": "",
+        "default": "",
+        "description": "Cancelable before closing. `detail.reason` is the source."
+      },
+      {
+        "name": "lm-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the dialog closes. `detail.reason` is the source."
+      },
+      {
+        "name": "lm-open",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the dialog opens. `detail.layout` is effective."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Dialog body."
+      },
+      {
+        "name": "footer",
+        "type": "",
+        "default": "",
+        "description": "Footer actions."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "Header content. Takes precedence over `label`."
+      }
+    ],
+    "parts": [
+      {
+        "name": "body",
+        "type": "",
+        "default": "",
+        "description": "The body wrapper."
+      },
+      {
+        "name": "close",
+        "type": "",
+        "default": "",
+        "description": "The close button."
+      },
+      {
+        "name": "dialog",
+        "type": "",
+        "default": "",
+        "description": "The native dialog surface."
+      },
+      {
+        "name": "footer",
+        "type": "",
+        "default": "",
+        "description": "The footer wrapper."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "The header wrapper."
+      },
+      {
+        "name": "title",
+        "type": "",
+        "default": "",
+        "description": "The title element."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-dialog-max-block",
+        "type": "",
+        "default": "",
+        "description": "Maximum height."
+      },
+      {
+        "name": "--lm-dialog-max-inline",
+        "type": "",
+        "default": "",
+        "description": "Maximum width for dialog/task layouts."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-drawer",
+    "name": "LmDrawer",
+    "summary": "Side or edge modal with native dialog semantics.",
+    "description": "A modal drawer anchored to a viewport edge.",
+    "attributes": [
+      {
+        "name": "placement",
+        "type": "DrawerPlacement",
+        "default": "'end'",
+        "description": "Edge where the drawer is anchored."
+      },
+      {
+        "name": "size",
+        "type": "DrawerSize",
+        "default": "'md'",
+        "description": "Drawer width for start/end placements."
+      }
+    ],
+    "properties": [
+      {
+        "name": "placement",
+        "type": "DrawerPlacement",
+        "default": "'end'",
+        "description": "Edge where the drawer is anchored."
+      },
+      {
+        "name": "size",
+        "type": "DrawerSize",
+        "default": "'md'",
+        "description": "Drawer width for start/end placements."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-before-close",
+        "type": "",
+        "default": "",
+        "description": "Cancelable before closing. `detail.reason` is the source."
+      },
+      {
+        "name": "lm-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the drawer closes. `detail.reason` is the source."
+      },
+      {
+        "name": "lm-open",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the drawer opens. `detail` includes placement and size."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Drawer body."
+      },
+      {
+        "name": "footer",
+        "type": "",
+        "default": "",
+        "description": "Footer actions."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "Header content. Takes precedence over `label`."
+      }
+    ],
+    "parts": [
+      {
+        "name": "body",
+        "type": "",
+        "default": "",
+        "description": "The body wrapper."
+      },
+      {
+        "name": "close",
+        "type": "",
+        "default": "",
+        "description": "The close button."
+      },
+      {
+        "name": "dialog",
+        "type": "",
+        "default": "",
+        "description": "The native dialog surface."
+      },
+      {
+        "name": "footer",
+        "type": "",
+        "default": "",
+        "description": "The footer wrapper."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "The header wrapper."
+      },
+      {
+        "name": "title",
+        "type": "",
+        "default": "",
+        "description": "The title element."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-drawer-radius",
+        "type": "",
+        "default": "",
+        "description": "Radius for top/bottom drawers."
+      },
+      {
+        "name": "--lm-drawer-size",
+        "type": "",
+        "default": "",
+        "description": "Inline size for start/end drawers."
+      }
+    ]
+  },
+  {
     "tagName": "lm-dropdown",
     "name": "LmDropdown",
     "summary": "Anchored single-select dropdown with rich options.",

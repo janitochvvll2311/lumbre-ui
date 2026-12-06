@@ -12,6 +12,12 @@
     "ignore": ["lit", "lit/*", "@lit/localize"]
   },
   {
+    "name": "@lumbre-ui/core/modal",
+    "path": "packages/core/dist/modal.js",
+    "limit": "3 kB",
+    "ignore": ["lit", "lit/*", "@lit/localize"]
+  },
+  {
     "name": "lm-button",
     "path": "packages/components/dist/button/index.js",
     "limit": "2.5 kB",
@@ -32,6 +38,18 @@
   {
     "name": "lm-dropdown",
     "path": "packages/components/dist/dropdown/index.js",
+    "limit": "4 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-dialog",
+    "path": "packages/components/dist/dialog/index.js",
+    "limit": "4 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-drawer",
+    "path": "packages/components/dist/drawer/index.js",
     "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },

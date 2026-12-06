@@ -4,6 +4,8 @@ import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/button';
 import '@lumbre-ui/components/checkbox';
 import '@lumbre-ui/components/cluster';
+import '@lumbre-ui/components/dialog';
+import '@lumbre-ui/components/drawer';
 import '@lumbre-ui/components/dropdown';
 import '@lumbre-ui/components/grid';
 import '@lumbre-ui/components/icon';
@@ -337,6 +339,56 @@ app.innerHTML = `
     </section>
 
     <section class="section">
+      <h2>Dialog</h2>
+      <div class="row">
+        <lm-button id="open-dialog">Open dialog</lm-button>
+        <lm-button id="open-task" variant="outline">Task dialog</lm-button>
+        <lm-button id="open-sheet" variant="ghost">Sheet dialog</lm-button>
+      </div>
+      <lm-dialog id="demo-dialog" label="Delete account">
+        <p>This action cannot be undone. The account and its data will be removed.</p>
+        <lm-button slot="footer" id="cancel-dialog" variant="ghost">Cancel</lm-button>
+        <lm-button slot="footer" id="confirm-dialog" tone="danger">Delete</lm-button>
+      </lm-dialog>
+      <lm-dialog id="task-dialog" layout="task" label="Edit account">
+        <div class="fields">
+          <lm-input label="Name" name="dialog-name" value="Ada Lovelace"></lm-input>
+          <lm-input label="Email" name="dialog-email" type="email" value="ada@example.com"></lm-input>
+        </div>
+        <lm-button slot="footer" id="cancel-task" variant="ghost">Cancel</lm-button>
+        <lm-button slot="footer" id="save-task">Save</lm-button>
+      </lm-dialog>
+      <lm-dialog id="sheet-dialog" layout="sheet" label="Filters">
+        <div class="fields">
+          <lm-switch label="Only active"></lm-switch>
+          <lm-switch label="Include archived"></lm-switch>
+        </div>
+        <lm-button slot="footer" id="cancel-sheet" variant="ghost">Cancel</lm-button>
+        <lm-button slot="footer" id="apply-sheet">Apply</lm-button>
+      </lm-dialog>
+    </section>
+
+    <section class="section">
+      <h2>Drawer</h2>
+      <div class="row">
+        <lm-button id="open-drawer">Open drawer</lm-button>
+        <lm-button id="open-drawer-top" variant="outline">Top drawer</lm-button>
+      </div>
+      <lm-drawer id="demo-drawer" label="Filters" placement="end">
+        <div class="fields">
+          <lm-switch label="Only active"></lm-switch>
+          <lm-switch label="Include archived"></lm-switch>
+        </div>
+        <lm-button slot="footer" id="cancel-drawer" variant="ghost">Cancel</lm-button>
+        <lm-button slot="footer" id="apply-drawer">Apply</lm-button>
+      </lm-drawer>
+      <lm-drawer id="top-drawer" label="Details" placement="top" size="lg">
+        <p>Details slide from the top edge.</p>
+        <lm-button slot="footer" id="close-top-drawer">Close</lm-button>
+      </lm-drawer>
+    </section>
+
+    <section class="section">
       <h2>Tooltip</h2>
       <div class="row">
         <lm-tooltip content="Copies the link">
@@ -413,3 +465,31 @@ dropdown?.addEventListener('lm-change', (event) => {
   const detail = (event as CustomEvent<{ value: string }>).detail;
   if (dropdownValue) dropdownValue.textContent = detail.value;
 });
+
+function wireOpen(buttonId: string, targetId: string): void {
+  const button = document.querySelector(buttonId);
+  const target = document.querySelector<HTMLElement & { show(): void }>(targetId);
+  button?.addEventListener('click', () => target?.show());
+}
+
+function wireClose(buttonId: string, targetId: string): void {
+  const button = document.querySelector(buttonId);
+  const target = document.querySelector<HTMLElement & { hide(): void }>(targetId);
+  button?.addEventListener('click', () => target?.hide());
+}
+
+wireOpen('#open-dialog', '#demo-dialog');
+wireOpen('#open-task', '#task-dialog');
+wireOpen('#open-sheet', '#sheet-dialog');
+wireOpen('#open-drawer', '#demo-drawer');
+wireOpen('#open-drawer-top', '#top-drawer');
+
+wireClose('#cancel-dialog', '#demo-dialog');
+wireClose('#confirm-dialog', '#demo-dialog');
+wireClose('#cancel-task', '#task-dialog');
+wireClose('#save-task', '#task-dialog');
+wireClose('#cancel-sheet', '#sheet-dialog');
+wireClose('#apply-sheet', '#sheet-dialog');
+wireClose('#cancel-drawer', '#demo-drawer');
+wireClose('#apply-drawer', '#demo-drawer');
+wireClose('#close-top-drawer', '#top-drawer');
