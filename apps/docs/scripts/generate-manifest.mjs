@@ -4,17 +4,21 @@ import { fileURLToPath } from 'node:url';
 const manifestPath = fileURLToPath(
   new globalThis.URL('../../../packages/components/custom-elements.json', import.meta.url),
 );
-const outputPath = fileURLToPath(new globalThis.URL('../src/generated/manifest.ts', import.meta.url));
+const outputPath = fileURLToPath(
+  new globalThis.URL('../src/generated/manifest.ts', import.meta.url),
+);
 
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 
 function rows(values = []) {
-  return values.map((value) => ({
-    name: value.name ?? value.fieldName ?? '',
-    type: value.type?.text ?? '',
-    default: value.default ?? '',
-    description: value.description ?? '',
-  }));
+  return values
+    .map((value) => ({
+      name: value.name ?? value.fieldName ?? '',
+      type: value.type?.text ?? '',
+      default: value.default ?? '',
+      description: value.description ?? '',
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
 }
 
 const components = manifest.modules
@@ -28,7 +32,8 @@ const components = manifest.modules
     attributes: rows(declaration.attributes),
     properties: rows(
       (declaration.members ?? []).filter(
-        (member) => member.kind === 'field' && member.privacy !== 'private' && !member.static,
+        (member) =>
+          member.kind === 'field' && (member.privacy ?? 'public') === 'public' && !member.static,
       ),
     ),
     events: rows(declaration.events),
@@ -63,6 +68,8 @@ export interface ComponentDoc {
 export const components: ComponentDoc[] = ${JSON.stringify(components, null, 2)};
 `;
 
-await mkdir(fileURLToPath(new globalThis.URL('../src/generated', import.meta.url)), { recursive: true });
+await mkdir(fileURLToPath(new globalThis.URL('../src/generated', import.meta.url)), {
+  recursive: true,
+});
 await writeFile(outputPath, source);
 globalThis.console.log(`Generated ${components.length} component pages from the CEM.`);

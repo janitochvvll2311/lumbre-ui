@@ -26,7 +26,7 @@ function table(title: string, rows: ApiRow[]): TemplateResult | typeof nothing {
             ${rows.map(
               (row) => html`
                 <tr>
-                  <td><code>${row.name}</code></td>
+                  <td><code>${row.name || '(default)'}</code></td>
                   <td>${cell(row.type) ?? nothing}</td>
                   <td>${cell(row.default) ?? nothing}</td>
                   <td>${cell(row.description) ?? nothing}</td>

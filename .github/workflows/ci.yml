@@ -52,6 +52,9 @@ jobs:
       - name: Check CEM
         run: bun run check:cem
 
+      - name: Check docs manifest
+        run: bun run check:docs
+
       - name: Size budget
         run: bun x size-limit
 

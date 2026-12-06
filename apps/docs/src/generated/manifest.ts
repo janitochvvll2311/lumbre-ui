@@ -28,78 +28,10 @@ export const components: ComponentDoc[] = [
     "description": "A button for actions, navigation and form submission.",
     "attributes": [
       {
-        "name": "variant",
-        "type": "ButtonVariant",
-        "default": "'solid'",
-        "description": "Visual structure of the button."
-      },
-      {
-        "name": "tone",
-        "type": "ButtonTone",
-        "default": "'primary'",
-        "description": "Semantic intent of the button."
-      },
-      {
-        "name": "size",
-        "type": "ButtonSize",
-        "default": "'md'",
-        "description": "Control size."
-      },
-      {
-        "name": "disabled",
-        "type": "boolean",
-        "default": "false",
-        "description": "Disables interaction and form submission."
-      },
-      {
-        "name": "loading",
-        "type": "boolean",
-        "default": "false",
-        "description": "Shows a spinner and blocks interaction."
-      },
-      {
-        "name": "type",
-        "type": "ButtonType",
-        "default": "'button'",
-        "description": "Native form behavior."
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Form field name used when submitting."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "''",
-        "description": "Form field value used when submitting."
-      },
-      {
         "name": "aria-label",
         "type": "string",
         "default": "''",
         "description": "Accessible name for icon-only buttons."
-      }
-    ],
-    "properties": [
-      {
-        "name": "variant",
-        "type": "ButtonVariant",
-        "default": "'solid'",
-        "description": "Visual structure of the button."
-      },
-      {
-        "name": "tone",
-        "type": "ButtonTone",
-        "default": "'primary'",
-        "description": "Semantic intent of the button."
-      },
-      {
-        "name": "size",
-        "type": "ButtonSize",
-        "default": "'md'",
-        "description": "Control size."
       },
       {
         "name": "disabled",
@@ -114,16 +46,28 @@ export const components: ComponentDoc[] = [
         "description": "Shows a spinner and blocks interaction."
       },
       {
-        "name": "type",
-        "type": "ButtonType",
-        "default": "'button'",
-        "description": "Native form behavior."
-      },
-      {
         "name": "name",
         "type": "string",
         "default": "''",
         "description": "Form field name used when submitting."
+      },
+      {
+        "name": "size",
+        "type": "ButtonSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "tone",
+        "type": "ButtonTone",
+        "default": "'primary'",
+        "description": "Semantic intent of the button."
+      },
+      {
+        "name": "type",
+        "type": "ButtonType",
+        "default": "'button'",
+        "description": "Native form behavior."
       },
       {
         "name": "value",
@@ -131,6 +75,14 @@ export const components: ComponentDoc[] = [
         "default": "''",
         "description": "Form field value used when submitting."
       },
+      {
+        "name": "variant",
+        "type": "ButtonVariant",
+        "default": "'solid'",
+        "description": "Visual structure of the button."
+      }
+    ],
+    "properties": [
       {
         "name": "ariaLabel",
         "type": "string",
@@ -138,10 +90,58 @@ export const components: ComponentDoc[] = [
         "description": "Accessible name for icon-only buttons."
       },
       {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form submission."
+      },
+      {
         "name": "isDisabled",
         "type": "boolean",
         "default": "",
         "description": ""
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows a spinner and blocks interaction."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name used when submitting."
+      },
+      {
+        "name": "size",
+        "type": "ButtonSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "tone",
+        "type": "ButtonTone",
+        "default": "'primary'",
+        "description": "Semantic intent of the button."
+      },
+      {
+        "name": "type",
+        "type": "ButtonType",
+        "default": "'button'",
+        "description": "Native form behavior."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value used when submitting."
+      },
+      {
+        "name": "variant",
+        "type": "ButtonVariant",
+        "default": "'solid'",
+        "description": "Visual structure of the button."
       }
     ],
     "events": [
@@ -160,16 +160,16 @@ export const components: ComponentDoc[] = [
         "description": "The button label."
       },
       {
-        "name": "icon-start",
-        "type": "",
-        "default": "",
-        "description": "Optional icon before the label."
-      },
-      {
         "name": "icon-end",
         "type": "",
         "default": "",
         "description": "Optional icon after the label."
+      },
+      {
+        "name": "icon-start",
+        "type": "",
+        "default": "",
+        "description": "Optional icon before the label."
       }
     ],
     "parts": [
@@ -178,6 +178,18 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The native button element."
+      },
+      {
+        "name": "icon-end",
+        "type": "",
+        "default": "",
+        "description": "The end icon slot."
+      },
+      {
+        "name": "icon-start",
+        "type": "",
+        "default": "",
+        "description": "The start icon slot."
       },
       {
         "name": "label",
@@ -190,18 +202,6 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The loading indicator."
-      },
-      {
-        "name": "icon-start",
-        "type": "",
-        "default": "",
-        "description": "The start icon slot."
-      },
-      {
-        "name": "icon-end",
-        "type": "",
-        "default": "",
-        "description": "The end icon slot."
       }
     ],
     "cssProperties": [
@@ -212,16 +212,16 @@ export const components: ComponentDoc[] = [
         "description": "Background color."
       },
       {
-        "name": "--lm-button-fg",
-        "type": "",
-        "default": "",
-        "description": "Foreground color."
-      },
-      {
         "name": "--lm-button-border",
         "type": "",
         "default": "",
         "description": "Border color."
+      },
+      {
+        "name": "--lm-button-fg",
+        "type": "",
+        "default": "",
+        "description": "Foreground color."
       }
     ]
   },
@@ -232,10 +232,10 @@ export const components: ComponentDoc[] = [
     "description": "A checkbox with a label, help text and native form support.",
     "attributes": [
       {
-        "name": "size",
-        "type": "CheckboxSize",
-        "default": "'md'",
-        "description": "Control size."
+        "name": "aria-label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
       },
       {
         "name": "checked",
@@ -244,52 +244,10 @@ export const components: ComponentDoc[] = [
         "description": "Checked state."
       },
       {
-        "name": "indeterminate",
-        "type": "boolean",
-        "default": "false",
-        "description": "Shows the indeterminate state."
-      },
-      {
-        "name": "aria-label",
-        "type": "string",
-        "default": "''",
-        "description": "Accessible name when no visible label is rendered."
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Form field name."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "''",
-        "description": "Form field value."
-      },
-      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
         "description": "Disables interaction and form participation."
-      },
-      {
-        "name": "required",
-        "type": "boolean",
-        "default": "false",
-        "description": "Marks the control as required."
-      },
-      {
-        "name": "label",
-        "type": "string",
-        "default": "''",
-        "description": "Visible label."
-      },
-      {
-        "name": "help-text",
-        "type": "string",
-        "default": "''",
-        "description": "Help text shown below the control."
       },
       {
         "name": "error-message",
@@ -298,24 +256,10 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown when the control is invalid."
       },
       {
-        "name": "invalid",
-        "type": "boolean",
-        "default": "false",
-        "description": "Forces the invalid state."
-      }
-    ],
-    "properties": [
-      {
-        "name": "size",
-        "type": "CheckboxSize",
-        "default": "'md'",
-        "description": "Control size."
-      },
-      {
-        "name": "checked",
-        "type": "boolean",
-        "default": "false",
-        "description": "Checked state."
+        "name": "help-text",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
       },
       {
         "name": "indeterminate",
@@ -324,58 +268,10 @@ export const components: ComponentDoc[] = [
         "description": "Shows the indeterminate state."
       },
       {
-        "name": "ariaLabel",
-        "type": "string",
-        "default": "''",
-        "description": "Accessible name when no visible label is rendered."
-      },
-      {
-        "name": "form",
-        "type": "HTMLFormElement | null",
-        "default": "",
-        "description": "The associated form, when available."
-      },
-      {
-        "name": "validationMessage",
-        "type": "string",
-        "default": "",
-        "description": "Current validity message."
-      },
-      {
-        "name": "inlineLabel",
-        "type": "boolean",
-        "default": "",
-        "description": "Renders the label beside the control instead of above it."
-      },
-      {
-        "name": "isFieldInvalid",
-        "type": "boolean",
-        "default": "",
-        "description": "Control-specific invalid state, combined with `invalid` and `touched`."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "'on'",
-        "description": "Form field value."
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Form field name."
-      },
-      {
-        "name": "disabled",
+        "name": "invalid",
         "type": "boolean",
         "default": "false",
-        "description": "Disables interaction and form participation."
-      },
-      {
-        "name": "required",
-        "type": "boolean",
-        "default": "false",
-        "description": "Marks the control as required."
+        "description": "Forces the invalid state."
       },
       {
         "name": "label",
@@ -384,10 +280,48 @@ export const components: ComponentDoc[] = [
         "description": "Visible label."
       },
       {
-        "name": "helpText",
+        "name": "name",
         "type": "string",
         "default": "''",
-        "description": "Help text shown below the control."
+        "description": "Form field name."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "size",
+        "type": "CheckboxSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "default": "false",
+        "description": "Checked state."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
       },
       {
         "name": "errorMessage",
@@ -396,28 +330,70 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown when the control is invalid."
       },
       {
+        "name": "form",
+        "type": "HTMLFormElement | null",
+        "default": "",
+        "description": "The associated form, when available."
+      },
+      {
+        "name": "helpText",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "indeterminate",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the indeterminate state."
+      },
+      {
         "name": "invalid",
         "type": "boolean",
         "default": "false",
         "description": "Forces the invalid state."
       },
       {
-        "name": "formControl",
-        "type": "FormControlController",
-        "default": "new FormControlController(this, options)",
-        "description": ""
-      },
-      {
-        "name": "field",
-        "type": "FormFieldController",
-        "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
-        "description": ""
-      },
-      {
         "name": "isDisabled",
         "type": "boolean",
         "default": "",
         "description": "Effective disabled state, including a disabled fieldset/form."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "size",
+        "type": "CheckboxSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "validationMessage",
+        "type": "string",
+        "default": "",
+        "description": "Current validity message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "'on'",
+        "description": "Form field value."
       }
     ],
     "events": [
@@ -430,19 +406,25 @@ export const components: ComponentDoc[] = [
     ],
     "slots": [
       {
-        "name": "label",
-        "type": "",
-        "default": "",
-        "description": "Label content. Takes precedence over the `label` property."
-      },
-      {
         "name": "help-text",
         "type": "",
         "default": "",
         "description": "Help content. Takes precedence over the `help-text` property."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Label content. Takes precedence over the `label` property."
       }
     ],
     "parts": [
+      {
+        "name": "control",
+        "type": "",
+        "default": "",
+        "description": "The checkbox and label row."
+      },
       {
         "name": "field",
         "type": "",
@@ -450,10 +432,10 @@ export const components: ComponentDoc[] = [
         "description": "The control and help text wrapper."
       },
       {
-        "name": "control",
+        "name": "help-text",
         "type": "",
         "default": "",
-        "description": "The checkbox and label row."
+        "description": "The help or error message."
       },
       {
         "name": "input",
@@ -472,20 +454,14 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The required indicator."
-      },
-      {
-        "name": "help-text",
-        "type": "",
-        "default": "",
-        "description": "The help or error message."
       }
     ],
     "cssProperties": [
       {
-        "name": "--lm-checkbox-size",
+        "name": "--lm-checkbox-accent",
         "type": "",
         "default": "",
-        "description": "Checkbox width and height."
+        "description": "Checked background."
       },
       {
         "name": "--lm-checkbox-bg",
@@ -500,10 +476,10 @@ export const components: ComponentDoc[] = [
         "description": "Unchecked border color."
       },
       {
-        "name": "--lm-checkbox-accent",
+        "name": "--lm-checkbox-size",
         "type": "",
         "default": "",
-        "description": "Checked background."
+        "description": "Checkbox width and height."
       }
     ]
   },
@@ -514,54 +490,54 @@ export const components: ComponentDoc[] = [
     "description": "Groups its children in a wrapping row.",
     "attributes": [
       {
-        "name": "gap",
-        "type": "LayoutGap",
-        "default": "'md'",
-        "description": "Space between children."
-      },
-      {
         "name": "align",
         "type": "LayoutAlign",
         "default": "'center'",
         "description": "Cross-axis alignment of the children."
       },
       {
-        "name": "justify",
-        "type": "LayoutJustify",
-        "default": "'start'",
-        "description": "Main-axis distribution of the children."
-      },
-      {
         "name": "container",
         "type": "LayoutContainer",
         "default": "'inline-size'",
         "description": "Size-container behavior for descendants."
+      },
+      {
+        "name": "gap",
+        "type": "LayoutGap",
+        "default": "'md'",
+        "description": "Space between children."
+      },
+      {
+        "name": "justify",
+        "type": "LayoutJustify",
+        "default": "'start'",
+        "description": "Main-axis distribution of the children."
       }
     ],
     "properties": [
       {
-        "name": "gap",
-        "type": "LayoutGap",
-        "default": "'md'",
-        "description": "Space between children."
-      },
-      {
         "name": "align",
         "type": "LayoutAlign",
         "default": "'center'",
         "description": "Cross-axis alignment of the children."
       },
       {
-        "name": "justify",
-        "type": "LayoutJustify",
-        "default": "'start'",
-        "description": "Main-axis distribution of the children."
-      },
-      {
         "name": "container",
         "type": "LayoutContainer",
         "default": "'inline-size'",
         "description": "Size-container behavior for descendants."
+      },
+      {
+        "name": "gap",
+        "type": "LayoutGap",
+        "default": "'md'",
+        "description": "Space between children."
+      },
+      {
+        "name": "justify",
+        "type": "LayoutJustify",
+        "default": "'start'",
+        "description": "Main-axis distribution of the children."
       }
     ],
     "events": [],
@@ -590,16 +566,16 @@ export const components: ComponentDoc[] = [
     "description": "Lays out its children in an auto-fitting or fixed-column grid.",
     "attributes": [
       {
-        "name": "gap",
-        "type": "LayoutGap",
-        "default": "'md'",
-        "description": "Space between items."
-      },
-      {
         "name": "align",
         "type": "LayoutAlign",
         "default": "'stretch'",
         "description": "Cross-axis alignment of the items."
+      },
+      {
+        "name": "columns",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Fixed number of columns. Omit or set `0` to auto-fit by `min`."
       },
       {
         "name": "container",
@@ -608,10 +584,10 @@ export const components: ComponentDoc[] = [
         "description": "Size-container behavior for descendants."
       },
       {
-        "name": "columns",
-        "type": "number | undefined",
-        "default": "",
-        "description": "Fixed number of columns. Omit or set `0` to auto-fit by `min`."
+        "name": "gap",
+        "type": "LayoutGap",
+        "default": "'md'",
+        "description": "Space between items."
       },
       {
         "name": "min",
@@ -622,16 +598,16 @@ export const components: ComponentDoc[] = [
     ],
     "properties": [
       {
-        "name": "gap",
-        "type": "LayoutGap",
-        "default": "'md'",
-        "description": "Space between items."
-      },
-      {
         "name": "align",
         "type": "LayoutAlign",
         "default": "'stretch'",
         "description": "Cross-axis alignment of the items."
+      },
+      {
+        "name": "columns",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Fixed number of columns. Omit or set `0` to auto-fit by `min`."
       },
       {
         "name": "container",
@@ -640,10 +616,10 @@ export const components: ComponentDoc[] = [
         "description": "Size-container behavior for descendants."
       },
       {
-        "name": "columns",
-        "type": "number | undefined",
-        "default": "",
-        "description": "Fixed number of columns. Omit or set `0` to auto-fit by `min`."
+        "name": "gap",
+        "type": "LayoutGap",
+        "default": "'md'",
+        "description": "Space between items."
       },
       {
         "name": "min",
@@ -664,12 +640,6 @@ export const components: ComponentDoc[] = [
     "parts": [],
     "cssProperties": [
       {
-        "name": "--lm-grid-min",
-        "type": "",
-        "default": "",
-        "description": "Minimum column width for the auto-fitting grid."
-      },
-      {
         "name": "--lm-grid-columns",
         "type": "",
         "default": "",
@@ -680,6 +650,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Space between items. Defaults to the `gap` attribute."
+      },
+      {
+        "name": "--lm-grid-min",
+        "type": "",
+        "default": "",
+        "description": "Minimum column width for the auto-fitting grid."
       }
     ]
   },
@@ -690,6 +666,18 @@ export const components: ComponentDoc[] = [
     "description": "Renders an inline SVG from the icon registry.",
     "attributes": [
       {
+        "name": "flip",
+        "type": "boolean",
+        "default": "false",
+        "description": "Mirrors the icon horizontally for RTL or directional use."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name. When omitted, the icon is decorative."
+      },
+      {
         "name": "name",
         "type": "string",
         "default": "''",
@@ -700,22 +688,22 @@ export const components: ComponentDoc[] = [
         "type": "IconSize",
         "default": "'md'",
         "description": "Icon size."
-      },
-      {
-        "name": "label",
-        "type": "string",
-        "default": "''",
-        "description": "Accessible name. When omitted, the icon is decorative."
-      },
-      {
-        "name": "flip",
-        "type": "boolean",
-        "default": "false",
-        "description": "Mirrors the icon horizontally for RTL or directional use."
       }
     ],
     "properties": [
       {
+        "name": "flip",
+        "type": "boolean",
+        "default": "false",
+        "description": "Mirrors the icon horizontally for RTL or directional use."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name. When omitted, the icon is decorative."
+      },
+      {
         "name": "name",
         "type": "string",
         "default": "''",
@@ -726,18 +714,6 @@ export const components: ComponentDoc[] = [
         "type": "IconSize",
         "default": "'md'",
         "description": "Icon size."
-      },
-      {
-        "name": "label",
-        "type": "string",
-        "default": "''",
-        "description": "Accessible name. When omitted, the icon is decorative."
-      },
-      {
-        "name": "flip",
-        "type": "boolean",
-        "default": "false",
-        "description": "Mirrors the icon horizontally for RTL or directional use."
       }
     ],
     "events": [],
@@ -766,22 +742,10 @@ export const components: ComponentDoc[] = [
     "description": "A single-line text field with a label, help text and native form support.",
     "attributes": [
       {
-        "name": "type",
-        "type": "InputType",
-        "default": "'text'",
-        "description": "Native input type."
-      },
-      {
-        "name": "size",
-        "type": "InputSize",
-        "default": "'md'",
-        "description": "Control size."
-      },
-      {
-        "name": "placeholder",
+        "name": "aria-label",
         "type": "string",
         "default": "''",
-        "description": "Native placeholder."
+        "description": "Accessible name when no visible label is rendered."
       },
       {
         "name": "autocomplete",
@@ -790,94 +754,10 @@ export const components: ComponentDoc[] = [
         "description": "Native autocomplete hint."
       },
       {
-        "name": "inputmode",
-        "type": "string",
-        "default": "''",
-        "description": "Native input mode hint."
-      },
-      {
-        "name": "pattern",
-        "type": "string",
-        "default": "''",
-        "description": "Native validation pattern."
-      },
-      {
-        "name": "min",
-        "type": "string",
-        "default": "''",
-        "description": "Minimum value for numeric and date types."
-      },
-      {
-        "name": "max",
-        "type": "string",
-        "default": "''",
-        "description": "Maximum value for numeric and date types."
-      },
-      {
-        "name": "step",
-        "type": "string",
-        "default": "''",
-        "description": "Step for numeric types."
-      },
-      {
-        "name": "minlength",
-        "type": "number | undefined",
-        "default": "",
-        "description": "Minimum length."
-      },
-      {
-        "name": "maxlength",
-        "type": "number | undefined",
-        "default": "",
-        "description": "Maximum length."
-      },
-      {
-        "name": "readonly",
-        "type": "boolean",
-        "default": "false",
-        "description": "Prevents editing while keeping the value."
-      },
-      {
-        "name": "aria-label",
-        "type": "string",
-        "default": "''",
-        "description": "Accessible name when no visible label is rendered."
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Form field name."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "''",
-        "description": "Form field value."
-      },
-      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
         "description": "Disables interaction and form participation."
-      },
-      {
-        "name": "required",
-        "type": "boolean",
-        "default": "false",
-        "description": "Marks the control as required."
-      },
-      {
-        "name": "label",
-        "type": "string",
-        "default": "''",
-        "description": "Visible label."
-      },
-      {
-        "name": "help-text",
-        "type": "string",
-        "default": "''",
-        "description": "Help text shown below the control."
       },
       {
         "name": "error-message",
@@ -886,36 +766,10 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown when the control is invalid."
       },
       {
-        "name": "invalid",
-        "type": "boolean",
-        "default": "false",
-        "description": "Forces the invalid state."
-      }
-    ],
-    "properties": [
-      {
-        "name": "type",
-        "type": "InputType",
-        "default": "'text'",
-        "description": "Native input type."
-      },
-      {
-        "name": "size",
-        "type": "InputSize",
-        "default": "'md'",
-        "description": "Control size."
-      },
-      {
-        "name": "placeholder",
+        "name": "help-text",
         "type": "string",
         "default": "''",
-        "description": "Native placeholder."
-      },
-      {
-        "name": "autocomplete",
-        "type": "string",
-        "default": "''",
-        "description": "Native autocomplete hint."
+        "description": "Help text shown below the control."
       },
       {
         "name": "inputmode",
@@ -924,94 +778,10 @@ export const components: ComponentDoc[] = [
         "description": "Native input mode hint."
       },
       {
-        "name": "pattern",
-        "type": "string",
-        "default": "''",
-        "description": "Native validation pattern."
-      },
-      {
-        "name": "min",
-        "type": "string",
-        "default": "''",
-        "description": "Minimum value for numeric and date types."
-      },
-      {
-        "name": "max",
-        "type": "string",
-        "default": "''",
-        "description": "Maximum value for numeric and date types."
-      },
-      {
-        "name": "step",
-        "type": "string",
-        "default": "''",
-        "description": "Step for numeric types."
-      },
-      {
-        "name": "minlength",
-        "type": "number | undefined",
-        "default": "",
-        "description": "Minimum length."
-      },
-      {
-        "name": "maxlength",
-        "type": "number | undefined",
-        "default": "",
-        "description": "Maximum length."
-      },
-      {
-        "name": "readonly",
+        "name": "invalid",
         "type": "boolean",
         "default": "false",
-        "description": "Prevents editing while keeping the value."
-      },
-      {
-        "name": "ariaLabel",
-        "type": "string",
-        "default": "''",
-        "description": "Accessible name when no visible label is rendered."
-      },
-      {
-        "name": "form",
-        "type": "HTMLFormElement | null",
-        "default": "",
-        "description": "The associated form, when available."
-      },
-      {
-        "name": "validationMessage",
-        "type": "string",
-        "default": "",
-        "description": "Current validity message."
-      },
-      {
-        "name": "isFieldInvalid",
-        "type": "boolean",
-        "default": "",
-        "description": "Control-specific invalid state, combined with `invalid` and `touched`."
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Form field name."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "''",
-        "description": "Form field value."
-      },
-      {
-        "name": "disabled",
-        "type": "boolean",
-        "default": "false",
-        "description": "Disables interaction and form participation."
-      },
-      {
-        "name": "required",
-        "type": "boolean",
-        "default": "false",
-        "description": "Marks the control as required."
+        "description": "Forces the invalid state."
       },
       {
         "name": "label",
@@ -1020,10 +790,102 @@ export const components: ComponentDoc[] = [
         "description": "Visible label."
       },
       {
-        "name": "helpText",
+        "name": "max",
         "type": "string",
         "default": "''",
-        "description": "Help text shown below the control."
+        "description": "Maximum value for numeric and date types."
+      },
+      {
+        "name": "maxlength",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Maximum length."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "default": "''",
+        "description": "Minimum value for numeric and date types."
+      },
+      {
+        "name": "minlength",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Minimum length."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "pattern",
+        "type": "string",
+        "default": "''",
+        "description": "Native validation pattern."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Native placeholder."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the value."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "size",
+        "type": "InputSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "step",
+        "type": "string",
+        "default": "''",
+        "description": "Step for numeric types."
+      },
+      {
+        "name": "type",
+        "type": "InputType",
+        "default": "'text'",
+        "description": "Native input type."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "autocomplete",
+        "type": "string",
+        "default": "''",
+        "description": "Native autocomplete hint."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
       },
       {
         "name": "errorMessage",
@@ -1032,22 +894,28 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown when the control is invalid."
       },
       {
+        "name": "form",
+        "type": "HTMLFormElement | null",
+        "default": "",
+        "description": "The associated form, when available."
+      },
+      {
+        "name": "helpText",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "inputmode",
+        "type": "string",
+        "default": "''",
+        "description": "Native input mode hint."
+      },
+      {
         "name": "invalid",
         "type": "boolean",
         "default": "false",
         "description": "Forces the invalid state."
-      },
-      {
-        "name": "formControl",
-        "type": "FormControlController",
-        "default": "new FormControlController(this, options)",
-        "description": ""
-      },
-      {
-        "name": "field",
-        "type": "FormFieldController",
-        "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
-        "description": ""
       },
       {
         "name": "isDisabled",
@@ -1056,38 +924,122 @@ export const components: ComponentDoc[] = [
         "description": "Effective disabled state, including a disabled fieldset/form."
       },
       {
-        "name": "inlineLabel",
-        "type": "boolean",
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "max",
+        "type": "string",
+        "default": "''",
+        "description": "Maximum value for numeric and date types."
+      },
+      {
+        "name": "maxlength",
+        "type": "number | undefined",
         "default": "",
-        "description": "Renders the label beside the control instead of above it."
+        "description": "Maximum length."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "default": "''",
+        "description": "Minimum value for numeric and date types."
+      },
+      {
+        "name": "minlength",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Minimum length."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "pattern",
+        "type": "string",
+        "default": "''",
+        "description": "Native validation pattern."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Native placeholder."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the value."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "size",
+        "type": "InputSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "step",
+        "type": "string",
+        "default": "''",
+        "description": "Step for numeric types."
+      },
+      {
+        "name": "type",
+        "type": "InputType",
+        "default": "'text'",
+        "description": "Native input type."
+      },
+      {
+        "name": "validationMessage",
+        "type": "string",
+        "default": "",
+        "description": "Current validity message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
       }
     ],
     "events": [
-      {
-        "name": "lm-input",
-        "type": "",
-        "default": "",
-        "description": "Emitted on every user edit. `detail.value` contains the value."
-      },
       {
         "name": "lm-change",
         "type": "",
         "default": "",
         "description": "Emitted when the user commits a value. `detail.value` contains the value."
+      },
+      {
+        "name": "lm-input",
+        "type": "",
+        "default": "",
+        "description": "Emitted on every user edit. `detail.value` contains the value."
       }
     ],
     "slots": [
-      {
-        "name": "label",
-        "type": "",
-        "default": "",
-        "description": "Label content. Takes precedence over the `label` property."
-      },
       {
         "name": "help-text",
         "type": "",
         "default": "",
         "description": "Help content. Takes precedence over the `help-text` property."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Label content. Takes precedence over the `label` property."
       },
       {
         "name": "prefix",
@@ -1104,34 +1056,16 @@ export const components: ComponentDoc[] = [
     ],
     "parts": [
       {
-        "name": "field",
-        "type": "",
-        "default": "",
-        "description": "The label, control and help text wrapper."
-      },
-      {
-        "name": "label",
-        "type": "",
-        "default": "",
-        "description": "The visible label."
-      },
-      {
-        "name": "required",
-        "type": "",
-        "default": "",
-        "description": "The required indicator."
-      },
-      {
         "name": "control",
         "type": "",
         "default": "",
         "description": "The visual input frame."
       },
       {
-        "name": "input",
+        "name": "field",
         "type": "",
         "default": "",
-        "description": "The native input."
+        "description": "The label, control and help text wrapper."
       },
       {
         "name": "help-text",
@@ -1140,10 +1074,28 @@ export const components: ComponentDoc[] = [
         "description": "The help or error message."
       },
       {
+        "name": "input",
+        "type": "",
+        "default": "",
+        "description": "The native input."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "The visible label."
+      },
+      {
         "name": "prefix",
         "type": "",
         "default": "",
         "description": "The prefix slot wrapper."
+      },
+      {
+        "name": "required",
+        "type": "",
+        "default": "",
+        "description": "The required indicator."
       },
       {
         "name": "suffix",
@@ -1154,16 +1106,16 @@ export const components: ComponentDoc[] = [
     ],
     "cssProperties": [
       {
-        "name": "--lm-input-height",
-        "type": "",
-        "default": "",
-        "description": "Control height."
-      },
-      {
         "name": "--lm-input-bg",
         "type": "",
         "default": "",
         "description": "Control background."
+      },
+      {
+        "name": "--lm-input-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
       },
       {
         "name": "--lm-input-fg",
@@ -1172,10 +1124,10 @@ export const components: ComponentDoc[] = [
         "description": "Text color."
       },
       {
-        "name": "--lm-input-border",
+        "name": "--lm-input-height",
         "type": "",
         "default": "",
-        "description": "Border color."
+        "description": "Control height."
       }
     ]
   },
@@ -1195,10 +1147,10 @@ export const components: ComponentDoc[] = [
         "description": "Arbitrary option content."
       },
       {
-        "name": "media",
+        "name": "description",
         "type": "",
         "default": "",
-        "description": "Optional visual content such as an avatar or icon."
+        "description": "Secondary text."
       },
       {
         "name": "label",
@@ -1207,10 +1159,10 @@ export const components: ComponentDoc[] = [
         "description": "Primary text."
       },
       {
-        "name": "description",
+        "name": "media",
         "type": "",
         "default": "",
-        "description": "Secondary text."
+        "description": "Optional visual content such as an avatar or icon."
       }
     ],
     "parts": [
@@ -1221,19 +1173,25 @@ export const components: ComponentDoc[] = [
         "description": "The item row."
       },
       {
-        "name": "media",
-        "type": "",
-        "default": "",
-        "description": "The media wrapper."
-      },
-      {
         "name": "content",
         "type": "",
         "default": "",
         "description": "The label and description wrapper."
+      },
+      {
+        "name": "media",
+        "type": "",
+        "default": "",
+        "description": "The media wrapper."
       }
     ],
     "cssProperties": [
+      {
+        "name": "--lm-option-description-color",
+        "type": "",
+        "default": "",
+        "description": "Secondary text color."
+      },
       {
         "name": "--lm-option-gap",
         "type": "",
@@ -1245,12 +1203,6 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Primary text color."
-      },
-      {
-        "name": "--lm-option-description-color",
-        "type": "",
-        "default": "",
-        "description": "Secondary text color."
       }
     ]
   },
@@ -1261,30 +1213,30 @@ export const components: ComponentDoc[] = [
     "description": "Lays out a page in 12 columns on desktop, 8 on tablet and 4 on mobile.\n\nDirect children span the full width by default. Use `data-span` on a child\nto occupy columns; the span is clamped to the current mode.",
     "attributes": [
       {
-        "name": "gap",
-        "type": "LayoutGap | undefined",
-        "default": "",
-        "description": "Space between rows and columns. Defaults to the mode spacing."
-      },
-      {
         "name": "container",
         "type": "LayoutContainer",
         "default": "'inline-size'",
         "description": "Size-container behavior for descendants."
+      },
+      {
+        "name": "gap",
+        "type": "LayoutGap | undefined",
+        "default": "",
+        "description": "Space between rows and columns. Defaults to the mode spacing."
       }
     ],
     "properties": [
       {
-        "name": "gap",
-        "type": "LayoutGap | undefined",
-        "default": "",
-        "description": "Space between rows and columns. Defaults to the mode spacing."
-      },
-      {
         "name": "container",
         "type": "LayoutContainer",
         "default": "'inline-size'",
         "description": "Size-container behavior for descendants."
+      },
+      {
+        "name": "gap",
+        "type": "LayoutGap | undefined",
+        "default": "",
+        "description": "Space between rows and columns. Defaults to the mode spacing."
       }
     ],
     "events": [],
@@ -1319,16 +1271,10 @@ export const components: ComponentDoc[] = [
     "description": "A radio option, normally used inside `lm-radio-group`.",
     "attributes": [
       {
-        "name": "size",
-        "type": "RadioSize",
-        "default": "'md'",
-        "description": "Control size."
-      },
-      {
-        "name": "value",
+        "name": "aria-label",
         "type": "string",
         "default": "''",
-        "description": "Value submitted by the group when selected."
+        "description": "Accessible name when no visible label is rendered."
       },
       {
         "name": "checked",
@@ -1341,18 +1287,6 @@ export const components: ComponentDoc[] = [
         "type": "boolean",
         "default": "false",
         "description": "Disables the option."
-      },
-      {
-        "name": "invalid",
-        "type": "boolean",
-        "default": "false",
-        "description": "Marks the option as invalid, normally set by the group."
-      },
-      {
-        "name": "label",
-        "type": "string",
-        "default": "''",
-        "description": "Visible label."
       },
       {
         "name": "error-message",
@@ -1361,13 +1295,17 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown when the option is invalid."
       },
       {
-        "name": "aria-label",
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the option as invalid, normally set by the group."
+      },
+      {
+        "name": "label",
         "type": "string",
         "default": "''",
-        "description": "Accessible name when no visible label is rendered."
-      }
-    ],
-    "properties": [
+        "description": "Visible label."
+      },
       {
         "name": "size",
         "type": "RadioSize",
@@ -1379,6 +1317,14 @@ export const components: ComponentDoc[] = [
         "type": "string",
         "default": "''",
         "description": "Value submitted by the group when selected."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
       },
       {
         "name": "checked",
@@ -1393,6 +1339,12 @@ export const components: ComponentDoc[] = [
         "description": "Disables the option."
       },
       {
+        "name": "errorMessage",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when the option is invalid."
+      },
+      {
         "name": "invalid",
         "type": "boolean",
         "default": "false",
@@ -1405,16 +1357,16 @@ export const components: ComponentDoc[] = [
         "description": "Visible label."
       },
       {
-        "name": "errorMessage",
-        "type": "string",
-        "default": "''",
-        "description": "Error message shown when the option is invalid."
+        "name": "size",
+        "type": "RadioSize",
+        "default": "'md'",
+        "description": "Control size."
       },
       {
-        "name": "ariaLabel",
+        "name": "value",
         "type": "string",
         "default": "''",
-        "description": "Accessible name when no visible label is rendered."
+        "description": "Value submitted by the group when selected."
       }
     ],
     "events": [],
@@ -1428,28 +1380,34 @@ export const components: ComponentDoc[] = [
     ],
     "parts": [
       {
-        "name": "field",
-        "type": "",
-        "default": "",
-        "description": "The field wrapper."
-      },
-      {
         "name": "control",
         "type": "",
         "default": "",
         "description": "The radio and label row."
       },
       {
-        "name": "indicator",
-        "type": "",
-        "default": "",
-        "description": "The visual radio wrapper."
-      },
-      {
         "name": "dot",
         "type": "",
         "default": "",
         "description": "The selected inner dot."
+      },
+      {
+        "name": "field",
+        "type": "",
+        "default": "",
+        "description": "The field wrapper."
+      },
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "The help or error message."
+      },
+      {
+        "name": "indicator",
+        "type": "",
+        "default": "",
+        "description": "The visual radio wrapper."
       },
       {
         "name": "input",
@@ -1462,44 +1420,26 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The visible label."
-      },
-      {
-        "name": "help-text",
-        "type": "",
-        "default": "",
-        "description": "The help or error message."
       }
     ],
     "cssProperties": [
       {
-        "name": "--lm-radio-size",
+        "name": "--lm-radio-accent",
         "type": "",
         "default": "",
-        "description": "Radio width and height."
+        "description": "Selected border and dot color."
       },
       {
-        "name": "--lm-radio-gap",
+        "name": "--lm-radio-bg",
         "type": "",
         "default": "",
-        "description": "Gap between radio and label."
+        "description": "Unchecked background."
       },
       {
-        "name": "--lm-radio-font-family",
+        "name": "--lm-radio-border",
         "type": "",
         "default": "",
-        "description": "Label font."
-      },
-      {
-        "name": "--lm-radio-font-size",
-        "type": "",
-        "default": "",
-        "description": "Label size."
-      },
-      {
-        "name": "--lm-radio-line-height",
-        "type": "",
-        "default": "",
-        "description": "Label line height."
+        "description": "Unchecked border color."
       },
       {
         "name": "--lm-radio-duration",
@@ -1520,22 +1460,34 @@ export const components: ComponentDoc[] = [
         "description": "Label color."
       },
       {
-        "name": "--lm-radio-bg",
+        "name": "--lm-radio-font-family",
         "type": "",
         "default": "",
-        "description": "Unchecked background."
+        "description": "Label font."
       },
       {
-        "name": "--lm-radio-border",
+        "name": "--lm-radio-font-size",
         "type": "",
         "default": "",
-        "description": "Unchecked border color."
+        "description": "Label size."
       },
       {
-        "name": "--lm-radio-accent",
+        "name": "--lm-radio-gap",
         "type": "",
         "default": "",
-        "description": "Selected border and dot color."
+        "description": "Gap between radio and label."
+      },
+      {
+        "name": "--lm-radio-line-height",
+        "type": "",
+        "default": "",
+        "description": "Label line height."
+      },
+      {
+        "name": "--lm-radio-size",
+        "type": "",
+        "default": "",
+        "description": "Radio width and height."
       }
     ]
   },
@@ -1546,58 +1498,16 @@ export const components: ComponentDoc[] = [
     "description": "A group of radio options with a shared name, value and validation.",
     "attributes": [
       {
-        "name": "orientation",
-        "type": "RadioGroupOrientation",
-        "default": "'vertical'",
-        "description": "Layout direction."
-      },
-      {
-        "name": "size",
-        "type": "RadioGroupSize",
-        "default": "'md'",
-        "description": "Control size, forwarded to the options."
-      },
-      {
         "name": "aria-label",
         "type": "string",
         "default": "''",
         "description": "Accessible name when no visible label is rendered."
       },
       {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Form field name."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "''",
-        "description": "Form field value."
-      },
-      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
         "description": "Disables interaction and form participation."
-      },
-      {
-        "name": "required",
-        "type": "boolean",
-        "default": "false",
-        "description": "Marks the control as required."
-      },
-      {
-        "name": "label",
-        "type": "string",
-        "default": "''",
-        "description": "Visible label."
-      },
-      {
-        "name": "help-text",
-        "type": "string",
-        "default": "''",
-        "description": "Help text shown below the control."
       },
       {
         "name": "error-message",
@@ -1606,78 +1516,16 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown when the control is invalid."
       },
       {
+        "name": "help-text",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
         "name": "invalid",
         "type": "boolean",
         "default": "false",
         "description": "Forces the invalid state."
-      }
-    ],
-    "properties": [
-      {
-        "name": "orientation",
-        "type": "RadioGroupOrientation",
-        "default": "'vertical'",
-        "description": "Layout direction."
-      },
-      {
-        "name": "size",
-        "type": "RadioGroupSize",
-        "default": "'md'",
-        "description": "Control size, forwarded to the options."
-      },
-      {
-        "name": "ariaLabel",
-        "type": "string",
-        "default": "''",
-        "description": "Accessible name when no visible label is rendered."
-      },
-      {
-        "name": "form",
-        "type": "HTMLFormElement | null",
-        "default": "",
-        "description": "The associated form, when available."
-      },
-      {
-        "name": "validationMessage",
-        "type": "string",
-        "default": "",
-        "description": "Current validity message."
-      },
-      {
-        "name": "radios",
-        "type": "LmRadio[]",
-        "default": "",
-        "description": "Radio options owned by this group."
-      },
-      {
-        "name": "isFieldInvalid",
-        "type": "boolean",
-        "default": "",
-        "description": "Control-specific invalid state, combined with `invalid` and `touched`."
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Form field name."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "''",
-        "description": "Form field value."
-      },
-      {
-        "name": "disabled",
-        "type": "boolean",
-        "default": "false",
-        "description": "Disables interaction and form participation."
-      },
-      {
-        "name": "required",
-        "type": "boolean",
-        "default": "false",
-        "description": "Marks the control as required."
       },
       {
         "name": "label",
@@ -1686,10 +1534,48 @@ export const components: ComponentDoc[] = [
         "description": "Visible label."
       },
       {
-        "name": "helpText",
+        "name": "name",
         "type": "string",
         "default": "''",
-        "description": "Help text shown below the control."
+        "description": "Form field name."
+      },
+      {
+        "name": "orientation",
+        "type": "RadioGroupOrientation",
+        "default": "'vertical'",
+        "description": "Layout direction."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "size",
+        "type": "RadioGroupSize",
+        "default": "'md'",
+        "description": "Control size, forwarded to the options."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
       },
       {
         "name": "errorMessage",
@@ -1698,22 +1584,22 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown when the control is invalid."
       },
       {
+        "name": "form",
+        "type": "HTMLFormElement | null",
+        "default": "",
+        "description": "The associated form, when available."
+      },
+      {
+        "name": "helpText",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
         "name": "invalid",
         "type": "boolean",
         "default": "false",
         "description": "Forces the invalid state."
-      },
-      {
-        "name": "formControl",
-        "type": "FormControlController",
-        "default": "new FormControlController(this, options)",
-        "description": ""
-      },
-      {
-        "name": "field",
-        "type": "FormFieldController",
-        "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
-        "description": ""
       },
       {
         "name": "isDisabled",
@@ -1722,10 +1608,52 @@ export const components: ComponentDoc[] = [
         "description": "Effective disabled state, including a disabled fieldset/form."
       },
       {
-        "name": "inlineLabel",
-        "type": "boolean",
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "orientation",
+        "type": "RadioGroupOrientation",
+        "default": "'vertical'",
+        "description": "Layout direction."
+      },
+      {
+        "name": "radios",
+        "type": "LmRadio[]",
         "default": "",
-        "description": "Renders the label beside the control instead of above it."
+        "description": "Radio options owned by this group."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "size",
+        "type": "RadioGroupSize",
+        "default": "'md'",
+        "description": "Control size, forwarded to the options."
+      },
+      {
+        "name": "validationMessage",
+        "type": "string",
+        "default": "",
+        "description": "Current validity message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
       }
     ],
     "events": [
@@ -1744,16 +1672,16 @@ export const components: ComponentDoc[] = [
         "description": "`lm-radio` options."
       },
       {
-        "name": "label",
-        "type": "",
-        "default": "",
-        "description": "Group label. Takes precedence over the `label` property."
-      },
-      {
         "name": "help-text",
         "type": "",
         "default": "",
         "description": "Help content. Takes precedence over the `help-text` property."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Group label. Takes precedence over the `label` property."
       }
     ],
     "parts": [
@@ -1764,16 +1692,16 @@ export const components: ComponentDoc[] = [
         "description": "The fieldset wrapper."
       },
       {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "The help or error message."
+      },
+      {
         "name": "label",
         "type": "",
         "default": "",
         "description": "The legend."
-      },
-      {
-        "name": "required",
-        "type": "",
-        "default": "",
-        "description": "The required indicator."
       },
       {
         "name": "options",
@@ -1782,24 +1710,24 @@ export const components: ComponentDoc[] = [
         "description": "The options wrapper."
       },
       {
-        "name": "help-text",
+        "name": "required",
         "type": "",
         "default": "",
-        "description": "The help or error message."
+        "description": "The required indicator."
       }
     ],
     "cssProperties": [
-      {
-        "name": "--lm-radio-group-gap",
-        "type": "",
-        "default": "",
-        "description": "Gap between vertical options."
-      },
       {
         "name": "--lm-radio-group-font-family",
         "type": "",
         "default": "",
         "description": "Label and help font."
+      },
+      {
+        "name": "--lm-radio-group-gap",
+        "type": "",
+        "default": "",
+        "description": "Gap between vertical options."
       }
     ]
   },
@@ -1810,70 +1738,16 @@ export const components: ComponentDoc[] = [
     "description": "A select with a custom listbox, adaptive popover/sheet presentation and native form support.",
     "attributes": [
       {
-        "name": "size",
-        "type": "SelectSize",
-        "default": "'md'",
-        "description": "Control size."
-      },
-      {
-        "name": "presentation",
-        "type": "SelectPresentation",
-        "default": "'auto'",
-        "description": "Presentation request: auto, popover or sheet."
-      },
-      {
-        "name": "placeholder",
-        "type": "string",
-        "default": "''",
-        "description": "Text shown when nothing is selected."
-      },
-      {
-        "name": "open",
-        "type": "boolean",
-        "default": "false",
-        "description": "Whether the listbox is open."
-      },
-      {
         "name": "aria-label",
         "type": "string",
         "default": "''",
         "description": "Accessible name when no visible label is rendered."
       },
       {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Form field name."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "''",
-        "description": "Form field value."
-      },
-      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
         "description": "Disables interaction and form participation."
-      },
-      {
-        "name": "required",
-        "type": "boolean",
-        "default": "false",
-        "description": "Marks the control as required."
-      },
-      {
-        "name": "label",
-        "type": "string",
-        "default": "''",
-        "description": "Visible label."
-      },
-      {
-        "name": "help-text",
-        "type": "string",
-        "default": "''",
-        "description": "Help text shown below the control."
       },
       {
         "name": "error-message",
@@ -1882,84 +1756,16 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown when the control is invalid."
       },
       {
+        "name": "help-text",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
         "name": "invalid",
         "type": "boolean",
         "default": "false",
         "description": "Forces the invalid state."
-      }
-    ],
-    "properties": [
-      {
-        "name": "size",
-        "type": "SelectSize",
-        "default": "'md'",
-        "description": "Control size."
-      },
-      {
-        "name": "presentation",
-        "type": "SelectPresentation",
-        "default": "'auto'",
-        "description": "Presentation request: auto, popover or sheet."
-      },
-      {
-        "name": "placeholder",
-        "type": "string",
-        "default": "''",
-        "description": "Text shown when nothing is selected."
-      },
-      {
-        "name": "open",
-        "type": "boolean",
-        "default": "false",
-        "description": "Whether the listbox is open."
-      },
-      {
-        "name": "ariaLabel",
-        "type": "string",
-        "default": "''",
-        "description": "Accessible name when no visible label is rendered."
-      },
-      {
-        "name": "form",
-        "type": "HTMLFormElement | null",
-        "default": "",
-        "description": "The associated form, when available."
-      },
-      {
-        "name": "validationMessage",
-        "type": "string",
-        "default": "",
-        "description": "Current validity message."
-      },
-      {
-        "name": "resolvedPresentation",
-        "type": "'popover' | 'sheet'",
-        "default": "",
-        "description": "Effective presentation for the current viewport."
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Form field name."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "''",
-        "description": "Form field value."
-      },
-      {
-        "name": "disabled",
-        "type": "boolean",
-        "default": "false",
-        "description": "Disables interaction and form participation."
-      },
-      {
-        "name": "required",
-        "type": "boolean",
-        "default": "false",
-        "description": "Marks the control as required."
       },
       {
         "name": "label",
@@ -1968,10 +1774,60 @@ export const components: ComponentDoc[] = [
         "description": "Visible label."
       },
       {
-        "name": "helpText",
+        "name": "name",
         "type": "string",
         "default": "''",
-        "description": "Help text shown below the control."
+        "description": "Form field name."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the listbox is open."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Text shown when nothing is selected."
+      },
+      {
+        "name": "presentation",
+        "type": "SelectPresentation",
+        "default": "'auto'",
+        "description": "Presentation request: auto, popover or sheet."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "size",
+        "type": "SelectSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
       },
       {
         "name": "errorMessage",
@@ -1980,22 +1836,22 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown when the control is invalid."
       },
       {
+        "name": "form",
+        "type": "HTMLFormElement | null",
+        "default": "",
+        "description": "The associated form, when available."
+      },
+      {
+        "name": "helpText",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
         "name": "invalid",
         "type": "boolean",
         "default": "false",
         "description": "Forces the invalid state."
-      },
-      {
-        "name": "formControl",
-        "type": "FormControlController",
-        "default": "new FormControlController(this, options)",
-        "description": ""
-      },
-      {
-        "name": "field",
-        "type": "FormFieldController",
-        "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
-        "description": ""
       },
       {
         "name": "isDisabled",
@@ -2004,16 +1860,64 @@ export const components: ComponentDoc[] = [
         "description": "Effective disabled state, including a disabled fieldset/form."
       },
       {
-        "name": "isFieldInvalid",
-        "type": "boolean",
-        "default": "",
-        "description": "Control-specific invalid state, combined with `invalid` and `touched`."
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
       },
       {
-        "name": "inlineLabel",
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "open",
         "type": "boolean",
+        "default": "false",
+        "description": "Whether the listbox is open."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Text shown when nothing is selected."
+      },
+      {
+        "name": "presentation",
+        "type": "SelectPresentation",
+        "default": "'auto'",
+        "description": "Presentation request: auto, popover or sheet."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "resolvedPresentation",
+        "type": "'popover' | 'sheet'",
         "default": "",
-        "description": "Renders the label beside the control instead of above it."
+        "description": "Effective presentation for the current viewport."
+      },
+      {
+        "name": "size",
+        "type": "SelectSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "validationMessage",
+        "type": "string",
+        "default": "",
+        "description": "Current validity message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
       }
     ],
     "events": [
@@ -2024,16 +1928,16 @@ export const components: ComponentDoc[] = [
         "description": "Emitted when the value changes. `detail.value` contains the value."
       },
       {
-        "name": "lm-open",
-        "type": "",
-        "default": "",
-        "description": "Emitted when the listbox opens. `detail.presentation` contains the presentation."
-      },
-      {
         "name": "lm-close",
         "type": "",
         "default": "",
         "description": "Emitted when the listbox closes. `detail.presentation` contains the presentation."
+      },
+      {
+        "name": "lm-open",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the listbox opens. `detail.presentation` contains the presentation."
       }
     ],
     "slots": [
@@ -2044,19 +1948,25 @@ export const components: ComponentDoc[] = [
         "description": "Native `<option>` or rich `lm-option` elements used as the data source."
       },
       {
-        "name": "label",
-        "type": "",
-        "default": "",
-        "description": "Label content. Takes precedence over the `label` property."
-      },
-      {
         "name": "help-text",
         "type": "",
         "default": "",
         "description": "Help content. Takes precedence over the `help-text` property."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Label content. Takes precedence over the `label` property."
       }
     ],
     "parts": [
+      {
+        "name": "backdrop",
+        "type": "",
+        "default": "",
+        "description": "The sheet backdrop."
+      },
       {
         "name": "field",
         "type": "",
@@ -2064,28 +1974,16 @@ export const components: ComponentDoc[] = [
         "description": "The label, trigger and help wrapper."
       },
       {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "The help or error message."
+      },
+      {
         "name": "label",
         "type": "",
         "default": "",
         "description": "The visible label."
-      },
-      {
-        "name": "required",
-        "type": "",
-        "default": "",
-        "description": "The required indicator."
-      },
-      {
-        "name": "trigger",
-        "type": "",
-        "default": "",
-        "description": "The trigger button."
-      },
-      {
-        "name": "value",
-        "type": "",
-        "default": "",
-        "description": "The selected label or placeholder."
       },
       {
         "name": "listbox",
@@ -2106,16 +2004,22 @@ export const components: ComponentDoc[] = [
         "description": "Cloned rich option content."
       },
       {
-        "name": "value-content",
+        "name": "popover",
         "type": "",
         "default": "",
-        "description": "Cloned selected option content."
+        "description": "The anchored popover panel."
       },
       {
-        "name": "help-text",
+        "name": "required",
         "type": "",
         "default": "",
-        "description": "The help or error message."
+        "description": "The required indicator."
+      },
+      {
+        "name": "sheet",
+        "type": "",
+        "default": "",
+        "description": "The sheet panel."
       },
       {
         "name": "surface",
@@ -2124,36 +2028,36 @@ export const components: ComponentDoc[] = [
         "description": "The floating surface."
       },
       {
-        "name": "popover",
+        "name": "trigger",
         "type": "",
         "default": "",
-        "description": "The anchored popover panel."
+        "description": "The trigger button."
       },
       {
-        "name": "backdrop",
+        "name": "value",
         "type": "",
         "default": "",
-        "description": "The sheet backdrop."
+        "description": "The selected label or placeholder."
       },
       {
-        "name": "sheet",
+        "name": "value-content",
         "type": "",
         "default": "",
-        "description": "The sheet panel."
+        "description": "Cloned selected option content."
       }
     ],
     "cssProperties": [
-      {
-        "name": "--lm-select-height",
-        "type": "",
-        "default": "",
-        "description": "Trigger height."
-      },
       {
         "name": "--lm-select-bg",
         "type": "",
         "default": "",
         "description": "Trigger background."
+      },
+      {
+        "name": "--lm-select-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
       },
       {
         "name": "--lm-select-fg",
@@ -2162,10 +2066,10 @@ export const components: ComponentDoc[] = [
         "description": "Text color."
       },
       {
-        "name": "--lm-select-border",
+        "name": "--lm-select-height",
         "type": "",
         "default": "",
-        "description": "Border color."
+        "description": "Trigger height."
       }
     ]
   },
@@ -2176,76 +2080,16 @@ export const components: ComponentDoc[] = [
     "description": "A range slider with a label, optional value display and native form support.",
     "attributes": [
       {
-        "name": "size",
-        "type": "SliderSize",
-        "default": "'md'",
-        "description": "Control size."
-      },
-      {
-        "name": "min",
-        "type": "string",
-        "default": "'0'",
-        "description": "Minimum value."
-      },
-      {
-        "name": "max",
-        "type": "string",
-        "default": "'100'",
-        "description": "Maximum value."
-      },
-      {
-        "name": "step",
-        "type": "string",
-        "default": "'1'",
-        "description": "Step increment."
-      },
-      {
-        "name": "show-value",
-        "type": "boolean",
-        "default": "true",
-        "description": "Shows the numeric value next to the label."
-      },
-      {
         "name": "aria-label",
         "type": "string",
         "default": "''",
         "description": "Accessible name when no visible label is rendered."
       },
       {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Form field name."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "''",
-        "description": "Form field value."
-      },
-      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
         "description": "Disables interaction and form participation."
-      },
-      {
-        "name": "required",
-        "type": "boolean",
-        "default": "false",
-        "description": "Marks the control as required."
-      },
-      {
-        "name": "label",
-        "type": "string",
-        "default": "''",
-        "description": "Visible label."
-      },
-      {
-        "name": "help-text",
-        "type": "string",
-        "default": "''",
-        "description": "Help text shown below the control."
       },
       {
         "name": "error-message",
@@ -2254,90 +2098,16 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown when the control is invalid."
       },
       {
+        "name": "help-text",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
         "name": "invalid",
         "type": "boolean",
         "default": "false",
         "description": "Forces the invalid state."
-      }
-    ],
-    "properties": [
-      {
-        "name": "size",
-        "type": "SliderSize",
-        "default": "'md'",
-        "description": "Control size."
-      },
-      {
-        "name": "min",
-        "type": "string",
-        "default": "'0'",
-        "description": "Minimum value."
-      },
-      {
-        "name": "max",
-        "type": "string",
-        "default": "'100'",
-        "description": "Maximum value."
-      },
-      {
-        "name": "step",
-        "type": "string",
-        "default": "'1'",
-        "description": "Step increment."
-      },
-      {
-        "name": "showValue",
-        "type": "boolean",
-        "default": "true",
-        "description": "Shows the numeric value next to the label."
-      },
-      {
-        "name": "ariaLabel",
-        "type": "string",
-        "default": "''",
-        "description": "Accessible name when no visible label is rendered."
-      },
-      {
-        "name": "form",
-        "type": "HTMLFormElement | null",
-        "default": "",
-        "description": "The associated form, when available."
-      },
-      {
-        "name": "validationMessage",
-        "type": "string",
-        "default": "",
-        "description": "Current validity message."
-      },
-      {
-        "name": "valueAsNumber",
-        "type": "number",
-        "default": "",
-        "description": "Current value as a number."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "'50'",
-        "description": "Form field value."
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Form field name."
-      },
-      {
-        "name": "disabled",
-        "type": "boolean",
-        "default": "false",
-        "description": "Disables interaction and form participation."
-      },
-      {
-        "name": "required",
-        "type": "boolean",
-        "default": "false",
-        "description": "Marks the control as required."
       },
       {
         "name": "label",
@@ -2346,10 +2116,66 @@ export const components: ComponentDoc[] = [
         "description": "Visible label."
       },
       {
-        "name": "helpText",
+        "name": "max",
+        "type": "string",
+        "default": "'100'",
+        "description": "Maximum value."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "default": "'0'",
+        "description": "Minimum value."
+      },
+      {
+        "name": "name",
         "type": "string",
         "default": "''",
-        "description": "Help text shown below the control."
+        "description": "Form field name."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "show-value",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the numeric value next to the label."
+      },
+      {
+        "name": "size",
+        "type": "SliderSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "step",
+        "type": "string",
+        "default": "'1'",
+        "description": "Step increment."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
       },
       {
         "name": "errorMessage",
@@ -2358,22 +2184,22 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown when the control is invalid."
       },
       {
+        "name": "form",
+        "type": "HTMLFormElement | null",
+        "default": "",
+        "description": "The associated form, when available."
+      },
+      {
+        "name": "helpText",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
         "name": "invalid",
         "type": "boolean",
         "default": "false",
         "description": "Forces the invalid state."
-      },
-      {
-        "name": "formControl",
-        "type": "FormControlController",
-        "default": "new FormControlController(this, options)",
-        "description": ""
-      },
-      {
-        "name": "field",
-        "type": "FormFieldController",
-        "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
-        "description": ""
       },
       {
         "name": "isDisabled",
@@ -2382,44 +2208,98 @@ export const components: ComponentDoc[] = [
         "description": "Effective disabled state, including a disabled fieldset/form."
       },
       {
-        "name": "isFieldInvalid",
-        "type": "boolean",
-        "default": "",
-        "description": "Control-specific invalid state, combined with `invalid` and `touched`."
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
       },
       {
-        "name": "inlineLabel",
+        "name": "max",
+        "type": "string",
+        "default": "'100'",
+        "description": "Maximum value."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "default": "'0'",
+        "description": "Minimum value."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "required",
         "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "showValue",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the numeric value next to the label."
+      },
+      {
+        "name": "size",
+        "type": "SliderSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "step",
+        "type": "string",
+        "default": "'1'",
+        "description": "Step increment."
+      },
+      {
+        "name": "validationMessage",
+        "type": "string",
         "default": "",
-        "description": "Renders the label beside the control instead of above it."
+        "description": "Current validity message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "'50'",
+        "description": "Form field value."
+      },
+      {
+        "name": "valueAsNumber",
+        "type": "number",
+        "default": "",
+        "description": "Current value as a number."
       }
     ],
     "events": [
-      {
-        "name": "lm-input",
-        "type": "",
-        "default": "",
-        "description": "Emitted on every value change. `detail` contains `value` and `valueAsNumber`."
-      },
       {
         "name": "lm-change",
         "type": "",
         "default": "",
         "description": "Emitted when the user commits a value. `detail` contains `value` and `valueAsNumber`."
+      },
+      {
+        "name": "lm-input",
+        "type": "",
+        "default": "",
+        "description": "Emitted on every value change. `detail` contains `value` and `valueAsNumber`."
       }
     ],
     "slots": [
-      {
-        "name": "label",
-        "type": "",
-        "default": "",
-        "description": "Label content. Takes precedence over the `label` property."
-      },
       {
         "name": "help-text",
         "type": "",
         "default": "",
         "description": "Help content. Takes precedence over the `help-text` property."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Label content. Takes precedence over the `label` property."
       }
     ],
     "parts": [
@@ -2430,16 +2310,16 @@ export const components: ComponentDoc[] = [
         "description": "The label, slider and help wrapper."
       },
       {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "The help or error message."
+      },
+      {
         "name": "label",
         "type": "",
         "default": "",
         "description": "The visible label."
-      },
-      {
-        "name": "value",
-        "type": "",
-        "default": "",
-        "description": "The displayed value."
       },
       {
         "name": "slider",
@@ -2448,10 +2328,10 @@ export const components: ComponentDoc[] = [
         "description": "The native range input."
       },
       {
-        "name": "help-text",
+        "name": "value",
         "type": "",
         "default": "",
-        "description": "The help or error message."
+        "description": "The displayed value."
       }
     ],
     "cssProperties": [
@@ -2462,16 +2342,16 @@ export const components: ComponentDoc[] = [
         "description": "Filled track and thumb color."
       },
       {
-        "name": "--lm-slider-track",
-        "type": "",
-        "default": "",
-        "description": "Empty track color."
-      },
-      {
         "name": "--lm-slider-thumb",
         "type": "",
         "default": "",
         "description": "Thumb border color."
+      },
+      {
+        "name": "--lm-slider-track",
+        "type": "",
+        "default": "",
+        "description": "Empty track color."
       }
     ]
   },
@@ -2482,30 +2362,30 @@ export const components: ComponentDoc[] = [
     "description": "A loading indicator with a status role.",
     "attributes": [
       {
-        "name": "size",
-        "type": "SpinnerSize",
-        "default": "'md'",
-        "description": "Spinner size."
-      },
-      {
         "name": "label",
         "type": "string",
         "default": "'Loading'",
         "description": "Accessible loading message."
+      },
+      {
+        "name": "size",
+        "type": "SpinnerSize",
+        "default": "'md'",
+        "description": "Spinner size."
       }
     ],
     "properties": [
       {
-        "name": "size",
-        "type": "SpinnerSize",
-        "default": "'md'",
-        "description": "Spinner size."
-      },
-      {
         "name": "label",
         "type": "string",
         "default": "'Loading'",
         "description": "Accessible loading message."
+      },
+      {
+        "name": "size",
+        "type": "SpinnerSize",
+        "default": "'md'",
+        "description": "Spinner size."
       }
     ],
     "events": [],
@@ -2534,54 +2414,54 @@ export const components: ComponentDoc[] = [
     "description": "Stacks its children vertically with a consistent gap.",
     "attributes": [
       {
-        "name": "gap",
-        "type": "LayoutGap",
-        "default": "'md'",
-        "description": "Space between children."
-      },
-      {
         "name": "align",
         "type": "LayoutAlign",
         "default": "'stretch'",
         "description": "Cross-axis alignment of the children."
       },
       {
-        "name": "justify",
-        "type": "LayoutJustify",
-        "default": "'start'",
-        "description": "Main-axis distribution of the children."
-      },
-      {
         "name": "container",
         "type": "LayoutContainer",
         "default": "'inline-size'",
         "description": "Size-container behavior for descendants."
+      },
+      {
+        "name": "gap",
+        "type": "LayoutGap",
+        "default": "'md'",
+        "description": "Space between children."
+      },
+      {
+        "name": "justify",
+        "type": "LayoutJustify",
+        "default": "'start'",
+        "description": "Main-axis distribution of the children."
       }
     ],
     "properties": [
       {
-        "name": "gap",
-        "type": "LayoutGap",
-        "default": "'md'",
-        "description": "Space between children."
-      },
-      {
         "name": "align",
         "type": "LayoutAlign",
         "default": "'stretch'",
         "description": "Cross-axis alignment of the children."
       },
       {
-        "name": "justify",
-        "type": "LayoutJustify",
-        "default": "'start'",
-        "description": "Main-axis distribution of the children."
-      },
-      {
         "name": "container",
         "type": "LayoutContainer",
         "default": "'inline-size'",
         "description": "Size-container behavior for descendants."
+      },
+      {
+        "name": "gap",
+        "type": "LayoutGap",
+        "default": "'md'",
+        "description": "Space between children."
+      },
+      {
+        "name": "justify",
+        "type": "LayoutJustify",
+        "default": "'start'",
+        "description": "Main-axis distribution of the children."
       }
     ],
     "events": [],
@@ -2610,10 +2490,10 @@ export const components: ComponentDoc[] = [
     "description": "A switch for boolean settings, with a label, help text and native form support.",
     "attributes": [
       {
-        "name": "size",
-        "type": "SwitchSize",
-        "default": "'md'",
-        "description": "Control size."
+        "name": "aria-label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
       },
       {
         "name": "checked",
@@ -2622,46 +2502,10 @@ export const components: ComponentDoc[] = [
         "description": "Checked state."
       },
       {
-        "name": "aria-label",
-        "type": "string",
-        "default": "''",
-        "description": "Accessible name when no visible label is rendered."
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Form field name."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "''",
-        "description": "Form field value."
-      },
-      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
         "description": "Disables interaction and form participation."
-      },
-      {
-        "name": "required",
-        "type": "boolean",
-        "default": "false",
-        "description": "Marks the control as required."
-      },
-      {
-        "name": "label",
-        "type": "string",
-        "default": "''",
-        "description": "Visible label."
-      },
-      {
-        "name": "help-text",
-        "type": "string",
-        "default": "''",
-        "description": "Help text shown below the control."
       },
       {
         "name": "error-message",
@@ -2670,78 +2514,16 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown when the control is invalid."
       },
       {
+        "name": "help-text",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
         "name": "invalid",
         "type": "boolean",
         "default": "false",
         "description": "Forces the invalid state."
-      }
-    ],
-    "properties": [
-      {
-        "name": "size",
-        "type": "SwitchSize",
-        "default": "'md'",
-        "description": "Control size."
-      },
-      {
-        "name": "checked",
-        "type": "boolean",
-        "default": "false",
-        "description": "Checked state."
-      },
-      {
-        "name": "ariaLabel",
-        "type": "string",
-        "default": "''",
-        "description": "Accessible name when no visible label is rendered."
-      },
-      {
-        "name": "form",
-        "type": "HTMLFormElement | null",
-        "default": "",
-        "description": "The associated form, when available."
-      },
-      {
-        "name": "validationMessage",
-        "type": "string",
-        "default": "",
-        "description": "Current validity message."
-      },
-      {
-        "name": "inlineLabel",
-        "type": "boolean",
-        "default": "",
-        "description": "Renders the label beside the control instead of above it."
-      },
-      {
-        "name": "isFieldInvalid",
-        "type": "boolean",
-        "default": "",
-        "description": "Control-specific invalid state, combined with `invalid` and `touched`."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "'on'",
-        "description": "Form field value."
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Form field name."
-      },
-      {
-        "name": "disabled",
-        "type": "boolean",
-        "default": "false",
-        "description": "Disables interaction and form participation."
-      },
-      {
-        "name": "required",
-        "type": "boolean",
-        "default": "false",
-        "description": "Marks the control as required."
       },
       {
         "name": "label",
@@ -2750,10 +2532,48 @@ export const components: ComponentDoc[] = [
         "description": "Visible label."
       },
       {
-        "name": "helpText",
+        "name": "name",
         "type": "string",
         "default": "''",
-        "description": "Help text shown below the control."
+        "description": "Form field name."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "size",
+        "type": "SwitchSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "default": "false",
+        "description": "Checked state."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
       },
       {
         "name": "errorMessage",
@@ -2762,28 +2582,64 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown when the control is invalid."
       },
       {
+        "name": "form",
+        "type": "HTMLFormElement | null",
+        "default": "",
+        "description": "The associated form, when available."
+      },
+      {
+        "name": "helpText",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
         "name": "invalid",
         "type": "boolean",
         "default": "false",
         "description": "Forces the invalid state."
       },
       {
-        "name": "formControl",
-        "type": "FormControlController",
-        "default": "new FormControlController(this, options)",
-        "description": ""
-      },
-      {
-        "name": "field",
-        "type": "FormFieldController",
-        "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
-        "description": ""
-      },
-      {
         "name": "isDisabled",
         "type": "boolean",
         "default": "",
         "description": "Effective disabled state, including a disabled fieldset/form."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "size",
+        "type": "SwitchSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "validationMessage",
+        "type": "string",
+        "default": "",
+        "description": "Current validity message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "'on'",
+        "description": "Form field value."
       }
     ],
     "events": [
@@ -2796,19 +2652,25 @@ export const components: ComponentDoc[] = [
     ],
     "slots": [
       {
-        "name": "label",
-        "type": "",
-        "default": "",
-        "description": "Label content. Takes precedence over the `label` property."
-      },
-      {
         "name": "help-text",
         "type": "",
         "default": "",
         "description": "Help content. Takes precedence over the `help-text` property."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Label content. Takes precedence over the `label` property."
       }
     ],
     "parts": [
+      {
+        "name": "control",
+        "type": "",
+        "default": "",
+        "description": "The switch and label row."
+      },
       {
         "name": "field",
         "type": "",
@@ -2816,10 +2678,10 @@ export const components: ComponentDoc[] = [
         "description": "The control and help text wrapper."
       },
       {
-        "name": "control",
+        "name": "help-text",
         "type": "",
         "default": "",
-        "description": "The switch and label row."
+        "description": "The help or error message."
       },
       {
         "name": "input",
@@ -2838,21 +2700,9 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The required indicator."
-      },
-      {
-        "name": "help-text",
-        "type": "",
-        "default": "",
-        "description": "The help or error message."
       }
     ],
     "cssProperties": [
-      {
-        "name": "--lm-switch-width",
-        "type": "",
-        "default": "",
-        "description": "Track width."
-      },
       {
         "name": "--lm-switch-height",
         "type": "",
@@ -2870,6 +2720,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Checked track color."
+      },
+      {
+        "name": "--lm-switch-width",
+        "type": "",
+        "default": "",
+        "description": "Track width."
       }
     ]
   },
@@ -2880,22 +2736,10 @@ export const components: ComponentDoc[] = [
     "description": "A multi-line text field with a label, help text and native form support.",
     "attributes": [
       {
-        "name": "size",
-        "type": "TextareaSize",
-        "default": "'md'",
-        "description": "Control size."
-      },
-      {
-        "name": "resize",
-        "type": "TextareaResize",
-        "default": "'vertical'",
-        "description": "Resize behavior."
-      },
-      {
-        "name": "placeholder",
+        "name": "aria-label",
         "type": "string",
         "default": "''",
-        "description": "Native placeholder."
+        "description": "Accessible name when no visible label is rendered."
       },
       {
         "name": "autocomplete",
@@ -2904,70 +2748,10 @@ export const components: ComponentDoc[] = [
         "description": "Native autocomplete hint."
       },
       {
-        "name": "rows",
-        "type": "number",
-        "default": "3",
-        "description": "Visible rows."
-      },
-      {
-        "name": "minlength",
-        "type": "number | undefined",
-        "default": "",
-        "description": "Minimum length."
-      },
-      {
-        "name": "maxlength",
-        "type": "number | undefined",
-        "default": "",
-        "description": "Maximum length."
-      },
-      {
-        "name": "readonly",
-        "type": "boolean",
-        "default": "false",
-        "description": "Prevents editing while keeping the value."
-      },
-      {
-        "name": "aria-label",
-        "type": "string",
-        "default": "''",
-        "description": "Accessible name when no visible label is rendered."
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Form field name."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "''",
-        "description": "Form field value."
-      },
-      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
         "description": "Disables interaction and form participation."
-      },
-      {
-        "name": "required",
-        "type": "boolean",
-        "default": "false",
-        "description": "Marks the control as required."
-      },
-      {
-        "name": "label",
-        "type": "string",
-        "default": "''",
-        "description": "Visible label."
-      },
-      {
-        "name": "help-text",
-        "type": "string",
-        "default": "''",
-        "description": "Help text shown below the control."
       },
       {
         "name": "error-message",
@@ -2976,108 +2760,16 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown when the control is invalid."
       },
       {
+        "name": "help-text",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
         "name": "invalid",
         "type": "boolean",
         "default": "false",
         "description": "Forces the invalid state."
-      }
-    ],
-    "properties": [
-      {
-        "name": "size",
-        "type": "TextareaSize",
-        "default": "'md'",
-        "description": "Control size."
-      },
-      {
-        "name": "resize",
-        "type": "TextareaResize",
-        "default": "'vertical'",
-        "description": "Resize behavior."
-      },
-      {
-        "name": "placeholder",
-        "type": "string",
-        "default": "''",
-        "description": "Native placeholder."
-      },
-      {
-        "name": "autocomplete",
-        "type": "string",
-        "default": "''",
-        "description": "Native autocomplete hint."
-      },
-      {
-        "name": "rows",
-        "type": "number",
-        "default": "3",
-        "description": "Visible rows."
-      },
-      {
-        "name": "minlength",
-        "type": "number | undefined",
-        "default": "",
-        "description": "Minimum length."
-      },
-      {
-        "name": "maxlength",
-        "type": "number | undefined",
-        "default": "",
-        "description": "Maximum length."
-      },
-      {
-        "name": "readonly",
-        "type": "boolean",
-        "default": "false",
-        "description": "Prevents editing while keeping the value."
-      },
-      {
-        "name": "ariaLabel",
-        "type": "string",
-        "default": "''",
-        "description": "Accessible name when no visible label is rendered."
-      },
-      {
-        "name": "form",
-        "type": "HTMLFormElement | null",
-        "default": "",
-        "description": "The associated form, when available."
-      },
-      {
-        "name": "validationMessage",
-        "type": "string",
-        "default": "",
-        "description": "Current validity message."
-      },
-      {
-        "name": "isFieldInvalid",
-        "type": "boolean",
-        "default": "",
-        "description": "Control-specific invalid state, combined with `invalid` and `touched`."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "''",
-        "description": "Form field value."
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Form field name."
-      },
-      {
-        "name": "disabled",
-        "type": "boolean",
-        "default": "false",
-        "description": "Disables interaction and form participation."
-      },
-      {
-        "name": "required",
-        "type": "boolean",
-        "default": "false",
-        "description": "Marks the control as required."
       },
       {
         "name": "label",
@@ -3086,10 +2778,84 @@ export const components: ComponentDoc[] = [
         "description": "Visible label."
       },
       {
-        "name": "helpText",
+        "name": "maxlength",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Maximum length."
+      },
+      {
+        "name": "minlength",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Minimum length."
+      },
+      {
+        "name": "name",
         "type": "string",
         "default": "''",
-        "description": "Help text shown below the control."
+        "description": "Form field name."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Native placeholder."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the value."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "resize",
+        "type": "TextareaResize",
+        "default": "'vertical'",
+        "description": "Resize behavior."
+      },
+      {
+        "name": "rows",
+        "type": "number",
+        "default": "3",
+        "description": "Visible rows."
+      },
+      {
+        "name": "size",
+        "type": "TextareaSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "autocomplete",
+        "type": "string",
+        "default": "''",
+        "description": "Native autocomplete hint."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
       },
       {
         "name": "errorMessage",
@@ -3098,22 +2864,22 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown when the control is invalid."
       },
       {
+        "name": "form",
+        "type": "HTMLFormElement | null",
+        "default": "",
+        "description": "The associated form, when available."
+      },
+      {
+        "name": "helpText",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
         "name": "invalid",
         "type": "boolean",
         "default": "false",
         "description": "Forces the invalid state."
-      },
-      {
-        "name": "formControl",
-        "type": "FormControlController",
-        "default": "new FormControlController(this, options)",
-        "description": ""
-      },
-      {
-        "name": "field",
-        "type": "FormFieldController",
-        "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
-        "description": ""
       },
       {
         "name": "isDisabled",
@@ -3122,46 +2888,124 @@ export const components: ComponentDoc[] = [
         "description": "Effective disabled state, including a disabled fieldset/form."
       },
       {
-        "name": "inlineLabel",
-        "type": "boolean",
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "maxlength",
+        "type": "number | undefined",
         "default": "",
-        "description": "Renders the label beside the control instead of above it."
+        "description": "Maximum length."
+      },
+      {
+        "name": "minlength",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Minimum length."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Native placeholder."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the value."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "resize",
+        "type": "TextareaResize",
+        "default": "'vertical'",
+        "description": "Resize behavior."
+      },
+      {
+        "name": "rows",
+        "type": "number",
+        "default": "3",
+        "description": "Visible rows."
+      },
+      {
+        "name": "size",
+        "type": "TextareaSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "validationMessage",
+        "type": "string",
+        "default": "",
+        "description": "Current validity message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
       }
     ],
     "events": [
-      {
-        "name": "lm-input",
-        "type": "",
-        "default": "",
-        "description": "Emitted on every user edit. `detail.value` contains the value."
-      },
       {
         "name": "lm-change",
         "type": "",
         "default": "",
         "description": "Emitted when the user commits a value. `detail.value` contains the value."
+      },
+      {
+        "name": "lm-input",
+        "type": "",
+        "default": "",
+        "description": "Emitted on every user edit. `detail.value` contains the value."
       }
     ],
     "slots": [
-      {
-        "name": "label",
-        "type": "",
-        "default": "",
-        "description": "Label content. Takes precedence over the `label` property."
-      },
       {
         "name": "help-text",
         "type": "",
         "default": "",
         "description": "Help content. Takes precedence over the `help-text` property."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Label content. Takes precedence over the `label` property."
       }
     ],
     "parts": [
+      {
+        "name": "control",
+        "type": "",
+        "default": "",
+        "description": "The visual textarea frame."
+      },
       {
         "name": "field",
         "type": "",
         "default": "",
         "description": "The label, control and help text wrapper."
+      },
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "The help or error message."
       },
       {
         "name": "label",
@@ -3176,36 +3020,24 @@ export const components: ComponentDoc[] = [
         "description": "The required indicator."
       },
       {
-        "name": "control",
-        "type": "",
-        "default": "",
-        "description": "The visual textarea frame."
-      },
-      {
         "name": "textarea",
         "type": "",
         "default": "",
         "description": "The native textarea."
-      },
-      {
-        "name": "help-text",
-        "type": "",
-        "default": "",
-        "description": "The help or error message."
       }
     ],
     "cssProperties": [
-      {
-        "name": "--lm-textarea-min-height",
-        "type": "",
-        "default": "",
-        "description": "Minimum control height."
-      },
       {
         "name": "--lm-textarea-bg",
         "type": "",
         "default": "",
         "description": "Control background."
+      },
+      {
+        "name": "--lm-textarea-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
       },
       {
         "name": "--lm-textarea-fg",
@@ -3214,10 +3046,10 @@ export const components: ComponentDoc[] = [
         "description": "Text color."
       },
       {
-        "name": "--lm-textarea-border",
+        "name": "--lm-textarea-min-height",
         "type": "",
         "default": "",
-        "description": "Border color."
+        "description": "Minimum control height."
       }
     ]
   }
