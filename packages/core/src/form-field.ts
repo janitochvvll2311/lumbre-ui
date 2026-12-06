@@ -1,6 +1,7 @@
 import { css, html, nothing } from 'lit';
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
 import { createId } from './id.js';
+import { msg } from './i18n.js';
 import { visuallyHiddenStyles } from './styles.js';
 
 export interface FormFieldHost extends ReactiveControllerHost, HTMLElement {
@@ -87,7 +88,7 @@ export class FormFieldController implements ReactiveController {
       this.host.errorMessage ||
       this.options.validationMessage?.() ||
       this.options.invalidMessage ||
-      'Invalid value'
+      msg('Invalid value', { id: 'form.invalid' })
     );
   }
 

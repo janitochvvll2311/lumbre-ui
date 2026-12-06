@@ -1,5 +1,6 @@
 import { html } from 'lit';
 import { defineElement, LumbreElement } from '@lumbre-ui/core';
+import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { spinnerStyles } from './spinner.styles.js';
 
 export type SpinnerSize = 'sm' | 'md' | 'lg';
@@ -31,11 +32,13 @@ export class LmSpinner extends LumbreElement {
   constructor() {
     super();
     this.size = 'md';
-    this.label = 'Loading';
+    this.label = '';
+    enableLocaleUpdates(this);
   }
 
   protected render() {
-    return html`<span part="base" class="base" role="status" aria-label=${this.label}></span>`;
+    const label = this.label || msg('Loading', { id: 'spinner.loading' });
+    return html`<span part="base" class="base" role="status" aria-label=${label}></span>`;
   }
 }
 

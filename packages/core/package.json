@@ -4,11 +4,17 @@
   "description": "Core primitives for Lumbre UI.",
   "license": "MIT",
   "type": "module",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./i18n": {
+      "types": "./dist/i18n.d.ts",
+      "import": "./dist/i18n.js"
     },
     "./package.json": "./package.json"
   },
@@ -16,7 +22,7 @@
     "build": "vite build"
   },
   "peerDependencies": {
-    "lit": "^3.0.0"
+    "lit": "^3.2.0"
   },
   "devDependencies": {
     "lit": "^3.0.0"
@@ -29,5 +35,8 @@
     "type": "git",
     "url": "git+https://github.com/janitochvvll2311/lumbre-ui.git",
     "directory": "packages/core"
+  },
+  "dependencies": {
+    "@lit/localize": "^0.12.2"
   }
 }

@@ -5,6 +5,7 @@ import {
   LumbreFormControl,
   type FormControlControllerOptions,
 } from '@lumbre-ui/core';
+import { msg } from '@lumbre-ui/core/i18n';
 import { textareaStyles } from './textarea.styles.js';
 
 export type TextareaSize = 'sm' | 'md' | 'lg';
@@ -238,11 +239,14 @@ export class LmTextarea extends LumbreFormControl {
     if (validity.tooLong) flags.tooLong = true;
     if (this.invalid) flags.customError = true;
 
+    const nativeMessage = validity.valueMissing
+      ? msg('Please fill out this field.', { id: 'form.valueMissing' })
+      : textarea.validationMessage;
     const message = this.invalid
-      ? this.errorMessage || 'Invalid value'
+      ? this.errorMessage || msg('Invalid value', { id: 'textarea.invalid' })
       : validity.valid
         ? ''
-        : this.errorMessage || textarea.validationMessage;
+        : this.errorMessage || nativeMessage;
 
     this.lastValidationMessage = message;
     this.formControl.setValidity(flags, message, textarea);

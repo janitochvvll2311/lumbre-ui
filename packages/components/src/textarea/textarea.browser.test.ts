@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import axe from 'axe-core';
 import { userEvent } from 'vitest/browser';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './textarea.js';
@@ -160,5 +161,20 @@ describe('lm-textarea in the browser', () => {
     textarea.reportValidity();
     await textarea.updateComplete;
     expect(textarea.shadowRoot?.querySelector('.help.error')).not.toBeNull();
+  });
+
+  it('localizes the required message', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    const textarea = createTextarea();
+    textarea.required = true;
+    await textarea.updateComplete;
+
+    textarea.reportValidity();
+    await textarea.updateComplete;
+    expect(textarea.shadowRoot?.querySelector('.help.error')?.textContent).toContain(
+      'Completa este campo.',
+    );
+
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

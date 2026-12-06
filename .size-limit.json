@@ -3,102 +3,195 @@
     "name": "@lumbre-ui/core",
     "path": "packages/core/dist/index.js",
     "limit": "9 kB",
-    "ignore": ["lit", "lit/*"]
+    "ignore": [
+      "lit",
+      "lit/*"
+    ]
+  },
+  {
+    "name": "@lumbre-ui/core/i18n",
+    "path": "packages/core/dist/i18n.js",
+    "limit": "2 kB",
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lit/localize"
+    ]
   },
   {
     "name": "lm-button",
     "path": "packages/components/dist/button/index.js",
     "limit": "2.5 kB",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   },
   {
     "name": "lm-checkbox",
     "path": "packages/components/dist/checkbox/index.js",
     "limit": "2.3 kB",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   },
   {
     "name": "lm-cluster",
     "path": "packages/components/dist/cluster/index.js",
     "limit": "1 kB",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   },
   {
     "name": "lm-grid",
     "path": "packages/components/dist/grid/index.js",
     "limit": "1.2 kB",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   },
   {
     "name": "lm-icon",
     "path": "packages/components/dist/icon/index.js",
     "limit": "1.2 kB",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   },
   {
     "name": "lm-input",
     "path": "packages/components/dist/input/index.js",
     "limit": "2.8 kB",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   },
   {
     "name": "lm-option",
     "path": "packages/components/dist/option/index.js",
     "limit": "800 B",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   },
   {
     "name": "lm-page-grid",
     "path": "packages/components/dist/page-grid/index.js",
     "limit": "1 kB",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   },
   {
     "name": "lm-radio",
     "path": "packages/components/dist/radio/index.js",
     "limit": "2.1 kB",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   },
   {
     "name": "lm-radio-group",
     "path": "packages/components/dist/radio-group/index.js",
     "limit": "3.9 kB",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   },
   {
     "name": "lm-select",
     "path": "packages/components/dist/select/index.js",
     "limit": "5.2 kB",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   },
   {
     "name": "lm-slider",
     "path": "packages/components/dist/slider/index.js",
     "limit": "2.9 kB",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   },
   {
     "name": "lm-spinner",
     "path": "packages/components/dist/spinner/index.js",
     "limit": "800 B",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   },
   {
     "name": "lm-stack",
     "path": "packages/components/dist/stack/index.js",
     "limit": "950 B",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   },
   {
     "name": "lm-switch",
     "path": "packages/components/dist/switch/index.js",
     "limit": "2.3 kB",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   },
   {
     "name": "lm-textarea",
     "path": "packages/components/dist/textarea/index.js",
     "limit": "2.5 kB",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*"
+    ]
   }
 ]

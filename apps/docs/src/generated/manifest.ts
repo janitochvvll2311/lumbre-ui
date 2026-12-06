@@ -2364,7 +2364,7 @@ export const components: ComponentDoc[] = [
       {
         "name": "label",
         "type": "string",
-        "default": "'Loading'",
+        "default": "''",
         "description": "Accessible loading message."
       },
       {
@@ -2378,7 +2378,7 @@ export const components: ComponentDoc[] = [
       {
         "name": "label",
         "type": "string",
-        "default": "'Loading'",
+        "default": "''",
         "description": "Accessible loading message."
       },
       {

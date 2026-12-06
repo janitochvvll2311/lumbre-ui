@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import axe from 'axe-core';
 import { userEvent } from 'vitest/browser';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '../icon/index.js';
@@ -186,5 +187,20 @@ describe('lm-input in the browser', () => {
     expect(inputRect?.left).toBeDefined();
     expect(controlRect?.left).toBeDefined();
     expect((inputRect?.left ?? 0) - (controlRect?.left ?? 0)).toBeLessThan(16);
+  });
+
+  it('localizes the required message', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    const input = createInput();
+    input.required = true;
+    await input.updateComplete;
+
+    input.reportValidity();
+    await input.updateComplete;
+    expect(input.shadowRoot?.querySelector('.help.error')?.textContent).toContain(
+      'Completa este campo.',
+    );
+
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

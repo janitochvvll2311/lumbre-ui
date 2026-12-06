@@ -5,6 +5,7 @@ import {
   LumbreFormControl,
   type FormControlControllerOptions,
 } from '@lumbre-ui/core';
+import { msg } from '@lumbre-ui/core/i18n';
 import '../radio/radio.js';
 import { LmRadio } from '../radio/radio.js';
 import { radioGroupStyles } from './radio-group.styles.js';
@@ -278,9 +279,10 @@ export class LmRadioGroup extends LumbreFormControl {
 
     let message = '';
     if (this.invalid) {
-      message = this.errorMessage || 'Invalid value';
+      message = this.errorMessage || msg('Invalid value', { id: 'radioGroup.invalid' });
     } else if (flags.valueMissing) {
-      message = this.errorMessage || 'Please select an option.';
+      message =
+        this.errorMessage || msg('Please select an option.', { id: 'radioGroup.valueMissing' });
     }
 
     this.lastValidationMessage = message;

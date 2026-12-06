@@ -3,6 +3,7 @@ import { html, nothing } from 'lit';
 import axe from 'axe-core';
 import { LumbreFormControl } from './form-control-element.js';
 import { defineElement } from './define-element.js';
+import { configureLumbreLocalization } from './i18n.js';
 
 class TestFormControl extends LumbreFormControl {
   constructor() {
@@ -233,6 +234,27 @@ describe('LumbreFormControl in the browser', () => {
 
     expect(control.isDisabled).toBe(true);
     expect((control.shadowRoot?.querySelector('input') as HTMLInputElement).disabled).toBe(true);
+  });
+
+  it('revalidates the visible message when the locale changes', async () => {
+    await configureLumbreLocalization({ locale: 'en' });
+    const { control } = createControl();
+    control.required = true;
+    await control.updateComplete;
+
+    control.reportValidity();
+    await control.updateComplete;
+    expect(control.shadowRoot?.querySelector('.help.error')?.textContent).toContain(
+      'Please fill out this field.',
+    );
+
+    await configureLumbreLocalization({ locale: 'es' });
+    await control.updateComplete;
+    expect(control.shadowRoot?.querySelector('.help.error')?.textContent).toContain(
+      'Completa este campo.',
+    );
+
+    await configureLumbreLocalization({ locale: 'en' });
   });
 
   it('has no axe violations in help and error states', async () => {

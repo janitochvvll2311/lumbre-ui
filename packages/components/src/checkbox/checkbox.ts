@@ -1,5 +1,6 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { defineElement, formFieldStyles, LumbreFormControl } from '@lumbre-ui/core';
+import { msg } from '@lumbre-ui/core/i18n';
 import { checkboxStyles } from './checkbox.styles.js';
 
 export type CheckboxSize = 'sm' | 'md' | 'lg';
@@ -175,9 +176,9 @@ export class LmCheckbox extends LumbreFormControl {
 
     let message = '';
     if (this.invalid) {
-      message = this.errorMessage || 'Invalid value';
+      message = this.errorMessage || msg('Invalid value', { id: 'checkbox.invalid' });
     } else if (flags.valueMissing) {
-      message = this.errorMessage || 'Please check this box.';
+      message = this.errorMessage || msg('Please check this box.', { id: 'checkbox.valueMissing' });
     }
 
     this.lastValidationMessage = message;

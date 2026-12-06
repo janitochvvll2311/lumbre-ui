@@ -5,6 +5,7 @@ import {
   LumbreFormControl,
   type FormControlControllerOptions,
 } from '@lumbre-ui/core';
+import { msg } from '@lumbre-ui/core/i18n';
 import { sliderStyles } from './slider.styles.js';
 
 export type SliderSize = 'sm' | 'md' | 'lg';
@@ -218,7 +219,9 @@ export class LmSlider extends LumbreFormControl {
 
     if (this.invalid) flags.customError = true;
 
-    const message = this.invalid ? this.errorMessage || 'Invalid value' : '';
+    const message = this.invalid
+      ? this.errorMessage || msg('Invalid value', { id: 'slider.invalid' })
+      : '';
     this.lastValidationMessage = message;
     this.formControl.setValidity(flags, message, this.slider ?? undefined);
   }

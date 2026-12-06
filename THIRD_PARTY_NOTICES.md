@@ -10,6 +10,12 @@ Lumbre UI does not bundle the following packages into the published `@lumbre-ui/
 - Copyright: Google LLC
 - Source: https://github.com/lit/lit
 
+### @lit/localize
+
+- License: BSD-3-Clause
+- Copyright: Google LLC
+- Source: https://github.com/lit/lit/tree/main/packages/localize
+
 ## Bundled artwork
 
 ### Lucide
@@ -69,4 +75,3 @@ SOFTWARE.
 These are not distributed yet. Update this file and the package tarballs before they are bundled.
 
 - **@floating-ui/dom** — MIT — overlay positioning fallback.
-- **@lit/localize** — BSD-3-Clause — localization.
