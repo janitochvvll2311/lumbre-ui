@@ -3,9 +3,12 @@ import { userEvent } from 'vitest/browser';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './button/button.js';
+import './checkbox/checkbox.js';
 import './option/option.js';
 import './dropdown/dropdown.js';
 import './select/select.js';
+import './slider/slider.js';
+import './switch/switch.js';
 import './tooltip/tooltip.js';
 import type { LmDropdown } from './dropdown/dropdown.js';
 import type { LmOption } from './option/option.js';
@@ -130,5 +133,51 @@ describe('theme state colors', () => {
     );
     expect(getComputedStyle(surface).color).toBe(probe('color', '--lm-color-text'));
     expect(getComputedStyle(tip).borderTopColor).toBe(probe('color', '--lm-color-border'));
+  });
+
+  it('uses the danger focus ring for invalid controls', async () => {
+    const main = document.createElement('main');
+
+    const checkbox = document.createElement('lm-checkbox');
+    checkbox.setAttribute('label', 'Accept');
+    checkbox.setAttribute('invalid', '');
+
+    const toggle = document.createElement('lm-switch');
+    toggle.setAttribute('label', 'Notify');
+    toggle.setAttribute('invalid', '');
+
+    const selectControl = document.createElement('lm-select');
+    selectControl.setAttribute('label', 'Plan');
+    selectControl.setAttribute('invalid', '');
+    selectControl.innerHTML = '<option value="a">A</option>';
+
+    const slider = document.createElement('lm-slider');
+    slider.setAttribute('label', 'Volume');
+    slider.setAttribute('value', '40');
+    slider.setAttribute('invalid', '');
+
+    const cases = [
+      { host: checkbox, selector: 'input' },
+      { host: toggle, selector: 'input' },
+      { host: selectControl, selector: '.trigger' },
+      { host: slider, selector: 'input' },
+    ].map((entry) => {
+      const before = document.createElement('button');
+      before.textContent = 'Before';
+      main.append(before, entry.host);
+      return { ...entry, before };
+    });
+
+    document.body.append(main);
+    await Promise.all(cases.map((entry) => entry.host.updateComplete));
+
+    for (const entry of cases) {
+      entry.before.focus();
+      await userEvent.keyboard('{Tab}');
+      await entry.host.updateComplete;
+      const inner = entry.host.shadowRoot?.querySelector(entry.selector) as HTMLElement;
+      expect(inner).not.toBeNull();
+      expect(getComputedStyle(inner).outlineColor).toBe('rgb(180, 35, 51)');
+    }
   });
 });
