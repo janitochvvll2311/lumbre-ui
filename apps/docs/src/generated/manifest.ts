@@ -3052,5 +3052,112 @@ export const components: ComponentDoc[] = [
         "description": "Minimum control height."
       }
     ]
+  },
+  {
+    "tagName": "lm-tooltip",
+    "name": "LmTooltip",
+    "summary": "Accessible tooltip with hover, focus and touch triggers.",
+    "description": "A short, non-modal description anchored to its trigger.",
+    "attributes": [
+      {
+        "name": "close-delay",
+        "type": "number",
+        "default": "100",
+        "description": "Delay before closing, in milliseconds."
+      },
+      {
+        "name": "content",
+        "type": "string",
+        "default": "''",
+        "description": "Plain-text tooltip content."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables the tooltip."
+      },
+      {
+        "name": "open-delay",
+        "type": "number",
+        "default": "150",
+        "description": "Delay before opening, in milliseconds."
+      },
+      {
+        "name": "trigger",
+        "type": "TooltipTrigger",
+        "default": "'hover'",
+        "description": "Interaction that opens the tooltip."
+      }
+    ],
+    "properties": [
+      {
+        "name": "closeDelay",
+        "type": "number",
+        "default": "100",
+        "description": "Delay before closing, in milliseconds."
+      },
+      {
+        "name": "content",
+        "type": "string",
+        "default": "''",
+        "description": "Plain-text tooltip content."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables the tooltip."
+      },
+      {
+        "name": "openDelay",
+        "type": "number",
+        "default": "150",
+        "description": "Delay before opening, in milliseconds."
+      },
+      {
+        "name": "trigger",
+        "type": "TooltipTrigger",
+        "default": "'hover'",
+        "description": "Interaction that opens the tooltip."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "The trigger element."
+      },
+      {
+        "name": "content",
+        "type": "",
+        "default": "",
+        "description": "Rich tooltip content. Takes precedence over `content`."
+      }
+    ],
+    "parts": [
+      {
+        "name": "tooltip",
+        "type": "",
+        "default": "",
+        "description": "The tooltip surface."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-tooltip-bg",
+        "type": "",
+        "default": "",
+        "description": "Tooltip background."
+      },
+      {
+        "name": "--lm-tooltip-color",
+        "type": "",
+        "default": "",
+        "description": "Tooltip text color."
+      }
+    ]
   }
 ];

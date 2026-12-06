@@ -98,6 +98,10 @@
       "types": "./dist/textarea/index.d.ts",
       "import": "./dist/textarea/index.js"
     },
+    "./tooltip": {
+      "types": "./dist/tooltip/index.d.ts",
+      "import": "./dist/tooltip/index.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
