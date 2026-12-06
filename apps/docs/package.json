@@ -1,0 +1,16 @@
+{
+  "name": "@lumbre-ui/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "bun scripts/generate-manifest.mjs",
+    "predev": "bun run --cwd ../.. build:cem && bun run generate",
+    "dev": "vite",
+    "prebuild": "bun run --cwd ../.. build:cem && bun run generate",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lit": "^3.0.0"
+  }
+}

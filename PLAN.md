@@ -492,7 +492,8 @@ FloatingController → tooltip/dialog/dropdown/select
 **0.2 Repositorio e infraestructura**
 
 - [x] Monorepo Bun con `packages/{tokens,core,components}` y `apps/playground`; `bun.lock` versionado.
-- [ ] Añadir `packages/{icons,react}` y `apps/docs` en fases posteriores.
+- [x] Añadir `apps/docs` con tablas de API generadas desde el CEM.
+- [ ] Añadir `packages/{icons,react}` en fases posteriores.
 - [x] TypeScript estricto con `tsconfig.base.json`.
 - [x] Vite library mode, entry por componente y `exports` map.
 - [x] ESLint + `eslint-plugin-lit-a11y` + Prettier.
@@ -540,7 +541,7 @@ FloatingController → tooltip/dialog/dropdown/select
 - [x] Playground con demos de todos los componentes entregados.
 - [x] Selector de tema y viewport en playground.
 - [x] Documentación por componente con tablas de API.
-- [ ] Esqueleto del sitio de docs con tablas generadas desde el CEM.
+- [x] Esqueleto del sitio de docs con tablas generadas desde el CEM.
 - [x] Crear la org npm `@lumbre-ui` y un token con acceso.
 - [x] Publicación de un `0.0.0` de reserva en `@lumbre-ui`.
 

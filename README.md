@@ -2,7 +2,7 @@
 
 Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 
-**Estado:** Fase 1 completada. Formularios, primitivas de layout y `lm-page-grid` entregados. Deuda de Fase 0 pendiente: Firefox/WebKit, SSR smoke, `size-limit`, utilidades de test y fixtures, helper de Playwright de viewport, sitio de docs, Lucide, catálogos de `@lit/localize` y protección de `main`. La API de extensión de formularios está en curso en la feature «API de extensión para formularios». Siguiente: Fase 2 — Overlays.
+**Estado:** Fase 1 completada y feature «Superficies flotantes» completada. Deuda de Fase 0 en curso: sitio de docs, Lucide, catálogos de `@lit/localize` y protección de `main`. Siguiente: Fase 2 — Overlays.
 
 - Paquetes previstos: `@lumbre-ui/*`
 - Etiquetas: `<lm-*>`
@@ -19,12 +19,13 @@ Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 ```bash
 bun install
 bun run dev          # playground on 0.0.0.0:5179
+bun run dev:docs     # documentation site on 0.0.0.0:5180
 bun run test         # unit tests
 bun run test:browser # Chromium + Firefox + WebKit + axe
 bun run build
 ```
 
-The playground is served at `http://0.0.0.0:5179` and through the HTTPS proxy at `https://lumbre.kolibsoftware.com/` (VPN only).
+The playground is served at `http://0.0.0.0:5179` and through the HTTPS proxy at `https://lumbre.kolibsoftware.com/` (VPN only). The documentation site is served at `http://0.0.0.0:5180`; its API tables are generated from the Custom Elements Manifest.
 
 ## Paquetes
 
