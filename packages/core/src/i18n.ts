@@ -54,6 +54,8 @@ export async function configureLumbreLocalization(
   }
 
   const locale = normalizeLocale(options.locale ?? resolveLocale(options.element));
+  if (typeof window === 'undefined') return locale;
+
   await localization.setLocale(locale);
   return locale;
 }

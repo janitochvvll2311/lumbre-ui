@@ -4,7 +4,9 @@
   "description": "Core primitives for Lumbre UI.",
   "license": "MIT",
   "type": "module",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -20,7 +22,7 @@
     "build": "vite build"
   },
   "peerDependencies": {
-    "lit": "^3.0.0"
+    "lit": "^3.2.0"
   },
   "devDependencies": {
     "lit": "^3.0.0"

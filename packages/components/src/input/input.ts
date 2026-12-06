@@ -266,11 +266,14 @@ export class LmInput extends LumbreFormControl {
     if (validity.badInput) flags.badInput = true;
     if (this.invalid) flags.customError = true;
 
+    const nativeMessage = validity.valueMissing
+      ? msg('Please fill out this field.', { id: 'form.valueMissing' })
+      : input.validationMessage;
     const message = this.invalid
       ? this.errorMessage || msg('Invalid value', { id: 'input.invalid' })
       : validity.valid
         ? ''
-        : this.errorMessage || input.validationMessage;
+        : this.errorMessage || nativeMessage;
 
     this.lastValidationMessage = message;
     this.formControl.setValidity(flags, message, input);
