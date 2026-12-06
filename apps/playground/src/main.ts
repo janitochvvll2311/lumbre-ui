@@ -4,6 +4,7 @@ import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/button';
 import '@lumbre-ui/components/checkbox';
 import '@lumbre-ui/components/cluster';
+import '@lumbre-ui/components/dropdown';
 import '@lumbre-ui/components/grid';
 import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
@@ -304,6 +305,23 @@ app.innerHTML = `
     </section>
 
     <section class="section">
+      <h2>Dropdown</h2>
+      <div class="row">
+        <lm-dropdown value="edit">
+          <lm-button slot="trigger" variant="outline">Actions</lm-button>
+          <lm-option value="edit">
+            <span slot="label">Edit</span>
+            <span slot="description">Modify this item</span>
+          </lm-option>
+          <lm-option value="duplicate">Duplicate</lm-option>
+          <lm-option value="archive" disabled>Archive</lm-option>
+          <lm-option value="delete">Delete</lm-option>
+        </lm-dropdown>
+        <span id="dropdown-value" class="muted">edit</span>
+      </div>
+    </section>
+
+    <section class="section">
       <h2>Tooltip</h2>
       <div class="row">
         <lm-tooltip content="Copies the link">
@@ -369,3 +387,10 @@ window.addEventListener(
 );
 
 applyViewport(viewportMode);
+
+const dropdown = document.querySelector<HTMLElement>('lm-dropdown');
+const dropdownValue = document.querySelector<HTMLElement>('#dropdown-value');
+dropdown?.addEventListener('lm-change', (event) => {
+  const detail = (event as CustomEvent<{ value: string }>).detail;
+  if (dropdownValue) dropdownValue.textContent = detail.value;
+});
