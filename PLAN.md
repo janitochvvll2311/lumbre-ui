@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **Fase 1 completada** y feature «Superficies flotantes» completada. Deuda de Fase 0 en curso: Firefox/WebKit, SSR smoke, size-limit, matriz de viewport, sitio de docs, Lucide, catálogos de localize y protección de `main`. Siguiente: Fase 2 — Overlays.
+> Estado: **Fase 1 completada** y feature «Superficies flotantes» completada. Deuda de Fase 0 en curso: catálogos de `@lit/localize` y protección de `main`. Siguiente: Fase 2 — Overlays.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -511,7 +511,7 @@ FloatingController → tooltip/dialog/dropdown/select
 - [x] Tema claro/oscuro con `light-dark()`.
 - [x] Capa de tokens por modo (`[data-viewport]`) para densidad y medidas.
 - [x] Especificación visual aplicada (`docs/visual-direction.md`) y tokens base generados.
-- [ ] Integración de Lucide (ISC) detrás de `lm-icon` y pipeline SVG → Lit para el set propio.
+- [x] Integración de Lucide (ISC) detrás de `lm-icon` y pipeline SVG → Lit para el set propio.
 
 **0.4 Runtime core**
 

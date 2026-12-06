@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { lucideIcons } from './icons.generated.js';
 import { registerIcon } from './icons.js';
 import './icon.js';
 import type { LmIcon } from './icon.js';
@@ -61,5 +62,21 @@ describe('lm-icon', () => {
     await icon.updateComplete;
 
     expect(icon.shadowRoot?.querySelector('svg')).toBeNull();
+  });
+
+  it('ships Lucide icons with currentColor strokes', async () => {
+    const icon = createIcon();
+    icon.name = 'search';
+    await icon.updateComplete;
+
+    const svg = icon.shadowRoot?.querySelector('svg');
+    expect(svg?.getAttribute('viewBox')).toBe('0 0 24 24');
+    expect(svg?.getAttribute('stroke')).toBe('currentColor');
+  });
+
+  it('lists the built-in Lucide names and compatibility aliases', () => {
+    expect(Object.keys(lucideIcons)).toEqual(
+      expect.arrayContaining(['check', 'search', 'triangle-alert', 'alert-triangle']),
+    );
   });
 });

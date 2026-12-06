@@ -100,7 +100,8 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "vite build"
+    "build": "vite build",
+    "build:icons": "bun scripts/build-icons.mjs"
   },
   "dependencies": {
     "@lumbre-ui/core": "workspace:*"

@@ -10,7 +10,7 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "bun run build:tokens && bun run build:core && bun run build:components && bun run build:cem && bun run build:docs && bun run build:playground",
+    "build": "bun run build:tokens && bun run build:core && bun run build:icons && bun run build:components && bun run build:cem && bun run build:docs && bun run build:playground",
     "build:tokens": "cd packages/tokens && bun run build",
     "build:core": "cd packages/core && bun run build",
     "build:components": "cd packages/components && bun run build",
@@ -31,7 +31,9 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "changeset": "changeset",
-    "release": "bun run build && changeset publish"
+    "release": "bun run build && changeset publish",
+    "build:icons": "cd packages/components && bun run build:icons",
+    "check:icons": "bun run build:icons && git diff --exit-code -- packages/components/src/icon/icons.generated.ts"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
@@ -49,6 +51,7 @@
     "eslint-plugin-lit-a11y": "^5.1.3",
     "happy-dom": "^21.0.4",
     "lit": "^3.3.3",
+    "lucide-static": "^1.88.0",
     "playwright": "^1.65.2",
     "prettier": "^3.10.2",
     "size-limit": "^14.3.0",
