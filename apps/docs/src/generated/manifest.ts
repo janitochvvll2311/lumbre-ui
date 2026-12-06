@@ -3297,6 +3297,12 @@ export const components: ComponentDoc[] = [
         "description": "Tooltip background."
       },
       {
+        "name": "--lm-tooltip-border",
+        "type": "",
+        "default": "",
+        "description": "Tooltip border color."
+      },
+      {
         "name": "--lm-tooltip-color",
         "type": "",
         "default": "",

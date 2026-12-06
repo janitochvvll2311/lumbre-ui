@@ -99,6 +99,10 @@ export const selectStyles = css`
     border-color: var(--lm-color-danger-text, #b42333);
   }
 
+  .trigger.invalid:focus-visible {
+    outline-color: var(--lm-color-danger-text, #b42333);
+  }
+
   .trigger:disabled {
     cursor: not-allowed;
     opacity: 0.55;
@@ -178,17 +182,22 @@ export const selectStyles = css`
   }
 
   .option.active {
-    background: color-mix(in srgb, var(--lm-color-accent, #4666e0) 12%, transparent);
+    background: var(--lm-color-surface-sunken, #eceff4);
   }
 
   .option.selected {
-    color: var(--lm-color-text, #16181d);
+    background: var(--lm-color-accent-soft, #e8edff);
+    color: var(--lm-color-accent-text, #2a3f9e);
     font-weight: var(--lm-weight-medium, 500);
+  }
+
+  .option.selected lm-option {
+    --lm-option-label-color: var(--lm-color-accent-text, #2a3f9e);
   }
 
   .check {
     margin-inline-start: auto;
-    color: var(--lm-color-accent, #4666e0);
+    color: var(--lm-color-accent-text, #2a3f9e);
   }
 
   .option.disabled {

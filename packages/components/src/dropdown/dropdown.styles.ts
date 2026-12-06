@@ -49,6 +49,7 @@ export const dropdownStyles = css`
   ::slotted(option[aria-selected='true']) {
     background: var(--lm-color-accent-soft, #e8edff);
     color: var(--lm-color-accent-text, #2a3f9e);
+    --lm-option-label-color: var(--lm-color-accent-text, #2a3f9e);
   }
 
   ::slotted(lm-option[aria-disabled='true']),

@@ -81,10 +81,11 @@ Rich content:
 
 ### CSS custom properties
 
-| Property             | Description        |
-| -------------------- | ------------------ |
-| `--lm-tooltip-bg`    | Tooltip background |
-| `--lm-tooltip-color` | Tooltip text color |
+| Property              | Description          |
+| --------------------- | -------------------- |
+| `--lm-tooltip-bg`     | Tooltip background   |
+| `--lm-tooltip-color`  | Tooltip text color   |
+| `--lm-tooltip-border` | Tooltip border color |
 
 ## Accessibility
 

@@ -109,6 +109,10 @@ export const checkboxStyles = css`
     border-color: var(--lm-color-danger-text, #b42333);
   }
 
+  .checkbox.invalid:focus-visible {
+    outline-color: var(--lm-color-danger-text, #b42333);
+  }
+
   .label {
     color: var(--lm-checkbox-fg);
     font-family: var(--lm-checkbox-font-family);

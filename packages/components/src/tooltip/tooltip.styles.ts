@@ -3,8 +3,9 @@ import { css } from 'lit';
 export const tooltipStyles = css`
   :host {
     display: inline-flex;
-    --lm-tooltip-bg: var(--lm-color-text, #16181d);
-    --lm-tooltip-color: var(--lm-color-surface, #ffffff);
+    --lm-tooltip-bg: var(--lm-color-surface-raised, #ffffff);
+    --lm-tooltip-color: var(--lm-color-text, #16181d);
+    --lm-tooltip-border: var(--lm-color-border, #dfe3ea);
     --lm-tooltip-padding: var(--lm-space-2, 0.5rem);
     --lm-tooltip-radius: var(--lm-radius-sm, 0.375rem);
     --lm-tooltip-font-size: var(--lm-text-sm-size, 0.8125rem);
@@ -20,6 +21,7 @@ export const tooltipStyles = css`
   .tooltip {
     max-inline-size: 18rem;
     padding: var(--lm-tooltip-padding);
+    border: 1px solid var(--lm-tooltip-border);
     font-family: var(--lm-font-sans, ui-sans-serif, system-ui, sans-serif);
     font-size: var(--lm-tooltip-font-size);
     line-height: var(--lm-tooltip-line);

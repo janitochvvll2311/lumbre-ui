@@ -104,6 +104,10 @@ export const switchStyles = css`
     border-color: var(--lm-color-danger-text, #b42333);
   }
 
+  .switch.invalid:focus-visible {
+    outline-color: var(--lm-color-danger-text, #b42333);
+  }
+
   .label {
     color: var(--lm-switch-fg);
     font-family: var(--lm-switch-font-family);
