@@ -30,6 +30,12 @@
         "vitest": "^5.1.2",
       },
     },
+    "apps/docs": {
+      "name": "@lumbre-ui/docs",
+      "dependencies": {
+        "lit": "^3.0.0",
+      },
+    },
     "apps/playground": {
       "name": "@lumbre-ui/playground",
       "dependencies": {
@@ -225,6 +231,8 @@
     "@lumbre-ui/components": ["@lumbre-ui/components@workspace:packages/components"],
 
     "@lumbre-ui/core": ["@lumbre-ui/core@workspace:packages/core"],
+
+    "@lumbre-ui/docs": ["@lumbre-ui/docs@workspace:apps/docs"],
 
     "@lumbre-ui/playground": ["@lumbre-ui/playground@workspace:apps/playground"],
 

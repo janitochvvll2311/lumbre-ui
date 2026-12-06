@@ -10,15 +10,17 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "bun run build:tokens && bun run build:core && bun run build:components && bun run build:cem && bun run build:playground",
+    "build": "bun run build:tokens && bun run build:core && bun run build:components && bun run build:cem && bun run build:docs && bun run build:playground",
     "build:tokens": "cd packages/tokens && bun run build",
     "build:core": "cd packages/core && bun run build",
     "build:components": "cd packages/components && bun run build",
     "build:cem": "cem analyze --config custom-elements-manifest.config.mjs",
+    "build:docs": "cd apps/docs && bun run build",
     "check:cem": "bun run build:cem && bun scripts/check-cem.mjs",
     "build:playground": "cd apps/playground && bun run build",
     "pack:check": "for dir in packages/*; do (cd \"$dir\" && bun pm pack --dry-run) || exit 1; done",
     "dev": "bun run build:tokens && bun run build:core && bun run build:components && cd apps/playground && bun run dev",
+    "dev:docs": "cd apps/docs && bun run dev",
     "test": "bun run test:unit",
     "test:unit": "vitest run --config vitest.config.ts",
     "test:browser": "bun run build:tokens && vitest run --config vitest.browser.config.ts",
