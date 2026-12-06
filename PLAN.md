@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **Fase 1 completada** y feature «Superficies flotantes» completada. Deuda de Fase 0 en curso: solo queda la protección de `main`. Siguiente: Fase 2 — Overlays.
+> Estado: **Fase 1 completada** y feature «Superficies flotantes» completada. Deuda de Fase 0 completada; la protección de `main` queda aplazada hasta que el repositorio sea público. Siguiente: Fase 2 — Overlays.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -498,7 +498,7 @@ FloatingController → tooltip/dialog/dropdown/select
 - [x] Vite library mode, entry por componente y `exports` map.
 - [x] ESLint + `eslint-plugin-lit-a11y` + Prettier.
 - [x] CI con lint, typecheck, test, build y `bun pm pack`; `oven-sh/setup-bun`.
-- [ ] Protección de `main` en GitHub.
+- [ ] Protección de `main` en GitHub — aplazada hasta que el repositorio sea público.
 - [x] Changesets configurado.
 - [x] `bun publish --recursive --dry-run` validado con el token de `/tools`.
 
@@ -634,7 +634,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 
 1. Mantener actualizado el estado en `PLAN.md` y `README.md`.
 2. Implementar la API de extensión de formularios (`FormFieldController`, `renderFormField`, `LumbreFormControl`) y refactorizar los controles existentes.
-3. Cerrar la deuda de Fase 0: solo queda la protección de `main`; Firefox/WebKit, SSR, size-limit, test-utils, viewport, docs, Lucide e i18n están entregados.
+3. Cerrar la deuda de Fase 0: completada; solo queda la protección de `main`, aplazada hasta que el repositorio sea público.
 4. Completar `FloatingController` y la feature «Superficies flotantes»; después abrir la Fase 2 (Overlays) por `lm-dialog` y `lm-tooltip`, y luego `lm-dropdown`, `lm-drawer` y `lm-toast`.
 
 ## 15. Decisiones de diseño y proceso
