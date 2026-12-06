@@ -1,4 +1,4 @@
-import { html, type PropertyValues } from 'lit';
+import { html, type CSSResultGroup, type PropertyValues } from 'lit';
 import {
   FloatingController,
   floatingStyles,
@@ -19,7 +19,7 @@ import type { Presentation, PresentationRequest } from './presentation.js';
  * `renderSurface()`; the base adds no role or keyboard behavior.
  */
 export abstract class LumbreOverlayElement extends LumbreElement {
-  static styles = floatingStyles;
+  static styles: CSSResultGroup = floatingStyles;
 
   static properties = {
     open: { type: Boolean, reflect: true },

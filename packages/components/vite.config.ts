@@ -31,6 +31,7 @@ export default defineConfig({
         'stack/index': fileURLToPath(new URL('./src/stack/index.ts', import.meta.url)),
         'switch/index': fileURLToPath(new URL('./src/switch/index.ts', import.meta.url)),
         'textarea/index': fileURLToPath(new URL('./src/textarea/index.ts', import.meta.url)),
+        'tooltip/index': fileURLToPath(new URL('./src/tooltip/index.ts', import.meta.url)),
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,

@@ -16,6 +16,7 @@ import '@lumbre-ui/components/spinner';
 import '@lumbre-ui/components/stack';
 import '@lumbre-ui/components/switch';
 import '@lumbre-ui/components/textarea';
+import '@lumbre-ui/components/tooltip';
 import './styles.css';
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -300,6 +301,21 @@ app.innerHTML = `
         <div class="demo-item" data-span="4">Card · 4/12</div>
         <div class="demo-item" data-span="4">Card · 4/12</div>
       </lm-page-grid>
+    </section>
+
+    <section class="section">
+      <h2>Tooltip</h2>
+      <div class="row">
+        <lm-tooltip content="Copies the link">
+          <lm-button variant="ghost">Copy</lm-button>
+        </lm-tooltip>
+        <lm-tooltip content="Saved at 10:42" placement="bottom">
+          <lm-button variant="outline">Status</lm-button>
+        </lm-tooltip>
+        <lm-tooltip content="More information" trigger="click">
+          <lm-button variant="ghost">Info</lm-button>
+        </lm-tooltip>
+      </div>
     </section>
 
     <section class="section">

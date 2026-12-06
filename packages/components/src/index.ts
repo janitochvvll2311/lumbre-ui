@@ -14,3 +14,4 @@ export * from './spinner/index.js';
 export * from './stack/index.js';
 export * from './switch/index.js';
 export * from './textarea/index.js';
+export * from './tooltip/index.js';
