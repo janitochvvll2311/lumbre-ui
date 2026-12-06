@@ -18,6 +18,8 @@ export default defineConfig({
         'button/index': fileURLToPath(new URL('./src/button/index.ts', import.meta.url)),
         'checkbox/index': fileURLToPath(new URL('./src/checkbox/index.ts', import.meta.url)),
         'cluster/index': fileURLToPath(new URL('./src/cluster/index.ts', import.meta.url)),
+        'dialog/index': fileURLToPath(new URL('./src/dialog/index.ts', import.meta.url)),
+        'drawer/index': fileURLToPath(new URL('./src/drawer/index.ts', import.meta.url)),
         'dropdown/index': fileURLToPath(new URL('./src/dropdown/index.ts', import.meta.url)),
         'grid/index': fileURLToPath(new URL('./src/grid/index.ts', import.meta.url)),
         'icon/index': fileURLToPath(new URL('./src/icon/index.ts', import.meta.url)),

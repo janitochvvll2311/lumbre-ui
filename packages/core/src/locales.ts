@@ -24,6 +24,7 @@ export const templates: Record<string, LocaleModule> = {
       'select.placeholder': 'Selecciona una opción',
       'select.empty': 'Sin opciones',
       'spinner.loading': 'Cargando',
+      'dialog.close': 'Cerrar',
     },
   },
 };

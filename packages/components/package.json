@@ -14,6 +14,8 @@
     "./dist/button/index.js",
     "./dist/checkbox/index.js",
     "./dist/cluster/index.js",
+    "./dist/dialog/index.js",
+    "./dist/drawer/index.js",
     "./dist/dropdown/index.js",
     "./dist/grid/index.js",
     "./dist/icon/index.js",
@@ -46,6 +48,14 @@
     "./cluster": {
       "types": "./dist/cluster/index.d.ts",
       "import": "./dist/cluster/index.js"
+    },
+    "./dialog": {
+      "types": "./dist/dialog/index.d.ts",
+      "import": "./dist/dialog/index.js"
+    },
+    "./drawer": {
+      "types": "./dist/drawer/index.d.ts",
+      "import": "./dist/drawer/index.js"
     },
     "./dropdown": {
       "types": "./dist/dropdown/index.d.ts",

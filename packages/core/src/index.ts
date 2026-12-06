@@ -1,6 +1,7 @@
 export { defineElement } from './define-element.js';
 export { emit, type LumbreEventOptions } from './emit.js';
 export { createId } from './id.js';
+export { lockBodyScroll } from './scroll-lock.js';
 export { prefersContrast, prefersReducedMotion } from './media.js';
 export {
   DEFAULT_SHEET_MIN_WIDTH,
@@ -26,6 +27,7 @@ export {
   type FormControlHost,
 } from './form-control.js';
 export { LumbreElement } from './lumbre-element.js';
+export { LumbreModalElement, modalStyles, type ModalCloseReason } from './modal-element.js';
 export { LumbreFormControl } from './form-control-element.js';
 export { LumbreItemElement } from './item-element.js';
 export {
