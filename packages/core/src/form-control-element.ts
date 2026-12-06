@@ -2,6 +2,7 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { LumbreElement } from './lumbre-element.js';
 import { FormControlController, type FormControlControllerOptions } from './form-control.js';
 import { FormFieldController, formFieldStyles, renderFormField } from './form-field.js';
+import { enableLocaleUpdates, msg } from './i18n.js';
 
 /**
  * Base class for form-associated custom controls.
@@ -77,6 +78,7 @@ export abstract class LumbreFormControl extends LumbreElement {
     });
 
     this.addEventListener('invalid', this.handleInvalid);
+    enableLocaleUpdates(this);
   }
 
   private readonly handleInvalid = (): void => {
@@ -109,7 +111,10 @@ export abstract class LumbreFormControl extends LumbreElement {
     if (this.customValidityMessage) {
       this.formControl.setValidity({ customError: true }, this.customValidityMessage);
     } else if (this.invalid) {
-      this.formControl.setValidity({ customError: true }, this.errorMessage || 'Invalid value');
+      this.formControl.setValidity(
+        { customError: true },
+        this.errorMessage || msg('Invalid value', { id: 'form.invalid' }),
+      );
     }
   }
 

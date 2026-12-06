@@ -1,4 +1,5 @@
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
+import { msg } from './i18n.js';
 
 export interface FormControlHost extends ReactiveControllerHost, HTMLElement {
   name: string;
@@ -88,7 +89,7 @@ export class FormControlController implements ReactiveController {
     const missing = this.host.required && !this.host.value;
     this.internals.setValidity(
       missing ? { valueMissing: true } : {},
-      missing ? (this.options.valueMissingMessage ?? 'Please fill out this field.') : '',
+      missing ? (this.options.valueMissingMessage ?? msg('Please fill out this field.', { id: 'form.valueMissing' })) : '',
     );
     this.reflectValidity();
   }

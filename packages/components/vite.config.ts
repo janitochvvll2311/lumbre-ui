@@ -36,7 +36,7 @@ export default defineConfig({
       fileName: (_format, entryName) => `${entryName}.js`,
     },
     rollupOptions: {
-      external: ['lit', /^lit\//, '@lumbre-ui/core'],
+      external: ['lit', /^lit\//, '@lumbre-ui/core', /^@lumbre-ui\/core\//],
     },
     sourcemap: true,
     emptyOutDir: true,

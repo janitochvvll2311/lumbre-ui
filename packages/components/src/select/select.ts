@@ -10,6 +10,7 @@ import {
   LumbreFormControl,
   renderFloatingSurface,
 } from '@lumbre-ui/core';
+import { msg } from '@lumbre-ui/core/i18n';
 import { selectStyles } from './select.styles.js';
 
 export type SelectSize = 'sm' | 'md' | 'lg';
@@ -503,9 +504,9 @@ export class LmSelect extends LumbreFormControl {
 
     let message = '';
     if (this.invalid) {
-      message = this.errorMessage || 'Invalid value';
+      message = this.errorMessage || msg('Invalid value', { id: 'select.invalid' });
     } else if (flags.valueMissing) {
-      message = this.errorMessage || 'Please select an option.';
+      message = this.errorMessage || msg('Please select an option.', { id: 'select.valueMissing' });
     }
 
     this.lastValidationMessage = message;
@@ -522,7 +523,7 @@ export class LmSelect extends LumbreFormControl {
 
   private renderListbox() {
     if (this.options.length === 0) {
-      return html`<div class="empty">No options</div>`;
+      return html`<div class="empty">${msg('No options', { id: 'select.empty' })}</div>`;
     }
 
     return html`
@@ -675,7 +676,11 @@ export class LmSelect extends LumbreFormControl {
           >
             <span class="value-fallback">${this.selectedLabel}</span>
             <span part="value-content" class="value-content"></span>
-            ${this.selectedLabel ? nothing : this.placeholder || 'Select an option'}
+            ${
+              this.selectedLabel
+                ? nothing
+                : this.placeholder || msg('Select an option', { id: 'select.placeholder' })
+            }
           </span>
           <span class="chevron" aria-hidden="true"></span>
         </button>

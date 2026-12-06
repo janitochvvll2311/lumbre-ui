@@ -1,5 +1,6 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { defineElement, formFieldStyles, LumbreFormControl } from '@lumbre-ui/core';
+import { msg } from '@lumbre-ui/core/i18n';
 import { switchStyles } from './switch.styles.js';
 
 export type SwitchSize = 'sm' | 'md' | 'lg';
@@ -168,9 +169,10 @@ export class LmSwitch extends LumbreFormControl {
 
     let message = '';
     if (this.invalid) {
-      message = this.errorMessage || 'Invalid value';
+      message = this.errorMessage || msg('Invalid value', { id: 'switch.invalid' });
     } else if (flags.valueMissing) {
-      message = this.errorMessage || 'Please enable this switch.';
+      message =
+        this.errorMessage || msg('Please enable this switch.', { id: 'switch.valueMissing' });
     }
 
     this.lastValidationMessage = message;

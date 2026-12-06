@@ -4,6 +4,9 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   resolve: {
     alias: {
+      '@lumbre-ui/core/i18n': fileURLToPath(
+        new URL('./packages/core/src/i18n.ts', import.meta.url),
+      ),
       '@lumbre-ui/core': fileURLToPath(new URL('./packages/core/src/index.ts', import.meta.url)),
       '@test-utils': fileURLToPath(new URL('./test-utils', import.meta.url)),
     },

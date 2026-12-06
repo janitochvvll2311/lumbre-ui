@@ -1,0 +1,71 @@
+import { configureLocalization, updateWhenLocaleChanges } from '@lit/localize';
+import type { ReactiveControllerHost } from 'lit';
+import { templates } from './locales.js';
+
+export { msg, str } from '@lit/localize';
+
+export const SOURCE_LOCALE = 'en';
+export const TARGET_LOCALES = ['es'] as const;
+
+export interface ConfigureLocalizationOptions {
+  /** Explicit BCP 47 locale. Takes precedence over the document language. */
+  locale?: string;
+  /** Element whose closest `lang` ancestor is used when no locale is passed. */
+  element?: Element | null;
+}
+
+type Localization = ReturnType<typeof configureLocalization>;
+
+let localization: Localization | undefined;
+
+function normalizeLocale(locale: string | null | undefined): string {
+  if (!locale) return SOURCE_LOCALE;
+  return locale.toLowerCase().startsWith('es') ? 'es' : SOURCE_LOCALE;
+}
+
+/** Resolves the locale from an element's `lang`, `<html lang>`, or `en`. */
+export function resolveLocale(element?: Element | null): string {
+  if (typeof document !== 'undefined') {
+    const closest = element?.closest('[lang]')?.getAttribute('lang');
+    if (closest) return normalizeLocale(closest);
+
+    const documentLanguage = document.documentElement.lang;
+    if (documentLanguage) return normalizeLocale(documentLanguage);
+  }
+
+  return SOURCE_LOCALE;
+}
+
+/**
+ * Configures `@lit/localize` in runtime mode and activates the requested locale.
+ *
+ * It is safe to call more than once; the runtime configuration is installed
+ * only on the first call.
+ */
+export async function configureLumbreLocalization(
+  options: ConfigureLocalizationOptions = {},
+): Promise<string> {
+  if (!localization) {
+    localization = configureLocalization({
+      sourceLocale: SOURCE_LOCALE,
+      targetLocales: TARGET_LOCALES,
+      loadLocale: async (locale) => templates[locale] ?? { templates: {} },
+    });
+  }
+
+  const locale = normalizeLocale(options.locale ?? resolveLocale(options.element));
+  await localization.setLocale(locale);
+  return locale;
+}
+
+/** Returns the active locale, or `en` before configuration. */
+export function getLocale(): string {
+  return localization?.getLocale() ?? SOURCE_LOCALE;
+}
+
+/**
+ * Re-renders the host when a locale finishes loading. No-op during SSR.
+ */
+export function enableLocaleUpdates(host: ReactiveControllerHost & HTMLElement): void {
+  if (typeof window !== 'undefined') updateWhenLocaleChanges(host);
+}

@@ -5,6 +5,7 @@ import {
   LumbreFormControl,
   type FormControlControllerOptions,
 } from '@lumbre-ui/core';
+import { msg } from '@lumbre-ui/core/i18n';
 import { textareaStyles } from './textarea.styles.js';
 
 export type TextareaSize = 'sm' | 'md' | 'lg';
@@ -239,7 +240,7 @@ export class LmTextarea extends LumbreFormControl {
     if (this.invalid) flags.customError = true;
 
     const message = this.invalid
-      ? this.errorMessage || 'Invalid value'
+      ? this.errorMessage || msg('Invalid value', { id: 'textarea.invalid' })
       : validity.valid
         ? ''
         : this.errorMessage || textarea.validationMessage;

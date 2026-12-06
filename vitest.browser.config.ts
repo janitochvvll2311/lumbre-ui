@@ -29,6 +29,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      '@lumbre-ui/core/i18n': resolve('./packages/core/src/i18n.ts'),
       '@lumbre-ui/core': resolve('./packages/core/src/index.ts'),
       '@test-utils': resolve('./test-utils'),
       '@lumbre-ui/tokens/tokens.css': resolve('./packages/tokens/dist/tokens.css'),
