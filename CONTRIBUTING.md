@@ -105,7 +105,7 @@ Use the checklist in [docs/api-guidelines.md](./docs/api-guidelines.md#15-defini
 
 ## 12. Review and merge
 
-- `main` is protected.
+- `main` protection is deferred until the repository is public.
 - CI must be green: lint, typecheck, test, build and `bun pm pack`.
 - One approval is required.
 - PRs are squash-merged.
