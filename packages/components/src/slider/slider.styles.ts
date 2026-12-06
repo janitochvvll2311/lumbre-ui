@@ -88,6 +88,11 @@ export const sliderStyles = css`
     border-radius: var(--lm-radius-full, 999px);
   }
 
+  .slider.invalid:focus-visible {
+    outline: 2px solid var(--lm-color-danger-text, #b42333);
+    outline-offset: 4px;
+  }
+
   .slider::-webkit-slider-runnable-track {
     height: var(--lm-slider-track-height);
     border-radius: var(--lm-radius-full, 999px);

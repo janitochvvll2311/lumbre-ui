@@ -70,6 +70,7 @@ function idsOf(element: HTMLElement): string[] {
  *
  * @cssprop --lm-tooltip-bg - Tooltip background.
  * @cssprop --lm-tooltip-color - Tooltip text color.
+ * @cssprop --lm-tooltip-border - Tooltip border color.
  */
 export class LmTooltip extends LumbreOverlayElement {
   static styles = [floatingStyles, tooltipStyles];
