@@ -2,7 +2,7 @@
 
 Status: **experimental**.
 
-`<lm-tooltip>` shows a short, non-modal description anchored to its trigger. It opens on hover and focus by default, supports touch via `trigger="click"`, and uses `role="tooltip"` with `aria-describedby` on the trigger while open.
+`<lm-tooltip>` shows a short, non-modal description anchored to its trigger. It opens on hover and focus by default, supports touch via `trigger="click"`, and uses `role="tooltip"` while exposing its text as the accessible description of the trigger.
 
 ## Installation
 
@@ -89,8 +89,10 @@ Rich content:
 ## Accessibility
 
 - The tooltip has `role="tooltip"`.
-- While open, the trigger receives `aria-describedby` pointing at the tooltip.
+- While open, the trigger receives the tooltip text as its accessible description. Existing descriptions are preserved.
+- When the trigger is a delegating host such as `lm-button`, the description is applied to the element that actually receives focus, crossing the shadow boundary with ARIA element reflection when needed.
 - Focus opens the tooltip; leaving focus or the pointer closes it after `close-delay`.
+- With `trigger="click"`, pressing outside the trigger or the tooltip closes it.
 - Use `trigger="manual"` when the application owns the visibility.
 - Do not put interactive controls inside a tooltip.
 
