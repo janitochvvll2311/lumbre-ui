@@ -40,7 +40,8 @@ export function resolveLocale(element?: Element | null): string {
  * Configures `@lit/localize` in runtime mode and activates the requested locale.
  *
  * It is safe to call more than once; the runtime configuration is installed
- * only on the first call.
+ * only on the first call. Returns the active locale. On the server the source
+ * locale stays active because locale loading is client-only.
  */
 export async function configureLumbreLocalization(
   options: ConfigureLocalizationOptions = {},
@@ -54,7 +55,7 @@ export async function configureLumbreLocalization(
   }
 
   const locale = normalizeLocale(options.locale ?? resolveLocale(options.element));
-  if (typeof window === 'undefined') return locale;
+  if (typeof window === 'undefined') return getLocale();
 
   await localization.setLocale(locale);
   return locale;

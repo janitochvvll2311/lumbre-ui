@@ -8,7 +8,7 @@ describe('localization on the server', () => {
     expect(typeof window).toBe('undefined');
     expect(typeof document).toBe('undefined');
 
-    await expect(configureLumbreLocalization({ locale: 'es' })).resolves.toBe('es');
+    await expect(configureLumbreLocalization({ locale: 'es' })).resolves.toBe('en');
     expect(getLocale()).toBe('en');
   });
 });

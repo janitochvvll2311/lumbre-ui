@@ -53,8 +53,9 @@ Status: **normative**. Every component must render on the server and hydrate wit
 
 ## 7. Localization
 
-- The server renders the locale resolved from the request or `lang`.
-- `@lit/localize` runs in runtime mode.
+- The server resolves the request or `lang` for metadata, but catalogs are
+  client-only; server markup uses the source locale (`en`) until hydration.
+- `@lit/localize` runs in runtime mode on the client.
 - The initial HTML carries the correct `lang` and `dir`.
 - Do not load locale modules during SSR.
 
