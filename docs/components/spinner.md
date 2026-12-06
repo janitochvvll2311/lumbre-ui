@@ -23,21 +23,21 @@ import '@lumbre-ui/components/spinner';
 
 ### Attributes and properties
 
-| Attribute | Property | Type | Default | Description |
-|---|---|---|---|---|
-| `size` | `size` | `sm \| md \| lg` | `md` | Spinner size |
-| `label` | `label` | `string` | `Loading` | Accessible status message |
+| Attribute | Property | Type             | Default | Description                                                      |
+| --------- | -------- | ---------------- | ------- | ---------------------------------------------------------------- |
+| `size`    | `size`   | `sm \| md \| lg` | `md`    | Spinner size                                                     |
+| `label`   | `label`  | `string`         | `""`    | Accessible status message; falls back to the localized “Loading” |
 
 ### Parts
 
-| Part | Description |
-|---|---|
+| Part   | Description          |
+| ------ | -------------------- |
 | `base` | The spinning element |
 
 ### CSS custom properties
 
-| Property | Description |
-|---|---|
+| Property            | Description      |
+| ------------------- | ---------------- |
 | `--lm-spinner-size` | Width and height |
 
 ## Accessibility

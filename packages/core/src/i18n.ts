@@ -64,8 +64,29 @@ export function getLocale(): string {
 }
 
 /**
- * Re-renders the host when a locale finishes loading. No-op during SSR.
+ * Re-renders the host when a locale finishes loading and optionally runs a
+ * callback (for example to recompute validation messages). No-op during SSR.
  */
-export function enableLocaleUpdates(host: ReactiveControllerHost & HTMLElement): void {
-  if (typeof window !== 'undefined') updateWhenLocaleChanges(host);
+export function enableLocaleUpdates(
+  host: ReactiveControllerHost & HTMLElement,
+  onLocaleChange?: () => void,
+): void {
+  if (typeof window === 'undefined') return;
+
+  updateWhenLocaleChanges(host);
+  if (!onLocaleChange) return;
+
+  const listener = (event: Event): void => {
+    const detail = (event as CustomEvent<{ status?: string }>).detail;
+    if (detail?.status === 'ready') onLocaleChange();
+  };
+
+  host.addController({
+    hostConnected(): void {
+      window.addEventListener('lit-localize-status', listener);
+    },
+    hostDisconnected(): void {
+      window.removeEventListener('lit-localize-status', listener);
+    },
+  });
 }

@@ -78,7 +78,7 @@ export abstract class LumbreFormControl extends LumbreElement {
     });
 
     this.addEventListener('invalid', this.handleInvalid);
-    enableLocaleUpdates(this);
+    enableLocaleUpdates(this, () => this.validate());
   }
 
   private readonly handleInvalid = (): void => {
