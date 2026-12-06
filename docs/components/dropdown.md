@@ -46,6 +46,8 @@ Adaptive presentation:
 </lm-dropdown>
 ```
 
+`auto` uses the inherited viewport mode and the width of the dropdown's parent container, not the trigger width, to choose between popover and sheet.
+
 ## API
 
 ### Attributes and properties

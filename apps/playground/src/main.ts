@@ -271,13 +271,11 @@ app.innerHTML = `
     <section class="section">
       <h2>Layout primitives</h2>
       <lm-stack gap="lg">
-        <lm-cluster gap="sm" justify="between">
+        <lm-cluster gap="sm">
           <strong>Cluster</strong>
-          <lm-cluster gap="xs">
-            <lm-button size="sm">Save</lm-button>
-            <lm-button size="sm" variant="outline">Cancel</lm-button>
-            <lm-button size="sm" variant="ghost">Reset</lm-button>
-          </lm-cluster>
+          <lm-button size="sm">Save</lm-button>
+          <lm-button size="sm" variant="outline">Cancel</lm-button>
+          <lm-button size="sm" variant="ghost">Reset</lm-button>
         </lm-cluster>
         <lm-grid min="12rem" gap="sm">
           <div class="demo-item">Auto 1</div>
@@ -285,7 +283,7 @@ app.innerHTML = `
           <div class="demo-item">Auto 3</div>
           <div class="demo-item">Auto 4</div>
         </lm-grid>
-        <lm-grid columns="3" gap="sm">
+        <lm-grid columns="3" min="0" gap="sm">
           <div class="demo-item">Fixed 1</div>
           <div class="demo-item">Fixed 2</div>
           <div class="demo-item">Fixed 3</div>
@@ -319,6 +317,23 @@ app.innerHTML = `
         </lm-dropdown>
         <span id="dropdown-value" class="muted">edit</span>
       </div>
+      <div class="row">
+        <lm-dropdown presentation="popover" placement="bottom-end">
+          <lm-button slot="trigger" variant="ghost">Popover</lm-button>
+          <lm-option value="grid">Grid</lm-option>
+          <lm-option value="list">List</lm-option>
+        </lm-dropdown>
+        <lm-dropdown presentation="sheet">
+          <lm-button slot="trigger" variant="ghost">Sheet</lm-button>
+          <lm-option value="small">Small</lm-option>
+          <lm-option value="medium">Medium</lm-option>
+          <lm-option value="large">Large</lm-option>
+        </lm-dropdown>
+        <lm-dropdown disabled>
+          <lm-button slot="trigger" variant="ghost" disabled>Disabled</lm-button>
+          <lm-option value="never">Never</lm-option>
+        </lm-dropdown>
+      </div>
     </section>
 
     <section class="section">
@@ -327,11 +342,15 @@ app.innerHTML = `
         <lm-tooltip content="Copies the link">
           <lm-button variant="ghost">Copy</lm-button>
         </lm-tooltip>
-        <lm-tooltip content="Saved at 10:42" placement="bottom">
+        <lm-tooltip content="Saved at 10:42" placement="bottom" open-delay="300">
           <lm-button variant="outline">Status</lm-button>
         </lm-tooltip>
         <lm-tooltip content="More information" trigger="click">
           <lm-button variant="ghost">Info</lm-button>
+        </lm-tooltip>
+        <lm-tooltip placement="right">
+          <lm-button variant="plain">Rich</lm-button>
+          <span slot="content"><strong>Saved</strong> at 10:42</span>
         </lm-tooltip>
       </div>
     </section>
