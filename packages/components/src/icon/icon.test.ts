@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { lucideIcons } from './icons.generated.js';
-import { registerIcon } from './icons.js';
+import { getIcon, registerIcon } from './icons.js';
 import './icon.js';
 import type { LmIcon } from './icon.js';
 
@@ -64,7 +64,7 @@ describe('lm-icon', () => {
     expect(icon.shadowRoot?.querySelector('svg')).toBeNull();
   });
 
-  it('ships Lucide icons with currentColor strokes', async () => {
+  it('ships Lucide icons with currentColor strokes at 1.5px', async () => {
     const icon = createIcon();
     icon.name = 'search';
     await icon.updateComplete;
@@ -72,11 +72,25 @@ describe('lm-icon', () => {
     const svg = icon.shadowRoot?.querySelector('svg');
     expect(svg?.getAttribute('viewBox')).toBe('0 0 24 24');
     expect(svg?.getAttribute('stroke')).toBe('currentColor');
+    expect(svg?.getAttribute('stroke-width')).toBe('1.5');
   });
 
-  it('lists the built-in Lucide names and compatibility aliases', () => {
+  it('normalizes every shipped icon to the visual contract', () => {
+    for (const [name, svg] of Object.entries(lucideIcons)) {
+      expect(svg, name).toContain('viewBox="0 0 24 24"');
+      expect(svg, name).toContain('stroke="currentColor"');
+      expect(svg, name).toContain('stroke-width="1.5"');
+      expect(svg, name).not.toContain('stroke-width="2"');
+    }
+  });
+
+  it('lists the built-in Lucide names', () => {
     expect(Object.keys(lucideIcons)).toEqual(
-      expect.arrayContaining(['check', 'search', 'triangle-alert', 'alert-triangle']),
+      expect.arrayContaining(['check', 'search', 'triangle-alert']),
     );
+  });
+
+  it('resolves the alert-triangle alias to the canonical markup', () => {
+    expect(getIcon('alert-triangle')).toBe(lucideIcons['triangle-alert']);
   });
 });

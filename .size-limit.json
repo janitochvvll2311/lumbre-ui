@@ -32,7 +32,7 @@
   {
     "name": "lm-icon",
     "path": "packages/components/dist/icon/index.js",
-    "limit": "1.5 kB",
+    "limit": "1.2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core"]
   },
   {

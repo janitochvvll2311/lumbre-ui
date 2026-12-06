@@ -67,10 +67,9 @@ registerIcon(
 
 The package ships a curated **Lucide** subset (ISC) generated into the bundle:
 
-`arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `check`, `chevron-down`,
-`chevron-left`, `chevron-right`, `chevron-up`, `circle-alert`, `circle-check`,
-`circle-x`, `external-link`, `info`, `loader`, `menu`, `minus`,
-`more-horizontal`, `plus`, `search`, `triangle-alert`, `x`.
+`check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`,
+`circle-check`, `circle-x`, `info`, `loader`, `menu`, `minus`, `plus`, `search`,
+`triangle-alert`, `x`.
 
 Compatibility alias: `alert-triangle` → `triangle-alert`.
 
