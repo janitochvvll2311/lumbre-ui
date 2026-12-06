@@ -11,13 +11,14 @@ import type { LmDropdown } from './dropdown.js';
 import type { LmButton } from '../button/button.js';
 import type { LmOption } from '../option/option.js';
 
-function createDropdown(): {
+function createDropdown(options: { width?: string } = {}): {
   dropdown: LmDropdown;
   trigger: LmButton;
   edit: LmOption;
   remove: LmOption;
 } {
   const main = document.createElement('main');
+  if (options.width) main.style.width = options.width;
   const dropdown = document.createElement('lm-dropdown') as LmDropdown;
 
   const trigger = document.createElement('lm-button') as LmButton;
@@ -140,6 +141,69 @@ describe('lm-dropdown in the browser', () => {
 
     document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
     await new Promise((resolve) => setTimeout(resolve, 20));
+    await dropdown.updateComplete;
+
+    expect(dropdown.open).toBe(false);
+  });
+
+  it('resolves auto to popover on a wide container', async () => {
+    setViewport('desktop');
+    const { dropdown, trigger } = createDropdown({ width: '900px' });
+    await dropdown.updateComplete;
+    await trigger.updateComplete;
+
+    trigger.click();
+    await dropdown.updateComplete;
+
+    expect(dropdown.resolvedPresentation).toBe('popover');
+    expect(dropdown.shadowRoot?.querySelector('.sheet')).toBeNull();
+    expect(dropdown.shadowRoot?.querySelector('[role="listbox"]')).not.toBeNull();
+  });
+
+  it('does not move focus when hovering an option', async () => {
+    const { dropdown, trigger, edit, remove } = createDropdown();
+    await dropdown.updateComplete;
+    await trigger.updateComplete;
+
+    trigger.click();
+    await dropdown.updateComplete;
+    expect(deepActive()).toBe(edit);
+
+    await userEvent.hover(remove);
+    await dropdown.updateComplete;
+
+    expect(remove.hasAttribute('data-active')).toBe(true);
+    expect(deepActive()).toBe(edit);
+  });
+
+  it('supports typeahead and Home/End', async () => {
+    const { dropdown, trigger, edit, remove } = createDropdown();
+    await dropdown.updateComplete;
+    await trigger.updateComplete;
+
+    trigger.click();
+    await dropdown.updateComplete;
+
+    await userEvent.keyboard('d');
+    expect(remove.hasAttribute('data-active')).toBe(true);
+
+    await userEvent.keyboard('{Home}');
+    expect(edit.hasAttribute('data-active')).toBe(true);
+
+    await userEvent.keyboard('{End}');
+    expect(remove.hasAttribute('data-active')).toBe(true);
+  });
+
+  it('closes when disabled while open', async () => {
+    const { dropdown, trigger } = createDropdown();
+    await dropdown.updateComplete;
+    await trigger.updateComplete;
+
+    trigger.click();
+    await dropdown.updateComplete;
+    expect(dropdown.open).toBe(true);
+
+    dropdown.disabled = true;
     await dropdown.updateComplete;
 
     expect(dropdown.open).toBe(false);

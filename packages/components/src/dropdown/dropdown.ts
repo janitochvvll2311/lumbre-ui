@@ -61,8 +61,11 @@ interface SavedTriggerAria {
  * @part surface - The floating surface.
  * @part listbox - The option list.
  * @part sheet - The sheet panel when the effective presentation is sheet.
+ * @part backdrop - The modal backdrop in the sheet presentation.
  *
  * @cssprop --lm-dropdown-surface-bg - Surface background.
+ * @cssprop --lm-dropdown-surface-fg - Surface text color.
+ * @cssprop --lm-dropdown-surface-radius - Surface corner radius.
  * @cssprop --lm-dropdown-max-block - Maximum panel height.
  * @cssprop --lm-dropdown-z - Surface z-index.
  *
@@ -104,6 +107,7 @@ export class LmDropdown extends LumbreOverlayElement {
       offset: 4,
       dismissOnOutsideClick: true,
       restoreFocus: true,
+      container: () => this.parentElement,
       onOpen: () => this.handleOpened(),
       onClose: () => this.handleClosed(),
       onPresentationChange: () => {
@@ -187,6 +191,10 @@ export class LmDropdown extends LumbreOverlayElement {
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated(changed);
+
+    if (changed.has('disabled') && this.disabled && this.open) {
+      this.hide();
+    }
 
     if (this.collection.version !== this.seenCollectionVersion) {
       this.seenCollectionVersion = this.collection.version;
@@ -287,7 +295,6 @@ export class LmDropdown extends LumbreOverlayElement {
     if (index < 0 || index === this.activeIndex || this.options[index]?.disabled) return;
     this.activeIndex = index;
     this.syncOptions();
-    this.focusActive();
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {

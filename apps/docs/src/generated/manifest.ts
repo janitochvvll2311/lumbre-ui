@@ -646,6 +646,12 @@ export const components: ComponentDoc[] = [
     ],
     "parts": [
       {
+        "name": "backdrop",
+        "type": "",
+        "default": "",
+        "description": "The modal backdrop in the sheet presentation."
+      },
+      {
         "name": "listbox",
         "type": "",
         "default": "",
@@ -676,6 +682,18 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Surface background."
+      },
+      {
+        "name": "--lm-dropdown-surface-fg",
+        "type": "",
+        "default": "",
+        "description": "Surface text color."
+      },
+      {
+        "name": "--lm-dropdown-surface-radius",
+        "type": "",
+        "default": "",
+        "description": "Surface corner radius."
       },
       {
         "name": "--lm-dropdown-z",

@@ -78,11 +78,14 @@ Adaptive presentation:
 
 ### Parts
 
-| Part      | Description                                                 |
-| --------- | ----------------------------------------------------------- |
-| `surface` | The floating surface                                        |
-| `listbox` | The option list                                             |
-| `sheet`   | The sheet dialog when the effective presentation is `sheet` |
+| Part       | Description                                                 |
+| ---------- | ----------------------------------------------------------- |
+| `surface`  | The floating surface                                        |
+| `listbox`  | The option list                                             |
+| `sheet`    | The sheet dialog when the effective presentation is `sheet` |
+| `backdrop` | The modal backdrop in the sheet presentation                |
+
+`trigger` and `option` are not exposed as parts: the trigger is consumer-owned content and options are slotted `lm-option` elements, so they keep their own `::part` API.
 
 ### Events
 
@@ -94,11 +97,13 @@ Adaptive presentation:
 
 ### CSS custom properties
 
-| Property                   | Description          |
-| -------------------------- | -------------------- |
-| `--lm-dropdown-surface-bg` | Surface background   |
-| `--lm-dropdown-max-block`  | Maximum panel height |
-| `--lm-dropdown-z`          | Surface z-index      |
+| Property                       | Description           |
+| ------------------------------ | --------------------- |
+| `--lm-dropdown-surface-bg`     | Surface background    |
+| `--lm-dropdown-surface-fg`     | Surface text color    |
+| `--lm-dropdown-surface-radius` | Surface corner radius |
+| `--lm-dropdown-max-block`      | Maximum panel height  |
+| `--lm-dropdown-z`              | Surface z-index       |
 
 ## Accessibility
 
