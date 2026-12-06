@@ -30,6 +30,8 @@ export const modalStyles = css`
 
   .dialog {
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
     inset: 0;
     inline-size: calc(100% - 2rem);
     max-inline-size: var(--lm-modal-max-inline);
@@ -54,6 +56,7 @@ export const modalStyles = css`
 
   .header {
     display: flex;
+    flex: none;
     align-items: flex-start;
     gap: var(--lm-modal-gap);
     padding: var(--lm-modal-padding) var(--lm-modal-padding) var(--lm-space-2, 0.5rem);
@@ -99,12 +102,15 @@ export const modalStyles = css`
   }
 
   .body {
+    flex: 1;
+    min-block-size: 0;
     overflow: auto;
     padding: 0 var(--lm-modal-padding) var(--lm-space-2, 0.5rem);
   }
 
   .footer {
     display: flex;
+    flex: none;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: var(--lm-space-2, 0.5rem);
@@ -172,9 +178,7 @@ export abstract class LumbreModalElement extends LumbreElement {
   }
 
   /** Label for the built-in close button. */
-  protected get closeLabel(): string {
-    return 'Close';
-  }
+  protected abstract get closeLabel(): string;
 
   /** Extra detail for the `lm-open` event. */
   protected openDetail(): Record<string, unknown> {
@@ -235,9 +239,9 @@ export abstract class LumbreModalElement extends LumbreElement {
         @keydown=${this.handleKeydown}
       >
         <header part="header" class="header">
-          <h2 part="title" class="title" id=${this.titleId}>
+          <div part="title" class="title" id=${this.titleId}>
             <slot name="header">${this.label}</slot>
-          </h2>
+          </div>
           ${
             this.dismissible
               ? html`<button

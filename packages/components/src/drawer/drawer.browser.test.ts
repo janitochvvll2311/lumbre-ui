@@ -71,4 +71,24 @@ describe('lm-drawer in the browser', () => {
 
     await expectAxeClean();
   });
+
+  it('scrolls a long body and keeps the footer visible', async () => {
+    const { drawer } = createDrawer();
+    drawer.innerHTML = `${'<p>Long content</p>'.repeat(120)}<button slot="footer">Apply</button>`;
+    await drawer.updateComplete;
+
+    drawer.show();
+    await drawer.updateComplete;
+
+    const native = drawer.shadowRoot?.querySelector('dialog') as HTMLDialogElement;
+    const body = drawer.shadowRoot?.querySelector('[part="body"]') as HTMLElement;
+    const footer = drawer.shadowRoot?.querySelector('[part="footer"]') as HTMLElement;
+    const dialogRect = native.getBoundingClientRect();
+    const footerRect = footer.getBoundingClientRect();
+
+    expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+    expect(body.clientHeight).toBeGreaterThan(0);
+    expect(footerRect.bottom).toBeLessThanOrEqual(dialogRect.bottom + 1);
+    await userEvent.keyboard('{Escape}');
+  });
 });

@@ -113,6 +113,27 @@ describe('lm-dialog in the browser', () => {
     await userEvent.keyboard('{Escape}');
   });
 
+  it('scrolls a long body and keeps the footer visible', async () => {
+    const { dialog } = createDialog();
+    dialog.innerHTML = `${'<p>Long content</p>'.repeat(120)}<button slot="footer" class="confirm">Confirm</button>`;
+    await dialog.updateComplete;
+
+    dialog.show();
+    await dialog.updateComplete;
+
+    const native = dialog.shadowRoot?.querySelector('dialog') as HTMLDialogElement;
+    const body = dialog.shadowRoot?.querySelector('[part="body"]') as HTMLElement;
+    const footer = dialog.shadowRoot?.querySelector('[part="footer"]') as HTMLElement;
+    const dialogRect = native.getBoundingClientRect();
+    const footerRect = footer.getBoundingClientRect();
+
+    expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+    expect(body.clientHeight).toBeGreaterThan(0);
+    expect(footerRect.bottom).toBeLessThanOrEqual(dialogRect.bottom + 1);
+    expect(footerRect.top).toBeGreaterThanOrEqual(dialogRect.top);
+    await userEvent.keyboard('{Escape}');
+  });
+
   it('has no axe violations while open', async () => {
     const { dialog } = createDialog();
     await dialog.updateComplete;
