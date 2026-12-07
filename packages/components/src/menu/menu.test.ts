@@ -107,6 +107,7 @@ describe('lm-menu', () => {
     keydown(more, 'ArrowRight');
     await menu.updateComplete;
     await submenu.updateComplete;
+    submenu.focus();
 
     expect(submenu.open).toBe(true);
     expect(more.expanded).toBe(true);

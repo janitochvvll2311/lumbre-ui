@@ -73,6 +73,8 @@ describe('lm-menu in the browser', () => {
 
     await userEvent.keyboard('{ArrowRight}');
     await submenu.updateComplete;
+    await Promise.all(submenuItems.map((item) => item.updateComplete));
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
     expect(submenu.open).toBe(true);
     expect(document.activeElement).toBe(submenuItems[0]);
 
