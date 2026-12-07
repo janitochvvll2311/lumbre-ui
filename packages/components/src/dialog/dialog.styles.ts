@@ -27,29 +27,4 @@ export const dialogStyles = css`
     border: 0;
     border-radius: 0;
   }
-
-  :host([data-layout='sheet']) .dialog {
-    inset-block-start: auto;
-    inset-block-end: 0;
-    inset-inline: 0;
-    margin: 0;
-    inline-size: 100%;
-    max-inline-size: none;
-    max-block-size: 85dvh;
-    border-end-start-radius: 0;
-    border-end-end-radius: 0;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    :host([data-layout='sheet']) .dialog[open] {
-      animation: lm-dialog-sheet-in 180ms ease-out;
-    }
-  }
-
-  @keyframes lm-dialog-sheet-in {
-    from {
-      opacity: 0;
-      transform: translateY(1.5rem);
-    }
-  }
 `;

@@ -43,8 +43,9 @@ Layouts:
 ```html
 <lm-dialog layout="task" label="Edit account">...</lm-dialog>
 <lm-dialog layout="fullscreen" label="Full screen">...</lm-dialog>
-<lm-dialog layout="sheet" label="Filters">...</lm-dialog>
 ```
+
+For bottom sheets, use [`<lm-drawer placement="bottom">`](./drawer.md).
 
 ## Layout
 
@@ -53,7 +54,6 @@ Layouts:
 | `dialog`     | Centered decision surface. Never fullscreen.                    |
 | `task`       | Larger surface on desktop; fullscreen on mobile or below 40rem. |
 | `fullscreen` | Fills the viewport.                                             |
-| `sheet`      | Bottom sheet with rounded top corners.                          |
 
 `data-layout` on the host reflects the effective layout.
 
@@ -61,12 +61,12 @@ Layouts:
 
 ### Attributes and properties
 
-| Attribute     | Property      | Type                                    | Default  | Description                         |
-| ------------- | ------------- | --------------------------------------- | -------- | ----------------------------------- |
-| `open`        | `open`        | `boolean`                               | `false`  | Whether the dialog is open          |
-| `layout`      | `layout`      | `dialog \| task \| fullscreen \| sheet` | `dialog` | Requested layout                    |
-| `label`       | `label`       | `string`                                | `""`     | Accessible name when no header slot |
-| `dismissible` | `dismissible` | `boolean`                               | `true`   | Allows Escape, backdrop and close   |
+| Attribute     | Property      | Type                           | Default  | Description                         |
+| ------------- | ------------- | ------------------------------ | -------- | ----------------------------------- |
+| `open`        | `open`        | `boolean`                      | `false`  | Whether the dialog is open          |
+| `layout`      | `layout`      | `dialog \| task \| fullscreen` | `dialog` | Requested layout                    |
+| `label`       | `label`       | `string`                       | `""`     | Accessible name when no header slot |
+| `dismissible` | `dismissible` | `boolean`                      | `true`   | Allows Escape, backdrop and close   |
 
 ### Methods
 

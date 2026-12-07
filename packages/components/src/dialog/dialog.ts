@@ -4,14 +4,15 @@ import { LumbreModalElement, modalStyles } from '@lumbre-ui/core/modal';
 import { msg } from '@lumbre-ui/core/i18n';
 import { dialogStyles } from './dialog.styles.js';
 
-export type DialogLayout = 'dialog' | 'task' | 'fullscreen' | 'sheet';
+export type DialogLayout = 'dialog' | 'task' | 'fullscreen';
 
 /**
  * A modal dialog with a native `<dialog>` surface.
  *
  * `dialog` is a centered decision surface. `task` grows on desktop and becomes
- * fullscreen on mobile or in a container below 40rem. `fullscreen` and `sheet`
- * are explicit variants.
+ * fullscreen on mobile or in a container below 40rem. `fullscreen` is an
+ * explicit variant. Bottom sheets live in `lm-drawer` with
+ * `placement="bottom"`.
  *
  * @summary Adaptive modal dialog with focus trap, scroll lock and Escape.
  *

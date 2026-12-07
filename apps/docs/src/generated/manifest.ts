@@ -563,7 +563,7 @@ export const components: ComponentDoc[] = [
     "tagName": "lm-dialog",
     "name": "LmDialog",
     "summary": "Adaptive modal dialog with focus trap, scroll lock and Escape.",
-    "description": "A modal dialog with a native `<dialog>` surface.\n\n`dialog` is a centered decision surface. `task` grows on desktop and becomes\nfullscreen on mobile or in a container below 40rem. `fullscreen` and `sheet`\nare explicit variants.",
+    "description": "A modal dialog with a native `<dialog>` surface.\n\n`dialog` is a centered decision surface. `task` grows on desktop and becomes\nfullscreen on mobile or in a container below 40rem. `fullscreen` is an\nexplicit variant. Bottom sheets live in `lm-drawer` with\n`placement=\"bottom\"`.",
     "attributes": [
       {
         "name": "layout",
@@ -791,6 +791,12 @@ export const components: ComponentDoc[] = [
       }
     ],
     "cssProperties": [
+      {
+        "name": "--lm-drawer-max-block",
+        "type": "",
+        "default": "",
+        "description": "Maximum height for top/bottom drawers."
+      },
       {
         "name": "--lm-drawer-radius",
         "type": "",

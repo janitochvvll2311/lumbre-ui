@@ -345,7 +345,7 @@ app.innerHTML = `
       <div class="row">
         <lm-button id="open-dialog">Open dialog</lm-button>
         <lm-button id="open-task" variant="outline">Task dialog</lm-button>
-        <lm-button id="open-sheet" variant="ghost">Sheet dialog</lm-button>
+        <lm-button id="open-fullscreen" variant="ghost">Fullscreen dialog</lm-button>
       </div>
       <lm-dialog id="demo-dialog" label="Delete account">
         <p>This action cannot be undone. The account and its data will be removed.</p>
@@ -360,13 +360,12 @@ app.innerHTML = `
         <lm-button slot="footer" id="cancel-task" variant="ghost">Cancel</lm-button>
         <lm-button slot="footer" id="save-task">Save</lm-button>
       </lm-dialog>
-      <lm-dialog id="sheet-dialog" layout="sheet" label="Filters">
+      <lm-dialog id="fullscreen-dialog" layout="fullscreen" label="Filters">
         <div class="fields">
           <lm-switch label="Only active"></lm-switch>
           <lm-switch label="Include archived"></lm-switch>
         </div>
-        <lm-button slot="footer" id="cancel-sheet" variant="ghost">Cancel</lm-button>
-        <lm-button slot="footer" id="apply-sheet">Apply</lm-button>
+        <lm-button slot="footer" id="close-fullscreen">Close</lm-button>
       </lm-dialog>
     </section>
 
@@ -375,6 +374,7 @@ app.innerHTML = `
       <div class="row">
         <lm-button id="open-drawer">Open drawer</lm-button>
         <lm-button id="open-drawer-top" variant="outline">Top drawer</lm-button>
+        <lm-button id="open-bottom-sheet" variant="ghost">Bottom sheet</lm-button>
       </div>
       <lm-drawer id="demo-drawer" label="Filters" placement="end">
         <div class="fields">
@@ -387,6 +387,9 @@ app.innerHTML = `
       <lm-drawer id="top-drawer" label="Details" placement="top" size="lg">
         <p>Details slide from the top edge.</p>
         <lm-button slot="footer" id="close-top-drawer">Close</lm-button>
+      </lm-drawer>
+      <lm-drawer id="bottom-sheet" label="Details" placement="bottom">
+        <p>Bottom sheets grow with their content up to the maximum height.</p>
       </lm-drawer>
     </section>
 
@@ -493,16 +496,16 @@ function wireClose(buttonId: string, targetId: string): void {
 
 wireOpen('#open-dialog', '#demo-dialog');
 wireOpen('#open-task', '#task-dialog');
-wireOpen('#open-sheet', '#sheet-dialog');
+wireOpen('#open-fullscreen', '#fullscreen-dialog');
 wireOpen('#open-drawer', '#demo-drawer');
 wireOpen('#open-drawer-top', '#top-drawer');
+wireOpen('#open-bottom-sheet', '#bottom-sheet');
 
 wireClose('#cancel-dialog', '#demo-dialog');
 wireClose('#confirm-dialog', '#demo-dialog');
 wireClose('#cancel-task', '#task-dialog');
 wireClose('#save-task', '#task-dialog');
-wireClose('#cancel-sheet', '#sheet-dialog');
-wireClose('#apply-sheet', '#sheet-dialog');
+wireClose('#close-fullscreen', '#fullscreen-dialog');
 wireClose('#cancel-drawer', '#demo-drawer');
 wireClose('#apply-drawer', '#demo-drawer');
 wireClose('#close-top-drawer', '#top-drawer');
