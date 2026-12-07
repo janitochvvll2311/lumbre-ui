@@ -35,6 +35,7 @@ export default defineConfig({
         'pagination/index': fileURLToPath(new URL('./src/pagination/index.ts', import.meta.url)),
         'radio/index': fileURLToPath(new URL('./src/radio/index.ts', import.meta.url)),
         'radio-group/index': fileURLToPath(new URL('./src/radio-group/index.ts', import.meta.url)),
+        'scrollbar/index': fileURLToPath(new URL('./src/scrollbar/index.ts', import.meta.url)),
         'select/index': fileURLToPath(new URL('./src/select/index.ts', import.meta.url)),
         'slider/index': fileURLToPath(new URL('./src/slider/index.ts', import.meta.url)),
         'spinner/index': fileURLToPath(new URL('./src/spinner/index.ts', import.meta.url)),

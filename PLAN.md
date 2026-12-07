@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **Fase 1 completada** y feature «Superficies flotantes» completada. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta que el repositorio sea público. Siguiente: Fase 2 — Overlays.
+> Estado: **Fases 1, 2 y 3 completadas**. Router con SSR y rutas anidadas, sticky points y snapping reutilizable en core. Siguiente: validar la Fase 4 con apps piloto o avanzar la Fase 5. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta que el repositorio sea público.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -573,6 +573,8 @@ Estado: **completada**.
 
 ### Fase 2 — Overlays
 
+Estado: **completada**.
+
 `lm-tooltip`, `lm-dropdown`, `lm-dialog`, `lm-drawer`, `lm-toast`.
 
 Incluye `FloatingController`, foco atrapado, scroll lock, Escape y posicionamiento con fallback. `lm-dialog` usa `layout="dialog|task|fullscreen"`; `lm-drawer` cubre también el bottom sheet; `lm-dropdown` usa `presentation`; `lm-tooltip` expone `trigger` para táctil.
@@ -580,6 +582,8 @@ Incluye `FloatingController`, foco atrapado, scroll lock, Escape y posicionamien
 Base lista: `FloatingController`, `floatingStyles`, `renderFloatingSurface` y `LumbreOverlayElement` en core; `lm-overlay-surface` interno como superficie neutra; `lm-select` ya compone la superficie flotante sin lógica manual de popover/sheet.
 
 ### Fase 3 — Navegación y layout
+
+Estado: **completada**.
 
 `lm-tabs`, `lm-accordion`, `lm-menu`, `lm-breadcrumb`, `lm-pagination`, `lm-card`, `lm-badge`, `lm-divider`.
 
@@ -595,7 +599,7 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 
 ### Fase 5 — Ecosistema y v1.0
 
-- Router propio `@lumbre-ui/router` con `URLPattern` nativo y polyfill condicional (ADR 0005).
+- Router propio `@lumbre-ui/router` con `URLPattern` nativo y polyfill condicional (ADR 0005): hecho, con SSR, rutas anidadas y resolución síncrona inicial.
 - Wrappers React/Vue generados.
 - SSR completo e hidratación.
 - Catálogos de locale completos y traducciones adicionales.
@@ -609,13 +613,13 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 3. `lm-checkbox` — hecho.
 4. `lm-switch` — hecho.
 5. `lm-select` — hecho.
-6. `lm-dialog` — pendiente (Fase 2).
-7. `lm-tooltip` — pendiente (Fase 2).
-8. `lm-tabs` — pendiente (Fase 3).
-9. `lm-card` — pendiente (Fase 3).
-10. `lm-toast` — pendiente (Fase 2).
+6. `lm-dialog` — hecho.
+7. `lm-tooltip` — hecho.
+8. `lm-tabs` — hecho.
+9. `lm-card` — hecho.
+10. `lm-toast` — hecho.
 
-`lm-icon`, `lm-spinner` y `lm-overlay-surface` son primitivas de apoyo y no cuentan en el total. `lm-stack`, `lm-cluster`, `lm-grid`, `lm-page-grid` y `lm-option` también son primitivas de apoyo.
+`lm-icon`, `lm-spinner`, `lm-overlay-surface` y `lm-scrollbar` son primitivas de apoyo y no cuentan en el total. `lm-stack`, `lm-cluster`, `lm-grid`, `lm-page-grid`, `lm-option` y `lm-slider` también son primitivas de apoyo.
 
 Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layout`; `lm-tabs` se adapta con scroll horizontal; `lm-tooltip` cambia el disparador en táctil.
 
@@ -638,9 +642,10 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 ## 14. Próximos pasos
 
 1. Mantener actualizado el estado en `PLAN.md` y `README.md`.
-2. Implementar la API de extensión de formularios (`FormFieldController`, `renderFormField`, `LumbreFormControl`) y refactorizar los controles existentes.
-3. Cerrar la deuda de Fase 0: cerrada salvo la protección de `main`, aplazada hasta que el repositorio sea público.
-4. Completar `FloatingController` y la feature «Superficies flotantes»; después abrir la Fase 2 (Overlays) por `lm-dialog` y `lm-tooltip`, y luego `lm-dropdown`, `lm-drawer` y `lm-toast`.
+2. Validar la Fase 4 (`lm-table`, `lm-tree`, `lm-combobox`, `lm-date-picker`) con las apps piloto antes de implementarla.
+3. Completar la hidratación SSR y sus tests de browser.
+4. Avanzar la Fase 5: wrappers, catálogos de locale, set de iconos propio y congelación de API.
+5. Proteger `main` cuando el repositorio sea público y cerrar la política de contribución/DCO.
 
 ## 15. Decisiones de diseño y proceso
 
@@ -702,7 +707,6 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 2. **Política de contribución**: confirmar el DCO y la plantilla de PR antes de `0.1.0`.
 3. **Set de iconos propio**: sustituir Lucide antes de `1.0`.
 4. **Detalles de implementación a validar en Fase 1**: umbrales de sheet (28rem) y task (40rem), búsqueda por defecto en el select, disparador táctil del tooltip, hidratación SSR de la superficie y overlays anidados.
-5. **Scrollbar personalizado**: crear un componente `lm-scrollbar` reutilizable para contenedores con overflow, con estilos por tokens, soporte RTL, teclado y convivencia con el scroll nativo.
 
 ## 16. Registro de decisiones
 

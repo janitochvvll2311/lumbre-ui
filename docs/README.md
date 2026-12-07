@@ -41,6 +41,7 @@ Normative contracts live here. They are written in English because they are part
 - [Page grid](./components/page-grid.md)
 - [Pagination](./components/pagination.md)
 - [Radio group](./components/radio-group.md)
+- [Scrollbar](./components/scrollbar.md)
 - [Select](./components/select.md)
 - [Slider](./components/slider.md)
 - [Spinner](./components/spinner.md)

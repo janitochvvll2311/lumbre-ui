@@ -89,6 +89,28 @@ body {
   outline-offset: 2px;
 }
 
+.scroll-demo {
+  max-inline-size: 24rem;
+  border: 1px solid var(--lm-color-border);
+  border-radius: var(--lm-radius-md);
+  background: var(--lm-color-surface-raised);
+  --lm-scrollbar-size: 0.5rem;
+  --lm-scrollbar-track: transparent;
+  --lm-scrollbar-thumb: var(--lm-color-border-strong);
+  --lm-scrollbar-gutter: stable;
+}
+
+.scroll-demo p {
+  margin: 0;
+  padding: var(--lm-space-2) var(--lm-space-3);
+  border-block-end: 1px solid var(--lm-color-border);
+  font-size: var(--lm-text-sm-size);
+}
+
+.scroll-demo p:last-child {
+  border-block-end: 0;
+}
+
 .card-media {
   block-size: 6rem;
   background: linear-gradient(135deg, var(--lm-color-accent-soft), var(--lm-color-accent));

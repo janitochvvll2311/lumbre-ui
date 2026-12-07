@@ -1,0 +1,66 @@
+import { html, nothing } from 'lit';
+import { defineElement, LumbreElement } from '@lumbre-ui/core';
+import { scrollbarStyles } from './scrollbar.styles.js';
+
+/**
+ * A themed scroll container for overflowing content.
+ *
+ * It uses native scrolling and styles the native scrollbar where the platform
+ * allows it: `scrollbar-width`/`scrollbar-color` in Firefox and the
+ * `::-webkit-scrollbar` pseudo-elements in Chromium and WebKit. The viewport is
+ * focusable so keyboard users can scroll the content.
+ *
+ * @summary Themeable native scroll container.
+ *
+ * @customElement lm-scrollbar
+ *
+ * @slot - Scrollable content.
+ *
+ * @part viewport - The scrolling element.
+ *
+ * @cssprop --lm-scrollbar-size - Scrollbar thickness in Chromium and WebKit.
+ * @cssprop --lm-scrollbar-track - Track color.
+ * @cssprop --lm-scrollbar-thumb - Thumb color.
+ * @cssprop --lm-scrollbar-thumb-hover - Thumb color on hover.
+ * @cssprop --lm-scrollbar-radius - Scrollbar radius.
+ * @cssprop --lm-scrollbar-width - `scrollbar-width` for Firefox (`auto`, `thin`, `none`).
+ * @cssprop --lm-scrollbar-gutter - `scrollbar-gutter` (`auto`, `stable`, `both-edges`).
+ * @cssprop --lm-scrollbar-overscroll - Overscroll behavior.
+ */
+export class LmScrollbar extends LumbreElement {
+  static styles = scrollbarStyles;
+
+  static properties = {
+    label: { type: String },
+  };
+
+  /** Accessible name for the scrollable region. */
+  declare label: string;
+
+  constructor() {
+    super();
+    this.label = '';
+  }
+
+  protected render() {
+    return html`
+      <div
+        part="viewport"
+        class="viewport"
+        tabindex="0"
+        role=${this.label ? 'region' : nothing}
+        aria-label=${this.label || nothing}
+      >
+        <slot></slot>
+      </div>
+    `;
+  }
+}
+
+defineElement('lm-scrollbar', LmScrollbar);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'lm-scrollbar': LmScrollbar;
+  }
+}
