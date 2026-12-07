@@ -118,4 +118,36 @@ describe('lm-tabs', () => {
     expect(tabItems[1]?.selected).toBe(true);
     expect(panels[1]?.selected).toBe(true);
   });
+
+  it('materializes a lazy panel only on first activation', async () => {
+    const tabs = document.createElement('lm-tabs') as LmTabs;
+    tabs.innerHTML = `
+      <lm-tab name="first">First</lm-tab>
+      <lm-tab name="lazy">Lazy</lm-tab>
+      <lm-tab-panel slot="panel" name="first">First panel</lm-tab-panel>
+      <lm-tab-panel slot="panel" name="lazy" lazy>
+        <template><p class="lazy-body">Heavy content</p></template>
+      </lm-tab-panel>
+    `;
+    document.body.append(tabs);
+    const tabItems = [...tabs.querySelectorAll('lm-tab')] as LmTab[];
+    const panels = [...tabs.querySelectorAll('lm-tab-panel')] as LmTabPanel[];
+    await settle(tabs, tabItems, panels);
+
+    expect(tabs.querySelector('.lazy-body')).toBeNull();
+    expect(tabs.querySelector('template')).not.toBeNull();
+
+    tabs.select('lazy');
+    await settle(tabs, tabItems, panels);
+
+    expect(tabs.querySelector('.lazy-body')?.textContent).toBe('Heavy content');
+    expect(tabs.querySelector('template')).toBeNull();
+
+    const content = tabs.querySelector('.lazy-body');
+    tabs.select('first');
+    await settle(tabs, tabItems, panels);
+    tabs.select('lazy');
+    await settle(tabs, tabItems, panels);
+    expect(tabs.querySelector('.lazy-body')).toBe(content);
+  });
 });

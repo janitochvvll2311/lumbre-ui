@@ -1,5 +1,5 @@
 import { html, type PropertyValues } from 'lit';
-import { createId, defineElement, LumbreElement } from '@lumbre-ui/core';
+import { createId, defineElement, LazyContentController, LumbreElement } from '@lumbre-ui/core';
 import { accordionItemStyles } from './accordion.styles.js';
 
 /**
@@ -35,6 +35,7 @@ export class LmAccordionItem extends LumbreElement {
     disabled: { type: Boolean, reflect: true },
     label: { type: String },
     headingLevel: { type: Number, attribute: 'heading-level' },
+    lazy: { type: Boolean, reflect: true },
   };
 
   /** Whether the panel is expanded. */
@@ -45,6 +46,12 @@ export class LmAccordionItem extends LumbreElement {
   declare label: string;
   /** Heading level for the trigger, 1–6. */
   declare headingLevel: number;
+  /** Defers light DOM content until the panel opens for the first time. */
+  declare lazy: boolean;
+
+  private readonly lazyContent = new LazyContentController(this, {
+    active: () => this.lazy && this.open,
+  });
 
   private readonly headerId = createId('lm-accordion-header');
   private readonly panelId = createId('lm-accordion-panel');
@@ -55,6 +62,7 @@ export class LmAccordionItem extends LumbreElement {
     this.disabled = false;
     this.label = '';
     this.headingLevel = 3;
+    this.lazy = false;
   }
 
   /** Focuses the header trigger. */
@@ -74,6 +82,7 @@ export class LmAccordionItem extends LumbreElement {
   }
 
   protected override updated(changed: PropertyValues<this>): void {
+    if (this.lazy && this.open) this.lazyContent.hydrate();
     const first = !this.hasUpdated;
     super.updated(changed);
     if (first || !changed.has('open')) return;

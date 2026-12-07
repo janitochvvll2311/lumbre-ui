@@ -224,6 +224,29 @@ private items = new ItemCollectionController(this);
 - `version`: increments on light DOM mutations so consumers can invalidate caches.
 - Observes child and attribute changes and requests an update.
 
+## LazyContentController
+
+Materializes light DOM content from a `<template>` the first time a host is
+active. It is layout-agnostic, so tabs, accordions and any other deferred
+region share the same behavior.
+
+```ts
+private readonly lazyContent = new LazyContentController(this, {
+  active: () => this.lazy && this.open,
+});
+```
+
+- Before hydration the template content is inert: custom elements are not
+  upgraded and no layout, paint or side effects happen.
+- On activation, the first direct `<template>` is cloned, the original template
+  is removed and the fragment is appended to the host (or a custom container).
+- Content stays mounted when the host becomes inactive again; it is cloned once.
+- `hydrated` reports whether the template was materialized.
+- `hydrate()` can be called explicitly and is idempotent.
+- `onHydrate(fragment)` runs after the fragment is appended.
+- Server rendering does not hydrate; lazy regions are empty until the client
+  activates them.
+
 ## FloatingController
 
 Owns the state and behavior of a floating, anchored surface. It adds no ARIA

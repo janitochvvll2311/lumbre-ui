@@ -99,6 +99,12 @@ export const components: ComponentDoc[] = [
         "description": "Header text fallback when no `header` content is slotted."
       },
       {
+        "name": "lazy",
+        "type": "boolean",
+        "default": "false",
+        "description": "Defers light DOM content until the panel opens for the first time."
+      },
+      {
         "name": "open",
         "type": "boolean",
         "default": "false",
@@ -123,6 +129,12 @@ export const components: ComponentDoc[] = [
         "type": "string",
         "default": "''",
         "description": "Header text fallback when no `header` content is slotted."
+      },
+      {
+        "name": "lazy",
+        "type": "boolean",
+        "default": "false",
+        "description": "Defers light DOM content until the panel opens for the first time."
       },
       {
         "name": "open",
@@ -4328,6 +4340,12 @@ export const components: ComponentDoc[] = [
         "description": "ID of the associated tab, managed by `lm-tabs`."
       },
       {
+        "name": "lazy",
+        "type": "boolean",
+        "default": "false",
+        "description": "Defers light DOM content until the panel is first selected."
+      },
+      {
         "name": "name",
         "type": "string",
         "default": "''",
@@ -4346,6 +4364,12 @@ export const components: ComponentDoc[] = [
         "type": "string",
         "default": "''",
         "description": "ID of the associated tab, managed by `lm-tabs`."
+      },
+      {
+        "name": "lazy",
+        "type": "boolean",
+        "default": "false",
+        "description": "Defers light DOM content until the panel is first selected."
       },
       {
         "name": "name",
