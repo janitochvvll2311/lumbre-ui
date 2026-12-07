@@ -56,10 +56,11 @@ export const toastStyles = css`
     flex: 1;
     min-inline-size: 0;
     overflow-wrap: anywhere;
+    --lm-toast-link-color: var(--lm-color-accent-text, #2a3f9e);
   }
 
   .content ::slotted(a) {
-    color: var(--lm-color-accent-text, #2a3f9e);
+    color: var(--lm-toast-link-color);
     text-decoration: underline;
   }
 

@@ -526,5 +526,5 @@ document.querySelector('#toast-rich')?.addEventListener('click', () => {
   const link = document.createElement('a');
   link.href = '#toast-rich';
   link.textContent = 'View logs';
-  toasts?.show({ tone: 'success', content: [strong, ' · ', link] });
+  toasts?.show({ tone: 'success', content: [strong, ' · ', link], duration: 0 });
 });

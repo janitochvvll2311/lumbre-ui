@@ -222,6 +222,7 @@ export class LmToastItem extends LumbreElement {
  * @cssprop --lm-toast-color - Toast text color.
  * @cssprop --lm-toast-border - Toast border color.
  * @cssprop --lm-toast-tone - Accent color derived from the toast tone.
+ * @cssprop --lm-toast-link-color - Link color for rich content.
  *
  * @fires lm-close - Emitted when a toast closes. `detail.reason` is the source.
  */
@@ -280,7 +281,8 @@ export class LmToast extends LumbreElement {
     item.action = config.action ?? null;
     if (config.content !== undefined) {
       const content = config.content;
-      item.append(...(Array.isArray(content) ? content : [content]));
+      const nodes = (Array.isArray(content) ? content : [content]).filter((node) => node !== '');
+      if (nodes.length > 0) item.append(...nodes);
     }
     this.append(item);
     this.trim();

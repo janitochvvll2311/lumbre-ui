@@ -87,6 +87,11 @@ describe('lm-toast in the browser', () => {
 
     expect(item.querySelector('strong')?.textContent).toBe('Deploy finished');
     expect(item.querySelector('a')?.textContent).toBe('View logs');
+
+    const probe = document.createElement('span');
+    probe.style.color = 'var(--lm-color-accent-text)';
+    document.body.append(probe);
+    expect(getComputedStyle(link).color).toBe(getComputedStyle(probe).color);
     expect(getComputedStyle(link).textDecorationLine).toContain('underline');
 
     await expectAxeClean();
