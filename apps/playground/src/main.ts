@@ -1,5 +1,5 @@
 import { resolveViewport, type ViewportMode } from '@lumbre-ui/core';
-import type { LmToast } from '@lumbre-ui/components/toast';
+import type { LmToast } from '@lumbre-ui/components';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/button';
