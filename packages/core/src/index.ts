@@ -64,6 +64,15 @@ export {
   type StickyPointResolution,
 } from './sticky-points.js';
 export {
+  SnappingController,
+  resolveSnap,
+  type SnapCandidate,
+  type SnapPoint,
+  type SnapResult,
+  type SnappingMode,
+  type SnappingOptions,
+} from './snapping.js';
+export {
   DESKTOP_MIN,
   TABLET_MIN,
   ViewportController,

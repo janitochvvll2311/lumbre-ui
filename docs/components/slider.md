@@ -59,7 +59,7 @@ import '@lumbre-ui/components/slider';
 
 `levels` defines equal fixed increments and takes precedence over `step`: with `min="0"`, `max="100"` and `levels="10"` the slider moves in steps of 10.
 
-`sticky-points` accepts a comma- or space-separated list. Each entry is `value` or `value:threshold`; thresholds are absolute distances in value units, and each point can use a different interval. `sticky-threshold` sets the default for entries without one. The closest point inside its threshold wins; ties go to the lower value. Sticky values may sit off the step grid. Snapping applies to pointer input, keyboard adjustments and programmatic value changes.
+`sticky-points` accepts a comma- or space-separated list. Each entry is `value` or `value:threshold`; thresholds are absolute distances in value units, and each point can use a different interval. `sticky-threshold` sets the default for entries without one. The closest point inside its threshold wins; ties go to the lower value. Sticky values may sit off the step grid. Snapping applies to pointer input, keyboard adjustments and programmatic value changes. The attribute grammar is intentionally limited to `value[:threshold]`; use the `stickyPoints` property for object configurations.
 
 Sticky points do not force a grid. With `step="any"`, the slider stays continuous and only snaps while the value is inside a point's threshold.
 
