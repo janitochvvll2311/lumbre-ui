@@ -40,17 +40,30 @@ tabs.addEventListener('lm-change', (event) => {
 });
 ```
 
+Lazy panel:
+
+```html
+<lm-tab-panel slot="panel" name="reports" lazy>
+  <template>
+    <heavy-chart></heavy-chart>
+  </template>
+</lm-tab-panel>
+```
+
+The template content stays inert until the panel is selected for the first time. Then it is cloned once and kept mounted while the tabs live. This avoids upgrading custom elements, fetching data or running layout for offscreen panels.
+
 ## API
 
 ### Attributes and properties
 
-| Element        | Attribute  | Property   | Type      | Default | Description                  |
-| -------------- | ---------- | ---------- | --------- | ------- | ---------------------------- |
-| `lm-tabs`      | `selected` | `selected` | `string`  | `""`    | Selected tab name            |
-| `lm-tabs`      | `label`    | `label`    | `string`  | `""`    | Accessible tab-list name     |
-| `lm-tab`       | `name`     | `name`     | `string`  | `""`    | Matches a panel name         |
-| `lm-tab`       | `disabled` | `disabled` | `boolean` | `false` | Prevents selection and focus |
-| `lm-tab-panel` | `name`     | `name`     | `string`  | `""`    | Matches a tab name           |
+| Element        | Attribute  | Property   | Type      | Default | Description                          |
+| -------------- | ---------- | ---------- | --------- | ------- | ------------------------------------ |
+| `lm-tabs`      | `selected` | `selected` | `string`  | `""`    | Selected tab name                    |
+| `lm-tabs`      | `label`    | `label`    | `string`  | `""`    | Accessible tab-list name             |
+| `lm-tab`       | `name`     | `name`     | `string`  | `""`    | Matches a panel name                 |
+| `lm-tab`       | `disabled` | `disabled` | `boolean` | `false` | Prevents selection and focus         |
+| `lm-tab-panel` | `name`     | `name`     | `string`  | `""`    | Matches a tab name                   |
+| `lm-tab-panel` | `lazy`     | `lazy`     | `boolean` | `false` | Defers content until first selection |
 
 When `selected` is empty or invalid, the first enabled tab is selected. The read-only `tabs` and `panels` properties expose direct children.
 
@@ -105,6 +118,7 @@ When `selected` is empty or invalid, the first enabled tab is selected. The read
 - Disabled tabs are skipped by arrow navigation.
 - Panels are hidden with `hidden` and receive focus with Tab.
 - The tab list scrolls horizontally on narrow containers and never wraps.
+- Lazy panels render only after first activation; their template content is not in the accessibility tree before that.
 
 ## Related
 

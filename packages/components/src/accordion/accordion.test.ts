@@ -84,6 +84,23 @@ describe('lm-accordion-item', () => {
       '6',
     );
   });
+
+  it('materializes lazy content only when first opened', async () => {
+    const item = document.createElement('lm-accordion-item') as LmAccordionItem;
+    item.label = 'Lazy';
+    item.lazy = true;
+    item.innerHTML = '<template><p class="lazy-body">Heavy</p></template>';
+    document.body.append(item);
+    await item.updateComplete;
+
+    expect(item.querySelector('.lazy-body')).toBeNull();
+
+    item.open = true;
+    await item.updateComplete;
+
+    expect(item.querySelector('.lazy-body')?.textContent).toBe('Heavy');
+    expect(item.querySelector('template')).toBeNull();
+  });
 });
 
 describe('lm-accordion', () => {

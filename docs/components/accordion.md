@@ -38,6 +38,18 @@ Multiple open panels and a custom heading level:
 </lm-accordion>
 ```
 
+Lazy panel:
+
+```html
+<lm-accordion-item label="Reports" lazy>
+  <template>
+    <heavy-chart></heavy-chart>
+  </template>
+</lm-accordion-item>
+```
+
+The template content is cloned only when the panel opens for the first time and then stays mounted. It uses the shared `LazyContentController`.
+
 ## API
 
 ### Attributes and properties
@@ -49,6 +61,7 @@ Multiple open panels and a custom heading level:
 | `lm-accordion-item` | `disabled`      | `disabled`     | `boolean` | `false` | Prevents toggling                   |
 | `lm-accordion-item` | `label`         | `label`        | `string`  | `""`    | Header fallback when no header slot |
 | `lm-accordion-item` | `heading-level` | `headingLevel` | `number`  | `3`     | Heading level, clamped to 1–6       |
+| `lm-accordion-item` | `lazy`          | `lazy`         | `boolean` | `false` | Defers content until first open     |
 
 ### Methods
 

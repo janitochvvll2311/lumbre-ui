@@ -10,6 +10,18 @@ import type { LmTabs } from './tabs.js';
 import type { LmTab } from './tab.js';
 import type { LmTabPanel } from './tab-panel.js';
 
+let lazyProbeConnections = 0;
+
+class LazyProbe extends HTMLElement {
+  connectedCallback(): void {
+    lazyProbeConnections += 1;
+  }
+}
+
+if (!customElements.get('lm-lazy-test-probe')) {
+  customElements.define('lm-lazy-test-probe', LazyProbe);
+}
+
 function createTabs(): { tabs: LmTabs; tabItems: LmTab[]; panels: LmTabPanel[] } {
   const main = document.createElement('main');
   const tabs = document.createElement('lm-tabs') as LmTabs;
@@ -85,5 +97,31 @@ describe('lm-tabs in the browser', () => {
     const tablist = tabs.shadowRoot?.querySelector<HTMLElement>('[part="tablist"]');
     expect(tablist && getComputedStyle(tablist).overflowX).toBe('auto');
     expect(tablist && getComputedStyle(tablist).flexWrap).toBe('nowrap');
+  });
+
+  it('defers lazy panel content until first activation', async () => {
+    lazyProbeConnections = 0;
+    const tabs = document.createElement('lm-tabs') as LmTabs;
+    tabs.innerHTML = `
+      <lm-tab name="first">First</lm-tab>
+      <lm-tab name="lazy">Lazy</lm-tab>
+      <lm-tab-panel slot="panel" name="first">First panel</lm-tab-panel>
+      <lm-tab-panel slot="panel" name="lazy" lazy>
+        <template><lm-lazy-test-probe></lm-lazy-test-probe></template>
+      </lm-tab-panel>
+    `;
+    document.body.append(tabs);
+    const tabItems = [...tabs.querySelectorAll('lm-tab')] as LmTab[];
+    const panels = [...tabs.querySelectorAll('lm-tab-panel')] as LmTabPanel[];
+    await settle(tabs, tabItems, panels);
+
+    expect(lazyProbeConnections).toBe(0);
+    expect(tabs.querySelector('lm-lazy-test-probe')).toBeNull();
+
+    tabs.select('lazy');
+    await settle(tabs, tabItems, panels);
+
+    expect(lazyProbeConnections).toBe(1);
+    expect(tabs.querySelector('lm-lazy-test-probe')).not.toBeNull();
   });
 });

@@ -1,5 +1,5 @@
 import { html } from 'lit';
-import { defineElement, LumbreElement } from '@lumbre-ui/core';
+import { defineElement, LazyContentController, LumbreElement } from '@lumbre-ui/core';
 import { tabPanelStyles } from './tabs.styles.js';
 
 /**
@@ -25,6 +25,7 @@ export class LmTabPanel extends LumbreElement {
     name: { type: String, reflect: true },
     selected: { type: Boolean },
     labelledBy: { type: String, attribute: 'labelled-by' },
+    lazy: { type: Boolean, reflect: true },
   };
 
   /** Identifier matched with an `lm-tab` name. */
@@ -33,12 +34,19 @@ export class LmTabPanel extends LumbreElement {
   declare selected: boolean;
   /** ID of the associated tab, managed by `lm-tabs`. */
   declare labelledBy: string;
+  /** Defers light DOM content until the panel is first selected. */
+  declare lazy: boolean;
+
+  private readonly lazyContent = new LazyContentController(this, {
+    active: () => this.lazy && this.selected,
+  });
 
   constructor() {
     super();
     this.name = '';
     this.selected = false;
     this.labelledBy = '';
+    this.lazy = false;
   }
 
   protected override updated(): void {
@@ -47,6 +55,7 @@ export class LmTabPanel extends LumbreElement {
     if (this.labelledBy) this.setAttribute('aria-labelledby', this.labelledBy);
     else this.removeAttribute('aria-labelledby');
     this.toggleAttribute('hidden', !this.selected);
+    if (this.lazy && this.selected) this.lazyContent.hydrate();
   }
 
   protected render() {

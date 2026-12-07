@@ -34,6 +34,7 @@ export {
   type ItemCollectionHost,
   type ItemCollectionItem,
 } from './item-collection.js';
+export { LazyContentController, type LazyContentOptions } from './lazy-content.js';
 export {
   FloatingController,
   floatingStyles,
