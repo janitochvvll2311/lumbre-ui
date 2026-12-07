@@ -71,6 +71,23 @@ describe('RouterController on the server', () => {
     expect(router.outlet()).toBe('New');
   });
 
+  it('resolves nested layouts synchronously', () => {
+    const router = new RouterController(createHost(), {
+      urlPattern: PolyfillURLPattern,
+      initialPath: '/projects/42',
+      routes: [
+        {
+          path: '/projects',
+          render: (_params, context) => `shell[${context.outlet()}]`,
+          children: [{ path: ':id', render: ({ id }) => `project ${id}` }],
+        },
+      ],
+    });
+
+    expect(router.outlet()).toBe('shell[project 42]');
+    expect(router.params).toEqual({ id: '42' });
+  });
+
   it('renders the first route with Lit SSR and no ready await', () => {
     class RouterSsrHost extends LitElement {
       static properties = {

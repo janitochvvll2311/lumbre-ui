@@ -76,6 +76,38 @@ Return `false` from `enter` to skip the route. Redirects use `redirect`:
 { path: '/old', redirect: '/new' }
 ```
 
+## Nested routes
+
+`children` composes layouts. Child paths are relative to the parent, and all params of the branch are merged into one object; use unique group names across a branch.
+
+```ts
+{
+  path: '/projects',
+  title: 'Projects',
+  enter: () => loadProjects(),
+  render: (_params, { outlet }) => html`
+    <h1>Projects</h1>
+    <nav>…</nav>
+    ${outlet()}
+  `,
+  children: [
+    { path: '', render: () => html`<p>All projects</p>` },
+    {
+      path: ':id',
+      title: ({ id }) => `Project ${id}`,
+      render: ({ id }) => html`<h2>Project ${id}</h2>`,
+    },
+  ],
+}
+```
+
+- Branches match depth-first in declaration order.
+- `enter` runs from the parent to the child; returning `false` at any level skips the whole branch.
+- A `redirect` at any level redirects the branch.
+- The closest title from the leaf upwards wins, so children inherit the parent title.
+- An index child (`path: ''` or `'/'`) makes the parent path match. A parent with children and no index child only acts as a layout.
+- `router.route` is the leaf route and `router.chain` exposes the matched chain.
+
 ## URLPattern
 
 `URLPattern` is used natively when available. In older browsers the controller loads `urlpattern-polyfill` automatically before the first match, so the polyfill is not downloaded when the browser already supports the API.
@@ -144,7 +176,8 @@ On the server, `enter` hooks are skipped: they are client-side navigation work. 
 
 | Member                     | Type                     | Description                                       |
 | -------------------------- | ------------------------ | ------------------------------------------------- |
-| `route`                    | `RouteConfig \| null`    | Current route                                     |
+| `route`                    | `RouteConfig \| null`    | Current leaf route                                |
+| `chain`                    | `RouteConfig[]`          | Matched chain, from the root layout to the leaf   |
 | `params`                   | `Record<string, string>` | Current URLPattern groups                         |
 | `path`                     | `string`                 | Current path and search                           |
 | `loading`                  | `boolean`                | An async `enter` is running                       |
@@ -170,14 +203,24 @@ On the server, `enter` hooks are skipped: they are client-side navigation work. 
 
 ### RouteConfig
 
-| Field      | Type                                    | Description                                    |
-| ---------- | --------------------------------------- | ---------------------------------------------- |
-| `path`     | `string`                                | URLPattern pathname                            |
-| `name`     | `string`                                | Optional route name                            |
-| `render`   | `(params, context) => unknown`          | Route template                                 |
-| `enter`    | async hook                              | Work before rendering; `false` skips the route |
-| `redirect` | `string \| (params, context) => string` | Redirect target                                |
-| `title`    | `string \| (params, context) => string` | Document title                                 |
+| Field      | Type                                    | Description                                           |
+| ---------- | --------------------------------------- | ----------------------------------------------------- |
+| `path`     | `string`                                | URLPattern pathname                                   |
+| `name`     | `string`                                | Optional route name                                   |
+| `render`   | `(params, context) => unknown`          | Route template; omit for layouts or redirects         |
+| `enter`    | async hook                              | Work before rendering; `false` skips the whole branch |
+| `redirect` | `string \| (params, context) => string` | Redirect target                                       |
+| `title`    | `string \| (params, context) => string` | Document title; inherited by children                 |
+| `children` | `RouteConfig[]`                         | Child routes with paths relative to this route        |
+
+### RouteContext
+
+| Field    | Type               | Description                       |
+| -------- | ------------------ | --------------------------------- |
+| `path`   | `string`           | Current path and search           |
+| `params` | `RouteParams`      | Params of the matched branch      |
+| `router` | `RouterController` | The controller instance           |
+| `outlet` | `() => unknown`    | Renders the matched child, if any |
 
 ## Accessibility
 

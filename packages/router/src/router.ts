@@ -14,6 +14,8 @@ export interface RouteContext {
   path: string;
   params: RouteParams;
   router: RouterController;
+  /** Renders the matched child. Returns `undefined` on leaf routes. */
+  outlet: () => unknown;
 }
 
 export interface RouteConfig {
@@ -21,14 +23,16 @@ export interface RouteConfig {
   path: string;
   /** Optional name for generated links. */
   name?: string;
-  /** Renders the route. Omit for redirect-only routes. */
+  /** Renders the route. Omit for redirect-only routes or layout routes. */
   render?: (params: RouteParams, context: RouteContext) => unknown;
   /** Async work before rendering. Return `false` to try the next route. */
   enter?: (params: RouteParams, context: RouteContext) => unknown | Promise<unknown>;
   /** Redirect target; string or function. */
   redirect?: string | ((params: RouteParams, context: RouteContext) => string);
-  /** Document title for this route. */
+  /** Document title for this route. Inherited by children without a title. */
   title?: string | ((params: RouteParams, context: RouteContext) => string);
+  /** Child routes. Their paths are relative to this route. */
+  children?: RouteConfig[];
 }
 
 export interface RouterOptions {
@@ -63,8 +67,16 @@ export interface NavigateOptions {
   replace?: boolean;
 }
 
+type FallbackRoute = Omit<RouteConfig, 'path'> & { path?: string };
+type MatchedRoute = RouteConfig | FallbackRoute;
+
+interface RouteBranch {
+  chain: RouteConfig[];
+  path: string;
+}
+
 interface ResolvedRoute {
-  route: RouteConfig | (Omit<RouteConfig, 'path'> & { path?: string });
+  chain: RouteConfig[];
   params: RouteParams;
   path: string;
 }
@@ -75,6 +87,12 @@ function groupsOf(result: URLPatternResult | null): RouteParams {
     if (value !== undefined) params[key] = value;
   }
   return params;
+}
+
+function joinPath(parent: string, child: string): string {
+  if (!child || child === '/') return parent || '/';
+  const base = parent === '/' ? '' : parent.replace(/\/+$/, '');
+  return `${base}/${child.replace(/^\/+/, '')}`;
 }
 
 /**
@@ -93,7 +111,8 @@ export class RouterController implements ReactiveController {
   private connected = false;
   private patternConstructor: URLPatternConstructor | undefined;
   private initialAttempted = false;
-  private activeRoute: RouteConfig | (Omit<RouteConfig, 'path'> & { path?: string }) | null = null;
+  private branchesCache: RouteBranch[] | null = null;
+  private activeChain: RouteConfig[] | null = null;
   private activeParams: RouteParams = {};
   private activePath = '/';
   private activeLoading = false;
@@ -101,10 +120,16 @@ export class RouterController implements ReactiveController {
   /** Resolves after `URLPattern` and the initial route are ready. */
   readonly ready: Promise<void>;
 
-  /** Currently matched route. */
-  get route(): RouteConfig | (Omit<RouteConfig, 'path'> & { path?: string }) | null {
+  /** Currently matched leaf route. */
+  get route(): MatchedRoute | null {
     this.ensureInitialState();
-    return this.activeRoute;
+    return this.activeChain?.at(-1) ?? null;
+  }
+
+  /** Matched route chain, from the root layout to the leaf. */
+  get chain(): RouteConfig[] {
+    this.ensureInitialState();
+    return this.activeChain ?? [];
   }
 
   /** Current route parameters. */
@@ -135,7 +160,9 @@ export class RouterController implements ReactiveController {
   /** Current route render result. */
   outlet(): unknown {
     this.ensureInitialState();
-    return this.activeRoute?.render?.(this.activeParams, this.context);
+    const chain = this.activeChain;
+    if (!chain) return undefined;
+    return this.renderFrom(chain, 0, this.activePath, this.activeParams);
   }
 
   /** Builds a URL for a route path, replacing `:params` and `*`. */
@@ -177,8 +204,47 @@ export class RouterController implements ReactiveController {
     window.removeEventListener('popstate', this.handlePopState);
   }
 
-  private get context(): RouteContext {
-    return { path: this.activePath, params: this.activeParams, router: this };
+  private contextFor(
+    chain: RouteConfig[],
+    index: number,
+    path: string,
+    params: RouteParams,
+  ): RouteContext {
+    return {
+      path,
+      params,
+      router: this,
+      outlet: () => this.renderFrom(chain, index + 1, path, params),
+    };
+  }
+
+  private renderFrom(
+    chain: RouteConfig[],
+    index: number,
+    path: string,
+    params: RouteParams,
+  ): unknown {
+    const route = chain[index];
+    if (!route) return undefined;
+    const context = this.contextFor(chain, index, path, params);
+    if (route.render) return route.render(params, context);
+    return this.renderFrom(chain, index + 1, path, params);
+  }
+
+  private branches(): RouteBranch[] {
+    if (this.branchesCache) return this.branchesCache;
+    const branches: RouteBranch[] = [];
+    const visit = (routes: RouteConfig[], parentPath: string, parentChain: RouteConfig[]): void => {
+      for (const route of routes) {
+        const path = joinPath(parentPath, route.path);
+        const chain = [...parentChain, route];
+        if (route.children?.length) visit(route.children, path, chain);
+        else branches.push({ chain, path });
+      }
+    };
+    visit(this.options.routes, '', []);
+    this.branchesCache = branches;
+    return branches;
   }
 
   private async initialize(): Promise<void> {
@@ -228,34 +294,39 @@ export class RouterController implements ReactiveController {
     this.activeLoading = false;
 
     const pathname = path.split('?')[0] || '/';
-    for (const route of this.options.routes) {
-      const pattern = this.patternFor(route.path);
+    for (const branch of this.branches()) {
+      const pattern = this.patternFor(branch.path);
       if (!pattern.test({ pathname })) continue;
       const params = groupsOf(pattern.exec({ pathname }));
 
-      if (route.redirect) {
+      const redirectIndex = branch.chain.findIndex((route) => route.redirect !== undefined);
+      if (redirectIndex >= 0) {
         if (depth >= 10) {
-          this.activeRoute = null;
+          this.activeChain = null;
           this.activeParams = {};
           this.activePath = path;
           return;
         }
+        const redirectRoute = branch.chain[redirectIndex]!;
         const target =
-          typeof route.redirect === 'function'
-            ? route.redirect(params, { path, params, router: this })
-            : route.redirect;
+          typeof redirectRoute.redirect === 'function'
+            ? redirectRoute.redirect(
+                params,
+                this.contextFor(branch.chain, redirectIndex, path, params),
+              )
+            : redirectRoute.redirect!;
         this.resolveSync(this.normalizePath(target), depth + 1);
         return;
       }
 
-      this.activeRoute = route;
+      this.activeChain = branch.chain;
       this.activeParams = params;
       this.activePath = path;
       this.applyTitle();
       return;
     }
 
-    this.activeRoute = this.options.fallback ?? null;
+    this.activeChain = this.options.fallback ? [this.options.fallback as RouteConfig] : null;
     this.activeParams = {};
     this.activePath = path;
     this.applyTitle();
@@ -307,14 +378,14 @@ export class RouterController implements ReactiveController {
 
     this.activeLoading = false;
     if (!matched) {
-      this.activeRoute = null;
+      this.activeChain = null;
       this.activeParams = {};
       this.activePath = path;
       this.host.requestUpdate();
       return;
     }
 
-    this.activeRoute = matched.route;
+    this.activeChain = matched.chain;
     this.activeParams = matched.params;
     this.activePath = path;
     this.applyTitle();
@@ -323,44 +394,70 @@ export class RouterController implements ReactiveController {
   }
 
   private async match(pathname: string, navigation: number): Promise<ResolvedRoute | null> {
-    for (const route of this.options.routes) {
-      const pattern = this.patternFor(route.path);
+    for (const branch of this.branches()) {
+      const pattern = this.patternFor(branch.path);
       if (!pattern.test({ pathname })) continue;
       const params = groupsOf(pattern.exec({ pathname }));
-      const context: RouteContext = { path: pathname, params, router: this };
 
-      if (route.enter) {
-        const allowed = await route.enter(params, context);
+      let allowed = true;
+      for (let index = 0; index < branch.chain.length; index++) {
+        const route = branch.chain[index]!;
+        if (!route.enter) continue;
+        const result = await route.enter(
+          params,
+          this.contextFor(branch.chain, index, pathname, params),
+        );
         if (navigation !== this.navigation) return null;
-        if (allowed === false) continue;
+        if (result === false) {
+          allowed = false;
+          break;
+        }
       }
+      if (!allowed) continue;
 
-      if (route.redirect) {
+      const redirectIndex = branch.chain.findIndex((route) => route.redirect !== undefined);
+      if (redirectIndex >= 0) {
+        const redirectRoute = branch.chain[redirectIndex]!;
         const target =
-          typeof route.redirect === 'function' ? route.redirect(params, context) : route.redirect;
+          typeof redirectRoute.redirect === 'function'
+            ? redirectRoute.redirect(
+                params,
+                this.contextFor(branch.chain, redirectIndex, pathname, params),
+              )
+            : redirectRoute.redirect!;
         if (navigation === this.navigation) await this.goto(target, { replace: true });
         return null;
       }
 
-      return { route, params, path: pathname };
+      return { chain: branch.chain, params, path: pathname };
     }
 
     const fallback = this.options.fallback;
     if (!fallback) return null;
     return {
-      route: fallback,
+      chain: [fallback as RouteConfig],
       params: {},
       path: pathname,
     };
   }
 
   private applyTitle(): void {
-    if (typeof document === 'undefined' || !this.activeRoute) return;
-    const title =
-      typeof this.activeRoute.title === 'function'
-        ? this.activeRoute.title(this.activeParams, this.context)
-        : this.activeRoute.title;
-    if (title) document.title = title;
+    if (typeof document === 'undefined' || !this.activeChain) return;
+    for (let index = this.activeChain.length - 1; index >= 0; index--) {
+      const route = this.activeChain[index]!;
+      if (route.title === undefined) continue;
+      const title =
+        typeof route.title === 'function'
+          ? route.title(
+              this.activeParams,
+              this.contextFor(this.activeChain, index, this.activePath, this.activeParams),
+            )
+          : route.title;
+      if (title) {
+        document.title = title;
+        return;
+      }
+    }
   }
 
   private afterNavigate(): void {
