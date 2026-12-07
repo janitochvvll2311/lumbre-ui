@@ -58,6 +58,11 @@ export const toastStyles = css`
     overflow-wrap: anywhere;
   }
 
+  .content ::slotted(a) {
+    color: var(--lm-toast-link-color, var(--lm-color-accent-text, #2a3f9e));
+    text-decoration: underline;
+  }
+
   .action,
   .close {
     box-sizing: border-box;

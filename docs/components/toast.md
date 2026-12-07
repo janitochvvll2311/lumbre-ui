@@ -45,6 +45,22 @@ Persistent toast:
 toasts.show({ message: 'Connection lost.', tone: 'danger', duration: 0 });
 ```
 
+Rich content:
+
+```ts
+const strong = document.createElement('strong');
+strong.textContent = 'Deploy finished';
+const link = document.createElement('a');
+link.href = '/deploys/42';
+link.textContent = 'View logs';
+
+toasts.show({ content: [strong, ' · ', link], tone: 'success', duration: 0 });
+```
+
+`content` accepts a node, a text string or a list of both. Empty content (`[]` or `''`) is ignored and the plain `message` is still shown. Links and buttons inside the toast are focusable; the auto-dismiss timer pauses while they have focus. For interactive content, prefer `duration: 0` or a longer delay so keyboard users can reach the control.
+
+Direct child links are styled automatically. Links nested inside other elements can use the inheritable `--lm-toast-link-color` custom property.
+
 ## API
 
 ### Attributes and properties
@@ -64,9 +80,18 @@ toasts.show({ message: 'Connection lost.', tone: 'danger', duration: 0 });
 | `show(options)` | Creates a toast and returns its item |
 | `dismissAll()`  | Closes every visible toast           |
 
-`show()` accepts a string or `{ message, tone, duration, dismissible, action }`.
+`show()` accepts a string or a `ToastOptions` object:
 
-The returned `LmToastItem` is the toast element itself, so extra content can be appended after `show()`.
+| Field         | Type                                      | Description                                        |
+| ------------- | ----------------------------------------- | -------------------------------------------------- |
+| `message`     | `string`                                  | Plain text body; shown when `content` has no nodes |
+| `content`     | `Node \| string \| (Node \| string)[]`    | Arbitrary body content                             |
+| `tone`        | `neutral \| success \| warning \| danger` | Semantic tone                                      |
+| `duration`    | `number`                                  | Auto-dismiss delay in ms; `0` keeps it open        |
+| `dismissible` | `boolean`                                 | Shows the close button                             |
+| `action`      | `{ label, onSelect }`                     | Optional single action                             |
+
+The returned `LmToastItem` is the toast element itself, so advanced cases can still append content after `show()`.
 
 ### Tones
 
@@ -88,12 +113,13 @@ Reasons: `timeout`, `close`, `action`, `api` or `queue`.
 
 ### CSS custom properties
 
-| Property            | Description        |
-| ------------------- | ------------------ |
-| `--lm-toast-bg`     | Toast background   |
-| `--lm-toast-color`  | Toast text color   |
-| `--lm-toast-border` | Toast border color |
-| `--lm-toast-tone`   | Accent tone color  |
+| Property                | Description                |
+| ----------------------- | -------------------------- |
+| `--lm-toast-bg`         | Toast background           |
+| `--lm-toast-color`      | Toast text color           |
+| `--lm-toast-border`     | Toast border color         |
+| `--lm-toast-tone`       | Accent tone color          |
+| `--lm-toast-link-color` | Link color in rich content |
 
 ## Accessibility
 
@@ -101,6 +127,7 @@ Reasons: `timeout`, `close`, `action`, `api` or `queue`.
 - Each toast is a live region: `role="status"` or `role="alert"` plus `aria-atomic="true"`.
 - Auto-dismiss pauses on pointer hover and keyboard focus.
 - `duration="0"` keeps a toast open until dismissal.
+- Toasts with links or buttons should use `duration="0"` or a delay long enough for keyboard users to reach the control.
 - Safe-area insets are respected on mobile.
 - `prefers-reduced-motion` removes the entry animation.
 - Close and action controls meet the 44 × 44 minimum target size.

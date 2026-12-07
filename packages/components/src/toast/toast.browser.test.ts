@@ -75,6 +75,31 @@ describe('lm-toast in the browser', () => {
     expect(region.toasts).toHaveLength(0);
   });
 
+  it('renders arbitrary content from the options', async () => {
+    const region = createRegion();
+    const strong = document.createElement('strong');
+    strong.textContent = 'Deploy finished';
+    const link = document.createElement('a');
+    link.href = '#logs';
+    link.textContent = 'View logs';
+    const item = region.show({ content: [strong, ' · ', link], duration: 0 });
+    await item.updateComplete;
+
+    expect(item.querySelector('strong')?.textContent).toBe('Deploy finished');
+    expect(item.querySelector('a')?.textContent).toBe('View logs');
+
+    const probe = document.createElement('span');
+    probe.style.color = 'var(--lm-color-accent-text)';
+    document.body.append(probe);
+    expect(getComputedStyle(link).color).toBe(getComputedStyle(probe).color);
+    expect(getComputedStyle(link).textDecorationLine).toContain('underline');
+
+    region.style.setProperty('--lm-toast-link-color', 'rgb(1, 2, 3)');
+    expect(getComputedStyle(link).color).toBe('rgb(1, 2, 3)');
+
+    await expectAxeClean();
+  });
+
   it('activates close and action from the keyboard', async () => {
     const region = createRegion();
     let restored = false;

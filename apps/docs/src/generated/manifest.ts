@@ -3543,6 +3543,12 @@ export const components: ComponentDoc[] = [
         "description": "Toast text color."
       },
       {
+        "name": "--lm-toast-link-color",
+        "type": "",
+        "default": "",
+        "description": "Link color for rich content."
+      },
+      {
         "name": "--lm-toast-tone",
         "type": "",
         "default": "",

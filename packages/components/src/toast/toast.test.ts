@@ -112,6 +112,33 @@ describe('lm-toast', () => {
     expect(region.toasts).toHaveLength(0);
   });
 
+  it('renders rich content and keeps the plain message as fallback', async () => {
+    const region = createRegion();
+    const strong = document.createElement('strong');
+    strong.textContent = 'Saved';
+    const item = region.show({
+      message: 'Fallback',
+      content: [strong, ' at 10:42'],
+      duration: 0,
+    });
+    await item.updateComplete;
+
+    expect(item.textContent).toContain('Saved at 10:42');
+    const slot = item.shadowRoot?.querySelector<HTMLSlotElement>('slot');
+    expect(slot?.assignedNodes()).toHaveLength(2);
+  });
+
+  it('ignores empty content and keeps the message fallback', async () => {
+    const region = createRegion();
+    for (const content of [[], ''] as const) {
+      const item = region.show({ message: 'Saved', content, duration: 0 });
+      await item.updateComplete;
+      expect(item.shadowRoot?.querySelector('[part="content"]')?.textContent).toContain('Saved');
+      expect(item.childNodes).toHaveLength(0);
+      item.dismiss();
+    }
+  });
+
   it('keeps a toast with duration 0 until dismissal', async () => {
     const region = createRegion();
     const item = region.show({ message: 'Persistent', duration: 0 });
