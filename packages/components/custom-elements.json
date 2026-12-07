@@ -164,7 +164,795 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/toast/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/tooltip/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/switch/switch.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A switch for boolean settings, with a label, help text and native form support.",
+          "name": "LmSwitch",
+          "cssProperties": [
+            {
+              "description": "Track width.",
+              "name": "--lm-switch-width"
+            },
+            {
+              "description": "Track height.",
+              "name": "--lm-switch-height"
+            },
+            {
+              "description": "Unchecked track color.",
+              "name": "--lm-switch-off"
+            },
+            {
+              "description": "Checked track color.",
+              "name": "--lm-switch-on"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The control and help text wrapper.",
+              "name": "field"
+            },
+            {
+              "description": "The switch and label row.",
+              "name": "control"
+            },
+            {
+              "description": "The native checkbox with switch semantics.",
+              "name": "input"
+            },
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The required indicator.",
+              "name": "required"
+            },
+            {
+              "description": "The help or error message.",
+              "name": "help-text"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Label content. Takes precedence over the `label` property.",
+              "name": "label"
+            },
+            {
+              "description": "Help content. Takes precedence over the `help-text` property.",
+              "name": "help-text"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "SwitchSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Checked state.",
+              "default": "false",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "defaultChecked",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "initialised",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "lastValidationMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated form, when available.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current validity message.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inlineLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Renders the label beside the control instead of above it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isFieldInvalid",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Control-specific invalid state, combined with `invalid` and `touched`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Pushes the current value into the form.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Applies the form validity rules. Override for custom validity mapping.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "Subclasses render their native control here.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "'on'",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "helpText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "attribute": "help-text",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "attribute": "error-message",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "invalid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "attribute": "invalid",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formControl",
+              "type": {
+                "text": "FormControlController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormControlController(this, options)",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "field",
+              "type": {
+                "text": "FormFieldController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "suppressInvalidEvent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Effective disabled state, including a disabled fieldset/form.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markTouched",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Marks the field as touched so validation errors become visible.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the checked state changes. `detail` contains `checked` and `value`.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "SwitchSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Checked state.",
+              "default": "false",
+              "fieldName": "checked"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "fieldName": "ariaLabel"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "''",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "help-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "fieldName": "helpText",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "error-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "fieldName": "errorMessage",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "fieldName": "invalid",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "LumbreFormControl",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-switch",
+          "customElement": true,
+          "summary": "Form-associated switch built on a native checkbox with `role=\"switch\"`."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSwitch",
+          "declaration": {
+            "name": "LmSwitch",
+            "module": "packages/components/src/switch/switch.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/switch/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSwitch",
+          "declaration": {
+            "name": "LmSwitch",
+            "module": "./switch.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SwitchSize",
+          "declaration": {
+            "name": "SwitchSize",
+            "module": "./switch.js"
           }
         }
       ]
@@ -1027,195 +1815,109 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/switch/switch.ts",
+      "path": "packages/components/src/toast/toast.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A switch for boolean settings, with a label, help text and native form support.",
-          "name": "LmSwitch",
+          "description": "A fixed region that queues and announces toasts.\n\nUse `show()` to create a toast. Each toast pauses its timer while hovered or\nfocused and announces through `role=\"status\"` or `role=\"alert\"`.",
+          "name": "LmToast",
           "cssProperties": [
             {
-              "description": "Track width.",
-              "name": "--lm-switch-width"
+              "description": "Toast background.",
+              "name": "--lm-toast-bg"
             },
             {
-              "description": "Track height.",
-              "name": "--lm-switch-height"
+              "description": "Toast text color.",
+              "name": "--lm-toast-color"
             },
             {
-              "description": "Unchecked track color.",
-              "name": "--lm-switch-off"
-            },
-            {
-              "description": "Checked track color.",
-              "name": "--lm-switch-on"
+              "description": "Toast border color.",
+              "name": "--lm-toast-border"
             }
           ],
           "cssParts": [
             {
-              "description": "The control and help text wrapper.",
-              "name": "field"
-            },
-            {
-              "description": "The switch and label row.",
-              "name": "control"
-            },
-            {
-              "description": "The native checkbox with switch semantics.",
-              "name": "input"
-            },
-            {
-              "description": "The visible label.",
-              "name": "label"
-            },
-            {
-              "description": "The required indicator.",
-              "name": "required"
-            },
-            {
-              "description": "The help or error message.",
-              "name": "help-text"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Label content. Takes precedence over the `label` property.",
-              "name": "label"
-            },
-            {
-              "description": "Help content. Takes precedence over the `help-text` property.",
-              "name": "help-text"
+              "description": "The toast stack wrapper.",
+              "name": "region"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "size",
+              "name": "position",
               "privacy": "public",
               "type": {
-                "text": "SwitchSize"
+                "text": "ToastPosition"
               },
-              "description": "Control size.",
-              "default": "'md'",
-              "attribute": "size",
+              "description": "Corner or edge where the stack is anchored.",
+              "default": "'bottom-end'",
+              "attribute": "position",
               "reflects": true
             },
             {
               "kind": "field",
-              "name": "checked",
+              "name": "max",
               "privacy": "public",
               "type": {
-                "text": "boolean"
+                "text": "number"
               },
-              "description": "Checked state.",
-              "default": "false",
-              "attribute": "checked",
-              "reflects": true
+              "description": "Maximum number of visible toasts.",
+              "default": "4",
+              "attribute": "max"
             },
             {
               "kind": "field",
-              "name": "ariaLabel",
+              "name": "duration",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Default auto-dismiss delay for `show()`.",
+              "default": "5000",
+              "attribute": "duration"
+            },
+            {
+              "kind": "field",
+              "name": "label",
               "privacy": "public",
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name when no visible label is rendered.",
+              "description": "Accessible name for the region.",
               "default": "''",
-              "attribute": "aria-label"
+              "attribute": "label"
             },
             {
               "kind": "field",
-              "name": "defaultChecked",
+              "name": "toasts",
               "type": {
-                "text": "boolean"
+                "text": "LmToastItem[]"
               },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "initialised",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "lastValidationMessage",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "description": "The associated form, when available.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "type": {
-                "text": "string"
-              },
-              "description": "Current validity message.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "input",
-              "type": {
-                "text": "HTMLInputElement | null"
-              },
-              "privacy": "private",
+              "description": "Visible toasts, oldest first.",
               "readonly": true
             },
             {
               "kind": "method",
-              "name": "focus",
+              "name": "show",
               "return": {
                 "type": {
-                  "text": "void"
+                  "text": "LmToastItem"
                 }
               },
               "parameters": [
                 {
                   "name": "options",
-                  "optional": true,
+                  "default": "{}",
                   "type": {
-                    "text": "FocusOptions"
+                    "text": "ToastOptions | string"
                   }
                 }
-              ]
+              ],
+              "description": "Creates and shows a toast."
             },
             {
               "kind": "method",
-              "name": "blur",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "click",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
+              "name": "dismissAll",
               "return": {
                 "type": {
                   "text": "void"
@@ -1223,584 +1925,147 @@
               },
               "parameters": [
                 {
-                  "name": "message",
+                  "name": "reason",
+                  "default": "'api'",
                   "type": {
-                    "text": "string"
+                    "text": "ToastCloseReason"
                   }
                 }
               ],
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "inlineLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "description": "Renders the label beside the control instead of above it.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "isFieldInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "description": "Control-specific invalid state, combined with `invalid` and `touched`.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
+              "description": "Closes every visible toast."
             },
             {
               "kind": "method",
-              "name": "formResetCallback",
+              "name": "trim",
+              "privacy": "private",
               "return": {
                 "type": {
                   "text": "void"
                 }
-              },
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncFormValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Pushes the current value into the form.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
               }
             },
             {
               "kind": "field",
-              "name": "handleChange",
+              "name": "handleToastClose",
               "privacy": "private",
               "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "validate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Applies the form validity rules. Override for custom validity mapping.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "renderControl",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "unknown"
-                }
-              },
-              "description": "Subclasses render their native control here.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value.",
-              "default": "'on'",
-              "attribute": "value",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "formAssociated",
-              "type": {
-                "text": "boolean"
-              },
-              "static": true,
-              "default": "true",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form participation.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "required",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the control as required.",
-              "default": "false",
-              "attribute": "required",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "attribute": "label",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "helpText",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text shown below the control.",
-              "default": "''",
-              "attribute": "help-text",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "errorMessage",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the control is invalid.",
-              "default": "''",
-              "attribute": "error-message",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "invalid",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state.",
-              "default": "false",
-              "attribute": "invalid",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "formControl",
-              "type": {
-                "text": "FormControlController"
-              },
-              "privacy": "protected",
-              "readonly": true,
-              "default": "new FormControlController(this, options)",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "field",
-              "type": {
-                "text": "FormFieldController"
-              },
-              "privacy": "protected",
-              "readonly": true,
-              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "customValidityMessage",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "suppressInvalidEvent",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handleInvalid",
-              "privacy": "private",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Effective disabled state, including a disabled fieldset/form.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "markTouched",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Marks the field as touched so validation errors become visible.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formDisabledCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "disabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
             }
           ],
           "events": [
             {
-              "description": "Emitted when the checked state changes. `detail` contains `checked` and `value`.",
-              "name": "lm-change"
+              "description": "Emitted when a toast closes. `detail.reason` is the source.",
+              "name": "lm-close"
             }
           ],
           "attributes": [
             {
-              "name": "size",
+              "name": "position",
               "type": {
-                "text": "SwitchSize"
+                "text": "ToastPosition"
               },
-              "description": "Control size.",
-              "default": "'md'",
-              "fieldName": "size"
+              "description": "Corner or edge where the stack is anchored.",
+              "default": "'bottom-end'",
+              "fieldName": "position"
             },
             {
-              "name": "checked",
+              "name": "max",
               "type": {
-                "text": "boolean"
+                "text": "number"
               },
-              "description": "Checked state.",
-              "default": "false",
-              "fieldName": "checked"
+              "description": "Maximum number of visible toasts.",
+              "default": "4",
+              "fieldName": "max"
             },
             {
-              "name": "aria-label",
+              "name": "duration",
               "type": {
-                "text": "string"
+                "text": "number"
               },
-              "description": "Accessible name when no visible label is rendered.",
-              "default": "''",
-              "fieldName": "ariaLabel"
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name.",
-              "default": "''",
-              "fieldName": "name",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value.",
-              "default": "''",
-              "fieldName": "value",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form participation.",
-              "default": "false",
-              "fieldName": "disabled",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the control as required.",
-              "default": "false",
-              "fieldName": "required",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
+              "description": "Default auto-dismiss delay for `show()`.",
+              "default": "5000",
+              "fieldName": "duration"
             },
             {
               "name": "label",
               "type": {
                 "text": "string"
               },
-              "description": "Visible label.",
+              "description": "Accessible name for the region.",
               "default": "''",
-              "fieldName": "label",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "help-text",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text shown below the control.",
-              "default": "''",
-              "fieldName": "helpText",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "error-message",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the control is invalid.",
-              "default": "''",
-              "fieldName": "errorMessage",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "invalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state.",
-              "default": "false",
-              "fieldName": "invalid",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
+              "fieldName": "label"
             }
           ],
           "superclass": {
-            "name": "LumbreFormControl",
+            "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-switch",
+          "tagName": "lm-toast",
           "customElement": true,
-          "summary": "Form-associated switch built on a native checkbox with `role=\"switch\"`."
+          "summary": "Accessible toast region with a queue and auto-dismiss."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmSwitch",
+          "name": "LmToast",
           "declaration": {
-            "name": "LmSwitch",
-            "module": "packages/components/src/switch/switch.ts"
+            "name": "LmToast",
+            "module": "packages/components/src/toast/toast.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/switch/index.ts",
+      "path": "packages/components/src/toast/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmSwitch",
+          "name": "LmToast",
           "declaration": {
-            "name": "LmSwitch",
-            "module": "./switch.js"
+            "name": "LmToast",
+            "module": "./toast.js"
           }
         },
         {
           "kind": "js",
-          "name": "SwitchSize",
+          "name": "ToastAction",
           "declaration": {
-            "name": "SwitchSize",
-            "module": "./switch.js"
+            "name": "ToastAction",
+            "module": "./toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ToastCloseReason",
+          "declaration": {
+            "name": "ToastCloseReason",
+            "module": "./toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ToastOptions",
+          "declaration": {
+            "name": "ToastOptions",
+            "module": "./toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ToastPosition",
+          "declaration": {
+            "name": "ToastPosition",
+            "module": "./toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ToastTone",
+          "declaration": {
+            "name": "ToastTone",
+            "module": "./toast.js"
           }
         }
       ]
@@ -2829,6 +3094,586 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/stack/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmStack",
+          "declaration": {
+            "name": "LmStack",
+            "module": "./stack.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutAlign",
+          "declaration": {
+            "name": "LayoutAlign",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutContainer",
+          "declaration": {
+            "name": "LayoutContainer",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutGap",
+          "declaration": {
+            "name": "LayoutGap",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutJustify",
+          "declaration": {
+            "name": "LayoutJustify",
+            "module": "../layout/shared.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/stack/stack.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Stacks its children vertically with a consistent gap.",
+          "name": "LmStack",
+          "cssProperties": [
+            {
+              "description": "Space between children. Defaults to the `gap` attribute.",
+              "name": "--lm-stack-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The stacked content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutGap"
+              },
+              "description": "Space between children.",
+              "default": "'md'",
+              "attribute": "gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutAlign"
+              },
+              "description": "Cross-axis alignment of the children.",
+              "default": "'stretch'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "justify",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutJustify"
+              },
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "attribute": "justify",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "attribute": "container",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "gap",
+              "type": {
+                "text": "LayoutGap"
+              },
+              "description": "Space between children.",
+              "default": "'md'",
+              "fieldName": "gap"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "LayoutAlign"
+              },
+              "description": "Cross-axis alignment of the children.",
+              "default": "'stretch'",
+              "fieldName": "align"
+            },
+            {
+              "name": "justify",
+              "type": {
+                "text": "LayoutJustify"
+              },
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "fieldName": "justify"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "fieldName": "container"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-stack",
+          "customElement": true,
+          "summary": "Vertical flow layout with token-based spacing and alignment."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmStack",
+          "declaration": {
+            "name": "LmStack",
+            "module": "packages/components/src/stack/stack.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tooltip/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTooltip",
+          "declaration": {
+            "name": "LmTooltip",
+            "module": "./tooltip.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TooltipTrigger",
+          "declaration": {
+            "name": "TooltipTrigger",
+            "module": "./tooltip.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tooltip/tooltip.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A short, non-modal description anchored to its trigger.",
+          "name": "LmTooltip",
+          "cssProperties": [
+            {
+              "description": "Tooltip background.",
+              "name": "--lm-tooltip-bg"
+            },
+            {
+              "description": "Tooltip text color.",
+              "name": "--lm-tooltip-color"
+            },
+            {
+              "description": "Tooltip border color.",
+              "name": "--lm-tooltip-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The tooltip surface.",
+              "name": "tooltip"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The trigger element.",
+              "name": ""
+            },
+            {
+              "description": "Rich tooltip content. Takes precedence over `content`.",
+              "name": "content"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "content",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Plain-text tooltip content.",
+              "default": "''",
+              "attribute": "content"
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "privacy": "public",
+              "type": {
+                "text": "TooltipTrigger"
+              },
+              "description": "Interaction that opens the tooltip.",
+              "default": "'hover'",
+              "attribute": "trigger",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "openDelay",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay before opening, in milliseconds.",
+              "default": "150",
+              "attribute": "open-delay"
+            },
+            {
+              "kind": "field",
+              "name": "closeDelay",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay before closing, in milliseconds.",
+              "default": "100",
+              "attribute": "close-delay"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the tooltip.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tooltipId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "descriptionId",
+              "privacy": "private",
+              "readonly": true,
+              "default": "`${this.tooltipId}-description`"
+            },
+            {
+              "kind": "field",
+              "name": "openTimer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "closeTimer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "describedTarget",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "default": "this.triggerElement"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderSurface",
+              "privacy": "protected"
+            },
+            {
+              "kind": "field",
+              "name": "triggerElement",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "descriptionText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "ensureDescription",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncDescription",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "describe",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "description",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "releaseDescription",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerEnter",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerLeave",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusIn",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusOut",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "scheduleOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "scheduleClose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "clearOpenTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "clearTimers",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "content",
+              "type": {
+                "text": "string"
+              },
+              "description": "Plain-text tooltip content.",
+              "default": "''",
+              "fieldName": "content"
+            },
+            {
+              "name": "trigger",
+              "type": {
+                "text": "TooltipTrigger"
+              },
+              "description": "Interaction that opens the tooltip.",
+              "default": "'hover'",
+              "fieldName": "trigger"
+            },
+            {
+              "name": "open-delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay before opening, in milliseconds.",
+              "default": "150",
+              "fieldName": "openDelay"
+            },
+            {
+              "name": "close-delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay before closing, in milliseconds.",
+              "default": "100",
+              "fieldName": "closeDelay"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the tooltip.",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreOverlayElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tooltip",
+          "customElement": true,
+          "summary": "Accessible tooltip with hover, focus and touch triggers."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTooltip",
+          "declaration": {
+            "name": "LmTooltip",
+            "module": "packages/components/src/tooltip/tooltip.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/checkbox/checkbox.ts",
       "declarations": [
         {
@@ -3624,586 +4469,6 @@
           "declaration": {
             "name": "CheckboxSize",
             "module": "./checkbox.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/stack/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmStack",
-          "declaration": {
-            "name": "LmStack",
-            "module": "./stack.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutAlign",
-          "declaration": {
-            "name": "LayoutAlign",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutContainer",
-          "declaration": {
-            "name": "LayoutContainer",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutGap",
-          "declaration": {
-            "name": "LayoutGap",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutJustify",
-          "declaration": {
-            "name": "LayoutJustify",
-            "module": "../layout/shared.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/stack/stack.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Stacks its children vertically with a consistent gap.",
-          "name": "LmStack",
-          "cssProperties": [
-            {
-              "description": "Space between children. Defaults to the `gap` attribute.",
-              "name": "--lm-stack-gap"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The stacked content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "gap",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "attribute": "gap",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "align",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'stretch'",
-              "attribute": "align",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "justify",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "attribute": "justify",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "container",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "attribute": "container",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "gap",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "fieldName": "gap"
-            },
-            {
-              "name": "align",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'stretch'",
-              "fieldName": "align"
-            },
-            {
-              "name": "justify",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "fieldName": "justify"
-            },
-            {
-              "name": "container",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "fieldName": "container"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-stack",
-          "customElement": true,
-          "summary": "Vertical flow layout with token-based spacing and alignment."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmStack",
-          "declaration": {
-            "name": "LmStack",
-            "module": "packages/components/src/stack/stack.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tooltip/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTooltip",
-          "declaration": {
-            "name": "LmTooltip",
-            "module": "./tooltip.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TooltipTrigger",
-          "declaration": {
-            "name": "TooltipTrigger",
-            "module": "./tooltip.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tooltip/tooltip.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A short, non-modal description anchored to its trigger.",
-          "name": "LmTooltip",
-          "cssProperties": [
-            {
-              "description": "Tooltip background.",
-              "name": "--lm-tooltip-bg"
-            },
-            {
-              "description": "Tooltip text color.",
-              "name": "--lm-tooltip-color"
-            },
-            {
-              "description": "Tooltip border color.",
-              "name": "--lm-tooltip-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The tooltip surface.",
-              "name": "tooltip"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The trigger element.",
-              "name": ""
-            },
-            {
-              "description": "Rich tooltip content. Takes precedence over `content`.",
-              "name": "content"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "content",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Plain-text tooltip content.",
-              "default": "''",
-              "attribute": "content"
-            },
-            {
-              "kind": "field",
-              "name": "trigger",
-              "privacy": "public",
-              "type": {
-                "text": "TooltipTrigger"
-              },
-              "description": "Interaction that opens the tooltip.",
-              "default": "'hover'",
-              "attribute": "trigger",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "openDelay",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Delay before opening, in milliseconds.",
-              "default": "150",
-              "attribute": "open-delay"
-            },
-            {
-              "kind": "field",
-              "name": "closeDelay",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Delay before closing, in milliseconds.",
-              "default": "100",
-              "attribute": "close-delay"
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables the tooltip.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "tooltipId",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "descriptionId",
-              "privacy": "private",
-              "readonly": true,
-              "default": "`${this.tooltipId}-description`"
-            },
-            {
-              "kind": "field",
-              "name": "openTimer",
-              "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "closeTimer",
-              "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "description",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "describedTarget",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "method",
-              "name": "show",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "anchor",
-                  "default": "this.triggerElement"
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "hide",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "renderSurface",
-              "privacy": "protected"
-            },
-            {
-              "kind": "field",
-              "name": "triggerElement",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "descriptionText",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "ensureDescription",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "HTMLElement | null"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncDescription",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "describe",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "target",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "description",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "releaseDescription",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handlePointerEnter",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handlePointerLeave",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleFocusIn",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleFocusOut",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "scheduleOpen",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "scheduleClose",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "clearOpenTimer",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "clearTimers",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "content",
-              "type": {
-                "text": "string"
-              },
-              "description": "Plain-text tooltip content.",
-              "default": "''",
-              "fieldName": "content"
-            },
-            {
-              "name": "trigger",
-              "type": {
-                "text": "TooltipTrigger"
-              },
-              "description": "Interaction that opens the tooltip.",
-              "default": "'hover'",
-              "fieldName": "trigger"
-            },
-            {
-              "name": "open-delay",
-              "type": {
-                "text": "number"
-              },
-              "description": "Delay before opening, in milliseconds.",
-              "default": "150",
-              "fieldName": "openDelay"
-            },
-            {
-              "name": "close-delay",
-              "type": {
-                "text": "number"
-              },
-              "description": "Delay before closing, in milliseconds.",
-              "default": "100",
-              "fieldName": "closeDelay"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables the tooltip.",
-              "default": "false",
-              "fieldName": "disabled"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreOverlayElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tooltip",
-          "customElement": true,
-          "summary": "Accessible tooltip with hover, focus and touch triggers."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTooltip",
-          "declaration": {
-            "name": "LmTooltip",
-            "module": "packages/components/src/tooltip/tooltip.ts"
           }
         }
       ]
@@ -7582,6 +7847,96 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/option/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "./option.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/option/option.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A rich option for `lm-select` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout.",
+          "name": "LmOption",
+          "cssProperties": [
+            {
+              "description": "Space between media and content.",
+              "name": "--lm-option-gap"
+            },
+            {
+              "description": "Primary text color.",
+              "name": "--lm-option-label-color"
+            },
+            {
+              "description": "Secondary text color.",
+              "name": "--lm-option-description-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The item row.",
+              "name": "base"
+            },
+            {
+              "description": "The media wrapper.",
+              "name": "media"
+            },
+            {
+              "description": "The label and description wrapper.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Arbitrary option content.",
+              "name": ""
+            },
+            {
+              "description": "Optional visual content such as an avatar or icon.",
+              "name": "media"
+            },
+            {
+              "description": "Primary text.",
+              "name": "label"
+            },
+            {
+              "description": "Secondary text.",
+              "name": "description"
+            }
+          ],
+          "members": [],
+          "superclass": {
+            "name": "LumbreItemElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-option",
+          "customElement": true,
+          "summary": "Rich selectable option with arbitrary content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "packages/components/src/option/option.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/button/button.ts",
       "declarations": [
         {
@@ -8235,96 +8590,6 @@
           "declaration": {
             "name": "LmDrawer",
             "module": "packages/components/src/drawer/drawer.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/option/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmOption",
-          "declaration": {
-            "name": "LmOption",
-            "module": "./option.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/option/option.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A rich option for `lm-select` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout.",
-          "name": "LmOption",
-          "cssProperties": [
-            {
-              "description": "Space between media and content.",
-              "name": "--lm-option-gap"
-            },
-            {
-              "description": "Primary text color.",
-              "name": "--lm-option-label-color"
-            },
-            {
-              "description": "Secondary text color.",
-              "name": "--lm-option-description-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The item row.",
-              "name": "base"
-            },
-            {
-              "description": "The media wrapper.",
-              "name": "media"
-            },
-            {
-              "description": "The label and description wrapper.",
-              "name": "content"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Arbitrary option content.",
-              "name": ""
-            },
-            {
-              "description": "Optional visual content such as an avatar or icon.",
-              "name": "media"
-            },
-            {
-              "description": "Primary text.",
-              "name": "label"
-            },
-            {
-              "description": "Secondary text.",
-              "name": "description"
-            }
-          ],
-          "members": [],
-          "superclass": {
-            "name": "LumbreItemElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-option",
-          "customElement": true,
-          "summary": "Rich selectable option with arbitrary content."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmOption",
-          "declaration": {
-            "name": "LmOption",
-            "module": "packages/components/src/option/option.ts"
           }
         }
       ]
@@ -9623,6 +9888,369 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/dialog/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDialog",
+          "declaration": {
+            "name": "LmDialog",
+            "module": "./dialog.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DialogLayout",
+          "declaration": {
+            "name": "DialogLayout",
+            "module": "./dialog.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/dialog/dialog.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A modal dialog with a native `<dialog>` surface.\n\n`dialog` is a centered decision surface. `task` grows on desktop and becomes\nfullscreen on mobile or in a container below 40rem. `fullscreen` and `sheet`\nare explicit variants.",
+          "name": "LmDialog",
+          "cssProperties": [
+            {
+              "description": "Maximum width for dialog/task layouts.",
+              "name": "--lm-dialog-max-inline"
+            },
+            {
+              "description": "Maximum height.",
+              "name": "--lm-dialog-max-block"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native dialog surface.",
+              "name": "dialog"
+            },
+            {
+              "description": "The header wrapper.",
+              "name": "header"
+            },
+            {
+              "description": "The title element.",
+              "name": "title"
+            },
+            {
+              "description": "The close button.",
+              "name": "close"
+            },
+            {
+              "description": "The body wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "The footer wrapper.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Dialog body.",
+              "name": ""
+            },
+            {
+              "description": "Header content. Takes precedence over `label`.",
+              "name": "header"
+            },
+            {
+              "description": "Footer actions.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "layout",
+              "privacy": "public",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Requested layout.",
+              "default": "'dialog'",
+              "attribute": "layout",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "viewport",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ViewportController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "containerWidth",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLayout",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Effective layout after the mobile/container fallback.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openDetail",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Record<string, unknown>"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the dialog opens. `detail.layout` is effective.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Cancelable before closing. `detail.reason` is the source.",
+              "name": "lm-before-close"
+            },
+            {
+              "description": "Emitted when the dialog closes. `detail.reason` is the source.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "layout",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Requested layout.",
+              "default": "'dialog'",
+              "fieldName": "layout"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreModalElement",
+            "package": "@lumbre-ui/core/modal"
+          },
+          "tagName": "lm-dialog",
+          "customElement": true,
+          "summary": "Adaptive modal dialog with focus trap, scroll lock and Escape."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDialog",
+          "declaration": {
+            "name": "LmDialog",
+            "module": "packages/components/src/dialog/dialog.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/cluster/cluster.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Groups its children in a wrapping row.",
+          "name": "LmCluster",
+          "cssProperties": [
+            {
+              "description": "Space between children. Defaults to the `gap` attribute.",
+              "name": "--lm-cluster-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The grouped content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutGap"
+              },
+              "description": "Space between children.",
+              "default": "'md'",
+              "attribute": "gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutAlign"
+              },
+              "description": "Cross-axis alignment of the children.",
+              "default": "'center'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "justify",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutJustify"
+              },
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "attribute": "justify",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "attribute": "container",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "gap",
+              "type": {
+                "text": "LayoutGap"
+              },
+              "description": "Space between children.",
+              "default": "'md'",
+              "fieldName": "gap"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "LayoutAlign"
+              },
+              "description": "Cross-axis alignment of the children.",
+              "default": "'center'",
+              "fieldName": "align"
+            },
+            {
+              "name": "justify",
+              "type": {
+                "text": "LayoutJustify"
+              },
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "fieldName": "justify"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "fieldName": "container"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-cluster",
+          "customElement": true,
+          "summary": "Horizontal wrapping layout for groups of inline items."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCluster",
+          "declaration": {
+            "name": "LmCluster",
+            "module": "packages/components/src/cluster/cluster.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/cluster/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCluster",
+          "declaration": {
+            "name": "LmCluster",
+            "module": "./cluster.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutAlign",
+          "declaration": {
+            "name": "LayoutAlign",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutContainer",
+          "declaration": {
+            "name": "LayoutContainer",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutGap",
+          "declaration": {
+            "name": "LayoutGap",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutJustify",
+          "declaration": {
+            "name": "LayoutJustify",
+            "module": "../layout/shared.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/grid/grid.ts",
       "declarations": [
         {
@@ -9854,369 +10482,6 @@
           "declaration": {
             "name": "LayoutGap",
             "module": "../layout/shared.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/cluster/cluster.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Groups its children in a wrapping row.",
-          "name": "LmCluster",
-          "cssProperties": [
-            {
-              "description": "Space between children. Defaults to the `gap` attribute.",
-              "name": "--lm-cluster-gap"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The grouped content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "gap",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "attribute": "gap",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "align",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'center'",
-              "attribute": "align",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "justify",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "attribute": "justify",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "container",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "attribute": "container",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "gap",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "fieldName": "gap"
-            },
-            {
-              "name": "align",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'center'",
-              "fieldName": "align"
-            },
-            {
-              "name": "justify",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "fieldName": "justify"
-            },
-            {
-              "name": "container",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "fieldName": "container"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-cluster",
-          "customElement": true,
-          "summary": "Horizontal wrapping layout for groups of inline items."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmCluster",
-          "declaration": {
-            "name": "LmCluster",
-            "module": "packages/components/src/cluster/cluster.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/cluster/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmCluster",
-          "declaration": {
-            "name": "LmCluster",
-            "module": "./cluster.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutAlign",
-          "declaration": {
-            "name": "LayoutAlign",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutContainer",
-          "declaration": {
-            "name": "LayoutContainer",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutGap",
-          "declaration": {
-            "name": "LayoutGap",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutJustify",
-          "declaration": {
-            "name": "LayoutJustify",
-            "module": "../layout/shared.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/dialog/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDialog",
-          "declaration": {
-            "name": "LmDialog",
-            "module": "./dialog.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DialogLayout",
-          "declaration": {
-            "name": "DialogLayout",
-            "module": "./dialog.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/dialog/dialog.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A modal dialog with a native `<dialog>` surface.\n\n`dialog` is a centered decision surface. `task` grows on desktop and becomes\nfullscreen on mobile or in a container below 40rem. `fullscreen` and `sheet`\nare explicit variants.",
-          "name": "LmDialog",
-          "cssProperties": [
-            {
-              "description": "Maximum width for dialog/task layouts.",
-              "name": "--lm-dialog-max-inline"
-            },
-            {
-              "description": "Maximum height.",
-              "name": "--lm-dialog-max-block"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The native dialog surface.",
-              "name": "dialog"
-            },
-            {
-              "description": "The header wrapper.",
-              "name": "header"
-            },
-            {
-              "description": "The title element.",
-              "name": "title"
-            },
-            {
-              "description": "The close button.",
-              "name": "close"
-            },
-            {
-              "description": "The body wrapper.",
-              "name": "body"
-            },
-            {
-              "description": "The footer wrapper.",
-              "name": "footer"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Dialog body.",
-              "name": ""
-            },
-            {
-              "description": "Header content. Takes precedence over `label`.",
-              "name": "header"
-            },
-            {
-              "description": "Footer actions.",
-              "name": "footer"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "layout",
-              "privacy": "public",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Requested layout.",
-              "default": "'dialog'",
-              "attribute": "layout",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "viewport",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ViewportController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "containerWidth",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "observer",
-              "type": {
-                "text": "ResizeObserver | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "resolvedLayout",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Effective layout after the mobile/container fallback.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "closeLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "protected",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "openDetail",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "Record<string, unknown>"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the dialog opens. `detail.layout` is effective.",
-              "name": "lm-open"
-            },
-            {
-              "description": "Cancelable before closing. `detail.reason` is the source.",
-              "name": "lm-before-close"
-            },
-            {
-              "description": "Emitted when the dialog closes. `detail.reason` is the source.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "layout",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Requested layout.",
-              "default": "'dialog'",
-              "fieldName": "layout"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreModalElement",
-            "package": "@lumbre-ui/core/modal"
-          },
-          "tagName": "lm-dialog",
-          "customElement": true,
-          "summary": "Adaptive modal dialog with focus trap, scroll lock and Escape."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDialog",
-          "declaration": {
-            "name": "LmDialog",
-            "module": "packages/components/src/dialog/dialog.ts"
           }
         }
       ]

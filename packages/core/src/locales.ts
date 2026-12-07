@@ -25,6 +25,8 @@ export const templates: Record<string, LocaleModule> = {
       'select.empty': 'Sin opciones',
       'spinner.loading': 'Cargando',
       'dialog.close': 'Cerrar',
+      'toast.close': 'Cerrar',
+      'toast.region': 'Notificaciones',
     },
   },
 };

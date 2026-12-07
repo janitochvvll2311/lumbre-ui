@@ -1,0 +1,154 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import './toast.js';
+import type { LmToast } from './toast.js';
+
+function createRegion(): LmToast {
+  const region = document.createElement('lm-toast') as LmToast;
+  document.body.append(region);
+  return region;
+}
+
+function event(type: string): Event {
+  return new Event(type, { bubbles: true });
+}
+
+beforeEach(() => {
+  vi.useFakeTimers();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  document.body.replaceChildren();
+});
+
+describe('lm-toast', () => {
+  it('creates an announced toast in the region', async () => {
+    const region = createRegion();
+    await region.updateComplete;
+
+    const item = region.show({ message: 'Saved', tone: 'success' });
+    await item.updateComplete;
+    await region.updateComplete;
+
+    expect(region.toasts).toHaveLength(1);
+    expect(item.shadowRoot?.querySelector('[part="content"]')?.textContent).toContain('Saved');
+    expect(item.getAttribute('tone')).toBe('success');
+    expect(item.hasAttribute('open')).toBe(true);
+    expect(item.shadowRoot?.querySelector('[part="base"]')?.getAttribute('role')).toBe('status');
+    expect(region.shadowRoot?.querySelector('[part="region"]')?.getAttribute('role')).toBe(
+      'region',
+    );
+  });
+
+  it('uses alert for danger and warning tones', async () => {
+    const region = createRegion();
+    const danger = region.show({ message: 'Failed', tone: 'danger' });
+    const warning = region.show({ message: 'Careful', tone: 'warning' });
+    await danger.updateComplete;
+    await warning.updateComplete;
+
+    expect(danger.shadowRoot?.querySelector('[part="base"]')?.getAttribute('role')).toBe('alert');
+    expect(warning.shadowRoot?.querySelector('[part="base"]')?.getAttribute('role')).toBe('alert');
+  });
+
+  it('auto-dismisses and emits the reason', async () => {
+    const region = createRegion();
+    const onClose = vi.fn();
+    region.addEventListener('lm-close', onClose);
+    region.show({ message: 'Saved', duration: 1000 });
+
+    vi.advanceTimersByTime(999);
+    expect(region.toasts).toHaveLength(1);
+
+    vi.advanceTimersByTime(1);
+    expect(region.toasts).toHaveLength(0);
+    expect(onClose).toHaveBeenCalledWith(
+      expect.objectContaining({ detail: { reason: 'timeout' } }),
+    );
+  });
+
+  it('pauses on hover and resumes after leaving', async () => {
+    const region = createRegion();
+    const item = region.show({ message: 'Saved', duration: 1000 });
+
+    vi.advanceTimersByTime(500);
+    item.dispatchEvent(event('pointerenter'));
+    vi.advanceTimersByTime(1000);
+    expect(region.toasts).toHaveLength(1);
+
+    item.dispatchEvent(event('pointerleave'));
+    vi.advanceTimersByTime(499);
+    expect(region.toasts).toHaveLength(1);
+    vi.advanceTimersByTime(1);
+    expect(region.toasts).toHaveLength(0);
+  });
+
+  it('pauses on focus and resumes after blur', async () => {
+    const region = createRegion();
+    const item = region.show({ message: 'Saved', duration: 1000 });
+
+    vi.advanceTimersByTime(400);
+    item.dispatchEvent(event('focusin'));
+    vi.advanceTimersByTime(1000);
+    expect(region.toasts).toHaveLength(1);
+
+    item.dispatchEvent(event('focusout'));
+    vi.advanceTimersByTime(600);
+    expect(region.toasts).toHaveLength(0);
+  });
+
+  it('keeps a toast with duration 0 until dismissal', async () => {
+    const region = createRegion();
+    const item = region.show({ message: 'Persistent', duration: 0 });
+    await item.updateComplete;
+
+    vi.advanceTimersByTime(10000);
+    expect(region.toasts).toHaveLength(1);
+
+    item.shadowRoot?.querySelector<HTMLButtonElement>('[part="close"]')?.click();
+    expect(region.toasts).toHaveLength(0);
+  });
+
+  it('enforces max and closes the oldest with reason queue', async () => {
+    const region = createRegion();
+    region.max = 2;
+    await region.updateComplete;
+    const onClose = vi.fn();
+    region.addEventListener('lm-close', onClose);
+
+    region.show({ message: 'One' });
+    region.show({ message: 'Two' });
+    region.show({ message: 'Three' });
+    await Promise.all(region.toasts.map((toast) => toast.updateComplete));
+
+    expect(region.toasts).toHaveLength(2);
+    expect(region.toasts[0]?.shadowRoot?.querySelector('[part="content"]')?.textContent).toContain(
+      'Two',
+    );
+    expect(onClose).toHaveBeenCalledWith(expect.objectContaining({ detail: { reason: 'queue' } }));
+  });
+
+  it('runs an action and closes the toast', async () => {
+    const region = createRegion();
+    const onSelect = vi.fn();
+    const item = region.show({
+      message: 'Archived',
+      action: { label: 'Undo', onSelect },
+    });
+    await item.updateComplete;
+
+    item.shadowRoot?.querySelector<HTMLButtonElement>('[part="action"]')?.click();
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(region.toasts).toHaveLength(0);
+  });
+
+  it('dismisses all toasts', () => {
+    const region = createRegion();
+    region.show({ message: 'One' });
+    region.show({ message: 'Two' });
+    expect(region.toasts).toHaveLength(2);
+
+    region.dismissAll();
+    expect(region.toasts).toHaveLength(0);
+  });
+});
