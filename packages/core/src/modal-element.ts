@@ -46,6 +46,11 @@ export const modalStyles = css`
     box-shadow: var(--lm-shadow-lg, 0 24px 64px rgb(0 0 0 / 0.28));
   }
 
+  /* Author display rules override the UA display none for closed dialogs. */
+  .dialog:not([open]) {
+    display: none;
+  }
+
   .dialog::backdrop {
     background: var(--lm-modal-backdrop);
   }
