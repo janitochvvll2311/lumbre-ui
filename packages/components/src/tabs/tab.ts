@@ -99,7 +99,7 @@ export class LmTab extends LumbreElement {
     return html`<span part="base" class="base">
       ${
         this.dragHandle
-          ? html`<span part="drag-handle" class="drag-handle" aria-hidden="true"></span>`
+          ? html`<span part="drag-handle" class="drag-handle" aria-hidden="true">⠿</span>`
           : nothing
       }
       <slot></slot>

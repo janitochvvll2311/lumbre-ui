@@ -862,6 +862,31 @@ if (reorderList) {
   const listItems = (): HTMLElement[] => [
     ...reorderList.querySelectorAll<HTMLElement>('.reorder-item'),
   ];
+  const layoutRect = (item: HTMLElement): DOMRect => {
+    const parent = item.offsetParent as HTMLElement | null;
+    const parentRect = parent?.getBoundingClientRect();
+    const left = (parentRect?.left ?? 0) + item.offsetLeft;
+    const top = (parentRect?.top ?? 0) + item.offsetTop;
+    return new DOMRect(left, top, item.offsetWidth, item.offsetHeight);
+  };
+  const itemAtPoint = (x: number, y: number): HTMLElement | null => {
+    let nearest: HTMLElement | null = null;
+    let nearestDistance = Number.POSITIVE_INFINITY;
+
+    for (const item of listItems()) {
+      const rect = layoutRect(item);
+      if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) return item;
+      const dx = Math.max(rect.left - x, 0, x - rect.right);
+      const dy = Math.max(rect.top - y, 0, y - rect.bottom);
+      const distance = Math.hypot(dx, dy);
+      if (distance < nearestDistance) {
+        nearest = item;
+        nearestDistance = distance;
+      }
+    }
+
+    return nearest;
+  };
   const updateStatus = (): void => {
     if (!reorderStatus) return;
     reorderStatus.textContent = listItems()
@@ -873,6 +898,9 @@ if (reorderList) {
     items: listItems,
     handle: (item) => item.querySelector('.reorder-handle'),
     axis: 'y',
+    targetAtPoint: itemAtPoint,
+    rectOf: layoutRect,
+    animateDragged: true,
     onReorder: updateStatus,
   });
 
