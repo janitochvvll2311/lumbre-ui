@@ -74,6 +74,11 @@ export class LmMenu extends LumbreOverlayElement {
     );
   }
 
+  /** Floating surface, used for pointer geometry and safe-loop detection. */
+  get surfaceElement(): HTMLElement | null {
+    return this.renderRoot?.querySelector<HTMLElement>('[part~="surface"]') ?? null;
+  }
+
   /** Whether this menu is rendered as another item's submenu. */
   get nested(): boolean {
     return this.getAttribute('slot') === 'submenu' || this.closest('lm-menu-item') !== null;

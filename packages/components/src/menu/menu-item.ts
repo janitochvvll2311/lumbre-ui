@@ -1,5 +1,10 @@
 import { html, nothing } from 'lit';
-import { defineElement, LumbreElement, SafeTriangleController } from '@lumbre-ui/core';
+import {
+  defineElement,
+  LumbreElement,
+  SafeTriangleController,
+  type SafeTrianglePoint,
+} from '@lumbre-ui/core';
 import { menuItemStyles } from './menu.styles.js';
 import type { LmMenu } from './menu.js';
 
@@ -49,7 +54,7 @@ export class LmMenuItem extends LumbreElement {
   declare active: boolean;
 
   private readonly safeTriangle = new SafeTriangleController({
-    submenu: () => this.submenuElement,
+    submenu: () => this.submenuElement?.surfaceElement ?? null,
     onClose: () => this.closeSubmenu(),
     delay: 50,
   });
@@ -142,9 +147,30 @@ export class LmMenuItem extends LumbreElement {
     }
   }
 
-  private readonly handlePointerEnter = (): void => {
+  /** @internal Whether a pointer is inside the open submenu's safe loop. */
+  containsPointer(point: SafeTrianglePoint): boolean {
+    return this.safeTriangle.contains(point);
+  }
+
+  /** @internal Whether the pointer is inside the grace period after leaving. */
+  isPointerInGrace(): boolean {
+    return this.safeTriangle.active;
+  }
+
+  private readonly handlePointerEnter = (event: PointerEvent): void => {
     this.pointerInside = true;
     this.safeTriangle.cancel();
+
+    const point = { x: event.clientX, y: event.clientY };
+    const menu = this.closest('lm-menu') as LmMenu | null;
+    const protectedItem = menu?.items.find(
+      (other) =>
+        other !== this &&
+        other.submenuElement?.open === true &&
+        (other.containsPointer(point) || other.isPointerInGrace()),
+    );
+    if (protectedItem) return;
+
     this.closeSiblingSubmenus();
     if (this.submenuElement) this.openSubmenu();
   };

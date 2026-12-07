@@ -179,6 +179,19 @@ export class SafeTriangleController {
     this.options.onEnter?.();
   }
 
+  /**
+   * Whether a point is inside the submenu area, or inside the safe loop from
+   * the current origin. Points inside the submenu are always accepted.
+   */
+  contains(point: SafeTrianglePoint): boolean {
+    const submenu = this.options.submenu();
+    if (!submenu) return false;
+    const rect = rectOf(submenu);
+    if (isPointInRect(rect, point)) return true;
+    if (!this.tracking || !this.origin) return false;
+    return isPointInSafeLoop(this.origin, rect, point);
+  }
+
   /** Cancels tracking without closing, for example when the pointer returns. */
   cancel(): void {
     this.stop();
