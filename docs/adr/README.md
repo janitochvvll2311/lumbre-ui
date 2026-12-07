@@ -47,10 +47,10 @@ Qué se gana, qué se pierde y qué trabajo implica.
 
 ## Índice
 
-| ADR                                          | Título                                     | Estado    |
-| -------------------------------------------- | ------------------------------------------ | --------- |
-| [0001](./0001-implementacion-propia.md)      | Implementación propia, sin portar Shoelace | Aceptado  |
-| [0002](./0002-contrato-de-viewport.md)       | Contrato de viewport y responsividad       | Aceptado  |
-| [0003](./0003-presentaciones-adaptativas.md) | Presentaciones adaptativas de overlays     | Aceptado  |
-| [0004](./0004-bottom-sheet-unico.md)         | Una sola primitiva para bottom sheets      | Aceptado  |
-| [0005](./0005-router.md)                     | Router: evaluación de @lit-labs/router     | Propuesto |
+| ADR                                          | Título                                     | Estado   |
+| -------------------------------------------- | ------------------------------------------ | -------- |
+| [0001](./0001-implementacion-propia.md)      | Implementación propia, sin portar Shoelace | Aceptado |
+| [0002](./0002-contrato-de-viewport.md)       | Contrato de viewport y responsividad       | Aceptado |
+| [0003](./0003-presentaciones-adaptativas.md) | Presentaciones adaptativas de overlays     | Aceptado |
+| [0004](./0004-bottom-sheet-unico.md)         | Una sola primitiva para bottom sheets      | Aceptado |
+| [0005](./0005-router.md)                     | Router propio con URLPattern               | Aceptado |
