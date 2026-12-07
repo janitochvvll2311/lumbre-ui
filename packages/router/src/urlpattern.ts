@@ -1,6 +1,6 @@
 export interface URLPatternResult {
   pathname: {
-    groups: Record<string, string>;
+    groups: Record<string, string | undefined>;
   };
 }
 

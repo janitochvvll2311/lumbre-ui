@@ -86,7 +86,57 @@ The controller exposes `ready`; render or await it when you need the initial rou
 await router.ready;
 ```
 
-For SSR, call `await ensureURLPattern()` before rendering and pass `initialPath`; the route shell can then be rendered synchronously.
+## SSR
+
+The initial route is resolved **synchronously** on the server when `URLPattern` and `initialPath` are available. The first server render already contains the matched route, so no `await router.ready` is needed before rendering.
+
+```ts
+const router = new RouterController(host, {
+  initialPath: requestUrl.pathname,
+  routes,
+});
+```
+
+In Lit SSR, element properties are set after the constructor. Pass `initialPath` as a function so the router reads it lazily, during the first render:
+
+```ts
+class AppShell extends LitElement {
+  static properties = {
+    initialPath: { type: String, attribute: 'initial-path' },
+  };
+
+  initialPath = '/';
+
+  private readonly router = new RouterController(this, {
+    initialPath: () => this.initialPath,
+    routes,
+  });
+
+  render() {
+    return this.router.outlet();
+  }
+}
+```
+
+```ts
+const markup = collectResultSync(render(html`<app-shell initial-path="/projects/42"></app-shell>`));
+```
+
+If the server runtime has no native `URLPattern` (for example Node before 23), inject the constructor instead of relying on the async polyfill load:
+
+```ts
+import { URLPattern } from 'urlpattern-polyfill/urlpattern';
+
+new RouterController(host, {
+  urlPattern: URLPattern,
+  initialPath: requestUrl.pathname,
+  routes,
+});
+```
+
+This keeps SSR render synchronous. `await ensureURLPattern()` also works if called once at server startup, but it installs the polyfill globally.
+
+On the server, `enter` hooks are skipped: they are client-side navigation work. Access control and data loading must run in the server framework, or again on the client after hydration. Redirects declared with `redirect` are followed synchronously.
 
 ## API
 
@@ -105,17 +155,18 @@ For SSR, call `await ensureURLPattern()` before rendering and pass `initialPath`
 
 ### RouterOptions
 
-| Option         | Type                        | Default                       | Description                                     |
-| -------------- | --------------------------- | ----------------------------- | ----------------------------------------------- |
-| `routes`       | `RouteConfig[]`             | —                             | Ordered route list                              |
-| `fallback`     | Route config                | —                             | 404 route                                       |
-| `basePath`     | `string`                    | `""`                          | Base pathname                                   |
-| `mode`         | `history \| hash`           | `history`                     | History mode                                    |
-| `initialPath`  | `string`                    | —                             | Initial path for SSR/tests                      |
-| `scroll`       | `boolean`                   | `true`                        | Scroll to top after navigation                  |
-| `focus`        | `boolean`                   | `true`                        | Focus the first heading or `[data-route-focus]` |
-| `focusTarget`  | `() => HTMLElement \| null` | —                             | Custom focus target, including shadow DOM       |
-| `linkSelector` | `string`                    | `a:not([data-router-ignore])` | Links to intercept                              |
+| Option         | Type                        | Default                       | Description                                           |
+| -------------- | --------------------------- | ----------------------------- | ----------------------------------------------------- |
+| `routes`       | `RouteConfig[]`             | —                             | Ordered route list                                    |
+| `fallback`     | Route config                | —                             | 404 route                                             |
+| `basePath`     | `string`                    | `""`                          | Base pathname                                         |
+| `mode`         | `history \| hash`           | `history`                     | History mode                                          |
+| `initialPath`  | `string \| (() => string)`  | —                             | Initial path for SSR/tests; a function is read lazily |
+| `urlPattern`   | `URLPatternConstructor`     | native `URLPattern`           | Injected constructor for synchronous SSR              |
+| `scroll`       | `boolean`                   | `true`                        | Scroll to top after navigation                        |
+| `focus`        | `boolean`                   | `true`                        | Focus the first heading or `[data-route-focus]`       |
+| `focusTarget`  | `() => HTMLElement \| null` | —                             | Custom focus target, including shadow DOM             |
+| `linkSelector` | `string`                    | `a:not([data-router-ignore])` | Links to intercept                                    |
 
 ### RouteConfig
 
