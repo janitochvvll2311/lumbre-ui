@@ -2,7 +2,7 @@
   {
     "name": "@lumbre-ui/core",
     "path": "packages/core/dist/index.js",
-    "limit": "9 kB",
+    "limit": "9.4 kB",
     "ignore": ["lit", "lit/*"]
   },
   {

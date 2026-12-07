@@ -400,6 +400,41 @@ const { value, point, snapped } = resolveStickyPoint(236, {
 - The closest capturing point wins; ties go to the lower value.
 - `normalizeStickyPoints()` filters invalid values and normalizes thresholds.
 
+## Snapping
+
+`resolveSnap()` and `SnappingController` extend sticky points to two
+dimensions for panels, resize handles and drag surfaces. They support point
+snapping, per-axis guides, or both.
+
+```ts
+import { SnappingController } from '@lumbre-ui/core';
+
+const snapping = new SnappingController({
+  points: [{ x: 240, y: 120, threshold: 8, id: 'top-left' }],
+  x: [
+    { value: 0, threshold: 4 },
+    { value: 600, threshold: 4 },
+  ],
+  y: [
+    { value: 0, threshold: 4 },
+    { value: 400, threshold: 4 },
+  ],
+  threshold: 3,
+});
+
+const result = snapping.snap({ x: 236, y: 118 });
+// { x: 240, y: 120, point: ..., xGuide: null, yGuide: null, snapped: true }
+```
+
+- `points`: two-dimensional targets with an optional capture radius and `id`.
+- `x`/`y`: independent guides for each axis, using the same `StickyPoint` shape.
+- `mode`: `points`, `axes` or `both` (default).
+- A captured point wins over axis guides; otherwise axes snap independently.
+- `snappedX`/`snappedY` describe which coordinates changed and the guides are
+  returned for rendering feedback.
+- `setOptions()` replaces the controller configuration; the consumer still owns
+  pointer capture, constraints and visual guides.
+
 ## Utilities
 
 | Utility                  | Description                            |

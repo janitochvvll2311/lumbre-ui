@@ -7,6 +7,8 @@ export interface StickyPoint {
    * options' `threshold`; a threshold of `0` only captures exact values.
    */
   threshold?: number;
+  /** Optional identifier for feedback such as guides or labels. */
+  id?: string;
 }
 
 export type StickyPointInput = number | StickyPoint;
@@ -52,7 +54,11 @@ export function normalizeStickyPoints(
     const threshold = Number.isFinite(point.threshold)
       ? Math.max(0, point.threshold!)
       : Math.max(0, defaultThreshold);
-    normalized.push({ value: point.value, threshold });
+    normalized.push({
+      value: point.value,
+      threshold,
+      ...(point.id !== undefined ? { id: point.id } : {}),
+    });
   }
   return normalized;
 }
