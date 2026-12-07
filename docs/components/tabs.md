@@ -40,6 +40,36 @@ tabs.addEventListener('lm-change', (event) => {
 });
 ```
 
+Tab labels accept arbitrary content through the default slot:
+
+```html
+<lm-tab name="inbox">
+  <lm-icon name="inbox"></lm-icon>
+  <span>Inbox</span>
+  <lm-badge tone="primary" pill>4</lm-badge>
+</lm-tab>
+```
+
+Closable tabs show a close affordance and emit `lm-close`; the consumer removes the tab and its panel:
+
+```html
+<lm-tab name="draft" closable>Draft</lm-tab>
+```
+
+```ts
+tabs.addEventListener('lm-close', (event) => {
+  const { name } = event.detail;
+  tabs.tabs.find((tab) => tab.name === name)?.remove();
+  tabs.panels.find((panel) => panel.name === name)?.remove();
+});
+```
+
+With `reorderable`, tabs can be dragged with the pointer or moved with Alt+Left/Right. The component moves the matching panel and emits `lm-reorder` with `{ name, from, to }`.
+
+```html
+<lm-tabs reorderable>…</lm-tabs>
+```
+
 Lazy panel:
 
 ```html
@@ -80,14 +110,16 @@ tabs.select('reports');
 
 ### Attributes and properties
 
-| Element        | Attribute  | Property   | Type      | Default | Description                          |
-| -------------- | ---------- | ---------- | --------- | ------- | ------------------------------------ |
-| `lm-tabs`      | `selected` | `selected` | `string`  | `""`    | Selected tab name                    |
-| `lm-tabs`      | `label`    | `label`    | `string`  | `""`    | Accessible tab-list name             |
-| `lm-tab`       | `name`     | `name`     | `string`  | `""`    | Matches a panel name                 |
-| `lm-tab`       | `disabled` | `disabled` | `boolean` | `false` | Prevents selection and focus         |
-| `lm-tab-panel` | `name`     | `name`     | `string`  | `""`    | Matches a tab name                   |
-| `lm-tab-panel` | `lazy`     | `lazy`     | `boolean` | `false` | Defers content until first selection |
+| Element        | Attribute     | Property      | Type      | Default | Description                           |
+| -------------- | ------------- | ------------- | --------- | ------- | ------------------------------------- |
+| `lm-tabs`      | `selected`    | `selected`    | `string`  | `""`    | Selected tab name                     |
+| `lm-tabs`      | `label`       | `label`       | `string`  | `""`    | Accessible tab-list name              |
+| `lm-tabs`      | `reorderable` | `reorderable` | `boolean` | `false` | Enables drag and Alt+Arrow reordering |
+| `lm-tab`       | `name`        | `name`        | `string`  | `""`    | Matches a panel name                  |
+| `lm-tab`       | `disabled`    | `disabled`    | `boolean` | `false` | Prevents selection and focus          |
+| `lm-tab`       | `closable`    | `closable`    | `boolean` | `false` | Shows close and enables Delete        |
+| `lm-tab-panel` | `name`        | `name`        | `string`  | `""`    | Matches a tab name                    |
+| `lm-tab-panel` | `lazy`        | `lazy`        | `boolean` | `false` | Defers content until first selection  |
 
 When `selected` is empty or invalid, the first enabled tab is selected. The read-only `tabs` and `panels` properties expose direct children.
 
@@ -113,13 +145,16 @@ When `selected` is empty or invalid, the first enabled tab is selected. The read
 | `lm-tabs`      | `tablist` | The horizontal scroller |
 | `lm-tabs`      | `panels`  | The panel wrapper       |
 | `lm-tab`       | `base`    | The tab surface         |
+| `lm-tab`       | `close`   | The close affordance    |
 | `lm-tab-panel` | `base`    | The panel surface       |
 
 ### Events
 
-| Element   | Event       | Detail               |
-| --------- | ----------- | -------------------- |
-| `lm-tabs` | `lm-change` | `{ name, previous }` |
+| Element   | Event        | Detail               |
+| --------- | ------------ | -------------------- |
+| `lm-tabs` | `lm-change`  | `{ name, previous }` |
+| `lm-tabs` | `lm-reorder` | `{ name, from, to }` |
+| `lm-tab`  | `lm-close`   | `{ name }`           |
 
 ### CSS custom properties
 
@@ -127,6 +162,7 @@ When `selected` is empty or invalid, the first enabled tab is selected. The read
 | ------------------------- | ------------------------ |
 | `--lm-tabs-gap`           | Space between tabs       |
 | `--lm-tabs-border`        | Bottom border color      |
+| `--lm-tab-gap`            | Space inside a tab       |
 | `--lm-tab-padding`        | Tab padding              |
 | `--lm-tab-color`          | Tab text color           |
 | `--lm-tab-selected-color` | Selected tab color       |
@@ -143,6 +179,9 @@ When `selected` is empty or invalid, the first enabled tab is selected. The read
 - Panels are hidden with `hidden` and receive focus with Tab.
 - The tab list scrolls horizontally on narrow containers and never wraps.
 - Lazy panels render only after first activation; their template content is not in the accessibility tree before that.
+- Tabs accept arbitrary inline content; keep a clear text label so the tab keeps an accessible name.
+- Closable tabs close with Delete or Backspace; move focus to another tab after removing it.
+- Reorderable tabs support pointer drag and Alt+Left/Right; the matching panel moves with the tab.
 
 ## Related
 

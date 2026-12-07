@@ -1,4 +1,4 @@
-import { html } from 'lit';
+import { html, nothing } from 'lit';
 import { defineElement, LumbreElement } from '@lumbre-ui/core';
 import { tabStyles } from './tabs.styles.js';
 
@@ -13,14 +13,18 @@ import { tabStyles } from './tabs.styles.js';
  *
  * @customElement lm-tab
  *
- * @slot - Tab label.
+ * @slot - Arbitrary tab content: text, media, badges or other inline elements.
  *
  * @part base - The tab surface.
+ * @part close - The close affordance when `closable`.
  *
+ * @cssprop --lm-tab-gap - Space between the content and the close affordance.
  * @cssprop --lm-tab-padding - Tab padding.
  * @cssprop --lm-tab-color - Tab text color.
  * @cssprop --lm-tab-selected-color - Selected tab color.
  * @cssprop --lm-tab-indicator - Selected indicator color.
+ *
+ * @fires lm-close - Emitted when a closable tab is closed. `detail.name` is the tab name.
  */
 export class LmTab extends LumbreElement {
   static styles = tabStyles;
@@ -29,6 +33,7 @@ export class LmTab extends LumbreElement {
     name: { type: String, reflect: true },
     selected: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
+    closable: { type: Boolean, reflect: true },
     controls: { type: String },
   };
 
@@ -38,6 +43,8 @@ export class LmTab extends LumbreElement {
   declare selected: boolean;
   /** Prevents selection and focus navigation. */
   declare disabled: boolean;
+  /** Shows a close affordance and enables Delete/Backspace. */
+  declare closable: boolean;
   /** ID of the controlled panel, managed by `lm-tabs`. */
   declare controls: string;
 
@@ -46,7 +53,18 @@ export class LmTab extends LumbreElement {
     this.name = '';
     this.selected = false;
     this.disabled = false;
+    this.closable = false;
     this.controls = '';
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.addEventListener('keydown', this.handleKeydown);
+  }
+
+  override disconnectedCallback(): void {
+    this.removeEventListener('keydown', this.handleKeydown);
+    super.disconnectedCallback();
   }
 
   protected override updated(): void {
@@ -59,8 +77,35 @@ export class LmTab extends LumbreElement {
     else this.removeAttribute('aria-disabled');
   }
 
+  private readonly handleKeydown = (event: KeyboardEvent): void => {
+    if (!this.closable || (event.key !== 'Delete' && event.key !== 'Backspace')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.emit('lm-close', { name: this.name });
+  };
+
+  private readonly handleCloseClick = (event: MouseEvent): void => {
+    event.preventDefault();
+    event.stopPropagation();
+    this.emit('lm-close', { name: this.name });
+  };
+
   protected render() {
-    return html`<span part="base" class="base"><slot></slot></span>`;
+    return html`<span part="base" class="base">
+      <slot></slot>
+      ${
+        this.closable
+          ? html`<span
+              part="close"
+              class="close"
+              aria-hidden="true"
+              @pointerdown=${(event: Event) => event.stopPropagation()}
+              @click=${this.handleCloseClick}
+              >×</span
+            >`
+          : nothing
+      }
+    </span>`;
   }
 }
 

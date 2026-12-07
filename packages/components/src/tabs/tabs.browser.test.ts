@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/tokens/tokens.css';
@@ -56,6 +56,7 @@ afterEach(() => {
 describe('lm-tabs in the browser', () => {
   it('has no axe violations in light and dark themes', async () => {
     const { tabs, tabItems, panels } = createTabs();
+    tabItems[0]!.closable = true;
     await settle(tabs, tabItems, panels);
 
     for (const theme of ['light', 'dark'] as const) {
@@ -98,6 +99,17 @@ describe('lm-tabs in the browser', () => {
     expect(tablist && getComputedStyle(tablist).overflowX).toBe('auto');
     expect(tablist && getComputedStyle(tablist).overflowY).toBe('hidden');
     expect(tablist && getComputedStyle(tablist).flexWrap).toBe('nowrap');
+  });
+
+  it('accepts arbitrary content in a tab', async () => {
+    const { tabs, tabItems, panels } = createTabs();
+    tabItems[0]!.innerHTML =
+      '<span data-media>★</span><strong>Account</strong><span data-count>3</span>';
+    await settle(tabs, tabItems, panels);
+
+    expect(tabItems[0]!.querySelector('[data-media]')).not.toBeNull();
+    expect(tabItems[0]!.querySelector('[data-count]')?.textContent).toBe('3');
+    expect(tabItems[0]!.textContent).toContain('Account');
   });
 
   it('defers lazy panel content until first activation', async () => {
@@ -160,5 +172,61 @@ describe('lm-tabs in the browser', () => {
     await tabs.updateComplete;
     await tabs.updateComplete;
     expect(tabs.tabs.map((item) => item.name)).toEqual(['three', 'one', 'two']);
+  });
+
+  it('emits lm-close from a closable tab without selecting it', async () => {
+    const { tabs, tabItems, panels } = createTabs();
+    tabItems[0]!.closable = true;
+    await settle(tabs, tabItems, panels);
+
+    const onClose = vi.fn();
+    tabs.addEventListener('lm-close', onClose);
+    const close = tabItems[0]!.shadowRoot?.querySelector<HTMLElement>('[part="close"]');
+    close?.click();
+    await tabs.updateComplete;
+
+    expect(tabs.selected).toBe('one');
+    expect((onClose.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ name: 'one' });
+
+    tabItems[0]!.focus();
+    await userEvent.keyboard('{Delete}');
+    expect((onClose.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ name: 'one' });
+  });
+
+  it('reorders tabs with pointer drag and emits lm-reorder', async () => {
+    const { tabs, tabItems, panels } = createTabs();
+    tabs.reorderable = true;
+    await settle(tabs, tabItems, panels);
+
+    const onReorder = vi.fn();
+    tabs.addEventListener('lm-reorder', onReorder);
+    const from = tabItems[0]!.getBoundingClientRect();
+    const to = tabItems[2]!.getBoundingClientRect();
+
+    tabItems[0]!.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        clientX: from.left + 4,
+        clientY: from.top + from.height / 2,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: to.right - 4,
+        clientY: to.top + to.height / 2,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    await tabs.updateComplete;
+
+    expect(tabs.tabs.map((tab) => tab.name)).toEqual(['two', 'three', 'one']);
+    expect((onReorder.mock.lastCall?.[0] as CustomEvent).detail).toEqual({
+      name: 'one',
+      from: 0,
+      to: 2,
+    });
   });
 });

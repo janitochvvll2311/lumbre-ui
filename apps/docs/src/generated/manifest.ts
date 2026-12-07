@@ -4370,6 +4370,12 @@ export const components: ComponentDoc[] = [
     "description": "A tab trigger inside `lm-tabs`.\n\nThe host is the focusable tab element. `lm-tabs` owns the roving tabindex,\nselection and `aria-controls` wiring; this element only renders the label and\nreflects its state.",
     "attributes": [
       {
+        "name": "closable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows a close affordance and enables Delete/Backspace."
+      },
+      {
         "name": "controls",
         "type": "string",
         "default": "''",
@@ -4396,6 +4402,12 @@ export const components: ComponentDoc[] = [
     ],
     "properties": [
       {
+        "name": "closable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows a close affordance and enables Delete/Backspace."
+      },
+      {
         "name": "controls",
         "type": "string",
         "default": "''",
@@ -4420,13 +4432,20 @@ export const components: ComponentDoc[] = [
         "description": "Whether the tab is selected."
       }
     ],
-    "events": [],
+    "events": [
+      {
+        "name": "lm-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted when a closable tab is closed. `detail.name` is the tab name."
+      }
+    ],
     "slots": [
       {
         "name": "",
         "type": "",
         "default": "",
-        "description": "Tab label."
+        "description": "Arbitrary tab content: text, media, badges or other inline elements."
       }
     ],
     "parts": [
@@ -4435,6 +4454,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The tab surface."
+      },
+      {
+        "name": "close",
+        "type": "",
+        "default": "",
+        "description": "The close affordance when `closable`."
       }
     ],
     "cssProperties": [
@@ -4443,6 +4468,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Tab text color."
+      },
+      {
+        "name": "--lm-tab-gap",
+        "type": "",
+        "default": "",
+        "description": "Space between the content and the close affordance."
       },
       {
         "name": "--lm-tab-indicator",
@@ -4551,13 +4582,19 @@ export const components: ComponentDoc[] = [
     "tagName": "lm-tabs",
     "name": "LmTabs",
     "summary": "Accessible tabs with roving tabindex, keyboard navigation and panels.",
-    "description": "A horizontal tab set with roving tabindex and associated panels.\n\nTabs are the default children. Panels use `slot=\"panel\"` and match tabs by\n`name`. Arrow Left/Right, Home and End move focus and select automatically;\nthe tab list scrolls horizontally when it overflows.",
+    "description": "A horizontal tab set with roving tabindex and associated panels.\n\nTabs are the default children. Panels use `slot=\"panel\"` and match tabs by\n`name`. Arrow Left/Right, Home and End move focus and select automatically;\nthe tab list scrolls horizontally when it overflows. With `reorderable`,\npointer drag and Alt+Left/Right reorder tabs and their panels.",
     "attributes": [
       {
         "name": "label",
         "type": "string",
         "default": "''",
         "description": "Accessible name for the tab list."
+      },
+      {
+        "name": "reorderable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Enables pointer and Alt+Arrow reordering."
       },
       {
         "name": "selected",
@@ -4580,6 +4617,12 @@ export const components: ComponentDoc[] = [
         "description": "Direct panel children, in DOM order."
       },
       {
+        "name": "reorderable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Enables pointer and Alt+Arrow reordering."
+      },
+      {
         "name": "selected",
         "type": "string",
         "default": "''",
@@ -4598,6 +4641,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Emitted when the selected tab changes. `detail` has `name` and `previous`."
+      },
+      {
+        "name": "lm-reorder",
+        "type": "",
+        "default": "",
+        "description": "Emitted after a reorder. `detail` has `name`, `from` and `to`."
       }
     ],
     "slots": [
