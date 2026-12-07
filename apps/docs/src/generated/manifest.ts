@@ -3444,6 +3444,113 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-toast",
+    "name": "LmToast",
+    "summary": "Accessible toast region with a queue and auto-dismiss.",
+    "description": "A fixed region that queues and announces toasts.\n\nUse `show()` to create a toast. Each toast pauses its timer while hovered or\nfocused and announces through `role=\"status\"` or `role=\"alert\"`.",
+    "attributes": [
+      {
+        "name": "duration",
+        "type": "number",
+        "default": "5000",
+        "description": "Default auto-dismiss delay for `show()`."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the region."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "4",
+        "description": "Maximum number of visible toasts."
+      },
+      {
+        "name": "position",
+        "type": "ToastPosition",
+        "default": "'bottom-end'",
+        "description": "Corner or edge where the stack is anchored."
+      }
+    ],
+    "properties": [
+      {
+        "name": "duration",
+        "type": "number",
+        "default": "5000",
+        "description": "Default auto-dismiss delay for `show()`."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the region."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "4",
+        "description": "Maximum number of visible toasts."
+      },
+      {
+        "name": "position",
+        "type": "ToastPosition",
+        "default": "'bottom-end'",
+        "description": "Corner or edge where the stack is anchored."
+      },
+      {
+        "name": "toasts",
+        "type": "LmToastItem[]",
+        "default": "",
+        "description": "Visible toasts, oldest first."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted when a toast closes. `detail.reason` is the source."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "region",
+        "type": "",
+        "default": "",
+        "description": "The toast stack wrapper."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-toast-bg",
+        "type": "",
+        "default": "",
+        "description": "Toast background."
+      },
+      {
+        "name": "--lm-toast-border",
+        "type": "",
+        "default": "",
+        "description": "Toast border color."
+      },
+      {
+        "name": "--lm-toast-color",
+        "type": "",
+        "default": "",
+        "description": "Toast text color."
+      },
+      {
+        "name": "--lm-toast-tone",
+        "type": "",
+        "default": "",
+        "description": "Accent color derived from the toast tone."
+      }
+    ]
+  },
+  {
     "tagName": "lm-tooltip",
     "name": "LmTooltip",
     "summary": "Accessible tooltip with hover, focus and touch triggers.",

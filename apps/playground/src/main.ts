@@ -1,4 +1,5 @@
 import { resolveViewport, type ViewportMode } from '@lumbre-ui/core';
+import type { LmToast } from '@lumbre-ui/components';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/button';
@@ -19,6 +20,7 @@ import '@lumbre-ui/components/spinner';
 import '@lumbre-ui/components/stack';
 import '@lumbre-ui/components/switch';
 import '@lumbre-ui/components/textarea';
+import '@lumbre-ui/components/toast';
 import '@lumbre-ui/components/tooltip';
 import './styles.css';
 
@@ -389,6 +391,16 @@ app.innerHTML = `
     </section>
 
     <section class="section">
+      <h2>Toast</h2>
+      <div class="row">
+        <lm-button id="toast-success">Show success</lm-button>
+        <lm-button id="toast-danger" variant="outline">Persistent danger</lm-button>
+        <lm-button id="toast-action" variant="ghost">With action</lm-button>
+      </div>
+      <lm-toast id="toasts" position="bottom-end"></lm-toast>
+    </section>
+
+    <section class="section">
       <h2>Tooltip</h2>
       <div class="row">
         <lm-tooltip content="Copies the link">
@@ -493,3 +505,17 @@ wireClose('#apply-sheet', '#sheet-dialog');
 wireClose('#cancel-drawer', '#demo-drawer');
 wireClose('#apply-drawer', '#demo-drawer');
 wireClose('#close-top-drawer', '#top-drawer');
+
+const toasts = document.querySelector<LmToast>('#toasts');
+document.querySelector('#toast-success')?.addEventListener('click', () => {
+  toasts?.show({ message: 'Changes saved.', tone: 'success' });
+});
+document.querySelector('#toast-danger')?.addEventListener('click', () => {
+  toasts?.show({ message: 'Connection lost.', tone: 'danger', duration: 0 });
+});
+document.querySelector('#toast-action')?.addEventListener('click', () => {
+  toasts?.show({
+    message: 'Conversation archived.',
+    action: { label: 'Undo', onSelect: () => toasts.show({ message: 'Restored.' }) },
+  });
+});

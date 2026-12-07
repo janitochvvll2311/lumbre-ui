@@ -30,6 +30,7 @@
     "./dist/stack/index.js",
     "./dist/switch/index.js",
     "./dist/textarea/index.js",
+    "./dist/toast/index.js",
     "./dist/*-*.js"
   ],
   "exports": {
@@ -112,6 +113,10 @@
     "./textarea": {
       "types": "./dist/textarea/index.d.ts",
       "import": "./dist/textarea/index.js"
+    },
+    "./toast": {
+      "types": "./dist/toast/index.d.ts",
+      "import": "./dist/toast/index.js"
     },
     "./tooltip": {
       "types": "./dist/tooltip/index.d.ts",

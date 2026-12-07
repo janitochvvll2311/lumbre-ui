@@ -24,6 +24,7 @@ import './spinner/spinner.js';
 import './stack/stack.js';
 import './switch/switch.js';
 import './textarea/textarea.js';
+import './toast/toast.js';
 import './tooltip/tooltip.js';
 
 const cases: Array<[tag: string, template: TemplateResult]> = [
@@ -68,6 +69,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-stack', html`<lm-stack><span>A</span></lm-stack>`],
   ['lm-switch', html`<lm-switch>Notify</lm-switch>`],
   ['lm-textarea', html`<lm-textarea label="Note" name="note"></lm-textarea>`],
+  ['lm-toast', html`<lm-toast label="Notifications"></lm-toast>`],
   ['lm-tooltip', html`<lm-tooltip content="Helpful text"><button>Trigger</button></lm-tooltip>`],
 ];
 
