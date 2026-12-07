@@ -495,6 +495,13 @@ app.innerHTML = `
       </div>
       <lm-menu id="context-menu" aria-label="Context actions">
         <lm-menu-item>Duplicate</lm-menu-item>
+        <lm-menu-item>
+          Arrange
+          <lm-menu slot="submenu" placement="right-start" aria-label="Arrange actions">
+            <lm-menu-item>Bring to front</lm-menu-item>
+            <lm-menu-item>Send to back</lm-menu-item>
+          </lm-menu>
+        </lm-menu-item>
         <lm-menu-item>Rename</lm-menu-item>
         <lm-menu-item disabled>Archive</lm-menu-item>
       </lm-menu>
