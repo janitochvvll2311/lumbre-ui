@@ -29,6 +29,7 @@ export default defineConfig({
         'grid/index': fileURLToPath(new URL('./src/grid/index.ts', import.meta.url)),
         'icon/index': fileURLToPath(new URL('./src/icon/index.ts', import.meta.url)),
         'input/index': fileURLToPath(new URL('./src/input/index.ts', import.meta.url)),
+        'menu/index': fileURLToPath(new URL('./src/menu/index.ts', import.meta.url)),
         'option/index': fileURLToPath(new URL('./src/option/index.ts', import.meta.url)),
         'page-grid/index': fileURLToPath(new URL('./src/page-grid/index.ts', import.meta.url)),
         'pagination/index': fileURLToPath(new URL('./src/pagination/index.ts', import.meta.url)),
