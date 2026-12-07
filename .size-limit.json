@@ -2,7 +2,7 @@
   {
     "name": "@lumbre-ui/core",
     "path": "packages/core/dist/index.js",
-    "limit": "9.4 kB",
+    "limit": "10.4 kB",
     "ignore": ["lit", "lit/*"]
   },
   {
@@ -182,7 +182,7 @@
   {
     "name": "lm-tabs",
     "path": "packages/components/dist/tabs/index.js",
-    "limit": "3 kB",
+    "limit": "3.2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

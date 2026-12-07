@@ -1,5 +1,5 @@
 import { html, type PropertyValues } from 'lit';
-import { createId, defineElement, LumbreElement } from '@lumbre-ui/core';
+import { createId, defineElement, LumbreElement, ReorderController } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { tabsStyles } from './tabs.styles.js';
 import type { LmTab } from './tab.js';
@@ -52,14 +52,17 @@ export class LmTabs extends LumbreElement {
   /** Enables pointer and Alt+Arrow reordering. */
   declare reorderable: boolean;
 
-  private drag: {
-    tab: LmTab;
-    from: number;
-    startX: number;
-    startY: number;
-    moved: boolean;
-  } | null = null;
-  private suppressClick = false;
+  private readonly reorder = new ReorderController<LmTab>(this, {
+    items: () => this.tabs,
+    enabled: () => this.reorderable,
+    canDrag: (tab) => !tab.disabled,
+    handle: (tab) => tab.shadowRoot?.querySelector('[part~="drag-handle"]') ?? null,
+    companions: (tab) => {
+      const panel = this.panels.find((candidate) => candidate.name === tab.name);
+      return panel ? [panel] : [];
+    },
+    onReorder: ({ item, from, to }) => this.emit('lm-reorder', { name: item.name, from, to }),
+  });
 
   constructor() {
     super();
@@ -100,14 +103,12 @@ export class LmTabs extends LumbreElement {
     super.connectedCallback();
     this.addEventListener('click', this.handleClick);
     this.addEventListener('keydown', this.handleKeydown);
-    this.addEventListener('pointerdown', this.handlePointerDown);
   }
 
   override disconnectedCallback(): void {
     this.removeEventListener('click', this.handleClick);
     this.removeEventListener('keydown', this.handleKeydown);
-    this.removeEventListener('pointerdown', this.handlePointerDown);
-    this.stopDragging();
+    this.reorder.destroy();
     super.disconnectedCallback();
   }
 
@@ -150,6 +151,7 @@ export class LmTabs extends LumbreElement {
       if (panel && !panel.id) panel.id = createId('lm-tab-panel');
       tab.controls = panel?.id ?? '';
       tab.selected = tab.name === selected;
+      if (tab.dragHandle !== this.reorderable) tab.dragHandle = this.reorderable;
       if (panel) {
         panel.labelledBy = tab.id;
         panel.selected = tab.name === selected;
@@ -170,99 +172,7 @@ export class LmTabs extends LumbreElement {
       );
   }
 
-  private moveTabElement(tab: LmTab, target: LmTab, after: boolean): void {
-    const panel = this.panels.find((candidate) => candidate.name === tab.name);
-    const targetPanel = this.panels.find((candidate) => candidate.name === target.name);
-
-    if (after) this.insertBefore(tab, target.nextSibling);
-    else this.insertBefore(tab, target);
-
-    if (panel && targetPanel && panel !== targetPanel) {
-      if (after) this.insertBefore(panel, targetPanel.nextSibling);
-      else this.insertBefore(panel, targetPanel);
-    }
-  }
-
-  private readonly handlePointerDown = (event: PointerEvent): void => {
-    if (!this.reorderable || event.button !== 0) return;
-    const onClose = event
-      .composedPath()
-      .some((node) => node instanceof Element && node.matches('[part~="close"]'));
-    if (onClose) return;
-
-    const tab = this.tabFromEvent(event);
-    if (!tab || tab.disabled) return;
-
-    this.drag = {
-      tab,
-      from: this.tabs.indexOf(tab),
-      startX: event.clientX,
-      startY: event.clientY,
-      moved: false,
-    };
-    this.suppressClick = false;
-    document.addEventListener('pointermove', this.handlePointerMove);
-    document.addEventListener('pointerup', this.handlePointerUp);
-    document.addEventListener('pointercancel', this.handlePointerCancel);
-  };
-
-  private readonly handlePointerMove = (event: PointerEvent): void => {
-    const drag = this.drag;
-    if (!drag) return;
-
-    if (!drag.moved) {
-      if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 4) return;
-      drag.moved = true;
-      this.setAttribute('data-reordering', '');
-    }
-
-    event.preventDefault();
-    const target = document
-      .elementFromPoint(event.clientX, event.clientY)
-      ?.closest<LmTab>('lm-tab');
-    if (!target || target === drag.tab || target.parentElement !== this) return;
-
-    const rect = target.getBoundingClientRect();
-    this.moveTabElement(drag.tab, target, event.clientX > rect.left + rect.width / 2);
-  };
-
-  private readonly handlePointerUp = (): void => {
-    const drag = this.drag;
-    if (!drag) return;
-
-    if (drag.moved) {
-      const to = this.tabs.indexOf(drag.tab);
-      if (to !== drag.from) {
-        this.emit('lm-reorder', { name: drag.tab.name, from: drag.from, to });
-      }
-      this.suppressClick = true;
-      window.setTimeout(() => {
-        this.suppressClick = false;
-      }, 0);
-    }
-
-    this.stopDragging();
-  };
-
-  private readonly handlePointerCancel = (): void => {
-    this.stopDragging();
-  };
-
-  private stopDragging(): void {
-    this.drag = null;
-    this.removeAttribute('data-reordering');
-    document.removeEventListener('pointermove', this.handlePointerMove);
-    document.removeEventListener('pointerup', this.handlePointerUp);
-    document.removeEventListener('pointercancel', this.handlePointerCancel);
-  }
-
   private readonly handleClick = (event: Event): void => {
-    if (this.suppressClick) {
-      event.preventDefault();
-      event.stopPropagation();
-      this.suppressClick = false;
-      return;
-    }
     const tab = this.tabFromEvent(event);
     if (!tab || tab.disabled) return;
     this.select(tab.name);
@@ -292,7 +202,7 @@ export class LmTabs extends LumbreElement {
       if (index < 0 || !target) return;
 
       event.preventDefault();
-      this.moveTabElement(tab, target, forward);
+      this.reorder.move(tab, target, forward);
       const to = this.tabs.indexOf(tab);
       if (to !== index) this.emit('lm-reorder', { name: tab.name, from: index, to });
       tab.focus();

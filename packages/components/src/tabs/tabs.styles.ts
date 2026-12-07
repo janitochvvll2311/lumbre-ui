@@ -88,6 +88,23 @@ export const tabStyles = css`
     cursor: pointer;
   }
 
+  .drag-handle {
+    flex: none;
+    inline-size: 0.75rem;
+    block-size: 1rem;
+    background-image: radial-gradient(currentColor 1px, transparent 1.5px);
+    background-position: center;
+    background-size: 0.375rem 0.375rem;
+    cursor: grab;
+    opacity: 0.45;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .drag-handle:hover {
+    opacity: 0.8;
+  }
+
   .close:hover {
     background: var(--lm-color-surface-raised, #ffffff);
     color: var(--lm-color-text, #16181d);

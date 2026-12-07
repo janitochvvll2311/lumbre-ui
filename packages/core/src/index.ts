@@ -72,6 +72,7 @@ export {
   type SnappingMode,
   type SnappingOptions,
 } from './snapping.js';
+export { ReorderController, type ReorderControllerOptions, type ReorderDetail } from './reorder.js';
 export {
   DESKTOP_MIN,
   TABLET_MIN,

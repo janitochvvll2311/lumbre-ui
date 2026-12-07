@@ -435,6 +435,34 @@ const result = snapping.snap({ x: 236, y: 118 });
 - `setOptions()` replaces the controller configuration; the consumer still owns
   pointer capture, constraints and visual guides.
 
+## ReorderController
+
+`ReorderController` provides pointer reordering, optional drag handles,
+companion moves and FLIP animation for a flat list of elements. Tabs use it for
+`reorderable`; future lists and panels can reuse it.
+
+```ts
+import { ReorderController } from '@lumbre-ui/core';
+
+const reorder = new ReorderController(list, {
+  items: () => [...list.querySelectorAll('[data-item]')],
+  handle: (item) => item.querySelector('[data-drag-handle]'),
+  companions: (item) => [item.querySelector('[data-panel]')!],
+  onReorder: ({ item, from, to }) => console.log(item, from, to),
+});
+```
+
+- `items()` returns the current DOM order. Drags only start from `handle()` when
+  it is provided; return `null` to disable dragging for an item.
+- `canDrag()` excludes disabled items; `enabled()` suspends the controller.
+- `companions()` moves related elements with the item, such as a tab panel.
+- Pointer moves past `threshold` start the drag; the host gets
+  `data-reordering`, and `onDragStart`/`onDragEnd` wrap the gesture.
+- Siblings animate with FLIP, respecting `prefers-reduced-motion`.
+- `move(item, target, after)` is public for keyboard reordering.
+- `destroy()` removes the pointer listener. Item selection and keyboard policy
+  stay in the consumer.
+
 ## Utilities
 
 | Utility                  | Description                            |

@@ -4388,6 +4388,12 @@ export const components: ComponentDoc[] = [
         "description": "Prevents selection and focus navigation."
       },
       {
+        "name": "dragHandle",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the drag handle used by `lm-tabs[reorderable]`."
+      },
+      {
         "name": "name",
         "type": "string",
         "default": "''",
@@ -4418,6 +4424,12 @@ export const components: ComponentDoc[] = [
         "type": "boolean",
         "default": "false",
         "description": "Prevents selection and focus navigation."
+      },
+      {
+        "name": "dragHandle",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the drag handle used by `lm-tabs[reorderable]`."
       },
       {
         "name": "name",
@@ -4460,6 +4472,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The close affordance when `closable`."
+      },
+      {
+        "name": "drag-handle",
+        "type": "",
+        "default": "",
+        "description": "The reorder handle shown by `lm-tabs[reorderable]`."
       }
     ],
     "cssProperties": [
