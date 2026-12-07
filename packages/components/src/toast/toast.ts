@@ -16,9 +16,14 @@ export interface ToastAction {
   onSelect: () => void;
 }
 
+/** Arbitrary toast body content. */
+export type ToastContent = Node | string | readonly (Node | string)[];
+
 export interface ToastOptions {
-  /** Plain message. Rich content can be added to the returned element. */
+  /** Plain text message. Not shown when `content` is provided. */
   message?: string;
+  /** Arbitrary node, text or list of nodes rendered in the toast body. */
+  content?: ToastContent;
   /** Semantic tone. */
   tone?: ToastTone;
   /** Auto-dismiss delay in ms; `0` keeps it open. */
@@ -273,6 +278,10 @@ export class LmToast extends LumbreElement {
     item.duration = config.duration ?? this.duration;
     item.dismissible = config.dismissible ?? true;
     item.action = config.action ?? null;
+    if (config.content !== undefined) {
+      const content = config.content;
+      item.append(...(Array.isArray(content) ? content : [content]));
+    }
     this.append(item);
     this.trim();
     return item;

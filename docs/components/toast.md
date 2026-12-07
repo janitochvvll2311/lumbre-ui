@@ -45,6 +45,20 @@ Persistent toast:
 toasts.show({ message: 'Connection lost.', tone: 'danger', duration: 0 });
 ```
 
+Rich content:
+
+```ts
+const strong = document.createElement('strong');
+strong.textContent = 'Deploy finished';
+const link = document.createElement('a');
+link.href = '/deploys/42';
+link.textContent = 'View logs';
+
+toasts.show({ content: [strong, ' · ', link], tone: 'success' });
+```
+
+`content` accepts a node, a text string or a list of both. The plain `message` is a shortcut for text-only toasts and is not shown when `content` has nodes. Links and buttons inside the toast are focusable; the auto-dismiss timer pauses while they have focus.
+
 ## API
 
 ### Attributes and properties
@@ -64,9 +78,18 @@ toasts.show({ message: 'Connection lost.', tone: 'danger', duration: 0 });
 | `show(options)` | Creates a toast and returns its item |
 | `dismissAll()`  | Closes every visible toast           |
 
-`show()` accepts a string or `{ message, tone, duration, dismissible, action }`.
+`show()` accepts a string or a `ToastOptions` object:
 
-The returned `LmToastItem` is the toast element itself, so extra content can be appended after `show()`.
+| Field         | Type                                      | Description                                    |
+| ------------- | ----------------------------------------- | ---------------------------------------------- |
+| `message`     | `string`                                  | Plain text body; ignored when `content` is set |
+| `content`     | `Node \| string \| (Node \| string)[]`    | Arbitrary body content                         |
+| `tone`        | `neutral \| success \| warning \| danger` | Semantic tone                                  |
+| `duration`    | `number`                                  | Auto-dismiss delay in ms; `0` keeps it open    |
+| `dismissible` | `boolean`                                 | Shows the close button                         |
+| `action`      | `{ label, onSelect }`                     | Optional single action                         |
+
+The returned `LmToastItem` is the toast element itself, so advanced cases can still append content after `show()`.
 
 ### Tones
 

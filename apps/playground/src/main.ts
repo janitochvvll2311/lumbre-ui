@@ -396,6 +396,7 @@ app.innerHTML = `
         <lm-button id="toast-success">Show success</lm-button>
         <lm-button id="toast-danger" variant="outline">Persistent danger</lm-button>
         <lm-button id="toast-action" variant="ghost">With action</lm-button>
+        <lm-button id="toast-rich" variant="outline">Rich content</lm-button>
       </div>
       <lm-toast id="toasts" position="bottom-end"></lm-toast>
     </section>
@@ -518,4 +519,12 @@ document.querySelector('#toast-action')?.addEventListener('click', () => {
     message: 'Conversation archived.',
     action: { label: 'Undo', onSelect: () => toasts.show({ message: 'Restored.' }) },
   });
+});
+document.querySelector('#toast-rich')?.addEventListener('click', () => {
+  const strong = document.createElement('strong');
+  strong.textContent = 'Deploy finished';
+  const link = document.createElement('a');
+  link.href = '#toast-rich';
+  link.textContent = 'View logs';
+  toasts?.show({ tone: 'success', content: [strong, ' · ', link] });
 });
