@@ -70,6 +70,25 @@ body {
   font-size: var(--lm-text-sm-size);
 }
 
+.context-zone {
+  display: grid;
+  place-items: center;
+  min-block-size: 8rem;
+  padding: var(--lm-space-4);
+  border: 1px dashed var(--lm-color-border-strong);
+  border-radius: var(--lm-radius-md);
+  background: var(--lm-color-surface-sunken);
+  color: var(--lm-color-text-muted);
+  font-size: var(--lm-text-sm-size);
+  cursor: context-menu;
+  user-select: none;
+}
+
+.context-zone:focus-visible {
+  outline: 2px solid var(--lm-color-focus);
+  outline-offset: 2px;
+}
+
 .card-media {
   block-size: 6rem;
   background: linear-gradient(135deg, var(--lm-color-accent-soft), var(--lm-color-accent));

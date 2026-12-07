@@ -19,6 +19,11 @@ export interface SafeTriangleRect {
 export interface SafeTriangleOptions {
   /** Returns the submenu element, or `null` while it is closed. */
   submenu: () => HTMLElement | null;
+  /**
+   * Whether the submenu is still open. Used to keep tracking while the
+   * floating surface has not rendered yet.
+   */
+  isActive?: () => boolean;
   /** Called when the pointer does not reach the submenu. */
   onClose: () => void;
   /**
@@ -155,7 +160,7 @@ export class SafeTriangleController {
       this.expired = true;
       const submenu = this.options.submenu();
       if (!submenu) {
-        this.close();
+        if (!this.options.isActive?.()) this.close();
         return;
       }
 
@@ -184,6 +189,7 @@ export class SafeTriangleController {
    * the current origin. Points inside the submenu are always accepted.
    */
   contains(point: SafeTrianglePoint): boolean {
+    if (this.tracking) this.lastPoint = point;
     const submenu = this.options.submenu();
     if (!submenu) return false;
     const rect = rectOf(submenu);
@@ -209,7 +215,7 @@ export class SafeTriangleController {
 
     const submenu = this.options.submenu();
     if (!submenu) {
-      this.close();
+      if (!this.options.isActive?.()) this.close();
       return;
     }
 

@@ -116,19 +116,25 @@ describe('lm-menu in the browser', () => {
     const { menu, trigger } = createMenu();
     await menu.updateComplete;
 
-    trigger.click();
-    await menu.updateComplete;
-    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    for (let cycle = 0; cycle < 2; cycle += 1) {
+      trigger.click();
+      await menu.updateComplete;
+      await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
 
-    const surface = menu.surfaceElement;
-    const menuRect = surface?.getBoundingClientRect();
-    const triggerRect = trigger.getBoundingClientRect();
-    expect(menuRect?.top).toBeGreaterThanOrEqual(triggerRect.bottom + 3);
-    expect(menuRect?.left).toBeGreaterThanOrEqual(triggerRect.left);
-    expect((menuRect?.left ?? 0) - triggerRect.left).toBeLessThanOrEqual(8);
+      const surface = menu.surfaceElement;
+      const menuRect = surface?.getBoundingClientRect();
+      const triggerRect = trigger.getBoundingClientRect();
+      expect(menuRect?.top).toBeGreaterThanOrEqual(triggerRect.bottom + 3);
+      expect(menuRect?.left).toBeGreaterThanOrEqual(triggerRect.left);
+      expect((menuRect?.left ?? 0) - triggerRect.left).toBeLessThanOrEqual(8);
+
+      trigger.click();
+      await menu.updateComplete;
+      expect(menu.open).toBe(false);
+    }
   });
 
-  it('positions a context menu at a point anchor', async () => {
+  it('positions a context menu at a point anchor and can move it', async () => {
     await page.viewport(900, 700);
     const menu = document.createElement('lm-menu') as LmMenu;
     menu.innerHTML = '<lm-menu-item>Duplicate</lm-menu-item><lm-menu-item>Delete</lm-menu-item>';
@@ -139,10 +145,18 @@ describe('lm-menu in the browser', () => {
     await menu.updateComplete;
     await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
 
-    const rect = menu.surfaceElement?.getBoundingClientRect();
+    let rect = menu.surfaceElement?.getBoundingClientRect();
     expect(menu.open).toBe(true);
     expect(Math.abs((rect?.left ?? 0) - 120)).toBeLessThanOrEqual(1);
     expect(Math.abs((rect?.top ?? 0) - 84)).toBeLessThanOrEqual(1);
+
+    menu.show({ x: 320, y: 220 });
+    await menu.updateComplete;
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+
+    rect = menu.surfaceElement?.getBoundingClientRect();
+    expect(Math.abs((rect?.left ?? 0) - 320)).toBeLessThanOrEqual(1);
+    expect(Math.abs((rect?.top ?? 0) - 224)).toBeLessThanOrEqual(1);
   });
 
   it('opens the submenu on every hover cycle', async () => {
@@ -198,10 +212,17 @@ describe('lm-menu in the browser', () => {
     const itemRect = items[1]!.getBoundingClientRect();
     const origin = { x: itemRect.right - 1, y: itemRect.top + itemRect.height / 2 };
     items[1]!.dispatchEvent(
-      new PointerEvent('pointerleave', {
+      new PointerEvent('pointermove', {
         bubbles: true,
         clientX: origin.x,
         clientY: origin.y,
+      }),
+    );
+    items[1]!.dispatchEvent(
+      new PointerEvent('pointerleave', {
+        bubbles: true,
+        clientX: 0,
+        clientY: 0,
       }),
     );
     items[0]!.dispatchEvent(
@@ -242,10 +263,17 @@ describe('lm-menu in the browser', () => {
     };
 
     items[1]!.dispatchEvent(
-      new PointerEvent('pointerleave', {
+      new PointerEvent('pointermove', {
         bubbles: true,
         clientX: origin.x,
         clientY: origin.y,
+      }),
+    );
+    items[1]!.dispatchEvent(
+      new PointerEvent('pointerleave', {
+        bubbles: true,
+        clientX: 0,
+        clientY: 0,
       }),
     );
     document.dispatchEvent(
@@ -271,10 +299,17 @@ describe('lm-menu in the browser', () => {
     items[1]!.dispatchEvent(new PointerEvent('pointerenter', { bubbles: true }));
     await submenu.updateComplete;
     items[1]!.dispatchEvent(
-      new PointerEvent('pointerleave', {
+      new PointerEvent('pointermove', {
         bubbles: true,
         clientX: origin.x,
         clientY: origin.y,
+      }),
+    );
+    items[1]!.dispatchEvent(
+      new PointerEvent('pointerleave', {
+        bubbles: true,
+        clientX: 0,
+        clientY: 0,
       }),
     );
     document.dispatchEvent(
