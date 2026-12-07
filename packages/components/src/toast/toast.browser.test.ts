@@ -75,6 +75,47 @@ describe('lm-toast in the browser', () => {
     expect(region.toasts).toHaveLength(0);
   });
 
+  it('activates close and action from the keyboard', async () => {
+    const region = createRegion();
+    let restored = false;
+
+    const first = region.show({
+      message: 'Archived',
+      duration: 0,
+      action: { label: 'Undo', onSelect: () => (restored = true) },
+    });
+    await first.updateComplete;
+
+    const undo = first.shadowRoot?.querySelector<HTMLButtonElement>('[part="action"]');
+    undo?.focus();
+    await userEvent.keyboard('{Space}');
+    expect(restored).toBe(true);
+    expect(region.toasts).toHaveLength(0);
+
+    const second = region.show({ message: 'Saved', duration: 0 });
+    await second.updateComplete;
+    const close = second.shadowRoot?.querySelector<HTMLButtonElement>('[part="close"]');
+    close?.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(region.toasts).toHaveLength(0);
+  });
+
+  it('gives close and action a 44px touch target', async () => {
+    const region = createRegion();
+    const item = region.show({
+      message: 'Archived',
+      duration: 0,
+      action: { label: 'Undo', onSelect: () => undefined },
+    });
+    await item.updateComplete;
+
+    for (const part of ['action', 'close']) {
+      const rect = item.shadowRoot?.querySelector(`[part="${part}"]`)?.getBoundingClientRect();
+      expect(rect?.width).toBeGreaterThanOrEqual(44);
+      expect(rect?.height).toBeGreaterThanOrEqual(44);
+    }
+  });
+
   it('has no axe violations while visible', async () => {
     const region = createRegion();
     region.show({ message: 'Saved', tone: 'success', duration: 0 });

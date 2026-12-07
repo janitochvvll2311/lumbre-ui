@@ -55,15 +55,18 @@ toasts.show({ message: 'Connection lost.', tone: 'danger', duration: 0 });
 | `max`      | `max`      | `number`                                                                            | `4`          | Maximum visible toasts; oldest leaves |
 | `duration` | `duration` | `number`                                                                            | `5000`       | Default auto-dismiss delay in ms      |
 | `label`    | `label`    | `string`                                                                            | `""`         | Accessible region name                |
+| —          | `toasts`   | `LmToastItem[]` (read-only)                                                         | `[]`         | Visible toasts, oldest first          |
 
 ### Methods
 
-| Method          | Description                             |
-| --------------- | --------------------------------------- |
-| `show(options)` | Creates a toast and returns its element |
-| `dismissAll()`  | Closes every visible toast              |
+| Method          | Description                          |
+| --------------- | ------------------------------------ |
+| `show(options)` | Creates a toast and returns its item |
+| `dismissAll()`  | Closes every visible toast           |
 
 `show()` accepts a string or `{ message, tone, duration, dismissible, action }`.
+
+The returned `LmToastItem` is the toast element itself, so extra content can be appended after `show()`.
 
 ### Tones
 
@@ -100,6 +103,11 @@ Reasons: `timeout`, `close`, `action`, `api` or `queue`.
 - `duration="0"` keeps a toast open until dismissal.
 - Safe-area insets are respected on mobile.
 - `prefers-reduced-motion` removes the entry animation.
+- Close and action controls meet the 44 × 44 minimum target size.
+
+### Toasts inside modals
+
+The region is `position: fixed` in the normal stacking context. To show toasts from an open `lm-dialog` or `lm-drawer`, mount the `<lm-toast>` region inside that dialog; otherwise the modal backdrop paints above it. A region outside a dialog is still correct for non-modal flows.
 
 ## Related
 

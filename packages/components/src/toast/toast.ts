@@ -29,7 +29,14 @@ export interface ToastOptions {
   action?: ToastAction;
 }
 
-class LmToastItem extends LumbreElement {
+/**
+ * The internal toast item created by `LmToast.show()`.
+ *
+ * It is defined as a custom element so the region can manage it. Use `LmToast`
+ * to create and dismiss toasts; this class is exported as a type so callers can
+ * type the value returned by `show()` and `toasts`.
+ */
+export class LmToastItem extends LumbreElement {
   static styles = toastStyles;
 
   static properties = {
@@ -90,7 +97,7 @@ class LmToastItem extends LumbreElement {
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated(changed);
-    if ((changed.has('duration') || changed.has('tone')) && this.hasAttribute('open')) {
+    if (changed.has('duration') && this.hasAttribute('open')) {
       this.startFreshTimer();
     }
   }
@@ -209,6 +216,7 @@ class LmToastItem extends LumbreElement {
  * @cssprop --lm-toast-bg - Toast background.
  * @cssprop --lm-toast-color - Toast text color.
  * @cssprop --lm-toast-border - Toast border color.
+ * @cssprop --lm-toast-tone - Accent color derived from the toast tone.
  *
  * @fires lm-close - Emitted when a toast closes. `detail.reason` is the source.
  */

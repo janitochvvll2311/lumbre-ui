@@ -68,6 +68,10 @@ export const toastStyles = css`
   }
 
   .action {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: var(--lm-touch-target, 2.75rem);
+    min-block-size: var(--lm-touch-target, 2.75rem);
     padding: 0;
     color: var(--lm-color-accent-text, #2a3f9e);
     font-weight: var(--lm-weight-medium, 500);
@@ -85,8 +89,8 @@ export const toastStyles = css`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: 1.5rem;
-    block-size: 1.5rem;
+    min-inline-size: var(--lm-touch-target, 2.75rem);
+    min-block-size: var(--lm-touch-target, 2.75rem);
     padding: 0;
     color: var(--lm-color-text-muted, #5b6472);
     font-size: 1.125rem;

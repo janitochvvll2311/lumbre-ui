@@ -3541,6 +3541,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Toast text color."
+      },
+      {
+        "name": "--lm-toast-tone",
+        "type": "",
+        "default": "",
+        "description": "Accent color derived from the toast tone."
       }
     ]
   },

@@ -1,5 +1,6 @@
 export {
   LmToast,
+  type LmToastItem,
   type ToastAction,
   type ToastCloseReason,
   type ToastOptions,

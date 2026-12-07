@@ -97,6 +97,21 @@ describe('lm-toast', () => {
     expect(region.toasts).toHaveLength(0);
   });
 
+  it('does not restart the timer when only the tone changes', async () => {
+    const region = createRegion();
+    const item = region.show({ message: 'Saved', duration: 1000 });
+    await item.updateComplete;
+
+    vi.advanceTimersByTime(600);
+    item.tone = 'danger';
+    await item.updateComplete;
+
+    vi.advanceTimersByTime(399);
+    expect(region.toasts).toHaveLength(1);
+    vi.advanceTimersByTime(1);
+    expect(region.toasts).toHaveLength(0);
+  });
+
   it('keeps a toast with duration 0 until dismissal', async () => {
     const region = createRegion();
     const item = region.show({ message: 'Persistent', duration: 0 });

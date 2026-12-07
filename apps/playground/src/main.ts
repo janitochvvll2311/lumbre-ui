@@ -1,4 +1,5 @@
 import { resolveViewport, type ViewportMode } from '@lumbre-ui/core';
+import type { LmToast } from '@lumbre-ui/components/toast';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/button';
@@ -505,16 +506,7 @@ wireClose('#cancel-drawer', '#demo-drawer');
 wireClose('#apply-drawer', '#demo-drawer');
 wireClose('#close-top-drawer', '#top-drawer');
 
-type ToastRegion = HTMLElement & {
-  show(options: {
-    message: string;
-    tone?: 'neutral' | 'success' | 'warning' | 'danger';
-    duration?: number;
-    action?: { label: string; onSelect: () => void };
-  }): void;
-};
-
-const toasts = document.querySelector<ToastRegion>('#toasts');
+const toasts = document.querySelector<LmToast>('#toasts');
 document.querySelector('#toast-success')?.addEventListener('click', () => {
   toasts?.show({ message: 'Changes saved.', tone: 'success' });
 });
