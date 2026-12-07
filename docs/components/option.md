@@ -71,11 +71,12 @@ If `label` is empty, the option uses its text content and falls back to `value`.
 
 ### CSS custom properties
 
-| Property                        | Description                     |
-| ------------------------------- | ------------------------------- |
-| `--lm-option-gap`               | Space between media and content |
-| `--lm-option-label-color`       | Primary text color              |
-| `--lm-option-description-color` | Secondary text color            |
+| Property                        | Description                              |
+| ------------------------------- | ---------------------------------------- |
+| `--lm-option-min-block`         | Minimum row height, `2.25rem` by default |
+| `--lm-option-gap`               | Space between media and content          |
+| `--lm-option-label-color`       | Primary text color                       |
+| `--lm-option-description-color` | Secondary text color                     |
 
 ## Accessibility
 

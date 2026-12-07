@@ -30,11 +30,18 @@ export const dropdownStyles = css`
     padding-block-end: max(var(--lm-space-4, 1rem), env(safe-area-inset-bottom));
   }
 
-  ::slotted(lm-option),
   ::slotted(option) {
     box-sizing: border-box;
     display: block;
     padding: var(--lm-space-2, 0.5rem) var(--lm-space-3, 0.75rem);
+    border-radius: var(--lm-radius-sm, 0.375rem);
+    cursor: pointer;
+    outline: none;
+  }
+
+  ::slotted(lm-option) {
+    box-sizing: border-box;
+    padding-inline: var(--lm-space-3, 0.75rem);
     border-radius: var(--lm-radius-sm, 0.375rem);
     cursor: pointer;
     outline: none;
