@@ -28,6 +28,8 @@ export interface ReorderControllerOptions<T extends HTMLElement = HTMLElement> {
   onDragEnd?: () => void;
   /** Pixels before a pointer drag starts. Defaults to 4. */
   threshold?: number;
+  /** Primary reorder axis. Defaults to `x`. */
+  axis?: 'x' | 'y';
   /**
    * Resolves the item under a point. Defaults to `document.elementFromPoint`.
    * Provide a layout-based resolver when items are animated and hit testing
@@ -198,12 +200,11 @@ export class ReorderController<T extends HTMLElement = HTMLElement> {
     if (!target || target === drag.item || this.options.canDrag?.(target) === false) return;
 
     const rect = this.options.rectOf?.(target) ?? target.getBoundingClientRect();
-    this.move(
-      drag.item,
-      target,
-      event.clientX > rect.left + rect.width / 2,
-      this.options.animateDragged ? undefined : drag.item,
-    );
+    const after =
+      this.options.axis === 'y'
+        ? event.clientY > rect.top + rect.height / 2
+        : event.clientX > rect.left + rect.width / 2;
+    this.move(drag.item, target, after, this.options.animateDragged ? undefined : drag.item);
   };
 
   private readonly handlePointerUp = (): void => {
