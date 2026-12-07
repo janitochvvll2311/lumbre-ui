@@ -4,6 +4,7 @@ import {
   getURLPattern,
   type URLPatternConstructor,
   type URLPatternLike,
+  type URLPatternResult,
 } from './urlpattern.js';
 
 export type RouterMode = 'history' | 'hash';
@@ -38,8 +39,16 @@ export interface RouterOptions {
   basePath?: string;
   /** `history` (default) or `hash`. */
   mode?: RouterMode;
-  /** Path used before the browser is available, for SSR or tests. */
-  initialPath?: string;
+  /**
+   * Path used before the browser is available, for SSR or tests. Pass a
+   * function to read it lazily, after the host properties are set.
+   */
+  initialPath?: string | (() => string);
+  /**
+   * `URLPattern` constructor to use. Inject one synchronously when the runtime
+   * does not expose a native implementation and SSR must resolve on first render.
+   */
+  urlPattern?: URLPatternConstructor;
   /** Scroll to the top after navigation. Defaults to `true`. */
   scroll?: boolean;
   /** Focus a route heading or `[data-route-focus]` after navigation. Defaults to `true`. */
@@ -60,6 +69,14 @@ interface ResolvedRoute {
   path: string;
 }
 
+function groupsOf(result: URLPatternResult | null): RouteParams {
+  const params: RouteParams = {};
+  for (const [key, value] of Object.entries(result?.pathname.groups ?? {})) {
+    if (value !== undefined) params[key] = value;
+  }
+  return params;
+}
+
 /**
  * A small router controller built on `URLPattern`.
  *
@@ -75,29 +92,50 @@ export class RouterController implements ReactiveController {
   private navigation = 0;
   private connected = false;
   private patternConstructor: URLPatternConstructor | undefined;
+  private initialAttempted = false;
+  private activeRoute: RouteConfig | (Omit<RouteConfig, 'path'> & { path?: string }) | null = null;
+  private activeParams: RouteParams = {};
+  private activePath = '/';
+  private activeLoading = false;
 
   /** Resolves after `URLPattern` and the initial route are ready. */
   readonly ready: Promise<void>;
 
   /** Currently matched route. */
-  route: RouteConfig | (Omit<RouteConfig, 'path'> & { path?: string }) | null = null;
+  get route(): RouteConfig | (Omit<RouteConfig, 'path'> & { path?: string }) | null {
+    this.ensureInitialState();
+    return this.activeRoute;
+  }
+
   /** Current route parameters. */
-  params: RouteParams = {};
+  get params(): RouteParams {
+    this.ensureInitialState();
+    return this.activeParams;
+  }
+
   /** Current pathname after base-path removal. */
-  path = '/';
+  get path(): string {
+    this.ensureInitialState();
+    return this.activePath;
+  }
+
   /** Whether an async `enter` is running. */
-  loading = false;
+  get loading(): boolean {
+    return this.activeLoading;
+  }
 
   constructor(host: ReactiveControllerHost & HTMLElement, options: RouterOptions) {
     this.host = host;
     this.options = options;
+    this.patternConstructor = options.urlPattern ?? getURLPattern();
     host.addController(this);
     this.ready = this.initialize();
   }
 
   /** Current route render result. */
   outlet(): unknown {
-    return this.route?.render?.(this.params, this.context);
+    this.ensureInitialState();
+    return this.activeRoute?.render?.(this.activeParams, this.context);
   }
 
   /** Builds a URL for a route path, replacing `:params` and `*`. */
@@ -140,18 +178,87 @@ export class RouterController implements ReactiveController {
   }
 
   private get context(): RouteContext {
-    return { path: this.path, params: this.params, router: this };
+    return { path: this.activePath, params: this.activeParams, router: this };
   }
 
   private async initialize(): Promise<void> {
-    this.patternConstructor = await ensureURLPattern();
+    if (!this.patternConstructor) {
+      this.patternConstructor = await ensureURLPattern();
+    }
     if (typeof window === 'undefined') {
-      if (!this.route && this.options.initialPath) {
-        await this.resolve(this.normalizePath(this.options.initialPath));
-      }
+      // A function is evaluated lazily, when the host has its SSR properties.
+      if (typeof this.options.initialPath !== 'function') this.ensureInitialState();
       return;
     }
     await this.resolve(this.currentPath());
+  }
+
+  /**
+   * Resolves the initial route synchronously on the server when `URLPattern`
+   * and an initial path are already available. This keeps the first SSR render
+   * correct without awaiting `ready`.
+   */
+  private ensureInitialState(): void {
+    if (this.initialAttempted || typeof window !== 'undefined' || !this.patternConstructor) {
+      return;
+    }
+    const path = this.serverPath();
+    if (path === undefined) return;
+    this.resolveSync(path);
+  }
+
+  private serverPath(): string | undefined {
+    const configured = this.options.initialPath;
+    const value = typeof configured === 'function' ? configured() : configured;
+    if (value !== undefined) return this.normalizePath(value);
+    const location = (globalThis as { location?: { pathname: string; search?: string } }).location;
+    if (location?.pathname) {
+      return this.normalizePath(`${location.pathname}${location.search ?? ''}`);
+    }
+    return undefined;
+  }
+
+  /**
+   * Synchronous match for SSR. `enter` hooks are client-side navigation work
+   * and are intentionally skipped on the server; redirects are followed.
+   */
+  private resolveSync(path: string, depth = 0): void {
+    if (!this.patternConstructor) return;
+    this.initialAttempted = true;
+    this.activeLoading = false;
+
+    const pathname = path.split('?')[0] || '/';
+    for (const route of this.options.routes) {
+      const pattern = this.patternFor(route.path);
+      if (!pattern.test({ pathname })) continue;
+      const params = groupsOf(pattern.exec({ pathname }));
+
+      if (route.redirect) {
+        if (depth >= 10) {
+          this.activeRoute = null;
+          this.activeParams = {};
+          this.activePath = path;
+          return;
+        }
+        const target =
+          typeof route.redirect === 'function'
+            ? route.redirect(params, { path, params, router: this })
+            : route.redirect;
+        this.resolveSync(this.normalizePath(target), depth + 1);
+        return;
+      }
+
+      this.activeRoute = route;
+      this.activeParams = params;
+      this.activePath = path;
+      this.applyTitle();
+      return;
+    }
+
+    this.activeRoute = this.options.fallback ?? null;
+    this.activeParams = {};
+    this.activePath = path;
+    this.applyTitle();
   }
 
   private currentPath(): string {
@@ -189,26 +296,27 @@ export class RouterController implements ReactiveController {
 
   private async resolve(path: string): Promise<void> {
     if (!this.patternConstructor) this.patternConstructor = await ensureURLPattern();
+    this.initialAttempted = true;
     const navigation = ++this.navigation;
-    this.loading = true;
+    this.activeLoading = true;
     this.host.requestUpdate();
 
     const pathname = path.split('?')[0] ?? '/';
     const matched = await this.match(pathname, navigation);
     if (navigation !== this.navigation) return;
 
-    this.loading = false;
+    this.activeLoading = false;
     if (!matched) {
-      this.route = null;
-      this.params = {};
-      this.path = path;
+      this.activeRoute = null;
+      this.activeParams = {};
+      this.activePath = path;
       this.host.requestUpdate();
       return;
     }
 
-    this.route = matched.route;
-    this.params = matched.params;
-    this.path = path;
+    this.activeRoute = matched.route;
+    this.activeParams = matched.params;
+    this.activePath = path;
     this.applyTitle();
     this.host.requestUpdate();
     void this.host.updateComplete.then(() => this.afterNavigate());
@@ -218,7 +326,7 @@ export class RouterController implements ReactiveController {
     for (const route of this.options.routes) {
       const pattern = this.patternFor(route.path);
       if (!pattern.test({ pathname })) continue;
-      const params = pattern.exec({ pathname })?.pathname.groups ?? {};
+      const params = groupsOf(pattern.exec({ pathname }));
       const context: RouteContext = { path: pathname, params, router: this };
 
       if (route.enter) {
@@ -247,11 +355,11 @@ export class RouterController implements ReactiveController {
   }
 
   private applyTitle(): void {
-    if (typeof document === 'undefined' || !this.route) return;
+    if (typeof document === 'undefined' || !this.activeRoute) return;
     const title =
-      typeof this.route.title === 'function'
-        ? this.route.title(this.params, this.context)
-        : this.route.title;
+      typeof this.activeRoute.title === 'function'
+        ? this.activeRoute.title(this.activeParams, this.context)
+        : this.activeRoute.title;
     if (title) document.title = title;
   }
 
