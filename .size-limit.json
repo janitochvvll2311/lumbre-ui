@@ -144,6 +144,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-scrollbar",
+    "path": "packages/components/dist/scrollbar/index.js",
+    "limit": "1 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-select",
     "path": "packages/components/dist/select/index.js",
     "limit": "5.2 kB",

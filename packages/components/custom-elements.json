@@ -172,6 +172,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/scrollbar/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/select/index.js"
           }
         },
@@ -2850,6 +2858,119 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/scrollbar/scrollbar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A themed scroll container for overflowing content.\n\nIt uses native scrolling and styles the native scrollbar where the platform\nallows it: `scrollbar-width`/`scrollbar-color` in Firefox and the\n`::-webkit-scrollbar` pseudo-elements in Chromium and WebKit. The viewport is\nfocusable so keyboard users can scroll the content.",
+          "name": "LmScrollbar",
+          "cssProperties": [
+            {
+              "description": "Scrollbar thickness in Chromium and WebKit.",
+              "name": "--lm-scrollbar-size"
+            },
+            {
+              "description": "Track color.",
+              "name": "--lm-scrollbar-track"
+            },
+            {
+              "description": "Thumb color.",
+              "name": "--lm-scrollbar-thumb"
+            },
+            {
+              "description": "Thumb color on hover.",
+              "name": "--lm-scrollbar-thumb-hover"
+            },
+            {
+              "description": "Scrollbar radius.",
+              "name": "--lm-scrollbar-radius"
+            },
+            {
+              "description": "`scrollbar-width` for Firefox (`auto`, `thin`, `none`).",
+              "name": "--lm-scrollbar-width"
+            },
+            {
+              "description": "`scrollbar-gutter` (`auto`, `stable`, `both-edges`).",
+              "name": "--lm-scrollbar-gutter"
+            },
+            {
+              "description": "Overscroll behavior.",
+              "name": "--lm-scrollbar-overscroll"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The scrolling element.",
+              "name": "viewport"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Scrollable content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the scrollable region.",
+              "default": "''",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the scrollable region.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-scrollbar",
+          "customElement": true,
+          "summary": "Themeable native scroll container."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmScrollbar",
+          "declaration": {
+            "name": "LmScrollbar",
+            "module": "packages/components/src/scrollbar/scrollbar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/scrollbar/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmScrollbar",
+          "declaration": {
+            "name": "LmScrollbar",
+            "module": "./scrollbar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/slider/slider.ts",
       "declarations": [
         {
@@ -2944,9 +3065,42 @@
               "type": {
                 "text": "string"
               },
-              "description": "Step increment.",
+              "description": "Step increment, or `any`. Ignored when `levels` is set.",
               "default": "'1'",
               "attribute": "step"
+            },
+            {
+              "kind": "field",
+              "name": "levels",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of equal intervals between `min` and `max`. `0` disables it.",
+              "default": "0",
+              "attribute": "levels"
+            },
+            {
+              "kind": "field",
+              "name": "stickyPoints",
+              "privacy": "public",
+              "type": {
+                "text": "StickyPointInput[]"
+              },
+              "description": "Sticky values, as numbers or `{ value, threshold }` objects.",
+              "default": "[]",
+              "attribute": "sticky-points"
+            },
+            {
+              "kind": "field",
+              "name": "stickyThreshold",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Default sticky capture distance, in value units.",
+              "default": "0",
+              "attribute": "sticky-threshold"
             },
             {
               "kind": "field",
@@ -3093,6 +3247,12 @@
             },
             {
               "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "handleInput",
               "privacy": "private",
               "readonly": true
@@ -3110,6 +3270,26 @@
               "return": {
                 "type": {
                   "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "effectiveStep",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "effectiveStepAttribute",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
                 }
               }
             },
@@ -3581,9 +3761,36 @@
               "type": {
                 "text": "string"
               },
-              "description": "Step increment.",
+              "description": "Step increment, or `any`. Ignored when `levels` is set.",
               "default": "'1'",
               "fieldName": "step"
+            },
+            {
+              "name": "levels",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of equal intervals between `min` and `max`. `0` disables it.",
+              "default": "0",
+              "fieldName": "levels"
+            },
+            {
+              "name": "sticky-points",
+              "type": {
+                "text": "StickyPointInput[]"
+              },
+              "description": "Sticky values, as numbers or `{ value, threshold }` objects.",
+              "default": "[]",
+              "fieldName": "stickyPoints"
+            },
+            {
+              "name": "sticky-threshold",
+              "type": {
+                "text": "number"
+              },
+              "description": "Default sticky capture distance, in value units.",
+              "default": "0",
+              "fieldName": "stickyThreshold"
             },
             {
               "name": "show-value",
@@ -8527,407 +8734,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/radio/radio.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A radio option, normally used inside `lm-radio-group`.",
-          "name": "LmRadio",
-          "cssProperties": [
-            {
-              "description": "Radio width and height.",
-              "name": "--lm-radio-size"
-            },
-            {
-              "description": "Gap between radio and label.",
-              "name": "--lm-radio-gap"
-            },
-            {
-              "description": "Label font.",
-              "name": "--lm-radio-font-family"
-            },
-            {
-              "description": "Label size.",
-              "name": "--lm-radio-font-size"
-            },
-            {
-              "description": "Label line height.",
-              "name": "--lm-radio-line-height"
-            },
-            {
-              "description": "Transition duration.",
-              "name": "--lm-radio-duration"
-            },
-            {
-              "description": "Transition easing.",
-              "name": "--lm-radio-easing"
-            },
-            {
-              "description": "Label color.",
-              "name": "--lm-radio-fg"
-            },
-            {
-              "description": "Unchecked background.",
-              "name": "--lm-radio-bg"
-            },
-            {
-              "description": "Unchecked border color.",
-              "name": "--lm-radio-border"
-            },
-            {
-              "description": "Selected border and dot color.",
-              "name": "--lm-radio-accent"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The field wrapper.",
-              "name": "field"
-            },
-            {
-              "description": "The radio and label row.",
-              "name": "control"
-            },
-            {
-              "description": "The visual radio wrapper.",
-              "name": "indicator"
-            },
-            {
-              "description": "The selected inner dot.",
-              "name": "dot"
-            },
-            {
-              "description": "The native radio overlay.",
-              "name": "input"
-            },
-            {
-              "description": "The visible label.",
-              "name": "label"
-            },
-            {
-              "description": "The help or error message.",
-              "name": "help-text"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Label content. Takes precedence over the `label` property.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "RadioSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Value submitted by the group when selected.",
-              "default": "''",
-              "attribute": "value",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "checked",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Selected state, managed by the group.",
-              "default": "false",
-              "attribute": "checked",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables the option.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "invalid",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the option as invalid, normally set by the group.",
-              "default": "false",
-              "attribute": "invalid",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "errorMessage",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the option is invalid.",
-              "default": "''",
-              "attribute": "error-message"
-            },
-            {
-              "kind": "field",
-              "name": "ariaLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when no visible label is rendered.",
-              "default": "''",
-              "attribute": "aria-label"
-            },
-            {
-              "kind": "field",
-              "name": "generatedId",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "groupDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "tabIndexValue",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "errorId",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "input",
-              "type": {
-                "text": "HTMLInputElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "blur",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "click",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleChange",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "size",
-              "type": {
-                "text": "RadioSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Value submitted by the group when selected.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "checked",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Selected state, managed by the group.",
-              "default": "false",
-              "fieldName": "checked"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables the option.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "invalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the option as invalid, normally set by the group.",
-              "default": "false",
-              "fieldName": "invalid"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "error-message",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the option is invalid.",
-              "default": "''",
-              "fieldName": "errorMessage"
-            },
-            {
-              "name": "aria-label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when no visible label is rendered.",
-              "default": "''",
-              "fieldName": "ariaLabel"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-radio",
-          "customElement": true,
-          "summary": "Radio input with a label."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmRadio",
-          "declaration": {
-            "name": "LmRadio",
-            "module": "packages/components/src/radio/radio.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/radio/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmRadio",
-          "declaration": {
-            "name": "LmRadio",
-            "module": "./radio.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "RadioSize",
-          "declaration": {
-            "name": "RadioSize",
-            "module": "./radio.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/dropdown/dropdown.ts",
       "declarations": [
         {
@@ -10024,6 +9830,407 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/radio/radio.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A radio option, normally used inside `lm-radio-group`.",
+          "name": "LmRadio",
+          "cssProperties": [
+            {
+              "description": "Radio width and height.",
+              "name": "--lm-radio-size"
+            },
+            {
+              "description": "Gap between radio and label.",
+              "name": "--lm-radio-gap"
+            },
+            {
+              "description": "Label font.",
+              "name": "--lm-radio-font-family"
+            },
+            {
+              "description": "Label size.",
+              "name": "--lm-radio-font-size"
+            },
+            {
+              "description": "Label line height.",
+              "name": "--lm-radio-line-height"
+            },
+            {
+              "description": "Transition duration.",
+              "name": "--lm-radio-duration"
+            },
+            {
+              "description": "Transition easing.",
+              "name": "--lm-radio-easing"
+            },
+            {
+              "description": "Label color.",
+              "name": "--lm-radio-fg"
+            },
+            {
+              "description": "Unchecked background.",
+              "name": "--lm-radio-bg"
+            },
+            {
+              "description": "Unchecked border color.",
+              "name": "--lm-radio-border"
+            },
+            {
+              "description": "Selected border and dot color.",
+              "name": "--lm-radio-accent"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The field wrapper.",
+              "name": "field"
+            },
+            {
+              "description": "The radio and label row.",
+              "name": "control"
+            },
+            {
+              "description": "The visual radio wrapper.",
+              "name": "indicator"
+            },
+            {
+              "description": "The selected inner dot.",
+              "name": "dot"
+            },
+            {
+              "description": "The native radio overlay.",
+              "name": "input"
+            },
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The help or error message.",
+              "name": "help-text"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Label content. Takes precedence over the `label` property.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "RadioSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value submitted by the group when selected.",
+              "default": "''",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Selected state, managed by the group.",
+              "default": "false",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the option.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "invalid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the option as invalid, normally set by the group.",
+              "default": "false",
+              "attribute": "invalid",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the option is invalid.",
+              "default": "''",
+              "attribute": "error-message"
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "generatedId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "groupDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "tabIndexValue",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "errorId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleChange",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "RadioSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value submitted by the group when selected.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Selected state, managed by the group.",
+              "default": "false",
+              "fieldName": "checked"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the option.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the option as invalid, normally set by the group.",
+              "default": "false",
+              "fieldName": "invalid"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "error-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the option is invalid.",
+              "default": "''",
+              "fieldName": "errorMessage"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "fieldName": "ariaLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-radio",
+          "customElement": true,
+          "summary": "Radio input with a label."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmRadio",
+          "declaration": {
+            "name": "LmRadio",
+            "module": "packages/components/src/radio/radio.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/radio/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmRadio",
+          "declaration": {
+            "name": "LmRadio",
+            "module": "./radio.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RadioSize",
+          "declaration": {
+            "name": "RadioSize",
+            "module": "./radio.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/drawer/index.ts",
       "declarations": [],
       "exports": [
@@ -10238,6 +10445,10 @@
           "description": "A rich option for `lm-select` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout.",
           "name": "LmOption",
           "cssProperties": [
+            {
+              "description": "Minimum row height (2.25rem by default).",
+              "name": "--lm-option-min-block"
+            },
             {
               "description": "Space between media and content.",
               "name": "--lm-option-gap"
@@ -12599,6 +12810,15 @@
             },
             {
               "kind": "field",
+              "name": "surfaceElement",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "description": "Floating surface, used for pointer geometry and safe-loop detection.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "nested",
               "type": {
                 "text": "boolean"
@@ -12626,7 +12846,10 @@
               "parameters": [
                 {
                   "name": "anchor",
-                  "default": "this.anchor"
+                  "default": "this.anchor",
+                  "type": {
+                    "text": "FloatingAnchor | null"
+                  }
                 }
               ]
             },
@@ -12863,7 +13086,7 @@
               "name": "safeTriangle",
               "privacy": "private",
               "readonly": true,
-              "default": "new SafeTriangleController({ submenu: () => this.submenuElement, onClose: () => this.closeSubmenu(), delay: 50, })"
+              "default": "new SafeTriangleController({ submenu: () => this.submenuElement?.surfaceElement ?? null, isActive: () => this.submenuElement?.open === true, onClose: () => this.closeSubmenu(), delay: 50, })"
             },
             {
               "kind": "field",
@@ -12882,6 +13105,15 @@
               },
               "privacy": "private",
               "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "lastPointer",
+              "type": {
+                "text": "SafeTrianglePoint | null"
+              },
+              "privacy": "private",
+              "default": "null"
             },
             {
               "kind": "field",
@@ -12940,6 +13172,12 @@
             {
               "kind": "field",
               "name": "handlePointerEnter",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerMove",
               "privacy": "private",
               "readonly": true
             },

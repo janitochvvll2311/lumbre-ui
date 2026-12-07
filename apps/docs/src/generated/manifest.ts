@@ -2223,6 +2223,12 @@ export const components: ComponentDoc[] = [
         "type": "boolean",
         "default": "",
         "description": "Whether this menu is rendered as another item's submenu."
+      },
+      {
+        "name": "surfaceElement",
+        "type": "HTMLElement | null",
+        "default": "",
+        "description": "Floating surface, used for pointer geometry and safe-loop detection."
       }
     ],
     "events": [
@@ -2515,6 +2521,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Primary text color."
+      },
+      {
+        "name": "--lm-option-min-block",
+        "type": "",
+        "default": "",
+        "description": "Minimum row height (2.25rem by default)."
       }
     ]
   },
@@ -3229,6 +3241,95 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-scrollbar",
+    "name": "LmScrollbar",
+    "summary": "Themeable native scroll container.",
+    "description": "A themed scroll container for overflowing content.\n\nIt uses native scrolling and styles the native scrollbar where the platform\nallows it: `scrollbar-width`/`scrollbar-color` in Firefox and the\n`::-webkit-scrollbar` pseudo-elements in Chromium and WebKit. The viewport is\nfocusable so keyboard users can scroll the content.",
+    "attributes": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the scrollable region."
+      }
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the scrollable region."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Scrollable content."
+      }
+    ],
+    "parts": [
+      {
+        "name": "viewport",
+        "type": "",
+        "default": "",
+        "description": "The scrolling element."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-scrollbar-gutter",
+        "type": "",
+        "default": "",
+        "description": "`scrollbar-gutter` (`auto`, `stable`, `both-edges`)."
+      },
+      {
+        "name": "--lm-scrollbar-overscroll",
+        "type": "",
+        "default": "",
+        "description": "Overscroll behavior."
+      },
+      {
+        "name": "--lm-scrollbar-radius",
+        "type": "",
+        "default": "",
+        "description": "Scrollbar radius."
+      },
+      {
+        "name": "--lm-scrollbar-size",
+        "type": "",
+        "default": "",
+        "description": "Scrollbar thickness in Chromium and WebKit."
+      },
+      {
+        "name": "--lm-scrollbar-thumb",
+        "type": "",
+        "default": "",
+        "description": "Thumb color."
+      },
+      {
+        "name": "--lm-scrollbar-thumb-hover",
+        "type": "",
+        "default": "",
+        "description": "Thumb color on hover."
+      },
+      {
+        "name": "--lm-scrollbar-track",
+        "type": "",
+        "default": "",
+        "description": "Track color."
+      },
+      {
+        "name": "--lm-scrollbar-width",
+        "type": "",
+        "default": "",
+        "description": "`scrollbar-width` for Firefox (`auto`, `thin`, `none`)."
+      }
+    ]
+  },
+  {
     "tagName": "lm-select",
     "name": "LmSelect",
     "summary": "Form-associated select with a slotted option list.",
@@ -3613,6 +3714,12 @@ export const components: ComponentDoc[] = [
         "description": "Visible label."
       },
       {
+        "name": "levels",
+        "type": "number",
+        "default": "0",
+        "description": "Number of equal intervals between `min` and `max`. `0` disables it."
+      },
+      {
         "name": "max",
         "type": "string",
         "default": "'100'",
@@ -3652,7 +3759,19 @@ export const components: ComponentDoc[] = [
         "name": "step",
         "type": "string",
         "default": "'1'",
-        "description": "Step increment."
+        "description": "Step increment, or `any`. Ignored when `levels` is set."
+      },
+      {
+        "name": "sticky-points",
+        "type": "StickyPointInput[]",
+        "default": "[]",
+        "description": "Sticky values, as numbers or `{ value, threshold }` objects."
+      },
+      {
+        "name": "sticky-threshold",
+        "type": "number",
+        "default": "0",
+        "description": "Default sticky capture distance, in value units."
       },
       {
         "name": "value",
@@ -3711,6 +3830,12 @@ export const components: ComponentDoc[] = [
         "description": "Visible label."
       },
       {
+        "name": "levels",
+        "type": "number",
+        "default": "0",
+        "description": "Number of equal intervals between `min` and `max`. `0` disables it."
+      },
+      {
         "name": "max",
         "type": "string",
         "default": "'100'",
@@ -3750,7 +3875,19 @@ export const components: ComponentDoc[] = [
         "name": "step",
         "type": "string",
         "default": "'1'",
-        "description": "Step increment."
+        "description": "Step increment, or `any`. Ignored when `levels` is set."
+      },
+      {
+        "name": "stickyPoints",
+        "type": "StickyPointInput[]",
+        "default": "[]",
+        "description": "Sticky values, as numbers or `{ value, threshold }` objects."
+      },
+      {
+        "name": "stickyThreshold",
+        "type": "number",
+        "default": "0",
+        "description": "Default sticky capture distance, in value units."
       },
       {
         "name": "validationMessage",

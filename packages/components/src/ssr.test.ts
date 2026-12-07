@@ -28,6 +28,7 @@ import './page-grid/page-grid.js';
 import './pagination/pagination.js';
 import './radio/radio.js';
 import './radio-group/radio-group.js';
+import './scrollbar/scrollbar.js';
 import './select/select.js';
 import './slider/slider.js';
 import './spinner/spinner.js';
@@ -99,6 +100,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
       ><lm-radio value="a">A</lm-radio><lm-radio value="b">B</lm-radio></lm-radio-group
     >`,
   ],
+  ['lm-scrollbar', html`<lm-scrollbar label="Log"><p>Entry</p></lm-scrollbar>`],
   [
     'lm-select',
     html`<lm-select label="Plan" name="plan"

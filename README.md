@@ -2,7 +2,7 @@
 
 Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 
-**Estado:** Fase 1 completada y feature «Superficies flotantes» completada. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta que el repositorio sea público. Siguiente: Fase 2 — Overlays.
+**Estado:** Fases 1, 2 y 3 completadas. Router con SSR y rutas anidadas; sticky points y snapping reutilizable en core. Siguiente: validar la Fase 4 con apps piloto o avanzar la Fase 5. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta que el repositorio sea público.
 
 - Paquetes previstos: `@lumbre-ui/*`
 - Etiquetas: `<lm-*>`
@@ -32,7 +32,7 @@ The playground is served at `http://0.0.0.0:5179` and through the HTTPS proxy at
 - `@lumbre-ui/tokens` — tokens DTCG, `tokens.css`, `base.css`, `tokens.js` y `tokens.d.ts`.
 - `@lumbre-ui/core` — `LumbreElement`, `defineElement`, `emit` y `ViewportController`.
 - `@lumbre-ui/router` — `RouterController` sobre `URLPattern`, con polyfill condicional y navegación SPA.
-- `@lumbre-ui/components` — componentes publicados; hoy incluye `lm-accordion`, `lm-badge`, `lm-breadcrumb`, `lm-button`, `lm-card`, `lm-checkbox`, `lm-cluster`, `lm-dialog`, `lm-divider`, `lm-drawer`, `lm-dropdown`, `lm-grid`, `lm-icon`, `lm-input`, `lm-menu`, `lm-option`, `lm-page-grid`, `lm-pagination`, `lm-radio`, `lm-radio-group`, `lm-select`, `lm-slider`, `lm-spinner`, `lm-stack`, `lm-switch`, `lm-tabs`, `lm-textarea`, `lm-toast` y `lm-tooltip`.
+- `@lumbre-ui/components` — componentes publicados; hoy incluye `lm-accordion`, `lm-badge`, `lm-breadcrumb`, `lm-button`, `lm-card`, `lm-checkbox`, `lm-cluster`, `lm-dialog`, `lm-divider`, `lm-drawer`, `lm-dropdown`, `lm-grid`, `lm-icon`, `lm-input`, `lm-menu`, `lm-option`, `lm-page-grid`, `lm-pagination`, `lm-radio`, `lm-radio-group`, `lm-scrollbar`, `lm-select`, `lm-slider`, `lm-spinner`, `lm-stack`, `lm-switch`, `lm-tabs`, `lm-textarea`, `lm-toast` y `lm-tooltip`.
 
 ## Licencia
 

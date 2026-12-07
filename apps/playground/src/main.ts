@@ -21,6 +21,7 @@ import '@lumbre-ui/components/option';
 import '@lumbre-ui/components/page-grid';
 import '@lumbre-ui/components/pagination';
 import '@lumbre-ui/components/radio-group';
+import '@lumbre-ui/components/scrollbar';
 import '@lumbre-ui/components/select';
 import '@lumbre-ui/components/slider';
 import '@lumbre-ui/components/spinner';
@@ -255,6 +256,24 @@ app.innerHTML = `
           </lm-option>
         </lm-select>
       </div>
+    </section>
+
+    <section class="section">
+      <h2>Scrollbar</h2>
+      <lm-scrollbar label="Scrollable activity" class="scroll-demo" style="max-block-size: 10rem">
+        <p>Entry 1 · Build finished</p>
+        <p>Entry 2 · Deployment queued</p>
+        <p>Entry 3 · Tests passed</p>
+        <p>Entry 4 · Review requested</p>
+        <p>Entry 5 · Merge prepared</p>
+        <p>Entry 6 · Cache warmed</p>
+        <p>Entry 7 · Release published</p>
+        <p>Entry 8 · Health check ok</p>
+        <p>Entry 9 · Backup completed</p>
+        <p>Entry 10 · Snapshot stored</p>
+        <p>Entry 11 · Logs rotated</p>
+        <p>Entry 12 · Session closed</p>
+      </lm-scrollbar>
     </section>
 
     <section class="section">

@@ -18,6 +18,7 @@ export * from './page-grid/index.js';
 export * from './pagination/index.js';
 export * from './radio/index.js';
 export * from './radio-group/index.js';
+export * from './scrollbar/index.js';
 export * from './select/index.js';
 export * from './slider/index.js';
 export * from './spinner/index.js';
