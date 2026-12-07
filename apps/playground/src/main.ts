@@ -1,4 +1,4 @@
-import { resolveViewport, type ViewportMode } from '@lumbre-ui/core';
+import { ReorderController, resolveViewport, type ViewportMode } from '@lumbre-ui/core';
 import type { LmMenu, LmTab, LmTabPanel, LmTabs, LmToast } from '@lumbre-ui/components';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
@@ -475,6 +475,31 @@ app.innerHTML = `
     </section>
 
     <section class="section">
+      <h2>Reorderable list</h2>
+      <p class="muted">
+        Drag the handle to reorder. Focus an item and use Alt+Up/Alt+Down for keyboard reordering.
+      </p>
+      <ul id="reorder-list" class="reorder-list">
+        <li class="reorder-item" tabindex="0">
+          <span class="reorder-handle" aria-hidden="true">⠿</span><span>Inbox</span>
+        </li>
+        <li class="reorder-item" tabindex="0">
+          <span class="reorder-handle" aria-hidden="true">⠿</span><span>Today</span>
+        </li>
+        <li class="reorder-item" tabindex="0">
+          <span class="reorder-handle" aria-hidden="true">⠿</span><span>Upcoming</span>
+        </li>
+        <li class="reorder-item" tabindex="0">
+          <span class="reorder-handle" aria-hidden="true">⠿</span><span>Projects</span>
+        </li>
+        <li class="reorder-item" tabindex="0">
+          <span class="reorder-handle" aria-hidden="true">⠿</span><span>Archive</span>
+        </li>
+      </ul>
+      <p class="muted">Order: <span id="reorder-status"></span></p>
+    </section>
+
+    <section class="section">
       <h2>Badge</h2>
       <div class="row">
         <lm-badge>Neutral</lm-badge>
@@ -829,6 +854,46 @@ function moveSelectedTab(direction: -1 | 1): void {
 
 document.querySelector('#move-tab-left')?.addEventListener('click', () => moveSelectedTab(-1));
 document.querySelector('#move-tab-right')?.addEventListener('click', () => moveSelectedTab(1));
+
+const reorderList = document.querySelector<HTMLElement>('#reorder-list');
+const reorderStatus = document.querySelector<HTMLElement>('#reorder-status');
+
+if (reorderList) {
+  const listItems = (): HTMLElement[] => [
+    ...reorderList.querySelectorAll<HTMLElement>('.reorder-item'),
+  ];
+  const updateStatus = (): void => {
+    if (!reorderStatus) return;
+    reorderStatus.textContent = listItems()
+      .map((item) => item.textContent?.replace('⠿', '').trim())
+      .join(', ');
+  };
+
+  const reorderController = new ReorderController(reorderList, {
+    items: listItems,
+    handle: (item) => item.querySelector('.reorder-handle'),
+    axis: 'y',
+    onReorder: updateStatus,
+  });
+
+  reorderList.addEventListener('keydown', (event) => {
+    if (!event.altKey || (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')) return;
+    const item = (event.target as Element | null)?.closest<HTMLElement>('.reorder-item');
+    if (!item) return;
+
+    const items = listItems();
+    const index = items.indexOf(item);
+    const target = items[index + (event.key === 'ArrowDown' ? 1 : -1)];
+    if (!target) return;
+
+    event.preventDefault();
+    reorderController.move(item, target, event.key === 'ArrowDown');
+    item.focus();
+    updateStatus();
+  });
+
+  updateStatus();
+}
 
 function wireOpen(buttonId: string, targetId: string): void {
   const button = document.querySelector(buttonId);

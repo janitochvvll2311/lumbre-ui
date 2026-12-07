@@ -455,6 +455,7 @@ const reorder = new ReorderController(list, {
 - `items()` returns the current DOM order. Drags only start from `handle()` when
   it is provided; return `null` to disable dragging for an item.
 - `canDrag()` excludes disabled items; `enabled()` suspends the controller.
+- `axis` is `'x'` for tabs and horizontal lists, `'y'` for vertical lists.
 - `companions()` moves related elements with the item, such as a tab panel.
 - Pointer moves past `threshold` start the drag; the host gets
   `data-reordering`, and `onDragStart`/`onDragEnd` wrap the gesture.
