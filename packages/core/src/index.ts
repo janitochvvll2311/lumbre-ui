@@ -56,6 +56,14 @@ export {
   type SafeTriangleRect,
 } from './safe-triangle.js';
 export {
+  normalizeStickyPoints,
+  resolveStickyPoint,
+  type StickyPoint,
+  type StickyPointInput,
+  type StickyPointOptions,
+  type StickyPointResolution,
+} from './sticky-points.js';
+export {
   DESKTOP_MIN,
   TABLET_MIN,
   ViewportController,

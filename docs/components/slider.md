@@ -33,7 +33,25 @@ import '@lumbre-ui/components/slider';
 <lm-slider label="Progress" name="progress" disabled></lm-slider>
 
 <lm-slider label="Volume" name="volume" invalid error-message="Value out of range."></lm-slider>
+
+<lm-slider label="Volume" name="volume" min="0" max="100" levels="10"></lm-slider>
+
+<lm-slider
+  label="Zoom"
+  name="zoom"
+  min="0"
+  max="100"
+  step="10"
+  sticky-points="0:3, 50:8, 100:3"
+  sticky-threshold="2"
+></lm-slider>
 ```
+
+`levels` defines equal fixed increments and takes precedence over `step`: with `min="0"`, `max="100"` and `levels="10"` the slider moves in steps of 10.
+
+`sticky-points` accepts a comma- or space-separated list. Each entry is `value` or `value:threshold`; thresholds are absolute distances in value units, and each point can use a different interval. `sticky-threshold` sets the default for entries without one. The closest point inside its threshold wins; ties go to the lower value. Sticky values may sit off the step grid. Snapping applies to pointer input, keyboard adjustments and programmatic value changes.
+
+````
 
 ## API
 
@@ -46,7 +64,10 @@ import '@lumbre-ui/components/slider';
 | `value`         | `value`        | `string`         | `"50"`  | Current value                                 |
 | `min`           | `min`          | `string`         | `"0"`   | Minimum value                                 |
 | `max`           | `max`          | `string`         | `"100"` | Maximum value                                 |
-| `step`          | `step`         | `string`         | `"1"`   | Step increment                                |
+| `step`          | `step`         | `string`         | `"1"`   | Step increment, or `any`                      |
+| `levels`        | `levels`       | `number`         | `0`     | Equal intervals between min/max; 0 disables    |
+| `sticky-points` | `stickyPoints` | `(number \| StickyPoint)[]` | `[]` | Sticky values with optional per-point thresholds |
+| `sticky-threshold` | `stickyThreshold` | `number` | `0` | Default sticky capture distance in value units |
 | `label`         | `label`        | `string`         | `""`    | Visible label                                 |
 | `help-text`     | `helpText`     | `string`         | `""`    | Help text below the slider                    |
 | `error-message` | `errorMessage` | `string`         | `""`    | Message used when invalid                     |
@@ -109,13 +130,45 @@ import '@lumbre-ui/components/slider';
 | `--lm-slider-track`  | Empty track color            |
 | `--lm-slider-thumb`  | Thumb border color           |
 
+## Sticky points
+
+From JavaScript, pass objects to set per-point thresholds:
+
+```ts
+slider.stickyPoints = [
+  { value: 0, threshold: 3 },
+  { value: 45, threshold: 6 },
+  { value: 100, threshold: 3 },
+];
+slider.stickyThreshold = 2;
+````
+
+The same resolution is available in `@lumbre-ui/core` for panels, drag handles and any position-based surface:
+
+```ts
+import { resolveStickyPoint } from '@lumbre-ui/core';
+
+const { value, point, snapped } = resolveStickyPoint(position, {
+  points: [
+    { value: 240, threshold: 8 },
+    { value: 360, threshold: 12 },
+  ],
+  min: 0,
+  max: 600,
+  step: 1,
+});
+```
+
+When sticky points are configured, the native input uses `step="any"` so off-grid sticky values stay reachable; the slider handles Arrow keys, Page Up/Down, Home and End itself, preserving the effective step and RTL.
+
 ## Forms
 
 `<lm-slider>` is form-associated. It submits `name=value`, implements `formResetCallback`, `formStateRestoreCallback` and `formDisabledCallback`, and supports custom validity through `setCustomValidity()`.
 
 ## Keyboard and accessibility
 
-- Arrow keys adjust by `step`; Page Up/Page Down and Home/End use the native range behavior.
+- Arrow keys adjust by `step` or the step derived from `levels`; Page Up/Down move ten steps and Home/End jump to the bounds.
+- With sticky points, keyboard adjustments also snap through the same thresholds, including off-grid points.
 - The native range exposes its value to assistive technology; the visible number is decorative.
 - The label is associated with the input and help/error text uses `aria-describedby`.
 - `prefers-reduced-motion`, `forced-colors` and RTL are supported.
