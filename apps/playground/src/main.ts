@@ -2,6 +2,7 @@ import { resolveViewport, type ViewportMode } from '@lumbre-ui/core';
 import type { LmToast } from '@lumbre-ui/components';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
+import '@lumbre-ui/components/accordion';
 import '@lumbre-ui/components/badge';
 import '@lumbre-ui/components/breadcrumb';
 import '@lumbre-ui/components/button';
@@ -326,6 +327,21 @@ app.innerHTML = `
         <lm-pagination id="pagination-demo" total="12" page="6"></lm-pagination>
         <span id="pagination-value" class="muted">Page 6 of 12</span>
       </lm-stack>
+    </section>
+
+    <section class="section">
+      <h2>Accordion</h2>
+      <lm-accordion>
+        <lm-accordion-item label="Shipping" open>
+          <p>Orders ship in 2–3 business days.</p>
+        </lm-accordion-item>
+        <lm-accordion-item label="Returns">
+          <p>Return within 30 days.</p>
+        </lm-accordion-item>
+        <lm-accordion-item label="Support" disabled>
+          <p>Unavailable in this demo.</p>
+        </lm-accordion-item>
+      </lm-accordion>
     </section>
 
     <section class="section">

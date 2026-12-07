@@ -18,6 +18,12 @@
     "ignore": ["lit", "lit/*", "@lit/localize"]
   },
   {
+    "name": "lm-accordion",
+    "path": "packages/components/dist/accordion/index.js",
+    "limit": "2.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-badge",
     "path": "packages/components/dist/badge/index.js",
     "limit": "1.5 kB",
