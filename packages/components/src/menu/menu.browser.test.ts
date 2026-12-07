@@ -111,6 +111,80 @@ describe('lm-menu in the browser', () => {
     expect(rect?.right).toBeLessThanOrEqual(window.innerWidth + 1);
   });
 
+  it('anchors the top-level menu to its trigger like a dropdown', async () => {
+    await page.viewport(900, 700);
+    const { menu, trigger } = createMenu();
+    await menu.updateComplete;
+
+    trigger.click();
+    await menu.updateComplete;
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+
+    const surface = menu.surfaceElement;
+    const menuRect = surface?.getBoundingClientRect();
+    const triggerRect = trigger.getBoundingClientRect();
+    expect(menuRect?.top).toBeGreaterThanOrEqual(triggerRect.bottom + 3);
+    expect(menuRect?.left).toBeGreaterThanOrEqual(triggerRect.left);
+    expect((menuRect?.left ?? 0) - triggerRect.left).toBeLessThanOrEqual(8);
+  });
+
+  it('positions a context menu at a point anchor', async () => {
+    await page.viewport(900, 700);
+    const menu = document.createElement('lm-menu') as LmMenu;
+    menu.innerHTML = '<lm-menu-item>Duplicate</lm-menu-item><lm-menu-item>Delete</lm-menu-item>';
+    document.body.append(menu);
+    await menu.updateComplete;
+
+    menu.show({ x: 120, y: 80 });
+    await menu.updateComplete;
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+
+    const rect = menu.surfaceElement?.getBoundingClientRect();
+    expect(menu.open).toBe(true);
+    expect(Math.abs((rect?.left ?? 0) - 120)).toBeLessThanOrEqual(1);
+    expect(Math.abs((rect?.top ?? 0) - 84)).toBeLessThanOrEqual(1);
+  });
+
+  it('opens the submenu on every hover cycle', async () => {
+    const { menu, trigger, items, submenu } = createMenu();
+    await menu.updateComplete;
+    trigger.click();
+    await menu.updateComplete;
+
+    for (let cycle = 0; cycle < 3; cycle += 1) {
+      items[1]!.dispatchEvent(new PointerEvent('pointerenter', { bubbles: true }));
+      await submenu.updateComplete;
+      await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+      expect(submenu.open).toBe(true);
+
+      items[0]!.dispatchEvent(new PointerEvent('pointerenter', { bubbles: true }));
+      await submenu.updateComplete;
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      expect(submenu.open).toBe(false);
+    }
+  });
+
+  it('keeps the submenu working after closing and reopening the menu', async () => {
+    const { menu, trigger, items, submenu } = createMenu();
+    await menu.updateComplete;
+
+    for (let cycle = 0; cycle < 2; cycle += 1) {
+      trigger.click();
+      await menu.updateComplete;
+      expect(menu.open).toBe(true);
+
+      items[1]!.dispatchEvent(new PointerEvent('pointerenter', { bubbles: true }));
+      await submenu.updateComplete;
+      await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+      expect(submenu.open).toBe(true);
+
+      trigger.click();
+      await menu.updateComplete;
+      expect(menu.open).toBe(false);
+      expect(submenu.open).toBe(false);
+    }
+  });
+
   it('keeps the submenu open during the grace period and closes when it expires', async () => {
     const { menu, trigger, items, submenu } = createMenu();
     await menu.updateComplete;
@@ -190,6 +264,33 @@ describe('lm-menu in the browser', () => {
       }),
     );
 
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    expect(submenu.open).toBe(true);
+
+    // A second traversal must work the same way.
+    items[1]!.dispatchEvent(new PointerEvent('pointerenter', { bubbles: true }));
+    await submenu.updateComplete;
+    items[1]!.dispatchEvent(
+      new PointerEvent('pointerleave', {
+        bubbles: true,
+        clientX: origin.x,
+        clientY: origin.y,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: inside.x,
+        clientY: inside.y,
+      }),
+    );
+    items[0]!.dispatchEvent(
+      new PointerEvent('pointerenter', {
+        bubbles: true,
+        clientX: inside.x,
+        clientY: inside.y,
+      }),
+    );
     await new Promise((resolve) => setTimeout(resolve, 80));
     expect(submenu.open).toBe(true);
 

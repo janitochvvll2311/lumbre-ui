@@ -28,6 +28,13 @@ import '@lumbre-ui/components/menu';
 </lm-menu>
 ```
 
+## Positioning
+
+- A top-level menu with a `trigger` anchors to it like a dropdown (`bottom-start` by default).
+- A nested menu anchors to its parent `lm-menu-item` (`right-start` by default).
+- Without a trigger, open a context menu at a point: `menu.show({ x: event.clientX, y: event.clientY })`.
+- `placement` changes the preferred side; the floating controller flips it when the surface does not fit.
+
 ## API
 
 ### Attributes and properties
@@ -47,12 +54,12 @@ Nested menus force `presentation="popover"` and are anchored to their parent ite
 
 ### Methods
 
-| Element   | Method     | Description                        |
-| --------- | ---------- | ---------------------------------- |
-| `lm-menu` | `show()`   | Opens the menu                     |
-| `lm-menu` | `hide()`   | Closes the menu                    |
-| `lm-menu` | `toggle()` | Toggles the menu                   |
-| `lm-menu` | `focus()`  | Focuses the active item or trigger |
+| Element   | Method     | Description                                                 |
+| --------- | ---------- | ----------------------------------------------------------- |
+| `lm-menu` | `show()`   | Opens at the trigger, parent item or the given anchor/point |
+| `lm-menu` | `hide()`   | Closes the menu                                             |
+| `lm-menu` | `toggle()` | Toggles the menu                                            |
+| `lm-menu` | `focus()`  | Focuses the active item or trigger                          |
 
 ### Slots
 

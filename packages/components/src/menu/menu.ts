@@ -4,6 +4,7 @@ import {
   floatingStyles,
   LumbreOverlayElement,
   renderFloatingSurface,
+  type FloatingAnchor,
 } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { menuStyles } from './menu.styles.js';
@@ -109,10 +110,10 @@ export class LmMenu extends LumbreOverlayElement {
     super.disconnectedCallback();
   }
 
-  override show(anchor = this.anchor): void {
+  override show(anchor: FloatingAnchor | null = this.anchor): void {
     if (this.disabled) return;
     const parent = this.closest<HTMLElement>('lm-menu-item');
-    const target = anchor ?? (this.nested ? parent : null);
+    const target = this.nested ? (anchor ?? parent) : (this.triggerElement ?? anchor);
     super.show(target);
   }
 
