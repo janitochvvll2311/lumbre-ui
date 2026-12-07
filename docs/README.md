@@ -22,6 +22,7 @@ Normative contracts live here. They are written in English because they are part
 ## Components
 
 - [Badge](./components/badge.md)
+- [Breadcrumb](./components/breadcrumb.md)
 - [Button](./components/button.md)
 - [Card](./components/card.md)
 - [Checkbox](./components/checkbox.md)
@@ -35,6 +36,7 @@ Normative contracts live here. They are written in English because they are part
 - [Input](./components/input.md)
 - [Option](./components/option.md)
 - [Page grid](./components/page-grid.md)
+- [Pagination](./components/pagination.md)
 - [Radio group](./components/radio-group.md)
 - [Select](./components/select.md)
 - [Slider](./components/slider.md)

@@ -3,6 +3,7 @@ import type { LmToast } from '@lumbre-ui/components';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/badge';
+import '@lumbre-ui/components/breadcrumb';
 import '@lumbre-ui/components/button';
 import '@lumbre-ui/components/card';
 import '@lumbre-ui/components/checkbox';
@@ -16,6 +17,7 @@ import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
 import '@lumbre-ui/components/option';
 import '@lumbre-ui/components/page-grid';
+import '@lumbre-ui/components/pagination';
 import '@lumbre-ui/components/radio-group';
 import '@lumbre-ui/components/select';
 import '@lumbre-ui/components/slider';
@@ -310,6 +312,23 @@ app.innerHTML = `
     </section>
 
     <section class="section">
+      <h2>Breadcrumb</h2>
+      <lm-breadcrumb>
+        <lm-breadcrumb-item href="#">Home</lm-breadcrumb-item>
+        <lm-breadcrumb-item href="#">Library</lm-breadcrumb-item>
+        <lm-breadcrumb-item current>Data</lm-breadcrumb-item>
+      </lm-breadcrumb>
+    </section>
+
+    <section class="section">
+      <h2>Pagination</h2>
+      <lm-stack gap="sm">
+        <lm-pagination id="pagination-demo" total="12" page="6"></lm-pagination>
+        <span id="pagination-value" class="muted">Page 6 of 12</span>
+      </lm-stack>
+    </section>
+
+    <section class="section">
       <h2>Badge</h2>
       <div class="row">
         <lm-badge>Neutral</lm-badge>
@@ -537,6 +556,13 @@ const dropdownValue = document.querySelector<HTMLElement>('#dropdown-value');
 dropdown?.addEventListener('lm-change', (event) => {
   const detail = (event as CustomEvent<{ value: string }>).detail;
   if (dropdownValue) dropdownValue.textContent = detail.value;
+});
+
+const pagination = document.querySelector<HTMLElement>('#pagination-demo');
+const paginationValue = document.querySelector<HTMLElement>('#pagination-value');
+pagination?.addEventListener('lm-change', (event) => {
+  const detail = (event as CustomEvent<{ page: number }>).detail;
+  if (paginationValue) paginationValue.textContent = `Page ${detail.page} of 12`;
 });
 
 function wireOpen(buttonId: string, targetId: string): void {
