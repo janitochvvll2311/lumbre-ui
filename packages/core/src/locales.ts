@@ -32,6 +32,7 @@ export const templates: Record<string, LocaleModule> = {
       'pagination.previous': 'Página anterior',
       'pagination.next': 'Página siguiente',
       'tabs.label': 'Pestañas',
+      'menu.label': 'Menú',
     },
   },
 };

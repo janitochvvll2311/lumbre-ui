@@ -79,7 +79,12 @@ export class LmMenuItem extends LumbreElement {
   }
 
   override focus(options?: FocusOptions): void {
-    this.focusableElement?.focus(options);
+    const element = this.focusableElement;
+    if (element) {
+      element.focus(options);
+      return;
+    }
+    void this.updateComplete.then(() => this.focusableElement?.focus(options));
   }
 
   private get focusableElement(): HTMLElement | null {
@@ -124,6 +129,7 @@ export class LmMenuItem extends LumbreElement {
   protected override updated(): void {
     const link = this.focusableElement;
     if (!link) return;
+    link.setAttribute('role', 'menuitem');
     link.tabIndex = this.active && !this.disabled ? 0 : -1;
     if (this.disabled) link.setAttribute('aria-disabled', 'true');
     else link.removeAttribute('aria-disabled');
@@ -179,7 +185,10 @@ export class LmMenuItem extends LumbreElement {
     if (this.submenuElement && !this.href) {
       event.preventDefault();
       this.openSubmenu();
-      this.submenuElement.focus();
+      const submenu = this.submenuElement;
+      void submenu.updateComplete.then(() => {
+        requestAnimationFrame(() => submenu.focus());
+      });
     }
   };
 
@@ -191,18 +200,20 @@ export class LmMenuItem extends LumbreElement {
 
     if (this.href) {
       return html`<a
-        part="link"
-        class="link"
-        href=${this.href}
-        target=${this.target || nothing}
-        @click=${this.handleActivate}
-        >${content}</a
-      >`;
+          part="link"
+          class="link"
+          href=${this.href}
+          target=${this.target || nothing}
+          @click=${this.handleActivate}
+          >${content}</a
+        >
+        <slot name="submenu"></slot>`;
     }
 
     return html`<button part="link" class="link" type="button" @click=${this.handleActivate}>
-      ${content}
-    </button>`;
+        ${content}
+      </button>
+      <slot name="submenu"></slot>`;
   }
 }
 

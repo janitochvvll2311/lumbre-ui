@@ -1,10 +1,11 @@
-import { html, nothing, type PropertyValues } from 'lit';
+import { html, type PropertyValues } from 'lit';
 import {
   defineElement,
   floatingStyles,
   LumbreOverlayElement,
   renderFloatingSurface,
 } from '@lumbre-ui/core';
+import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { menuStyles } from './menu.styles.js';
 import type { LmMenuItem } from './menu-item.js';
 
@@ -63,6 +64,7 @@ export class LmMenu extends LumbreOverlayElement {
 
     this.disabled = false;
     this.ariaLabel = '';
+    enableLocaleUpdates(this);
   }
 
   /** Direct menu items, in DOM order. */
@@ -110,7 +112,7 @@ export class LmMenu extends LumbreOverlayElement {
   }
 
   override focus(options?: FocusOptions): void {
-    if (this.open) {
+    if (this.open || this.nested) {
       this.items.find((item) => !item.disabled)?.focus(options);
       return;
     }
@@ -130,27 +132,16 @@ export class LmMenu extends LumbreOverlayElement {
   }
 
   protected override render() {
+    const label = this.ariaLabel || msg('Menu', { id: 'menu.label' });
     const menu = html`
-      <div
-        part="menu"
-        class="menu"
-        role="menu"
-        tabindex="-1"
-        aria-label=${this.ariaLabel || nothing}
-      >
+      <div part="menu" class="menu" role="menu" tabindex="-1" aria-label=${label}>
         <slot @slotchange=${this.syncItems}></slot>
       </div>
     `;
 
     const content =
       this.resolvedPresentation === 'sheet'
-        ? html`<div
-            part="sheet"
-            class="sheet"
-            role="dialog"
-            aria-modal="true"
-            aria-label=${this.ariaLabel || nothing}
-          >
+        ? html`<div part="sheet" class="sheet" role="dialog" aria-modal="true" aria-label=${label}>
             ${menu}
           </div>`
         : menu;
@@ -239,7 +230,12 @@ export class LmMenu extends LumbreOverlayElement {
       event.preventDefault();
       for (const other of this.items) if (other !== item) other.closeSubmenu();
       item.openSubmenu();
-      item.submenuElement?.focus();
+      const submenu = item.submenuElement;
+      if (submenu) {
+        void submenu.updateComplete.then(() => {
+          requestAnimationFrame(() => submenu.focus());
+        });
+      }
       return;
     }
 
