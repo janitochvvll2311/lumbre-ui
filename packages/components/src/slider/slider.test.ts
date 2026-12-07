@@ -190,6 +190,30 @@ describe('lm-slider', () => {
     expect(element.value).toBe('45');
   });
 
+  it('keeps continuous values between sticky points', async () => {
+    const element = createSlider('37');
+    element.min = '0';
+    element.max = '100';
+    element.step = 'any';
+    element.setAttribute('sticky-points', '0:2, 50:4, 100:2');
+    await element.updateComplete;
+
+    expect(element.value).toBe('37');
+
+    const input = element.shadowRoot?.querySelector('input') as HTMLInputElement;
+    input.value = '44.5';
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    await element.updateComplete;
+
+    expect(element.value).toBe('44.5');
+
+    input.value = '48';
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    await element.updateComplete;
+
+    expect(element.value).toBe('50');
+  });
+
   it('uses per-point thresholds and the default sticky threshold', async () => {
     const element = createSlider('17');
     element.min = '0';

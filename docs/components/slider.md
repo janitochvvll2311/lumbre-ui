@@ -45,11 +45,23 @@ import '@lumbre-ui/components/slider';
   sticky-points="0:3, 50:8, 100:3"
   sticky-threshold="2"
 ></lm-slider>
+
+<lm-slider
+  label="Zoom"
+  name="zoom-continuous"
+  min="0"
+  max="100"
+  step="any"
+  sticky-points="0:2, 50:4, 100:2"
+  help-text="Continuous movement with predefined control points."
+></lm-slider>
 ```
 
 `levels` defines equal fixed increments and takes precedence over `step`: with `min="0"`, `max="100"` and `levels="10"` the slider moves in steps of 10.
 
 `sticky-points` accepts a comma- or space-separated list. Each entry is `value` or `value:threshold`; thresholds are absolute distances in value units, and each point can use a different interval. `sticky-threshold` sets the default for entries without one. The closest point inside its threshold wins; ties go to the lower value. Sticky values may sit off the step grid. Snapping applies to pointer input, keyboard adjustments and programmatic value changes.
+
+Sticky points do not force a grid. With `step="any"`, the slider stays continuous and only snaps while the value is inside a point's threshold.
 
 ````
 
