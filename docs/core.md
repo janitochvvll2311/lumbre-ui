@@ -458,7 +458,9 @@ const reorder = new ReorderController(list, {
 - `companions()` moves related elements with the item, such as a tab panel.
 - Pointer moves past `threshold` start the drag; the host gets
   `data-reordering`, and `onDragStart`/`onDragEnd` wrap the gesture.
-- Siblings animate with FLIP, respecting `prefers-reduced-motion`.
+- `targetAtPoint` and `rectOf` can use stable layout rectangles while items are
+  animating; `animateDragged` includes the dragged item in the FLIP animation.
+- Items animate with FLIP, respecting `prefers-reduced-motion`.
 - `move(item, target, after)` is public for keyboard reordering.
 - `destroy()` removes the pointer listener. Item selection and keyboard policy
   stay in the consumer.

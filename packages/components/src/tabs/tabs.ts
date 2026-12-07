@@ -61,6 +61,9 @@ export class LmTabs extends LumbreElement {
       const panel = this.panels.find((candidate) => candidate.name === tab.name);
       return panel ? [panel] : [];
     },
+    targetAtPoint: (x, y) => this.tabAtPoint(x, y),
+    rectOf: (tab) => this.layoutRect(tab),
+    animateDragged: true,
     onReorder: ({ item, from, to }) => this.emit('lm-reorder', { name: item.name, from, to }),
   });
 
@@ -161,6 +164,34 @@ export class LmTabs extends LumbreElement {
     for (const panel of panels) {
       if (!tabs.some((tab) => tab.name === panel.name)) panel.selected = false;
     }
+  }
+
+  private layoutRect(tab: LmTab): DOMRect {
+    const parent = tab.offsetParent as HTMLElement | null;
+    const parentRect = parent?.getBoundingClientRect();
+    const left = (parentRect?.left ?? 0) + tab.offsetLeft;
+    const top = (parentRect?.top ?? 0) + tab.offsetTop;
+    return new DOMRect(left, top, tab.offsetWidth, tab.offsetHeight);
+  }
+
+  private tabAtPoint(x: number, y: number): LmTab | null {
+    let nearest: LmTab | null = null;
+    let nearestDistance = Number.POSITIVE_INFINITY;
+
+    for (const tab of this.tabs) {
+      const rect = this.layoutRect(tab);
+      if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) return tab;
+
+      const dx = Math.max(rect.left - x, 0, x - rect.right);
+      const dy = Math.max(rect.top - y, 0, y - rect.bottom);
+      const distance = Math.hypot(dx, dy);
+      if (distance < nearestDistance) {
+        nearest = tab;
+        nearestDistance = distance;
+      }
+    }
+
+    return nearest;
   }
 
   private tabFromEvent(event: Event): LmTab | undefined {

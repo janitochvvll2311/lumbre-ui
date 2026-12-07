@@ -28,6 +28,16 @@ export interface ReorderControllerOptions<T extends HTMLElement = HTMLElement> {
   onDragEnd?: () => void;
   /** Pixels before a pointer drag starts. Defaults to 4. */
   threshold?: number;
+  /**
+   * Resolves the item under a point. Defaults to `document.elementFromPoint`.
+   * Provide a layout-based resolver when items are animated and hit testing
+   * would follow their transforms.
+   */
+  targetAtPoint?: (x: number, y: number) => T | null;
+  /** Layout rectangle used for horizontal before/after decisions. */
+  rectOf?: (item: T) => DOMRectReadOnly;
+  /** Animate the dragged item too. Defaults to `false`. */
+  animateDragged?: boolean;
   /** Flip animation duration in milliseconds. Defaults to 160. */
   duration?: number;
   /** Flip animation easing. */
@@ -182,11 +192,18 @@ export class ReorderController<T extends HTMLElement = HTMLElement> {
     }
 
     event.preventDefault();
-    const target = this.findItem(document.elementFromPoint(event.clientX, event.clientY));
+    const target =
+      this.options.targetAtPoint?.(event.clientX, event.clientY) ??
+      this.findItem(document.elementFromPoint(event.clientX, event.clientY));
     if (!target || target === drag.item || this.options.canDrag?.(target) === false) return;
 
-    const rect = target.getBoundingClientRect();
-    this.move(drag.item, target, event.clientX > rect.left + rect.width / 2, drag.item);
+    const rect = this.options.rectOf?.(target) ?? target.getBoundingClientRect();
+    this.move(
+      drag.item,
+      target,
+      event.clientX > rect.left + rect.width / 2,
+      this.options.animateDragged ? undefined : drag.item,
+    );
   };
 
   private readonly handlePointerUp = (): void => {
