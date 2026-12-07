@@ -22,6 +22,107 @@ export interface ComponentDoc {
 
 export const components: ComponentDoc[] = [
   {
+    "tagName": "lm-badge",
+    "name": "LmBadge",
+    "summary": "Compact status or category label with tones and variants.",
+    "description": "A compact label for status, counts or categories.\n\nThe default slot holds the badge content. Badges are not interactive; use a\nbutton or link when the label needs an action.",
+    "attributes": [
+      {
+        "name": "pill",
+        "type": "boolean",
+        "default": "false",
+        "description": "Uses a fully rounded shape."
+      },
+      {
+        "name": "size",
+        "type": "BadgeSize",
+        "default": "'md'",
+        "description": "Badge size."
+      },
+      {
+        "name": "tone",
+        "type": "BadgeTone",
+        "default": "'neutral'",
+        "description": "Semantic color."
+      },
+      {
+        "name": "variant",
+        "type": "BadgeVariant",
+        "default": "'soft'",
+        "description": "Visual treatment."
+      }
+    ],
+    "properties": [
+      {
+        "name": "pill",
+        "type": "boolean",
+        "default": "false",
+        "description": "Uses a fully rounded shape."
+      },
+      {
+        "name": "size",
+        "type": "BadgeSize",
+        "default": "'md'",
+        "description": "Badge size."
+      },
+      {
+        "name": "tone",
+        "type": "BadgeTone",
+        "default": "'neutral'",
+        "description": "Semantic color."
+      },
+      {
+        "name": "variant",
+        "type": "BadgeVariant",
+        "default": "'soft'",
+        "description": "Visual treatment."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "The badge content."
+      }
+    ],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The badge container."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-badge-bg",
+        "type": "",
+        "default": "",
+        "description": "Background color."
+      },
+      {
+        "name": "--lm-badge-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-badge-color",
+        "type": "",
+        "default": "",
+        "description": "Text color."
+      },
+      {
+        "name": "--lm-badge-radius",
+        "type": "",
+        "default": "",
+        "description": "Corner radius."
+      }
+    ]
+  },
+  {
     "tagName": "lm-button",
     "name": "LmButton",
     "summary": "Action button with variants, tones, sizes and a loading state.",
@@ -222,6 +323,137 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Foreground color."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-card",
+    "name": "LmCard",
+    "summary": "Content surface with optional media, header and footer regions.",
+    "description": "A surface that groups related content.\n\nUse the default slot for the body and the optional `media`, `header` and\n`footer` slots for the other regions. Cards do not add heading semantics:\nchoose the right heading level inside the slotted content.",
+    "attributes": [
+      {
+        "name": "hasFooter",
+        "type": "boolean",
+        "default": "false",
+        "description": ""
+      },
+      {
+        "name": "hasHeader",
+        "type": "boolean",
+        "default": "false",
+        "description": ""
+      },
+      {
+        "name": "hasMedia",
+        "type": "boolean",
+        "default": "false",
+        "description": ""
+      },
+      {
+        "name": "variant",
+        "type": "CardVariant",
+        "default": "'default'",
+        "description": "Visual treatment."
+      }
+    ],
+    "properties": [
+      {
+        "name": "variant",
+        "type": "CardVariant",
+        "default": "'default'",
+        "description": "Visual treatment."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "The card body."
+      },
+      {
+        "name": "footer",
+        "type": "",
+        "default": "",
+        "description": "Actions or metadata below the body."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "Title or summary above the body."
+      },
+      {
+        "name": "media",
+        "type": "",
+        "default": "",
+        "description": "Edge-to-edge media above the body."
+      }
+    ],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The card surface."
+      },
+      {
+        "name": "body",
+        "type": "",
+        "default": "",
+        "description": "The body region."
+      },
+      {
+        "name": "footer",
+        "type": "",
+        "default": "",
+        "description": "The footer region."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "The header region."
+      },
+      {
+        "name": "media",
+        "type": "",
+        "default": "",
+        "description": "The media region."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-card-bg",
+        "type": "",
+        "default": "",
+        "description": "Surface background."
+      },
+      {
+        "name": "--lm-card-border",
+        "type": "",
+        "default": "",
+        "description": "Surface border color."
+      },
+      {
+        "name": "--lm-card-padding",
+        "type": "",
+        "default": "",
+        "description": "Inner padding."
+      },
+      {
+        "name": "--lm-card-radius",
+        "type": "",
+        "default": "",
+        "description": "Corner radius."
+      },
+      {
+        "name": "--lm-card-shadow",
+        "type": "",
+        "default": "",
+        "description": "Surface shadow."
       }
     ]
   },
@@ -676,6 +908,70 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Maximum width for dialog/task layouts."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-divider",
+    "name": "LmDivider",
+    "summary": "Horizontal or vertical separator with an optional decorative mode.",
+    "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
+    "attributes": [
+      {
+        "name": "decorative",
+        "type": "boolean",
+        "default": "false",
+        "description": "Hides the separator from assistive technology."
+      },
+      {
+        "name": "vertical",
+        "type": "boolean",
+        "default": "false",
+        "description": "Renders a vertical divider between inline items."
+      }
+    ],
+    "properties": [
+      {
+        "name": "decorative",
+        "type": "boolean",
+        "default": "false",
+        "description": "Hides the separator from assistive technology."
+      },
+      {
+        "name": "vertical",
+        "type": "boolean",
+        "default": "false",
+        "description": "Renders a vertical divider between inline items."
+      }
+    ],
+    "events": [],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The separator line."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-divider-color",
+        "type": "",
+        "default": "",
+        "description": "Line color."
+      },
+      {
+        "name": "--lm-divider-length",
+        "type": "",
+        "default": "",
+        "description": "Minimum length of a vertical divider."
+      },
+      {
+        "name": "--lm-divider-thickness",
+        "type": "",
+        "default": "",
+        "description": "Line thickness."
       }
     ]
   },
