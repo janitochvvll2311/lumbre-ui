@@ -25,6 +25,7 @@ import '@lumbre-ui/components/slider';
 import '@lumbre-ui/components/spinner';
 import '@lumbre-ui/components/stack';
 import '@lumbre-ui/components/switch';
+import '@lumbre-ui/components/tabs';
 import '@lumbre-ui/components/textarea';
 import '@lumbre-ui/components/toast';
 import '@lumbre-ui/components/tooltip';
@@ -342,6 +343,24 @@ app.innerHTML = `
           <p>Unavailable in this demo.</p>
         </lm-accordion-item>
       </lm-accordion>
+    </section>
+
+    <section class="section">
+      <h2>Tabs</h2>
+      <lm-tabs selected="account">
+        <lm-tab name="account">Account</lm-tab>
+        <lm-tab name="security">Security</lm-tab>
+        <lm-tab name="billing" disabled>Billing</lm-tab>
+        <lm-tab-panel slot="panel" name="account">
+          <p>Signed in as Ada Lovelace.</p>
+        </lm-tab-panel>
+        <lm-tab-panel slot="panel" name="security">
+          <p>Two-factor authentication is enabled.</p>
+        </lm-tab-panel>
+        <lm-tab-panel slot="panel" name="billing">
+          <p>Billing is unavailable.</p>
+        </lm-tab-panel>
+      </lm-tabs>
     </section>
 
     <section class="section">

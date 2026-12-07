@@ -162,6 +162,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-tabs",
+    "path": "packages/components/dist/tabs/index.js",
+    "limit": "3 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-textarea",
     "path": "packages/components/dist/textarea/index.js",
     "limit": "2.5 kB",

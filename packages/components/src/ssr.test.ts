@@ -31,6 +31,9 @@ import './slider/slider.js';
 import './spinner/spinner.js';
 import './stack/stack.js';
 import './switch/switch.js';
+import './tabs/tabs.js';
+import './tabs/tab.js';
+import './tabs/tab-panel.js';
 import './textarea/textarea.js';
 import './toast/toast.js';
 import './tooltip/tooltip.js';
@@ -99,6 +102,13 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-spinner', html`<lm-spinner></lm-spinner>`],
   ['lm-stack', html`<lm-stack><span>A</span></lm-stack>`],
   ['lm-switch', html`<lm-switch>Notify</lm-switch>`],
+  [
+    'lm-tabs',
+    html`<lm-tabs selected="one"
+      ><lm-tab name="one">One</lm-tab><lm-tab-panel slot="panel" name="one">First</lm-tab-panel
+      ><lm-tab name="two">Two</lm-tab></lm-tabs
+    >`,
+  ],
   ['lm-textarea', html`<lm-textarea label="Note" name="note"></lm-textarea>`],
   ['lm-toast', html`<lm-toast label="Notifications"></lm-toast>`],
   ['lm-tooltip', html`<lm-tooltip content="Helpful text"><button>Trigger</button></lm-tooltip>`],
