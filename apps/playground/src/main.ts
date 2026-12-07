@@ -270,6 +270,27 @@ app.innerHTML = `
           value="7"
           help-text="Applies to the current output."
         ></lm-slider>
+        <lm-slider
+          label="Quality"
+          name="quality"
+          min="0"
+          max="100"
+          levels="10"
+          value="40"
+          help-text="Ten fixed increments."
+        ></lm-slider>
+        <lm-slider
+          label="Zoom"
+          name="zoom"
+          min="0"
+          max="100"
+          step="any"
+          value="37"
+          show-value
+          sticky-points="0:2, 50:4, 100:2"
+          sticky-threshold="1"
+          help-text="Continuous movement with sticky control points at 0, 50 and 100."
+        ></lm-slider>
         <lm-slider label="Progress" name="progress" value="60" disabled></lm-slider>
         <lm-slider
           label="Volume"
