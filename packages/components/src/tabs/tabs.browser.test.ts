@@ -227,6 +227,7 @@ describe('lm-tabs in the browser', () => {
       .filter((tab) => tab !== tabItems[0])
       .flatMap((tab) => tab.getAnimations());
     expect(animations.length).toBeGreaterThan(0);
+    expect(tabItems[0]!.getAnimations().length).toBeGreaterThan(0);
 
     document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
     await tabs.updateComplete;
