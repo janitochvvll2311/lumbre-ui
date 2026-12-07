@@ -38,6 +38,7 @@ describe('ReorderController in the browser', () => {
       items: () => [...host.querySelectorAll<HTMLElement>('[data-name]')],
       handle: (item) => item.querySelector('[data-handle]'),
       axis: 'y',
+      animateDragged: true,
       onReorder,
     });
 
@@ -61,6 +62,7 @@ describe('ReorderController in the browser', () => {
         clientY: to.bottom - 2,
       }),
     );
+    expect(items[0]!.getAnimations().length).toBeGreaterThan(0);
     document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
 
     expect(
