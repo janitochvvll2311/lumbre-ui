@@ -52,6 +52,30 @@ Lazy panel:
 
 The template content stays inert until the panel is selected for the first time. Then it is cloned once and kept mounted while the tabs live. This avoids upgrading custom elements, fetching data or running layout for offscreen panels.
 
+## Dynamic tabs
+
+Dynamic tabs use the same component. Add, remove or reorder `lm-tab` and `lm-tab-panel` light DOM children; `lm-tabs` re-syncs through its slots and keeps matching by `name`.
+
+```ts
+const tab = document.createElement('lm-tab');
+tab.name = 'reports';
+tab.textContent = 'Reports';
+
+const panel = document.createElement('lm-tab-panel');
+panel.slot = 'panel';
+panel.name = 'reports';
+panel.textContent = 'Report content';
+
+tabs.append(tab, panel);
+tabs.select('reports');
+```
+
+- Removing the selected tab falls back to the first enabled tab.
+- Reordering tabs preserves the selected name.
+- Keep names unique; the name is the stable relation between tab and panel.
+- For large or async content, combine dynamic panels with `lazy` and a `<template>`.
+- No separate component is needed: the slot-driven sync already supports dynamic collections.
+
 ## API
 
 ### Attributes and properties

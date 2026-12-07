@@ -707,6 +707,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 2. **Política de contribución**: confirmar el DCO y la plantilla de PR antes de `0.1.0`.
 3. **Set de iconos propio**: sustituir Lucide antes de `1.0`.
 4. **Detalles de implementación a validar en Fase 1**: umbrales de sheet (28rem) y task (40rem), búsqueda por defecto en el select, disparador táctil del tooltip, hidratación SSR de la superficie y overlays anidados.
+5. **Ventana flotante**: componente tipo ventana de sistema operativo, con posición y tamaño arbitrarios, redimensionado por bordes/esquinas, arrastre, header opcional con título y botones (o sin header), límites de viewport, teclado, ARIA y foco. Reutilizar `FloatingController` y `SnappingController` para posicionamiento y anclajes.
 
 ## 16. Registro de decisiones
 

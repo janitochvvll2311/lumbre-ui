@@ -125,4 +125,40 @@ describe('lm-tabs in the browser', () => {
     expect(lazyProbeConnections).toBe(1);
     expect(tabs.querySelector('lm-lazy-test-probe')).not.toBeNull();
   });
+
+  it('supports adding, removing and reordering tabs at runtime', async () => {
+    const { tabs, tabItems, panels } = createTabs();
+    await settle(tabs, tabItems, panels);
+
+    const tab = document.createElement('lm-tab') as LmTab;
+    tab.name = 'four';
+    tab.textContent = 'Four';
+    const panel = document.createElement('lm-tab-panel') as LmTabPanel;
+    panel.slot = 'panel';
+    panel.name = 'four';
+    panel.textContent = 'Fourth panel';
+    tabs.append(tab, panel);
+
+    await tabs.updateComplete;
+    await tabs.updateComplete;
+    await Promise.all([tab.updateComplete, panel.updateComplete]);
+    expect(tabs.tabs.map((item) => item.name)).toEqual(['one', 'two', 'three', 'four']);
+    expect(tabs.panels).toHaveLength(4);
+
+    tabs.select('four');
+    await tabs.updateComplete;
+    expect(panel.hidden).toBe(false);
+
+    tab.remove();
+    panel.remove();
+    await tabs.updateComplete;
+    await tabs.updateComplete;
+    expect(tabs.tabs.map((item) => item.name)).toEqual(['one', 'two', 'three']);
+    expect(tabs.selected).toBe('one');
+
+    tabs.insertBefore(tabs.tabs[2]!, tabs.tabs[0]!);
+    await tabs.updateComplete;
+    await tabs.updateComplete;
+    expect(tabs.tabs.map((item) => item.name)).toEqual(['three', 'one', 'two']);
+  });
 });
