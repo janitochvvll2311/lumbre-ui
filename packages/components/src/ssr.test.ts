@@ -6,9 +6,12 @@ import { render } from '@lit-labs/ssr';
 import { collectResultSync } from '@lit-labs/ssr/lib/render-result.js';
 
 import './button/button.js';
+import './badge/badge.js';
+import './card/card.js';
 import './checkbox/checkbox.js';
 import './cluster/cluster.js';
 import './dialog/dialog.js';
+import './divider/divider.js';
 import './drawer/drawer.js';
 import './dropdown/dropdown.js';
 import './grid/grid.js';
@@ -29,8 +32,17 @@ import './tooltip/tooltip.js';
 
 const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-button', html`<lm-button>Save</lm-button>`],
+  ['lm-badge', html`<lm-badge tone="success">Active</lm-badge>`],
+  [
+    'lm-card',
+    html`<lm-card
+      ><span slot="header">Account</span>
+      <p>Body</p></lm-card
+    >`,
+  ],
   ['lm-checkbox', html`<lm-checkbox>Accept</lm-checkbox>`],
   ['lm-cluster', html`<lm-cluster><span>A</span></lm-cluster>`],
+  ['lm-divider', html`<lm-divider></lm-divider>`],
   [
     'lm-dialog',
     html`<lm-dialog label="Confirm"
