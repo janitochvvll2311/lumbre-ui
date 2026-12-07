@@ -2169,6 +2169,269 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-menu",
+    "name": "LmMenu",
+    "summary": "Navigation menu with adaptive presentation and nested submenus.",
+    "description": "A navigation menu with an optional anchored popover or sheet presentation.\n\nThe trigger is supplied through the `trigger` slot. Items are `lm-menu-item`\nchildren. A nested `lm-menu` in an item's `submenu` slot creates a multilevel\nmenu; hover transitions use `SafeTriangleController` and a 50 ms grace.",
+    "attributes": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the menu."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables opening the menu."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the menu."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables opening the menu."
+      },
+      {
+        "name": "items",
+        "type": "LmMenuItem[]",
+        "default": "",
+        "description": "Direct menu items, in DOM order."
+      },
+      {
+        "name": "nested",
+        "type": "boolean",
+        "default": "",
+        "description": "Whether this menu is rendered as another item's submenu."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the menu closes. `detail.presentation` is effective."
+      },
+      {
+        "name": "lm-open",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the menu opens. `detail.presentation` is effective."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "`lm-menu-item` children."
+      },
+      {
+        "name": "trigger",
+        "type": "",
+        "default": "",
+        "description": "The element that opens the menu."
+      }
+    ],
+    "parts": [
+      {
+        "name": "backdrop",
+        "type": "",
+        "default": "",
+        "description": "The modal backdrop in the sheet presentation."
+      },
+      {
+        "name": "menu",
+        "type": "",
+        "default": "",
+        "description": "The menu container."
+      },
+      {
+        "name": "sheet",
+        "type": "",
+        "default": "",
+        "description": "The sheet panel when the effective presentation is sheet."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "The floating surface."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-menu-bg",
+        "type": "",
+        "default": "",
+        "description": "Surface background."
+      },
+      {
+        "name": "--lm-menu-color",
+        "type": "",
+        "default": "",
+        "description": "Surface text color."
+      },
+      {
+        "name": "--lm-menu-max-block",
+        "type": "",
+        "default": "",
+        "description": "Maximum surface height."
+      },
+      {
+        "name": "--lm-menu-min-inline",
+        "type": "",
+        "default": "",
+        "description": "Minimum surface width."
+      },
+      {
+        "name": "--lm-menu-radius",
+        "type": "",
+        "default": "",
+        "description": "Surface corner radius."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-menu-item",
+    "name": "LmMenuItem",
+    "summary": "Menu item with link/button semantics and an optional submenu.",
+    "description": "An item inside `lm-menu`.\n\nWith `href` the item renders a native link; without it renders a button.\nA nested `lm-menu` in the `submenu` slot turns the item into a submenu\ntrigger, opened on hover, Right Arrow or activation and closed through the\ngeometric safe loop.",
+    "attributes": [
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the item is the active roving-tabindex item."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents activation and focus navigation."
+      },
+      {
+        "name": "expanded",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the submenu is open."
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "default": "''",
+        "description": "Destination when the item is a link."
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "default": "''",
+        "description": "Link target."
+      }
+    ],
+    "properties": [
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the item is the active roving-tabindex item."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents activation and focus navigation."
+      },
+      {
+        "name": "expanded",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the submenu is open."
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "default": "''",
+        "description": "Destination when the item is a link."
+      },
+      {
+        "name": "submenuElement",
+        "type": "LmMenu | null",
+        "default": "",
+        "description": "Nested menu in the `submenu` slot, if any."
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "default": "''",
+        "description": "Link target."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Item label."
+      },
+      {
+        "name": "submenu",
+        "type": "",
+        "default": "",
+        "description": "A nested `lm-menu` element."
+      }
+    ],
+    "parts": [
+      {
+        "name": "indicator",
+        "type": "",
+        "default": "",
+        "description": "The submenu indicator."
+      },
+      {
+        "name": "link",
+        "type": "",
+        "default": "",
+        "description": "The link or button row."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-menu-item-color",
+        "type": "",
+        "default": "",
+        "description": "Item text color."
+      },
+      {
+        "name": "--lm-menu-item-disabled-color",
+        "type": "",
+        "default": "",
+        "description": "Disabled text color."
+      },
+      {
+        "name": "--lm-menu-item-hover-bg",
+        "type": "",
+        "default": "",
+        "description": "Hover background."
+      },
+      {
+        "name": "--lm-menu-item-padding",
+        "type": "",
+        "default": "",
+        "description": "Item padding."
+      }
+    ]
+  },
+  {
     "tagName": "lm-option",
     "name": "LmOption",
     "summary": "Rich selectable option with arbitrary content.",

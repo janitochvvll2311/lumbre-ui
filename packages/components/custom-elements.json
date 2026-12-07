@@ -124,6 +124,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/menu/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/option/index.js"
           }
         },
@@ -2178,125 +2186,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/page-grid/page-grid.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Lays out a page in 12 columns on desktop, 8 on tablet and 4 on mobile.\n\nDirect children span the full width by default. Use `data-span` on a child\nto occupy columns; the span is clamped to the current mode.",
-          "name": "LmPageGrid",
-          "cssProperties": [
-            {
-              "description": "Column count override. Defaults to 12/8/4 by mode.",
-              "name": "--lm-page-columns"
-            },
-            {
-              "description": "Space between rows and columns.",
-              "name": "--lm-page-grid-gap"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Page sections.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "gap",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutGap | undefined"
-              },
-              "description": "Space between rows and columns. Defaults to the mode spacing.",
-              "attribute": "gap",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "container",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "attribute": "container",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "gap",
-              "type": {
-                "text": "LayoutGap | undefined"
-              },
-              "description": "Space between rows and columns. Defaults to the mode spacing.",
-              "fieldName": "gap"
-            },
-            {
-              "name": "container",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "fieldName": "container"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-page-grid",
-          "customElement": true,
-          "summary": "Twelve-column page grid driven by the inherited viewport mode."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPageGrid",
-          "declaration": {
-            "name": "LmPageGrid",
-            "module": "packages/components/src/page-grid/page-grid.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/page-grid/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPageGrid",
-          "declaration": {
-            "name": "LmPageGrid",
-            "module": "./page-grid.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutContainer",
-          "declaration": {
-            "name": "LayoutContainer",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutGap",
-          "declaration": {
-            "name": "LayoutGap",
-            "module": "../layout/shared.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/toast/toast.ts",
       "declarations": [
         {
@@ -2836,6 +2725,1101 @@
           "declaration": {
             "name": "ToastTone",
             "module": "./toast.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/page-grid/page-grid.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lays out a page in 12 columns on desktop, 8 on tablet and 4 on mobile.\n\nDirect children span the full width by default. Use `data-span` on a child\nto occupy columns; the span is clamped to the current mode.",
+          "name": "LmPageGrid",
+          "cssProperties": [
+            {
+              "description": "Column count override. Defaults to 12/8/4 by mode.",
+              "name": "--lm-page-columns"
+            },
+            {
+              "description": "Space between rows and columns.",
+              "name": "--lm-page-grid-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Page sections.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutGap | undefined"
+              },
+              "description": "Space between rows and columns. Defaults to the mode spacing.",
+              "attribute": "gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "attribute": "container",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "gap",
+              "type": {
+                "text": "LayoutGap | undefined"
+              },
+              "description": "Space between rows and columns. Defaults to the mode spacing.",
+              "fieldName": "gap"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "fieldName": "container"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-page-grid",
+          "customElement": true,
+          "summary": "Twelve-column page grid driven by the inherited viewport mode."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPageGrid",
+          "declaration": {
+            "name": "LmPageGrid",
+            "module": "packages/components/src/page-grid/page-grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/page-grid/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPageGrid",
+          "declaration": {
+            "name": "LmPageGrid",
+            "module": "./page-grid.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutContainer",
+          "declaration": {
+            "name": "LayoutContainer",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutGap",
+          "declaration": {
+            "name": "LayoutGap",
+            "module": "../layout/shared.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/stack/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmStack",
+          "declaration": {
+            "name": "LmStack",
+            "module": "./stack.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutAlign",
+          "declaration": {
+            "name": "LayoutAlign",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutContainer",
+          "declaration": {
+            "name": "LayoutContainer",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutGap",
+          "declaration": {
+            "name": "LayoutGap",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutJustify",
+          "declaration": {
+            "name": "LayoutJustify",
+            "module": "../layout/shared.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/stack/stack.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Stacks its children vertically with a consistent gap.",
+          "name": "LmStack",
+          "cssProperties": [
+            {
+              "description": "Space between children. Defaults to the `gap` attribute.",
+              "name": "--lm-stack-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The stacked content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutGap"
+              },
+              "description": "Space between children.",
+              "default": "'md'",
+              "attribute": "gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutAlign"
+              },
+              "description": "Cross-axis alignment of the children.",
+              "default": "'stretch'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "justify",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutJustify"
+              },
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "attribute": "justify",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "attribute": "container",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "gap",
+              "type": {
+                "text": "LayoutGap"
+              },
+              "description": "Space between children.",
+              "default": "'md'",
+              "fieldName": "gap"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "LayoutAlign"
+              },
+              "description": "Cross-axis alignment of the children.",
+              "default": "'stretch'",
+              "fieldName": "align"
+            },
+            {
+              "name": "justify",
+              "type": {
+                "text": "LayoutJustify"
+              },
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "fieldName": "justify"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "fieldName": "container"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-stack",
+          "customElement": true,
+          "summary": "Vertical flow layout with token-based spacing and alignment."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmStack",
+          "declaration": {
+            "name": "LmStack",
+            "module": "packages/components/src/stack/stack.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/checkbox/checkbox.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A checkbox with a label, help text and native form support.",
+          "name": "LmCheckbox",
+          "cssProperties": [
+            {
+              "description": "Checkbox width and height.",
+              "name": "--lm-checkbox-size"
+            },
+            {
+              "description": "Unchecked background.",
+              "name": "--lm-checkbox-bg"
+            },
+            {
+              "description": "Unchecked border color.",
+              "name": "--lm-checkbox-border"
+            },
+            {
+              "description": "Checked background.",
+              "name": "--lm-checkbox-accent"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The control and help text wrapper.",
+              "name": "field"
+            },
+            {
+              "description": "The checkbox and label row.",
+              "name": "control"
+            },
+            {
+              "description": "The native checkbox.",
+              "name": "input"
+            },
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The required indicator.",
+              "name": "required"
+            },
+            {
+              "description": "The help or error message.",
+              "name": "help-text"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Label content. Takes precedence over the `label` property.",
+              "name": "label"
+            },
+            {
+              "description": "Help content. Takes precedence over the `help-text` property.",
+              "name": "help-text"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "CheckboxSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Checked state.",
+              "default": "false",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "indeterminate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the indeterminate state.",
+              "default": "false",
+              "attribute": "indeterminate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "defaultChecked",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "initialised",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "lastValidationMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated form, when available.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current validity message.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inlineLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Renders the label beside the control instead of above it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isFieldInvalid",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Control-specific invalid state, combined with `invalid` and `touched`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Pushes the current value into the form.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Applies the form validity rules. Override for custom validity mapping.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "Subclasses render their native control here.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "'on'",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "helpText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "attribute": "help-text",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "attribute": "error-message",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "invalid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "attribute": "invalid",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formControl",
+              "type": {
+                "text": "FormControlController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormControlController(this, options)",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "field",
+              "type": {
+                "text": "FormFieldController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "suppressInvalidEvent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Effective disabled state, including a disabled fieldset/form.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markTouched",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Marks the field as touched so validation errors become visible.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the checked state changes. `detail` contains `checked` and `value`.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "CheckboxSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Checked state.",
+              "default": "false",
+              "fieldName": "checked"
+            },
+            {
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the indeterminate state.",
+              "default": "false",
+              "fieldName": "indeterminate"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "fieldName": "ariaLabel"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "''",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "help-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "fieldName": "helpText",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "error-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "fieldName": "errorMessage",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "fieldName": "invalid",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "LumbreFormControl",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-checkbox",
+          "customElement": true,
+          "summary": "Form-associated checkbox with a native input."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCheckbox",
+          "declaration": {
+            "name": "LmCheckbox",
+            "module": "packages/components/src/checkbox/checkbox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/checkbox/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCheckbox",
+          "declaration": {
+            "name": "LmCheckbox",
+            "module": "./checkbox.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CheckboxSize",
+          "declaration": {
+            "name": "CheckboxSize",
+            "module": "./checkbox.js"
           }
         }
       ]
@@ -3745,982 +4729,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/checkbox/checkbox.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A checkbox with a label, help text and native form support.",
-          "name": "LmCheckbox",
-          "cssProperties": [
-            {
-              "description": "Checkbox width and height.",
-              "name": "--lm-checkbox-size"
-            },
-            {
-              "description": "Unchecked background.",
-              "name": "--lm-checkbox-bg"
-            },
-            {
-              "description": "Unchecked border color.",
-              "name": "--lm-checkbox-border"
-            },
-            {
-              "description": "Checked background.",
-              "name": "--lm-checkbox-accent"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The control and help text wrapper.",
-              "name": "field"
-            },
-            {
-              "description": "The checkbox and label row.",
-              "name": "control"
-            },
-            {
-              "description": "The native checkbox.",
-              "name": "input"
-            },
-            {
-              "description": "The visible label.",
-              "name": "label"
-            },
-            {
-              "description": "The required indicator.",
-              "name": "required"
-            },
-            {
-              "description": "The help or error message.",
-              "name": "help-text"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Label content. Takes precedence over the `label` property.",
-              "name": "label"
-            },
-            {
-              "description": "Help content. Takes precedence over the `help-text` property.",
-              "name": "help-text"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "CheckboxSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "checked",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Checked state.",
-              "default": "false",
-              "attribute": "checked",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "indeterminate",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the indeterminate state.",
-              "default": "false",
-              "attribute": "indeterminate",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "ariaLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when no visible label is rendered.",
-              "default": "''",
-              "attribute": "aria-label"
-            },
-            {
-              "kind": "field",
-              "name": "defaultChecked",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "initialised",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "lastValidationMessage",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "description": "The associated form, when available.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "type": {
-                "text": "string"
-              },
-              "description": "Current validity message.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "input",
-              "type": {
-                "text": "HTMLInputElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "blur",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "click",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "inlineLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "description": "Renders the label beside the control instead of above it.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "isFieldInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "description": "Control-specific invalid state, combined with `invalid` and `touched`.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncFormValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Pushes the current value into the form.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handleChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "validate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Applies the form validity rules. Override for custom validity mapping.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "renderControl",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "unknown"
-                }
-              },
-              "description": "Subclasses render their native control here.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value.",
-              "default": "'on'",
-              "attribute": "value",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "formAssociated",
-              "type": {
-                "text": "boolean"
-              },
-              "static": true,
-              "default": "true",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form participation.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "required",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the control as required.",
-              "default": "false",
-              "attribute": "required",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "attribute": "label",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "helpText",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text shown below the control.",
-              "default": "''",
-              "attribute": "help-text",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "errorMessage",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the control is invalid.",
-              "default": "''",
-              "attribute": "error-message",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "invalid",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state.",
-              "default": "false",
-              "attribute": "invalid",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "formControl",
-              "type": {
-                "text": "FormControlController"
-              },
-              "privacy": "protected",
-              "readonly": true,
-              "default": "new FormControlController(this, options)",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "field",
-              "type": {
-                "text": "FormFieldController"
-              },
-              "privacy": "protected",
-              "readonly": true,
-              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "customValidityMessage",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "suppressInvalidEvent",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handleInvalid",
-              "privacy": "private",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Effective disabled state, including a disabled fieldset/form.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "markTouched",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Marks the field as touched so validation errors become visible.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formDisabledCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "disabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the checked state changes. `detail` contains `checked` and `value`.",
-              "name": "lm-change"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "size",
-              "type": {
-                "text": "CheckboxSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "checked",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Checked state.",
-              "default": "false",
-              "fieldName": "checked"
-            },
-            {
-              "name": "indeterminate",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the indeterminate state.",
-              "default": "false",
-              "fieldName": "indeterminate"
-            },
-            {
-              "name": "aria-label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when no visible label is rendered.",
-              "default": "''",
-              "fieldName": "ariaLabel"
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name.",
-              "default": "''",
-              "fieldName": "name",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value.",
-              "default": "''",
-              "fieldName": "value",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form participation.",
-              "default": "false",
-              "fieldName": "disabled",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the control as required.",
-              "default": "false",
-              "fieldName": "required",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "fieldName": "label",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "help-text",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text shown below the control.",
-              "default": "''",
-              "fieldName": "helpText",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "error-message",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the control is invalid.",
-              "default": "''",
-              "fieldName": "errorMessage",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "invalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state.",
-              "default": "false",
-              "fieldName": "invalid",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            }
-          ],
-          "superclass": {
-            "name": "LumbreFormControl",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-checkbox",
-          "customElement": true,
-          "summary": "Form-associated checkbox with a native input."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmCheckbox",
-          "declaration": {
-            "name": "LmCheckbox",
-            "module": "packages/components/src/checkbox/checkbox.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/checkbox/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmCheckbox",
-          "declaration": {
-            "name": "LmCheckbox",
-            "module": "./checkbox.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "CheckboxSize",
-          "declaration": {
-            "name": "CheckboxSize",
-            "module": "./checkbox.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/stack/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmStack",
-          "declaration": {
-            "name": "LmStack",
-            "module": "./stack.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutAlign",
-          "declaration": {
-            "name": "LayoutAlign",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutContainer",
-          "declaration": {
-            "name": "LayoutContainer",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutGap",
-          "declaration": {
-            "name": "LayoutGap",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutJustify",
-          "declaration": {
-            "name": "LayoutJustify",
-            "module": "../layout/shared.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/stack/stack.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Stacks its children vertically with a consistent gap.",
-          "name": "LmStack",
-          "cssProperties": [
-            {
-              "description": "Space between children. Defaults to the `gap` attribute.",
-              "name": "--lm-stack-gap"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The stacked content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "gap",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "attribute": "gap",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "align",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'stretch'",
-              "attribute": "align",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "justify",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "attribute": "justify",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "container",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "attribute": "container",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "gap",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "fieldName": "gap"
-            },
-            {
-              "name": "align",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'stretch'",
-              "fieldName": "align"
-            },
-            {
-              "name": "justify",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "fieldName": "justify"
-            },
-            {
-              "name": "container",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "fieldName": "container"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-stack",
-          "customElement": true,
-          "summary": "Vertical flow layout with token-based spacing and alignment."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmStack",
-          "declaration": {
-            "name": "LmStack",
-            "module": "packages/components/src/stack/stack.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/tooltip/index.ts",
       "declarations": [],
       "exports": [
@@ -5120,6 +5128,675 @@
           "declaration": {
             "name": "LmTooltip",
             "module": "packages/components/src/tooltip/tooltip.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/badge/badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A compact label for status, counts or categories.\n\nThe default slot holds the badge content. Badges are not interactive; use a\nbutton or link when the label needs an action.",
+          "name": "LmBadge",
+          "cssProperties": [
+            {
+              "description": "Background color.",
+              "name": "--lm-badge-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--lm-badge-color"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-badge-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-badge-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The badge container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The badge content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeTone"
+              },
+              "description": "Semantic color.",
+              "default": "'neutral'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'soft'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "description": "Badge size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pill",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses a fully rounded shape.",
+              "default": "false",
+              "attribute": "pill",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "BadgeTone"
+              },
+              "description": "Semantic color.",
+              "default": "'neutral'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'soft'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "description": "Badge size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "pill",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses a fully rounded shape.",
+              "default": "false",
+              "fieldName": "pill"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-badge",
+          "customElement": true,
+          "summary": "Compact status or category label with tones and variants."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBadge",
+          "declaration": {
+            "name": "LmBadge",
+            "module": "packages/components/src/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/badge/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBadge",
+          "declaration": {
+            "name": "LmBadge",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeSize",
+          "declaration": {
+            "name": "BadgeSize",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeTone",
+          "declaration": {
+            "name": "BadgeTone",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeVariant",
+          "declaration": {
+            "name": "BadgeVariant",
+            "module": "./badge.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tabs/tab.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A tab trigger inside `lm-tabs`.\n\nThe host is the focusable tab element. `lm-tabs` owns the roving tabindex,\nselection and `aria-controls` wiring; this element only renders the label and\nreflects its state.",
+          "name": "LmTab",
+          "cssProperties": [
+            {
+              "description": "Tab padding.",
+              "name": "--lm-tab-padding"
+            },
+            {
+              "description": "Tab text color.",
+              "name": "--lm-tab-color"
+            },
+            {
+              "description": "Selected tab color.",
+              "name": "--lm-tab-selected-color"
+            },
+            {
+              "description": "Selected indicator color.",
+              "name": "--lm-tab-indicator"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The tab surface.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Tab label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier matched with an `lm-tab-panel` name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tab is selected.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selection and focus navigation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "controls",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlled panel, managed by `lm-tabs`.",
+              "default": "''",
+              "attribute": "controls"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier matched with an `lm-tab-panel` name.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tab is selected.",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selection and focus navigation.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "controls",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlled panel, managed by `lm-tabs`.",
+              "default": "''",
+              "fieldName": "controls"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tab",
+          "customElement": true,
+          "summary": "Tab trigger with label and selected/disabled states."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTab",
+          "declaration": {
+            "name": "LmTab",
+            "module": "packages/components/src/tabs/tab.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tabs/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTabs",
+          "declaration": {
+            "name": "LmTabs",
+            "module": "./tabs.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TabsChangeDetail",
+          "declaration": {
+            "name": "TabsChangeDetail",
+            "module": "./tabs.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmTab",
+          "declaration": {
+            "name": "LmTab",
+            "module": "./tab.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmTabPanel",
+          "declaration": {
+            "name": "LmTabPanel",
+            "module": "./tab-panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tabs/tab-panel.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A tab panel inside `lm-tabs`.\n\nThe host receives `role=\"tabpanel\"`, `aria-labelledby` and `hidden` from the\nparent. The default slot holds the panel content.",
+          "name": "LmTabPanel",
+          "cssProperties": [
+            {
+              "description": "Panel padding.",
+              "name": "--lm-tab-panel-padding"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The panel surface.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Panel content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier matched with an `lm-tab` name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is visible.",
+              "default": "false",
+              "attribute": "selected"
+            },
+            {
+              "kind": "field",
+              "name": "labelledBy",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the associated tab, managed by `lm-tabs`.",
+              "default": "''",
+              "attribute": "labelled-by"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier matched with an `lm-tab` name.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is visible.",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "labelled-by",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the associated tab, managed by `lm-tabs`.",
+              "default": "''",
+              "fieldName": "labelledBy"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tab-panel",
+          "customElement": true,
+          "summary": "Tab panel region controlled by an `lm-tab`."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTabPanel",
+          "declaration": {
+            "name": "LmTabPanel",
+            "module": "packages/components/src/tabs/tab-panel.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tabs/tabs.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A horizontal tab set with roving tabindex and associated panels.\n\nTabs are the default children. Panels use `slot=\"panel\"` and match tabs by\n`name`. Arrow Left/Right, Home and End move focus and select automatically;\nthe tab list scrolls horizontally when it overflows.",
+          "name": "LmTabs",
+          "cssProperties": [
+            {
+              "description": "Space between tabs.",
+              "name": "--lm-tabs-gap"
+            },
+            {
+              "description": "Bottom border color.",
+              "name": "--lm-tabs-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The tab list and horizontal scroller.",
+              "name": "tablist"
+            },
+            {
+              "description": "The panel wrapper.",
+              "name": "panels"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-tab` elements.",
+              "name": ""
+            },
+            {
+              "description": "`lm-tab-panel` elements.",
+              "name": "panel"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the selected tab.",
+              "default": "''",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the tab list.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "tabs",
+              "type": {
+                "text": "LmTab[]"
+              },
+              "description": "Direct tab children, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "panels",
+              "type": {
+                "text": "LmTabPanel[]"
+              },
+              "description": "Direct panel children, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects a tab by name and emits `lm-change` when it changes."
+            },
+            {
+              "kind": "method",
+              "name": "sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "tabFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTab | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selected tab changes. `detail` has `name` and `previous`.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the selected tab.",
+              "default": "''",
+              "fieldName": "selected"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the tab list.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tabs",
+          "customElement": true,
+          "summary": "Accessible tabs with roving tabindex, keyboard navigation and panels."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTabs",
+          "declaration": {
+            "name": "LmTabs",
+            "module": "packages/components/src/tabs/tabs.ts"
           }
         }
       ]
@@ -6339,675 +7016,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/tabs/tab.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A tab trigger inside `lm-tabs`.\n\nThe host is the focusable tab element. `lm-tabs` owns the roving tabindex,\nselection and `aria-controls` wiring; this element only renders the label and\nreflects its state.",
-          "name": "LmTab",
-          "cssProperties": [
-            {
-              "description": "Tab padding.",
-              "name": "--lm-tab-padding"
-            },
-            {
-              "description": "Tab text color.",
-              "name": "--lm-tab-color"
-            },
-            {
-              "description": "Selected tab color.",
-              "name": "--lm-tab-selected-color"
-            },
-            {
-              "description": "Selected indicator color.",
-              "name": "--lm-tab-indicator"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The tab surface.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Tab label.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched with an `lm-tab-panel` name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the tab is selected.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents selection and focus navigation.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "controls",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the controlled panel, managed by `lm-tabs`.",
-              "default": "''",
-              "attribute": "controls"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched with an `lm-tab-panel` name.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the tab is selected.",
-              "default": "false",
-              "fieldName": "selected"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents selection and focus navigation.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "controls",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the controlled panel, managed by `lm-tabs`.",
-              "default": "''",
-              "fieldName": "controls"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tab",
-          "customElement": true,
-          "summary": "Tab trigger with label and selected/disabled states."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTab",
-          "declaration": {
-            "name": "LmTab",
-            "module": "packages/components/src/tabs/tab.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTabs",
-          "declaration": {
-            "name": "LmTabs",
-            "module": "./tabs.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TabsChangeDetail",
-          "declaration": {
-            "name": "TabsChangeDetail",
-            "module": "./tabs.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmTab",
-          "declaration": {
-            "name": "LmTab",
-            "module": "./tab.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmTabPanel",
-          "declaration": {
-            "name": "LmTabPanel",
-            "module": "./tab-panel.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/tab-panel.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A tab panel inside `lm-tabs`.\n\nThe host receives `role=\"tabpanel\"`, `aria-labelledby` and `hidden` from the\nparent. The default slot holds the panel content.",
-          "name": "LmTabPanel",
-          "cssProperties": [
-            {
-              "description": "Panel padding.",
-              "name": "--lm-tab-panel-padding"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The panel surface.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Panel content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched with an `lm-tab` name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the panel is visible.",
-              "default": "false",
-              "attribute": "selected"
-            },
-            {
-              "kind": "field",
-              "name": "labelledBy",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the associated tab, managed by `lm-tabs`.",
-              "default": "''",
-              "attribute": "labelled-by"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched with an `lm-tab` name.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the panel is visible.",
-              "default": "false",
-              "fieldName": "selected"
-            },
-            {
-              "name": "labelled-by",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the associated tab, managed by `lm-tabs`.",
-              "default": "''",
-              "fieldName": "labelledBy"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tab-panel",
-          "customElement": true,
-          "summary": "Tab panel region controlled by an `lm-tab`."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTabPanel",
-          "declaration": {
-            "name": "LmTabPanel",
-            "module": "packages/components/src/tabs/tab-panel.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/tabs.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A horizontal tab set with roving tabindex and associated panels.\n\nTabs are the default children. Panels use `slot=\"panel\"` and match tabs by\n`name`. Arrow Left/Right, Home and End move focus and select automatically;\nthe tab list scrolls horizontally when it overflows.",
-          "name": "LmTabs",
-          "cssProperties": [
-            {
-              "description": "Space between tabs.",
-              "name": "--lm-tabs-gap"
-            },
-            {
-              "description": "Bottom border color.",
-              "name": "--lm-tabs-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The tab list and horizontal scroller.",
-              "name": "tablist"
-            },
-            {
-              "description": "The panel wrapper.",
-              "name": "panels"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-tab` elements.",
-              "name": ""
-            },
-            {
-              "description": "`lm-tab-panel` elements.",
-              "name": "panel"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the selected tab.",
-              "default": "''",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tab list.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "tabs",
-              "type": {
-                "text": "LmTab[]"
-              },
-              "description": "Direct tab children, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "panels",
-              "type": {
-                "text": "LmTabPanel[]"
-              },
-              "description": "Direct panel children, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects a tab by name and emits `lm-change` when it changes."
-            },
-            {
-              "kind": "method",
-              "name": "sync",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "tabFromEvent",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmTab | undefined"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the selected tab changes. `detail` has `name` and `previous`.",
-              "name": "lm-change"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selected",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the selected tab.",
-              "default": "''",
-              "fieldName": "selected"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tab list.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tabs",
-          "customElement": true,
-          "summary": "Accessible tabs with roving tabindex, keyboard navigation and panels."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTabs",
-          "declaration": {
-            "name": "LmTabs",
-            "module": "packages/components/src/tabs/tabs.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/badge/badge.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A compact label for status, counts or categories.\n\nThe default slot holds the badge content. Badges are not interactive; use a\nbutton or link when the label needs an action.",
-          "name": "LmBadge",
-          "cssProperties": [
-            {
-              "description": "Background color.",
-              "name": "--lm-badge-bg"
-            },
-            {
-              "description": "Text color.",
-              "name": "--lm-badge-color"
-            },
-            {
-              "description": "Border color.",
-              "name": "--lm-badge-border"
-            },
-            {
-              "description": "Corner radius.",
-              "name": "--lm-badge-radius"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The badge container.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The badge content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeTone"
-              },
-              "description": "Semantic color.",
-              "default": "'neutral'",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "variant",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'soft'",
-              "attribute": "variant",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeSize"
-              },
-              "description": "Badge size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "pill",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Uses a fully rounded shape.",
-              "default": "false",
-              "attribute": "pill",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "tone",
-              "type": {
-                "text": "BadgeTone"
-              },
-              "description": "Semantic color.",
-              "default": "'neutral'",
-              "fieldName": "tone"
-            },
-            {
-              "name": "variant",
-              "type": {
-                "text": "BadgeVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'soft'",
-              "fieldName": "variant"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "BadgeSize"
-              },
-              "description": "Badge size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "pill",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Uses a fully rounded shape.",
-              "default": "false",
-              "fieldName": "pill"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-badge",
-          "customElement": true,
-          "summary": "Compact status or category label with tones and variants."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmBadge",
-          "declaration": {
-            "name": "LmBadge",
-            "module": "packages/components/src/badge/badge.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/badge/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmBadge",
-          "declaration": {
-            "name": "LmBadge",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeSize",
-          "declaration": {
-            "name": "BadgeSize",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeTone",
-          "declaration": {
-            "name": "BadgeTone",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeVariant",
-          "declaration": {
-            "name": "BadgeVariant",
-            "module": "./badge.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/layout/shared.ts",
       "declarations": [
         {
@@ -7069,129 +7077,65 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/radio/radio.ts",
+      "path": "packages/components/src/accordion/accordion-item.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A radio option, normally used inside `lm-radio-group`.",
-          "name": "LmRadio",
+          "description": "One collapsible panel inside an `lm-accordion`.\n\nThe header slot holds the trigger content. The default slot is the panel\nbody. Headers are native buttons inside a configurable heading level.",
+          "name": "LmAccordionItem",
           "cssProperties": [
             {
-              "description": "Radio width and height.",
-              "name": "--lm-radio-size"
+              "description": "Header padding.",
+              "name": "--lm-accordion-header-padding"
             },
             {
-              "description": "Gap between radio and label.",
-              "name": "--lm-radio-gap"
+              "description": "Panel padding.",
+              "name": "--lm-accordion-panel-padding"
             },
             {
-              "description": "Label font.",
-              "name": "--lm-radio-font-family"
-            },
-            {
-              "description": "Label size.",
-              "name": "--lm-radio-font-size"
-            },
-            {
-              "description": "Label line height.",
-              "name": "--lm-radio-line-height"
-            },
-            {
-              "description": "Transition duration.",
-              "name": "--lm-radio-duration"
-            },
-            {
-              "description": "Transition easing.",
-              "name": "--lm-radio-easing"
-            },
-            {
-              "description": "Label color.",
-              "name": "--lm-radio-fg"
-            },
-            {
-              "description": "Unchecked background.",
-              "name": "--lm-radio-bg"
-            },
-            {
-              "description": "Unchecked border color.",
-              "name": "--lm-radio-border"
-            },
-            {
-              "description": "Selected border and dot color.",
-              "name": "--lm-radio-accent"
+              "description": "Divider color.",
+              "name": "--lm-accordion-border"
             }
           ],
           "cssParts": [
             {
-              "description": "The field wrapper.",
-              "name": "field"
+              "description": "The item surface.",
+              "name": "item"
             },
             {
-              "description": "The radio and label row.",
-              "name": "control"
+              "description": "The heading wrapper.",
+              "name": "heading"
             },
             {
-              "description": "The visual radio wrapper.",
-              "name": "indicator"
+              "description": "The trigger button.",
+              "name": "header"
             },
             {
-              "description": "The selected inner dot.",
-              "name": "dot"
-            },
-            {
-              "description": "The native radio overlay.",
-              "name": "input"
-            },
-            {
-              "description": "The visible label.",
-              "name": "label"
-            },
-            {
-              "description": "The help or error message.",
-              "name": "help-text"
+              "description": "The panel region.",
+              "name": "panel"
             }
           ],
           "slots": [
             {
-              "description": "Label content. Takes precedence over the `label` property.",
+              "description": "Panel body.",
               "name": ""
+            },
+            {
+              "description": "Header content. Takes precedence over `label`.",
+              "name": "header"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "RadioSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Value submitted by the group when selected.",
-              "default": "''",
-              "attribute": "value",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "checked",
+              "name": "open",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
-              "description": "Selected state, managed by the group.",
+              "description": "Whether the panel is expanded.",
               "default": "false",
-              "attribute": "checked",
+              "attribute": "open",
               "reflects": true
             },
             {
@@ -7201,269 +7145,254 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Disables the option.",
+              "description": "Prevents toggling.",
               "default": "false",
               "attribute": "disabled",
               "reflects": true
             },
             {
               "kind": "field",
-              "name": "invalid",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the option as invalid, normally set by the group.",
-              "default": "false",
-              "attribute": "invalid",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
                 "text": "string"
               },
-              "description": "Visible label.",
+              "description": "Header text fallback when no `header` content is slotted.",
               "default": "''",
               "attribute": "label"
             },
             {
               "kind": "field",
-              "name": "errorMessage",
+              "name": "headingLevel",
               "privacy": "public",
               "type": {
-                "text": "string"
+                "text": "number"
               },
-              "description": "Error message shown when the option is invalid.",
-              "default": "''",
-              "attribute": "error-message"
+              "description": "Heading level for the trigger, 1–6.",
+              "default": "3",
+              "attribute": "heading-level"
             },
             {
               "kind": "field",
-              "name": "ariaLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when no visible label is rendered.",
-              "default": "''",
-              "attribute": "aria-label"
-            },
-            {
-              "kind": "field",
-              "name": "generatedId",
+              "name": "headerId",
               "privacy": "private",
               "readonly": true
             },
             {
               "kind": "field",
-              "name": "groupDisabled",
-              "type": {
-                "text": "boolean"
-              },
+              "name": "panelId",
               "privacy": "private",
-              "default": "false"
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focusHeader",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Focuses the header trigger."
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Toggles the panel unless disabled."
             },
             {
               "kind": "field",
-              "name": "tabIndexValue",
+              "name": "level",
               "type": {
                 "text": "number"
               },
               "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "errorId",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
               "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the item opens.",
+              "name": "lm-open"
             },
             {
-              "kind": "field",
-              "name": "input",
-              "type": {
-                "text": "HTMLInputElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "blur",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "click",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleChange",
-              "privacy": "private",
-              "readonly": true
+              "description": "Emitted when the item closes.",
+              "name": "lm-close"
             }
           ],
           "attributes": [
             {
-              "name": "size",
-              "type": {
-                "text": "RadioSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Value submitted by the group when selected.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "checked",
+              "name": "open",
               "type": {
                 "text": "boolean"
               },
-              "description": "Selected state, managed by the group.",
+              "description": "Whether the panel is expanded.",
               "default": "false",
-              "fieldName": "checked"
+              "fieldName": "open"
             },
             {
               "name": "disabled",
               "type": {
                 "text": "boolean"
               },
-              "description": "Disables the option.",
+              "description": "Prevents toggling.",
               "default": "false",
               "fieldName": "disabled"
-            },
-            {
-              "name": "invalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the option as invalid, normally set by the group.",
-              "default": "false",
-              "fieldName": "invalid"
             },
             {
               "name": "label",
               "type": {
                 "text": "string"
               },
-              "description": "Visible label.",
+              "description": "Header text fallback when no `header` content is slotted.",
               "default": "''",
               "fieldName": "label"
             },
             {
-              "name": "error-message",
+              "name": "heading-level",
               "type": {
-                "text": "string"
+                "text": "number"
               },
-              "description": "Error message shown when the option is invalid.",
-              "default": "''",
-              "fieldName": "errorMessage"
-            },
-            {
-              "name": "aria-label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when no visible label is rendered.",
-              "default": "''",
-              "fieldName": "ariaLabel"
+              "description": "Heading level for the trigger, 1–6.",
+              "default": "3",
+              "fieldName": "headingLevel"
             }
           ],
           "superclass": {
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-radio",
+          "tagName": "lm-accordion-item",
           "customElement": true,
-          "summary": "Radio input with a label."
+          "summary": "Collapsible accordion item with a heading trigger and panel."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmRadio",
+          "name": "LmAccordionItem",
           "declaration": {
-            "name": "LmRadio",
-            "module": "packages/components/src/radio/radio.ts"
+            "name": "LmAccordionItem",
+            "module": "packages/components/src/accordion/accordion-item.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/radio/index.ts",
+      "path": "packages/components/src/accordion/accordion.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A set of collapsible `lm-accordion-item` panels.\n\nSingle mode opens one item at a time; set `multiple` to allow several.\nArrow keys, Home and End move focus between enabled headers.",
+          "name": "LmAccordion",
+          "cssProperties": [
+            {
+              "description": "Divider color.",
+              "name": "--lm-accordion-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The accordion wrapper.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-accordion-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "multiple",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows more than one open item.",
+              "default": "false",
+              "attribute": "multiple",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "LmAccordionItem[]"
+              },
+              "description": "Direct accordion items, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleItemOpen",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows more than one open item.",
+              "default": "false",
+              "fieldName": "multiple"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-accordion",
+          "customElement": true,
+          "summary": "Single or multiple accordion with keyboard navigation."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmAccordion",
+          "declaration": {
+            "name": "LmAccordion",
+            "module": "packages/components/src/accordion/accordion.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/accordion/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmRadio",
+          "name": "LmAccordion",
           "declaration": {
-            "name": "LmRadio",
-            "module": "./radio.js"
+            "name": "LmAccordion",
+            "module": "./accordion.js"
           }
         },
         {
           "kind": "js",
-          "name": "RadioSize",
+          "name": "LmAccordionItem",
           "declaration": {
-            "name": "RadioSize",
-            "module": "./radio.js"
+            "name": "LmAccordionItem",
+            "module": "./accordion-item.js"
           }
         }
       ]
@@ -8542,65 +8471,129 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/accordion/accordion-item.ts",
+      "path": "packages/components/src/radio/radio.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "One collapsible panel inside an `lm-accordion`.\n\nThe header slot holds the trigger content. The default slot is the panel\nbody. Headers are native buttons inside a configurable heading level.",
-          "name": "LmAccordionItem",
+          "description": "A radio option, normally used inside `lm-radio-group`.",
+          "name": "LmRadio",
           "cssProperties": [
             {
-              "description": "Header padding.",
-              "name": "--lm-accordion-header-padding"
+              "description": "Radio width and height.",
+              "name": "--lm-radio-size"
             },
             {
-              "description": "Panel padding.",
-              "name": "--lm-accordion-panel-padding"
+              "description": "Gap between radio and label.",
+              "name": "--lm-radio-gap"
             },
             {
-              "description": "Divider color.",
-              "name": "--lm-accordion-border"
+              "description": "Label font.",
+              "name": "--lm-radio-font-family"
+            },
+            {
+              "description": "Label size.",
+              "name": "--lm-radio-font-size"
+            },
+            {
+              "description": "Label line height.",
+              "name": "--lm-radio-line-height"
+            },
+            {
+              "description": "Transition duration.",
+              "name": "--lm-radio-duration"
+            },
+            {
+              "description": "Transition easing.",
+              "name": "--lm-radio-easing"
+            },
+            {
+              "description": "Label color.",
+              "name": "--lm-radio-fg"
+            },
+            {
+              "description": "Unchecked background.",
+              "name": "--lm-radio-bg"
+            },
+            {
+              "description": "Unchecked border color.",
+              "name": "--lm-radio-border"
+            },
+            {
+              "description": "Selected border and dot color.",
+              "name": "--lm-radio-accent"
             }
           ],
           "cssParts": [
             {
-              "description": "The item surface.",
-              "name": "item"
+              "description": "The field wrapper.",
+              "name": "field"
             },
             {
-              "description": "The heading wrapper.",
-              "name": "heading"
+              "description": "The radio and label row.",
+              "name": "control"
             },
             {
-              "description": "The trigger button.",
-              "name": "header"
+              "description": "The visual radio wrapper.",
+              "name": "indicator"
             },
             {
-              "description": "The panel region.",
-              "name": "panel"
+              "description": "The selected inner dot.",
+              "name": "dot"
+            },
+            {
+              "description": "The native radio overlay.",
+              "name": "input"
+            },
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The help or error message.",
+              "name": "help-text"
             }
           ],
           "slots": [
             {
-              "description": "Panel body.",
+              "description": "Label content. Takes precedence over the `label` property.",
               "name": ""
-            },
-            {
-              "description": "Header content. Takes precedence over `label`.",
-              "name": "header"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "open",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "RadioSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value submitted by the group when selected.",
+              "default": "''",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "checked",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the panel is expanded.",
+              "description": "Selected state, managed by the group.",
               "default": "false",
-              "attribute": "open",
+              "attribute": "checked",
               "reflects": true
             },
             {
@@ -8610,254 +8603,269 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Prevents toggling.",
+              "description": "Disables the option.",
               "default": "false",
               "attribute": "disabled",
               "reflects": true
             },
             {
               "kind": "field",
+              "name": "invalid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the option as invalid, normally set by the group.",
+              "default": "false",
+              "attribute": "invalid",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
                 "text": "string"
               },
-              "description": "Header text fallback when no `header` content is slotted.",
+              "description": "Visible label.",
               "default": "''",
               "attribute": "label"
             },
             {
               "kind": "field",
-              "name": "headingLevel",
+              "name": "errorMessage",
               "privacy": "public",
               "type": {
-                "text": "number"
+                "text": "string"
               },
-              "description": "Heading level for the trigger, 1–6.",
-              "default": "3",
-              "attribute": "heading-level"
+              "description": "Error message shown when the option is invalid.",
+              "default": "''",
+              "attribute": "error-message"
             },
             {
               "kind": "field",
-              "name": "headerId",
+              "name": "ariaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "generatedId",
               "privacy": "private",
               "readonly": true
             },
             {
               "kind": "field",
-              "name": "panelId",
+              "name": "groupDisabled",
+              "type": {
+                "text": "boolean"
+              },
               "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "focusHeader",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Focuses the header trigger."
-            },
-            {
-              "kind": "method",
-              "name": "toggle",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Toggles the panel unless disabled."
+              "default": "false"
             },
             {
               "kind": "field",
-              "name": "level",
+              "name": "tabIndexValue",
               "type": {
                 "text": "number"
               },
               "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the item opens.",
-              "name": "lm-open"
+              "default": "0"
             },
             {
-              "description": "Emitted when the item closes.",
-              "name": "lm-close"
+              "kind": "field",
+              "name": "errorId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleChange",
+              "privacy": "private",
+              "readonly": true
             }
           ],
           "attributes": [
             {
-              "name": "open",
+              "name": "size",
+              "type": {
+                "text": "RadioSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value submitted by the group when selected.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "checked",
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the panel is expanded.",
+              "description": "Selected state, managed by the group.",
               "default": "false",
-              "fieldName": "open"
+              "fieldName": "checked"
             },
             {
               "name": "disabled",
               "type": {
                 "text": "boolean"
               },
-              "description": "Prevents toggling.",
+              "description": "Disables the option.",
               "default": "false",
               "fieldName": "disabled"
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the option as invalid, normally set by the group.",
+              "default": "false",
+              "fieldName": "invalid"
             },
             {
               "name": "label",
               "type": {
                 "text": "string"
               },
-              "description": "Header text fallback when no `header` content is slotted.",
+              "description": "Visible label.",
               "default": "''",
               "fieldName": "label"
             },
             {
-              "name": "heading-level",
+              "name": "error-message",
               "type": {
-                "text": "number"
+                "text": "string"
               },
-              "description": "Heading level for the trigger, 1–6.",
-              "default": "3",
-              "fieldName": "headingLevel"
+              "description": "Error message shown when the option is invalid.",
+              "default": "''",
+              "fieldName": "errorMessage"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "fieldName": "ariaLabel"
             }
           ],
           "superclass": {
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-accordion-item",
+          "tagName": "lm-radio",
           "customElement": true,
-          "summary": "Collapsible accordion item with a heading trigger and panel."
+          "summary": "Radio input with a label."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmAccordionItem",
+          "name": "LmRadio",
           "declaration": {
-            "name": "LmAccordionItem",
-            "module": "packages/components/src/accordion/accordion-item.ts"
+            "name": "LmRadio",
+            "module": "packages/components/src/radio/radio.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/accordion/accordion.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A set of collapsible `lm-accordion-item` panels.\n\nSingle mode opens one item at a time; set `multiple` to allow several.\nArrow keys, Home and End move focus between enabled headers.",
-          "name": "LmAccordion",
-          "cssProperties": [
-            {
-              "description": "Divider color.",
-              "name": "--lm-accordion-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The accordion wrapper.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-accordion-item` elements.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "multiple",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Allows more than one open item.",
-              "default": "false",
-              "attribute": "multiple",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "items",
-              "type": {
-                "text": "LmAccordionItem[]"
-              },
-              "description": "Direct accordion items, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleItemOpen",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "multiple",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Allows more than one open item.",
-              "default": "false",
-              "fieldName": "multiple"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-accordion",
-          "customElement": true,
-          "summary": "Single or multiple accordion with keyboard navigation."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmAccordion",
-          "declaration": {
-            "name": "LmAccordion",
-            "module": "packages/components/src/accordion/accordion.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/accordion/index.ts",
+      "path": "packages/components/src/radio/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmAccordion",
+          "name": "LmRadio",
           "declaration": {
-            "name": "LmAccordion",
-            "module": "./accordion.js"
+            "name": "LmRadio",
+            "module": "./radio.js"
           }
         },
         {
           "kind": "js",
-          "name": "LmAccordionItem",
+          "name": "RadioSize",
           "declaration": {
-            "name": "LmAccordionItem",
-            "module": "./accordion-item.js"
+            "name": "RadioSize",
+            "module": "./radio.js"
           }
         }
       ]
@@ -10474,35 +10482,129 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/spinner/spinner.ts",
+      "path": "packages/components/src/pagination/pagination.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A loading indicator with a status role.",
-          "name": "LmSpinner",
+          "description": "Page navigation for lists and tables.\n\nPages are 1-based. The control renders boundary pages, siblings around the\ncurrent page and ellipses for gaps. Buttons are native, so keyboard and\nassistive technology support comes from the platform.",
+          "name": "LmPagination",
           "cssProperties": [
             {
-              "description": "Spinner width and height.",
-              "name": "--lm-spinner-size"
+              "description": "Space between page controls.",
+              "name": "--lm-pagination-gap"
+            },
+            {
+              "description": "Minimum control size.",
+              "name": "--lm-pagination-size"
+            },
+            {
+              "description": "Control background.",
+              "name": "--lm-pagination-bg"
+            },
+            {
+              "description": "Control text color.",
+              "name": "--lm-pagination-color"
+            },
+            {
+              "description": "Current page background.",
+              "name": "--lm-pagination-current-bg"
+            },
+            {
+              "description": "Current page text color.",
+              "name": "--lm-pagination-current-color"
             }
           ],
           "cssParts": [
             {
-              "description": "The spinning element.",
-              "name": "base"
+              "description": "The navigation landmark.",
+              "name": "nav"
+            },
+            {
+              "description": "The ordered list.",
+              "name": "list"
+            },
+            {
+              "description": "Each list item.",
+              "name": "item"
+            },
+            {
+              "description": "Page buttons.",
+              "name": "button"
+            },
+            {
+              "description": "The current page button.",
+              "name": "current"
+            },
+            {
+              "description": "Previous page button.",
+              "name": "prev"
+            },
+            {
+              "description": "Next page button.",
+              "name": "next"
+            },
+            {
+              "description": "Truncation indicator.",
+              "name": "ellipsis"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "size",
+              "name": "page",
               "privacy": "public",
               "type": {
-                "text": "SpinnerSize"
+                "text": "number"
               },
-              "description": "Spinner size.",
-              "default": "'md'",
-              "attribute": "size",
+              "description": "Current page, 1-based.",
+              "default": "1",
+              "attribute": "page",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Total number of pages.",
+              "default": "1",
+              "attribute": "total",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "siblings",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown on each side of the current page.",
+              "default": "1",
+              "attribute": "siblings"
+            },
+            {
+              "kind": "field",
+              "name": "boundary",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown at each boundary.",
+              "default": "1",
+              "attribute": "boundary"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every control.",
+              "default": "false",
+              "attribute": "disabled",
               "reflects": true
             },
             {
@@ -10512,27 +10614,127 @@
               "type": {
                 "text": "string"
               },
-              "description": "Accessible loading message.",
+              "description": "Accessible name for the navigation landmark.",
               "default": "''",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "PaginationItem[]"
+              },
+              "description": "Pages to render, with `ellipsis` markers for gaps.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "maxPage",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "currentPage",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setPage",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderButton",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "PaginationItem"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the page changes. `detail` has `page` and `previousPage`.",
+              "name": "lm-change"
             }
           ],
           "attributes": [
             {
-              "name": "size",
+              "name": "page",
               "type": {
-                "text": "SpinnerSize"
+                "text": "number"
               },
-              "description": "Spinner size.",
-              "default": "'md'",
-              "fieldName": "size"
+              "description": "Current page, 1-based.",
+              "default": "1",
+              "fieldName": "page"
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "description": "Total number of pages.",
+              "default": "1",
+              "fieldName": "total"
+            },
+            {
+              "name": "siblings",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown on each side of the current page.",
+              "default": "1",
+              "fieldName": "siblings"
+            },
+            {
+              "name": "boundary",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown at each boundary.",
+              "default": "1",
+              "fieldName": "boundary"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every control.",
+              "default": "false",
+              "fieldName": "disabled"
             },
             {
               "name": "label",
               "type": {
                 "text": "string"
               },
-              "description": "Accessible loading message.",
+              "description": "Accessible name for the navigation landmark.",
               "default": "''",
               "fieldName": "label"
             }
@@ -10541,41 +10743,49 @@
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-spinner",
+          "tagName": "lm-pagination",
           "customElement": true,
-          "summary": "Accessible loading spinner."
+          "summary": "Accessible pagination with boundary pages, siblings and ellipses."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmSpinner",
+          "name": "LmPagination",
           "declaration": {
-            "name": "LmSpinner",
-            "module": "packages/components/src/spinner/spinner.ts"
+            "name": "LmPagination",
+            "module": "packages/components/src/pagination/pagination.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/spinner/index.ts",
+      "path": "packages/components/src/pagination/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmSpinner",
+          "name": "LmPagination",
           "declaration": {
-            "name": "LmSpinner",
-            "module": "./spinner.js"
+            "name": "LmPagination",
+            "module": "./pagination.js"
           }
         },
         {
           "kind": "js",
-          "name": "SpinnerSize",
+          "name": "PaginationChangeDetail",
           "declaration": {
-            "name": "SpinnerSize",
-            "module": "./spinner.js"
+            "name": "PaginationChangeDetail",
+            "module": "./pagination.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaginationItem",
+          "declaration": {
+            "name": "PaginationItem",
+            "module": "./pagination.js"
           }
         }
       ]
@@ -11534,129 +11744,35 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/pagination/pagination.ts",
+      "path": "packages/components/src/spinner/spinner.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "Page navigation for lists and tables.\n\nPages are 1-based. The control renders boundary pages, siblings around the\ncurrent page and ellipses for gaps. Buttons are native, so keyboard and\nassistive technology support comes from the platform.",
-          "name": "LmPagination",
+          "description": "A loading indicator with a status role.",
+          "name": "LmSpinner",
           "cssProperties": [
             {
-              "description": "Space between page controls.",
-              "name": "--lm-pagination-gap"
-            },
-            {
-              "description": "Minimum control size.",
-              "name": "--lm-pagination-size"
-            },
-            {
-              "description": "Control background.",
-              "name": "--lm-pagination-bg"
-            },
-            {
-              "description": "Control text color.",
-              "name": "--lm-pagination-color"
-            },
-            {
-              "description": "Current page background.",
-              "name": "--lm-pagination-current-bg"
-            },
-            {
-              "description": "Current page text color.",
-              "name": "--lm-pagination-current-color"
+              "description": "Spinner width and height.",
+              "name": "--lm-spinner-size"
             }
           ],
           "cssParts": [
             {
-              "description": "The navigation landmark.",
-              "name": "nav"
-            },
-            {
-              "description": "The ordered list.",
-              "name": "list"
-            },
-            {
-              "description": "Each list item.",
-              "name": "item"
-            },
-            {
-              "description": "Page buttons.",
-              "name": "button"
-            },
-            {
-              "description": "The current page button.",
-              "name": "current"
-            },
-            {
-              "description": "Previous page button.",
-              "name": "prev"
-            },
-            {
-              "description": "Next page button.",
-              "name": "next"
-            },
-            {
-              "description": "Truncation indicator.",
-              "name": "ellipsis"
+              "description": "The spinning element.",
+              "name": "base"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "page",
+              "name": "size",
               "privacy": "public",
               "type": {
-                "text": "number"
+                "text": "SpinnerSize"
               },
-              "description": "Current page, 1-based.",
-              "default": "1",
-              "attribute": "page",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "total",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Total number of pages.",
-              "default": "1",
-              "attribute": "total",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "siblings",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown on each side of the current page.",
-              "default": "1",
-              "attribute": "siblings"
-            },
-            {
-              "kind": "field",
-              "name": "boundary",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown at each boundary.",
-              "default": "1",
-              "attribute": "boundary"
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables every control.",
-              "default": "false",
-              "attribute": "disabled",
+              "description": "Spinner size.",
+              "default": "'md'",
+              "attribute": "size",
               "reflects": true
             },
             {
@@ -11666,127 +11782,27 @@
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name for the navigation landmark.",
+              "description": "Accessible loading message.",
               "default": "''",
               "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "items",
-              "type": {
-                "text": "PaginationItem[]"
-              },
-              "description": "Pages to render, with `ellipsis` markers for gaps.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "maxPage",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "currentPage",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "setPage",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "page",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "renderButton",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "item",
-                  "type": {
-                    "text": "PaginationItem"
-                  }
-                }
-              ]
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the page changes. `detail` has `page` and `previousPage`.",
-              "name": "lm-change"
             }
           ],
           "attributes": [
             {
-              "name": "page",
+              "name": "size",
               "type": {
-                "text": "number"
+                "text": "SpinnerSize"
               },
-              "description": "Current page, 1-based.",
-              "default": "1",
-              "fieldName": "page"
-            },
-            {
-              "name": "total",
-              "type": {
-                "text": "number"
-              },
-              "description": "Total number of pages.",
-              "default": "1",
-              "fieldName": "total"
-            },
-            {
-              "name": "siblings",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown on each side of the current page.",
-              "default": "1",
-              "fieldName": "siblings"
-            },
-            {
-              "name": "boundary",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown at each boundary.",
-              "default": "1",
-              "fieldName": "boundary"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables every control.",
-              "default": "false",
-              "fieldName": "disabled"
+              "description": "Spinner size.",
+              "default": "'md'",
+              "fieldName": "size"
             },
             {
               "name": "label",
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name for the navigation landmark.",
+              "description": "Accessible loading message.",
               "default": "''",
               "fieldName": "label"
             }
@@ -11795,49 +11811,41 @@
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-pagination",
+          "tagName": "lm-spinner",
           "customElement": true,
-          "summary": "Accessible pagination with boundary pages, siblings and ellipses."
+          "summary": "Accessible loading spinner."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmPagination",
+          "name": "LmSpinner",
           "declaration": {
-            "name": "LmPagination",
-            "module": "packages/components/src/pagination/pagination.ts"
+            "name": "LmSpinner",
+            "module": "packages/components/src/spinner/spinner.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/pagination/index.ts",
+      "path": "packages/components/src/spinner/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmPagination",
+          "name": "LmSpinner",
           "declaration": {
-            "name": "LmPagination",
-            "module": "./pagination.js"
+            "name": "LmSpinner",
+            "module": "./spinner.js"
           }
         },
         {
           "kind": "js",
-          "name": "PaginationChangeDetail",
+          "name": "SpinnerSize",
           "declaration": {
-            "name": "PaginationChangeDetail",
-            "module": "./pagination.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaginationItem",
-          "declaration": {
-            "name": "PaginationItem",
-            "module": "./pagination.js"
+            "name": "SpinnerSize",
+            "module": "./spinner.js"
           }
         }
       ]
@@ -12438,6 +12446,574 @@
           "declaration": {
             "name": "LmDialog",
             "module": "packages/components/src/dialog/dialog.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/menu/menu.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A navigation menu with an optional anchored popover or sheet presentation.\n\nThe trigger is supplied through the `trigger` slot. Items are `lm-menu-item`\nchildren. A nested `lm-menu` in an item's `submenu` slot creates a multilevel\nmenu; hover transitions use `SafeTriangleController` and a 50 ms grace.",
+          "name": "LmMenu",
+          "cssProperties": [
+            {
+              "description": "Surface background.",
+              "name": "--lm-menu-bg"
+            },
+            {
+              "description": "Surface text color.",
+              "name": "--lm-menu-color"
+            },
+            {
+              "description": "Surface corner radius.",
+              "name": "--lm-menu-radius"
+            },
+            {
+              "description": "Minimum surface width.",
+              "name": "--lm-menu-min-inline"
+            },
+            {
+              "description": "Maximum surface height.",
+              "name": "--lm-menu-max-block"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The floating surface.",
+              "name": "surface"
+            },
+            {
+              "description": "The menu container.",
+              "name": "menu"
+            },
+            {
+              "description": "The sheet panel when the effective presentation is sheet.",
+              "name": "sheet"
+            },
+            {
+              "description": "The modal backdrop in the sheet presentation.",
+              "name": "backdrop"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The element that opens the menu.",
+              "name": "trigger"
+            },
+            {
+              "description": "`lm-menu-item` children.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables opening the menu.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the menu.",
+              "default": "''",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "LmMenuItem[]"
+              },
+              "description": "Direct menu items, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "nested",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether this menu is rendered as another item's submenu.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "triggerElement",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "default": "this.anchor"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "syncItems",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleOpened",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "itemFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmMenuItem | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the menu opens. `detail.presentation` is effective.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Emitted when the menu closes. `detail.presentation` is effective.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables opening the menu.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the menu.",
+              "default": "''",
+              "fieldName": "ariaLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreOverlayElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-menu",
+          "customElement": true,
+          "summary": "Navigation menu with adaptive presentation and nested submenus."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmMenu",
+          "declaration": {
+            "name": "LmMenu",
+            "module": "packages/components/src/menu/menu.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/menu/menu-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An item inside `lm-menu`.\n\nWith `href` the item renders a native link; without it renders a button.\nA nested `lm-menu` in the `submenu` slot turns the item into a submenu\ntrigger, opened on hover, Right Arrow or activation and closed through the\ngeometric safe loop.",
+          "name": "LmMenuItem",
+          "cssProperties": [
+            {
+              "description": "Item padding.",
+              "name": "--lm-menu-item-padding"
+            },
+            {
+              "description": "Item text color.",
+              "name": "--lm-menu-item-color"
+            },
+            {
+              "description": "Hover background.",
+              "name": "--lm-menu-item-hover-bg"
+            },
+            {
+              "description": "Disabled text color.",
+              "name": "--lm-menu-item-disabled-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The link or button row.",
+              "name": "link"
+            },
+            {
+              "description": "The submenu indicator.",
+              "name": "indicator"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Item label.",
+              "name": ""
+            },
+            {
+              "description": "A nested `lm-menu` element.",
+              "name": "submenu"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Destination when the item is a link.",
+              "default": "''",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Link target.",
+              "default": "''",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents activation and focus navigation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "expanded",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the submenu is open.",
+              "default": "false",
+              "attribute": "expanded",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the item is the active roving-tabindex item.",
+              "default": "false",
+              "attribute": "active"
+            },
+            {
+              "kind": "field",
+              "name": "safeTriangle",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new SafeTriangleController({ submenu: () => this.submenuElement, onClose: () => this.closeSubmenu(), delay: 50, })"
+            },
+            {
+              "kind": "field",
+              "name": "pointerInside",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "focusInside",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "submenuElement",
+              "type": {
+                "text": "LmMenu | null"
+              },
+              "description": "Nested menu in the `submenu` slot, if any.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "focusableElement",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openSubmenu",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "closeSubmenu",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerEnter",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerLeave",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusIn",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusOut",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleSubmenuClose",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "closeSiblingSubmenus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleActivate",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Destination when the item is a link.",
+              "default": "''",
+              "fieldName": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string"
+              },
+              "description": "Link target.",
+              "default": "''",
+              "fieldName": "target"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents activation and focus navigation.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the submenu is open.",
+              "default": "false",
+              "fieldName": "expanded"
+            },
+            {
+              "name": "active",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the item is the active roving-tabindex item.",
+              "default": "false",
+              "fieldName": "active"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-menu-item",
+          "customElement": true,
+          "summary": "Menu item with link/button semantics and an optional submenu."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmMenuItem",
+          "declaration": {
+            "name": "LmMenuItem",
+            "module": "packages/components/src/menu/menu-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/menu/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmMenu",
+          "declaration": {
+            "name": "LmMenu",
+            "module": "./menu.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmMenuItem",
+          "declaration": {
+            "name": "LmMenuItem",
+            "module": "./menu-item.js"
           }
         }
       ]

@@ -25,6 +25,7 @@
     "./dist/grid/index.js",
     "./dist/icon/index.js",
     "./dist/input/index.js",
+    "./dist/menu/index.js",
     "./dist/option/index.js",
     "./dist/page-grid/index.js",
     "./dist/pagination/index.js",
@@ -100,6 +101,10 @@
     "./input": {
       "types": "./dist/input/index.d.ts",
       "import": "./dist/input/index.js"
+    },
+    "./menu": {
+      "types": "./dist/menu/index.d.ts",
+      "import": "./dist/menu/index.js"
     },
     "./option": {
       "types": "./dist/option/index.d.ts",

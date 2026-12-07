@@ -35,6 +35,7 @@ Normative contracts live here. They are written in English because they are part
 - [Grid](./components/grid.md)
 - [Icon](./components/icon.md)
 - [Input](./components/input.md)
+- [Menu](./components/menu.md)
 - [Option](./components/option.md)
 - [Page grid](./components/page-grid.md)
 - [Pagination](./components/pagination.md)

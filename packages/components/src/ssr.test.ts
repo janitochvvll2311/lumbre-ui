@@ -21,6 +21,8 @@ import './dropdown/dropdown.js';
 import './grid/grid.js';
 import './icon/icon.js';
 import './input/input.js';
+import './menu/menu.js';
+import './menu/menu-item.js';
 import './option/option.js';
 import './page-grid/page-grid.js';
 import './pagination/pagination.js';
@@ -81,6 +83,12 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-grid', html`<lm-grid><span>A</span></lm-grid>`],
   ['lm-icon', html`<lm-icon name="check"></lm-icon>`],
   ['lm-input', html`<lm-input label="Name" name="name"></lm-input>`],
+  [
+    'lm-menu',
+    html`<lm-menu
+      ><button slot="trigger">Menu</button><lm-menu-item>Profile</lm-menu-item></lm-menu
+    >`,
+  ],
   ['lm-option', html`<lm-option value="a" label="A"></lm-option>`],
   ['lm-page-grid', html`<lm-page-grid><div>A</div></lm-page-grid>`],
   ['lm-pagination', html`<lm-pagination total="12" page="6"></lm-pagination>`],

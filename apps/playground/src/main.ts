@@ -16,6 +16,7 @@ import '@lumbre-ui/components/dropdown';
 import '@lumbre-ui/components/grid';
 import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
+import '@lumbre-ui/components/menu';
 import '@lumbre-ui/components/option';
 import '@lumbre-ui/components/page-grid';
 import '@lumbre-ui/components/pagination';
@@ -448,6 +449,29 @@ app.innerHTML = `
           <lm-button slot="trigger" variant="ghost" disabled>Disabled</lm-button>
           <lm-option value="never">Never</lm-option>
         </lm-dropdown>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Menu</h2>
+      <div class="row">
+        <lm-menu>
+          <lm-button slot="trigger" variant="outline">Actions</lm-button>
+          <lm-menu-item href="#menu-profile">Profile</lm-menu-item>
+          <lm-menu-item>
+            More
+            <lm-menu slot="submenu" placement="right-start">
+              <lm-menu-item href="#menu-settings">Settings</lm-menu-item>
+              <lm-menu-item href="#menu-help">Help</lm-menu-item>
+            </lm-menu>
+          </lm-menu-item>
+          <lm-menu-item href="#menu-archive" disabled>Archive</lm-menu-item>
+        </lm-menu>
+        <lm-menu presentation="sheet" aria-label="Sheet actions">
+          <lm-button slot="trigger" variant="ghost">Sheet menu</lm-button>
+          <lm-menu-item href="#menu-sheet-one">First action</lm-menu-item>
+          <lm-menu-item href="#menu-sheet-two">Second action</lm-menu-item>
+        </lm-menu>
       </div>
     </section>
 
