@@ -70,6 +70,11 @@ body {
   font-size: var(--lm-text-sm-size);
 }
 
+.card-media {
+  block-size: 6rem;
+  background: linear-gradient(135deg, var(--lm-color-accent-soft), var(--lm-color-accent));
+}
+
 .demo-page-grid {
   --lm-content-max: 100%;
   --lm-page-gutter: 0;

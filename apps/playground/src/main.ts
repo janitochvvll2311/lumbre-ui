@@ -2,10 +2,13 @@ import { resolveViewport, type ViewportMode } from '@lumbre-ui/core';
 import type { LmToast } from '@lumbre-ui/components';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
+import '@lumbre-ui/components/badge';
 import '@lumbre-ui/components/button';
+import '@lumbre-ui/components/card';
 import '@lumbre-ui/components/checkbox';
 import '@lumbre-ui/components/cluster';
 import '@lumbre-ui/components/dialog';
+import '@lumbre-ui/components/divider';
 import '@lumbre-ui/components/drawer';
 import '@lumbre-ui/components/dropdown';
 import '@lumbre-ui/components/grid';
@@ -304,6 +307,60 @@ app.innerHTML = `
         <div class="demo-item" data-span="4">Card · 4/12</div>
         <div class="demo-item" data-span="4">Card · 4/12</div>
       </lm-page-grid>
+    </section>
+
+    <section class="section">
+      <h2>Badge</h2>
+      <div class="row">
+        <lm-badge>Neutral</lm-badge>
+        <lm-badge tone="primary">Primary</lm-badge>
+        <lm-badge tone="success">Active</lm-badge>
+        <lm-badge tone="warning">Review</lm-badge>
+        <lm-badge tone="danger">Failed</lm-badge>
+      </div>
+      <div class="row" style="margin-block-start: var(--lm-space-3)">
+        <lm-badge variant="solid">Solid</lm-badge>
+        <lm-badge variant="outline">Outline</lm-badge>
+        <lm-badge size="sm">Small</lm-badge>
+        <lm-badge size="lg" pill>Pill</lm-badge>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Divider</h2>
+      <lm-stack gap="md">
+        <span>Section above</span>
+        <lm-divider></lm-divider>
+        <span>Section below</span>
+        <lm-cluster gap="sm">
+          <span>Inbox</span>
+          <lm-divider vertical></lm-divider>
+          <span>Archive</span>
+          <lm-divider vertical></lm-divider>
+          <span>Trash</span>
+        </lm-cluster>
+      </lm-stack>
+    </section>
+
+    <section class="section">
+      <h2>Card</h2>
+      <lm-grid min="16rem" gap="md">
+        <lm-card>
+          <h3 slot="header">Account</h3>
+          <p>Signed in as Ada Lovelace.</p>
+          <lm-badge slot="footer" tone="success">Active</lm-badge>
+        </lm-card>
+        <lm-card variant="elevated">
+          <div slot="media" class="card-media"></div>
+          <h3 slot="header">Weekend trail</h3>
+          <p>12 km, moderate difficulty.</p>
+          <lm-button slot="footer" size="sm" variant="outline">Open</lm-button>
+        </lm-card>
+        <lm-card variant="filled">
+          <h3 slot="header">Filled surface</h3>
+          <p>Uses the sunken surface token.</p>
+        </lm-card>
+      </lm-grid>
     </section>
 
     <section class="section">

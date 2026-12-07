@@ -18,9 +18,27 @@
     "ignore": ["lit", "lit/*", "@lit/localize"]
   },
   {
+    "name": "lm-badge",
+    "path": "packages/components/dist/badge/index.js",
+    "limit": "1.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-button",
     "path": "packages/components/dist/button/index.js",
     "limit": "2.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-card",
+    "path": "packages/components/dist/card/index.js",
+    "limit": "1.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-divider",
+    "path": "packages/components/dist/divider/index.js",
+    "limit": "1 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

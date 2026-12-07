@@ -11,10 +11,13 @@
   ],
   "sideEffects": [
     "./dist/index.js",
+    "./dist/badge/index.js",
     "./dist/button/index.js",
+    "./dist/card/index.js",
     "./dist/checkbox/index.js",
     "./dist/cluster/index.js",
     "./dist/dialog/index.js",
+    "./dist/divider/index.js",
     "./dist/drawer/index.js",
     "./dist/dropdown/index.js",
     "./dist/grid/index.js",
@@ -42,6 +45,14 @@
       "types": "./dist/button/index.d.ts",
       "import": "./dist/button/index.js"
     },
+    "./badge": {
+      "types": "./dist/badge/index.d.ts",
+      "import": "./dist/badge/index.js"
+    },
+    "./card": {
+      "types": "./dist/card/index.d.ts",
+      "import": "./dist/card/index.js"
+    },
     "./checkbox": {
       "types": "./dist/checkbox/index.d.ts",
       "import": "./dist/checkbox/index.js"
@@ -53,6 +64,10 @@
     "./dialog": {
       "types": "./dist/dialog/index.d.ts",
       "import": "./dist/dialog/index.js"
+    },
+    "./divider": {
+      "types": "./dist/divider/index.d.ts",
+      "import": "./dist/divider/index.js"
     },
     "./drawer": {
       "types": "./dist/drawer/index.d.ts",
