@@ -36,6 +36,23 @@ afterEach(() => {
 });
 
 describe('lm-dialog in the browser', () => {
+  it('keeps a closed dialog out of the layout', async () => {
+    const { dialog } = createDialog();
+    await dialog.updateComplete;
+
+    const native = dialog.shadowRoot?.querySelector('dialog') as HTMLDialogElement;
+    expect(getComputedStyle(native).display).toBe('none');
+    expect(native.getBoundingClientRect().height).toBe(0);
+
+    dialog.show();
+    await dialog.updateComplete;
+    expect(getComputedStyle(native).display).toBe('flex');
+
+    dialog.hide();
+    await dialog.updateComplete;
+    expect(getComputedStyle(native).display).toBe('none');
+  });
+
   it('traps focus, closes on Escape and restores the trigger', async () => {
     const { dialog, trigger } = createDialog();
     await dialog.updateComplete;

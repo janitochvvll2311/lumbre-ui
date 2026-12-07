@@ -25,6 +25,23 @@ afterEach(() => {
 });
 
 describe('lm-drawer in the browser', () => {
+  it('keeps a closed drawer out of the layout', async () => {
+    const { drawer } = createDrawer();
+    await drawer.updateComplete;
+
+    const native = drawer.shadowRoot?.querySelector('dialog') as HTMLDialogElement;
+    expect(getComputedStyle(native).display).toBe('none');
+    expect(native.getBoundingClientRect().height).toBe(0);
+
+    drawer.show();
+    await drawer.updateComplete;
+    expect(getComputedStyle(native).display).toBe('flex');
+
+    drawer.hide();
+    await drawer.updateComplete;
+    expect(getComputedStyle(native).display).toBe('none');
+  });
+
   it('opens from the edge, locks scroll and restores focus on Escape', async () => {
     const { drawer, trigger } = createDrawer();
     await drawer.updateComplete;
