@@ -1,5 +1,5 @@
 import { resolveViewport, type ViewportMode } from '@lumbre-ui/core';
-import type { LmMenu, LmToast } from '@lumbre-ui/components';
+import type { LmMenu, LmTab, LmTabPanel, LmTabs, LmToast } from '@lumbre-ui/components';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/accordion';
@@ -417,6 +417,45 @@ app.innerHTML = `
     </section>
 
     <section class="section">
+      <h2>Lazy tabs</h2>
+      <lm-tabs selected="summary">
+        <lm-tab name="summary">Summary</lm-tab>
+        <lm-tab name="details">Details</lm-tab>
+        <lm-tab-panel slot="panel" name="summary">
+          <p>This panel is rendered immediately.</p>
+        </lm-tab-panel>
+        <lm-tab-panel slot="panel" name="details" lazy>
+          <template>
+            <p>This content was inert until you opened the Details tab.</p>
+            <p>It is cloned once and stays mounted while the tabs live.</p>
+          </template>
+        </lm-tab-panel>
+      </lm-tabs>
+      <p class="muted">
+        The lazy panel keeps its template out of the DOM until the first activation.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Dynamic tabs</h2>
+      <div class="row">
+        <lm-button id="add-dynamic-tab">Add tab</lm-button>
+        <lm-button id="remove-dynamic-tab" variant="outline">Remove selected</lm-button>
+        <lm-button id="move-tab-left" variant="ghost">Move left</lm-button>
+        <lm-button id="move-tab-right" variant="ghost">Move right</lm-button>
+      </div>
+      <lm-tabs id="dynamic-tabs" selected="dynamic-1">
+        <lm-tab name="dynamic-1">Tab 1</lm-tab>
+        <lm-tab-panel slot="panel" name="dynamic-1"><p>Content for tab 1.</p></lm-tab-panel>
+        <lm-tab name="dynamic-2">Tab 2</lm-tab>
+        <lm-tab-panel slot="panel" name="dynamic-2"><p>Content for tab 2.</p></lm-tab-panel>
+      </lm-tabs>
+      <p class="muted">
+        Tabs are added, removed and reordered as light DOM children; the component syncs by name.
+      </p>
+    </section>
+
+    <section class="section">
       <h2>Badge</h2>
       <div class="row">
         <lm-badge>Neutral</lm-badge>
@@ -713,6 +752,44 @@ pagination?.addEventListener('lm-change', (event) => {
   const detail = (event as CustomEvent<{ page: number }>).detail;
   if (paginationValue) paginationValue.textContent = `Page ${detail.page} of 12`;
 });
+
+const dynamicTabs = document.querySelector<LmTabs>('#dynamic-tabs');
+let dynamicTabCount = 2;
+
+document.querySelector('#add-dynamic-tab')?.addEventListener('click', () => {
+  if (!dynamicTabs) return;
+  const index = ++dynamicTabCount;
+  const name = `dynamic-${index}`;
+  const tab = document.createElement('lm-tab') as LmTab;
+  tab.name = name;
+  tab.textContent = `Tab ${index}`;
+  const panel = document.createElement('lm-tab-panel') as LmTabPanel;
+  panel.slot = 'panel';
+  panel.name = name;
+  panel.textContent = `Content for tab ${index}.`;
+  dynamicTabs.append(tab, panel);
+  dynamicTabs.select(name);
+});
+
+document.querySelector('#remove-dynamic-tab')?.addEventListener('click', () => {
+  if (!dynamicTabs || dynamicTabs.tabs.length <= 1) return;
+  const selected = dynamicTabs.selected;
+  dynamicTabs.tabs.find((tab) => tab.name === selected)?.remove();
+  dynamicTabs.panels.find((panel) => panel.name === selected)?.remove();
+});
+
+function moveSelectedTab(direction: -1 | 1): void {
+  if (!dynamicTabs) return;
+  const tabs = dynamicTabs.tabs;
+  const index = tabs.findIndex((tab) => tab.name === dynamicTabs.selected);
+  const target = tabs[index + direction];
+  if (index < 0 || !target) return;
+  if (direction < 0) dynamicTabs.insertBefore(tabs[index]!, target);
+  else dynamicTabs.insertBefore(tabs[index]!, target.nextSibling);
+}
+
+document.querySelector('#move-tab-left')?.addEventListener('click', () => moveSelectedTab(-1));
+document.querySelector('#move-tab-right')?.addEventListener('click', () => moveSelectedTab(1));
 
 function wireOpen(buttonId: string, targetId: string): void {
   const button = document.querySelector(buttonId);
