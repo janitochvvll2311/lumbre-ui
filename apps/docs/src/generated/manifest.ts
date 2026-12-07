@@ -123,6 +123,166 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-breadcrumb",
+    "name": "LmBreadcrumb",
+    "summary": "Accessible breadcrumb navigation landmark.",
+    "description": "A navigation trail for the current page position.\n\nThe default slot takes `lm-breadcrumb-item` children. The container renders\na labelled navigation landmark and an ordered list; each item supplies its\nown separator and link semantics.",
+    "attributes": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the navigation landmark."
+      }
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the navigation landmark."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "`lm-breadcrumb-item` elements."
+      }
+    ],
+    "parts": [
+      {
+        "name": "list",
+        "type": "",
+        "default": "",
+        "description": "The ordered list."
+      },
+      {
+        "name": "nav",
+        "type": "",
+        "default": "",
+        "description": "The navigation landmark."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-breadcrumb-current-color",
+        "type": "",
+        "default": "",
+        "description": "Current page color."
+      },
+      {
+        "name": "--lm-breadcrumb-gap",
+        "type": "",
+        "default": "",
+        "description": "Space between items."
+      },
+      {
+        "name": "--lm-breadcrumb-link-color",
+        "type": "",
+        "default": "",
+        "description": "Link color."
+      },
+      {
+        "name": "--lm-breadcrumb-separator-color",
+        "type": "",
+        "default": "",
+        "description": "Separator color."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-breadcrumb-item",
+    "name": "LmBreadcrumbItem",
+    "summary": "Breadcrumb step with a link, current-page state and separator.",
+    "description": "One step in an `lm-breadcrumb` trail.\n\nSet `href` for a navigable ancestor or `current` for the page the user is on.\nWithout either, the label renders as plain text. The separator is hidden on\nthe first item automatically.",
+    "attributes": [
+      {
+        "name": "current",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the step as the current page."
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "default": "''",
+        "description": "Destination for an ancestor step."
+      },
+      {
+        "name": "separator",
+        "type": "string",
+        "default": "'›'",
+        "description": "Separator rendered before the step."
+      }
+    ],
+    "properties": [
+      {
+        "name": "current",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the step as the current page."
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "default": "''",
+        "description": "Destination for an ancestor step."
+      },
+      {
+        "name": "separator",
+        "type": "string",
+        "default": "'›'",
+        "description": "Separator rendered before the step."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Step label."
+      }
+    ],
+    "parts": [
+      {
+        "name": "link",
+        "type": "",
+        "default": "",
+        "description": "The link, current-page label or plain text wrapper."
+      },
+      {
+        "name": "separator",
+        "type": "",
+        "default": "",
+        "description": "The separator before the step."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-breadcrumb-current-color",
+        "type": "",
+        "default": "",
+        "description": "Current page color."
+      },
+      {
+        "name": "--lm-breadcrumb-link-color",
+        "type": "",
+        "default": "",
+        "description": "Link color."
+      },
+      {
+        "name": "--lm-breadcrumb-separator-color",
+        "type": "",
+        "default": "",
+        "description": "Separator color."
+      }
+    ]
+  },
+  {
     "tagName": "lm-button",
     "name": "LmButton",
     "summary": "Action button with variants, tones, sizes and a loading state.",
@@ -1953,6 +2113,191 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Space between rows and columns."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-pagination",
+    "name": "LmPagination",
+    "summary": "Accessible pagination with boundary pages, siblings and ellipses.",
+    "description": "Page navigation for lists and tables.\n\nPages are 1-based. The control renders boundary pages, siblings around the\ncurrent page and ellipses for gaps. Buttons are native, so keyboard and\nassistive technology support comes from the platform.",
+    "attributes": [
+      {
+        "name": "boundary",
+        "type": "number",
+        "default": "1",
+        "description": "Pages shown at each boundary."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables every control."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the navigation landmark."
+      },
+      {
+        "name": "page",
+        "type": "number",
+        "default": "1",
+        "description": "Current page, 1-based."
+      },
+      {
+        "name": "siblings",
+        "type": "number",
+        "default": "1",
+        "description": "Pages shown on each side of the current page."
+      },
+      {
+        "name": "total",
+        "type": "number",
+        "default": "1",
+        "description": "Total number of pages."
+      }
+    ],
+    "properties": [
+      {
+        "name": "boundary",
+        "type": "number",
+        "default": "1",
+        "description": "Pages shown at each boundary."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables every control."
+      },
+      {
+        "name": "items",
+        "type": "PaginationItem[]",
+        "default": "",
+        "description": "Pages to render, with `ellipsis` markers for gaps."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the navigation landmark."
+      },
+      {
+        "name": "page",
+        "type": "number",
+        "default": "1",
+        "description": "Current page, 1-based."
+      },
+      {
+        "name": "siblings",
+        "type": "number",
+        "default": "1",
+        "description": "Pages shown on each side of the current page."
+      },
+      {
+        "name": "total",
+        "type": "number",
+        "default": "1",
+        "description": "Total number of pages."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the page changes. `detail` has `page` and `previousPage`."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "button",
+        "type": "",
+        "default": "",
+        "description": "Page buttons."
+      },
+      {
+        "name": "current",
+        "type": "",
+        "default": "",
+        "description": "The current page button."
+      },
+      {
+        "name": "ellipsis",
+        "type": "",
+        "default": "",
+        "description": "Truncation indicator."
+      },
+      {
+        "name": "item",
+        "type": "",
+        "default": "",
+        "description": "Each list item."
+      },
+      {
+        "name": "list",
+        "type": "",
+        "default": "",
+        "description": "The ordered list."
+      },
+      {
+        "name": "nav",
+        "type": "",
+        "default": "",
+        "description": "The navigation landmark."
+      },
+      {
+        "name": "next",
+        "type": "",
+        "default": "",
+        "description": "Next page button."
+      },
+      {
+        "name": "prev",
+        "type": "",
+        "default": "",
+        "description": "Previous page button."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-pagination-bg",
+        "type": "",
+        "default": "",
+        "description": "Control background."
+      },
+      {
+        "name": "--lm-pagination-color",
+        "type": "",
+        "default": "",
+        "description": "Control text color."
+      },
+      {
+        "name": "--lm-pagination-current-bg",
+        "type": "",
+        "default": "",
+        "description": "Current page background."
+      },
+      {
+        "name": "--lm-pagination-current-color",
+        "type": "",
+        "default": "",
+        "description": "Current page text color."
+      },
+      {
+        "name": "--lm-pagination-gap",
+        "type": "",
+        "default": "",
+        "description": "Space between page controls."
+      },
+      {
+        "name": "--lm-pagination-size",
+        "type": "",
+        "default": "",
+        "description": "Minimum control size."
       }
     ]
   },

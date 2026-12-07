@@ -16,6 +16,7 @@ export default defineConfig({
       entry: {
         index: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
         'badge/index': fileURLToPath(new URL('./src/badge/index.ts', import.meta.url)),
+        'breadcrumb/index': fileURLToPath(new URL('./src/breadcrumb/index.ts', import.meta.url)),
         'button/index': fileURLToPath(new URL('./src/button/index.ts', import.meta.url)),
         'card/index': fileURLToPath(new URL('./src/card/index.ts', import.meta.url)),
         'checkbox/index': fileURLToPath(new URL('./src/checkbox/index.ts', import.meta.url)),
@@ -29,6 +30,7 @@ export default defineConfig({
         'input/index': fileURLToPath(new URL('./src/input/index.ts', import.meta.url)),
         'option/index': fileURLToPath(new URL('./src/option/index.ts', import.meta.url)),
         'page-grid/index': fileURLToPath(new URL('./src/page-grid/index.ts', import.meta.url)),
+        'pagination/index': fileURLToPath(new URL('./src/pagination/index.ts', import.meta.url)),
         'radio/index': fileURLToPath(new URL('./src/radio/index.ts', import.meta.url)),
         'radio-group/index': fileURLToPath(new URL('./src/radio-group/index.ts', import.meta.url)),
         'select/index': fileURLToPath(new URL('./src/select/index.ts', import.meta.url)),

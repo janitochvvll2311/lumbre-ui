@@ -24,6 +24,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-breadcrumb",
+    "path": "packages/components/dist/breadcrumb/index.js",
+    "limit": "1.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-button",
     "path": "packages/components/dist/button/index.js",
     "limit": "2.5 kB",
@@ -99,6 +105,12 @@
     "name": "lm-page-grid",
     "path": "packages/components/dist/page-grid/index.js",
     "limit": "1 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-pagination",
+    "path": "packages/components/dist/pagination/index.js",
+    "limit": "2.5 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

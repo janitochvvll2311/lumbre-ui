@@ -7,6 +7,8 @@ import { collectResultSync } from '@lit-labs/ssr/lib/render-result.js';
 
 import './button/button.js';
 import './badge/badge.js';
+import './breadcrumb/breadcrumb.js';
+import './breadcrumb/breadcrumb-item.js';
 import './card/card.js';
 import './checkbox/checkbox.js';
 import './cluster/cluster.js';
@@ -19,6 +21,7 @@ import './icon/icon.js';
 import './input/input.js';
 import './option/option.js';
 import './page-grid/page-grid.js';
+import './pagination/pagination.js';
 import './radio/radio.js';
 import './radio-group/radio-group.js';
 import './select/select.js';
@@ -41,6 +44,13 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
     >`,
   ],
   ['lm-checkbox', html`<lm-checkbox>Accept</lm-checkbox>`],
+  [
+    'lm-breadcrumb',
+    html`<lm-breadcrumb
+      ><lm-breadcrumb-item href="/">Home</lm-breadcrumb-item
+      ><lm-breadcrumb-item current>Data</lm-breadcrumb-item></lm-breadcrumb
+    >`,
+  ],
   ['lm-cluster', html`<lm-cluster><span>A</span></lm-cluster>`],
   ['lm-divider', html`<lm-divider></lm-divider>`],
   [
@@ -62,6 +72,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-input', html`<lm-input label="Name" name="name"></lm-input>`],
   ['lm-option', html`<lm-option value="a" label="A"></lm-option>`],
   ['lm-page-grid', html`<lm-page-grid><div>A</div></lm-page-grid>`],
+  ['lm-pagination', html`<lm-pagination total="12" page="6"></lm-pagination>`],
   ['lm-radio', html`<lm-radio value="a">A</lm-radio>`],
   [
     'lm-radio-group',

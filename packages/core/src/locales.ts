@@ -27,6 +27,10 @@ export const templates: Record<string, LocaleModule> = {
       'dialog.close': 'Cerrar',
       'toast.close': 'Cerrar',
       'toast.region': 'Notificaciones',
+      'breadcrumb.label': 'Migas de pan',
+      'pagination.label': 'Paginación',
+      'pagination.previous': 'Página anterior',
+      'pagination.next': 'Página siguiente',
     },
   },
 };
