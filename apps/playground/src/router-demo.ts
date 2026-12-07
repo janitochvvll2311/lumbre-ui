@@ -17,18 +17,25 @@ class RouterDemo extends LitElement {
       {
         path: '/projects',
         title: 'Projects',
-        render: () => html`
+        render: (_params, context) => html`
           <h1>Projects</h1>
-          <p>Choose a project to see URL parameters.</p>
+          <p>Nested layout: the parent shell stays while the child route changes.</p>
+          <div class="project-child">${context.outlet()}</div>
         `,
-      },
-      {
-        path: '/projects/:id',
-        title: ({ id }) => `Project ${id}`,
-        render: ({ id }) => html`
-          <h1>Project ${id}</h1>
-          <p>The route matched <code>/projects/:id</code> with id ${id}.</p>
-        `,
+        children: [
+          {
+            path: '',
+            render: () => html`<p>Choose a project to see URL parameters.</p>`,
+          },
+          {
+            path: ':id',
+            title: ({ id }) => `Project ${id}`,
+            render: ({ id }) => html`
+              <h2>Project ${id}</h2>
+              <p>The child route matched <code>/projects/:id</code> with id ${id}.</p>
+            `,
+          },
+        ],
       },
     ],
     fallback: {
@@ -61,6 +68,16 @@ class RouterDemo extends LitElement {
     h1 {
       margin-block-start: 0;
       font-size: var(--lm-text-lg-size);
+    }
+
+    h2 {
+      margin-block-start: 0;
+      font-size: var(--lm-text-md-size);
+    }
+
+    .project-child {
+      padding-block-start: var(--lm-space-3);
+      border-block-start: 1px solid var(--lm-color-border);
     }
 
     code {

@@ -103,4 +103,78 @@ describe('RouterController', () => {
     expect(document.title).toBe('Report');
     expect(router.loading).toBe(false);
   });
+
+  it('renders nested layouts with the child outlet', async () => {
+    const { router } = createHost({
+      routes: [
+        {
+          path: '/projects',
+          render: (_params, context) => `shell[${context.outlet()}]`,
+          children: [
+            { path: '', render: () => 'list' },
+            { path: ':id', render: ({ id }) => `project ${id}` },
+          ],
+        },
+      ],
+    });
+    await router.ready;
+
+    await router.goto('/projects');
+    expect(router.outlet()).toBe('shell[list]');
+    expect(router.chain).toHaveLength(2);
+
+    await router.goto('/projects/42');
+    expect(router.outlet()).toBe('shell[project 42]');
+    expect(router.params).toEqual({ id: '42' });
+    expect(router.chain.map((route) => route.path)).toEqual(['/projects', ':id']);
+  });
+
+  it('runs parent enter hooks before children and skips the branch when blocked', async () => {
+    const order: string[] = [];
+    const { router } = createHost({
+      routes: [
+        {
+          path: '/admin',
+          enter: () => {
+            order.push('parent');
+            return false;
+          },
+          render: (_params, context) => context.outlet(),
+          children: [
+            {
+              path: 'users',
+              enter: () => {
+                order.push('child');
+              },
+              render: () => 'secret',
+            },
+          ],
+        },
+        { path: '/admin/users', render: () => 'public' },
+      ],
+    });
+    await router.ready;
+
+    await router.goto('/admin/users');
+
+    expect(order).toEqual(['parent']);
+    expect(router.outlet()).toBe('public');
+  });
+
+  it('inherits titles from the closest parent route', async () => {
+    const { router } = createHost({
+      routes: [
+        {
+          path: '/projects',
+          title: 'Projects',
+          render: (_params, context) => context.outlet(),
+          children: [{ path: ':id', render: ({ id }) => `Project ${id}` }],
+        },
+      ],
+    });
+    await router.ready;
+
+    await router.goto('/projects/42');
+    expect(document.title).toBe('Projects');
+  });
 });
