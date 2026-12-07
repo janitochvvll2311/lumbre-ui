@@ -21,6 +21,15 @@ export const tabsStyles = css`
   .panels {
     display: block;
   }
+
+  :host([reorderable]) ::slotted(lm-tab) {
+    cursor: grab;
+  }
+
+  :host([reorderable][data-reordering]) ::slotted(lm-tab) {
+    cursor: grabbing;
+    user-select: none;
+  }
 `;
 
 export const tabStyles = css`
@@ -62,12 +71,36 @@ export const tabStyles = css`
   .base {
     display: inline-flex;
     align-items: center;
+    gap: var(--lm-tab-gap, var(--lm-space-1, 0.25rem));
     padding: var(--lm-tab-padding, var(--lm-space-3, 0.75rem) var(--lm-space-4, 1rem));
+  }
+
+  .close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    border-radius: var(--lm-radius-sm, 0.375rem);
+    color: var(--lm-color-text-muted, #5b6472);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .close:hover {
+    background: var(--lm-color-surface-raised, #ffffff);
+    color: var(--lm-color-text, #16181d);
   }
 
   @media (forced-colors: active) {
     :host([selected]) {
       border-block-end-color: Highlight;
+    }
+
+    .close:hover {
+      background: Highlight;
+      color: HighlightText;
     }
   }
 `;

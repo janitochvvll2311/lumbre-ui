@@ -444,15 +444,34 @@ app.innerHTML = `
         <lm-button id="move-tab-left" variant="ghost">Move left</lm-button>
         <lm-button id="move-tab-right" variant="ghost">Move right</lm-button>
       </div>
-      <lm-tabs id="dynamic-tabs" selected="dynamic-1">
-        <lm-tab name="dynamic-1">Tab 1</lm-tab>
+      <lm-tabs id="dynamic-tabs" selected="dynamic-1" reorderable>
+        <lm-tab name="dynamic-1" closable>Tab 1</lm-tab>
         <lm-tab-panel slot="panel" name="dynamic-1"><p>Content for tab 1.</p></lm-tab-panel>
-        <lm-tab name="dynamic-2">Tab 2</lm-tab>
+        <lm-tab name="dynamic-2" closable>Tab 2</lm-tab>
         <lm-tab-panel slot="panel" name="dynamic-2"><p>Content for tab 2.</p></lm-tab-panel>
       </lm-tabs>
       <p class="muted">
-        Tabs are added, removed and reordered as light DOM children; the component syncs by name.
+        Close with the × or Delete; drag a tab, or use Alt+Left/Right, to reorder.
       </p>
+    </section>
+
+    <section class="section">
+      <h2>Rich tab content</h2>
+      <lm-tabs selected="inbox">
+        <lm-tab name="inbox">
+          <lm-icon name="check"></lm-icon>
+          <span>Inbox</span>
+          <lm-badge tone="primary" pill>4</lm-badge>
+        </lm-tab>
+        <lm-tab name="team">
+          <span class="avatar">A</span>
+          <span>Team</span>
+        </lm-tab>
+        <lm-tab name="archive">Archive</lm-tab>
+        <lm-tab-panel slot="panel" name="inbox"><p>Arbitrary content in the tab trigger.</p></lm-tab-panel>
+        <lm-tab-panel slot="panel" name="team"><p>Icons, avatars, badges and text all fit.</p></lm-tab-panel>
+        <lm-tab-panel slot="panel" name="archive"><p>Nothing archived.</p></lm-tab-panel>
+      </lm-tabs>
     </section>
 
     <section class="section">
@@ -762,6 +781,7 @@ document.querySelector('#add-dynamic-tab')?.addEventListener('click', () => {
   const name = `dynamic-${index}`;
   const tab = document.createElement('lm-tab') as LmTab;
   tab.name = name;
+  tab.closable = true;
   tab.textContent = `Tab ${index}`;
   const panel = document.createElement('lm-tab-panel') as LmTabPanel;
   panel.slot = 'panel';
@@ -776,6 +796,25 @@ document.querySelector('#remove-dynamic-tab')?.addEventListener('click', () => {
   const selected = dynamicTabs.selected;
   dynamicTabs.tabs.find((tab) => tab.name === selected)?.remove();
   dynamicTabs.panels.find((panel) => panel.name === selected)?.remove();
+});
+
+dynamicTabs?.addEventListener('lm-close', (event) => {
+  if (!dynamicTabs || dynamicTabs.tabs.length <= 1) return;
+  const name = (event as CustomEvent<{ name: string }>).detail.name;
+  const index = dynamicTabs.tabs.findIndex((tab) => tab.name === name);
+  if (index < 0) return;
+  const wasSelected = dynamicTabs.selected === name;
+
+  dynamicTabs.tabs[index]?.remove();
+  dynamicTabs.panels.find((panel) => panel.name === name)?.remove();
+
+  if (wasSelected) {
+    const next = dynamicTabs.tabs[Math.min(index, dynamicTabs.tabs.length - 1)];
+    if (next) {
+      dynamicTabs.select(next.name);
+      next.focus();
+    }
+  }
 });
 
 function moveSelectedTab(direction: -1 | 1): void {
