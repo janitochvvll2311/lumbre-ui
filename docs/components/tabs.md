@@ -64,7 +64,7 @@ tabs.addEventListener('lm-close', (event) => {
 });
 ```
 
-With `reorderable`, tabs can be dragged with the pointer or moved with Alt+Left/Right. The component moves the matching panel and emits `lm-reorder` with `{ name, from, to }`.
+With `reorderable`, tabs can be dragged with the pointer or moved with Alt+Left/Right. The component moves the matching panel and emits `lm-reorder` with `{ name, from, to }`. Siblings animate into their new positions with a short FLIP transition; `prefers-reduced-motion` disables it. Each tab shows a drag handle (`part="drag-handle"`) with `touch-action: none`, so touch users can start the gesture without scrolling the tab list.
 
 ```html
 <lm-tabs reorderable>…</lm-tabs>
@@ -140,13 +140,14 @@ When `selected` is empty or invalid, the first enabled tab is selected. The read
 
 ### Parts
 
-| Element        | Part      | Description             |
-| -------------- | --------- | ----------------------- |
-| `lm-tabs`      | `tablist` | The horizontal scroller |
-| `lm-tabs`      | `panels`  | The panel wrapper       |
-| `lm-tab`       | `base`    | The tab surface         |
-| `lm-tab`       | `close`   | The close affordance    |
-| `lm-tab-panel` | `base`    | The panel surface       |
+| Element        | Part          | Description             |
+| -------------- | ------------- | ----------------------- |
+| `lm-tabs`      | `tablist`     | The horizontal scroller |
+| `lm-tabs`      | `panels`      | The panel wrapper       |
+| `lm-tab`       | `base`        | The tab surface         |
+| `lm-tab`       | `drag-handle` | The reorder drag handle |
+| `lm-tab`       | `close`       | The close affordance    |
+| `lm-tab-panel` | `base`        | The panel surface       |
 
 ### Events
 

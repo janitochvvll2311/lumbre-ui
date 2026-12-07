@@ -16,6 +16,7 @@ import { tabStyles } from './tabs.styles.js';
  * @slot - Arbitrary tab content: text, media, badges or other inline elements.
  *
  * @part base - The tab surface.
+ * @part drag-handle - The reorder handle shown by `lm-tabs[reorderable]`.
  * @part close - The close affordance when `closable`.
  *
  * @cssprop --lm-tab-gap - Space between the content and the close affordance.
@@ -34,6 +35,7 @@ export class LmTab extends LumbreElement {
     selected: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
     closable: { type: Boolean, reflect: true },
+    dragHandle: { type: Boolean },
     controls: { type: String },
   };
 
@@ -45,6 +47,8 @@ export class LmTab extends LumbreElement {
   declare disabled: boolean;
   /** Shows a close affordance and enables Delete/Backspace. */
   declare closable: boolean;
+  /** Shows the drag handle used by `lm-tabs[reorderable]`. */
+  declare dragHandle: boolean;
   /** ID of the controlled panel, managed by `lm-tabs`. */
   declare controls: string;
 
@@ -54,6 +58,7 @@ export class LmTab extends LumbreElement {
     this.selected = false;
     this.disabled = false;
     this.closable = false;
+    this.dragHandle = false;
     this.controls = '';
   }
 
@@ -92,6 +97,11 @@ export class LmTab extends LumbreElement {
 
   protected render() {
     return html`<span part="base" class="base">
+      ${
+        this.dragHandle
+          ? html`<span part="drag-handle" class="drag-handle" aria-hidden="true"></span>`
+          : nothing
+      }
       <slot></slot>
       ${
         this.closable

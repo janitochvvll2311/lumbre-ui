@@ -202,12 +202,15 @@ describe('lm-tabs in the browser', () => {
     tabs.addEventListener('lm-reorder', onReorder);
     const from = tabItems[0]!.getBoundingClientRect();
     const to = tabItems[2]!.getBoundingClientRect();
+    const handle = tabItems[0]!.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    if (!handle) throw new Error('Missing drag handle');
 
-    tabItems[0]!.dispatchEvent(
+    handle.dispatchEvent(
       new PointerEvent('pointerdown', {
         bubbles: true,
         composed: true,
         button: 0,
+        isPrimary: true,
         clientX: from.left + 4,
         clientY: from.top + from.height / 2,
       }),
@@ -219,6 +222,12 @@ describe('lm-tabs in the browser', () => {
         clientY: to.top + to.height / 2,
       }),
     );
+
+    const animations = tabs.tabs
+      .filter((tab) => tab !== tabItems[0])
+      .flatMap((tab) => tab.getAnimations());
+    expect(animations.length).toBeGreaterThan(0);
+
     document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
     await tabs.updateComplete;
 
