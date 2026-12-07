@@ -22,6 +22,191 @@ export interface ComponentDoc {
 
 export const components: ComponentDoc[] = [
   {
+    "tagName": "lm-accordion",
+    "name": "LmAccordion",
+    "summary": "Single or multiple accordion with keyboard navigation.",
+    "description": "A set of collapsible `lm-accordion-item` panels.\n\nSingle mode opens one item at a time; set `multiple` to allow several.\nArrow keys, Home and End move focus between enabled headers.",
+    "attributes": [
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "default": "false",
+        "description": "Allows more than one open item."
+      }
+    ],
+    "properties": [
+      {
+        "name": "items",
+        "type": "LmAccordionItem[]",
+        "default": "",
+        "description": "Direct accordion items, in DOM order."
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "default": "false",
+        "description": "Allows more than one open item."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "`lm-accordion-item` elements."
+      }
+    ],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The accordion wrapper."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-accordion-border",
+        "type": "",
+        "default": "",
+        "description": "Divider color."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-accordion-item",
+    "name": "LmAccordionItem",
+    "summary": "Collapsible accordion item with a heading trigger and panel.",
+    "description": "One collapsible panel inside an `lm-accordion`.\n\nThe header slot holds the trigger content. The default slot is the panel\nbody. Headers are native buttons inside a configurable heading level.",
+    "attributes": [
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents toggling."
+      },
+      {
+        "name": "heading-level",
+        "type": "number",
+        "default": "3",
+        "description": "Heading level for the trigger, 1–6."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Header text fallback when no `header` content is slotted."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the panel is expanded."
+      }
+    ],
+    "properties": [
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents toggling."
+      },
+      {
+        "name": "headingLevel",
+        "type": "number",
+        "default": "3",
+        "description": "Heading level for the trigger, 1–6."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Header text fallback when no `header` content is slotted."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the panel is expanded."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the item closes."
+      },
+      {
+        "name": "lm-open",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the item opens."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Panel body."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "Header content. Takes precedence over `label`."
+      }
+    ],
+    "parts": [
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "The trigger button."
+      },
+      {
+        "name": "heading",
+        "type": "",
+        "default": "",
+        "description": "The heading wrapper."
+      },
+      {
+        "name": "item",
+        "type": "",
+        "default": "",
+        "description": "The item surface."
+      },
+      {
+        "name": "panel",
+        "type": "",
+        "default": "",
+        "description": "The panel region."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-accordion-border",
+        "type": "",
+        "default": "",
+        "description": "Divider color."
+      },
+      {
+        "name": "--lm-accordion-header-padding",
+        "type": "",
+        "default": "",
+        "description": "Header padding."
+      },
+      {
+        "name": "--lm-accordion-panel-padding",
+        "type": "",
+        "default": "",
+        "description": "Panel padding."
+      }
+    ]
+  },
+  {
     "tagName": "lm-badge",
     "name": "LmBadge",
     "summary": "Compact status or category label with tones and variants.",

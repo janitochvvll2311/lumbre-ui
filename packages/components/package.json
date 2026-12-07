@@ -11,6 +11,7 @@
   ],
   "sideEffects": [
     "./dist/index.js",
+    "./dist/accordion/index.js",
     "./dist/badge/index.js",
     "./dist/breadcrumb/index.js",
     "./dist/button/index.js",
@@ -46,6 +47,10 @@
     "./button": {
       "types": "./dist/button/index.d.ts",
       "import": "./dist/button/index.js"
+    },
+    "./accordion": {
+      "types": "./dist/accordion/index.d.ts",
+      "import": "./dist/accordion/index.js"
     },
     "./badge": {
       "types": "./dist/badge/index.d.ts",

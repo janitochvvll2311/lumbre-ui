@@ -5,6 +5,8 @@ import { html, type TemplateResult } from 'lit';
 import { render } from '@lit-labs/ssr';
 import { collectResultSync } from '@lit-labs/ssr/lib/render-result.js';
 
+import './accordion/accordion.js';
+import './accordion/accordion-item.js';
 import './button/button.js';
 import './badge/badge.js';
 import './breadcrumb/breadcrumb.js';
@@ -36,6 +38,12 @@ import './tooltip/tooltip.js';
 const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-button', html`<lm-button>Save</lm-button>`],
   ['lm-badge', html`<lm-badge tone="success">Active</lm-badge>`],
+  [
+    'lm-accordion',
+    html`<lm-accordion
+      ><lm-accordion-item label="First" open>Body</lm-accordion-item></lm-accordion
+    >`,
+  ],
   [
     'lm-card',
     html`<lm-card
