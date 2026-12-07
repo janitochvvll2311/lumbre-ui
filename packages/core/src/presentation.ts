@@ -5,38 +5,40 @@ export type Presentation = 'popover' | 'sheet';
 export type PresentationRequest = 'auto' | Presentation;
 
 export interface PresentationControllerOptions {
-  /** Explicit presentation. `auto` follows the viewport mode and container. */
+  /** Explicit presentation. `auto` follows the viewport mode. */
   presentation?: PresentationRequest;
-  /** Container width below which a sheet is used, in pixels. */
+  /**
+   * Optional container width below which a sheet is used, in pixels. When
+   * omitted, `auto` only uses the viewport mode.
+   */
   sheetMinWidth?: number;
   /** Shared viewport controller. One is created when omitted. */
   viewport?: ViewportController;
-  /** Element measured for the local breakpoint. Defaults to the host. */
+  /** Element measured for the optional local breakpoint. Defaults to the host. */
   container?: HTMLElement | (() => HTMLElement | null);
   onPresentationChange?: (presentation: Presentation) => void;
 }
 
 export interface PresentationHost extends ReactiveControllerHost, HTMLElement {}
 
-export const DEFAULT_SHEET_MIN_WIDTH = 448;
-
 export function resolvePresentation(
   request: PresentationRequest,
   viewport: Viewport,
   width: number,
-  sheetMinWidth = DEFAULT_SHEET_MIN_WIDTH,
+  sheetMinWidth?: number,
 ): Presentation {
   if (request !== 'auto') return request;
   if (viewport === 'mobile') return 'sheet';
-  if (width < sheetMinWidth) return 'sheet';
+  if (sheetMinWidth !== undefined && width < sheetMinWidth) return 'sheet';
   return 'popover';
 }
 
 /**
  * Chooses between an anchored popover and a modal sheet.
  *
- * `auto` uses mobile mode first, then the measured container width. The
- * effective presentation is reflected as `data-presentation` on the host.
+ * `auto` uses the viewport mode; container width is only considered when
+ * `sheetMinWidth` is set. The effective presentation is reflected as
+ * `data-presentation` on the host.
  */
 export class PresentationController implements ReactiveController {
   private readonly host: PresentationHost;
@@ -81,18 +83,20 @@ export class PresentationController implements ReactiveController {
 
     this.unsubscribe = this.viewport.subscribe(() => this.update());
 
-    const container =
-      typeof this.options.container === 'function'
-        ? this.options.container()
-        : (this.options.container ?? this.host);
+    if (this.options.sheetMinWidth !== undefined) {
+      const container =
+        typeof this.options.container === 'function'
+          ? this.options.container()
+          : (this.options.container ?? this.host);
 
-    if (container && typeof ResizeObserver !== 'undefined') {
-      this.observer = new ResizeObserver((entries) => {
-        this.width = entries[0]?.contentRect.width ?? container.clientWidth;
-        this.update();
-      });
-      this.observer.observe(container);
-      this.width = container.clientWidth;
+      if (container && typeof ResizeObserver !== 'undefined') {
+        this.observer = new ResizeObserver((entries) => {
+          this.width = entries[0]?.contentRect.width ?? container.clientWidth;
+          this.update();
+        });
+        this.observer.observe(container);
+        this.width = container.clientWidth;
+      }
     }
 
     this.update();
@@ -110,7 +114,7 @@ export class PresentationController implements ReactiveController {
       this.requestedValue,
       this.viewport.current,
       this.width,
-      this.options.sheetMinWidth ?? DEFAULT_SHEET_MIN_WIDTH,
+      this.options.sheetMinWidth,
     );
 
     if (this.host.dataset) this.host.dataset.presentation = next;

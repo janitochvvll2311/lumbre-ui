@@ -66,10 +66,12 @@ Resolution:
 
 1. explicit `presentation` (`popover` or `sheet`);
 2. mobile mode → `sheet`;
-3. container width below `sheetMinWidth` (448 px by default) → `sheet`;
-4. otherwise → `popover`.
+3. otherwise → `popover`.
 
-The effective value is reflected as `data-presentation` on the host. `setPresentation()` changes the explicit request.
+Set `sheetMinWidth` to opt into a local container breakpoint: below that width the
+presentation becomes a sheet even outside mobile mode. The effective value is
+reflected as `data-presentation` on the host. `setPresentation()` changes the
+explicit request.
 
 ## FormControlController
 

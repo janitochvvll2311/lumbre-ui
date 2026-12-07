@@ -33,8 +33,13 @@ describe('resolvePresentation', () => {
     expect(resolvePresentation('auto', 'mobile', 1200)).toBe('sheet');
   });
 
-  it('uses a sheet when the container is narrow', () => {
-    expect(resolvePresentation('auto', 'desktop', 400)).toBe('sheet');
+  it('keeps a popover on a narrow desktop container by default', () => {
+    expect(resolvePresentation('auto', 'desktop', 400)).toBe('popover');
+  });
+
+  it('uses a sheet in a narrow container when sheetMinWidth is set', () => {
+    expect(resolvePresentation('auto', 'desktop', 400, 448)).toBe('sheet');
+    expect(resolvePresentation('auto', 'desktop', 800, 448)).toBe('popover');
   });
 
   it('uses a popover on a wide desktop container', () => {
@@ -71,6 +76,17 @@ describe('PresentationController', () => {
 
     expect(controller.current).toBe('popover');
     expect(host.dataset.presentation).toBe('popover');
+  });
+
+  it('ignores the host width on desktop unless sheetMinWidth is set', () => {
+    const host = createHost();
+    const controller = new PresentationController(host, {
+      viewport: fakeViewport('desktop'),
+    });
+
+    controller.hostConnected();
+
+    expect(controller.current).toBe('popover');
   });
 
   it('updates when the presentation is set', () => {

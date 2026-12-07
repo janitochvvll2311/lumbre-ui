@@ -76,3 +76,22 @@ describe.each(VIEWPORTS)('viewport matrix · %s', (mode) => {
     expect(styles.containerType).toBe('inline-size');
   });
 });
+
+describe('adaptive presentation', () => {
+  it('keeps a popover in a narrow desktop container', async () => {
+    setViewport('desktop');
+    const narrow = document.createElement('div');
+    narrow.style.inlineSize = '320px';
+    document.body.append(narrow);
+    const select = createSelect(narrow);
+    await select.updateComplete;
+
+    expect(select.resolvedPresentation).toBe('popover');
+
+    select.click();
+    await select.updateComplete;
+
+    expect(select.shadowRoot?.querySelector('[part~="popover"]')).not.toBeNull();
+    expect(select.shadowRoot?.querySelector('[part~="sheet"]')).toBeNull();
+  });
+});
