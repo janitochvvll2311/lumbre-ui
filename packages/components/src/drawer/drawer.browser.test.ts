@@ -79,6 +79,29 @@ describe('lm-drawer in the browser', () => {
     await userEvent.keyboard('{Escape}');
   });
 
+  it('grows a bottom drawer with content up to the max height', async () => {
+    const { drawer } = createDrawer();
+    drawer.placement = 'bottom';
+    drawer.innerHTML = '<p>Short content</p>';
+    await drawer.updateComplete;
+
+    drawer.show();
+    await drawer.updateComplete;
+
+    const native = drawer.shadowRoot?.querySelector('dialog') as HTMLDialogElement;
+    const maxBlock = window.innerHeight * 0.85;
+    const short = native.getBoundingClientRect().height;
+    expect(short).toBeGreaterThan(0);
+    expect(short).toBeLessThan(maxBlock);
+
+    drawer.innerHTML = `${'<p>Long content</p>'.repeat(120)}`;
+    await drawer.updateComplete;
+    const long = native.getBoundingClientRect().height;
+    expect(long).toBeGreaterThan(short);
+    expect(long).toBeLessThanOrEqual(maxBlock + 1);
+    await userEvent.keyboard('{Escape}');
+  });
+
   it('has no axe violations while open', async () => {
     const { drawer } = createDrawer();
     await drawer.updateComplete;

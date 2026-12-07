@@ -4,6 +4,7 @@ export const drawerStyles = css`
   :host {
     --lm-drawer-size: 24rem;
     --lm-drawer-radius: var(--lm-radius-lg, 0.875rem);
+    --lm-drawer-max-block: 85dvh;
     --lm-modal-max-inline: none;
     --lm-modal-max-block: none;
     --lm-modal-radius: 0;
@@ -44,7 +45,8 @@ export const drawerStyles = css`
     inset-inline: 0;
     inline-size: 100%;
     max-inline-size: none;
-    block-size: min(60dvh, 32rem);
+    block-size: auto;
+    max-block-size: var(--lm-drawer-max-block, 85dvh);
     border-inline: 0;
   }
 

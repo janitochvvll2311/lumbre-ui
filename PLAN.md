@@ -28,7 +28,8 @@
 | Dirección visual              | Neutra técnica, system UI, radio 10, densidad 40 y paleta en `docs/visual-direction.md` |
 | Responsive                    | `data-viewport` heredado, container queries y `ViewportController`                      |
 | Overlays adaptativos          | `presentation` con `auto`, `popover` o `sheet`; sheet en mobile                         |
-| Diálogo                       | `layout` con `dialog`, `task`, `fullscreen` o `sheet`                                   |
+| Diálogo                       | `layout` con `dialog`, `task` o `fullscreen`                                            |
+| Bottom sheets                 | Una sola primitiva: `lm-drawer placement="bottom"`, altura automática hasta 85dvh       |
 | Licencia                      | MIT                                                                                     |
 
 ## 2. Objetivo
@@ -177,7 +178,7 @@ packages/components/src/button/
 - Popover API para tooltips, dropdowns y menús.
 - Posicionamiento con CSS anchor positioning cuando esté disponible; fallback a `@floating-ui/dom`.
 - Gestión de foco, scroll lock, Escape y restauración de foco centralizada en `FloatingController`.
-- La elección entre popover y sheet se describe en 6.11; `lm-dialog` usa `layout` en lugar de `presentation`.
+- La elección entre popover y sheet se describe en 6.11; `lm-dialog` usa `layout` en lugar de `presentation`. Los bottom sheets son `lm-drawer placement="bottom"` (ADR 0004).
 
 ### 6.6 SSR
 
@@ -291,12 +292,14 @@ lm-select
 | `lm-table`       | 4    | Tabla ↔ tarjetas, receta responsive              |
 | `lm-toast`       | 2    | Fijo con safe-area                               |
 
-**Diálogo.** Usa `layout="dialog|task|fullscreen|sheet"`:
+**Diálogo.** Usa `layout="dialog|task|fullscreen"`:
 
 - `dialog` (por defecto): decisión o confirmación; centrado y legible en todos los modos. Nunca pasa a pantalla completa.
 - `task`: formulario o información compleja; grande en desktop y pantalla completa en mobile (modo mobile o contenedor menor que 40rem).
-- `fullscreen` y `sheet`: variantes explícitas.
+- `fullscreen`: variante explícita.
 - Las acciones se apilan solas en mobile; header y footer quedan fijos y el body scrollea.
+
+**Bottom sheets.** Una sola primitiva pública: `lm-drawer` con `placement="bottom"` (ADR 0004). Crece con su contenido hasta `--lm-drawer-max-block` (85dvh por defecto). `lm-dialog` no acepta `layout="sheet"`; la presentación `sheet` de select, dropdown y menu sigue siendo interna.
 
 **Contrato común entre presentaciones:**
 
@@ -571,7 +574,7 @@ Estado: **completada**.
 
 `lm-tooltip`, `lm-dropdown`, `lm-dialog`, `lm-drawer`, `lm-toast`.
 
-Incluye `FloatingController`, foco atrapado, scroll lock, Escape y posicionamiento con fallback. `lm-dialog` usa `layout="dialog|task|fullscreen|sheet"`; `lm-dropdown` usa `presentation`; `lm-tooltip` expone `trigger` para táctil.
+Incluye `FloatingController`, foco atrapado, scroll lock, Escape y posicionamiento con fallback. `lm-dialog` usa `layout="dialog|task|fullscreen"`; `lm-drawer` cubre también el bottom sheet; `lm-dropdown` usa `presentation`; `lm-tooltip` expone `trigger` para táctil.
 
 Base lista: `FloatingController`, `floatingStyles`, `renderFloatingSurface` y `LumbreOverlayElement` en core; `lm-overlay-surface` interno como superficie neutra; `lm-select` ya compone la superficie flotante sin lógica manual de popover/sheet.
 
@@ -665,19 +668,19 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 
 ### 15.3 Arquitectura
 
-| Decisión             | Detalle                                                                                                                                                                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Composición          | Props para estado y configuración; slots para contenido. Doble API solo en `label` y `help-text` (gana el slot). No se infiere estado del contenido sloteado.                                                 |
-| Compuestos           | El padre orquesta hijos directos (`slotchange`/`MutationObserver`), asigna roles, `aria-*` y roving tabindex. El hijo expone `selected`, `disabled` y `value`. `@lit/context` solo como optimización interna. |
-| Estado               | No controlado con eventos: el componente posee el estado, lo refleja en la propiedad y emite `lm-*`; el consumidor puede sobrescribir. Sin flag `controlled`.                                                 |
-| CSS                  | Capas `lm.reset`, `lm.tokens`, `lm.base`, `lm.components` y `lm.utilities`; reset en `:where()`; overrides del consumidor en capa posterior.                                                                  |
-| Theming              | `light-dark()` con `data-lm-theme` (`light` o `dark`) para forzar. Tres niveles: global, marca y componente. Solo CSS, sin API JS.                                                                            |
-| i18n                 | `@lit/localize` en runtime con auto-detección de `lang` y helper `configureLumbreLocalization()`. `en` fuente y `es` objetivo, XLIFF en build y tests en ambos idiomas.                                       |
-| Iconos               | Lucide (ISC) temporal detrás de API propia (`lm-icon`, módulos ESM y `registerIcon`). Set propio antes de `1.0`. SVG inline, `currentColor` y metadato direccional.                                           |
-| Responsive           | `data-viewport` heredado, cortes 700/1100, `ViewportController`, tokens por modo y container queries. Prohibido `window.innerWidth` y `@media` para layout.                                                   |
-| Overlays adaptativos | Un componente con `presentation="auto\|popover\|sheet"`. `auto`: mobile o contenedor < 28rem → sheet; resto → popover. Mismo contrato en ambas.                                                               |
-| Diálogo              | `layout="dialog\|task\|fullscreen\|sheet"`. `dialog` para decisiones (nunca fullscreen); `task` para formularios/complejo (grande en desktop, fullscreen en mobile).                                          |
-| Tabs                 | Scroll horizontal en contenedor estrecho; sin conversión automática a dropdown.                                                                                                                               |
+| Decisión             | Detalle                                                                                                                                                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Composición          | Props para estado y configuración; slots para contenido. Doble API solo en `label` y `help-text` (gana el slot). No se infiere estado del contenido sloteado.                                                             |
+| Compuestos           | El padre orquesta hijos directos (`slotchange`/`MutationObserver`), asigna roles, `aria-*` y roving tabindex. El hijo expone `selected`, `disabled` y `value`. `@lit/context` solo como optimización interna.             |
+| Estado               | No controlado con eventos: el componente posee el estado, lo refleja en la propiedad y emite `lm-*`; el consumidor puede sobrescribir. Sin flag `controlled`.                                                             |
+| CSS                  | Capas `lm.reset`, `lm.tokens`, `lm.base`, `lm.components` y `lm.utilities`; reset en `:where()`; overrides del consumidor en capa posterior.                                                                              |
+| Theming              | `light-dark()` con `data-lm-theme` (`light` o `dark`) para forzar. Tres niveles: global, marca y componente. Solo CSS, sin API JS.                                                                                        |
+| i18n                 | `@lit/localize` en runtime con auto-detección de `lang` y helper `configureLumbreLocalization()`. `en` fuente y `es` objetivo, XLIFF en build y tests en ambos idiomas.                                                   |
+| Iconos               | Lucide (ISC) temporal detrás de API propia (`lm-icon`, módulos ESM y `registerIcon`). Set propio antes de `1.0`. SVG inline, `currentColor` y metadato direccional.                                                       |
+| Responsive           | `data-viewport` heredado, cortes 700/1100, `ViewportController`, tokens por modo y container queries. Prohibido `window.innerWidth` y `@media` para layout.                                                               |
+| Overlays adaptativos | Un componente con `presentation="auto\|popover\|sheet"`. `auto`: mobile o contenedor < 28rem → sheet; resto → popover. Mismo contrato en ambas.                                                                           |
+| Diálogo              | `layout="dialog\|task\|fullscreen"`. `dialog` para decisiones (nunca fullscreen); `task` para formularios/complejo (grande en desktop, fullscreen en mobile). Bottom sheets en `lm-drawer placement="bottom"` (ADR 0004). |
+| Tabs                 | Scroll horizontal en contenedor estrecho; sin conversión automática a dropdown.                                                                                                                                           |
 
 ### 15.4 Proceso, calidad y entrega
 

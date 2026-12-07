@@ -32,20 +32,22 @@ Sizes and edges:
 
 ```html
 <lm-drawer placement="start" size="sm" label="Navigation">...</lm-drawer>
-<lm-drawer placement="bottom" size="lg" label="Details">...</lm-drawer>
+<lm-drawer placement="bottom" label="Details">...</lm-drawer>
 ```
+
+`placement="bottom"` is the single bottom-sheet primitive: the surface grows with its content up to `--lm-drawer-max-block` (85dvh by default). `size` only applies to `start` and `end` placements.
 
 ## API
 
 ### Attributes and properties
 
-| Attribute     | Property      | Type                            | Default | Description                         |
-| ------------- | ------------- | ------------------------------- | ------- | ----------------------------------- |
-| `open`        | `open`        | `boolean`                       | `false` | Whether the drawer is open          |
-| `placement`   | `placement`   | `start \| end \| top \| bottom` | `end`   | Viewport edge                       |
-| `size`        | `size`        | `sm \| md \| lg`                | `md`    | Width for `start`/`end` placements  |
-| `label`       | `label`       | `string`                        | `""`    | Accessible name when no header slot |
-| `dismissible` | `dismissible` | `boolean`                       | `true`  | Allows Escape, backdrop and close   |
+| Attribute     | Property      | Type                            | Default | Description                                    |
+| ------------- | ------------- | ------------------------------- | ------- | ---------------------------------------------- |
+| `open`        | `open`        | `boolean`                       | `false` | Whether the drawer is open                     |
+| `placement`   | `placement`   | `start \| end \| top \| bottom` | `end`   | Viewport edge                                  |
+| `size`        | `size`        | `sm \| md \| lg`                | `md`    | Width for `start`/`end`; ignored on top/bottom |
+| `label`       | `label`       | `string`                        | `""`    | Accessible name when no header slot            |
+| `dismissible` | `dismissible` | `boolean`                       | `true`  | Allows Escape, backdrop and close              |
 
 ### Methods
 
@@ -85,11 +87,12 @@ Reasons: `escape`, `backdrop`, `close` (button) or `api` (`hide()`/`open=false`)
 
 ### CSS custom properties
 
-| Property              | Description                          |
-| --------------------- | ------------------------------------ |
-| `--lm-drawer-size`    | Width for `start`/`end` placements   |
-| `--lm-drawer-radius`  | Radius for `top`/`bottom` placements |
-| `--lm-modal-backdrop` | Backdrop color                       |
+| Property                | Description                                  |
+| ----------------------- | -------------------------------------------- |
+| `--lm-drawer-size`      | Width for `start`/`end` placements           |
+| `--lm-drawer-max-block` | Maximum height for `top`/`bottom` placements |
+| `--lm-drawer-radius`    | Radius for `top`/`bottom` placements         |
+| `--lm-modal-backdrop`   | Backdrop color                               |
 
 ## Accessibility
 

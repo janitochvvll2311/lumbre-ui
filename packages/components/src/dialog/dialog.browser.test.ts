@@ -7,7 +7,7 @@ import '@lumbre-ui/tokens/base.css';
 import './dialog.js';
 import type { LmDialog } from './dialog.js';
 
-function createDialog(layout: 'dialog' | 'task' | 'sheet' = 'dialog'): {
+function createDialog(layout: 'dialog' | 'task' | 'fullscreen' = 'dialog'): {
   dialog: LmDialog;
   trigger: HTMLButtonElement;
 } {

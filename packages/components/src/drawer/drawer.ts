@@ -26,6 +26,7 @@ export type DrawerSize = 'sm' | 'md' | 'lg';
  * @part footer - The footer wrapper.
  *
  * @cssprop --lm-drawer-size - Inline size for start/end drawers.
+ * @cssprop --lm-drawer-max-block - Maximum height for top/bottom drawers.
  * @cssprop --lm-drawer-radius - Radius for top/bottom drawers.
  *
  * @fires lm-open - Emitted when the drawer opens. `detail` includes placement and size.
