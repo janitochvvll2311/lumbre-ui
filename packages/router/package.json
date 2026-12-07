@@ -1,0 +1,38 @@
+{
+  "name": "@lumbre-ui/router",
+  "version": "0.0.0",
+  "description": "A small client router for Lit and Lumbre UI.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "urlpattern-polyfill": "^10.1.0"
+  },
+  "peerDependencies": {
+    "lit": "^3.2.0"
+  },
+  "devDependencies": {
+    "lit": "^3.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/janitochvvll2311/lumbre-ui.git",
+    "directory": "packages/router"
+  }
+}

@@ -18,6 +18,12 @@
     "ignore": ["lit", "lit/*", "@lit/localize"]
   },
   {
+    "name": "@lumbre-ui/router",
+    "path": "packages/router/dist/index.js",
+    "limit": "4 kB",
+    "ignore": ["lit", "lit/*", "urlpattern-polyfill"]
+  },
+  {
     "name": "lm-accordion",
     "path": "packages/components/dist/accordion/index.js",
     "limit": "2.5 kB",

@@ -30,6 +30,7 @@ import '@lumbre-ui/components/tabs';
 import '@lumbre-ui/components/textarea';
 import '@lumbre-ui/components/toast';
 import '@lumbre-ui/components/tooltip';
+import './router-demo.js';
 import './styles.css';
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -567,6 +568,11 @@ app.innerHTML = `
           <span slot="content"><strong>Saved</strong> at 10:42</span>
         </lm-tooltip>
       </div>
+    </section>
+
+    <section class="section">
+      <h2>Router</h2>
+      <router-demo></router-demo>
     </section>
 
     <section class="section">
