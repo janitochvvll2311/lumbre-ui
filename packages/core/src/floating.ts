@@ -97,6 +97,23 @@ const PLACEMENTS: readonly FloatingPlacement[] = [
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/**
+ * Layout viewport size in CSS pixels.
+ *
+ * `innerWidth`/`innerHeight` include classic scrollbars, while floating
+ * surfaces must fit inside the space that is actually available. The root
+ * element's client size excludes those scrollbars; `innerWidth` remains the
+ * fallback when no layout viewport is available.
+ */
+export function viewportSize(): { width: number; height: number } {
+  if (typeof window === 'undefined') return { width: 0, height: 0 };
+  const root = typeof document !== 'undefined' ? document.documentElement : null;
+  return {
+    width: root?.clientWidth || window.innerWidth,
+    height: root?.clientHeight || window.innerHeight,
+  };
+}
+
 const openControllers: FloatingController[] = [];
 
 function isTopmost(controller: FloatingController): boolean {
@@ -405,13 +422,14 @@ export class FloatingController implements ReactiveController {
     const rect = surface.getBoundingClientRect();
     let width = rect.width;
     let height = rect.height;
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
+    const { width: viewportWidth, height: viewportHeight } = viewportSize();
     const margin = this.options.margin ?? 8;
     const offset = this.options.offset ?? 8;
     const anchor = this.anchorRect();
 
     this.host.style.setProperty('--lm-floating-margin', `${margin}px`);
+    this.host.style.setProperty('--lm-floating-viewport-inline', `${viewportWidth}px`);
+    this.host.style.setProperty('--lm-floating-viewport-block', `${viewportHeight}px`);
 
     if (this.presentation.current === 'sheet') {
       this.host.style.removeProperty('--lm-floating-inline-size');
@@ -712,8 +730,13 @@ export const floatingStyles = css`
     inset-block-start: var(--lm-floating-top, 0);
     inset-inline-start: var(--lm-floating-left, 0);
     inline-size: var(--lm-floating-inline-size, auto);
-    max-inline-size: calc(100vw - (2 * var(--lm-floating-margin)));
-    max-block-size: var(--lm-floating-max-block, calc(100dvh - (2 * var(--lm-floating-margin))));
+    max-inline-size: calc(
+      var(--lm-floating-viewport-inline, 100vw) - (2 * var(--lm-floating-margin))
+    );
+    max-block-size: var(
+      --lm-floating-max-block,
+      calc(var(--lm-floating-viewport-block, 100dvh) - (2 * var(--lm-floating-margin)))
+    );
     overflow: auto;
     border-radius: var(--lm-floating-surface-radius);
     background: var(--lm-floating-surface-bg);
@@ -730,7 +753,7 @@ export const floatingStyles = css`
     max-inline-size: none;
     max-block-size: min(
       var(--lm-floating-sheet-max-block, 80dvh),
-      calc(100dvh - var(--lm-floating-margin))
+      calc(var(--lm-floating-viewport-block, 100dvh) - var(--lm-floating-margin))
     );
     border-end-start-radius: 0;
     border-end-end-radius: 0;
