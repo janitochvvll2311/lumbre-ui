@@ -22,6 +22,17 @@ afterEach(() => {
 });
 
 describe('lm-option in the browser', () => {
+  it('uses a comfortable default row height', async () => {
+    const option = createOption();
+    await option.updateComplete;
+
+    expect(option.getBoundingClientRect().height).toBeGreaterThanOrEqual(35);
+    expect(getComputedStyle(option).minBlockSize).toBe('36px');
+
+    option.style.setProperty('--lm-option-min-block', '3rem');
+    expect(option.getBoundingClientRect().height).toBeGreaterThanOrEqual(47);
+  });
+
   it('lays out media and two lines of content', async () => {
     const option = createOption();
     await option.updateComplete;

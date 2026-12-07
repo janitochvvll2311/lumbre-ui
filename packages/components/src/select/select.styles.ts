@@ -6,6 +6,7 @@ export const selectStyles = css`
     display: block;
 
     --lm-select-height: var(--lm-control-height-md, 2.5rem);
+    --lm-select-option-height: 2.25rem;
     --lm-select-padding-inline: var(--lm-space-3, 0.75rem);
     --lm-select-font-family: var(--lm-font-sans, ui-sans-serif, system-ui, sans-serif);
     --lm-select-font-size: var(--lm-text-base-size, 0.875rem);
@@ -28,6 +29,7 @@ export const selectStyles = css`
 
   :host([size='sm']) {
     --lm-select-height: var(--lm-control-height-sm, 2rem);
+    --lm-select-option-height: 2rem;
     --lm-select-padding-inline: var(--lm-space-2, 0.5rem);
     --lm-select-font-size: var(--lm-text-sm-size, 0.8125rem);
     --lm-select-line-height: var(--lm-text-sm-line, 1.125rem);
@@ -35,6 +37,7 @@ export const selectStyles = css`
 
   :host([size='lg']) {
     --lm-select-height: var(--lm-control-height-lg, 3rem);
+    --lm-select-option-height: 2.5rem;
     --lm-select-padding-inline: var(--lm-space-4, 1rem);
     --lm-select-font-size: var(--lm-text-md-size, 1rem);
     --lm-select-line-height: var(--lm-text-md-line, 1.5rem);
@@ -171,7 +174,7 @@ export const selectStyles = css`
   .option {
     display: flex;
     align-items: center;
-    min-block-size: max(var(--lm-touch-target, 0), 2.25rem);
+    min-block-size: max(var(--lm-touch-target, 0px), var(--lm-select-option-height));
     padding-inline: var(--lm-space-2, 0.5rem);
     border-radius: var(--lm-radius-sm, 0.375rem);
     color: var(--lm-color-text, #16181d);

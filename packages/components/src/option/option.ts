@@ -20,6 +20,7 @@ import { optionStyles } from './option.styles.js';
  * @part media - The media wrapper.
  * @part content - The label and description wrapper.
  *
+ * @cssprop --lm-option-min-block - Minimum row height (2.25rem by default).
  * @cssprop --lm-option-gap - Space between media and content.
  * @cssprop --lm-option-label-color - Primary text color.
  * @cssprop --lm-option-description-color - Secondary text color.

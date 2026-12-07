@@ -144,12 +144,13 @@ If no `value` is set and there is no placeholder, the first enabled option is se
 
 ### CSS custom properties
 
-| Property             | Description        |
-| -------------------- | ------------------ |
-| `--lm-select-height` | Trigger height     |
-| `--lm-select-bg`     | Trigger background |
-| `--lm-select-fg`     | Text color         |
-| `--lm-select-border` | Border color       |
+| Property                    | Description               |
+| --------------------------- | ------------------------- |
+| `--lm-select-height`        | Trigger height            |
+| `--lm-select-option-height` | Minimum option row height |
+| `--lm-select-bg`            | Trigger background        |
+| `--lm-select-fg`            | Text color                |
+| `--lm-select-border`        | Border color              |
 
 ## Forms
 

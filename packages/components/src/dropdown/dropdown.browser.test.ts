@@ -94,6 +94,18 @@ describe('lm-dropdown in the browser', () => {
     expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ detail: { value: 'delete' } }));
   });
 
+  it('uses comfortable option row heights', async () => {
+    const { dropdown, trigger, edit, remove } = createDropdown();
+    await dropdown.updateComplete;
+    await trigger.updateComplete;
+
+    trigger.click();
+    await dropdown.updateComplete;
+
+    expect(edit.getBoundingClientRect().height).toBeGreaterThanOrEqual(35);
+    expect(remove.getBoundingClientRect().height).toBeGreaterThanOrEqual(35);
+  });
+
   it('navigates with the keyboard and closes on Escape', async () => {
     const { dropdown, trigger, edit, remove } = createDropdown();
     await dropdown.updateComplete;

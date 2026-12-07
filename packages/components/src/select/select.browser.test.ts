@@ -66,6 +66,17 @@ describe('lm-select in the browser', () => {
     await expectAxeClean();
   });
 
+  it('uses a comfortable option row height', async () => {
+    const select = createSelect();
+    await select.updateComplete;
+
+    select.click();
+    await select.updateComplete;
+
+    const option = select.shadowRoot?.querySelector<HTMLElement>('.option');
+    expect(option?.getBoundingClientRect().height).toBeGreaterThanOrEqual(35);
+  });
+
   it('names the sheet dialog when only aria-label is set', async () => {
     setViewport('mobile');
     const select = createSelect();

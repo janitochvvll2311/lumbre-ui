@@ -2,7 +2,9 @@ import { css } from 'lit';
 
 export const optionStyles = css`
   :host {
-    display: block;
+    display: flex;
+    align-items: center;
+    min-block-size: var(--lm-option-min-block, 2.25rem);
 
     --lm-option-gap: var(--lm-space-3, 0.75rem);
     --lm-option-font-family: var(--lm-font-sans, ui-sans-serif, system-ui, sans-serif);
@@ -16,6 +18,7 @@ export const optionStyles = css`
 
   .base {
     display: flex;
+    flex: 1;
     align-items: center;
     gap: var(--lm-option-gap);
     min-inline-size: 0;
