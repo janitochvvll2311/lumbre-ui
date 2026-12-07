@@ -30,6 +30,7 @@
 | Overlays adaptativos          | `presentation` con `auto`, `popover` o `sheet`; sheet en mobile                         |
 | Diálogo                       | `layout` con `dialog`, `task` o `fullscreen`                                            |
 | Bottom sheets                 | Una sola primitiva: `lm-drawer placement="bottom"`, altura automática hasta 85dvh       |
+| Router                        | Propio (`@lumbre-ui/router`), `URLPattern` nativo + polyfill condicional (ADR 0005)     |
 | Licencia                      | MIT                                                                                     |
 
 ## 2. Objetivo
@@ -594,6 +595,7 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 
 ### Fase 5 — Ecosistema y v1.0
 
+- Router propio `@lumbre-ui/router` con `URLPattern` nativo y polyfill condicional (ADR 0005).
 - Wrappers React/Vue generados.
 - SSR completo e hidratación.
 - Catálogos de locale completos y traducciones adicionales.
