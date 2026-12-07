@@ -94,6 +94,9 @@ describe('lm-toast in the browser', () => {
     expect(getComputedStyle(link).color).toBe(getComputedStyle(probe).color);
     expect(getComputedStyle(link).textDecorationLine).toContain('underline');
 
+    region.style.setProperty('--lm-toast-link-color', 'rgb(1, 2, 3)');
+    expect(getComputedStyle(link).color).toBe('rgb(1, 2, 3)');
+
     await expectAxeClean();
   });
 
