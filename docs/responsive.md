@@ -116,7 +116,7 @@ If mode and container disagree, mode wins for structure and the container still 
 
 Overlay controls accept `presentation="auto|popover|sheet"`:
 
-- `auto`: explicit value wins; otherwise mobile mode or a container below `--lm-overlay-sheet-min` (28rem) opens a sheet; everything else opens a popover.
+- `auto`: explicit value wins; otherwise mobile mode opens a sheet and everything else opens a popover. Set `sheetMinWidth` to opt into a local container breakpoint.
 - `data-presentation` on the host reflects the effective presentation.
 - The public contract is identical in both presentations.
 

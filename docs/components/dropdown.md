@@ -46,7 +46,7 @@ Adaptive presentation:
 </lm-dropdown>
 ```
 
-`auto` uses the inherited viewport mode and the width of the dropdown's parent container, not the trigger width, to choose between popover and sheet.
+`auto` follows the inherited viewport mode: mobile uses a sheet, desktop and tablet use a popover. Set `sheetMinWidth` on the controller to opt into a container breakpoint.
 
 ## API
 

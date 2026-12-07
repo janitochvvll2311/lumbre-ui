@@ -20,7 +20,7 @@ Un solo componente, con un contrato semántico único y una presentación interc
 - `auto` resuelve así:
   1. `presentation` explícito.
   2. `data-viewport="mobile"` → sheet.
-  3. Contenedor menor que `--lm-overlay-sheet-min` (28rem por defecto) → sheet.
+  3. Solo si el consumidor configura `sheetMinWidth`: contenedor menor que ese ancho → sheet.
   4. Resto → popover.
 - `lm-open` incluye `detail.presentation`; `data-presentation` en el host refleja la presentación efectiva.
 - El contrato no cambia: mismas propiedades, eventos, slots, partes y comportamiento de formulario.
@@ -56,3 +56,11 @@ Un solo componente, con un contrato semántico único y una presentación interc
 - El sheet requiere foco atrapado, backdrop, scroll lock, safe-area y `dvh`.
 - Las partes (`trigger`, `surface`, `listbox`, `option`, `backdrop`, `header`, `search`, `footer`) deben existir en ambas presentaciones.
 - `placement` solo aplica a popover y se documenta como ignorado en sheet.
+
+## Actualización 2026-12-07
+
+El breakpoint por contenedor deja de aplicarse por defecto. Un select estrecho
+dentro de una tarjeta en desktop abría un sheet modal, lo que rompía la
+expectativa de «dropdown en desktop» y no seguía el modo de viewport. `auto`
+queda determinado por el viewport y `sheetMinWidth` pasa a ser una opción
+explícita para quien necesite un breakpoint local.

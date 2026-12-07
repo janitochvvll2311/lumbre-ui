@@ -4,7 +4,6 @@ export { createId } from './id.js';
 export { lockBodyScroll } from './scroll-lock.js';
 export { prefersContrast, prefersReducedMotion } from './media.js';
 export {
-  DEFAULT_SHEET_MIN_WIDTH,
   PresentationController,
   resolvePresentation,
   type Presentation,
