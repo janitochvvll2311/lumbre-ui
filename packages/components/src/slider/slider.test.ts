@@ -117,4 +117,92 @@ describe('lm-slider', () => {
 
     expect(element.value).toBe('30');
   });
+
+  it('derives fixed increments from levels', async () => {
+    const element = createSlider('37');
+    element.min = '0';
+    element.max = '100';
+    element.levels = 10;
+    await element.updateComplete;
+
+    const input = element.shadowRoot?.querySelector('input') as HTMLInputElement;
+    expect(element.value).toBe('40');
+    expect(input.step).toBe('10');
+
+    element.valueAsNumber = 84;
+    await element.updateComplete;
+    expect(element.value).toBe('80');
+  });
+
+  it('parses sticky points from the attribute', async () => {
+    const element = createSlider();
+    element.setAttribute('sticky-points', '0:2, 25, 50:5');
+
+    expect(element.stickyPoints).toEqual([
+      { value: 0, threshold: 2 },
+      25,
+      { value: 50, threshold: 5 },
+    ]);
+
+    element.setAttribute('sticky-points', 'foo, 10, 20:bar, 30:-4');
+    expect(element.stickyPoints).toEqual([10, 20, { value: 30, threshold: 0 }]);
+  });
+
+  it('snaps user input to sticky points off the step grid', async () => {
+    const element = createSlider('40');
+    element.min = '0';
+    element.max = '100';
+    element.step = '10';
+    element.setAttribute('sticky-points', '0:2, 45:6, 100:3');
+    await element.updateComplete;
+
+    const input = element.shadowRoot?.querySelector('input') as HTMLInputElement;
+    const onInput = vi.fn();
+    element.addEventListener('lm-input', onInput);
+
+    input.value = '50';
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    await element.updateComplete;
+
+    expect(element.value).toBe('45');
+    expect(input.value).toBe('45');
+    expect((onInput.mock.lastCall?.[0] as CustomEvent).detail).toEqual({
+      value: '45',
+      valueAsNumber: 45,
+    });
+
+    input.value = '70';
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    await element.updateComplete;
+
+    expect(element.value).toBe('70');
+  });
+
+  it('keeps an explicit sticky value when it is off the step grid', async () => {
+    const element = createSlider();
+    element.min = '0';
+    element.max = '100';
+    element.step = '10';
+    element.setAttribute('sticky-points', '45:6');
+    element.value = '45';
+    await element.updateComplete;
+
+    expect(element.value).toBe('45');
+  });
+
+  it('uses per-point thresholds and the default sticky threshold', async () => {
+    const element = createSlider('17');
+    element.min = '0';
+    element.max = '100';
+    element.step = '1';
+    element.setAttribute('sticky-points', '10, 20:15');
+    element.setAttribute('sticky-threshold', '1');
+    await element.updateComplete;
+
+    expect(element.value).toBe('20');
+
+    element.value = '9';
+    await element.updateComplete;
+    expect(element.value).toBe('10');
+  });
 });

@@ -373,6 +373,33 @@ trigger.addEventListener('pointerenter', () => safe.cancel());
 - The consumer owns opening and closing the submenu; the controller only
   decides whether the pointer is heading to it.
 
+## Sticky points
+
+`resolveStickyPoint()` snaps any numeric candidate to arbitrary, predefined
+values. It is independent of sliders: the same units can be pixels, percentages
+or normalized positions for panels and drag handles.
+
+```ts
+import { normalizeStickyPoints, resolveStickyPoint } from '@lumbre-ui/core';
+
+const { value, point, snapped } = resolveStickyPoint(236, {
+  points: [
+    { value: 240, threshold: 8 },
+    { value: 360, threshold: 12 },
+  ],
+  min: 0,
+  max: 600,
+});
+```
+
+- `points`: numbers or `{ value, threshold }`. Each threshold is independent
+  and expressed in the same units as the value.
+- `threshold`: default capture distance for points without their own.
+- `min`/`max`: clamp the candidate and ignore points outside the range.
+- `step`: quantizes the result when no sticky point captures.
+- The closest capturing point wins; ties go to the lower value.
+- `normalizeStickyPoints()` filters invalid values and normalizes thresholds.
+
 ## Utilities
 
 | Utility                  | Description                            |

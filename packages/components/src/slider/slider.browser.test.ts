@@ -64,6 +64,35 @@ describe('lm-slider in the browser', () => {
     });
   });
 
+  it('moves by level increments with the keyboard', async () => {
+    const slider = createSlider('40');
+    slider.min = '0';
+    slider.max = '100';
+    slider.levels = 10;
+    await slider.updateComplete;
+
+    slider.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await slider.updateComplete;
+
+    expect(slider.value).toBe('50');
+  });
+
+  it('snaps keyboard adjustments to sticky points', async () => {
+    const slider = createSlider('30');
+    slider.min = '0';
+    slider.max = '100';
+    slider.step = '10';
+    slider.setAttribute('sticky-points', '45:6');
+    await slider.updateComplete;
+
+    slider.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await slider.updateComplete;
+
+    expect(slider.value).toBe('45');
+  });
+
   it('participates in form submission and reset', async () => {
     const form = document.createElement('form');
     const slider = createSlider('40');

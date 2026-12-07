@@ -152,7 +152,7 @@
   {
     "name": "lm-slider",
     "path": "packages/components/dist/slider/index.js",
-    "limit": "2.9 kB",
+    "limit": "3.2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

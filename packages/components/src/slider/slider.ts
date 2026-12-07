@@ -3,12 +3,36 @@ import {
   defineElement,
   formFieldStyles,
   LumbreFormControl,
+  resolveStickyPoint,
   type FormControlControllerOptions,
+  type StickyPointInput,
 } from '@lumbre-ui/core';
 import { msg } from '@lumbre-ui/core/i18n';
 import { sliderStyles } from './slider.styles.js';
 
 export type SliderSize = 'sm' | 'md' | 'lg';
+
+function parseStickyPoints(value: string | null): StickyPointInput[] {
+  if (!value) return [];
+  const points: StickyPointInput[] = [];
+  for (const token of value.split(/[\s,]+/)) {
+    if (!token) continue;
+    const [rawValue, rawThreshold] = token.split(':');
+    const pointValue = Number(rawValue);
+    if (!Number.isFinite(pointValue)) continue;
+    if (rawThreshold === undefined || rawThreshold === '') {
+      points.push(pointValue);
+      continue;
+    }
+    const threshold = Number(rawThreshold);
+    if (!Number.isFinite(threshold)) {
+      points.push(pointValue);
+      continue;
+    }
+    points.push({ value: pointValue, threshold: Math.max(0, threshold) });
+  }
+  return points;
+}
 
 /**
  * A range slider with a label, optional value display and native form support.
@@ -42,6 +66,12 @@ export class LmSlider extends LumbreFormControl {
     min: { type: String },
     max: { type: String },
     step: { type: String },
+    levels: { type: Number },
+    stickyPoints: {
+      attribute: 'sticky-points',
+      converter: { fromAttribute: parseStickyPoints },
+    },
+    stickyThreshold: { attribute: 'sticky-threshold', type: Number },
     showValue: { attribute: 'show-value', type: Boolean, reflect: true },
     ariaLabel: { attribute: 'aria-label', type: String },
   };
@@ -52,8 +82,14 @@ export class LmSlider extends LumbreFormControl {
   declare min: string;
   /** Maximum value. */
   declare max: string;
-  /** Step increment. */
+  /** Step increment, or `any`. Ignored when `levels` is set. */
   declare step: string;
+  /** Number of equal intervals between `min` and `max`. `0` disables it. */
+  declare levels: number;
+  /** Sticky values, as numbers or `{ value, threshold }` objects. */
+  declare stickyPoints: StickyPointInput[];
+  /** Default sticky capture distance, in value units. */
+  declare stickyThreshold: number;
   /** Shows the numeric value next to the label. */
   declare showValue: boolean;
   /** Accessible name when no visible label is rendered. */
@@ -73,6 +109,9 @@ export class LmSlider extends LumbreFormControl {
     this.min = '0';
     this.max = '100';
     this.step = '1';
+    this.levels = 0;
+    this.stickyPoints = [];
+    this.stickyThreshold = 0;
     this.showValue = true;
     this.ariaLabel = '';
   }
@@ -142,7 +181,15 @@ export class LmSlider extends LumbreFormControl {
   }
 
   protected override willUpdate(changed: PropertyValues<this>): void {
-    if (changed.has('value') || changed.has('min') || changed.has('max') || changed.has('step')) {
+    if (
+      changed.has('value') ||
+      changed.has('min') ||
+      changed.has('max') ||
+      changed.has('step') ||
+      changed.has('levels') ||
+      changed.has('stickyPoints') ||
+      changed.has('stickyThreshold')
+    ) {
       this.normalizeValue();
     }
   }
@@ -151,7 +198,14 @@ export class LmSlider extends LumbreFormControl {
     const previousMessage = this.lastValidationMessage;
     super.updated(changed);
 
-    if (changed.has('min') || changed.has('max') || changed.has('step')) {
+    if (
+      changed.has('min') ||
+      changed.has('max') ||
+      changed.has('step') ||
+      changed.has('levels') ||
+      changed.has('stickyPoints') ||
+      changed.has('stickyThreshold')
+    ) {
       this.syncFormValue();
     }
 
@@ -160,15 +214,60 @@ export class LmSlider extends LumbreFormControl {
     }
   }
 
+  private readonly handleKeydown = (event: KeyboardEvent): void => {
+    if (!this.stickyPoints?.length) return;
+
+    const min = this.numeric(this.min, 0);
+    const max = this.numeric(this.max, 100);
+    const rtl = getComputedStyle(this).direction === 'rtl';
+    const multipliers: Record<string, number> = {
+      ArrowRight: rtl ? -1 : 1,
+      ArrowLeft: rtl ? 1 : -1,
+      ArrowUp: 1,
+      ArrowDown: -1,
+      PageUp: 10,
+      PageDown: -10,
+    };
+
+    let value: number;
+    if (event.key === 'Home') value = min;
+    else if (event.key === 'End') value = max;
+    else {
+      const multiplier = multipliers[event.key];
+      if (multiplier === undefined) return;
+      value = this.valueAsNumber + multiplier * (this.effectiveStep() ?? 1);
+    }
+
+    event.preventDefault();
+    const resolved = resolveStickyPoint(value, {
+      points: this.stickyPoints,
+      threshold: this.stickyThreshold ?? 0,
+      min,
+      max,
+      step: this.effectiveStep() ?? undefined,
+    });
+    const input = this.slider;
+    if (!input) return;
+    input.value = String(resolved.value);
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+  };
+
   private readonly handleInput = (event: InputEvent): void => {
-    this.value = (event.target as HTMLInputElement).value;
+    const input = event.target as HTMLInputElement;
+    this.value = input.value;
+    this.normalizeValue();
+    if (input.value !== this.value) input.value = this.value;
     this.syncFormValue();
     this.validate();
     this.emit('lm-input', { value: this.value, valueAsNumber: this.valueAsNumber });
   };
 
   private readonly handleChange = (event: Event): void => {
-    this.value = (event.target as HTMLInputElement).value;
+    const input = event.target as HTMLInputElement;
+    this.value = input.value;
+    this.normalizeValue();
+    if (input.value !== this.value) input.value = this.value;
     this.markTouched();
     this.syncFormValue();
     this.validate();
@@ -179,24 +278,49 @@ export class LmSlider extends LumbreFormControl {
     const min = this.numeric(this.min, 0);
     const max = this.numeric(this.max, 100);
     const parsed = this.numeric(this.value, 50);
-    const rawStep = this.step as string | null | undefined;
-    const stepAny = rawStep === 'any';
-    const parsedStep = Number(rawStep);
-    const step = !stepAny && Number.isFinite(parsedStep) && parsedStep > 0 ? parsedStep : 1;
 
     if (max < min) return;
 
-    let value = Number.isFinite(parsed) ? parsed : min;
-    value = Math.min(max, Math.max(min, value));
+    const step = this.effectiveStep();
+    let value = Math.min(max, Math.max(min, Number.isFinite(parsed) ? parsed : min));
 
-    if (!stepAny) {
-      value = min + Math.round((value - min) / step) * step;
-      const decimals = Math.max(this.decimals(min), this.decimals(max), this.decimals(step));
-      value = Number(value.toFixed(Math.min(10, decimals)));
+    const resolved = resolveStickyPoint(value, {
+      points: this.stickyPoints ?? [],
+      threshold: this.stickyThreshold ?? 0,
+      min,
+      max,
+      step: step ?? undefined,
+    });
+    value = resolved.value;
+
+    let precision: number | null = null;
+    if (resolved.point) {
+      precision = Math.max(this.decimals(min), this.decimals(max), this.decimals(value));
+    } else if (step !== null) {
+      precision = Math.max(this.decimals(min), this.decimals(max), this.decimals(step));
     }
+    if (precision !== null) value = Number(value.toFixed(Math.min(10, precision)));
 
     const normalized = String(value);
     if (normalized !== this.value) this.value = normalized;
+  }
+
+  private effectiveStep(): number | null {
+    const min = this.numeric(this.min, 0);
+    const max = this.numeric(this.max, 100);
+    const levels = Math.floor(Number(this.levels));
+    if (Number.isFinite(levels) && levels >= 1 && max > min) {
+      return (max - min) / levels;
+    }
+
+    if (this.step === 'any') return null;
+    const parsed = Number(this.step);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+  }
+
+  private effectiveStepAttribute(): string {
+    const step = this.effectiveStep();
+    return step === null ? 'any' : String(step);
   }
 
   private decimals(value: number): number {
@@ -257,13 +381,14 @@ export class LmSlider extends LumbreFormControl {
           name=${this.name}
           min=${this.min || nothing}
           max=${this.max || nothing}
-          step=${this.step || nothing}
+          step=${this.stickyPoints?.length ? 'any' : this.effectiveStepAttribute()}
           .value=${this.value}
           style="--lm-slider-progress: ${this.progress}%"
           aria-label=${this.ariaLabel || nothing}
           aria-invalid=${invalid ? 'true' : nothing}
           aria-describedby=${describedBy || nothing}
           ?disabled=${this.isDisabled}
+          @keydown=${this.handleKeydown}
           @input=${this.handleInput}
           @change=${this.handleChange}
         />
