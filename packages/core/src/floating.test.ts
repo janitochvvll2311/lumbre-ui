@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { PresentationController } from './presentation.js';
-import { FloatingController, type FloatingHost } from './floating.js';
+import { FloatingController, viewportSize, type FloatingHost } from './floating.js';
 
 function createHost() {
   const host = document.createElement('div') as unknown as FloatingHost;
@@ -38,6 +38,29 @@ afterEach(() => {
 });
 
 describe('FloatingController', () => {
+  it('uses the layout viewport size without classic scrollbars', () => {
+    const width = Object.getOwnPropertyDescriptor(document.documentElement, 'clientWidth');
+    const height = Object.getOwnPropertyDescriptor(document.documentElement, 'clientHeight');
+
+    try {
+      Object.defineProperty(document.documentElement, 'clientWidth', {
+        configurable: true,
+        value: 1000,
+      });
+      Object.defineProperty(document.documentElement, 'clientHeight', {
+        configurable: true,
+        value: 700,
+      });
+
+      expect(viewportSize()).toEqual({ width: 1000, height: 700 });
+    } finally {
+      if (width) Object.defineProperty(document.documentElement, 'clientWidth', width);
+      else delete (document.documentElement as unknown as { clientWidth?: number }).clientWidth;
+      if (height) Object.defineProperty(document.documentElement, 'clientHeight', height);
+      else delete (document.documentElement as unknown as { clientHeight?: number }).clientHeight;
+    }
+  });
+
   it('opens, closes and toggles', () => {
     const host = createHost();
     const controller = new FloatingController(host);

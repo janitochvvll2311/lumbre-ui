@@ -12,6 +12,7 @@ export const tabsStyles = css`
     display: flex;
     gap: var(--lm-tabs-gap);
     overflow-x: auto;
+    overflow-y: hidden;
     overscroll-behavior-inline: contain;
     border-block-end: 1px solid var(--lm-tabs-border);
     scrollbar-width: thin;

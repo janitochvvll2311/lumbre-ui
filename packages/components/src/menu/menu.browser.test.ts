@@ -140,7 +140,6 @@ describe('lm-menu in the browser', () => {
     menu.innerHTML = '<lm-menu-item>Duplicate</lm-menu-item><lm-menu-item>Delete</lm-menu-item>';
     document.body.append(menu);
     await menu.updateComplete;
-
     menu.show({ x: 120, y: 80 });
     await menu.updateComplete;
     await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
@@ -157,6 +156,35 @@ describe('lm-menu in the browser', () => {
     rect = menu.surfaceElement?.getBoundingClientRect();
     expect(Math.abs((rect?.left ?? 0) - 320)).toBeLessThanOrEqual(1);
     expect(Math.abs((rect?.top ?? 0) - 224)).toBeLessThanOrEqual(1);
+  });
+
+  it('positions overlays inside the layout viewport without scrollbars', async () => {
+    await page.viewport(900, 700);
+    const original = Object.getOwnPropertyDescriptor(document.documentElement, 'clientWidth');
+    Object.defineProperty(document.documentElement, 'clientWidth', {
+      configurable: true,
+      value: 400,
+    });
+
+    try {
+      const menu = document.createElement('lm-menu') as LmMenu;
+      menu.innerHTML = '<lm-menu-item>Duplicate</lm-menu-item><lm-menu-item>Delete</lm-menu-item>';
+      document.body.append(menu);
+      await menu.updateComplete;
+
+      menu.show({ x: 390, y: 80 });
+      await menu.updateComplete;
+      await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+
+      const rect = menu.surfaceElement?.getBoundingClientRect();
+      expect((rect?.right ?? 0) - 400).toBeLessThanOrEqual(-7);
+    } finally {
+      if (original) {
+        Object.defineProperty(document.documentElement, 'clientWidth', original);
+      } else {
+        delete (document.documentElement as unknown as { clientWidth?: number }).clientWidth;
+      }
+    }
   });
 
   it('opens the submenu on every hover cycle', async () => {

@@ -281,8 +281,8 @@ Options include `presentation` (`auto`/`popover`/`sheet`), `placement`, `offset`
 
 - `show(anchor?)`, `hide()`, `toggle(anchor?)`, `setAnchor()`, `setPresentation()`, `reposition()`.
 - The anchor is an element or a `{ x, y }` point.
-- Positions flip and clamp inside the viewport; scroll, resize and surface size
-  changes reposition automatically.
+- Positions flip and clamp inside the layout viewport, excluding classic
+  scrollbars; scroll, resize and surface size changes reposition automatically.
 - `modal` defaults to `true` for `sheet` and controls backdrop, scroll lock and
   the default focus trap.
 - `focus()` and the focus trap traverse slots and shadow roots, so slotted and

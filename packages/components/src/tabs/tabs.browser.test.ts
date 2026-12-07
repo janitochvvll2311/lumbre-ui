@@ -96,6 +96,7 @@ describe('lm-tabs in the browser', () => {
 
     const tablist = tabs.shadowRoot?.querySelector<HTMLElement>('[part="tablist"]');
     expect(tablist && getComputedStyle(tablist).overflowX).toBe('auto');
+    expect(tablist && getComputedStyle(tablist).overflowY).toBe('hidden');
     expect(tablist && getComputedStyle(tablist).flexWrap).toBe('nowrap');
   });
 
