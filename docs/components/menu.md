@@ -100,7 +100,9 @@ Nested menus force `presentation="popover"` and are anchored to their parent ite
 - Arrow Down/Up, Home and End move between enabled items.
 - Arrow Right opens a submenu; Arrow Left closes it and returns focus to the parent item.
 - Escape and outside clicks close the menu; focus returns to the trigger.
-- Hover uses the geometric safe loop and a 50 ms grace before closing a submenu.
+- While the pointer is over an item with a submenu, that submenu stays open.
+- After the pointer leaves the trigger, there is a 50 ms grace period. Crossing sibling items during it does not switch or close the submenu.
+- The safe loop between the pointer origin and the submenu surface keeps it open beyond the grace while the pointer travels towards it; leaving the loop closes it.
 - Sheet presentation traps focus and uses the modal backdrop.
 
 ## Related

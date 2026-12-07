@@ -112,6 +112,22 @@ describe('SafeTriangleController', () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 
+  it('reports whether a point is inside the safe loop while tracking', () => {
+    const submenu = createSubmenu();
+    const controller = new SafeTriangleController({ submenu: () => submenu, onClose: vi.fn() });
+
+    expect(controller.contains({ x: 60, y: 50 })).toBe(false);
+
+    controller.leave({ x: 0, y: 50 });
+    expect(controller.contains({ x: 60, y: 50 })).toBe(true);
+    expect(controller.contains({ x: 150, y: 50 })).toBe(true);
+    expect(controller.contains({ x: 60, y: 150 })).toBe(false);
+
+    controller.cancel();
+    expect(controller.contains({ x: 60, y: 50 })).toBe(false);
+    expect(controller.contains({ x: 150, y: 50 })).toBe(true);
+  });
+
   it('notifies entry even when the submenu was opened without tracking', () => {
     const submenu = createSubmenu();
     const onEnter = vi.fn();
