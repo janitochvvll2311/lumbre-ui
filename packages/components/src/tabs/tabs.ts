@@ -1,0 +1,203 @@
+import { html, type PropertyValues } from 'lit';
+import { createId, defineElement, LumbreElement } from '@lumbre-ui/core';
+import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
+import { tabsStyles } from './tabs.styles.js';
+import type { LmTab } from './tab.js';
+import type { LmTabPanel } from './tab-panel.js';
+
+export interface TabsChangeDetail {
+  /** Selected tab name. */
+  name: string;
+  /** Previously selected tab name. */
+  previous: string;
+}
+
+/**
+ * A horizontal tab set with roving tabindex and associated panels.
+ *
+ * Tabs are the default children. Panels use `slot="panel"` and match tabs by
+ * `name`. Arrow Left/Right, Home and End move focus and select automatically;
+ * the tab list scrolls horizontally when it overflows.
+ *
+ * @summary Accessible tabs with roving tabindex, keyboard navigation and panels.
+ *
+ * @customElement lm-tabs
+ *
+ * @slot - `lm-tab` elements.
+ * @slot panel - `lm-tab-panel` elements.
+ *
+ * @part tablist - The tab list and horizontal scroller.
+ * @part panels - The panel wrapper.
+ *
+ * @cssprop --lm-tabs-gap - Space between tabs.
+ * @cssprop --lm-tabs-border - Bottom border color.
+ *
+ * @fires lm-change - Emitted when the selected tab changes. `detail` has `name` and `previous`.
+ */
+export class LmTabs extends LumbreElement {
+  static styles = tabsStyles;
+
+  static properties = {
+    selected: { type: String, reflect: true },
+    label: { type: String },
+  };
+
+  /** Name of the selected tab. */
+  declare selected: string;
+  /** Accessible name for the tab list. */
+  declare label: string;
+
+  constructor() {
+    super();
+    this.selected = '';
+    this.label = '';
+    enableLocaleUpdates(this);
+  }
+
+  /** Direct tab children, in DOM order. */
+  get tabs(): LmTab[] {
+    return Array.from(this.children).filter(
+      (child): child is LmTab => child.localName === 'lm-tab',
+    );
+  }
+
+  /** Direct panel children, in DOM order. */
+  get panels(): LmTabPanel[] {
+    return Array.from(this.children).filter(
+      (child): child is LmTabPanel => child.localName === 'lm-tab-panel',
+    );
+  }
+
+  /** Selects a tab by name and emits `lm-change` when it changes. */
+  select(name: string, emit = true): void {
+    const tab = this.tabs.find((candidate) => candidate.name === name && !candidate.disabled);
+    if (!tab) return;
+    const previous = this.selected;
+    if (previous === name) {
+      tab.focus();
+      return;
+    }
+    this.selected = name;
+    if (emit) this.emit('lm-change', { name, previous });
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.addEventListener('click', this.handleClick);
+    this.addEventListener('keydown', this.handleKeydown);
+  }
+
+  override disconnectedCallback(): void {
+    this.removeEventListener('click', this.handleClick);
+    this.removeEventListener('keydown', this.handleKeydown);
+    super.disconnectedCallback();
+  }
+
+  protected override updated(changed: PropertyValues<this>): void {
+    super.updated(changed);
+    this.sync();
+  }
+
+  protected render() {
+    return html`
+      <div
+        part="tablist"
+        class="tablist"
+        role="tablist"
+        aria-orientation="horizontal"
+        aria-label=${this.label || msg('Tabs', { id: 'tabs.label' })}
+      >
+        <slot @slotchange=${this.sync}></slot>
+      </div>
+      <div part="panels" class="panels"><slot name="panel" @slotchange=${this.sync}></slot></div>
+    `;
+  }
+
+  private sync(): void {
+    const tabs = this.tabs;
+    const panels = this.panels;
+    const selected = this.selected;
+
+    if (tabs.length > 0 && !tabs.some((tab) => tab.name === selected && !tab.disabled)) {
+      const fallback = tabs.find((tab) => !tab.disabled)?.name ?? '';
+      if (fallback !== selected) {
+        this.selected = fallback;
+        return;
+      }
+    }
+
+    for (const tab of tabs) {
+      const panel = panels.find((candidate) => candidate.name === tab.name);
+      if (!tab.id) tab.id = createId('lm-tab');
+      if (panel && !panel.id) panel.id = createId('lm-tab-panel');
+      tab.controls = panel?.id ?? '';
+      tab.selected = tab.name === selected;
+      if (panel) {
+        panel.labelledBy = tab.id;
+        panel.selected = tab.name === selected;
+      }
+    }
+
+    for (const panel of panels) {
+      if (!tabs.some((tab) => tab.name === panel.name)) panel.selected = false;
+    }
+  }
+
+  private tabFromEvent(event: Event): LmTab | undefined {
+    return event
+      .composedPath()
+      .find(
+        (node): node is LmTab =>
+          node instanceof HTMLElement && node.localName === 'lm-tab' && node.parentElement === this,
+      );
+  }
+
+  private readonly handleClick = (event: Event): void => {
+    const tab = this.tabFromEvent(event);
+    if (!tab || tab.disabled) return;
+    this.select(tab.name);
+  };
+
+  private readonly handleKeydown = (event: KeyboardEvent): void => {
+    const tab = this.tabFromEvent(event);
+    if (!tab) return;
+
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      this.select(tab.name);
+      return;
+    }
+
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+
+    const enabled = this.tabs.filter((candidate) => !candidate.disabled);
+    if (enabled.length === 0) return;
+    const index = enabled.indexOf(tab);
+    if (index < 0) return;
+
+    const rtl = getComputedStyle(this).direction === 'rtl';
+    const forward = event.key === 'ArrowRight' ? !rtl : event.key === 'ArrowLeft' ? rtl : false;
+    const next =
+      event.key === 'Home'
+        ? enabled[0]
+        : event.key === 'End'
+          ? enabled[enabled.length - 1]
+          : forward
+            ? enabled[(index + 1) % enabled.length]
+            : enabled[(index - 1 + enabled.length) % enabled.length];
+
+    event.preventDefault();
+    if (!next) return;
+    this.select(next.name);
+    next.focus();
+    next.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  };
+}
+
+defineElement('lm-tabs', LmTabs);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'lm-tabs': LmTabs;
+  }
+}

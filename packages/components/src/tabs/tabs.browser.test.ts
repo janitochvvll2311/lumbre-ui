@@ -1,0 +1,89 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { expectAxeClean } from '@test-utils/axe';
+import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/tokens/base.css';
+import './tabs.js';
+import './tab.js';
+import './tab-panel.js';
+import type { LmTabs } from './tabs.js';
+import type { LmTab } from './tab.js';
+import type { LmTabPanel } from './tab-panel.js';
+
+function createTabs(): { tabs: LmTabs; tabItems: LmTab[]; panels: LmTabPanel[] } {
+  const main = document.createElement('main');
+  const tabs = document.createElement('lm-tabs') as LmTabs;
+  tabs.innerHTML = `
+    <lm-tab name="one">One</lm-tab>
+    <lm-tab name="two">Two</lm-tab>
+    <lm-tab name="three">Three</lm-tab>
+    <lm-tab-panel slot="panel" name="one"><p>First panel</p></lm-tab-panel>
+    <lm-tab-panel slot="panel" name="two"><p>Second panel</p></lm-tab-panel>
+    <lm-tab-panel slot="panel" name="three"><p>Third panel</p></lm-tab-panel>
+  `;
+  main.append(tabs);
+  document.body.append(main);
+  return {
+    tabs,
+    tabItems: [...tabs.querySelectorAll('lm-tab')] as LmTab[],
+    panels: [...tabs.querySelectorAll('lm-tab-panel')] as LmTabPanel[],
+  };
+}
+
+async function settle(tabs: LmTabs, tabItems: LmTab[], panels: LmTabPanel[]): Promise<void> {
+  await tabs.updateComplete;
+  await tabs.updateComplete;
+  await Promise.all([...tabItems, ...panels].map((element) => element.updateComplete));
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+  document.documentElement.removeAttribute('data-lm-theme');
+});
+
+describe('lm-tabs in the browser', () => {
+  it('has no axe violations in light and dark themes', async () => {
+    const { tabs, tabItems, panels } = createTabs();
+    await settle(tabs, tabItems, panels);
+
+    for (const theme of ['light', 'dark'] as const) {
+      document.documentElement.dataset.lmTheme = theme;
+      await tabs.updateComplete;
+      await expectAxeClean();
+    }
+  });
+
+  it('navigates with the keyboard and toggles panels', async () => {
+    const { tabs, tabItems, panels } = createTabs();
+    await settle(tabs, tabItems, panels);
+
+    tabItems[0]!.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await settle(tabs, tabItems, panels);
+
+    expect(tabs.selected).toBe('two');
+    expect(document.activeElement).toBe(tabItems[1]);
+    expect(panels[0]?.hasAttribute('hidden')).toBe(true);
+    expect(panels[1]?.hasAttribute('hidden')).toBe(false);
+    expect(getComputedStyle(panels[0]!).display).toBe('none');
+
+    await userEvent.keyboard('{End}');
+    await settle(tabs, tabItems, panels);
+    expect(tabs.selected).toBe('three');
+    expect(document.activeElement).toBe(tabItems[2]);
+
+    await userEvent.keyboard('{Home}');
+    await settle(tabs, tabItems, panels);
+    expect(tabs.selected).toBe('one');
+  });
+
+  it('scrolls horizontally instead of wrapping', async () => {
+    const { tabs } = createTabs();
+    await tabs.updateComplete;
+    await tabs.updateComplete;
+
+    const tablist = tabs.shadowRoot?.querySelector<HTMLElement>('[part="tablist"]');
+    expect(tablist && getComputedStyle(tablist).overflowX).toBe('auto');
+    expect(tablist && getComputedStyle(tablist).flexWrap).toBe('nowrap');
+  });
+});

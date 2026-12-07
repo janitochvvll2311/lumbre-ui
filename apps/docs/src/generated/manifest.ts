@@ -3952,6 +3952,274 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-tab",
+    "name": "LmTab",
+    "summary": "Tab trigger with label and selected/disabled states.",
+    "description": "A tab trigger inside `lm-tabs`.\n\nThe host is the focusable tab element. `lm-tabs` owns the roving tabindex,\nselection and `aria-controls` wiring; this element only renders the label and\nreflects its state.",
+    "attributes": [
+      {
+        "name": "controls",
+        "type": "string",
+        "default": "''",
+        "description": "ID of the controlled panel, managed by `lm-tabs`."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents selection and focus navigation."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Identifier matched with an `lm-tab-panel` name."
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the tab is selected."
+      }
+    ],
+    "properties": [
+      {
+        "name": "controls",
+        "type": "string",
+        "default": "''",
+        "description": "ID of the controlled panel, managed by `lm-tabs`."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents selection and focus navigation."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Identifier matched with an `lm-tab-panel` name."
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the tab is selected."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Tab label."
+      }
+    ],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The tab surface."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-tab-color",
+        "type": "",
+        "default": "",
+        "description": "Tab text color."
+      },
+      {
+        "name": "--lm-tab-indicator",
+        "type": "",
+        "default": "",
+        "description": "Selected indicator color."
+      },
+      {
+        "name": "--lm-tab-padding",
+        "type": "",
+        "default": "",
+        "description": "Tab padding."
+      },
+      {
+        "name": "--lm-tab-selected-color",
+        "type": "",
+        "default": "",
+        "description": "Selected tab color."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-tab-panel",
+    "name": "LmTabPanel",
+    "summary": "Tab panel region controlled by an `lm-tab`.",
+    "description": "A tab panel inside `lm-tabs`.\n\nThe host receives `role=\"tabpanel\"`, `aria-labelledby` and `hidden` from the\nparent. The default slot holds the panel content.",
+    "attributes": [
+      {
+        "name": "labelled-by",
+        "type": "string",
+        "default": "''",
+        "description": "ID of the associated tab, managed by `lm-tabs`."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Identifier matched with an `lm-tab` name."
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the panel is visible."
+      }
+    ],
+    "properties": [
+      {
+        "name": "labelledBy",
+        "type": "string",
+        "default": "''",
+        "description": "ID of the associated tab, managed by `lm-tabs`."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Identifier matched with an `lm-tab` name."
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the panel is visible."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Panel content."
+      }
+    ],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The panel surface."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-tab-panel-padding",
+        "type": "",
+        "default": "",
+        "description": "Panel padding."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-tabs",
+    "name": "LmTabs",
+    "summary": "Accessible tabs with roving tabindex, keyboard navigation and panels.",
+    "description": "A horizontal tab set with roving tabindex and associated panels.\n\nTabs are the default children. Panels use `slot=\"panel\"` and match tabs by\n`name`. Arrow Left/Right, Home and End move focus and select automatically;\nthe tab list scrolls horizontally when it overflows.",
+    "attributes": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the tab list."
+      },
+      {
+        "name": "selected",
+        "type": "string",
+        "default": "''",
+        "description": "Name of the selected tab."
+      }
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the tab list."
+      },
+      {
+        "name": "panels",
+        "type": "LmTabPanel[]",
+        "default": "",
+        "description": "Direct panel children, in DOM order."
+      },
+      {
+        "name": "selected",
+        "type": "string",
+        "default": "''",
+        "description": "Name of the selected tab."
+      },
+      {
+        "name": "tabs",
+        "type": "LmTab[]",
+        "default": "",
+        "description": "Direct tab children, in DOM order."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the selected tab changes. `detail` has `name` and `previous`."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "`lm-tab` elements."
+      },
+      {
+        "name": "panel",
+        "type": "",
+        "default": "",
+        "description": "`lm-tab-panel` elements."
+      }
+    ],
+    "parts": [
+      {
+        "name": "panels",
+        "type": "",
+        "default": "",
+        "description": "The panel wrapper."
+      },
+      {
+        "name": "tablist",
+        "type": "",
+        "default": "",
+        "description": "The tab list and horizontal scroller."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-tabs-border",
+        "type": "",
+        "default": "",
+        "description": "Bottom border color."
+      },
+      {
+        "name": "--lm-tabs-gap",
+        "type": "",
+        "default": "",
+        "description": "Space between tabs."
+      }
+    ]
+  },
+  {
     "tagName": "lm-textarea",
     "name": "LmTextarea",
     "summary": "Form-associated textarea with validation and helper content.",

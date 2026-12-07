@@ -35,6 +35,7 @@
     "./dist/spinner/index.js",
     "./dist/stack/index.js",
     "./dist/switch/index.js",
+    "./dist/tabs/index.js",
     "./dist/textarea/index.js",
     "./dist/toast/index.js",
     "./dist/*-*.js"
@@ -139,6 +140,10 @@
     "./switch": {
       "types": "./dist/switch/index.d.ts",
       "import": "./dist/switch/index.js"
+    },
+    "./tabs": {
+      "types": "./dist/tabs/index.d.ts",
+      "import": "./dist/tabs/index.js"
     },
     "./textarea": {
       "types": "./dist/textarea/index.d.ts",

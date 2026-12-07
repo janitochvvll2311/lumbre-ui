@@ -1,0 +1,92 @@
+import { css } from 'lit';
+
+export const tabsStyles = css`
+  :host {
+    display: block;
+
+    --lm-tabs-gap: var(--lm-space-1, 0.25rem);
+    --lm-tabs-border: var(--lm-color-border, #dfe3ea);
+  }
+
+  .tablist {
+    display: flex;
+    gap: var(--lm-tabs-gap);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    border-block-end: 1px solid var(--lm-tabs-border);
+    scrollbar-width: thin;
+  }
+
+  .panels {
+    display: block;
+  }
+`;
+
+export const tabStyles = css`
+  :host {
+    display: inline-flex;
+    flex: none;
+    white-space: nowrap;
+    cursor: pointer;
+    color: var(--lm-tab-color, var(--lm-color-text-muted, #5b6472));
+    font-family: var(--lm-font-sans, ui-sans-serif, system-ui, sans-serif);
+    font-size: var(--lm-text-base-size, 0.875rem);
+    font-weight: var(--lm-weight-medium, 500);
+    line-height: var(--lm-text-base-line, 1.25rem);
+    outline: none;
+    border-block-end: 2px solid transparent;
+    margin-block-end: -1px;
+  }
+
+  :host(:hover:not([disabled])) {
+    background: var(--lm-color-surface-sunken, #eceff4);
+  }
+
+  :host([selected]) {
+    color: var(--lm-tab-selected-color, var(--lm-color-accent-text, #2a3f9e));
+    border-block-end-color: var(--lm-tab-indicator, var(--lm-color-accent, #4666e0));
+  }
+
+  :host(:focus-visible) {
+    outline: 2px solid var(--lm-color-focus, #4666e0);
+    outline-offset: -2px;
+    border-radius: var(--lm-radius-sm, 0.375rem);
+  }
+
+  :host([disabled]) {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .base {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--lm-tab-padding, var(--lm-space-3, 0.75rem) var(--lm-space-4, 1rem));
+  }
+
+  @media (forced-colors: active) {
+    :host([selected]) {
+      border-block-end-color: Highlight;
+    }
+  }
+`;
+
+export const tabPanelStyles = css`
+  :host {
+    display: block;
+    padding: var(--lm-tab-panel-padding, var(--lm-space-4, 1rem) 0);
+    color: var(--lm-color-text, #16181d);
+    font-family: var(--lm-font-sans, ui-sans-serif, system-ui, sans-serif);
+    font-size: var(--lm-text-base-size, 0.875rem);
+    line-height: var(--lm-text-base-line, 1.25rem);
+  }
+
+  :host([hidden]) {
+    display: none;
+  }
+
+  .base {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+`;
