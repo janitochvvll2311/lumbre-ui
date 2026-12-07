@@ -55,11 +55,13 @@ export class LmMenuItem extends LumbreElement {
 
   private readonly safeTriangle = new SafeTriangleController({
     submenu: () => this.submenuElement?.surfaceElement ?? null,
+    isActive: () => this.submenuElement?.open === true,
     onClose: () => this.closeSubmenu(),
     delay: 50,
   });
   private pointerInside = false;
   private focusInside = false;
+  private lastPointer: SafeTrianglePoint | null = null;
 
   constructor() {
     super();
@@ -114,6 +116,7 @@ export class LmMenuItem extends LumbreElement {
   override connectedCallback(): void {
     super.connectedCallback();
     this.addEventListener('pointerenter', this.handlePointerEnter);
+    this.addEventListener('pointermove', this.handlePointerMove);
     this.addEventListener('pointerleave', this.handlePointerLeave);
     this.addEventListener('focusin', this.handleFocusIn);
     this.addEventListener('focusout', this.handleFocusOut);
@@ -122,6 +125,7 @@ export class LmMenuItem extends LumbreElement {
 
   override disconnectedCallback(): void {
     this.removeEventListener('pointerenter', this.handlePointerEnter);
+    this.removeEventListener('pointermove', this.handlePointerMove);
     this.removeEventListener('pointerleave', this.handlePointerLeave);
     this.removeEventListener('focusin', this.handleFocusIn);
     this.removeEventListener('focusout', this.handleFocusOut);
@@ -159,6 +163,7 @@ export class LmMenuItem extends LumbreElement {
 
   private readonly handlePointerEnter = (event: PointerEvent): void => {
     this.pointerInside = true;
+    this.lastPointer = { x: event.clientX, y: event.clientY };
     this.safeTriangle.cancel();
 
     const point = { x: event.clientX, y: event.clientY };
@@ -175,10 +180,18 @@ export class LmMenuItem extends LumbreElement {
     if (this.submenuElement) this.openSubmenu();
   };
 
+  private readonly handlePointerMove = (event: PointerEvent): void => {
+    this.lastPointer = { x: event.clientX, y: event.clientY };
+  };
+
   private readonly handlePointerLeave = (event: PointerEvent): void => {
     this.pointerInside = false;
     if (!this.submenuElement || this.focusInside) return;
-    this.safeTriangle.leave({ x: event.clientX, y: event.clientY });
+    const point =
+      event.clientX === 0 && event.clientY === 0
+        ? this.lastPointer
+        : { x: event.clientX, y: event.clientY };
+    if (point) this.safeTriangle.leave(point);
   };
 
   private readonly handleFocusIn = (): void => {

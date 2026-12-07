@@ -349,7 +349,8 @@ convex hull of the pointer's exit point and the four corners of the submenu.
 
 ```ts
 const safe = new SafeTriangleController({
-  submenu: () => this.submenuElement,
+  submenu: () => this.submenuSurface,
+  isActive: () => this.submenuElement?.open === true,
   onClose: () => this.closeSubmenu(),
   onEnter: () => this.markSubmenuActive(),
   delay: 50,
@@ -362,9 +363,12 @@ submenu.addEventListener('pointerenter', () => safe.enter());
 trigger.addEventListener('pointerenter', () => safe.cancel());
 ```
 
+- `submenu` must return an element with a layout box: use the visible surface, not a `display: contents` host.
+- `isActive` keeps tracking while the submenu is open but its surface has not mounted yet.
 - `leave(point)` starts the grace period (50 ms by default).
 - If the pointer reaches the loop or the submenu, the submenu stays open.
 - If the pointer leaves the loop without reaching the submenu, `onClose` runs.
+- `contains(point)` tells sibling items whether a pointer is inside the submenu or the loop.
 - `enter()` and `cancel()` stop tracking; `dispose()` releases listeners.
 - The consumer owns opening and closing the submenu; the controller only
   decides whether the pointer is heading to it.

@@ -1,5 +1,5 @@
 import { resolveViewport, type ViewportMode } from '@lumbre-ui/core';
-import type { LmToast } from '@lumbre-ui/components';
+import type { LmMenu, LmToast } from '@lumbre-ui/components';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/accordion';
@@ -488,6 +488,19 @@ app.innerHTML = `
     </section>
 
     <section class="section">
+      <h2>Context menu</h2>
+      <p class="muted">Right-click anywhere inside the zone to open the menu at the pointer.</p>
+      <div id="context-zone" class="context-zone" tabindex="0">
+        Right-click in this area
+      </div>
+      <lm-menu id="context-menu" aria-label="Context actions">
+        <lm-menu-item>Duplicate</lm-menu-item>
+        <lm-menu-item>Rename</lm-menu-item>
+        <lm-menu-item disabled>Archive</lm-menu-item>
+      </lm-menu>
+    </section>
+
+    <section class="section">
       <h2>Dialog</h2>
       <div class="row">
         <lm-button id="open-dialog">Open dialog</lm-button>
@@ -626,6 +639,19 @@ window.addEventListener(
 );
 
 applyViewport(viewportMode);
+
+const contextMenu = document.querySelector<LmMenu>('#context-menu');
+const contextZone = document.querySelector<HTMLElement>('#context-zone');
+contextZone?.addEventListener('contextmenu', (event) => {
+  event.preventDefault();
+  contextMenu?.show({ x: event.clientX, y: event.clientY });
+});
+contextZone?.addEventListener('keydown', (event) => {
+  if (event.key !== 'ContextMenu' && !(event.shiftKey && event.key === 'F10')) return;
+  event.preventDefault();
+  const rect = contextZone.getBoundingClientRect();
+  contextMenu?.show({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+});
 
 const dropdown = document.querySelector<HTMLElement>('lm-dropdown');
 const dropdownValue = document.querySelector<HTMLElement>('#dropdown-value');

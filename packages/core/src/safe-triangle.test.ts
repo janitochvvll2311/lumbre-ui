@@ -112,6 +112,41 @@ describe('SafeTriangleController', () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 
+  it('waits for the submenu surface while it is still open', () => {
+    let submenu: HTMLElement | null = null;
+    const onClose = vi.fn();
+    const onEnter = vi.fn();
+    const controller = new SafeTriangleController({
+      submenu: () => submenu,
+      isActive: () => true,
+      onClose,
+      onEnter,
+    });
+
+    controller.leave({ x: 0, y: 50 });
+    vi.advanceTimersByTime(50);
+
+    expect(onClose).not.toHaveBeenCalled();
+    expect(controller.active).toBe(true);
+
+    submenu = createSubmenu();
+    pointerMove(150, 50);
+    expect(onEnter).toHaveBeenCalledTimes(1);
+  });
+
+  it('treats contains() observations as pointer movement', () => {
+    const submenu = createSubmenu();
+    const onClose = vi.fn();
+    const controller = new SafeTriangleController({ submenu: () => submenu, onClose });
+
+    controller.leave({ x: 0, y: 50 });
+    expect(controller.contains({ x: 60, y: 50 })).toBe(true);
+    vi.advanceTimersByTime(50);
+
+    expect(onClose).not.toHaveBeenCalled();
+    expect(controller.active).toBe(true);
+  });
+
   it('reports whether a point is inside the safe loop while tracking', () => {
     const submenu = createSubmenu();
     const controller = new SafeTriangleController({ submenu: () => submenu, onClose: vi.fn() });
