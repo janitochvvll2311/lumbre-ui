@@ -165,10 +165,12 @@ Headerless window:
   programmatic state changes work even when the matching control is hidden.
 - Header buttons and actions do not start a drag.
 - The window does not dock itself. Hosts listen to the pure `lm-drag` event to
-  preview a target and `lm-move` to commit. A floating window may contain a
-  single panel, a panel zone or a panel group. The playground outlines the target
-  zone, shows the split half when the pointer is near an edge, docks in the
-  center and flattens groups into the target zone.
+  preview a target and `lm-move` to commit. Docking waits until the window has
+  stayed still for 50 ms, so a drag used only to reposition the window does not
+  arm a drop. A floating window may contain a single panel, a panel zone or a
+  panel group. The playground outlines the target zone, shows the split half
+  when the pointer is near an edge, docks in the center and flattens groups into
+  the target zone.
 - Without a header, a thin `drag-region` at the top remains draggable.
 - A minimized window without a header renders nothing; use the `minimized`
   property to restore it.
