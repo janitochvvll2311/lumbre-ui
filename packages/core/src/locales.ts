@@ -33,6 +33,11 @@ export const templates: Record<string, LocaleModule> = {
       'pagination.next': 'Página siguiente',
       'tabs.label': 'Pestañas',
       'menu.label': 'Menú',
+      'window.label': 'Ventana',
+      'window.close': 'Cerrar',
+      'window.minimize': 'Minimizar',
+      'window.maximize': 'Maximizar',
+      'window.restore': 'Restaurar',
     },
   },
 };

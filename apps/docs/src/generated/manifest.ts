@@ -5291,6 +5291,18 @@ export const components: ComponentDoc[] = [
         "description": "Height in pixels."
       },
       {
+        "name": "maximizable",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the maximize/restore control."
+      },
+      {
+        "name": "maximized",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the window is maximized. On mobile it is effectively always maximized."
+      },
+      {
         "name": "min-height",
         "type": "number",
         "default": "160",
@@ -5301,6 +5313,18 @@ export const components: ComponentDoc[] = [
         "type": "number",
         "default": "240",
         "description": "Minimum width in pixels."
+      },
+      {
+        "name": "minimizable",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the minimize control."
+      },
+      {
+        "name": "minimized",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the window is collapsed to its header."
       },
       {
         "name": "movable",
@@ -5371,10 +5395,40 @@ export const components: ComponentDoc[] = [
         "description": "Accessible name when the title is not enough."
       },
       {
+        "name": "maximizable",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the maximize/restore control."
+      },
+      {
+        "name": "maximized",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the window is maximized. On mobile it is effectively always maximized."
+      },
+      {
+        "name": "maximizedEffective",
+        "type": "boolean",
+        "default": "",
+        "description": "Whether the effective layout is maximized (explicit or mobile)."
+      },
+      {
         "name": "minHeight",
         "type": "number",
         "default": "160",
         "description": "Minimum height in pixels."
+      },
+      {
+        "name": "minimizable",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the minimize control."
+      },
+      {
+        "name": "minimized",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the window is collapsed to its header."
       },
       {
         "name": "minWidth",
@@ -5433,6 +5487,18 @@ export const components: ComponentDoc[] = [
         "description": "Emitted when the close button is used."
       },
       {
+        "name": "lm-maximize",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the window is maximized."
+      },
+      {
+        "name": "lm-minimize",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the window is minimized."
+      },
+      {
         "name": "lm-move",
         "type": "",
         "default": "",
@@ -5443,6 +5509,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Emitted after resizing. `detail` has `x`, `y`, `width` and `height`."
+      },
+      {
+        "name": "lm-restore",
+        "type": "",
+        "default": "",
+        "description": "Emitted when a maximized or minimized window is restored."
       }
     ],
     "slots": [
@@ -5485,6 +5557,12 @@ export const components: ComponentDoc[] = [
         "description": "The close button."
       },
       {
+        "name": "control",
+        "type": "",
+        "default": "",
+        "description": "Header window controls."
+      },
+      {
         "name": "drag-region",
         "type": "",
         "default": "",
@@ -5497,10 +5575,28 @@ export const components: ComponentDoc[] = [
         "description": "The draggable header."
       },
       {
+        "name": "maximize",
+        "type": "",
+        "default": "",
+        "description": "Maximize control."
+      },
+      {
+        "name": "minimize",
+        "type": "",
+        "default": "",
+        "description": "Minimize control."
+      },
+      {
         "name": "resize-n",
         "type": "",
         "default": "",
         "description": "North resize handle (and other directions)."
+      },
+      {
+        "name": "restore",
+        "type": "",
+        "default": "",
+        "description": "Restore control."
       },
       {
         "name": "title",

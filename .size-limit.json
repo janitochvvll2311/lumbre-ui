@@ -206,7 +206,7 @@
   {
     "name": "lm-window",
     "path": "packages/components/dist/window/index.js",
-    "limit": "4 kB",
+    "limit": "4.5 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   }
 ]
