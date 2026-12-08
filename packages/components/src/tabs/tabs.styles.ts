@@ -63,6 +63,11 @@ export const tabStyles = css`
     border-radius: var(--lm-radius-sm, 0.375rem);
   }
 
+  :host([data-relocating]:focus),
+  :host([data-relocating]:focus-visible) {
+    outline: none;
+  }
+
   :host([disabled]) {
     opacity: 0.45;
     cursor: default;

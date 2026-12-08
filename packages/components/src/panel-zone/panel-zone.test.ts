@@ -33,7 +33,9 @@ describe('lm-panel-zone', () => {
     await zone.updateComplete;
 
     expect(zone.selected).toBe('properties');
-    expect(zone.shadowRoot?.querySelector('[role="tablist"]')).not.toBeNull();
+    expect(
+      zone.shadowRoot?.querySelector('lm-tabs')?.shadowRoot?.querySelector('[role="tablist"]'),
+    ).not.toBeNull();
     expect(panels[0]?.panelMode).toBe('tab');
     expect(panels[0]?.selected).toBe(true);
     expect(panels[1]?.selected).toBe(false);
@@ -46,7 +48,7 @@ describe('lm-panel-zone', () => {
     await zone.updateComplete;
     const onSelect = vi.fn();
     zone.addEventListener('lm-zone-select', onSelect);
-    const tabs = [...zone.shadowRoot!.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const tabs = [...zone.shadowRoot!.querySelectorAll<HTMLElement>('lm-tab[role="tab"]')];
 
     tabs[1]?.click();
     await zone.updateComplete;
@@ -79,7 +81,10 @@ describe('lm-panel-zone', () => {
     const onClose = vi.fn();
     zone.addEventListener('lm-panel-close', onClose);
 
-    zone.shadowRoot?.querySelectorAll<HTMLButtonElement>('[part~="tab-close"]')[0]?.click();
+    const tab = zone.shadowRoot?.querySelectorAll<HTMLElement>('lm-tab')[1];
+    if (!tab) throw new Error('Missing tab');
+    await (tab as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete;
+    tab.shadowRoot?.querySelector<HTMLElement>('[part~="close"]')?.click();
     await Promise.resolve();
     await zone.updateComplete;
 

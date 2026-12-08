@@ -9,6 +9,9 @@ import {
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { panelZoneStyles } from './panel-zone.styles.js';
 import type { LmPanel } from '../panel/panel.js';
+import '../tabs/tab.js';
+import '../tabs/tabs.js';
+import type { LmTabs } from '../tabs/tabs.js';
 
 export type PanelZoneLayout = 'tabs' | 'stack';
 
@@ -95,7 +98,8 @@ export class LmPanelZone extends LumbreElement {
 
   /** Bounding rectangle of the tab strip, or null when stacked. */
   get tabStripRect(): DOMRect | null {
-    const strip = this.shadowRoot?.querySelector<HTMLElement>('[part~="tablist"]');
+    const tabs = this.shadowRoot?.querySelector<LmTabs>('lm-tabs');
+    const strip = tabs?.shadowRoot?.querySelector<HTMLElement>('[part~="tablist"]');
     return strip ? strip.getBoundingClientRect() : null;
   }
 
@@ -116,12 +120,10 @@ export class LmPanelZone extends LumbreElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.addEventListener('keydown', this.handleKeydown);
     this.addEventListener('lm-panel-close', this.handleClose);
   }
 
   override disconnectedCallback(): void {
-    this.removeEventListener('keydown', this.handleKeydown);
     this.removeEventListener('lm-panel-close', this.handleClose);
     super.disconnectedCallback();
   }
@@ -152,14 +154,16 @@ export class LmPanelZone extends LumbreElement {
     return html`<div part="base" class="base">
       ${
         tabs
-          ? html`<div
+          ? html`<lm-tabs
               part="tablist"
               class="tablist"
-              role="tablist"
-              aria-label=${this.label || msg('Panels', { id: 'panelZone.label' })}
+              .selected=${this.selected}
+              .label=${this.label || msg('Panels', { id: 'panelZone.label' })}
+              @lm-change=${this.handleTabsChange}
+              @lm-close=${this.handleTabClose}
             >
-              ${panels.map((panel, index) => this.renderTab(panel, index))}
-            </div>`
+              ${panels.map((panel) => this.renderTab(panel))}
+            </lm-tabs>`
           : nothing
       }
       <div part="panels" class="panels">
@@ -179,21 +183,16 @@ export class LmPanelZone extends LumbreElement {
     </div>`;
   }
 
-  private renderTab(panel: LmPanel, index: number) {
+  private renderTab(panel: LmPanel) {
     const selected = panel.name === this.selected;
-    return html`<button
-      part="tab"
-      class="tab-button"
-      type="button"
-      role="tab"
+    return html`<lm-tab
+      exportparts="base: tab, close: tab-close"
+      name=${panel.name}
       id=${this.tabId(panel)}
-      aria-selected=${selected ? 'true' : 'false'}
-      tabindex=${selected ? 0 : -1}
+      ?selected=${selected}
+      ?closable=${panel.closable}
       data-lm-panel-tab
       data-panel-name=${panel.name}
-      data-index=${index}
-      data-selected=${selected ? '' : nothing}
-      @click=${() => this.select(panel.name)}
     >
       ${panel.icon ? html`<lm-icon name=${panel.icon}></lm-icon>` : nothing}
       ${
@@ -202,22 +201,7 @@ export class LmPanelZone extends LumbreElement {
           : nothing
       }
       <span>${this.labelOf(panel)}</span>
-      ${
-        panel.closable
-          ? html`<span
-              part="tab-close"
-              class="tab-close"
-              aria-hidden="true"
-              @pointerdown=${(event: Event) => event.stopPropagation()}
-              @click=${(event: Event) => {
-                event.stopPropagation();
-                this.requestClose(panel);
-              }}
-              >×</span
-            >`
-          : nothing
-      }
-    </button>`;
+    </lm-tab>`;
   }
 
   /** Focuses the tab trigger for a panel name. */
@@ -238,10 +222,24 @@ export class LmPanelZone extends LumbreElement {
       this.layout === 'tabs'
         ? [...(this.shadowRoot?.querySelectorAll<HTMLElement>('[data-lm-panel-tab]') ?? [])]
         : this.panels;
+    const tabsElement =
+      this.layout === 'tabs' ? this.shadowRoot?.querySelector<LmTabs>('lm-tabs') : null;
+    const tabByName = new Map(
+      [...(tabsElement?.querySelectorAll<HTMLElement>('lm-tab') ?? [])].map((tab) => [
+        tab.getAttribute('name') ?? '',
+        tab,
+      ]),
+    );
     let to = from;
     animateFlip(elements, () => {
       this.insertBefore(panel, remaining[targetIndex] ?? null);
       this.sync();
+      if (tabsElement) {
+        for (const candidate of this.panels) {
+          const tab = tabByName.get(candidate.name);
+          if (tab) tabsElement.append(tab);
+        }
+      }
       this.requestUpdate();
       to = this.panels.indexOf(panel);
     });
@@ -363,48 +361,13 @@ export class LmPanelZone extends LumbreElement {
     queueMicrotask(() => this.removePanel(panel.name, wasSelected));
   };
 
-  private readonly handleKeydown = (event: KeyboardEvent): void => {
-    const button = event
-      .composedPath()
-      .find(
-        (node): node is HTMLButtonElement =>
-          node instanceof HTMLButtonElement && node.hasAttribute('data-lm-panel-tab'),
-      );
-    if (!button) return;
+  private readonly handleTabsChange = (event: CustomEvent<{ name: string }>): void => {
+    this.select(event.detail.name);
+  };
 
-    const targetPanel = this.panels.find((panel) => panel.name === button.dataset.panelName);
-    if ((event.key === 'Delete' || event.key === 'Backspace') && targetPanel?.closable) {
-      event.preventDefault();
-      event.stopPropagation();
-      this.requestClose(targetPanel);
-      return;
-    }
-
-    const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
-    if (!keys.includes(event.key)) return;
-
-    const panels = this.panels;
-    if (panels.length === 0) return;
-    const index = panels.findIndex((panel) => panel.name === button.dataset.panelName);
-    if (index < 0) return;
-
-    const rtl = getComputedStyle(this).direction === 'rtl';
-    const forward = rtl ? -1 : 1;
-    const nextIndex =
-      event.key === 'Home'
-        ? 0
-        : event.key === 'End'
-          ? panels.length - 1
-          : event.key === 'ArrowRight'
-            ? (index + forward + panels.length) % panels.length
-            : (index - forward + panels.length) % panels.length;
-
-    const next = panels[nextIndex];
-    if (!next) return;
-
-    event.preventDefault();
-    this.select(next.name);
-    void this.updateComplete.then(() => this.focusTab(next.name));
+  private readonly handleTabClose = (event: CustomEvent<{ name: string }>): void => {
+    const panel = this.panels.find((candidate) => candidate.name === event.detail.name);
+    if (panel) this.requestClose(panel);
   };
 }
 

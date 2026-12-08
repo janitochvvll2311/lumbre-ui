@@ -3,7 +3,9 @@
 Status: **experimental**.
 
 `<lm-panel-zone>` is a leaf region for `lm-panel` children. It arranges them as
-tabs or as a stack and coordinates selection, tab focus and close handling.
+tabs or as a stack and coordinates selection, tab focus and close handling. Tab
+layout renders an internal `lm-tabs` and generates each `lm-tab` from the
+panel's `heading`, `icon` and `closable` attributes.
 
 It does not resize, move panels between regions or detach windows. Those
 behaviours belong to the parent panel group.
@@ -76,9 +78,9 @@ Stack:
 | Part            | Description                          |
 | --------------- | ------------------------------------ |
 | `base`          | The zone container                   |
-| `tablist`       | The tab strip                        |
-| `tab`           | The tab trigger                      |
-| `tab-close`     | The tab close control                |
+| `tablist`       | The internal tab strip               |
+| `tab`           | Forwarded base of the generated tab  |
+| `tab-close`     | Forwarded close control of the tab   |
 | `panels`        | The panel container                  |
 | `resize-handle` | Divider handle assigned by the group |
 
@@ -103,9 +105,12 @@ Stack:
 ## Behavior
 
 - Tab layout selects the first panel when no valid selection exists.
+- Tab layout renders an internal `lm-tabs`; each tab is an `lm-tab` generated
+  from the panel's `heading`, `icon` and `closable` attributes.
+- Being a real `lm-tabs`, it provides roving tabindex, Arrow/Home/End navigation
+  and the same FLIP reorder animation.
 - Panels receive `panel-mode="tab"`, `selected` and `labelled-by`.
 - Stack layout uses `panel-mode="stack"` and keeps every panel visible.
-- Tab layout supports Left/Right, Home and End with roving tabindex.
 - Closing a closable tab emits a pure `lm-panel-close` and then removes the
   panel. A panel that emits `lm-panel-close` is removed by its zone.
 - Closing the selected tab selects the next available panel and moves focus.
