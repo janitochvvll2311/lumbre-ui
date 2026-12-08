@@ -59,6 +59,14 @@ describe('lm-panel-group', () => {
     expect(nested[1]?.resizeHandle).toBe('');
   });
 
+  it('uses Alt as the default resize modifier', async () => {
+    const { group } = createGroup();
+    await group.updateComplete;
+
+    expect(group.resizeModifier).toBe('alt');
+    expect(group.getAttribute('resize-modifier')).toBe('alt');
+  });
+
   it('resizes with the keyboard and emits the new sizes', async () => {
     const { group, zones } = createGroup();
     await group.updateComplete;
