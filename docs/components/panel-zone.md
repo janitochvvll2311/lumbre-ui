@@ -48,14 +48,15 @@ Stack:
 
 ### Attributes and properties
 
-| Attribute       | Property       | Type                     | Default  | Description                        |
-| --------------- | -------------- | ------------------------ | -------- | ---------------------------------- |
-| `name`          | `name`         | `string`                 | `""`     | Identifier used by the group       |
-| `layout`        | `layout`       | `tabs \| stack`          | `tabs`   | Panel arrangement                  |
-| `selected`      | `selected`     | `string`                 | `""`     | Selected panel in tab layout       |
-| `label`         | `label`        | `string`                 | `""`     | Accessible tab-list name           |
-| `size`          | `size`         | `number`                 | equal    | Percentage size in the group       |
-| `resize-handle` | `resizeHandle` | `horizontal \| vertical` | assigned | Divider orientation from the group |
+| Attribute       | Property       | Type                     | Default  | Description                                 |
+| --------------- | -------------- | ------------------------ | -------- | ------------------------------------------- |
+| `name`          | `name`         | `string`                 | `""`     | Identifier used by the group                |
+| `layout`        | `layout`       | `tabs \| stack`          | `tabs`   | Panel arrangement                           |
+| `selected`      | `selected`     | `string`                 | `""`     | Selected panel in tab layout                |
+| `label`         | `label`        | `string`                 | `""`     | Accessible tab-list name                    |
+| `size`          | `size`         | `number`                 | equal    | Percentage size in the group                |
+| `resize-handle` | `resizeHandle` | `horizontal \| vertical` | assigned | Divider orientation from the group          |
+| `relocatable`   | `relocatable`  | `boolean`                | `false`  | Shows relocation handles on panels and tabs |
 
 ### Methods
 

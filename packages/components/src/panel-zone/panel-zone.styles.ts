@@ -21,6 +21,15 @@ export const panelZoneStyles = css`
     min-block-size: 0;
   }
 
+  :host([data-drop-target]) .base {
+    outline: 2px solid var(--lm-color-accent, #4666e0);
+    outline-offset: -2px;
+  }
+
+  :host([data-relocating]) .base {
+    opacity: 0.7;
+  }
+
   .tablist {
     display: flex;
     flex: none;
@@ -64,6 +73,21 @@ export const panelZoneStyles = css`
   .tab-button[data-selected] {
     border-block-end-color: var(--lm-color-accent, #4666e0);
     color: var(--lm-color-accent-text, #2a3f9e);
+  }
+
+  .drag-handle {
+    flex: none;
+    color: var(--lm-color-text-muted, #5b6472);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: grab;
+    opacity: 0.55;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .drag-handle:hover {
+    opacity: 0.9;
   }
 
   .tab-close {

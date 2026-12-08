@@ -7799,6 +7799,18 @@
             },
             {
               "kind": "field",
+              "name": "relocatable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables moving panels between descendant zones.",
+              "default": "false",
+              "attribute": "relocatable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "dragSizes",
               "type": {
                 "text": "number[]"
@@ -7808,10 +7820,44 @@
             },
             {
               "kind": "field",
+              "name": "relocationPanel",
+              "type": {
+                "text": "LmPanel | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "relocationSource",
+              "type": {
+                "text": "LmPanelZone | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
               "name": "resizable",
               "privacy": "private",
               "readonly": true,
               "default": "new ResizableController(this, { orientation: () => this.orientation, origin: () => this, onStart: () => { this.dragSizes = this.layoutChildren.map((child) => child.size); }, onResize: (index, delta) => this.applyDelta(index, delta), onEnd: () => { this.dragSizes = []; this.emitResize(); }, })"
+            },
+            {
+              "kind": "field",
+              "name": "relocation",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RelocationController<LmPanelZone>(this, { targetAtPoint: (x, y) => this.zoneAtPoint(x, y), onStart: () => { this.setAttribute('data-relocating', ''); this.relocationPanel?.setAttribute('data-relocating', ''); this.relocationSource?.setAttribute('data-relocating', ''); }, onTargetChange: (target, previous) => { previous?.removeAttribute('data-drop-target'); if (target && target !== this.relocationSource) { target.setAttribute('data-drop-target', ''); } }, onDrop: (target) => this.finishRelocation(target), onCancel: () => this.finishRelocation(null), })"
+            },
+            {
+              "kind": "field",
+              "name": "relocationRoot",
+              "type": {
+                "text": "LmPanelGroup"
+              },
+              "description": "Topmost group that enables relocation for the tree.",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -7901,6 +7947,136 @@
               "readonly": true
             },
             {
+              "kind": "method",
+              "name": "startRelocation",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "relocationZones",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmPanelZone[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "zoneAtPoint",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmPanelZone | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "x",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "y",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "finishRelocation",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "LmPanelZone | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "movePanel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "panel",
+                  "type": {
+                    "text": "LmPanel"
+                  }
+                },
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "LmPanelZone"
+                  }
+                },
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "LmPanelZone"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "relocateWithKeyboard",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                },
+                {
+                  "name": "panel",
+                  "type": {
+                    "text": "LmPanel"
+                  }
+                },
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "LmPanelZone"
+                  }
+                }
+              ]
+            },
+            {
               "kind": "field",
               "name": "handleKeydown",
               "privacy": "private",
@@ -7945,6 +8121,15 @@
               "description": "Divider orientation assigned by the parent group.",
               "default": "''",
               "fieldName": "resizeHandle"
+            },
+            {
+              "name": "relocatable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables moving panels between descendant zones.",
+              "default": "false",
+              "fieldName": "relocatable"
             }
           ],
           "superclass": {
@@ -9207,6 +9392,10 @@
               "name": "header"
             },
             {
+              "description": "The relocation drag handle.",
+              "name": "drag-handle"
+            },
+            {
               "description": "The icon wrapper.",
               "name": "icon"
             },
@@ -9357,6 +9546,18 @@
               "description": "Shows the detach request control.",
               "default": "false",
               "attribute": "detachable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "relocatable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the relocation drag handle.",
+              "default": "false",
+              "attribute": "relocatable",
               "reflects": true
             },
             {
@@ -9526,6 +9727,15 @@
               "description": "Shows the detach request control.",
               "default": "false",
               "fieldName": "detachable"
+            },
+            {
+              "name": "relocatable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the relocation drag handle.",
+              "default": "false",
+              "fieldName": "relocatable"
             },
             {
               "name": "collapsible",
@@ -13219,6 +13429,18 @@
             },
             {
               "kind": "field",
+              "name": "relocatable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables relocation handles on panels and tabs.",
+              "default": "false",
+              "attribute": "relocatable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "panels",
               "type": {
                 "text": "LmPanel[]"
@@ -13266,6 +13488,24 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "focusPanel",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Focuses the tab trigger for a panel name."
             },
             {
               "kind": "method",
@@ -13451,6 +13691,15 @@
               "description": "Divider orientation assigned by the parent group.",
               "default": "''",
               "fieldName": "resizeHandle"
+            },
+            {
+              "name": "relocatable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables relocation handles on panels and tabs.",
+              "default": "false",
+              "fieldName": "relocatable"
             }
           ],
           "superclass": {

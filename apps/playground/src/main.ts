@@ -425,7 +425,7 @@ app.innerHTML = `
 
     <section class="section">
       <h2>Panel group</h2>
-      <lm-panel-group style="block-size: 16rem">
+      <lm-panel-group relocatable style="block-size: 16rem">
         <lm-panel-group orientation="vertical">
           <lm-panel-zone name="top-left" label="Top left">
             <lm-panel name="a" heading="Top left"><p>Panel A</p></lm-panel>

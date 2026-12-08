@@ -66,6 +66,7 @@ role. The panel header is hidden in tab mode; the tab trigger is owned by
 | `lazy`        | `lazy`        | `boolean`                              | `false`      | Defers content until first selection |
 | `closable`    | `closable`    | `boolean`                              | `false`      | Shows the close request control      |
 | `detachable`  | `detachable`  | `boolean`                              | `false`      | Shows the detach request control     |
+| `relocatable` | `relocatable` | `boolean`                              | `false`      | Shows the relocation drag handle     |
 | `collapsible` | `collapsible` | `boolean`                              | `false`      | Shows the collapse control           |
 | `collapsed`   | `collapsed`   | `boolean`                              | `false`      | Collapses the content                |
 | `no-header`   | `noHeader`    | `boolean`                              | `false`      | Hides the header entirely            |
@@ -81,17 +82,18 @@ role. The panel header is hidden in tab mode; the tab trigger is owned by
 
 ### Parts
 
-| Part       | Description            |
-| ---------- | ---------------------- |
-| `base`     | The panel surface      |
-| `header`   | The panel header       |
-| `icon`     | The icon wrapper       |
-| `title`    | The default title      |
-| `actions`  | Header actions wrapper |
-| `collapse` | Collapse control       |
-| `detach`   | Detach control         |
-| `close`    | Close control          |
-| `content`  | The content wrapper    |
+| Part          | Description            |
+| ------------- | ---------------------- |
+| `base`        | The panel surface      |
+| `header`      | The panel header       |
+| `drag-handle` | The relocation handle  |
+| `icon`        | The icon wrapper       |
+| `title`       | The default title      |
+| `actions`     | Header actions wrapper |
+| `collapse`    | Collapse control       |
+| `detach`      | Detach control         |
+| `close`       | Close control          |
+| `content`     | The content wrapper    |
 
 ### Events
 
@@ -125,6 +127,8 @@ locally only when the request is not canceled.
 - The panel header is hidden in tab mode.
 - `lazy` defers light DOM content until `selected` becomes true.
 - Close and detach controls are only shown when explicitly enabled.
+- `relocatable` shows the drag handle; only a parent panel group enables the
+  actual gesture.
 - A coordinator such as `lm-tabs`, a panel zone or a panel group decides what to
   do with each request.
 

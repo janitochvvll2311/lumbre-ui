@@ -45,6 +45,7 @@ export class LmPanelZone extends LumbreElement {
     label: { type: String },
     size: { type: Number },
     resizeHandle: { attribute: 'resize-handle', type: String, reflect: true },
+    relocatable: { type: Boolean, reflect: true },
   };
 
   /** Identifier used by the parent group. */
@@ -59,6 +60,8 @@ export class LmPanelZone extends LumbreElement {
   declare size: number;
   /** Divider orientation assigned by the parent group. */
   declare resizeHandle: ResizeOrientation | '';
+  /** Enables relocation handles on panels and tabs. */
+  declare relocatable: boolean;
 
   constructor() {
     super();
@@ -68,6 +71,7 @@ export class LmPanelZone extends LumbreElement {
     this.label = '';
     this.size = Number.NaN;
     this.resizeHandle = '';
+    this.relocatable = false;
     enableLocaleUpdates(this);
   }
 
@@ -155,6 +159,11 @@ export class LmPanelZone extends LumbreElement {
       @click=${() => this.select(panel.name)}
     >
       ${panel.icon ? html`<lm-icon name=${panel.icon}></lm-icon>` : nothing}
+      ${
+        this.relocatable
+          ? html`<span part="drag-handle" class="drag-handle" aria-hidden="true">⠿</span>`
+          : nothing
+      }
       <span>${this.labelOf(panel)}</span>
       ${
         panel.closable
@@ -174,6 +183,11 @@ export class LmPanelZone extends LumbreElement {
     </button>`;
   }
 
+  /** Focuses the tab trigger for a panel name. */
+  focusPanel(name: string): void {
+    this.focusTab(name);
+  }
+
   private sync(): void {
     const panels = this.panels;
     const tabs = this.layout === 'tabs';
@@ -186,6 +200,7 @@ export class LmPanelZone extends LumbreElement {
 
     for (const panel of panels) {
       if (!panel.id) panel.id = createId('lm-panel');
+      panel.relocatable = this.relocatable;
       if (tabs) {
         panel.panelMode = 'tab';
         panel.labelledBy = '';

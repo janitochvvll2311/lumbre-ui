@@ -28,6 +28,10 @@ export const panelStyles = css`
     line-height: var(--lm-text-base-line, 1.25rem);
   }
 
+  :host([data-relocating]) .base {
+    opacity: 0.6;
+  }
+
   .header {
     display: flex;
     flex: none;
@@ -47,6 +51,21 @@ export const panelStyles = css`
     display: inline-flex;
     flex: none;
     align-items: center;
+  }
+
+  .drag-handle {
+    flex: none;
+    color: var(--lm-color-text-muted, #5b6472);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: grab;
+    opacity: 0.55;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .drag-handle:hover {
+    opacity: 0.9;
   }
 
   .title {

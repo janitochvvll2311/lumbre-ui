@@ -492,6 +492,29 @@ const resizable = new ResizableController(group, {
 - Keyboard resizing, minimum sizes and layout policy stay in the consumer.
 - `lm-panel-group` uses it for its dividers.
 
+## RelocationController
+
+`RelocationController` tracks a drag-to-relocate gesture and resolves the drop
+target at viewport coordinates. The host decides what is moving, which zones are
+valid and how the DOM changes.
+
+```ts
+import { RelocationController } from '@lumbre-ui/core';
+
+const relocation = new RelocationController(group, {
+  targetAtPoint: (x, y) => zoneAtPoint(x, y),
+  onTargetChange: (target, previous) => highlight(target, previous),
+  onDrop: (target) => movePanel(target),
+});
+```
+
+- `start(event)` begins a primary-pointer gesture and prevents the default drag.
+- `onStart`, `onTargetChange`, `onDrop` and `onCancel` carry the gesture state.
+- Escape and `pointercancel` cancel and clear the current target.
+- `hostDisconnected()` and `destroy()` remove document listeners.
+- Target discovery, visual feedback, keyboard moves and state live in the host.
+- `lm-panel-group` uses it for panel relocation between zones.
+
 ## Utilities
 
 | Utility                  | Description                            |
