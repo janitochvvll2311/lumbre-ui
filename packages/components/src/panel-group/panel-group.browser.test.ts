@@ -380,4 +380,93 @@ describe('lm-panel-group in the browser', () => {
     expect(sizes[1]! - b.size).toBeCloseTo(sizes[2]! - c.size, 5);
     expect(a.size - sizes[0]!).toBeCloseTo(sizes[1]! - b.size + (sizes[2]! - c.size), 5);
   });
+
+  it('uses adjacent-pair resizing while the default Alt modifier is held', async () => {
+    const group = document.createElement('lm-panel-group') as LmPanelGroup;
+    group.innerHTML = `
+      <lm-panel-zone name="a" label="A"><lm-panel name="a1" heading="A1">A1</lm-panel></lm-panel-zone>
+      <lm-panel-zone name="b" label="B"><lm-panel name="b1" heading="B1">B1</lm-panel></lm-panel-zone>
+      <lm-panel-zone name="c" label="C"><lm-panel name="c1" heading="C1">C1</lm-panel></lm-panel-zone>
+    `;
+    group.style.inlineSize = '900px';
+    group.style.blockSize = '300px';
+    document.body.append(group);
+    await group.updateComplete;
+    const zones = [...group.querySelectorAll('lm-panel-zone')];
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+    const [a, b, c] = zones as [LmPanelZone, LmPanelZone, LmPanelZone];
+    const sizes = zones.map((zone) => zone.size);
+    const handle = a.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
+    if (!handle) throw new Error('Missing handle');
+    const rect = handle.getBoundingClientRect();
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        altKey: true,
+        clientX: rect.left + 2,
+        clientY: rect.top + 20,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: rect.left + 62,
+        clientY: rect.top + 20,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+
+    expect(a.size).toBeGreaterThan(sizes[0]!);
+    expect(b.size).toBeLessThan(sizes[1]!);
+    expect(c.size).toBeCloseTo(sizes[2]!, 5);
+  });
+
+  it('honors a custom resize modifier', async () => {
+    const group = document.createElement('lm-panel-group') as LmPanelGroup;
+    group.setAttribute('resize-modifier', 'shift');
+    group.innerHTML = `
+      <lm-panel-zone name="a" label="A"><lm-panel name="a1" heading="A1">A1</lm-panel></lm-panel-zone>
+      <lm-panel-zone name="b" label="B"><lm-panel name="b1" heading="B1">B1</lm-panel></lm-panel-zone>
+      <lm-panel-zone name="c" label="C"><lm-panel name="c1" heading="C1">C1</lm-panel></lm-panel-zone>
+    `;
+    group.style.inlineSize = '900px';
+    group.style.blockSize = '300px';
+    document.body.append(group);
+    await group.updateComplete;
+    const zones = [...group.querySelectorAll('lm-panel-zone')];
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+    const [a, b, c] = zones as [LmPanelZone, LmPanelZone, LmPanelZone];
+    const sizes = zones.map((zone) => zone.size);
+    const handle = a.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
+    if (!handle) throw new Error('Missing handle');
+    const rect = handle.getBoundingClientRect();
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        shiftKey: true,
+        clientX: rect.left + 2,
+        clientY: rect.top + 20,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: rect.left + 62,
+        clientY: rect.top + 20,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+
+    expect(a.size).toBeGreaterThan(sizes[0]!);
+    expect(b.size).toBeLessThan(sizes[1]!);
+    expect(c.size).toBeCloseTo(sizes[2]!, 5);
+  });
 });
