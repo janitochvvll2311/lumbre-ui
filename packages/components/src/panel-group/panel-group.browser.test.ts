@@ -290,8 +290,8 @@ describe('lm-panel-group in the browser', () => {
     document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
 
     expect(a.getBoundingClientRect().width - beforeA).toBeCloseTo(60, 0);
-    expect(beforeB - b.getBoundingClientRect().width).toBeCloseTo(60, 0);
-    expect(c.getBoundingClientRect().width).toBeCloseTo(beforeC, 0);
+    expect(beforeB - b.getBoundingClientRect().width).toBeCloseTo(30, 0);
+    expect(beforeC - c.getBoundingClientRect().width).toBeCloseTo(30, 0);
   });
 
   it('normalizes authored sizes before tracking the cursor', async () => {
@@ -336,7 +336,7 @@ describe('lm-panel-group in the browser', () => {
     expect(a.getBoundingClientRect().width - beforeA).toBeCloseTo(60, 0);
   });
 
-  it('resizes only the two zones sharing the divider', async () => {
+  it('resizes both sides proportionally around the divider', async () => {
     const group = document.createElement('lm-panel-group') as LmPanelGroup;
     group.innerHTML = `
       <lm-panel-zone name="a" label="A"><lm-panel name="a1" heading="A1">A1</lm-panel></lm-panel-zone>
@@ -376,7 +376,8 @@ describe('lm-panel-group in the browser', () => {
 
     expect(a.size).toBeGreaterThan(sizes[0]!);
     expect(b.size).toBeLessThan(sizes[1]!);
-    expect(a.size + b.size).toBeCloseTo(sizes[0]! + sizes[1]!, 5);
-    expect(c.size).toBeCloseTo(sizes[2]!, 5);
+    expect(c.size).toBeLessThan(sizes[2]!);
+    expect(sizes[1]! - b.size).toBeCloseTo(sizes[2]! - c.size, 5);
+    expect(a.size - sizes[0]!).toBeCloseTo(sizes[1]! - b.size + (sizes[2]! - c.size), 5);
   });
 });
