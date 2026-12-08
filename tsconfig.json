@@ -6,7 +6,7 @@
       "@lumbre-ui/core": ["./packages/core/src/index.ts"],
       "@lumbre-ui/core/*": ["./packages/core/src/*"],
       "@lumbre-ui/components": ["./packages/components/src/index.ts"],
-      "@lumbre-ui/components/button": ["./packages/components/src/button/index.ts"],
+      "@lumbre-ui/components/*": ["./packages/components/src/*/index.ts"],
       "@lumbre-ui/router": ["./packages/router/src/index.ts"],
       "@test-utils/*": ["./test-utils/*"]
     }

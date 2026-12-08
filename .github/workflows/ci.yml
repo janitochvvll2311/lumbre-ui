@@ -55,6 +55,12 @@ jobs:
       - name: Check docs manifest
         run: bun run check:docs
 
+      - name: Check i18n
+        run: bun run check:i18n
+
+      - name: Check React wrappers
+        run: bun run check:react
+
       - name: Check icons
         run: bun run check:icons
 
