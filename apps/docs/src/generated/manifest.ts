@@ -2810,6 +2810,160 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-list",
+    "name": "LmList",
+    "summary": "Selectable list with keyboard navigation.",
+    "description": "A vertical list of `lm-list-item` elements with optional selection and roving\nfocus.",
+    "attributes": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the list."
+      },
+      {
+        "name": "selection-mode",
+        "type": "ListSelectionMode",
+        "default": "'none'",
+        "description": "Selection behavior."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Selected value in single-selection mode."
+      }
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the list."
+      },
+      {
+        "name": "selectedValues",
+        "type": "string[]",
+        "default": "",
+        "description": "Selected values, in DOM order."
+      },
+      {
+        "name": "selectionMode",
+        "type": "ListSelectionMode",
+        "default": "'none'",
+        "description": "Selection behavior."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Selected value in single-selection mode."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the selection changes. `detail` has `value` and `values`."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "`lm-list-item` elements."
+      }
+    ],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The list container."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-list-item-min-height",
+        "type": "",
+        "default": "",
+        "description": "Minimum item height."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-list-item",
+    "name": "LmListItem",
+    "summary": "List item with selection state.",
+    "description": "An item inside `lm-list`.\n\nIt inherits the shared `value`, `label` and `disabled` contract from\n`LumbreItemElement` plus the `media`, `label`, `description` and default\nslots.",
+    "attributes": [
+      {
+        "name": "selected",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the item is selected. Managed by `lm-list`."
+      }
+    ],
+    "properties": [
+      {
+        "name": "selected",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the item is selected. Managed by `lm-list`."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Item content."
+      },
+      {
+        "name": "description",
+        "type": "",
+        "default": "",
+        "description": "Secondary text."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Item label."
+      },
+      {
+        "name": "media",
+        "type": "",
+        "default": "",
+        "description": "Leading media."
+      }
+    ],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The item surface."
+      },
+      {
+        "name": "content",
+        "type": "",
+        "default": "",
+        "description": "Text content wrapper."
+      },
+      {
+        "name": "media",
+        "type": "",
+        "default": "",
+        "description": "Leading media wrapper."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
     "tagName": "lm-menu",
     "name": "LmMenu",
     "summary": "Navigation menu with adaptive presentation and nested submenus.",
@@ -5942,6 +6096,179 @@ export const components: ComponentDoc[] = [
         "description": "Selected tab color."
       }
     ]
+  },
+  {
+    "tagName": "lm-table",
+    "name": "LmTable",
+    "summary": "Semantic data table.",
+    "description": "A semantic data table with sortable column headers.\n\nSorting is controlled: clicking a sortable header emits `lm-sort`; the host\nupdates `sort-key` and `sort-direction` and the row order.",
+    "attributes": [
+      {
+        "name": "caption",
+        "type": "string",
+        "default": "''",
+        "description": "Optional table caption."
+      },
+      {
+        "name": "dense",
+        "type": "boolean",
+        "default": "false",
+        "description": "Reduced row padding."
+      },
+      {
+        "name": "empty-text",
+        "type": "string",
+        "default": "",
+        "description": "Text shown when there are no rows."
+      },
+      {
+        "name": "sort-direction",
+        "type": "TableSortDirection",
+        "default": "''",
+        "description": "Controlled sort direction."
+      },
+      {
+        "name": "sort-key",
+        "type": "string",
+        "default": "''",
+        "description": "Controlled sort key."
+      },
+      {
+        "name": "sticky-header",
+        "type": "boolean",
+        "default": "false",
+        "description": "Keeps the header visible while scrolling."
+      },
+      {
+        "name": "striped",
+        "type": "boolean",
+        "default": "false",
+        "description": "Alternating row background."
+      }
+    ],
+    "properties": [
+      {
+        "name": "caption",
+        "type": "string",
+        "default": "''",
+        "description": "Optional table caption."
+      },
+      {
+        "name": "columns",
+        "type": "TableColumn[]",
+        "default": "[]",
+        "description": "Column definitions."
+      },
+      {
+        "name": "dense",
+        "type": "boolean",
+        "default": "false",
+        "description": "Reduced row padding."
+      },
+      {
+        "name": "emptyText",
+        "type": "string",
+        "default": "",
+        "description": "Text shown when there are no rows."
+      },
+      {
+        "name": "rows",
+        "type": "TableRow[]",
+        "default": "[]",
+        "description": "Row records."
+      },
+      {
+        "name": "sortDirection",
+        "type": "TableSortDirection",
+        "default": "''",
+        "description": "Controlled sort direction."
+      },
+      {
+        "name": "sortKey",
+        "type": "string",
+        "default": "''",
+        "description": "Controlled sort key."
+      },
+      {
+        "name": "stickyHeader",
+        "type": "boolean",
+        "default": "false",
+        "description": "Keeps the header visible while scrolling."
+      },
+      {
+        "name": "striped",
+        "type": "boolean",
+        "default": "false",
+        "description": "Alternating row background."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-sort",
+        "type": "",
+        "default": "",
+        "description": "Emitted when a sortable header is activated. `detail` has `key` and `direction`."
+      }
+    ],
+    "slots": [
+      {
+        "name": "empty",
+        "type": "",
+        "default": "",
+        "description": "Content shown when there are no rows."
+      }
+    ],
+    "parts": [
+      {
+        "name": "body",
+        "type": "",
+        "default": "",
+        "description": "The body."
+      },
+      {
+        "name": "cell",
+        "type": "",
+        "default": "",
+        "description": "A body cell."
+      },
+      {
+        "name": "empty",
+        "type": "",
+        "default": "",
+        "description": "The empty state cell."
+      },
+      {
+        "name": "head",
+        "type": "",
+        "default": "",
+        "description": "The header row."
+      },
+      {
+        "name": "header-cell",
+        "type": "",
+        "default": "",
+        "description": "A header cell."
+      },
+      {
+        "name": "row",
+        "type": "",
+        "default": "",
+        "description": "A body row."
+      },
+      {
+        "name": "scroll",
+        "type": "",
+        "default": "",
+        "description": "The horizontal scroll container."
+      },
+      {
+        "name": "table",
+        "type": "",
+        "default": "",
+        "description": "The table element."
+      }
+    ],
+    "cssProperties": []
   },
   {
     "tagName": "lm-tabs",

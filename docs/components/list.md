@@ -1,0 +1,101 @@
+# List
+
+Status: **experimental**.
+
+`<lm-list>` is a vertical list of `<lm-list-item>` elements with optional single
+or multiple selection and roving keyboard focus.
+
+## Installation
+
+```ts
+import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/components/list';
+```
+
+## Examples
+
+Plain list:
+
+```html
+<lm-list label="Recent files">
+  <lm-list-item value="a">Report.pdf</lm-list-item>
+  <lm-list-item value="b">Budget.xlsx</lm-list-item>
+</lm-list>
+```
+
+Single selection:
+
+```html
+<lm-list selection-mode="single" value="inbox" label="Folders">
+  <lm-list-item value="inbox">Inbox</lm-list-item>
+  <lm-list-item value="sent">Sent</lm-list-item>
+  <lm-list-item value="archive" disabled>Archive</lm-list-item>
+</lm-list>
+```
+
+Multiple selection with media and description:
+
+```html
+<lm-list selection-mode="multiple">
+  <lm-list-item value="ada">
+    <lm-icon slot="media" name="user"></lm-icon>
+    <span slot="label">Ada Lovelace</span>
+    <span slot="description">Engineering</span>
+  </lm-list-item>
+</lm-list>
+```
+
+## API
+
+### `lm-list`
+
+| Attribute        | Property        | Type                         | Default | Description                   |
+| ---------------- | --------------- | ---------------------------- | ------- | ----------------------------- |
+| `selection-mode` | `selectionMode` | `none \| single \| multiple` | `none`  | Selection behavior            |
+| `value`          | `value`         | `string`                     | `""`    | Selected value in single mode |
+| `label`          | `label`         | `string`                     | `""`    | Accessible list name          |
+
+Methods:
+
+| Method                     | Description                         |
+| -------------------------- | ----------------------------------- |
+| `select(value, selected?)` | Selects or toggles an item by value |
+| `selectedValues`           | Selected values in DOM order        |
+
+Events:
+
+| Event       | Detail              | Description       |
+| ----------- | ------------------- | ----------------- |
+| `lm-change` | `{ value, values }` | Selection changed |
+
+### `lm-list-item`
+
+| Attribute  | Property   | Type      | Default | Description          |
+| ---------- | ---------- | --------- | ------- | -------------------- |
+| `value`    | `value`    | `string`  | `""`    | Item value           |
+| `label`    | `label`    | `string`  | `""`    | Accessible label     |
+| `disabled` | `disabled` | `boolean` | `false` | Disables interaction |
+| `selected` | `selected` | `boolean` | `false` | Selected state       |
+
+Slots: default, `media`, `label`, `description`.
+
+Parts: `base`, `media`, `content`.
+
+### CSS custom properties
+
+| Property                    | Description         |
+| --------------------------- | ------------------- |
+| `--lm-list-item-min-height` | Minimum item height |
+
+## Accessibility
+
+- Selectable lists use `role="listbox"` and items use `role="option"`.
+- Plain lists use `role="list"` and `role="listitem"`.
+- The selected or first enabled item owns the tab stop.
+- Arrow keys, Home and End move focus; Enter and Space select.
+- Disabled items are skipped by keyboard navigation.
+
+## Related
+
+- [Menu](./menu.md)
+- [Dropdown](./dropdown.md)

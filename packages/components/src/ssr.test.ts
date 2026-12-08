@@ -26,6 +26,8 @@ import './format-number/format-number.js';
 import './grid/grid.js';
 import './icon/icon.js';
 import './input/input.js';
+import './list/list.js';
+import './list/list-item.js';
 import './menu/menu.js';
 import './menu/menu-item.js';
 import './option/option.js';
@@ -40,6 +42,7 @@ import './slider/slider.js';
 import './spinner/spinner.js';
 import './stack/stack.js';
 import './switch/switch.js';
+import './table/table.js';
 import './tabs/tabs.js';
 import './tabs/tab.js';
 import './panel/panel.js';
@@ -102,6 +105,12 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-icon', html`<lm-icon name="check"></lm-icon>`],
   ['lm-input', html`<lm-input label="Name" name="name"></lm-input>`],
   [
+    'lm-list',
+    html`<lm-list selection-mode="single"
+      ><lm-list-item value="a">A</lm-list-item><lm-list-item value="b">B</lm-list-item></lm-list
+    >`,
+  ],
+  [
     'lm-menu',
     html`<lm-menu
       ><button slot="trigger">Menu</button><lm-menu-item>Profile</lm-menu-item></lm-menu
@@ -145,6 +154,16 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-spinner', html`<lm-spinner></lm-spinner>`],
   ['lm-stack', html`<lm-stack><span>A</span></lm-stack>`],
   ['lm-switch', html`<lm-switch>Notify</lm-switch>`],
+  [
+    'lm-table',
+    html`<lm-table
+      .columns=${[
+        { key: 'name', label: 'Name' },
+        { key: 'role', label: 'Role' },
+      ]}
+      .rows=${[{ name: 'Ada', role: 'Engineer' }]}
+    ></lm-table>`,
+  ],
   [
     'lm-tabs',
     html`<lm-tabs selected="one"
