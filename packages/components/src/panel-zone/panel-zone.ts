@@ -254,21 +254,57 @@ export class LmPanelZone extends LumbreElement {
     let index: number;
 
     if (this.layout === 'tabs') {
-      const buttons = [
+      const tabs = [
         ...(this.shadowRoot?.querySelectorAll<HTMLElement>('[data-lm-panel-tab]') ?? []),
       ].filter((button) => button.dataset.panelName !== name);
-      index = buttons.filter((button) => {
-        const rect = button.getBoundingClientRect();
-        return x > rect.left + rect.width / 2;
-      }).length;
+      const entries = tabs.map((button) => ({ button, rect: this.layoutRect(button) }));
+      const arranged = entries.some(({ rect }) => rect.width > 0 || rect.height > 0);
+
+      if (!arranged) {
+        index = entries.filter(({ rect }) => x > rect.left + rect.width / 2).length;
+      } else {
+        let nearest = entries[0];
+        let nearestDistance = Number.POSITIVE_INFINITY;
+        for (const entry of entries) {
+          const { rect } = entry;
+          if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+            nearest = entry;
+            break;
+          }
+          const dx = Math.max(rect.left - x, 0, x - rect.right);
+          const dy = Math.max(rect.top - y, 0, y - rect.bottom);
+          const distance = Math.hypot(dx, dy);
+          if (distance < nearestDistance) {
+            nearest = entry;
+            nearestDistance = distance;
+          }
+        }
+        if (!nearest) {
+          index = 0;
+        } else {
+          const after = x > nearest.rect.left + nearest.rect.width / 2;
+          const target = remaining.findIndex(
+            (candidate) => candidate.name === nearest.button.dataset.panelName,
+          );
+          index = target < 0 ? remaining.length : after ? target + 1 : target;
+        }
+      }
     } else {
       index = remaining.filter((candidate) => {
-        const rect = candidate.getBoundingClientRect();
+        const rect = this.layoutRect(candidate);
         return y > rect.top + rect.height / 2;
       }).length;
     }
 
     return this.reorderTo(name, index);
+  }
+
+  private layoutRect(element: HTMLElement): DOMRect {
+    const parent = element.offsetParent as HTMLElement | null;
+    const parentRect = parent?.getBoundingClientRect();
+    const left = (parentRect?.left ?? 0) + element.offsetLeft;
+    const top = (parentRect?.top ?? 0) + element.offsetTop;
+    return new DOMRect(left, top, element.offsetWidth, element.offsetHeight);
   }
 
   private scheduleAutoRemove(): void {
