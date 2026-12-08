@@ -108,6 +108,69 @@ describe('lm-panel-group', () => {
     expect(zones[1]?.size).toBe(60);
   });
 
+  it('resizes only the two children sharing the dragged divider', async () => {
+    const root = document.createElement('lm-panel-group') as LmPanelGroup;
+    root.innerHTML = `
+      <lm-panel-group orientation="horizontal">
+        <lm-panel-zone name="a" label="A"><lm-panel name="a1" heading="A1">A1</lm-panel></lm-panel-zone>
+        <lm-panel-zone name="b" label="B"><lm-panel name="b1" heading="B1">B1</lm-panel></lm-panel-zone>
+      </lm-panel-group>
+      <lm-panel-zone name="c" label="C"><lm-panel name="c1" heading="C1">C1</lm-panel></lm-panel-zone>
+    `;
+    document.body.append(root);
+    await root.updateComplete;
+    const nested = root.querySelector('lm-panel-group') as LmPanelGroup;
+    const nestedZones = [...nested.querySelectorAll('lm-panel-zone')];
+    const zoneC = [...root.children].find(
+      (child): child is LmPanelZone => child.localName === 'lm-panel-zone',
+    )!;
+    await Promise.all([nested.updateComplete, ...nestedZones.map((zone) => zone.updateComplete)]);
+    root.getBoundingClientRect = () =>
+      ({
+        left: 0,
+        top: 0,
+        right: 800,
+        bottom: 200,
+        width: 800,
+        height: 200,
+        x: 0,
+        y: 0,
+      }) as DOMRect;
+    nested.getBoundingClientRect = () =>
+      ({
+        left: 0,
+        top: 0,
+        right: 400,
+        bottom: 200,
+        width: 400,
+        height: 200,
+        x: 0,
+        y: 0,
+      }) as DOMRect;
+    const handle =
+      nestedZones[0]?.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
+    if (!handle) throw new Error('Missing handle');
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        button: 0,
+        isPrimary: true,
+        clientX: 200,
+        clientY: 100,
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 250, clientY: 100 }));
+    document.dispatchEvent(new PointerEvent('pointerup', { clientX: 250, clientY: 100 }));
+    await root.updateComplete;
+
+    expect(nestedZones[0]?.size).toBeCloseTo(62.5);
+    expect(nestedZones[1]?.size).toBeCloseTo(37.5);
+    expect(nested.size).toBe(50);
+    expect(zoneC.size).toBe(50);
+  });
+
   it('moves a panel between zones with the pointer', async () => {
     const { group, zones } = createGroup();
     group.relocatable = true;

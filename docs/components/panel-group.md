@@ -115,6 +115,9 @@ Explicit sizes:
 - Keyboard resizing: Left/Right on horizontal dividers, Up/Down on vertical
   dividers; Shift increases the step from 2% to 10%.
 - Resizing clamps both adjacent children to 10%.
+- Only the two children sharing the dragged divider change size. A divider inside
+  a nested group is owned by that group; ancestor groups do not resize their own
+  children in response.
 - Nested groups resize independently.
 - `lm-panel-resize` is emitted after pointer and keyboard resizing.
 - With `relocatable`, panel and tab drag handles move a panel between descendant
