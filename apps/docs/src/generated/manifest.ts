@@ -5371,13 +5371,37 @@ export const components: ComponentDoc[] = [
     "tagName": "lm-skeleton",
     "name": "LmSkeleton",
     "summary": "Loading skeleton.",
-    "description": "A loading placeholder for text, rectangles and circles.",
+    "description": "A loading placeholder for arbitrary shapes and shape groups.\n\n`text`, `rect` and `circle` are shortcuts. Use `width`, `height`, `radius`\nand `aspect-ratio` to describe custom shapes, and `count` plus `direction` to\nrepeat them.",
     "attributes": [
       {
         "name": "animated",
         "type": "boolean",
         "default": "false",
-        "description": "Enables the shimmer animation."
+        "description": "Backwards-compatible shorthand for `animation=\"shimmer\"`."
+      },
+      {
+        "name": "animation",
+        "type": "SkeletonAnimation",
+        "default": "'none'",
+        "description": "Animation mode."
+      },
+      {
+        "name": "aspect-ratio",
+        "type": "string",
+        "default": "''",
+        "description": "CSS aspect ratio, for example `16 / 9`."
+      },
+      {
+        "name": "count",
+        "type": "number",
+        "default": "0",
+        "description": "Number of shapes."
+      },
+      {
+        "name": "direction",
+        "type": "SkeletonDirection",
+        "default": "'column'",
+        "description": "Repeat direction for multiple shapes."
       },
       {
         "name": "height",
@@ -5386,16 +5410,34 @@ export const components: ComponentDoc[] = [
         "description": "CSS height."
       },
       {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible loading label. Omit to keep the skeleton decorative."
+      },
+      {
+        "name": "last-width",
+        "type": "string",
+        "default": "''",
+        "description": "Optional different width for the last text line."
+      },
+      {
         "name": "lines",
         "type": "number",
         "default": "1",
-        "description": "Number of text lines."
+        "description": "Backwards-compatible alias for `count` in text mode."
+      },
+      {
+        "name": "radius",
+        "type": "string",
+        "default": "''",
+        "description": "CSS border radius."
       },
       {
         "name": "variant",
         "type": "SkeletonVariant",
         "default": "'text'",
-        "description": "Shape variant."
+        "description": "Shape shortcut."
       },
       {
         "name": "width",
@@ -5409,7 +5451,31 @@ export const components: ComponentDoc[] = [
         "name": "animated",
         "type": "boolean",
         "default": "false",
-        "description": "Enables the shimmer animation."
+        "description": "Backwards-compatible shorthand for `animation=\"shimmer\"`."
+      },
+      {
+        "name": "animation",
+        "type": "SkeletonAnimation",
+        "default": "'none'",
+        "description": "Animation mode."
+      },
+      {
+        "name": "aspectRatio",
+        "type": "string",
+        "default": "''",
+        "description": "CSS aspect ratio, for example `16 / 9`."
+      },
+      {
+        "name": "count",
+        "type": "number",
+        "default": "0",
+        "description": "Number of shapes."
+      },
+      {
+        "name": "direction",
+        "type": "SkeletonDirection",
+        "default": "'column'",
+        "description": "Repeat direction for multiple shapes."
       },
       {
         "name": "height",
@@ -5418,16 +5484,34 @@ export const components: ComponentDoc[] = [
         "description": "CSS height."
       },
       {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible loading label. Omit to keep the skeleton decorative."
+      },
+      {
+        "name": "lastWidth",
+        "type": "string",
+        "default": "''",
+        "description": "Optional different width for the last text line."
+      },
+      {
         "name": "lines",
         "type": "number",
         "default": "1",
-        "description": "Number of text lines."
+        "description": "Backwards-compatible alias for `count` in text mode."
+      },
+      {
+        "name": "radius",
+        "type": "string",
+        "default": "''",
+        "description": "CSS border radius."
       },
       {
         "name": "variant",
         "type": "SkeletonVariant",
         "default": "'text'",
-        "description": "Shape variant."
+        "description": "Shape shortcut."
       },
       {
         "name": "width",
@@ -5441,16 +5525,28 @@ export const components: ComponentDoc[] = [
     "parts": [],
     "cssProperties": [
       {
+        "name": "--lm-skeleton-duration",
+        "type": "",
+        "default": "",
+        "description": "Animation duration."
+      },
+      {
         "name": "--lm-skeleton-gap",
         "type": "",
         "default": "",
-        "description": "Gap between text lines."
+        "description": "Gap between shapes."
       },
       {
         "name": "--lm-skeleton-height",
         "type": "",
         "default": "",
         "description": "Skeleton height."
+      },
+      {
+        "name": "--lm-skeleton-radius",
+        "type": "",
+        "default": "",
+        "description": "Border radius."
       },
       {
         "name": "--lm-skeleton-width",
