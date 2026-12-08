@@ -110,7 +110,7 @@
   {
     "name": "lm-menu",
     "path": "packages/components/dist/menu/index.js",
-    "limit": "3.5 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

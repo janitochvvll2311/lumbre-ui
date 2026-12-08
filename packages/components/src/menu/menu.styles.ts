@@ -28,6 +28,71 @@ export const menuStyles = css`
     font-size: var(--lm-text-base-size, 0.875rem);
   }
 
+  :host([data-navigation-active]) ::slotted(lm-menu-item:not([data-navigation-parent])) {
+    display: none;
+  }
+
+  .menu--embedded {
+    min-inline-size: 0;
+    max-block-size: none;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .navigation {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  .navigation-header {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--lm-space-2, 0.5rem);
+    padding: 0 var(--lm-space-1, 0.25rem) var(--lm-space-2, 0.5rem);
+    border-block-end: 1px solid var(--lm-color-border, #dfe3ea);
+    background: var(--lm-menu-bg);
+    margin-block-end: var(--lm-space-1, 0.25rem);
+  }
+
+  .back {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--lm-space-1, 0.25rem);
+    padding: var(--lm-space-1, 0.25rem) var(--lm-space-2, 0.5rem);
+    border: 0;
+    border-radius: var(--lm-radius-sm, 0.375rem);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .back:hover {
+    background: var(--lm-color-surface-sunken, #eceff4);
+  }
+
+  .back:focus-visible {
+    outline: 2px solid var(--lm-color-focus, #4666e0);
+    outline-offset: -2px;
+  }
+
+  .navigation-title {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    font-weight: var(--lm-weight-medium, 500);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .sheet {
     box-sizing: border-box;
     padding: var(--lm-space-3, 0.75rem);
@@ -44,6 +109,10 @@ export const menuItemStyles = css`
   :host {
     display: block;
     min-inline-size: 0;
+  }
+
+  :host([data-navigation-parent]) .link {
+    display: none;
   }
 
   .link {

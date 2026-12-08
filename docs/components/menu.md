@@ -50,7 +50,19 @@ import '@lumbre-ui/components/menu';
 | `lm-menu-item` | `target`       | `target`       | `string`                   | `""`           | Link target              |
 | `lm-menu-item` | `disabled`     | `disabled`     | `boolean`                  | `false`        | Disables the item        |
 
-Nested menus force `presentation="popover"` and are anchored to their parent item.
+Nested menus keep popover anchoring on desktop. When the root menu resolves to
+`sheet`, nested levels render inline inside the same sheet instead of opening
+another floating surface.
+
+## Mobile navigation
+
+- Tapping an item with a submenu replaces the sheet content with that submenu.
+- A back button with the parent item label returns to the previous level.
+- The back row stays visible while the nested view scrolls.
+- Arrow Left and Escape also go back one level.
+- Selecting a leaf item closes the whole sheet.
+- The previous level stays mounted; the current view is the only one exposed to
+  assistive technology.
 
 ### Methods
 
@@ -72,14 +84,18 @@ Nested menus force `presentation="popover"` and are anchored to their parent ite
 
 ### Parts
 
-| Element        | Part        | Description        |
-| -------------- | ----------- | ------------------ |
-| `lm-menu`      | `surface`   | Floating surface   |
-| `lm-menu`      | `menu`      | Menu container     |
-| `lm-menu`      | `sheet`     | Sheet panel        |
-| `lm-menu`      | `backdrop`  | Sheet backdrop     |
-| `lm-menu-item` | `link`      | Link or button row |
-| `lm-menu-item` | `indicator` | Submenu indicator  |
+| Element        | Part                | Description        |
+| -------------- | ------------------- | ------------------ |
+| `lm-menu`      | `surface`           | Floating surface   |
+| `lm-menu`      | `menu`              | Menu container     |
+| `lm-menu`      | `sheet`             | Sheet panel        |
+| `lm-menu`      | `backdrop`          | Sheet backdrop     |
+| `lm-menu`      | `navigation`        | Inline nested view |
+| `lm-menu`      | `navigation-header` | Back row           |
+| `lm-menu`      | `navigation-title`  | Parent item title  |
+| `lm-menu`      | `back`              | Back button        |
+| `lm-menu-item` | `link`              | Link or button row |
+| `lm-menu-item` | `indicator`         | Submenu indicator  |
 
 ### Events
 
@@ -106,8 +122,9 @@ Nested menus force `presentation="popover"` and are anchored to their parent ite
 - The trigger exposes `aria-haspopup="menu"` and `aria-expanded`.
 - Arrow Down/Up, Home and End move between enabled items.
 - Arrow Right opens a submenu; Arrow Left closes it and returns focus to the parent item.
+- In sheet navigation, Arrow Left and Escape go back one level before closing the sheet.
 - Escape and outside clicks close the menu; focus returns to the trigger.
-- While the pointer is over an item with a submenu, that submenu stays open.
+- While the pointer is over an item with a submenu, that submenu stays open on desktop.
 - After the pointer leaves the trigger, there is a 50 ms grace period. Crossing sibling items during it does not switch or close the submenu.
 - The safe loop between the pointer origin and the submenu surface keeps it open beyond the grace while the pointer travels towards it; leaving the loop closes it.
 - Sheet presentation traps focus and uses the modal backdrop.
