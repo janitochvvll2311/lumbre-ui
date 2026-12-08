@@ -25,6 +25,7 @@
 'panel.collapse': `Contraer`,
 'panel.detach': `Desacoplar`,
 'panel.expand': `Expandir`,
+'panelZone.label': `Paneles`,
 'radioGroup.invalid': `Valor no válido`,
 'radioGroup.valueMissing': `Selecciona una opción.`,
 'select.empty': `Sin opciones`,

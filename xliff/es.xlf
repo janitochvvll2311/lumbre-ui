@@ -142,6 +142,10 @@
   <source>Close</source>
   <target state="translated">Cerrar</target>
 </trans-unit>
+<trans-unit id="panelZone.label">
+  <source>Panels</source>
+  <target state="translated">Paneles</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

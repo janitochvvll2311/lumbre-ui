@@ -1,0 +1,123 @@
+# Panel zone
+
+Status: **experimental**.
+
+`<lm-panel-zone>` is a leaf region for `lm-panel` children. It arranges them as
+tabs or as a stack and coordinates selection, tab focus and close handling.
+
+It does not resize, move panels between regions or detach windows. Those
+behaviours belong to the parent panel group.
+
+## Installation
+
+```ts
+import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/components/panel';
+import '@lumbre-ui/components/panel-zone';
+```
+
+## Examples
+
+Tabs:
+
+```html
+<lm-panel-zone name="inspector" label="Inspector">
+  <lm-panel name="properties" heading="Properties" closable>
+    <p>Properties content.</p>
+  </lm-panel>
+  <lm-panel name="styles" heading="Styles">
+    <p>Styles content.</p>
+  </lm-panel>
+</lm-panel-zone>
+```
+
+Stack:
+
+```html
+<lm-panel-zone name="sidebar" layout="stack">
+  <lm-panel name="explorer" heading="Explorer" collapsible>
+    <p>Files.</p>
+  </lm-panel>
+  <lm-panel name="outline" heading="Outline" collapsible>
+    <p>Symbols.</p>
+  </lm-panel>
+</lm-panel-zone>
+```
+
+## API
+
+### Attributes and properties
+
+| Attribute  | Property   | Type            | Default | Description                  |
+| ---------- | ---------- | --------------- | ------- | ---------------------------- |
+| `name`     | `name`     | `string`        | `""`    | Identifier used by the group |
+| `layout`   | `layout`   | `tabs \| stack` | `tabs`  | Panel arrangement            |
+| `selected` | `selected` | `string`        | `""`    | Selected panel in tab layout |
+| `label`    | `label`    | `string`        | `""`    | Accessible tab-list name     |
+
+### Methods
+
+| Method         | Description             |
+| -------------- | ----------------------- |
+| `select(name)` | Selects a panel by name |
+
+### Slots
+
+| Slot    | Description         |
+| ------- | ------------------- |
+| default | `lm-panel` elements |
+
+### Parts
+
+| Part        | Description           |
+| ----------- | --------------------- |
+| `base`      | The zone container    |
+| `tablist`   | The tab strip         |
+| `tab`       | The tab trigger       |
+| `tab-close` | The tab close control |
+| `panels`    | The panel container   |
+
+### Events
+
+| Event            | Detail               | Description            |
+| ---------------- | -------------------- | ---------------------- |
+| `lm-zone-select` | `{ name, previous }` | Selected panel changed |
+
+### CSS custom properties
+
+| Property                        | Description              |
+| ------------------------------- | ------------------------ |
+| `--lm-panel-zone-bg`            | Zone background          |
+| `--lm-panel-zone-border`        | Tab strip border         |
+| `--lm-panel-zone-tab-gap`       | Space between tabs       |
+| `--lm-panel-zone-tab-height`    | Tab strip minimum height |
+| `--lm-panel-zone-stack-gap`     | Space between panels     |
+| `--lm-panel-zone-stack-padding` | Stack padding            |
+
+## Behavior
+
+- Tab layout selects the first panel when no valid selection exists.
+- Panels receive `panel-mode="tab"`, `selected` and `labelled-by`.
+- Stack layout uses `panel-mode="stack"` and keeps every panel visible.
+- Tab layout supports Left/Right, Home and End with roving tabindex.
+- Closing a closable tab emits a cancelable `lm-panel-close-request`; if it is
+  not canceled, the zone removes the panel.
+- Closing the selected tab selects the next available panel and moves focus.
+- Panels are direct light DOM children; order follows DOM order.
+
+## Accessibility
+
+- The tab strip is a `tablist` labelled by `label`.
+- Tab triggers use `role="tab"` and `aria-selected`.
+- Because triggers live in the zone shadow and panels live in the light DOM,
+  the zone does not use cross-root `aria-controls`; panels expose their heading
+  as an accessible name instead.
+- Panels use `role="tabpanel"` in tab mode.
+- Stacked panels are labelled regions with their own collapse controls.
+- A closing panel can be preserved by calling `preventDefault()` on the request.
+
+## Related
+
+- [Panel](./panel.md)
+- [Tabs](./tabs.md)
+- [Window](./window.md)

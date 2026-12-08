@@ -3497,6 +3497,156 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-panel-zone",
+    "name": "LmPanelZone",
+    "summary": "Leaf panel zone with tabs or stacked panels.",
+    "description": "A leaf region that arranges its `lm-panel` children as tabs or as a stack.\n\nThe zone owns selection, tab roving focus and close handling for its direct\npanels. It does not move panels between zones; that is the parent\n`lm-panel-group`'s responsibility.",
+    "attributes": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the tab list."
+      },
+      {
+        "name": "layout",
+        "type": "PanelZoneLayout",
+        "default": "'tabs'",
+        "description": "Tabbed or stacked arrangement."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Identifier used by the parent group."
+      },
+      {
+        "name": "selected",
+        "type": "string",
+        "default": "''",
+        "description": "Selected panel name in tab layout."
+      }
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the tab list."
+      },
+      {
+        "name": "layout",
+        "type": "PanelZoneLayout",
+        "default": "'tabs'",
+        "description": "Tabbed or stacked arrangement."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Identifier used by the parent group."
+      },
+      {
+        "name": "panels",
+        "type": "LmPanel[]",
+        "default": "",
+        "description": "Direct panel children, in DOM order."
+      },
+      {
+        "name": "selected",
+        "type": "string",
+        "default": "''",
+        "description": "Selected panel name in tab layout."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-zone-select",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the selected panel changes. `detail` has `name` and `previous`."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "`lm-panel` elements."
+      }
+    ],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The zone container."
+      },
+      {
+        "name": "panels",
+        "type": "",
+        "default": "",
+        "description": "The panel container."
+      },
+      {
+        "name": "tab",
+        "type": "",
+        "default": "",
+        "description": "The tab trigger."
+      },
+      {
+        "name": "tab-close",
+        "type": "",
+        "default": "",
+        "description": "The tab close control."
+      },
+      {
+        "name": "tablist",
+        "type": "",
+        "default": "",
+        "description": "The tab strip."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-panel-zone-bg",
+        "type": "",
+        "default": "",
+        "description": "Zone background."
+      },
+      {
+        "name": "--lm-panel-zone-border",
+        "type": "",
+        "default": "",
+        "description": "Tab strip border."
+      },
+      {
+        "name": "--lm-panel-zone-stack-gap",
+        "type": "",
+        "default": "",
+        "description": "Space between stacked panels."
+      },
+      {
+        "name": "--lm-panel-zone-stack-padding",
+        "type": "",
+        "default": "",
+        "description": "Stack padding."
+      },
+      {
+        "name": "--lm-panel-zone-tab-gap",
+        "type": "",
+        "default": "",
+        "description": "Space between tabs."
+      },
+      {
+        "name": "--lm-panel-zone-tab-height",
+        "type": "",
+        "default": "",
+        "description": "Tab strip minimum height."
+      }
+    ]
+  },
+  {
     "tagName": "lm-radio",
     "name": "LmRadio",
     "summary": "Radio input with a label.",

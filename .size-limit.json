@@ -138,6 +138,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-panel-zone",
+    "path": "packages/components/dist/panel-zone/index.js",
+    "limit": "3 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-radio",
     "path": "packages/components/dist/radio/index.js",
     "limit": "2.1 kB",

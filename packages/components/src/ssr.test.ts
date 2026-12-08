@@ -41,6 +41,7 @@ import './switch/switch.js';
 import './tabs/tabs.js';
 import './tabs/tab.js';
 import './panel/panel.js';
+import './panel-zone/panel-zone.js';
 import './textarea/textarea.js';
 import './toast/toast.js';
 import './tooltip/tooltip.js';
@@ -104,6 +105,12 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-option', html`<lm-option value="a" label="A"></lm-option>`],
   ['lm-page-grid', html`<lm-page-grid><div>A</div></lm-page-grid>`],
   ['lm-panel', html`<lm-panel heading="Inspector" closable><p>Body</p></lm-panel>`],
+  [
+    'lm-panel-zone',
+    html`<lm-panel-zone name="zone" label="Panels"
+      ><lm-panel name="one" heading="One">Body</lm-panel></lm-panel-zone
+    >`,
+  ],
   ['lm-pagination', html`<lm-pagination total="12" page="6"></lm-pagination>`],
   ['lm-radio', html`<lm-radio value="a">A</lm-radio>`],
   [

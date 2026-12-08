@@ -20,6 +20,7 @@ export * from './option/index.js';
 export * from './page-grid/index.js';
 export * from './pagination/index.js';
 export * from './panel/index.js';
+export * from './panel-zone/index.js';
 export * from './radio/index.js';
 export * from './radio-group/index.js';
 export * from './relative-time/index.js';
