@@ -1,5 +1,14 @@
 import { ReorderController, resolveViewport, type ViewportMode } from '@lumbre-ui/core';
-import type { LmMenu, LmTab, LmPanel, LmTabs, LmToast, LmWindow } from '@lumbre-ui/components';
+import type {
+  LmMenu,
+  LmTab,
+  LmPanel,
+  LmPanelGroup,
+  LmPanelZone,
+  LmTabs,
+  LmToast,
+  LmWindow,
+} from '@lumbre-ui/components';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/accordion';
@@ -1078,46 +1087,151 @@ function openDetachedWindow(panel: LmPanel, returnTo?: Element | null): void {
   });
 }
 
-function zoneUnderWindow(
-  windowElement: LmWindow,
-  left?: number,
-  top?: number,
-): (Element & { select?(name: string): void }) | null {
-  const rect = windowElement.getBoundingClientRect();
-  const x = (left ?? rect.left) + windowElement.width / 2;
-  const y = (top ?? rect.top) + Math.min(24, windowElement.height / 2);
-  for (const zone of document.querySelectorAll('lm-panel-zone')) {
+type ZoneTarget = Element & {
+  select?(name: string): void;
+  size?: number;
+  relocatable?: boolean;
+};
+type DockSide = 'left' | 'right' | 'top' | 'bottom';
+interface DockAction {
+  zone: ZoneTarget;
+  side: DockSide | null;
+}
+
+let previewWindow: LmWindow | null = null;
+let previewAction: DockAction | null = null;
+
+function windowPanels(windowElement: LmWindow): LmPanel[] {
+  return [...windowElement.querySelectorAll<LmPanel>('lm-panel')];
+}
+
+function zoneAtPoint(x: number, y: number, windowElement: LmWindow): ZoneTarget | null {
+  for (const zone of document.querySelectorAll<ZoneTarget>('lm-panel-zone')) {
     if (windowElement.contains(zone)) continue;
-    const zoneRect = zone.getBoundingClientRect();
-    if (x >= zoneRect.left && x <= zoneRect.right && y >= zoneRect.top && y <= zoneRect.bottom) {
-      return zone;
-    }
+    const rect = zone.getBoundingClientRect();
+    if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) return zone;
   }
   return null;
 }
 
-function dockWindowIntoZone(windowElement: LmWindow, left?: number, top?: number): void {
-  const panels = [...windowElement.querySelectorAll<LmPanel>('lm-panel')];
-  if (panels.length === 0) return;
-  const zone = zoneUnderWindow(windowElement, left, top);
-  if (!zone) return;
+function actionAt(windowElement: LmWindow, clientX?: number, clientY?: number): DockAction | null {
+  const rect = windowElement.getBoundingClientRect();
+  const x = clientX ?? rect.left + windowElement.width / 2;
+  const y = clientY ?? rect.top + Math.min(24, windowElement.height / 2);
+  const zone = zoneAtPoint(x, y, windowElement);
+  if (!zone) return null;
 
+  const zoneRect = zone.getBoundingClientRect();
+  if (zoneRect.width <= 0 || zoneRect.height <= 0) return { zone, side: null };
+  const distances = [
+    { side: 'left' as const, value: (x - zoneRect.left) / zoneRect.width },
+    { side: 'right' as const, value: (zoneRect.right - x) / zoneRect.width },
+    { side: 'top' as const, value: (y - zoneRect.top) / zoneRect.height },
+    { side: 'bottom' as const, value: (zoneRect.bottom - y) / zoneRect.height },
+  ].sort((a, b) => a.value - b.value);
+  const nearest = distances[0];
+  return { zone, side: nearest && nearest.value <= 0.25 ? nearest.side : null };
+}
+
+function clearDockPreview(): void {
+  if (previewAction) {
+    previewAction.zone.removeAttribute('data-drop-target');
+    previewAction.zone.removeAttribute('data-drop-split');
+  }
+  previewWindow = null;
+  previewAction = null;
+}
+
+function showDockPreview(windowElement: LmWindow, action: DockAction | null): void {
+  if (
+    previewWindow === windowElement &&
+    previewAction?.zone === action?.zone &&
+    previewAction?.side === action?.side
+  ) {
+    return;
+  }
+  clearDockPreview();
+  previewWindow = windowElement;
+  previewAction = action;
+  if (!action) return;
+  if (action.side) action.zone.setAttribute('data-drop-split', action.side);
+  else action.zone.setAttribute('data-drop-target', '');
+}
+
+function restoreDetachedState(windowElement: LmWindow, panels: LmPanel[]): void {
   const info = detachedPanels.get(windowElement);
   for (const panel of panels) {
-    if (info?.panel === panel) {
-      panel.noHeader = info.noHeader;
-      panel.panelMode = info.panelMode;
-    }
-    zone.append(panel);
+    if (info?.panel !== panel) continue;
+    panel.noHeader = info.noHeader;
+    panel.panelMode = info.panelMode;
   }
-  zone.select?.(panels[0]!.name);
+}
+
+function splitZoneForPanels(
+  zone: ZoneTarget,
+  side: DockSide,
+  panels: LmPanel[],
+  windowElement: LmWindow,
+): void {
+  const parent = zone.parentElement;
+  if (!parent) return;
+  const group = document.createElement('lm-panel-group') as LmPanelGroup;
+  const newZone = document.createElement('lm-panel-zone') as LmPanelZone;
+  const originalSize = zone.size ?? Number.NaN;
+  const horizontal = side === 'left' || side === 'right';
+
+  group.orientation = horizontal ? 'horizontal' : 'vertical';
+  group.autoCreated = true;
+  group.size = Number.isFinite(originalSize) ? originalSize : 50;
+  newZone.name = `floating-${Date.now()}`;
+  newZone.label = panels[0]?.heading || 'Floating';
+  newZone.autoCreated = true;
+  newZone.size = 50;
+  newZone.relocatable = zone.relocatable ?? false;
+  zone.size = 50;
+
+  zone.replaceWith(group);
+  group.append(zone);
+  if (side === 'left' || side === 'top') group.insertBefore(newZone, zone);
+  else group.append(newZone);
+
+  restoreDetachedState(windowElement, panels);
+  for (const panel of panels) newZone.append(panel);
+  newZone.select(panels[0]!.name);
   windowElement.remove();
 }
 
+function commitWindowDock(windowElement: LmWindow, action: DockAction | null): void {
+  const panels = windowPanels(windowElement);
+  if (!action || panels.length === 0) return;
+  if (action.side) {
+    splitZoneForPanels(action.zone, action.side, panels, windowElement);
+    return;
+  }
+
+  restoreDetachedState(windowElement, panels);
+  for (const panel of panels) action.zone.append(panel);
+  action.zone.select?.(panels[0]!.name);
+  windowElement.remove();
+}
+
+document.addEventListener('lm-drag', (event) => {
+  if (!(event.target instanceof HTMLElement) || event.target.localName !== 'lm-window') return;
+  const windowElement = event.target as LmWindow;
+  if (windowPanels(windowElement).length === 0) {
+    clearDockPreview();
+    return;
+  }
+  const detail = (event as CustomEvent<{ clientX: number; clientY: number }>).detail;
+  showDockPreview(windowElement, actionAt(windowElement, detail?.clientX, detail?.clientY));
+});
+
 document.addEventListener('lm-move', (event) => {
   if (!(event.target instanceof HTMLElement) || event.target.localName !== 'lm-window') return;
-  const detail = (event as CustomEvent<{ x: number; y: number }>).detail;
-  dockWindowIntoZone(event.target as LmWindow, detail?.x, detail?.y);
+  const windowElement = event.target as LmWindow;
+  const action = previewWindow === windowElement ? previewAction : actionAt(windowElement);
+  clearDockPreview();
+  commitWindowDock(windowElement, action);
 });
 
 document.addEventListener('lm-panel-detach', (event) => {
