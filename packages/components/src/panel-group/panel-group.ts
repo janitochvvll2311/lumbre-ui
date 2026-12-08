@@ -244,6 +244,8 @@ export class LmPanelGroup extends LumbreElement {
         node instanceof HTMLElement && node.classList.contains('resize-handle'),
     );
     if (!handle) return null;
+    const owner = handle.getRootNode();
+    if (!(owner instanceof ShadowRoot)) return null;
 
     const child = path.find(
       (node): node is LmPanelZone | LmPanelGroup =>
@@ -251,7 +253,7 @@ export class LmPanelGroup extends LumbreElement {
         node.parentElement === this &&
         (node.localName === 'lm-panel-zone' || node.localName === 'lm-panel-group'),
     );
-    if (!child) return null;
+    if (!child || owner.host !== child) return null;
     const index = this.layoutChildren.indexOf(child);
     return index >= 0 && index < this.layoutChildren.length - 1 ? { child, index } : null;
   }

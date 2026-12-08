@@ -1046,6 +1046,54 @@ function wireOpen(buttonId: string, targetId: string): void {
 
 const demoWindow = document.querySelector<LmWindow>('#demo-window');
 const demoConsole = document.querySelector<LmWindow>('#demo-console');
+
+function openDetachedWindow(panel: LmPanel, returnTo?: Element | null): void {
+  const parent = panel.parentElement;
+  const noHeader = panel.noHeader;
+  const panelMode = panel.panelMode;
+  const windowElement = document.createElement('lm-window') as LmWindow;
+  windowElement.open = true;
+  windowElement.heading = panel.heading || panel.name || 'Panel';
+  windowElement.width = 360;
+  windowElement.height = 260;
+  panel.noHeader = true;
+  panel.panelMode = 'window';
+  panel.selected = true;
+  windowElement.append(panel);
+  document.body.append(windowElement);
+  windowElement.addEventListener('lm-close', () => {
+    panel.noHeader = noHeader;
+    panel.panelMode = panelMode;
+    const destination = returnTo?.isConnected ? returnTo : parent?.isConnected ? parent : null;
+    if (destination) destination.append(panel);
+    else panel.remove();
+    windowElement.remove();
+  });
+}
+
+document.addEventListener('lm-panel-detach', (event) => {
+  const detail = (event as CustomEvent<{ name?: string; from?: string; panel?: LmPanel }>).detail;
+  const panel =
+    detail?.panel ??
+    (event
+      .composedPath()
+      .find(
+        (node): node is LmPanel => node instanceof HTMLElement && node.localName === 'lm-panel',
+      ) as LmPanel | undefined);
+  if (!panel) return;
+
+  const group = event.target instanceof Element ? event.target.closest('lm-panel-group') : null;
+  const sourceZone =
+    group && detail?.from
+      ? [...group.querySelectorAll('lm-panel-zone')].find(
+          (zone) => zone.getAttribute('name') === detail.from,
+        )
+      : panel.parentElement?.localName === 'lm-panel-zone'
+        ? panel.parentElement
+        : null;
+  openDetachedWindow(panel, sourceZone);
+});
+
 document.querySelector('#open-window')?.addEventListener('click', () => {
   if (demoWindow) demoWindow.open = true;
 });

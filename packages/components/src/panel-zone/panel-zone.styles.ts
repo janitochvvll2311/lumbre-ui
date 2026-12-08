@@ -63,49 +63,37 @@ export const panelZoneStyles = css`
     display: none;
   }
 
-  .tablist {
-    display: flex;
+  lm-tabs {
+    display: block;
     flex: none;
-    align-items: stretch;
-    gap: var(--lm-panel-zone-tab-gap, var(--lm-space-1, 0.25rem));
+    --lm-tabs-gap: var(--lm-panel-zone-tab-gap, var(--lm-space-1, 0.25rem));
+  }
+
+  lm-tabs::part(tablist) {
     min-block-size: var(--lm-panel-zone-tab-height, 2.5rem);
     padding-inline: var(--lm-space-2, 0.5rem);
-    overflow-x: auto;
-    overflow-y: hidden;
     border-block-end: 1px solid var(--lm-panel-zone-border, var(--lm-color-border, #dfe3ea));
     scrollbar-width: thin;
   }
 
-  .tab-button {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    gap: var(--lm-space-2, 0.5rem);
-    padding: var(--lm-space-2, 0.5rem);
-    border: 0;
-    border-block-end: 2px solid transparent;
-    margin-block-end: -1px;
-    background: transparent;
-    color: var(--lm-color-text-muted, #5b6472);
-    font: inherit;
-    font-weight: var(--lm-weight-medium, 500);
-    white-space: nowrap;
-    cursor: pointer;
+  lm-tabs::part(panels) {
+    display: none;
   }
 
-  .tab-button:hover {
-    background: var(--lm-color-surface-sunken, #eceff4);
+  lm-tab {
+    --lm-tab-padding: var(--lm-space-2, 0.5rem);
+    --lm-tab-gap: var(--lm-space-2, 0.5rem);
+    --lm-tab-color: var(--lm-color-text-muted, #5b6472);
+    --lm-tab-selected-color: var(--lm-color-accent-text, #2a3f9e);
+    --lm-tab-indicator: var(--lm-color-accent, #4666e0);
   }
 
-  .tab-button:focus-visible {
-    outline: 2px solid var(--lm-color-focus, #4666e0);
-    outline-offset: -2px;
-    border-radius: var(--lm-radius-sm, 0.375rem);
-  }
-
-  .tab-button[data-selected] {
-    border-block-end-color: var(--lm-color-accent, #4666e0);
-    color: var(--lm-color-accent-text, #2a3f9e);
+  lm-tab[data-relocating] {
+    opacity: 0.7;
+    transform: scale(1.03);
+    transition:
+      opacity var(--lm-duration-fast, 120ms) var(--lm-easing, ease),
+      transform var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
   }
 
   .drag-handle {
@@ -121,37 +109,6 @@ export const panelZoneStyles = css`
 
   .drag-handle:hover {
     opacity: 0.9;
-  }
-
-  .tab-button[data-relocating] {
-    opacity: 0.7;
-    transform: scale(1.03);
-    transition:
-      opacity var(--lm-duration-fast, 120ms) var(--lm-easing, ease),
-      transform var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
-  }
-
-  .tab-button[data-relocating]:focus,
-  .tab-button[data-relocating]:focus-visible {
-    outline: none;
-  }
-
-  .tab-close {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
-    border-radius: var(--lm-radius-sm, 0.375rem);
-    color: var(--lm-color-text-muted, #5b6472);
-    line-height: 1;
-    cursor: pointer;
-  }
-
-  .tab-close:hover {
-    background: var(--lm-color-surface-raised, #ffffff);
-    color: var(--lm-color-text, #16181d);
   }
 
   .panels {
@@ -219,8 +176,8 @@ export const panelZoneStyles = css`
   }
 
   @media (forced-colors: active) {
-    .tab-button[data-selected] {
-      border-block-end-color: Highlight;
+    .resize-handle::after {
+      background: CanvasText;
     }
   }
 `;
