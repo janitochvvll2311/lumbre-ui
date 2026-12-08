@@ -1100,6 +1100,17 @@ interface DockAction {
 
 let previewWindow: LmWindow | null = null;
 let previewAction: DockAction | null = null;
+let dockTimer: ReturnType<typeof setTimeout> | null = null;
+let armedWindow: LmWindow | null = null;
+let armedAction: DockAction | null = null;
+const DOCK_QUIET_MS = 50;
+
+function clearDockTimer(): void {
+  if (dockTimer) clearTimeout(dockTimer);
+  dockTimer = null;
+  armedWindow = null;
+  armedAction = null;
+}
 
 function windowPanels(windowElement: LmWindow): LmPanel[] {
   return [...windowElement.querySelectorAll<LmPanel>('lm-panel')];
@@ -1218,18 +1229,32 @@ function commitWindowDock(windowElement: LmWindow, action: DockAction | null): v
 document.addEventListener('lm-drag', (event) => {
   if (!(event.target instanceof HTMLElement) || event.target.localName !== 'lm-window') return;
   const windowElement = event.target as LmWindow;
+  clearDockTimer();
+  clearDockPreview();
   if (windowPanels(windowElement).length === 0) {
-    clearDockPreview();
     return;
   }
   const detail = (event as CustomEvent<{ clientX: number; clientY: number }>).detail;
-  showDockPreview(windowElement, actionAt(windowElement, detail?.clientX, detail?.clientY));
+  const action = actionAt(windowElement, detail?.clientX, detail?.clientY);
+  if (!action) {
+    return;
+  }
+
+  // Automatic docking waits for the window to stay still. Dragging to
+  // reposition must not arm a drop.
+  dockTimer = setTimeout(() => {
+    if (!windowElement.isConnected) return;
+    armedWindow = windowElement;
+    armedAction = action;
+    showDockPreview(windowElement, action);
+  }, DOCK_QUIET_MS);
 });
 
 document.addEventListener('lm-move', (event) => {
   if (!(event.target instanceof HTMLElement) || event.target.localName !== 'lm-window') return;
   const windowElement = event.target as LmWindow;
-  const action = previewWindow === windowElement ? previewAction : actionAt(windowElement);
+  const action = armedWindow === windowElement ? armedAction : null;
+  clearDockTimer();
   clearDockPreview();
   commitWindowDock(windowElement, action);
 });

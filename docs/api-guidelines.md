@@ -142,7 +142,21 @@ Every component meets the rules in [accessibility.md](./accessibility.md): keybo
 - Emit a development-only warning when feasible.
 - A breaking change follows [versioning.md](./versioning.md).
 
-## 15. Definition of Done
+## 15. Automatic interaction timing
+
+- Automatic interactions triggered by continuous input need a **50 ms quiet
+  period** before they act. Continuous input includes dragging, moving the
+  pointer, hovering or scrolling.
+- Discrete actions such as a click, a key press or an explicit command do not
+  need the delay.
+- The delay prevents a gesture used for repositioning from committing an
+  automatic action. For example, dragging a floating window over a panel zone
+  only shows the dock or split preview after the window has stayed still for
+  50 ms, and only then can releasing dock it. Dragging a panel tab over a zone
+  content area uses the same 50 ms dwell before showing a split.
+- Timers are cancelled as soon as the continuous input moves again.
+
+## 16. Definition of Done
 
 A component is done when:
 
