@@ -163,6 +163,11 @@ Headerless window:
 - `maximized`, `minimized`, `maximizable` and `minimizable` are independent:
   programmatic state changes work even when the matching control is hidden.
 - Header buttons and actions do not start a drag.
+- The window does not dock itself. Hosts listen to the pure `lm-move` event and
+  decide when a window is over a panel zone. A floating window may contain a
+  single panel, a panel zone or a panel group. The playground moves every
+  contained panel into the target zone, preserving order, and removes the
+  window; a panel group is flattened into that zone.
 - Without a header, a thin `drag-region` at the top remains draggable.
 - A minimized window without a header renders nothing; use the `minimized`
   property to restore it.

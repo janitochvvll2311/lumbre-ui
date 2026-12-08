@@ -315,313 +315,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/card/card.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A surface that groups related content.\n\nUse the default slot for the body and the optional `media`, `header` and\n`footer` slots for the other regions. Cards do not add heading semantics:\nchoose the right heading level inside the slotted content.",
-          "name": "LmCard",
-          "cssProperties": [
-            {
-              "description": "Surface background.",
-              "name": "--lm-card-bg"
-            },
-            {
-              "description": "Surface border color.",
-              "name": "--lm-card-border"
-            },
-            {
-              "description": "Inner padding.",
-              "name": "--lm-card-padding"
-            },
-            {
-              "description": "Corner radius.",
-              "name": "--lm-card-radius"
-            },
-            {
-              "description": "Surface shadow.",
-              "name": "--lm-card-shadow"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The card surface.",
-              "name": "base"
-            },
-            {
-              "description": "The media region.",
-              "name": "media"
-            },
-            {
-              "description": "The header region.",
-              "name": "header"
-            },
-            {
-              "description": "The body region.",
-              "name": "body"
-            },
-            {
-              "description": "The footer region.",
-              "name": "footer"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The card body.",
-              "name": ""
-            },
-            {
-              "description": "Edge-to-edge media above the body.",
-              "name": "media"
-            },
-            {
-              "description": "Title or summary above the body.",
-              "name": "header"
-            },
-            {
-              "description": "Actions or metadata below the body.",
-              "name": "footer"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "variant",
-              "privacy": "public",
-              "type": {
-                "text": "CardVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'default'",
-              "attribute": "variant",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "hasMedia",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "hasMedia"
-            },
-            {
-              "kind": "field",
-              "name": "hasHeader",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "hasHeader"
-            },
-            {
-              "kind": "field",
-              "name": "hasFooter",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "hasFooter"
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "variant",
-              "type": {
-                "text": "CardVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'default'",
-              "fieldName": "variant"
-            },
-            {
-              "name": "hasMedia",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasMedia"
-            },
-            {
-              "name": "hasHeader",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasHeader"
-            },
-            {
-              "name": "hasFooter",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasFooter"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-card",
-          "customElement": true,
-          "summary": "Content surface with optional media, header and footer regions."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmCard",
-          "declaration": {
-            "name": "LmCard",
-            "module": "packages/components/src/card/card.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/card/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmCard",
-          "declaration": {
-            "name": "LmCard",
-            "module": "./card.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "CardVariant",
-          "declaration": {
-            "name": "CardVariant",
-            "module": "./card.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/divider/divider.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
-          "name": "LmDivider",
-          "cssProperties": [
-            {
-              "description": "Line color.",
-              "name": "--lm-divider-color"
-            },
-            {
-              "description": "Line thickness.",
-              "name": "--lm-divider-thickness"
-            },
-            {
-              "description": "Minimum length of a vertical divider.",
-              "name": "--lm-divider-length"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The separator line.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "vertical",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "attribute": "vertical",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "decorative",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "attribute": "decorative",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "vertical",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "fieldName": "vertical"
-            },
-            {
-              "name": "decorative",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "fieldName": "decorative"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-divider",
-          "customElement": true,
-          "summary": "Horizontal or vertical separator with an optional decorative mode."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "packages/components/src/divider/divider.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/divider/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "./divider.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/format-date/index.ts",
       "declarations": [],
       "exports": [
@@ -1015,6 +708,313 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/card/card.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A surface that groups related content.\n\nUse the default slot for the body and the optional `media`, `header` and\n`footer` slots for the other regions. Cards do not add heading semantics:\nchoose the right heading level inside the slotted content.",
+          "name": "LmCard",
+          "cssProperties": [
+            {
+              "description": "Surface background.",
+              "name": "--lm-card-bg"
+            },
+            {
+              "description": "Surface border color.",
+              "name": "--lm-card-border"
+            },
+            {
+              "description": "Inner padding.",
+              "name": "--lm-card-padding"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-card-radius"
+            },
+            {
+              "description": "Surface shadow.",
+              "name": "--lm-card-shadow"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The card surface.",
+              "name": "base"
+            },
+            {
+              "description": "The media region.",
+              "name": "media"
+            },
+            {
+              "description": "The header region.",
+              "name": "header"
+            },
+            {
+              "description": "The body region.",
+              "name": "body"
+            },
+            {
+              "description": "The footer region.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The card body.",
+              "name": ""
+            },
+            {
+              "description": "Edge-to-edge media above the body.",
+              "name": "media"
+            },
+            {
+              "description": "Title or summary above the body.",
+              "name": "header"
+            },
+            {
+              "description": "Actions or metadata below the body.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "CardVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'default'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hasMedia",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasMedia"
+            },
+            {
+              "kind": "field",
+              "name": "hasHeader",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasHeader"
+            },
+            {
+              "kind": "field",
+              "name": "hasFooter",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasFooter"
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "CardVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'default'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "hasMedia",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasMedia"
+            },
+            {
+              "name": "hasHeader",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasHeader"
+            },
+            {
+              "name": "hasFooter",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasFooter"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-card",
+          "customElement": true,
+          "summary": "Content surface with optional media, header and footer regions."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCard",
+          "declaration": {
+            "name": "LmCard",
+            "module": "packages/components/src/card/card.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/card/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCard",
+          "declaration": {
+            "name": "LmCard",
+            "module": "./card.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CardVariant",
+          "declaration": {
+            "name": "CardVariant",
+            "module": "./card.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/divider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
+          "name": "LmDivider",
+          "cssProperties": [
+            {
+              "description": "Line color.",
+              "name": "--lm-divider-color"
+            },
+            {
+              "description": "Line thickness.",
+              "name": "--lm-divider-thickness"
+            },
+            {
+              "description": "Minimum length of a vertical divider.",
+              "name": "--lm-divider-length"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The separator line.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "vertical",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "attribute": "vertical",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "attribute": "decorative",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "vertical",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "fieldName": "vertical"
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "fieldName": "decorative"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-divider",
+          "customElement": true,
+          "summary": "Horizontal or vertical separator with an optional decorative mode."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "packages/components/src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "./divider.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/relative-time/index.ts",
       "declarations": [],
       "exports": [
@@ -1206,786 +1206,6 @@
           "declaration": {
             "name": "LmRelativeTime",
             "module": "packages/components/src/relative-time/relative-time.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/switch/switch.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A switch for boolean settings, with a label, help text and native form support.",
-          "name": "LmSwitch",
-          "cssProperties": [
-            {
-              "description": "Track width.",
-              "name": "--lm-switch-width"
-            },
-            {
-              "description": "Track height.",
-              "name": "--lm-switch-height"
-            },
-            {
-              "description": "Unchecked track color.",
-              "name": "--lm-switch-off"
-            },
-            {
-              "description": "Checked track color.",
-              "name": "--lm-switch-on"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The control and help text wrapper.",
-              "name": "field"
-            },
-            {
-              "description": "The switch and label row.",
-              "name": "control"
-            },
-            {
-              "description": "The native checkbox with switch semantics.",
-              "name": "input"
-            },
-            {
-              "description": "The visible label.",
-              "name": "label"
-            },
-            {
-              "description": "The required indicator.",
-              "name": "required"
-            },
-            {
-              "description": "The help or error message.",
-              "name": "help-text"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Label content. Takes precedence over the `label` property.",
-              "name": "label"
-            },
-            {
-              "description": "Help content. Takes precedence over the `help-text` property.",
-              "name": "help-text"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "SwitchSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "checked",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Checked state.",
-              "default": "false",
-              "attribute": "checked",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "ariaLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when no visible label is rendered.",
-              "default": "''",
-              "attribute": "aria-label"
-            },
-            {
-              "kind": "field",
-              "name": "defaultChecked",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "initialised",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "lastValidationMessage",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "description": "The associated form, when available.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "type": {
-                "text": "string"
-              },
-              "description": "Current validity message.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "input",
-              "type": {
-                "text": "HTMLInputElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "blur",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "click",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "inlineLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "description": "Renders the label beside the control instead of above it.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "isFieldInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "description": "Control-specific invalid state, combined with `invalid` and `touched`.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncFormValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Pushes the current value into the form.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handleChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "validate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Applies the form validity rules. Override for custom validity mapping.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "renderControl",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "unknown"
-                }
-              },
-              "description": "Subclasses render their native control here.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value.",
-              "default": "'on'",
-              "attribute": "value",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "formAssociated",
-              "type": {
-                "text": "boolean"
-              },
-              "static": true,
-              "default": "true",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form participation.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "required",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the control as required.",
-              "default": "false",
-              "attribute": "required",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "attribute": "label",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "helpText",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text shown below the control.",
-              "default": "''",
-              "attribute": "help-text",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "errorMessage",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the control is invalid.",
-              "default": "''",
-              "attribute": "error-message",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "invalid",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state.",
-              "default": "false",
-              "attribute": "invalid",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "formControl",
-              "type": {
-                "text": "FormControlController"
-              },
-              "privacy": "protected",
-              "readonly": true,
-              "default": "new FormControlController(this, options)",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "field",
-              "type": {
-                "text": "FormFieldController"
-              },
-              "privacy": "protected",
-              "readonly": true,
-              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "customValidityMessage",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "suppressInvalidEvent",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handleInvalid",
-              "privacy": "private",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Effective disabled state, including a disabled fieldset/form.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "markTouched",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Marks the field as touched so validation errors become visible.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formDisabledCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "disabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the checked state changes. `detail` contains `checked` and `value`.",
-              "name": "lm-change"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "size",
-              "type": {
-                "text": "SwitchSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "checked",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Checked state.",
-              "default": "false",
-              "fieldName": "checked"
-            },
-            {
-              "name": "aria-label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when no visible label is rendered.",
-              "default": "''",
-              "fieldName": "ariaLabel"
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name.",
-              "default": "''",
-              "fieldName": "name",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value.",
-              "default": "''",
-              "fieldName": "value",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form participation.",
-              "default": "false",
-              "fieldName": "disabled",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the control as required.",
-              "default": "false",
-              "fieldName": "required",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "fieldName": "label",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "help-text",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text shown below the control.",
-              "default": "''",
-              "fieldName": "helpText",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "error-message",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the control is invalid.",
-              "default": "''",
-              "fieldName": "errorMessage",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "invalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state.",
-              "default": "false",
-              "fieldName": "invalid",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            }
-          ],
-          "superclass": {
-            "name": "LumbreFormControl",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-switch",
-          "customElement": true,
-          "summary": "Form-associated switch built on a native checkbox with `role=\"switch\"`."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSwitch",
-          "declaration": {
-            "name": "LmSwitch",
-            "module": "packages/components/src/switch/switch.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/switch/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSwitch",
-          "declaration": {
-            "name": "LmSwitch",
-            "module": "./switch.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "SwitchSize",
-          "declaration": {
-            "name": "SwitchSize",
-            "module": "./switch.js"
           }
         }
       ]
@@ -2842,6 +2062,786 @@
           "declaration": {
             "name": "RadioSize",
             "module": "../radio/radio.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/switch/switch.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A switch for boolean settings, with a label, help text and native form support.",
+          "name": "LmSwitch",
+          "cssProperties": [
+            {
+              "description": "Track width.",
+              "name": "--lm-switch-width"
+            },
+            {
+              "description": "Track height.",
+              "name": "--lm-switch-height"
+            },
+            {
+              "description": "Unchecked track color.",
+              "name": "--lm-switch-off"
+            },
+            {
+              "description": "Checked track color.",
+              "name": "--lm-switch-on"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The control and help text wrapper.",
+              "name": "field"
+            },
+            {
+              "description": "The switch and label row.",
+              "name": "control"
+            },
+            {
+              "description": "The native checkbox with switch semantics.",
+              "name": "input"
+            },
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The required indicator.",
+              "name": "required"
+            },
+            {
+              "description": "The help or error message.",
+              "name": "help-text"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Label content. Takes precedence over the `label` property.",
+              "name": "label"
+            },
+            {
+              "description": "Help content. Takes precedence over the `help-text` property.",
+              "name": "help-text"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "SwitchSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Checked state.",
+              "default": "false",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "defaultChecked",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "initialised",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "lastValidationMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated form, when available.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current validity message.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inlineLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Renders the label beside the control instead of above it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isFieldInvalid",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Control-specific invalid state, combined with `invalid` and `touched`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Pushes the current value into the form.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Applies the form validity rules. Override for custom validity mapping.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "Subclasses render their native control here.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "'on'",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "helpText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "attribute": "help-text",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "attribute": "error-message",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "invalid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "attribute": "invalid",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formControl",
+              "type": {
+                "text": "FormControlController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormControlController(this, options)",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "field",
+              "type": {
+                "text": "FormFieldController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "suppressInvalidEvent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Effective disabled state, including a disabled fieldset/form.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markTouched",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Marks the field as touched so validation errors become visible.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the checked state changes. `detail` contains `checked` and `value`.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "SwitchSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Checked state.",
+              "default": "false",
+              "fieldName": "checked"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "fieldName": "ariaLabel"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "''",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "help-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "fieldName": "helpText",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "error-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "fieldName": "errorMessage",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "fieldName": "invalid",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "LumbreFormControl",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-switch",
+          "customElement": true,
+          "summary": "Form-associated switch built on a native checkbox with `role=\"switch\"`."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSwitch",
+          "declaration": {
+            "name": "LmSwitch",
+            "module": "packages/components/src/switch/switch.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/switch/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSwitch",
+          "declaration": {
+            "name": "LmSwitch",
+            "module": "./switch.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SwitchSize",
+          "declaration": {
+            "name": "SwitchSize",
+            "module": "./switch.js"
           }
         }
       ]
@@ -7208,141 +7208,317 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/window/window.ts",
+      "path": "packages/components/src/tabs/tab.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A non-modal floating window with an optional header, close action, drag and\neight-direction resize.\n\nThe window is positioned in the layout viewport and clamped inside it. Use\n`no-header` for headerless windows; they keep a thin drag region at the top.",
-          "name": "LmWindow",
+          "description": "A tab trigger inside `lm-tabs`.\n\nThe host is the focusable tab element. `lm-tabs` owns the roving tabindex,\nselection and `aria-controls` wiring; this element only renders the label and\nreflects its state.",
+          "name": "LmTab",
           "cssProperties": [
             {
-              "description": "Surface background.",
-              "name": "--lm-window-bg"
+              "description": "Space between the content and the close affordance.",
+              "name": "--lm-tab-gap"
             },
             {
-              "description": "Text color.",
-              "name": "--lm-window-fg"
+              "description": "Tab padding.",
+              "name": "--lm-tab-padding"
             },
             {
-              "description": "Border color.",
-              "name": "--lm-window-border"
+              "description": "Tab text color.",
+              "name": "--lm-tab-color"
             },
             {
-              "description": "Corner radius.",
-              "name": "--lm-window-radius"
+              "description": "Selected tab color.",
+              "name": "--lm-tab-selected-color"
             },
             {
-              "description": "Shadow.",
-              "name": "--lm-window-shadow"
-            },
-            {
-              "description": "Header height.",
-              "name": "--lm-window-header-height"
-            },
-            {
-              "description": "Header background.",
-              "name": "--lm-window-header-bg"
-            },
-            {
-              "description": "Stacking order.",
-              "name": "--lm-window-z"
-            },
-            {
-              "description": "CSS minimum width.",
-              "name": "--lm-window-min-inline"
-            },
-            {
-              "description": "CSS minimum height.",
-              "name": "--lm-window-min-block"
+              "description": "Selected indicator color.",
+              "name": "--lm-tab-indicator"
             }
           ],
           "cssParts": [
             {
-              "description": "The window surface.",
-              "name": "window"
+              "description": "The tab surface.",
+              "name": "base"
             },
             {
-              "description": "The draggable header.",
-              "name": "header"
+              "description": "The reorder handle shown by `lm-tabs[reorderable]`.",
+              "name": "drag-handle"
             },
             {
-              "description": "The default title.",
-              "name": "title"
-            },
-            {
-              "description": "Header actions wrapper.",
-              "name": "actions"
-            },
-            {
-              "description": "The close button.",
+              "description": "The close affordance when `closable`.",
               "name": "close"
-            },
-            {
-              "description": "The body content wrapper.",
-              "name": "body"
-            },
-            {
-              "description": "The top drag region used without a header.",
-              "name": "drag-region"
-            },
-            {
-              "description": "Header window controls.",
-              "name": "control"
-            },
-            {
-              "description": "Minimize control.",
-              "name": "minimize"
-            },
-            {
-              "description": "Maximize control.",
-              "name": "maximize"
-            },
-            {
-              "description": "Restore control.",
-              "name": "restore"
-            },
-            {
-              "description": "North resize handle (and other directions).",
-              "name": "resize-n"
             }
           ],
           "slots": [
             {
-              "description": "Window body.",
+              "description": "Arbitrary tab content: text, media, badges or other inline elements.",
               "name": ""
-            },
-            {
-              "description": "Replaces the default title in the header.",
-              "name": "header"
-            },
-            {
-              "description": "Extra header actions before the close button.",
-              "name": "actions"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the window is visible.",
-              "default": "false",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "heading",
+              "name": "name",
               "privacy": "public",
               "type": {
                 "text": "string"
               },
-              "description": "Header title.",
+              "description": "Identifier matched with an `lm-panel` name.",
               "default": "''",
-              "attribute": "heading"
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tab is selected.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selection and focus navigation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a close affordance and enables Delete/Backspace.",
+              "default": "false",
+              "attribute": "closable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dragHandle",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
+              "default": "false",
+              "attribute": "dragHandle"
+            },
+            {
+              "kind": "field",
+              "name": "controls",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlled panel, managed by `lm-tabs`.",
+              "default": "''",
+              "attribute": "controls"
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCloseClick",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when a closable tab is closed. `detail.name` is the tab name.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier matched with an `lm-panel` name.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tab is selected.",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selection and focus navigation.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a close affordance and enables Delete/Backspace.",
+              "default": "false",
+              "fieldName": "closable"
+            },
+            {
+              "name": "dragHandle",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
+              "default": "false",
+              "fieldName": "dragHandle"
+            },
+            {
+              "name": "controls",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlled panel, managed by `lm-tabs`.",
+              "default": "''",
+              "fieldName": "controls"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tab",
+          "customElement": true,
+          "summary": "Tab trigger with label and selected/disabled states."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTab",
+          "declaration": {
+            "name": "LmTab",
+            "module": "packages/components/src/tabs/tab.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tabs/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTabs",
+          "declaration": {
+            "name": "LmTabs",
+            "module": "./tabs.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TabsChangeDetail",
+          "declaration": {
+            "name": "TabsChangeDetail",
+            "module": "./tabs.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmTab",
+          "declaration": {
+            "name": "LmTab",
+            "module": "./tab.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmPanel",
+          "declaration": {
+            "name": "LmPanel",
+            "module": "../panel/panel.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PanelMode",
+          "declaration": {
+            "name": "PanelMode",
+            "module": "../panel/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tabs/tabs.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A horizontal tab set with roving tabindex and associated panels.\n\nTabs are the default children. Panels use `slot=\"panel\"` and match tabs by\n`name`. Arrow Left/Right, Home and End move focus and select automatically;\nthe tab list scrolls horizontally when it overflows. With `reorderable`,\npointer drag and Alt+Left/Right reorder tabs and their panels.",
+          "name": "LmTabs",
+          "cssProperties": [
+            {
+              "description": "Space between tabs.",
+              "name": "--lm-tabs-gap"
+            },
+            {
+              "description": "Bottom border color.",
+              "name": "--lm-tabs-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The tab list and horizontal scroller.",
+              "name": "tablist"
+            },
+            {
+              "description": "The panel wrapper.",
+              "name": "panels"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-tab` elements.",
+              "name": ""
+            },
+            {
+              "description": "`lm-panel` elements.",
+              "name": "panel"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the selected tab.",
+              "default": "''",
+              "attribute": "selected",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -7351,290 +7527,50 @@
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name when the title is not enough.",
+              "description": "Accessible name for the tab list.",
               "default": "''",
-              "attribute": "aria-label"
+              "attribute": "label"
             },
             {
               "kind": "field",
-              "name": "closable",
+              "name": "reorderable",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows the close button.",
-              "default": "true",
-              "attribute": "closable"
-            },
-            {
-              "kind": "field",
-              "name": "noHeader",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the header and leaves a thin drag region.",
+              "description": "Enables pointer and Alt+Arrow reordering.",
               "default": "false",
-              "attribute": "no-header",
+              "attribute": "reorderable",
               "reflects": true
             },
             {
               "kind": "field",
-              "name": "movable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables pointer and Alt+Arrow movement.",
-              "default": "true",
-              "attribute": "movable"
-            },
-            {
-              "kind": "field",
-              "name": "resizable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables the resize handles.",
-              "default": "true",
-              "attribute": "resizable"
-            },
-            {
-              "kind": "field",
-              "name": "maximized",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the window is maximized. On mobile it is effectively always maximized.",
-              "default": "false",
-              "attribute": "maximized",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "minimized",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the window is collapsed to its header.",
-              "default": "false",
-              "attribute": "minimized",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "maximizable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the maximize/restore control.",
-              "default": "true",
-              "attribute": "maximizable"
-            },
-            {
-              "kind": "field",
-              "name": "minimizable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the minimize control.",
-              "default": "true",
-              "attribute": "minimizable"
-            },
-            {
-              "kind": "field",
-              "name": "x",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Horizontal position in pixels. Unset centers the window.",
-              "attribute": "x"
-            },
-            {
-              "kind": "field",
-              "name": "y",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Vertical position in pixels. Unset centers the window.",
-              "attribute": "y"
-            },
-            {
-              "kind": "field",
-              "name": "width",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Width in pixels.",
-              "attribute": "width"
-            },
-            {
-              "kind": "field",
-              "name": "height",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Height in pixels.",
-              "attribute": "height"
-            },
-            {
-              "kind": "field",
-              "name": "minWidth",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Minimum width in pixels.",
-              "default": "240",
-              "attribute": "min-width"
-            },
-            {
-              "kind": "field",
-              "name": "minHeight",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Minimum height in pixels.",
-              "default": "160",
-              "attribute": "min-height"
-            },
-            {
-              "kind": "field",
-              "name": "viewport",
+              "name": "reorder",
               "privacy": "private",
               "readonly": true,
-              "default": "new ViewportController(this)"
+              "default": "new ReorderController<LmTab>(this, { items: () => this.tabs, enabled: () => this.reorderable, canDrag: (tab) => !tab.disabled, handle: (tab) => tab.shadowRoot?.querySelector('[part~=\"drag-handle\"]') ?? null, companions: (tab) => { const panel = this.panels.find((candidate) => candidate.name === tab.name); return panel ? [panel] : []; }, targetAtPoint: (x, y) => this.tabAtPoint(x, y), rectOf: (tab) => this.layoutRect(tab), animateDragged: true, onReorder: ({ item, from, to }) => this.emit('lm-reorder', { name: item.name, from, to }), })"
             },
             {
               "kind": "field",
-              "name": "drag",
+              "name": "tabs",
               "type": {
-                "text": "WindowDragState | null"
+                "text": "LmTab[]"
               },
-              "privacy": "private",
-              "default": "null"
+              "description": "Direct tab children, in DOM order.",
+              "readonly": true
             },
             {
               "kind": "field",
-              "name": "lastInteraction",
+              "name": "panels",
               "type": {
-                "text": "'move' | 'resize' | null"
+                "text": "LmPanel[]"
               },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "stackInline",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "stackBlock",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "stackWidth",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "method",
-              "name": "center",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Centers the window in the layout viewport."
-            },
-            {
-              "kind": "method",
-              "name": "close",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Closes the window and emits `lm-close`."
-            },
-            {
-              "kind": "field",
-              "name": "maximizedEffective",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the effective layout is maximized (explicit or mobile).",
+              "description": "Direct panel children, in DOM order.",
               "readonly": true
             },
             {
               "kind": "method",
-              "name": "maximize",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Maximizes the window and emits `lm-maximize`."
-            },
-            {
-              "kind": "method",
-              "name": "minimize",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Collapses the window to its header and emits `lm-minimize`."
-            },
-            {
-              "kind": "method",
-              "name": "restore",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Restores a minimized or maximized window and emits `lm-restore`."
-            },
-            {
-              "kind": "method",
-              "name": "viewportSize",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "{ width: number; height: number }"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "clampPosition",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "beginInteraction",
-              "privacy": "private",
+              "name": "select",
               "return": {
                 "type": {
                   "text": "void"
@@ -7642,292 +7578,156 @@
               },
               "parameters": [
                 {
-                  "name": "event",
+                  "name": "name",
                   "type": {
-                    "text": "PointerEvent"
+                    "text": "string"
                   }
                 },
                 {
-                  "name": "mode",
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects a tab by name and emits `lm-change` when it changes."
+            },
+            {
+              "kind": "method",
+              "name": "sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "layoutRect",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "DOMRect"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "tab",
                   "type": {
-                    "text": "'move' | WindowResizeDirection"
+                    "text": "LmTab"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "tabAtPoint",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTab | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "x",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "y",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "tabFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTab | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
                   }
                 }
               ]
             },
             {
               "kind": "field",
-              "name": "handlePointerMove",
+              "name": "handleClick",
               "privacy": "private",
               "readonly": true
             },
             {
               "kind": "field",
-              "name": "handlePointerUp",
+              "name": "handleKeydown",
               "privacy": "private",
               "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleHeaderPointerDown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleHeaderKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleResizePointerDown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClose",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "surfaceStyle",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "renderControls",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "renderResizeHandles",
-              "privacy": "private"
             }
           ],
           "events": [
             {
-              "description": "Emitted when the close button is used.",
-              "name": "lm-close"
+              "description": "Emitted when the selected tab changes. `detail` has `name` and `previous`.",
+              "name": "lm-change"
             },
             {
-              "description": "Emitted after dragging. `detail` has `x` and `y`.",
-              "name": "lm-move"
-            },
-            {
-              "description": "Emitted after resizing. `detail` has `x`, `y`, `width` and `height`.",
-              "name": "lm-resize"
-            },
-            {
-              "description": "Emitted when the window is maximized.",
-              "name": "lm-maximize"
-            },
-            {
-              "description": "Emitted when the window is minimized.",
-              "name": "lm-minimize"
-            },
-            {
-              "description": "Emitted when a maximized or minimized window is restored.",
-              "name": "lm-restore"
+              "description": "Emitted after a reorder. `detail` has `name`, `from` and `to`.",
+              "name": "lm-reorder"
             }
           ],
           "attributes": [
             {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the window is visible.",
-              "default": "false",
-              "fieldName": "open"
-            },
-            {
-              "name": "heading",
+              "name": "selected",
               "type": {
                 "text": "string"
               },
-              "description": "Header title.",
+              "description": "Name of the selected tab.",
               "default": "''",
-              "fieldName": "heading"
+              "fieldName": "selected"
             },
             {
-              "name": "aria-label",
+              "name": "label",
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name when the title is not enough.",
+              "description": "Accessible name for the tab list.",
               "default": "''",
               "fieldName": "label"
             },
             {
-              "name": "closable",
+              "name": "reorderable",
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows the close button.",
-              "default": "true",
-              "fieldName": "closable"
-            },
-            {
-              "name": "no-header",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the header and leaves a thin drag region.",
+              "description": "Enables pointer and Alt+Arrow reordering.",
               "default": "false",
-              "fieldName": "noHeader"
-            },
-            {
-              "name": "movable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables pointer and Alt+Arrow movement.",
-              "default": "true",
-              "fieldName": "movable"
-            },
-            {
-              "name": "resizable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables the resize handles.",
-              "default": "true",
-              "fieldName": "resizable"
-            },
-            {
-              "name": "maximized",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the window is maximized. On mobile it is effectively always maximized.",
-              "default": "false",
-              "fieldName": "maximized"
-            },
-            {
-              "name": "minimized",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the window is collapsed to its header.",
-              "default": "false",
-              "fieldName": "minimized"
-            },
-            {
-              "name": "maximizable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the maximize/restore control.",
-              "default": "true",
-              "fieldName": "maximizable"
-            },
-            {
-              "name": "minimizable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the minimize control.",
-              "default": "true",
-              "fieldName": "minimizable"
-            },
-            {
-              "name": "x",
-              "type": {
-                "text": "number"
-              },
-              "description": "Horizontal position in pixels. Unset centers the window.",
-              "fieldName": "x"
-            },
-            {
-              "name": "y",
-              "type": {
-                "text": "number"
-              },
-              "description": "Vertical position in pixels. Unset centers the window.",
-              "fieldName": "y"
-            },
-            {
-              "name": "width",
-              "type": {
-                "text": "number"
-              },
-              "description": "Width in pixels.",
-              "fieldName": "width"
-            },
-            {
-              "name": "height",
-              "type": {
-                "text": "number"
-              },
-              "description": "Height in pixels.",
-              "fieldName": "height"
-            },
-            {
-              "name": "min-width",
-              "type": {
-                "text": "number"
-              },
-              "description": "Minimum width in pixels.",
-              "default": "240",
-              "fieldName": "minWidth"
-            },
-            {
-              "name": "min-height",
-              "type": {
-                "text": "number"
-              },
-              "description": "Minimum height in pixels.",
-              "default": "160",
-              "fieldName": "minHeight"
+              "fieldName": "reorderable"
             }
           ],
           "superclass": {
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-window",
+          "tagName": "lm-tabs",
           "customElement": true,
-          "summary": "Floating, draggable and resizable window."
+          "summary": "Accessible tabs with roving tabindex, keyboard navigation and panels."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmWindow",
+          "name": "LmTabs",
           "declaration": {
-            "name": "LmWindow",
-            "module": "packages/components/src/window/window.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/window/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmWindow",
-          "declaration": {
-            "name": "LmWindow",
-            "module": "./window.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "WindowResizeDirection",
-          "declaration": {
-            "name": "WindowResizeDirection",
-            "module": "./window.js"
+            "name": "LmTabs",
+            "module": "packages/components/src/tabs/tabs.ts"
           }
         }
       ]
@@ -8868,317 +8668,141 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/tabs/tab.ts",
+      "path": "packages/components/src/window/window.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A tab trigger inside `lm-tabs`.\n\nThe host is the focusable tab element. `lm-tabs` owns the roving tabindex,\nselection and `aria-controls` wiring; this element only renders the label and\nreflects its state.",
-          "name": "LmTab",
+          "description": "A non-modal floating window with an optional header, close action, drag and\neight-direction resize.\n\nThe window is positioned in the layout viewport and clamped inside it. Use\n`no-header` for headerless windows; they keep a thin drag region at the top.",
+          "name": "LmWindow",
           "cssProperties": [
             {
-              "description": "Space between the content and the close affordance.",
-              "name": "--lm-tab-gap"
+              "description": "Surface background.",
+              "name": "--lm-window-bg"
             },
             {
-              "description": "Tab padding.",
-              "name": "--lm-tab-padding"
+              "description": "Text color.",
+              "name": "--lm-window-fg"
             },
             {
-              "description": "Tab text color.",
-              "name": "--lm-tab-color"
+              "description": "Border color.",
+              "name": "--lm-window-border"
             },
             {
-              "description": "Selected tab color.",
-              "name": "--lm-tab-selected-color"
+              "description": "Corner radius.",
+              "name": "--lm-window-radius"
             },
             {
-              "description": "Selected indicator color.",
-              "name": "--lm-tab-indicator"
+              "description": "Shadow.",
+              "name": "--lm-window-shadow"
+            },
+            {
+              "description": "Header height.",
+              "name": "--lm-window-header-height"
+            },
+            {
+              "description": "Header background.",
+              "name": "--lm-window-header-bg"
+            },
+            {
+              "description": "Stacking order.",
+              "name": "--lm-window-z"
+            },
+            {
+              "description": "CSS minimum width.",
+              "name": "--lm-window-min-inline"
+            },
+            {
+              "description": "CSS minimum height.",
+              "name": "--lm-window-min-block"
             }
           ],
           "cssParts": [
             {
-              "description": "The tab surface.",
-              "name": "base"
+              "description": "The window surface.",
+              "name": "window"
             },
             {
-              "description": "The reorder handle shown by `lm-tabs[reorderable]`.",
-              "name": "drag-handle"
+              "description": "The draggable header.",
+              "name": "header"
             },
             {
-              "description": "The close affordance when `closable`.",
+              "description": "The default title.",
+              "name": "title"
+            },
+            {
+              "description": "Header actions wrapper.",
+              "name": "actions"
+            },
+            {
+              "description": "The close button.",
               "name": "close"
+            },
+            {
+              "description": "The body content wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "The top drag region used without a header.",
+              "name": "drag-region"
+            },
+            {
+              "description": "Header window controls.",
+              "name": "control"
+            },
+            {
+              "description": "Minimize control.",
+              "name": "minimize"
+            },
+            {
+              "description": "Maximize control.",
+              "name": "maximize"
+            },
+            {
+              "description": "Restore control.",
+              "name": "restore"
+            },
+            {
+              "description": "North resize handle (and other directions).",
+              "name": "resize-n"
             }
           ],
           "slots": [
             {
-              "description": "Arbitrary tab content: text, media, badges or other inline elements.",
+              "description": "Window body.",
               "name": ""
+            },
+            {
+              "description": "Replaces the default title in the header.",
+              "name": "header"
+            },
+            {
+              "description": "Extra header actions before the close button.",
+              "name": "actions"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "name",
+              "name": "open",
               "privacy": "public",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "description": "Identifier matched with an `lm-panel` name.",
-              "default": "''",
-              "attribute": "name",
+              "description": "Whether the window is visible.",
+              "default": "false",
+              "attribute": "open",
               "reflects": true
             },
             {
               "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the tab is selected.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents selection and focus navigation.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "closable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a close affordance and enables Delete/Backspace.",
-              "default": "false",
-              "attribute": "closable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "dragHandle",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
-              "default": "false",
-              "attribute": "dragHandle"
-            },
-            {
-              "kind": "field",
-              "name": "controls",
+              "name": "heading",
               "privacy": "public",
               "type": {
                 "text": "string"
               },
-              "description": "ID of the controlled panel, managed by `lm-tabs`.",
+              "description": "Header title.",
               "default": "''",
-              "attribute": "controls"
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleCloseClick",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when a closable tab is closed. `detail.name` is the tab name.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched with an `lm-panel` name.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the tab is selected.",
-              "default": "false",
-              "fieldName": "selected"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents selection and focus navigation.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "closable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a close affordance and enables Delete/Backspace.",
-              "default": "false",
-              "fieldName": "closable"
-            },
-            {
-              "name": "dragHandle",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
-              "default": "false",
-              "fieldName": "dragHandle"
-            },
-            {
-              "name": "controls",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the controlled panel, managed by `lm-tabs`.",
-              "default": "''",
-              "fieldName": "controls"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tab",
-          "customElement": true,
-          "summary": "Tab trigger with label and selected/disabled states."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTab",
-          "declaration": {
-            "name": "LmTab",
-            "module": "packages/components/src/tabs/tab.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTabs",
-          "declaration": {
-            "name": "LmTabs",
-            "module": "./tabs.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TabsChangeDetail",
-          "declaration": {
-            "name": "TabsChangeDetail",
-            "module": "./tabs.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmTab",
-          "declaration": {
-            "name": "LmTab",
-            "module": "./tab.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmPanel",
-          "declaration": {
-            "name": "LmPanel",
-            "module": "../panel/panel.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PanelMode",
-          "declaration": {
-            "name": "PanelMode",
-            "module": "../panel/panel.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/tabs.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A horizontal tab set with roving tabindex and associated panels.\n\nTabs are the default children. Panels use `slot=\"panel\"` and match tabs by\n`name`. Arrow Left/Right, Home and End move focus and select automatically;\nthe tab list scrolls horizontally when it overflows. With `reorderable`,\npointer drag and Alt+Left/Right reorder tabs and their panels.",
-          "name": "LmTabs",
-          "cssProperties": [
-            {
-              "description": "Space between tabs.",
-              "name": "--lm-tabs-gap"
-            },
-            {
-              "description": "Bottom border color.",
-              "name": "--lm-tabs-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The tab list and horizontal scroller.",
-              "name": "tablist"
-            },
-            {
-              "description": "The panel wrapper.",
-              "name": "panels"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-tab` elements.",
-              "name": ""
-            },
-            {
-              "description": "`lm-panel` elements.",
-              "name": "panel"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the selected tab.",
-              "default": "''",
-              "attribute": "selected",
-              "reflects": true
+              "attribute": "heading"
             },
             {
               "kind": "field",
@@ -9187,72 +8811,279 @@
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name for the tab list.",
+              "description": "Accessible name when the title is not enough.",
               "default": "''",
-              "attribute": "label"
+              "attribute": "aria-label"
             },
             {
               "kind": "field",
-              "name": "reorderable",
+              "name": "closable",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
-              "description": "Enables pointer and Alt+Arrow reordering.",
+              "description": "Shows the close button.",
+              "default": "true",
+              "attribute": "closable"
+            },
+            {
+              "kind": "field",
+              "name": "noHeader",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the header and leaves a thin drag region.",
               "default": "false",
-              "attribute": "reorderable",
+              "attribute": "no-header",
               "reflects": true
             },
             {
               "kind": "field",
-              "name": "reorder",
+              "name": "movable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables pointer and Alt+Arrow movement.",
+              "default": "true",
+              "attribute": "movable"
+            },
+            {
+              "kind": "field",
+              "name": "resizable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables the resize handles.",
+              "default": "true",
+              "attribute": "resizable"
+            },
+            {
+              "kind": "field",
+              "name": "maximized",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the window is maximized. On mobile it is effectively always maximized.",
+              "default": "false",
+              "attribute": "maximized",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "minimized",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the window is collapsed to its header.",
+              "default": "false",
+              "attribute": "minimized",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maximizable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the maximize/restore control.",
+              "default": "true",
+              "attribute": "maximizable"
+            },
+            {
+              "kind": "field",
+              "name": "minimizable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the minimize control.",
+              "default": "true",
+              "attribute": "minimizable"
+            },
+            {
+              "kind": "field",
+              "name": "x",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Horizontal position in pixels. Unset centers the window.",
+              "attribute": "x"
+            },
+            {
+              "kind": "field",
+              "name": "y",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Vertical position in pixels. Unset centers the window.",
+              "attribute": "y"
+            },
+            {
+              "kind": "field",
+              "name": "width",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Width in pixels.",
+              "attribute": "width"
+            },
+            {
+              "kind": "field",
+              "name": "height",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Height in pixels.",
+              "attribute": "height"
+            },
+            {
+              "kind": "field",
+              "name": "minWidth",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum width in pixels.",
+              "default": "240",
+              "attribute": "min-width"
+            },
+            {
+              "kind": "field",
+              "name": "minHeight",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum height in pixels.",
+              "default": "160",
+              "attribute": "min-height"
+            },
+            {
+              "kind": "field",
+              "name": "viewport",
               "privacy": "private",
               "readonly": true,
-              "default": "new ReorderController<LmTab>(this, { items: () => this.tabs, enabled: () => this.reorderable, canDrag: (tab) => !tab.disabled, handle: (tab) => tab.shadowRoot?.querySelector('[part~=\"drag-handle\"]') ?? null, companions: (tab) => { const panel = this.panels.find((candidate) => candidate.name === tab.name); return panel ? [panel] : []; }, targetAtPoint: (x, y) => this.tabAtPoint(x, y), rectOf: (tab) => this.layoutRect(tab), animateDragged: true, onReorder: ({ item, from, to }) => this.emit('lm-reorder', { name: item.name, from, to }), })"
+              "default": "new ViewportController(this)"
             },
             {
               "kind": "field",
-              "name": "tabs",
+              "name": "drag",
               "type": {
-                "text": "LmTab[]"
+                "text": "WindowDragState | null"
               },
-              "description": "Direct tab children, in DOM order.",
-              "readonly": true
+              "privacy": "private",
+              "default": "null"
             },
             {
               "kind": "field",
-              "name": "panels",
+              "name": "lastInteraction",
               "type": {
-                "text": "LmPanel[]"
+                "text": "'move' | 'resize' | null"
               },
-              "description": "Direct panel children, in DOM order.",
-              "readonly": true
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "stackInline",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "stackBlock",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "stackWidth",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
             },
             {
               "kind": "method",
-              "name": "select",
+              "name": "center",
               "return": {
                 "type": {
                   "text": "void"
                 }
               },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects a tab by name and emits `lm-change` when it changes."
+              "description": "Centers the window in the layout viewport."
             },
             {
               "kind": "method",
-              "name": "sync",
+              "name": "close",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the window and emits `lm-close`."
+            },
+            {
+              "kind": "field",
+              "name": "maximizedEffective",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the effective layout is maximized (explicit or mobile).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "maximize",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Maximizes the window and emits `lm-maximize`."
+            },
+            {
+              "kind": "method",
+              "name": "minimize",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Collapses the window to its header and emits `lm-minimize`."
+            },
+            {
+              "kind": "method",
+              "name": "restore",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restores a minimized or maximized window and emits `lm-restore`."
+            },
+            {
+              "kind": "method",
+              "name": "viewportSize",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ width: number; height: number }"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "clampPosition",
               "privacy": "private",
               "return": {
                 "type": {
@@ -9262,132 +9093,301 @@
             },
             {
               "kind": "method",
-              "name": "layoutRect",
+              "name": "beginInteraction",
               "privacy": "private",
               "return": {
                 "type": {
-                  "text": "DOMRect"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "tab",
-                  "type": {
-                    "text": "LmTab"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "tabAtPoint",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmTab | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "x",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "y",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "tabFromEvent",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmTab | undefined"
+                  "text": "void"
                 }
               },
               "parameters": [
                 {
                   "name": "event",
                   "type": {
-                    "text": "Event"
+                    "text": "PointerEvent"
+                  }
+                },
+                {
+                  "name": "mode",
+                  "type": {
+                    "text": "'move' | WindowResizeDirection"
                   }
                 }
               ]
             },
             {
               "kind": "field",
-              "name": "handleClick",
+              "name": "handlePointerMove",
               "privacy": "private",
               "readonly": true
             },
             {
               "kind": "field",
-              "name": "handleKeydown",
+              "name": "handlePointerUp",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleHeaderPointerDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleHeaderKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleResizePointerDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClose",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "surfaceStyle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderControls",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderResizeHandles",
+              "privacy": "private"
             }
           ],
           "events": [
             {
-              "description": "Emitted when the selected tab changes. `detail` has `name` and `previous`.",
-              "name": "lm-change"
+              "description": "Emitted when the close button is used.",
+              "name": "lm-close"
             },
             {
-              "description": "Emitted after a reorder. `detail` has `name`, `from` and `to`.",
-              "name": "lm-reorder"
+              "description": "Emitted after dragging. `detail` has `x` and `y`.",
+              "name": "lm-move"
+            },
+            {
+              "description": "Emitted after resizing. `detail` has `x`, `y`, `width` and `height`.",
+              "name": "lm-resize"
+            },
+            {
+              "description": "Emitted when the window is maximized.",
+              "name": "lm-maximize"
+            },
+            {
+              "description": "Emitted when the window is minimized.",
+              "name": "lm-minimize"
+            },
+            {
+              "description": "Emitted when a maximized or minimized window is restored.",
+              "name": "lm-restore"
             }
           ],
           "attributes": [
             {
-              "name": "selected",
+              "name": "open",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "description": "Name of the selected tab.",
-              "default": "''",
-              "fieldName": "selected"
+              "description": "Whether the window is visible.",
+              "default": "false",
+              "fieldName": "open"
             },
             {
-              "name": "label",
+              "name": "heading",
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name for the tab list.",
+              "description": "Header title.",
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when the title is not enough.",
               "default": "''",
               "fieldName": "label"
             },
             {
-              "name": "reorderable",
+              "name": "closable",
               "type": {
                 "text": "boolean"
               },
-              "description": "Enables pointer and Alt+Arrow reordering.",
+              "description": "Shows the close button.",
+              "default": "true",
+              "fieldName": "closable"
+            },
+            {
+              "name": "no-header",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the header and leaves a thin drag region.",
               "default": "false",
-              "fieldName": "reorderable"
+              "fieldName": "noHeader"
+            },
+            {
+              "name": "movable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables pointer and Alt+Arrow movement.",
+              "default": "true",
+              "fieldName": "movable"
+            },
+            {
+              "name": "resizable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables the resize handles.",
+              "default": "true",
+              "fieldName": "resizable"
+            },
+            {
+              "name": "maximized",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the window is maximized. On mobile it is effectively always maximized.",
+              "default": "false",
+              "fieldName": "maximized"
+            },
+            {
+              "name": "minimized",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the window is collapsed to its header.",
+              "default": "false",
+              "fieldName": "minimized"
+            },
+            {
+              "name": "maximizable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the maximize/restore control.",
+              "default": "true",
+              "fieldName": "maximizable"
+            },
+            {
+              "name": "minimizable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the minimize control.",
+              "default": "true",
+              "fieldName": "minimizable"
+            },
+            {
+              "name": "x",
+              "type": {
+                "text": "number"
+              },
+              "description": "Horizontal position in pixels. Unset centers the window.",
+              "fieldName": "x"
+            },
+            {
+              "name": "y",
+              "type": {
+                "text": "number"
+              },
+              "description": "Vertical position in pixels. Unset centers the window.",
+              "fieldName": "y"
+            },
+            {
+              "name": "width",
+              "type": {
+                "text": "number"
+              },
+              "description": "Width in pixels.",
+              "fieldName": "width"
+            },
+            {
+              "name": "height",
+              "type": {
+                "text": "number"
+              },
+              "description": "Height in pixels.",
+              "fieldName": "height"
+            },
+            {
+              "name": "min-width",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum width in pixels.",
+              "default": "240",
+              "fieldName": "minWidth"
+            },
+            {
+              "name": "min-height",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum height in pixels.",
+              "default": "160",
+              "fieldName": "minHeight"
             }
           ],
           "superclass": {
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-tabs",
+          "tagName": "lm-window",
           "customElement": true,
-          "summary": "Accessible tabs with roving tabindex, keyboard navigation and panels."
+          "summary": "Floating, draggable and resizable window."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmTabs",
+          "name": "LmWindow",
           "declaration": {
-            "name": "LmTabs",
-            "module": "packages/components/src/tabs/tabs.ts"
+            "name": "LmWindow",
+            "module": "packages/components/src/window/window.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/window/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmWindow",
+          "declaration": {
+            "name": "LmWindow",
+            "module": "./window.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WindowResizeDirection",
+          "declaration": {
+            "name": "WindowResizeDirection",
+            "module": "./window.js"
           }
         }
       ]
@@ -14047,6 +14047,24 @@
                 }
               ],
               "description": "Focuses the tab trigger for a panel name."
+            },
+            {
+              "kind": "method",
+              "name": "layoutRect",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "DOMRect"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",

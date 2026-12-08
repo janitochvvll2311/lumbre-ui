@@ -1047,6 +1047,11 @@ function wireOpen(buttonId: string, targetId: string): void {
 const demoWindow = document.querySelector<LmWindow>('#demo-window');
 const demoConsole = document.querySelector<LmWindow>('#demo-console');
 
+const detachedPanels = new WeakMap<
+  LmWindow,
+  { panel: LmPanel; noHeader: boolean; panelMode: LmPanel['panelMode'] }
+>();
+
 function openDetachedWindow(panel: LmPanel, returnTo?: Element | null): void {
   const parent = panel.parentElement;
   const noHeader = panel.noHeader;
@@ -1061,6 +1066,7 @@ function openDetachedWindow(panel: LmPanel, returnTo?: Element | null): void {
   panel.selected = true;
   windowElement.append(panel);
   document.body.append(windowElement);
+  detachedPanels.set(windowElement, { panel, noHeader, panelMode });
   windowElement.addEventListener('lm-close', () => {
     panel.noHeader = noHeader;
     panel.panelMode = panelMode;
@@ -1070,6 +1076,45 @@ function openDetachedWindow(panel: LmPanel, returnTo?: Element | null): void {
     windowElement.remove();
   });
 }
+
+function zoneUnderWindow(
+  windowElement: LmWindow,
+): (Element & { select?(name: string): void }) | null {
+  const rect = windowElement.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + Math.min(24, rect.height / 2);
+  for (const zone of document.querySelectorAll('lm-panel-zone')) {
+    if (windowElement.contains(zone)) continue;
+    const zoneRect = zone.getBoundingClientRect();
+    if (x >= zoneRect.left && x <= zoneRect.right && y >= zoneRect.top && y <= zoneRect.bottom) {
+      return zone;
+    }
+  }
+  return null;
+}
+
+function dockWindowIntoZone(windowElement: LmWindow): void {
+  const panels = [...windowElement.querySelectorAll<LmPanel>('lm-panel')];
+  if (panels.length === 0) return;
+  const zone = zoneUnderWindow(windowElement);
+  if (!zone) return;
+
+  const info = detachedPanels.get(windowElement);
+  for (const panel of panels) {
+    if (info?.panel === panel) {
+      panel.noHeader = info.noHeader;
+      panel.panelMode = info.panelMode;
+    }
+    zone.append(panel);
+  }
+  zone.select?.(panels[0]!.name);
+  windowElement.remove();
+}
+
+document.addEventListener('lm-move', (event) => {
+  if (!(event.target instanceof HTMLElement) || event.target.localName !== 'lm-window') return;
+  dockWindowIntoZone(event.target as LmWindow);
+});
 
 document.addEventListener('lm-panel-detach', (event) => {
   const detail = (event as CustomEvent<{ name?: string; from?: string; panel?: LmPanel }>).detail;
