@@ -6592,6 +6592,12 @@ export const components: ComponentDoc[] = [
         "description": "Emitted when the close button is used."
       },
       {
+        "name": "lm-drag",
+        "type": "",
+        "default": "",
+        "description": "Emitted while dragging a window. `detail` has `x`, `y`, `clientX` and `clientY`."
+      },
+      {
         "name": "lm-maximize",
         "type": "",
         "default": "",

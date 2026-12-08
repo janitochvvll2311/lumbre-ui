@@ -41,7 +41,9 @@ describe('lm-window in the browser', () => {
     if (!header) throw new Error('Missing header');
     const rect = header.getBoundingClientRect();
     const onMove = vi.fn();
+    const onDrag = vi.fn();
     windowElement.addEventListener('lm-move', onMove);
+    windowElement.addEventListener('lm-drag', onDrag);
 
     header.dispatchEvent(
       new PointerEvent('pointerdown', {
@@ -66,6 +68,12 @@ describe('lm-window in the browser', () => {
     expect(windowElement.width).toBe(200);
     expect(windowElement.height).toBe(120);
     expect((onMove.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ x: 50, y: 50 });
+    expect((onDrag.mock.lastCall?.[0] as CustomEvent).detail).toMatchObject({
+      x: 50,
+      y: 50,
+      clientX: expect.any(Number),
+      clientY: expect.any(Number),
+    });
   });
 
   it('resizes from a corner handle', async () => {
