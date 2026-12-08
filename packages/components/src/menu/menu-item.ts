@@ -166,8 +166,10 @@ export class LmMenuItem extends LumbreElement {
     this.lastPointer = { x: event.clientX, y: event.clientY };
     this.safeTriangle.cancel();
 
-    const point = { x: event.clientX, y: event.clientY };
     const menu = this.closest('lm-menu') as LmMenu | null;
+    if (menu?.sheetNavigation) return;
+
+    const point = { x: event.clientX, y: event.clientY };
     const protectedItem = menu?.items.find(
       (other) =>
         other !== this &&
@@ -223,6 +225,11 @@ export class LmMenuItem extends LumbreElement {
     }
     if (this.submenuElement && !this.href) {
       event.preventDefault();
+      const menu = this.closest('lm-menu') as LmMenu | null;
+      if (menu?.sheetNavigation) {
+        menu.navigateTo(this);
+        return;
+      }
       this.openSubmenu();
       const submenu = this.submenuElement;
       void submenu.updateComplete.then(() => {

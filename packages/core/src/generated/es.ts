@@ -16,6 +16,7 @@
 'form.invalid': `Valor no válido`,
 'form.valueMissing': `Completa este campo.`,
 'input.invalid': `Valor no válido`,
+'menu.back': `Atrás`,
 'menu.label': `Menú`,
 'pagination.label': `Paginación`,
 'pagination.next': `Página siguiente`,

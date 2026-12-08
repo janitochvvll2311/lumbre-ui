@@ -623,7 +623,13 @@ app.innerHTML = `
           Arrange
           <lm-menu slot="submenu" placement="right-start" aria-label="Arrange actions">
             <lm-menu-item>Bring to front</lm-menu-item>
+            <lm-menu-item>Bring forward</lm-menu-item>
+            <lm-menu-item>Send backward</lm-menu-item>
             <lm-menu-item>Send to back</lm-menu-item>
+            <lm-menu-item>Align left</lm-menu-item>
+            <lm-menu-item>Align center</lm-menu-item>
+            <lm-menu-item>Align right</lm-menu-item>
+            <lm-menu-item>Distribute evenly</lm-menu-item>
           </lm-menu>
         </lm-menu-item>
         <lm-menu-item>Rename</lm-menu-item>

@@ -62,7 +62,70 @@ describe('lm-menu in the browser', () => {
     }
   });
 
+  it('navigates inside the mobile sheet and returns with the back action', async () => {
+    const { menu, trigger, items, submenu, submenuItems } = createMenu();
+    await menu.updateComplete;
+    trigger.click();
+    await menu.updateComplete;
+
+    items[1]!.shadowRoot?.querySelector<HTMLElement>('[part="link"]')?.click();
+    await menu.updateComplete;
+    await submenu.updateComplete;
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+
+    expect(menu.getAttribute('data-presentation')).toBe('sheet');
+    expect(menu.hasAttribute('data-navigation-active')).toBe(true);
+    expect(submenu.open).toBe(false);
+    expect(submenuItems[0]?.getBoundingClientRect().height).toBeGreaterThan(0);
+    expect(
+      items[1]!.shadowRoot?.querySelector<HTMLElement>('[part="link"]')?.getBoundingClientRect()
+        .height,
+    ).toBe(0);
+    await expectAxeClean();
+
+    const back = submenu.shadowRoot?.querySelector<HTMLButtonElement>('[part~="back"]');
+    if (!back) throw new Error('Missing back button');
+    back.click();
+    await menu.updateComplete;
+    await submenu.updateComplete;
+
+    expect(menu.hasAttribute('data-navigation-active')).toBe(false);
+    expect(submenuItems[0]?.getBoundingClientRect().height).toBe(0);
+    expect(
+      items[1]!.shadowRoot?.querySelector<HTMLElement>('[part="link"]')?.getBoundingClientRect()
+        .height,
+    ).toBeGreaterThan(0);
+  });
+
+  it('keeps the back row visible while scrolling a long nested view', async () => {
+    const { menu, trigger, items, submenu } = createMenu();
+    for (let index = 0; index < 6; index += 1) {
+      const extra = document.createElement('lm-menu-item');
+      extra.textContent = `Extra ${index + 1}`;
+      submenu.append(extra);
+    }
+    await menu.updateComplete;
+    trigger.click();
+    await menu.updateComplete;
+
+    items[1]!.shadowRoot?.querySelector<HTMLElement>('[part="link"]')?.click();
+    await menu.updateComplete;
+    await submenu.updateComplete;
+
+    const menuBox = menu.shadowRoot?.querySelector<HTMLElement>('[part~="menu"]');
+    const back = submenu.shadowRoot?.querySelector<HTMLElement>('[part~="back"]');
+    if (!menuBox || !back) throw new Error('Missing navigation elements');
+    expect(menuBox.scrollHeight).toBeGreaterThan(menuBox.clientHeight);
+    const top = back.getBoundingClientRect().top;
+
+    menuBox.scrollTop = menuBox.scrollHeight;
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+
+    expect(Math.abs(back.getBoundingClientRect().top - top)).toBeLessThanOrEqual(1);
+  });
+
   it('navigates with the keyboard and opens a nested submenu', async () => {
+    await page.viewport(900, 700);
     const { menu, trigger, items, submenu, submenuItems } = createMenu();
     await menu.updateComplete;
     trigger.click();
@@ -188,6 +251,7 @@ describe('lm-menu in the browser', () => {
   });
 
   it('opens the submenu on every hover cycle', async () => {
+    await page.viewport(900, 700);
     const { menu, trigger, items, submenu } = createMenu();
     await menu.updateComplete;
     trigger.click();
@@ -207,6 +271,7 @@ describe('lm-menu in the browser', () => {
   });
 
   it('keeps the submenu working after closing and reopening the menu', async () => {
+    await page.viewport(900, 700);
     const { menu, trigger, items, submenu } = createMenu();
     await menu.updateComplete;
 
@@ -228,6 +293,7 @@ describe('lm-menu in the browser', () => {
   });
 
   it('keeps the submenu open during the grace period and closes when it expires', async () => {
+    await page.viewport(900, 700);
     const { menu, trigger, items, submenu } = createMenu();
     await menu.updateComplete;
     trigger.click();

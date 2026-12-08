@@ -2196,7 +2196,7 @@ export const components: ComponentDoc[] = [
     "tagName": "lm-menu",
     "name": "LmMenu",
     "summary": "Navigation menu with adaptive presentation and nested submenus.",
-    "description": "A navigation menu with an optional anchored popover or sheet presentation.\n\nThe trigger is supplied through the `trigger` slot. Items are `lm-menu-item`\nchildren. A nested `lm-menu` in an item's `submenu` slot creates a multilevel\nmenu; hover transitions use `SafeTriangleController` and a 50 ms grace.",
+    "description": "A navigation menu with an optional anchored popover or sheet presentation.\n\nThe trigger is supplied through the `trigger` slot. Items are `lm-menu-item`\nchildren. A nested `lm-menu` in an item's `submenu` slot creates a multilevel\nmenu; hover transitions use `SafeTriangleController` and a 50 ms grace. In the\nsheet presentation, nested levels replace the sheet content and expose a back\naction instead of opening further popovers.",
     "attributes": [
       {
         "name": "aria-label",
@@ -2273,6 +2273,12 @@ export const components: ComponentDoc[] = [
     ],
     "parts": [
       {
+        "name": "back",
+        "type": "",
+        "default": "",
+        "description": "Back button of an inline nested view."
+      },
+      {
         "name": "backdrop",
         "type": "",
         "default": "",
@@ -2283,6 +2289,24 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The menu container."
+      },
+      {
+        "name": "navigation",
+        "type": "",
+        "default": "",
+        "description": "Inline nested view used by sheet navigation."
+      },
+      {
+        "name": "navigation-header",
+        "type": "",
+        "default": "",
+        "description": "Back row of an inline nested view."
+      },
+      {
+        "name": "navigation-title",
+        "type": "",
+        "default": "",
+        "description": "Parent item title in an inline nested view."
       },
       {
         "name": "sheet",

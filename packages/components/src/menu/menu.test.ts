@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import './menu.js';
 import './menu-item.js';
 import type { LmMenu } from './menu.js';
@@ -64,6 +65,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   document.body.replaceChildren();
+  resetViewport();
 });
 
 describe('lm-menu', () => {
@@ -151,5 +153,104 @@ describe('lm-menu', () => {
 
     expect(menu.open).toBe(false);
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('navigates into a submenu inside the sheet and comes back', async () => {
+    setViewport('mobile');
+    const { menu, trigger, items, submenu } = createMenu();
+    await menu.updateComplete;
+    trigger.click();
+    await menu.updateComplete;
+
+    const more = items[1]!;
+    more.shadowRoot?.querySelector<HTMLElement>('[part="link"]')?.click();
+    await menu.updateComplete;
+    await submenu.updateComplete;
+
+    expect(menu.hasAttribute('data-navigation-active')).toBe(true);
+    expect(more.hasAttribute('data-navigation-parent')).toBe(true);
+    expect(more.expanded).toBe(true);
+    expect(submenu.open).toBe(false);
+    expect(submenu.shadowRoot?.querySelector('[part~="navigation-header"]')).not.toBeNull();
+    expect(
+      submenu.shadowRoot?.querySelector('[part~="navigation-title"]')?.textContent?.trim(),
+    ).toBe('More');
+
+    submenu.shadowRoot?.querySelector<HTMLButtonElement>('[part~="back"]')?.click();
+    await menu.updateComplete;
+    await submenu.updateComplete;
+    await Promise.resolve();
+
+    expect(menu.hasAttribute('data-navigation-active')).toBe(false);
+    expect(more.hasAttribute('data-navigation-parent')).toBe(false);
+    expect(more.expanded).toBe(false);
+    expect(document.activeElement).toBe(more);
+  });
+
+  it('navigates the sheet with the keyboard and backs out with ArrowLeft', async () => {
+    setViewport('mobile');
+    const { menu, trigger, items, submenu, submenuItems } = createMenu();
+    await menu.updateComplete;
+    trigger.click();
+    await menu.updateComplete;
+
+    const more = items[1]!;
+    more.focus();
+    keydown(more, 'ArrowRight');
+    await menu.updateComplete;
+    await submenu.updateComplete;
+    await Promise.resolve();
+
+    expect(menu.hasAttribute('data-navigation-active')).toBe(true);
+    expect(document.activeElement).toBe(submenuItems[0]);
+
+    keydown(submenuItems[0]!, 'ArrowLeft');
+    await menu.updateComplete;
+    await submenu.updateComplete;
+    await Promise.resolve();
+
+    expect(menu.hasAttribute('data-navigation-active')).toBe(false);
+    expect(document.activeElement).toBe(more);
+  });
+
+  it('backs out with Escape without closing the sheet', async () => {
+    setViewport('mobile');
+    const { menu, trigger, items, submenu, submenuItems } = createMenu();
+    await menu.updateComplete;
+    trigger.click();
+    await menu.updateComplete;
+
+    items[1]!.shadowRoot?.querySelector<HTMLElement>('[part="link"]')?.click();
+    await menu.updateComplete;
+    await submenu.updateComplete;
+
+    const event = keydown(submenuItems[0]!, 'Escape');
+    await menu.updateComplete;
+    await submenu.updateComplete;
+    await Promise.resolve();
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(menu.open).toBe(true);
+    expect(menu.hasAttribute('data-navigation-active')).toBe(false);
+    expect(document.activeElement).toBe(items[1]);
+  });
+
+  it('closes the whole sheet when a nested leaf activates', async () => {
+    setViewport('mobile');
+    const { menu, trigger, items, submenu, submenuItems } = createMenu();
+    await menu.updateComplete;
+    trigger.click();
+    await menu.updateComplete;
+
+    items[1]!.shadowRoot?.querySelector<HTMLElement>('[part="link"]')?.click();
+    await menu.updateComplete;
+    await submenu.updateComplete;
+
+    submenuItems[0]!.shadowRoot?.querySelector<HTMLElement>('[part="link"]')?.click();
+    await menu.updateComplete;
+
+    expect(menu.open).toBe(false);
+    expect(menu.hasAttribute('data-navigation-active')).toBe(false);
+    expect(items[1]!.expanded).toBe(false);
   });
 });

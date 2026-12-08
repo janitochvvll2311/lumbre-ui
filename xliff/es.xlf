@@ -122,6 +122,10 @@
   <source>Invalid value</source>
   <target state="translated">Valor no válido</target>
 </trans-unit>
+<trans-unit id="menu.back">
+  <source>Back</source>
+  <target state="translated">Atrás</target>
+</trans-unit>
 </body>
 </file>
 </xliff>
