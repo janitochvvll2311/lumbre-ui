@@ -83,24 +83,23 @@ export const accordionItemStyles = css`
     transform: rotate(90deg);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .indicator {
-      transition: transform var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
-    }
-
-    .panel:not([hidden]) {
-      animation: lm-accordion-in 160ms ease-out;
-    }
-  }
-
-  @keyframes lm-accordion-in {
-    from {
-      opacity: 0;
-      transform: translateY(-0.25rem);
-    }
-  }
-
   .panel {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+  }
+
+  :host([open]) .panel {
+    grid-template-rows: 1fr;
+  }
+
+  .panel-clip {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  .panel-content {
     box-sizing: border-box;
     padding: var(--lm-accordion-panel-padding);
     color: var(--lm-color-text, #16181d);
@@ -109,8 +108,15 @@ export const accordionItemStyles = css`
     line-height: var(--lm-text-base-line, 1.25rem);
   }
 
-  .panel[hidden] {
-    display: none;
+  @media (prefers-reduced-motion: no-preference) {
+    .indicator {
+      transition: transform var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
+    }
+
+    .panel {
+      transition: grid-template-rows var(--lm-accordion-duration, var(--lm-duration-base, 180ms))
+        var(--lm-accordion-easing, var(--lm-easing, ease));
+    }
   }
 
   @media (forced-colors: active) {

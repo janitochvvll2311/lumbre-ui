@@ -65,6 +65,30 @@ describe('lm-accordion in the browser', () => {
     expect(items[2]!.shadowRoot?.activeElement).toBe(header(items[2]));
   });
 
+  it('animates the panel height when opening and closing', async () => {
+    const { items } = createAccordion();
+    await Promise.all(items.map((item) => item.updateComplete));
+    const panel = items[0]!.shadowRoot?.querySelector<HTMLElement>('[part~="panel"]');
+    if (!panel) throw new Error('Missing panel');
+
+    expect(panel.getBoundingClientRect().height).toBe(0);
+    expect(panel.hasAttribute('inert')).toBe(true);
+
+    header(items[0])?.click();
+    await items[0]!.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 250));
+
+    expect(panel.getBoundingClientRect().height).toBeGreaterThan(0);
+    expect(panel.hasAttribute('inert')).toBe(false);
+
+    header(items[0])?.click();
+    await items[0]!.updateComplete;
+    expect(panel.hasAttribute('inert')).toBe(true);
+    await new Promise((resolve) => setTimeout(resolve, 250));
+
+    expect(panel.getBoundingClientRect().height).toBe(0);
+  });
+
   it('closes the previous panel in single mode', async () => {
     const { items } = createAccordion();
     await Promise.all(items.map((item) => item.updateComplete));

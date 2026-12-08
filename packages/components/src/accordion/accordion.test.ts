@@ -42,13 +42,13 @@ describe('lm-accordion-item', () => {
     expect(button?.getAttribute('aria-controls')).toBe(panel?.id);
     expect(panel?.getAttribute('role')).toBe('region');
     expect(panel?.getAttribute('aria-labelledby')).toBe(button?.id);
-    expect(panel?.hasAttribute('hidden')).toBe(true);
+    expect(panel?.hasAttribute('inert')).toBe(true);
 
     button?.click();
     await item.updateComplete;
     expect(item.open).toBe(true);
     expect(button?.getAttribute('aria-expanded')).toBe('true');
-    expect(panel?.hasAttribute('hidden')).toBe(false);
+    expect(panel?.hasAttribute('inert')).toBe(false);
   });
 
   it('emits open and close events', async () => {

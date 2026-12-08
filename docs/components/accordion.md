@@ -97,20 +97,23 @@ The template content is cloned only when the panel opens for the first time and 
 
 ### CSS custom properties
 
-| Property                        | Description    |
-| ------------------------------- | -------------- |
-| `--lm-accordion-border`         | Divider color  |
-| `--lm-accordion-header-padding` | Header padding |
-| `--lm-accordion-panel-padding`  | Panel padding  |
+| Property                        | Description              |
+| ------------------------------- | ------------------------ |
+| `--lm-accordion-border`         | Divider color            |
+| `--lm-accordion-header-padding` | Header padding           |
+| `--lm-accordion-panel-padding`  | Panel padding            |
+| `--lm-accordion-duration`       | Expand/collapse duration |
+| `--lm-accordion-easing`         | Expand/collapse easing   |
 
 ## Accessibility
 
 - Each header is a native `<button>` with `aria-expanded` and `aria-controls`.
 - Header text sits inside a configurable heading level (`role="heading"` + `aria-level`).
 - Each panel is a `region` labelled by its header.
+- Closed panels stay mounted but are `inert`, so their content is not focusable or exposed to assistive technology.
 - Arrow Down/Up and Home/End move focus between enabled headers.
 - Disabled items are removed from the tab order and from arrow navigation.
-- The open transition is skipped with `prefers-reduced-motion`.
+- Open and close animate the panel height; the transition is skipped with `prefers-reduced-motion`.
 
 ## Related
 
