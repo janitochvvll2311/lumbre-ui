@@ -30,7 +30,14 @@ export const panelStyles = css`
 
   :host([data-relocating]) .base {
     opacity: 0.6;
-    transition: opacity var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
+    transform: scale(0.995);
+    transition:
+      opacity var(--lm-duration-fast, 120ms) var(--lm-easing, ease),
+      transform var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
+  }
+
+  :host([data-relocating]) {
+    outline: none;
   }
 
   .header {

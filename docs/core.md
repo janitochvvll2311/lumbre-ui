@@ -503,12 +503,16 @@ import { RelocationController } from '@lumbre-ui/core';
 
 const relocation = new RelocationController(group, {
   targetAtPoint: (x, y) => zoneAtPoint(x, y),
+  threshold: 4,
+  onStart: () => beginGhost(),
   onTargetChange: (target, previous) => highlight(target, previous),
   onDrop: (target) => movePanel(target),
 });
 ```
 
 - `start(event)` begins a primary-pointer gesture and prevents the default drag.
+- `threshold` is the distance in pixels before the gesture starts. Defaults to `4`; shorter movements keep the original click.
+- `onStart` runs once when the pointer passes the threshold, not on `pointerdown`.
 - `onStart`, `onTargetChange`, `onMove`, `onDrop` and `onCancel` carry the gesture state.
 - `onMove` runs on every pointer move, so hosts can update edge-preview effects even when the target zone does not change.
 - Escape and `pointercancel` cancel and clear the current target.

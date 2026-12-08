@@ -74,6 +74,53 @@ export const panelGroupStyles = css`
     outline-offset: -2px;
   }
 
+  .drag-ghost {
+    position: fixed;
+    z-index: 1000;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    max-inline-size: 18rem;
+    padding: var(--lm-space-2, 0.5rem) var(--lm-space-3, 0.75rem);
+    border: 1px solid var(--lm-color-border-strong, #c9cfda);
+    border-radius: var(--lm-radius-sm, 0.375rem);
+    background: var(--lm-color-surface-raised, #ffffff);
+    box-shadow: var(--lm-shadow-md, 0 8px 24px rgb(16 24 40 / 0.16));
+    color: var(--lm-color-text, #16181d);
+    font-family: var(--lm-font-sans, ui-sans-serif, system-ui, sans-serif);
+    font-size: var(--lm-text-base-size, 0.875rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    transform: translate3d(
+      calc(var(--lm-drag-x, 0px) + 0.75rem),
+      calc(var(--lm-drag-y, 0px) + 0.75rem),
+      0
+    );
+  }
+
+  .drag-ghost[hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .drag-ghost {
+      animation: lm-panel-ghost-in var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
+    }
+  }
+
+  @keyframes lm-panel-ghost-in {
+    from {
+      opacity: 0;
+      transform: translate3d(
+          calc(var(--lm-drag-x, 0px) + 0.75rem),
+          calc(var(--lm-drag-y, 0px) + 0.75rem),
+          0
+        )
+        scale(0.96);
+    }
+  }
+
   @media (forced-colors: active) {
     .resize-handle::after {
       background: CanvasText;

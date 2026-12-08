@@ -31,7 +31,7 @@ describe('RelocationController', () => {
     controller.start(
       new PointerEvent('pointerdown', { button: 0, isPrimary: true, clientX: 10, clientY: 0 }),
     );
-    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 10, clientY: 0 }));
+    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 20, clientY: 0 }));
     document.dispatchEvent(new PointerEvent('pointermove', { clientX: 80, clientY: 0 }));
     document.dispatchEvent(new PointerEvent('pointerup', { clientX: 80, clientY: 0 }));
 
@@ -56,6 +56,7 @@ describe('RelocationController', () => {
     controller.start(
       new PointerEvent('pointerdown', { button: 0, isPrimary: true, clientX: 0, clientY: 0 }),
     );
+    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 20, clientY: 0 }));
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
 
     expect(onCancel).toHaveBeenCalledWith('escape', expect.any(KeyboardEvent));

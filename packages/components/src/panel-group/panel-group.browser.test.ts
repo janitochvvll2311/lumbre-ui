@@ -4,6 +4,7 @@ import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '../panel/panel.js';
 import '../panel-zone/panel-zone.js';
+import '../window/window.js';
 import './panel-group.js';
 import type { LmPanelGroup } from './panel-group.js';
 import type { LmPanelZone } from '../panel-zone/panel-zone.js';
@@ -132,13 +133,15 @@ describe('lm-panel-group in the browser', () => {
     expect(document.activeElement).toBe(outside);
   });
 
-  it('splits the target zone when dropping near an edge', async () => {
+  it('splits the target zone when dragging a panel header near an edge', async () => {
     const { group, zones } = createGroup();
     group.relocatable = true;
+    zones[1]!.layout = 'stack';
     await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
     const left = zones[0]!;
     const right = zones[1]!;
-    const handle = right.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    const panel = right.querySelector('lm-panel');
+    const handle = panel?.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
     if (!handle) throw new Error('Missing drag handle');
     const handleRect = handle.getBoundingClientRect();
     const leftRect = left.getBoundingClientRect();
@@ -168,6 +171,52 @@ describe('lm-panel-group in the browser', () => {
     expect(nested.orientation).toBe('horizontal');
     expect(left.parentElement).toBe(nested);
     expect(nested.querySelectorAll('lm-panel-zone')).toHaveLength(2);
+  });
+
+  it('detaches outside a zone and docks back when the window closes', async () => {
+    const { group, zones } = createGroup();
+    group.relocatable = true;
+    await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+    const left = zones[0]!;
+    const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    if (!handle) throw new Error('Missing drag handle');
+    const rect = handle.getBoundingClientRect();
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        clientX: rect.left + 4,
+        clientY: rect.top + 8,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', { bubbles: true, clientX: 1000, clientY: 700 }),
+    );
+    await group.updateComplete;
+    const ghost = group.shadowRoot?.querySelector<HTMLElement>('[part~="drag-ghost"]');
+    expect(ghost?.hidden).toBe(false);
+    expect(ghost?.textContent).toContain('One');
+
+    document.dispatchEvent(
+      new PointerEvent('pointerup', { bubbles: true, clientX: 1000, clientY: 700 }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const windowElement = document.querySelector('lm-window') as
+      (HTMLElement & { close(): void }) | null;
+    expect(windowElement).not.toBeNull();
+    expect(windowElement?.querySelector('lm-panel')).not.toBeNull();
+    expect(ghost?.hidden).toBe(true);
+
+    windowElement?.close();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    await group.updateComplete;
+
+    expect(left.panels).toHaveLength(1);
+    expect(document.querySelector('lm-window')).toBeNull();
   });
 
   it('resizes with the pointer', async () => {
