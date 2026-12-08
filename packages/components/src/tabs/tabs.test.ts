@@ -1,30 +1,30 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import './tabs.js';
 import './tab.js';
-import './tab-panel.js';
+import '../panel/panel.js';
 import type { LmTabs } from './tabs.js';
 import type { LmTab } from './tab.js';
-import type { LmTabPanel } from './tab-panel.js';
+import type { LmPanel } from '../panel/panel.js';
 
-function createTabs(): { tabs: LmTabs; tabItems: LmTab[]; panels: LmTabPanel[] } {
+function createTabs(): { tabs: LmTabs; tabItems: LmTab[]; panels: LmPanel[] } {
   const tabs = document.createElement('lm-tabs') as LmTabs;
   tabs.innerHTML = `
     <lm-tab name="one">One</lm-tab>
     <lm-tab name="two">Two</lm-tab>
     <lm-tab name="three" disabled>Three</lm-tab>
-    <lm-tab-panel slot="panel" name="one">First</lm-tab-panel>
-    <lm-tab-panel slot="panel" name="two">Second</lm-tab-panel>
-    <lm-tab-panel slot="panel" name="three">Third</lm-tab-panel>
+    <lm-panel slot="panel" name="one">First</lm-panel>
+    <lm-panel slot="panel" name="two">Second</lm-panel>
+    <lm-panel slot="panel" name="three">Third</lm-panel>
   `;
   document.body.append(tabs);
   return {
     tabs,
     tabItems: [...tabs.querySelectorAll('lm-tab')] as LmTab[],
-    panels: [...tabs.querySelectorAll('lm-tab-panel')] as LmTabPanel[],
+    panels: [...tabs.querySelectorAll('lm-panel')] as LmPanel[],
   };
 }
 
-async function settle(tabs: LmTabs, tabItems: LmTab[], panels: LmTabPanel[]): Promise<void> {
+async function settle(tabs: LmTabs, tabItems: LmTab[], panels: LmPanel[]): Promise<void> {
   await tabs.updateComplete;
   await tabs.updateComplete;
   await Promise.all([...tabItems, ...panels].map((element) => element.updateComplete));
@@ -124,14 +124,14 @@ describe('lm-tabs', () => {
     tabs.innerHTML = `
       <lm-tab name="first">First</lm-tab>
       <lm-tab name="lazy">Lazy</lm-tab>
-      <lm-tab-panel slot="panel" name="first">First panel</lm-tab-panel>
-      <lm-tab-panel slot="panel" name="lazy" lazy>
+      <lm-panel slot="panel" name="first">First panel</lm-panel>
+      <lm-panel slot="panel" name="lazy" lazy>
         <template><p class="lazy-body">Heavy content</p></template>
-      </lm-tab-panel>
+      </lm-panel>
     `;
     document.body.append(tabs);
     const tabItems = [...tabs.querySelectorAll('lm-tab')] as LmTab[];
-    const panels = [...tabs.querySelectorAll('lm-tab-panel')] as LmTabPanel[];
+    const panels = [...tabs.querySelectorAll('lm-panel')] as LmPanel[];
     await settle(tabs, tabItems, panels);
 
     expect(tabs.querySelector('.lazy-body')).toBeNull();

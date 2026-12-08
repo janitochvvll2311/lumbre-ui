@@ -40,7 +40,7 @@ import './stack/stack.js';
 import './switch/switch.js';
 import './tabs/tabs.js';
 import './tabs/tab.js';
-import './tabs/tab-panel.js';
+import './panel/panel.js';
 import './textarea/textarea.js';
 import './toast/toast.js';
 import './tooltip/tooltip.js';
@@ -103,6 +103,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   ],
   ['lm-option', html`<lm-option value="a" label="A"></lm-option>`],
   ['lm-page-grid', html`<lm-page-grid><div>A</div></lm-page-grid>`],
+  ['lm-panel', html`<lm-panel heading="Inspector" closable><p>Body</p></lm-panel>`],
   ['lm-pagination', html`<lm-pagination total="12" page="6"></lm-pagination>`],
   ['lm-radio', html`<lm-radio value="a">A</lm-radio>`],
   [
@@ -127,7 +128,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   [
     'lm-tabs',
     html`<lm-tabs selected="one"
-      ><lm-tab name="one">One</lm-tab><lm-tab-panel slot="panel" name="one">First</lm-tab-panel
+      ><lm-tab name="one">One</lm-tab><lm-panel slot="panel" name="one">First</lm-panel
       ><lm-tab name="two">Two</lm-tab></lm-tabs
     >`,
   ],

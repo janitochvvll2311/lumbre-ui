@@ -132,6 +132,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-panel",
+    "path": "packages/components/dist/panel/index.js",
+    "limit": "2.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-radio",
     "path": "packages/components/dist/radio/index.js",
     "limit": "2.1 kB",
@@ -182,7 +188,7 @@
   {
     "name": "lm-tabs",
     "path": "packages/components/dist/tabs/index.js",
-    "limit": "3.2 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

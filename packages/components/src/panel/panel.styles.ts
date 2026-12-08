@@ -1,0 +1,110 @@
+import { css } from 'lit';
+
+export const panelStyles = css`
+  :host {
+    display: block;
+    min-inline-size: 0;
+
+    --lm-panel-bg: transparent;
+    --lm-panel-fg: var(--lm-color-text, #16181d);
+    --lm-panel-border: var(--lm-color-border, #dfe3ea);
+    --lm-panel-header-bg: transparent;
+    --lm-panel-padding: var(--lm-space-4, 1rem) 0;
+  }
+
+  :host([hidden]) {
+    display: none;
+  }
+
+  .base {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    min-block-size: 0;
+    background: var(--lm-panel-bg);
+    color: var(--lm-panel-fg);
+    font-family: var(--lm-font-sans, ui-sans-serif, system-ui, sans-serif);
+    font-size: var(--lm-text-base-size, 0.875rem);
+    line-height: var(--lm-text-base-line, 1.25rem);
+  }
+
+  .header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--lm-space-2, 0.5rem);
+    min-block-size: var(--lm-panel-header-height, 2.5rem);
+    padding: var(--lm-panel-header-padding, var(--lm-space-2, 0.5rem) 0);
+    border-block-end: 1px solid var(--lm-panel-border);
+    background: var(--lm-panel-header-bg);
+  }
+
+  :host([collapsed]) .header {
+    border-block-end-color: transparent;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+  }
+
+  .title {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    font-weight: var(--lm-weight-medium, 500);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .actions {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--lm-space-1, 0.25rem);
+  }
+
+  .control {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--lm-radius-sm, 0.375rem);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .control:hover {
+    background: var(--lm-color-surface-sunken, #eceff4);
+  }
+
+  .control:focus-visible {
+    outline: 2px solid var(--lm-color-focus, #4666e0);
+    outline-offset: 1px;
+  }
+
+  .content {
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: var(--lm-panel-padding);
+    overflow-wrap: anywhere;
+  }
+
+  .content[hidden] {
+    display: none;
+  }
+
+  @media (forced-colors: active) {
+    .header {
+      border-block-end-color: CanvasText;
+    }
+  }
+`;

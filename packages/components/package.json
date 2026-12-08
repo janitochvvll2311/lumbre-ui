@@ -32,6 +32,7 @@
     "./dist/option/index.js",
     "./dist/page-grid/index.js",
     "./dist/pagination/index.js",
+    "./dist/panel/index.js",
     "./dist/radio/index.js",
     "./dist/radio-group/index.js",
     "./dist/relative-time/index.js",
@@ -135,6 +136,10 @@
     "./pagination": {
       "types": "./dist/pagination/index.d.ts",
       "import": "./dist/pagination/index.js"
+    },
+    "./panel": {
+      "types": "./dist/panel/index.d.ts",
+      "import": "./dist/panel/index.js"
     },
     "./radio": {
       "types": "./dist/radio/index.d.ts",

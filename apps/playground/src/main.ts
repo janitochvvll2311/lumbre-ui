@@ -1,5 +1,5 @@
 import { ReorderController, resolveViewport, type ViewportMode } from '@lumbre-ui/core';
-import type { LmMenu, LmTab, LmTabPanel, LmTabs, LmToast, LmWindow } from '@lumbre-ui/components';
+import type { LmMenu, LmTab, LmPanel, LmTabs, LmToast, LmWindow } from '@lumbre-ui/components';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/accordion';
@@ -20,6 +20,7 @@ import '@lumbre-ui/components/menu';
 import '@lumbre-ui/components/option';
 import '@lumbre-ui/components/page-grid';
 import '@lumbre-ui/components/pagination';
+import '@lumbre-ui/components/panel';
 import '@lumbre-ui/components/radio-group';
 import '@lumbre-ui/components/scrollbar';
 import '@lumbre-ui/components/select';
@@ -394,26 +395,34 @@ app.innerHTML = `
     </section>
 
     <section class="section">
+      <h2>Panel</h2>
+      <lm-panel heading="Inspector" closable detachable collapsible>
+        <lm-icon slot="icon" name="search"></lm-icon>
+        <p>Standalone panel with composable header actions.</p>
+      </lm-panel>
+    </section>
+
+    <section class="section">
       <h2>Tabs</h2>
       <lm-tabs selected="account">
         <lm-tab name="account">Account</lm-tab>
         <lm-tab name="security">Security</lm-tab>
         <lm-tab name="billing" disabled>Billing</lm-tab>
         <lm-tab name="reports">Reports</lm-tab>
-        <lm-tab-panel slot="panel" name="account">
+        <lm-panel slot="panel" name="account">
           <p>Signed in as Ada Lovelace.</p>
-        </lm-tab-panel>
-        <lm-tab-panel slot="panel" name="security">
+        </lm-panel>
+        <lm-panel slot="panel" name="security">
           <p>Two-factor authentication is enabled.</p>
-        </lm-tab-panel>
-        <lm-tab-panel slot="panel" name="billing">
+        </lm-panel>
+        <lm-panel slot="panel" name="billing">
           <p>Billing is unavailable.</p>
-        </lm-tab-panel>
-        <lm-tab-panel slot="panel" name="reports" lazy>
+        </lm-panel>
+        <lm-panel slot="panel" name="reports" lazy>
           <template>
             <p>Reports content is created only when you open this tab.</p>
           </template>
-        </lm-tab-panel>
+        </lm-panel>
       </lm-tabs>
     </section>
 
@@ -422,15 +431,15 @@ app.innerHTML = `
       <lm-tabs selected="summary">
         <lm-tab name="summary">Summary</lm-tab>
         <lm-tab name="details">Details</lm-tab>
-        <lm-tab-panel slot="panel" name="summary">
+        <lm-panel slot="panel" name="summary">
           <p>This panel is rendered immediately.</p>
-        </lm-tab-panel>
-        <lm-tab-panel slot="panel" name="details" lazy>
+        </lm-panel>
+        <lm-panel slot="panel" name="details" lazy>
           <template>
             <p>This content was inert until you opened the Details tab.</p>
             <p>It is cloned once and stays mounted while the tabs live.</p>
           </template>
-        </lm-tab-panel>
+        </lm-panel>
       </lm-tabs>
       <p class="muted">
         The lazy panel keeps its template out of the DOM until the first activation.
@@ -447,9 +456,9 @@ app.innerHTML = `
       </div>
       <lm-tabs id="dynamic-tabs" selected="dynamic-1" reorderable>
         <lm-tab name="dynamic-1" closable>Tab 1</lm-tab>
-        <lm-tab-panel slot="panel" name="dynamic-1"><p>Content for tab 1.</p></lm-tab-panel>
+        <lm-panel slot="panel" name="dynamic-1"><p>Content for tab 1.</p></lm-panel>
         <lm-tab name="dynamic-2" closable>Tab 2</lm-tab>
-        <lm-tab-panel slot="panel" name="dynamic-2"><p>Content for tab 2.</p></lm-tab-panel>
+        <lm-panel slot="panel" name="dynamic-2"><p>Content for tab 2.</p></lm-panel>
       </lm-tabs>
       <p class="muted">
         Close with the × or Delete; drag a tab, or use Alt+Left/Right, to reorder.
@@ -469,9 +478,9 @@ app.innerHTML = `
           <span>Team</span>
         </lm-tab>
         <lm-tab name="archive">Archive</lm-tab>
-        <lm-tab-panel slot="panel" name="inbox"><p>Arbitrary content in the tab trigger.</p></lm-tab-panel>
-        <lm-tab-panel slot="panel" name="team"><p>Icons, avatars, badges and text all fit.</p></lm-tab-panel>
-        <lm-tab-panel slot="panel" name="archive"><p>Nothing archived.</p></lm-tab-panel>
+        <lm-panel slot="panel" name="inbox"><p>Arbitrary content in the tab trigger.</p></lm-panel>
+        <lm-panel slot="panel" name="team"><p>Icons, avatars, badges and text all fit.</p></lm-panel>
+        <lm-panel slot="panel" name="archive"><p>Nothing archived.</p></lm-panel>
       </lm-tabs>
     </section>
 
@@ -871,7 +880,7 @@ document.querySelector('#add-dynamic-tab')?.addEventListener('click', () => {
   tab.name = name;
   tab.closable = true;
   tab.textContent = `Tab ${index}`;
-  const panel = document.createElement('lm-tab-panel') as LmTabPanel;
+  const panel = document.createElement('lm-panel') as LmPanel;
   panel.slot = 'panel';
   panel.name = name;
   panel.textContent = `Content for tab ${index}.`;

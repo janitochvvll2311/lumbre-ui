@@ -39,7 +39,7 @@ export class LmTab extends LumbreElement {
     controls: { type: String },
   };
 
-  /** Identifier matched with an `lm-tab-panel` name. */
+  /** Identifier matched with an `lm-panel` name. */
   declare name: string;
   /** Whether the tab is selected. */
   declare selected: boolean;

@@ -40,6 +40,7 @@ export default defineConfig({
         'option/index': fileURLToPath(new URL('./src/option/index.ts', import.meta.url)),
         'page-grid/index': fileURLToPath(new URL('./src/page-grid/index.ts', import.meta.url)),
         'pagination/index': fileURLToPath(new URL('./src/pagination/index.ts', import.meta.url)),
+        'panel/index': fileURLToPath(new URL('./src/panel/index.ts', import.meta.url)),
         'radio/index': fileURLToPath(new URL('./src/radio/index.ts', import.meta.url)),
         'radio-group/index': fileURLToPath(new URL('./src/radio-group/index.ts', import.meta.url)),
         'relative-time/index': fileURLToPath(
