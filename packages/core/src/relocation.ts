@@ -5,6 +5,8 @@ export type RelocationCancelReason = 'escape' | 'pointercancel';
 export interface RelocationControllerOptions<T extends HTMLElement> {
   /** Returns the drop target at viewport coordinates. */
   targetAtPoint: (x: number, y: number) => T | null;
+  /** Pixels before a relocation starts. Defaults to 4. */
+  threshold?: number;
   /** Called when a relocation gesture starts. */
   onStart?: (event: PointerEvent) => void;
   /** Called when the drop target changes. */
@@ -26,6 +28,9 @@ export interface RelocationControllerOptions<T extends HTMLElement> {
 export class RelocationController<T extends HTMLElement> implements ReactiveController {
   private readonly options: RelocationControllerOptions<T>;
   private active = false;
+  private started = false;
+  private startX = 0;
+  private startY = 0;
   private target: T | null = null;
 
   constructor(host: ReactiveControllerHost & HTMLElement, options: RelocationControllerOptions<T>) {
@@ -38,8 +43,10 @@ export class RelocationController<T extends HTMLElement> implements ReactiveCont
     if (event.button !== 0 || !event.isPrimary || this.active) return;
     event.preventDefault();
     this.active = true;
+    this.started = false;
+    this.startX = event.clientX;
+    this.startY = event.clientY;
     this.target = null;
-    this.options.onStart?.(event);
     document.addEventListener('pointermove', this.handlePointerMove);
     document.addEventListener('pointerup', this.handlePointerUp);
     document.addEventListener('pointercancel', this.handlePointerCancel);
@@ -52,12 +59,19 @@ export class RelocationController<T extends HTMLElement> implements ReactiveCont
 
   destroy(): void {
     this.active = false;
+    this.started = false;
     this.target = null;
     this.removeListeners();
   }
 
   private readonly handlePointerMove = (event: PointerEvent): void => {
     if (!this.active) return;
+    if (!this.started) {
+      const distance = Math.hypot(event.clientX - this.startX, event.clientY - this.startY);
+      if (distance < (this.options.threshold ?? 4)) return;
+      this.started = true;
+      this.options.onStart?.(event);
+    }
     const next = this.options.targetAtPoint(event.clientX, event.clientY);
     this.options.onMove?.(next, event);
     if (next === this.target) return;
@@ -69,18 +83,23 @@ export class RelocationController<T extends HTMLElement> implements ReactiveCont
   private readonly handlePointerUp = (event: PointerEvent): void => {
     if (!this.active) return;
     const target = this.target;
+    const started = this.started;
     this.active = false;
+    this.started = false;
     this.removeListeners();
     this.target = null;
-    this.options.onDrop(target, event);
+    if (started) this.options.onDrop(target, event);
   };
 
   private readonly handlePointerCancel = (event: PointerEvent): void => {
     if (!this.active) return;
+    const started = this.started;
     this.active = false;
+    this.started = false;
     this.removeListeners();
     const target = this.target;
     this.target = null;
+    if (!started) return;
     this.options.onCancel?.('pointercancel', event);
     this.options.onTargetChange?.(null, target);
   };
@@ -89,10 +108,13 @@ export class RelocationController<T extends HTMLElement> implements ReactiveCont
     if (!this.active || event.key !== 'Escape') return;
     event.preventDefault();
     event.stopPropagation();
+    const started = this.started;
     this.active = false;
+    this.started = false;
     this.removeListeners();
     const target = this.target;
     this.target = null;
+    if (!started) return;
     this.options.onCancel?.('escape', event);
     this.options.onTargetChange?.(null, target);
   };

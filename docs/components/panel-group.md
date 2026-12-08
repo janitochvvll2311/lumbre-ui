@@ -92,12 +92,15 @@ Explicit sizes:
 
 ### Events
 
-| Event              | Detail                                | Description                   |
-| ------------------ | ------------------------------------- | ----------------------------- |
-| `lm-panel-resize`  | `{ orientation, sizes }`              | Sizes were resized            |
-| `lm-panel-move`    | `{ name, from, to }`                  | Panel moved between zones     |
-| `lm-panel-reorder` | `{ name, zone, from, to }`            | Panel reordered inside a zone |
-| `lm-panel-split`   | `{ target, zone, orientation, side }` | A split zone was created      |
+| Event                     | Detail                                | Description                   |
+| ------------------------- | ------------------------------------- | ----------------------------- |
+| `lm-panel-resize`         | `{ orientation, sizes }`              | Sizes were resized            |
+| `lm-panel-move`           | `{ name, from, to }`                  | Panel moved between zones     |
+| `lm-panel-reorder`        | `{ name, zone, from, to }`            | Panel reordered inside a zone |
+| `lm-panel-split`          | `{ target, zone, orientation, side }` | A split zone was created      |
+| `lm-panel-detach-request` | `{ name, from }`                      | Cancelable request to detach  |
+| `lm-panel-detach`         | `{ name, from, window }`              | A panel moved into a window   |
+| `lm-panel-dock`           | `{ name, to }`                        | A floating panel returned     |
 
 ### CSS custom properties
 
@@ -130,6 +133,22 @@ Explicit sizes:
   divisions and empty branches clean themselves up.
 - The drop preview distinguishes a move (zone outline) from a split (half-zone
   highlight).
+- Pointer relocation starts after a 4 px threshold, so clicks keep selecting tabs.
+- While dragging, a floating ghost follows the pointer and the source tab or panel
+  animates; focus outlines are suppressed for the gesture.
+- Dropping outside every zone is a **cancelable** `lm-panel-detach-request`. Without
+  a `preventDefault()`, the group creates an `lm-window` with the same panel,
+  selects it and emits `lm-panel-detach`.
+- The default only runs when the host has registered `lm-window`. Registering that
+  element is the opt-in for the built-in floating window; without it the drop is a
+  no-op, so hosts can compose their own behavior.
+- Calling `preventDefault()` on that request leaves the layout untouched, so a host
+  can compose its own detach behavior instead of using the built-in window.
+- The detach control on `lm-panel` also emits `lm-panel-detach-request`; the
+  enclosing group applies the same default.
+- Closing the window docks the panel back into its source zone, or the first
+  available zone if the source was removed.
+- Dragging the window header over a zone docks it and emits `lm-panel-dock`.
 - Moves append the same panel to the target zone, select it and focus its tab.
 - Reordering inside a zone and detaching to windows are separate behaviours.
 - `auto-created` marks a group for automatic removal when it has no layout

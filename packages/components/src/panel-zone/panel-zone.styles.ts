@@ -124,8 +124,16 @@ export const panelZoneStyles = css`
   }
 
   .tab-button[data-relocating] {
-    opacity: 0.55;
-    transition: opacity var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
+    opacity: 0.7;
+    transform: scale(1.03);
+    transition:
+      opacity var(--lm-duration-fast, 120ms) var(--lm-easing, ease),
+      transform var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
+  }
+
+  .tab-button[data-relocating]:focus,
+  .tab-button[data-relocating]:focus-visible {
+    outline: none;
   }
 
   .tab-close {

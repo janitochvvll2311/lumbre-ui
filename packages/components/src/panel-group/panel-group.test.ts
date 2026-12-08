@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import '../panel/panel.js';
 import '../panel-zone/panel-zone.js';
+import '../window/window.js';
 import './panel-group.js';
 import type { LmPanelGroup } from './panel-group.js';
 import type { LmPanelZone } from '../panel-zone/panel-zone.js';
@@ -163,6 +164,103 @@ describe('lm-panel-group', () => {
     expect(right.selected).toBe('one');
   });
 
+  it('does not paint a drop outline for a tab anchored to its own zone', async () => {
+    const { group, zones } = createGroup();
+    group.relocatable = true;
+    await group.updateComplete;
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+    const left = zones[0]!;
+    left.getBoundingClientRect = () =>
+      ({
+        left: 0,
+        top: 0,
+        right: 400,
+        bottom: 100,
+        width: 400,
+        height: 100,
+        x: 0,
+        y: 0,
+      }) as DOMRect;
+    const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    if (!handle) throw new Error('Missing drag handle');
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        button: 0,
+        isPrimary: true,
+        clientX: 100,
+        clientY: 50,
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 120, clientY: 50 }));
+
+    expect(handle.closest('[data-lm-panel-tab]')?.hasAttribute('data-relocating')).toBe(true);
+    expect(left.hasAttribute('data-drop-target')).toBe(false);
+    expect(left.hasAttribute('data-drop-split')).toBe(false);
+
+    document.dispatchEvent(new PointerEvent('pointerup', { clientX: 120, clientY: 50 }));
+  });
+
+  it('moves a tab to another zone without splitting it', async () => {
+    const { group, zones } = createGroup();
+    group.relocatable = true;
+    await group.updateComplete;
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+    const left = zones[0]!;
+    const right = zones[1]!;
+    left.getBoundingClientRect = () =>
+      ({
+        left: 0,
+        top: 0,
+        right: 400,
+        bottom: 100,
+        width: 400,
+        height: 100,
+        x: 0,
+        y: 0,
+      }) as DOMRect;
+    right.getBoundingClientRect = () =>
+      ({
+        left: 400,
+        top: 0,
+        right: 800,
+        bottom: 100,
+        width: 400,
+        height: 100,
+        x: 400,
+        y: 0,
+      }) as DOMRect;
+    const onSplit = vi.fn();
+    group.addEventListener('lm-panel-split', onSplit);
+    const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    if (!handle) throw new Error('Missing drag handle');
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        button: 0,
+        isPrimary: true,
+        clientX: 100,
+        clientY: 50,
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 410, clientY: 50 }));
+
+    expect(right.hasAttribute('data-drop-split')).toBe(false);
+    expect(right.hasAttribute('data-drop-target')).toBe(true);
+
+    document.dispatchEvent(new PointerEvent('pointerup', { clientX: 410, clientY: 50 }));
+    await group.updateComplete;
+
+    expect(onSplit).not.toHaveBeenCalled();
+    expect(group.querySelector('lm-panel-group')).toBeNull();
+    expect(left.panels).toHaveLength(0);
+    expect(right.panels).toHaveLength(2);
+  });
+
   it('relocates with Alt+Arrow using zone geometry', async () => {
     const { group, zones } = createGroup();
     group.relocatable = true;
@@ -271,7 +369,7 @@ describe('lm-panel-group', () => {
     expect(root.layoutChildren).toHaveLength(0);
   });
 
-  it('splits a zone automatically when dropping on an edge', async () => {
+  it('creates a floating window when dropped outside a zone', async () => {
     const { group, zones } = createGroup();
     group.relocatable = true;
     await group.updateComplete;
@@ -300,9 +398,140 @@ describe('lm-panel-group', () => {
         x: 400,
         y: 0,
       }) as DOMRect;
+    const onDetach = vi.fn();
+    const onDock = vi.fn();
+    group.addEventListener('lm-panel-detach', onDetach);
+    group.addEventListener('lm-panel-dock', onDock);
+    const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    if (!handle) throw new Error('Missing drag handle');
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        button: 0,
+        isPrimary: true,
+        clientX: 100,
+        clientY: 20,
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 2000, clientY: 2000 }));
+    document.dispatchEvent(new PointerEvent('pointerup', { clientX: 2000, clientY: 2000 }));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    const windowElement = document.querySelector('lm-window') as
+      (HTMLElement & { close(): void }) | null;
+    expect(windowElement).not.toBeNull();
+    expect(windowElement?.querySelector('lm-panel')).not.toBeNull();
+    expect(onDetach).toHaveBeenCalledOnce();
+
+    windowElement?.close();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await group.updateComplete;
+
+    expect(onDock).toHaveBeenCalledOnce();
+    expect(left.panels).toHaveLength(1);
+    expect(document.querySelector('lm-window')).toBeNull();
+  });
+
+  it('lets a host cancel the detach request from a drop outside zones', async () => {
+    const { group, zones } = createGroup();
+    group.relocatable = true;
+    await group.updateComplete;
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+    const left = zones[0]!;
+    const onRequest = vi.fn((event: Event) => event.preventDefault());
+    const onDetach = vi.fn();
+    group.addEventListener('lm-panel-detach-request', onRequest);
+    group.addEventListener('lm-panel-detach', onDetach);
+    const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    if (!handle) throw new Error('Missing drag handle');
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        button: 0,
+        isPrimary: true,
+        clientX: 100,
+        clientY: 20,
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 2000, clientY: 2000 }));
+    document.dispatchEvent(new PointerEvent('pointerup', { clientX: 2000, clientY: 2000 }));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(onRequest).toHaveBeenCalledOnce();
+    expect((onRequest.mock.calls[0]?.[0] as CustomEvent).detail).toEqual({
+      name: 'one',
+      from: 'left',
+    });
+    expect(document.querySelector('lm-window')).toBeNull();
+    expect(onDetach).not.toHaveBeenCalled();
+    expect(left.panels).toHaveLength(1);
+  });
+
+  it('detaches when a panel emits its detach request', async () => {
+    const { group, zones } = createGroup();
+    await group.updateComplete;
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+    const left = zones[0]!;
+    const panel = left.panels[0]!;
+    const onDetach = vi.fn();
+    group.addEventListener('lm-panel-detach', onDetach);
+
+    panel.dispatchEvent(
+      new CustomEvent('lm-panel-detach-request', {
+        detail: { name: panel.name },
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    const windowElement = document.querySelector('lm-window');
+    expect(windowElement).not.toBeNull();
+    expect(windowElement?.querySelector('lm-panel')).not.toBeNull();
+    expect(onDetach).toHaveBeenCalledOnce();
+  });
+
+  it('splits a zone automatically when a panel header drags onto an edge', async () => {
+    const { group, zones } = createGroup();
+    group.relocatable = true;
+    zones[1]!.layout = 'stack';
+    await group.updateComplete;
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+    const left = zones[0]!;
+    const right = zones[1]!;
+    left.getBoundingClientRect = () =>
+      ({
+        left: 0,
+        top: 0,
+        right: 400,
+        bottom: 100,
+        width: 400,
+        height: 100,
+        x: 0,
+        y: 0,
+      }) as DOMRect;
+    right.getBoundingClientRect = () =>
+      ({
+        left: 400,
+        top: 0,
+        right: 800,
+        bottom: 100,
+        width: 400,
+        height: 100,
+        x: 400,
+        y: 0,
+      }) as DOMRect;
     const onSplit = vi.fn();
     group.addEventListener('lm-panel-split', onSplit);
-    const handle = right.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    const panel = right.querySelector('lm-panel');
+    const handle = panel?.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
     if (!handle) throw new Error('Missing drag handle');
 
     handle.dispatchEvent(

@@ -3597,6 +3597,24 @@ export const components: ComponentDoc[] = [
     ],
     "events": [
       {
+        "name": "lm-panel-detach",
+        "type": "",
+        "default": "",
+        "description": "Emitted after a panel moved into a floating window."
+      },
+      {
+        "name": "lm-panel-detach-request",
+        "type": "",
+        "default": "",
+        "description": "Cancelable request to move a panel into a window."
+      },
+      {
+        "name": "lm-panel-dock",
+        "type": "",
+        "default": "",
+        "description": "Emitted after a floating panel returned to a zone."
+      },
+      {
         "name": "lm-panel-move",
         "type": "",
         "default": "",

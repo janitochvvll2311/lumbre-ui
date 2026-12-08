@@ -11,6 +11,13 @@ import { msg } from '@lumbre-ui/core/i18n';
 import { panelGroupStyles } from './panel-group.styles.js';
 import type { LmPanelZone } from '../panel-zone/panel-zone.js';
 import type { LmPanel } from '../panel/panel.js';
+import type { LmWindow } from '../window/window.js';
+
+interface DetachedPanel {
+  window: LmWindow;
+  source: LmPanelZone;
+  noHeader: boolean;
+}
 
 const MIN_SIZE = 10;
 
@@ -36,6 +43,9 @@ const MIN_SIZE = 10;
  * @fires lm-panel-move - Emitted after moving a panel between zones.
  * @fires lm-panel-reorder - Emitted after reordering a panel inside a zone.
  * @fires lm-panel-split - Emitted after creating an automatic split zone.
+ * @fires lm-panel-detach-request - Cancelable request to move a panel into a window.
+ * @fires lm-panel-detach - Emitted after a panel moved into a floating window.
+ * @fires lm-panel-dock - Emitted after a floating panel returned to a zone.
  */
 export class LmPanelGroup extends LumbreElement {
   static styles = panelGroupStyles;
@@ -67,6 +77,10 @@ export class LmPanelGroup extends LumbreElement {
   private previewTarget: LmPanelZone | null = null;
   private splitTarget: LmPanelZone | null = null;
   private splitSide: 'left' | 'right' | 'top' | 'bottom' | null = null;
+  private dragActive = false;
+  private dragLabel = '';
+  private readonly detached = new Map<LmPanel, DetachedPanel>();
+  private windowZ = 80;
 
   private readonly resizable = new ResizableController(this, {
     orientation: () => this.orientation,
@@ -83,10 +97,18 @@ export class LmPanelGroup extends LumbreElement {
 
   private readonly relocation = new RelocationController<LmPanelZone>(this, {
     targetAtPoint: (x, y) => this.zoneAtPoint(x, y),
-    onStart: () => {
+    onStart: (event) => {
       this.setAttribute('data-relocating', '');
       this.setAttribute('data-relocation-kind', this.relocationKind);
       this.relocationSourceElement?.setAttribute('data-relocating', '');
+      this.dragActive = true;
+      this.dragLabel =
+        this.relocationPanel?.querySelector('[slot="header"]')?.textContent?.trim() ||
+        this.relocationPanel?.heading ||
+        this.relocationPanel?.name ||
+        '';
+      this.updateGhost(event.clientX, event.clientY);
+      this.requestUpdate();
     },
     onMove: (target, event) => this.updatePreview(target, event),
     onDrop: (target, event) => this.finishRelocation(target, event),
@@ -120,11 +142,13 @@ export class LmPanelGroup extends LumbreElement {
     super.connectedCallback();
     this.addEventListener('pointerdown', this.handlePointerDown);
     this.addEventListener('keydown', this.handleKeydown);
+    this.addEventListener('lm-panel-detach-request', this.handlePanelDetachRequest);
   }
 
   override disconnectedCallback(): void {
     this.removeEventListener('pointerdown', this.handlePointerDown);
     this.removeEventListener('keydown', this.handleKeydown);
+    this.removeEventListener('lm-panel-detach-request', this.handlePanelDetachRequest);
     this.resizable.destroy();
     super.disconnectedCallback();
   }
@@ -149,7 +173,10 @@ export class LmPanelGroup extends LumbreElement {
         aria-valuemax="100"
         aria-valuenow=${Math.round(Number.isFinite(this.size) ? this.size : 0)}
         aria-label=${msg('Resize panels', { id: 'panelGroup.resize' })}
-      ></div>`;
+      ></div>
+      <div part="drag-ghost" class="drag-ghost" ?hidden=${!this.dragActive} aria-hidden="true">
+        ${this.dragLabel}
+      </div>`;
   }
 
   private sync(): void {
@@ -303,7 +330,13 @@ export class LmPanelGroup extends LumbreElement {
     return null;
   }
 
+  private updateGhost(x: number, y: number): void {
+    this.style.setProperty('--lm-drag-x', `${x}px`);
+    this.style.setProperty('--lm-drag-y', `${y}px`);
+  }
+
   private updatePreview(target: LmPanelZone | null, event: PointerEvent): void {
+    this.updateGhost(event.clientX, event.clientY);
     if (target !== this.previewTarget) {
       this.clearDropTarget(this.previewTarget);
       this.previewTarget = target;
@@ -312,12 +345,17 @@ export class LmPanelGroup extends LumbreElement {
     this.splitSide = null;
     if (!target) return;
 
-    const side =
-      this.relocationKind !== 'tab' || target !== this.relocationSource
-        ? this.splitSideAt(target, event.clientX, event.clientY)
-        : null;
+    const anchoredTab = this.relocationKind === 'tab' && target === this.relocationSource;
     target.removeAttribute('data-drop-target');
     target.removeAttribute('data-drop-split');
+    // A tab already anchored to this zone only reorders; do not paint a focus
+    // outline or split preview that would compete with the tab drag animation.
+    if (anchoredTab) return;
+
+    const side =
+      this.relocationKind === 'panel'
+        ? this.splitSideAt(target, event.clientX, event.clientY)
+        : null;
     if (side) {
       this.splitTarget = target;
       this.splitSide = side;
@@ -340,13 +378,20 @@ export class LmPanelGroup extends LumbreElement {
     this.previewTarget = null;
     this.splitTarget = null;
     this.splitSide = null;
+    this.dragActive = false;
+    this.dragLabel = '';
+    this.requestUpdate();
     this.removeAttribute('data-relocating');
     this.removeAttribute('data-relocation-kind');
     this.relocationZones().forEach((zone) => this.clearDropTarget(zone));
     sourceElement?.removeAttribute('data-relocating');
 
-    if (!panel || !source || !target) return;
-    if (splitTarget && splitSide) {
+    if (!panel || !source) return;
+    if (!target) {
+      if (event) this.requestDetach(panel, source, event);
+      return;
+    }
+    if (this.relocationKind !== 'tab' && splitTarget && splitSide) {
       this.splitZone(splitTarget, splitSide, panel, source);
       return;
     }
@@ -428,6 +473,114 @@ export class LmPanelGroup extends LumbreElement {
       side,
     });
     this.emit('lm-panel-move', { name: panel.name, from: source.name, to: name });
+  }
+
+  private readonly handlePanelDetachRequest = (event: Event): void => {
+    if (event.target === this || event.defaultPrevented) return;
+    if (this.relocationRoot !== this) return;
+    const name = (event as CustomEvent<{ name?: string }>).detail?.name;
+    if (!name) return;
+    const zone = this.relocationZones().find((candidate) =>
+      candidate.panels.some((panel) => panel.name === name),
+    );
+    const panel = zone?.panels.find((candidate) => candidate.name === name);
+    if (!zone || !panel) return;
+    event.stopPropagation();
+    this.requestDetach(panel, zone);
+  };
+
+  /**
+   * Asks whether the panel may leave the layout. The request is cancelable so a
+   * host can compose its own detach behavior without the group creating a
+   * window. When it is not canceled, the default is a floating `lm-window`.
+   */
+  private requestDetach(panel: LmPanel, source: LmPanelZone, event?: PointerEvent): void {
+    const request = this.emit(
+      'lm-panel-detach-request',
+      { name: panel.name, from: source.name },
+      { cancelable: true },
+    );
+    if (request.defaultPrevented) return;
+    if (event) {
+      void this.detachPanel(panel, source, event.clientX, event.clientY);
+      return;
+    }
+    const rect = panel.getBoundingClientRect();
+    void this.detachPanel(panel, source, rect.left, rect.top);
+  }
+
+  private async detachPanel(
+    panel: LmPanel,
+    source: LmPanelZone,
+    x: number,
+    y: number,
+  ): Promise<void> {
+    if (!customElements.get('lm-window')) {
+      this.emit('lm-panel-detach', { name: panel.name, from: source.name, window: null });
+      return;
+    }
+
+    const rect = panel.getBoundingClientRect();
+    const win = document.createElement('lm-window') as LmWindow;
+    const noHeader = panel.noHeader;
+    win.open = true;
+    win.heading = panel.heading || panel.name;
+    win.x = Math.max(8, x - 24);
+    win.y = Math.max(8, y - 24);
+    win.width = Math.max(280, Math.round(rect.width || 360));
+    win.height = Math.max(180, Math.round(rect.height || 260));
+
+    panel.noHeader = true;
+    panel.panelMode = 'window';
+    panel.selected = true;
+    win.append(panel);
+    document.body.append(win);
+    this.detached.set(panel, { window: win, source, noHeader });
+    this.bringWindowToFront(win);
+    win.addEventListener('pointerdown', () => this.bringWindowToFront(win));
+    win.addEventListener('lm-close', () => this.dockPanel(panel));
+    win.addEventListener('lm-move', () => this.maybeDockFromWindow(panel));
+    this.emit('lm-panel-detach', { name: panel.name, from: source.name, window: win });
+  }
+
+  private bringWindowToFront(win: LmWindow): void {
+    this.windowZ += 1;
+    win.style.setProperty('--lm-window-z', String(this.windowZ));
+  }
+
+  private maybeDockFromWindow(panel: LmPanel): void {
+    const entry = this.detached.get(panel);
+    if (!entry) return;
+    const rect = entry.window.getBoundingClientRect();
+    const target = this.zoneAtLayoutPoint(
+      rect.left + rect.width / 2,
+      rect.top + Math.min(24, rect.height / 2),
+    );
+    if (target) this.dockPanel(panel, target);
+  }
+
+  private dockPanel(panel: LmPanel, target?: LmPanelZone): void {
+    const entry = this.detached.get(panel);
+    if (!entry) return;
+    const destination =
+      target ?? (entry.source.isConnected ? entry.source : this.relocationZones()[0]);
+    if (!destination) return;
+
+    panel.noHeader = entry.noHeader;
+    panel.panelMode = 'stack';
+    entry.window.remove();
+    this.detached.delete(panel);
+    destination.append(panel);
+    destination.select(panel.name);
+    this.emit('lm-panel-dock', { name: panel.name, to: destination.name });
+  }
+
+  private zoneAtLayoutPoint(x: number, y: number): LmPanelZone | null {
+    for (const zone of this.relocationZones()) {
+      const rect = zone.getBoundingClientRect();
+      if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) return zone;
+    }
+    return null;
   }
 
   private movePanel(panel: LmPanel, source: LmPanelZone, target: LmPanelZone, focus = false): void {
