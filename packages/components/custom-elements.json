@@ -1992,6 +1992,551 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/toast/toast.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The internal toast item created by `LmToast.show()`.\n\nIt is defined as a custom element so the region can manage it. Use `LmToast`\nto create and dismiss toasts; this class is exported as a type so callers can\ntype the value returned by `show()` and `toasts`.",
+          "name": "LmToastItem",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "ToastTone"
+              },
+              "default": "'neutral'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "duration",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "5000",
+              "attribute": "duration"
+            },
+            {
+              "kind": "field",
+              "name": "dismissible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "dismissible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "message",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "message"
+            },
+            {
+              "kind": "field",
+              "name": "action",
+              "type": {
+                "text": "ToastAction | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "timer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "remaining",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "startedAt",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "paused",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "pointerInside",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "focusInside",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "dismiss",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "reason",
+                  "default": "'api'",
+                  "type": {
+                    "text": "ToastCloseReason"
+                  }
+                }
+              ],
+              "description": "Closes the toast and emits `lm-close`."
+            },
+            {
+              "kind": "field",
+              "name": "roleName",
+              "type": {
+                "text": "'alert' | 'status'"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "startFreshTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "startTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "clearTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "pause",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resume",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerEnter",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerLeave",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusIn",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusOut",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleAction",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "ToastTone"
+              },
+              "default": "'neutral'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "duration",
+              "type": {
+                "text": "number"
+              },
+              "default": "5000",
+              "fieldName": "duration"
+            },
+            {
+              "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "dismissible"
+            },
+            {
+              "name": "message",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "message"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          }
+        },
+        {
+          "kind": "class",
+          "description": "A fixed region that queues and announces toasts.\n\nUse `show()` to create a toast. Each toast pauses its timer while hovered or\nfocused and announces through `role=\"status\"` or `role=\"alert\"`.",
+          "name": "LmToast",
+          "cssProperties": [
+            {
+              "description": "Toast background.",
+              "name": "--lm-toast-bg"
+            },
+            {
+              "description": "Toast text color.",
+              "name": "--lm-toast-color"
+            },
+            {
+              "description": "Toast border color.",
+              "name": "--lm-toast-border"
+            },
+            {
+              "description": "Accent color derived from the toast tone.",
+              "name": "--lm-toast-tone"
+            },
+            {
+              "description": "Link color for rich content.",
+              "name": "--lm-toast-link-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The toast stack wrapper.",
+              "name": "region"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "position",
+              "privacy": "public",
+              "type": {
+                "text": "ToastPosition"
+              },
+              "description": "Corner or edge where the stack is anchored.",
+              "default": "'bottom-end'",
+              "attribute": "position",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum number of visible toasts.",
+              "default": "4",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "duration",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Default auto-dismiss delay for `show()`.",
+              "default": "5000",
+              "attribute": "duration"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the region.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "toasts",
+              "type": {
+                "text": "LmToastItem[]"
+              },
+              "description": "Visible toasts, oldest first.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "LmToastItem"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "default": "{}",
+                  "type": {
+                    "text": "ToastOptions | string"
+                  }
+                }
+              ],
+              "description": "Creates and shows a toast."
+            },
+            {
+              "kind": "method",
+              "name": "dismissAll",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "reason",
+                  "default": "'api'",
+                  "type": {
+                    "text": "ToastCloseReason"
+                  }
+                }
+              ],
+              "description": "Closes every visible toast."
+            },
+            {
+              "kind": "method",
+              "name": "trim",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleToastClose",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when a toast closes. `detail.reason` is the source.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "position",
+              "type": {
+                "text": "ToastPosition"
+              },
+              "description": "Corner or edge where the stack is anchored.",
+              "default": "'bottom-end'",
+              "fieldName": "position"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum number of visible toasts.",
+              "default": "4",
+              "fieldName": "max"
+            },
+            {
+              "name": "duration",
+              "type": {
+                "text": "number"
+              },
+              "description": "Default auto-dismiss delay for `show()`.",
+              "default": "5000",
+              "fieldName": "duration"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the region.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-toast",
+          "customElement": true,
+          "summary": "Accessible toast region with a queue and auto-dismiss."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmToastItem",
+          "declaration": {
+            "name": "LmToastItem",
+            "module": "packages/components/src/toast/toast.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmToast",
+          "declaration": {
+            "name": "LmToast",
+            "module": "packages/components/src/toast/toast.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/toast/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmToast",
+          "declaration": {
+            "name": "LmToast",
+            "module": "./toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmToastItem",
+          "declaration": {
+            "name": "LmToastItem",
+            "module": "./toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ToastAction",
+          "declaration": {
+            "name": "ToastAction",
+            "module": "./toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ToastCloseReason",
+          "declaration": {
+            "name": "ToastCloseReason",
+            "module": "./toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ToastContent",
+          "declaration": {
+            "name": "ToastContent",
+            "module": "./toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ToastOptions",
+          "declaration": {
+            "name": "ToastOptions",
+            "module": "./toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ToastPosition",
+          "declaration": {
+            "name": "ToastPosition",
+            "module": "./toast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ToastTone",
+          "declaration": {
+            "name": "ToastTone",
+            "module": "./toast.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/radio-group/radio-group.ts",
       "declarations": [
         {
@@ -2842,551 +3387,6 @@
           "declaration": {
             "name": "RadioSize",
             "module": "../radio/radio.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/toast/toast.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "The internal toast item created by `LmToast.show()`.\n\nIt is defined as a custom element so the region can manage it. Use `LmToast`\nto create and dismiss toasts; this class is exported as a type so callers can\ntype the value returned by `show()` and `toasts`.",
-          "name": "LmToastItem",
-          "members": [
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "ToastTone"
-              },
-              "default": "'neutral'",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "duration",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "default": "5000",
-              "attribute": "duration"
-            },
-            {
-              "kind": "field",
-              "name": "dismissible",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "true",
-              "attribute": "dismissible",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "message",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "message"
-            },
-            {
-              "kind": "field",
-              "name": "action",
-              "type": {
-                "text": "ToastAction | null"
-              },
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "timer",
-              "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "remaining",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "startedAt",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "paused",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "pointerInside",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "focusInside",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "method",
-              "name": "dismiss",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "reason",
-                  "default": "'api'",
-                  "type": {
-                    "text": "ToastCloseReason"
-                  }
-                }
-              ],
-              "description": "Closes the toast and emits `lm-close`."
-            },
-            {
-              "kind": "field",
-              "name": "roleName",
-              "type": {
-                "text": "'alert' | 'status'"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "startFreshTimer",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "startTimer",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "clearTimer",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "pause",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "resume",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handlePointerEnter",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handlePointerLeave",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleFocusIn",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleFocusOut",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleAction",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "tone",
-              "type": {
-                "text": "ToastTone"
-              },
-              "default": "'neutral'",
-              "fieldName": "tone"
-            },
-            {
-              "name": "duration",
-              "type": {
-                "text": "number"
-              },
-              "default": "5000",
-              "fieldName": "duration"
-            },
-            {
-              "name": "dismissible",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "true",
-              "fieldName": "dismissible"
-            },
-            {
-              "name": "message",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "message"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          }
-        },
-        {
-          "kind": "class",
-          "description": "A fixed region that queues and announces toasts.\n\nUse `show()` to create a toast. Each toast pauses its timer while hovered or\nfocused and announces through `role=\"status\"` or `role=\"alert\"`.",
-          "name": "LmToast",
-          "cssProperties": [
-            {
-              "description": "Toast background.",
-              "name": "--lm-toast-bg"
-            },
-            {
-              "description": "Toast text color.",
-              "name": "--lm-toast-color"
-            },
-            {
-              "description": "Toast border color.",
-              "name": "--lm-toast-border"
-            },
-            {
-              "description": "Accent color derived from the toast tone.",
-              "name": "--lm-toast-tone"
-            },
-            {
-              "description": "Link color for rich content.",
-              "name": "--lm-toast-link-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The toast stack wrapper.",
-              "name": "region"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "position",
-              "privacy": "public",
-              "type": {
-                "text": "ToastPosition"
-              },
-              "description": "Corner or edge where the stack is anchored.",
-              "default": "'bottom-end'",
-              "attribute": "position",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "max",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum number of visible toasts.",
-              "default": "4",
-              "attribute": "max"
-            },
-            {
-              "kind": "field",
-              "name": "duration",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Default auto-dismiss delay for `show()`.",
-              "default": "5000",
-              "attribute": "duration"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the region.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "toasts",
-              "type": {
-                "text": "LmToastItem[]"
-              },
-              "description": "Visible toasts, oldest first.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "show",
-              "return": {
-                "type": {
-                  "text": "LmToastItem"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "default": "{}",
-                  "type": {
-                    "text": "ToastOptions | string"
-                  }
-                }
-              ],
-              "description": "Creates and shows a toast."
-            },
-            {
-              "kind": "method",
-              "name": "dismissAll",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "reason",
-                  "default": "'api'",
-                  "type": {
-                    "text": "ToastCloseReason"
-                  }
-                }
-              ],
-              "description": "Closes every visible toast."
-            },
-            {
-              "kind": "method",
-              "name": "trim",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handleToastClose",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when a toast closes. `detail.reason` is the source.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "position",
-              "type": {
-                "text": "ToastPosition"
-              },
-              "description": "Corner or edge where the stack is anchored.",
-              "default": "'bottom-end'",
-              "fieldName": "position"
-            },
-            {
-              "name": "max",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum number of visible toasts.",
-              "default": "4",
-              "fieldName": "max"
-            },
-            {
-              "name": "duration",
-              "type": {
-                "text": "number"
-              },
-              "description": "Default auto-dismiss delay for `show()`.",
-              "default": "5000",
-              "fieldName": "duration"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the region.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-toast",
-          "customElement": true,
-          "summary": "Accessible toast region with a queue and auto-dismiss."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmToastItem",
-          "declaration": {
-            "name": "LmToastItem",
-            "module": "packages/components/src/toast/toast.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmToast",
-          "declaration": {
-            "name": "LmToast",
-            "module": "packages/components/src/toast/toast.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/toast/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmToast",
-          "declaration": {
-            "name": "LmToast",
-            "module": "./toast.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmToastItem",
-          "declaration": {
-            "name": "LmToastItem",
-            "module": "./toast.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ToastAction",
-          "declaration": {
-            "name": "ToastAction",
-            "module": "./toast.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ToastCloseReason",
-          "declaration": {
-            "name": "ToastCloseReason",
-            "module": "./toast.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ToastContent",
-          "declaration": {
-            "name": "ToastContent",
-            "module": "./toast.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ToastOptions",
-          "declaration": {
-            "name": "ToastOptions",
-            "module": "./toast.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ToastPosition",
-          "declaration": {
-            "name": "ToastPosition",
-            "module": "./toast.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ToastTone",
-          "declaration": {
-            "name": "ToastTone",
-            "module": "./toast.js"
           }
         }
       ]
@@ -7811,6 +7811,18 @@
             },
             {
               "kind": "field",
+              "name": "autoCreated",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Removes the group automatically when it has no layout children.",
+              "default": "false",
+              "attribute": "auto-created",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "dragSizes",
               "type": {
                 "text": "number[]"
@@ -7848,7 +7860,7 @@
               "name": "relocation",
               "privacy": "private",
               "readonly": true,
-              "default": "new RelocationController<LmPanelZone>(this, { targetAtPoint: (x, y) => this.zoneAtPoint(x, y), onStart: () => { this.setAttribute('data-relocating', ''); this.relocationPanel?.setAttribute('data-relocating', ''); this.relocationSource?.setAttribute('data-relocating', ''); }, onTargetChange: (target, previous) => { previous?.removeAttribute('data-drop-target'); if (target && target !== this.relocationSource) { target.setAttribute('data-drop-target', ''); } }, onDrop: (target) => this.finishRelocation(target), onCancel: () => this.finishRelocation(null), })"
+              "default": "new RelocationController<LmPanelZone>(this, { targetAtPoint: (x, y) => this.zoneAtPoint(x, y), onStart: () => { this.setAttribute('data-relocating', ''); this.relocationPanel?.setAttribute('data-relocating', ''); this.relocationSource?.setAttribute('data-relocating', ''); }, onTargetChange: (target, previous) => { previous?.removeAttribute('data-drop-target'); if (target) target.setAttribute('data-drop-target', ''); }, onDrop: (target, event) => this.finishRelocation(target, event), onCancel: () => this.finishRelocation(null), })"
             },
             {
               "kind": "field",
@@ -7948,6 +7960,24 @@
             },
             {
               "kind": "method",
+              "name": "panelAndZoneFromPath",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ panel: LmPanel; zone: LmPanelZone } | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "path",
+                  "type": {
+                    "text": "EventTarget[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "startRelocation",
               "privacy": "private",
               "return": {
@@ -8012,6 +8042,13 @@
                   "name": "target",
                   "type": {
                     "text": "LmPanelZone | null"
+                  }
+                },
+                {
+                  "name": "event",
+                  "optional": true,
+                  "type": {
+                    "text": "PointerEvent"
                   }
                 }
               ]
@@ -8087,12 +8124,30 @@
               "name": "handleSlotChange",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "scheduleAutoRemove",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             }
           ],
           "events": [
             {
               "description": "Emitted after resizing. `detail` has `orientation` and `sizes`.",
               "name": "lm-panel-resize"
+            },
+            {
+              "description": "Emitted after moving a panel between zones.",
+              "name": "lm-panel-move"
+            },
+            {
+              "description": "Emitted after reordering a panel inside a zone.",
+              "name": "lm-panel-reorder"
             }
           ],
           "attributes": [
@@ -8130,6 +8185,15 @@
               "description": "Enables moving panels between descendant zones.",
               "default": "false",
               "fieldName": "relocatable"
+            },
+            {
+              "name": "auto-created",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Removes the group automatically when it has no layout children.",
+              "default": "false",
+              "fieldName": "autoCreated"
             }
           ],
           "superclass": {
@@ -13441,6 +13505,18 @@
             },
             {
               "kind": "field",
+              "name": "autoCreated",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Removes the zone automatically when it becomes empty.",
+              "default": "false",
+              "attribute": "auto-created",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "panels",
               "type": {
                 "text": "LmPanel[]"
@@ -13506,6 +13582,16 @@
                 }
               ],
               "description": "Focuses the tab trigger for a panel name."
+            },
+            {
+              "kind": "method",
+              "name": "scheduleAutoRemove",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
@@ -13700,6 +13786,15 @@
               "description": "Enables relocation handles on panels and tabs.",
               "default": "false",
               "fieldName": "relocatable"
+            },
+            {
+              "name": "auto-created",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Removes the zone automatically when it becomes empty.",
+              "default": "false",
+              "fieldName": "autoCreated"
             }
           ],
           "superclass": {

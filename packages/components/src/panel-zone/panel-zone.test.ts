@@ -97,4 +97,38 @@ describe('lm-panel-zone', () => {
     expect(panels[1]?.isConnected).toBe(true);
     expect(zone.panels).toHaveLength(3);
   });
+
+  it('reorders panels inside the zone', async () => {
+    const { zone } = createZone();
+    await zone.updateComplete;
+
+    const result = zone.reorderAt('properties', 1000, 0);
+    await zone.updateComplete;
+
+    expect(result).toEqual({ from: 0, to: 2 });
+    expect(zone.panels.map((panel) => panel.name)).toEqual(['styles', 'history', 'properties']);
+  });
+
+  it('removes an empty auto-created zone', async () => {
+    const { zone, panels } = createZone();
+    zone.autoCreated = true;
+    await zone.updateComplete;
+
+    panels.forEach((panel) => panel.remove());
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(zone.isConnected).toBe(false);
+  });
+
+  it('keeps an empty zone that is not auto-created', async () => {
+    const { zone, panels } = createZone();
+    await zone.updateComplete;
+
+    panels.forEach((panel) => panel.remove());
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(zone.isConnected).toBe(true);
+  });
 });

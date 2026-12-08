@@ -3521,6 +3521,12 @@ export const components: ComponentDoc[] = [
     "description": "A recursive layout node for panel zones and nested panel groups.\n\nChildren are direct `lm-panel-zone` or `lm-panel-group` elements. The group\ndistributes percentage sizes, renders a divider on every child except the\nlast and coordinates pointer and keyboard resizing.",
     "attributes": [
       {
+        "name": "auto-created",
+        "type": "boolean",
+        "default": "false",
+        "description": "Removes the group automatically when it has no layout children."
+      },
+      {
         "name": "orientation",
         "type": "ResizeOrientation",
         "default": "'horizontal'",
@@ -3546,6 +3552,12 @@ export const components: ComponentDoc[] = [
       }
     ],
     "properties": [
+      {
+        "name": "autoCreated",
+        "type": "boolean",
+        "default": "false",
+        "description": "Removes the group automatically when it has no layout children."
+      },
       {
         "name": "layoutChildren",
         "type": "Array<LmPanelZone | LmPanelGroup>",
@@ -3584,6 +3596,18 @@ export const components: ComponentDoc[] = [
       }
     ],
     "events": [
+      {
+        "name": "lm-panel-move",
+        "type": "",
+        "default": "",
+        "description": "Emitted after moving a panel between zones."
+      },
+      {
+        "name": "lm-panel-reorder",
+        "type": "",
+        "default": "",
+        "description": "Emitted after reordering a panel inside a zone."
+      },
       {
         "name": "lm-panel-resize",
         "type": "",
@@ -3629,6 +3653,12 @@ export const components: ComponentDoc[] = [
     "description": "A leaf region that arranges its `lm-panel` children as tabs or as a stack.\n\nThe zone owns selection, tab roving focus and close handling for its direct\npanels. It does not move panels between zones; that is the parent\n`lm-panel-group`'s responsibility.",
     "attributes": [
       {
+        "name": "auto-created",
+        "type": "boolean",
+        "default": "false",
+        "description": "Removes the zone automatically when it becomes empty."
+      },
+      {
         "name": "label",
         "type": "string",
         "default": "''",
@@ -3672,6 +3702,12 @@ export const components: ComponentDoc[] = [
       }
     ],
     "properties": [
+      {
+        "name": "autoCreated",
+        "type": "boolean",
+        "default": "false",
+        "description": "Removes the zone automatically when it becomes empty."
+      },
       {
         "name": "label",
         "type": "string",

@@ -74,6 +74,53 @@ describe('lm-panel-group in the browser', () => {
     expect(right.selected).toBe('one');
   });
 
+  it('reorders a tab inside its zone with the pointer', async () => {
+    const group = document.createElement('lm-panel-group') as LmPanelGroup;
+    group.relocatable = true;
+    group.style.inlineSize = '800px';
+    group.style.blockSize = '200px';
+    group.innerHTML = `
+      <lm-panel-zone name="left" label="Left">
+        <lm-panel name="a" heading="A">A</lm-panel>
+        <lm-panel name="b" heading="B">B</lm-panel>
+        <lm-panel name="c" heading="C">C</lm-panel>
+      </lm-panel-zone>
+    `;
+    const main = document.createElement('main');
+    main.append(group);
+    document.body.append(main);
+    await group.updateComplete;
+    const zone = group.querySelector('lm-panel-zone') as LmPanelZone;
+    await zone.updateComplete;
+    const handle = zone.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    const tabs = [...zone.shadowRoot!.querySelectorAll<HTMLElement>('[role="tab"]')];
+    if (!handle || !tabs[2]) throw new Error('Missing elements');
+    const handleRect = handle.getBoundingClientRect();
+    const targetRect = tabs[2]!.getBoundingClientRect();
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        clientX: handleRect.left + 4,
+        clientY: handleRect.top + 8,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: targetRect.right - 2,
+        clientY: targetRect.top + targetRect.height / 2,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    await group.updateComplete;
+
+    expect(zone.panels.map((panel) => panel.name)).toEqual(['b', 'c', 'a']);
+  });
+
   it('resizes with the pointer', async () => {
     const { group, zones } = createGroup();
     await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);

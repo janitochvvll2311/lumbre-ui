@@ -32,6 +32,8 @@ const MIN_SIZE = 10;
  * @cssprop --lm-panel-zone-border - Divider color.
  *
  * @fires lm-panel-resize - Emitted after resizing. `detail` has `orientation` and `sizes`.
+ * @fires lm-panel-move - Emitted after moving a panel between zones.
+ * @fires lm-panel-reorder - Emitted after reordering a panel inside a zone.
  */
 export class LmPanelGroup extends LumbreElement {
   static styles = panelGroupStyles;
@@ -41,6 +43,7 @@ export class LmPanelGroup extends LumbreElement {
     size: { type: Number },
     resizeHandle: { attribute: 'resize-handle', type: String, reflect: true },
     relocatable: { type: Boolean, reflect: true },
+    autoCreated: { attribute: 'auto-created', type: Boolean, reflect: true },
   };
 
   /** Split direction. */
@@ -51,6 +54,8 @@ export class LmPanelGroup extends LumbreElement {
   declare resizeHandle: ResizeOrientation | '';
   /** Enables moving panels between descendant zones. */
   declare relocatable: boolean;
+  /** Removes the group automatically when it has no layout children. */
+  declare autoCreated: boolean;
 
   private dragSizes: number[] = [];
   private relocationPanel: LmPanel | null = null;
@@ -78,11 +83,9 @@ export class LmPanelGroup extends LumbreElement {
     },
     onTargetChange: (target, previous) => {
       previous?.removeAttribute('data-drop-target');
-      if (target && target !== this.relocationSource) {
-        target.setAttribute('data-drop-target', '');
-      }
+      if (target) target.setAttribute('data-drop-target', '');
     },
-    onDrop: (target) => this.finishRelocation(target),
+    onDrop: (target, event) => this.finishRelocation(target, event),
     onCancel: () => this.finishRelocation(null),
   });
 
@@ -92,6 +95,7 @@ export class LmPanelGroup extends LumbreElement {
     this.size = Number.NaN;
     this.resizeHandle = '';
     this.relocatable = false;
+    this.autoCreated = false;
   }
 
   /** Topmost group that enables relocation for the tree. */
@@ -124,6 +128,7 @@ export class LmPanelGroup extends LumbreElement {
   protected override updated(changed: PropertyValues<this>): void {
     super.updated(changed);
     if (this.children) this.sync();
+    this.scheduleAutoRemove();
   }
 
   protected render() {
@@ -229,20 +234,12 @@ export class LmPanelGroup extends LumbreElement {
     this.resizable.start(result.index, event);
   };
 
-  private startRelocation(event: PointerEvent): boolean {
-    if (!this.relocatable || this !== this.relocationRoot) return false;
-    const path = event.composedPath();
-    const handle = path.find(
-      (node): node is HTMLElement =>
-        node instanceof HTMLElement && node.classList.contains('drag-handle'),
-    );
-    if (!handle) return false;
-
+  private panelAndZoneFromPath(path: EventTarget[]): { panel: LmPanel; zone: LmPanelZone } | null {
     const zone = path.find(
       (node): node is LmPanelZone =>
         node instanceof HTMLElement && node.localName === 'lm-panel-zone',
     );
-    if (!zone) return false;
+    if (!zone) return null;
 
     const panelElement = path.find(
       (node): node is LmPanel => node instanceof HTMLElement && node.localName === 'lm-panel',
@@ -253,13 +250,25 @@ export class LmPanelGroup extends LumbreElement {
     );
     const name = tab?.dataset.panelName;
     const panel =
-      panelElement ??
-      (name ? zone.panels.find((candidate) => candidate.name === name) : undefined) ??
-      null;
-    if (!panel || !zone.panels.includes(panel)) return false;
+      panelElement ?? (name ? zone.panels.find((candidate) => candidate.name === name) : undefined);
+    if (!panel || !zone.panels.includes(panel)) return null;
+    return { panel, zone };
+  }
 
-    this.relocationPanel = panel;
-    this.relocationSource = zone;
+  private startRelocation(event: PointerEvent): boolean {
+    if (!this.relocatable || this !== this.relocationRoot) return false;
+    const path = event.composedPath();
+    const handle = path.find(
+      (node): node is HTMLElement =>
+        node instanceof HTMLElement && node.classList.contains('drag-handle'),
+    );
+    if (!handle) return false;
+
+    const result = this.panelAndZoneFromPath(path);
+    if (!result) return false;
+
+    this.relocationPanel = result.panel;
+    this.relocationSource = result.zone;
     this.relocation.start(event);
     return true;
   }
@@ -284,7 +293,7 @@ export class LmPanelGroup extends LumbreElement {
     return null;
   }
 
-  private finishRelocation(target: LmPanelZone | null): void {
+  private finishRelocation(target: LmPanelZone | null, event?: PointerEvent): void {
     const panel = this.relocationPanel;
     const source = this.relocationSource;
     this.relocationPanel = null;
@@ -294,7 +303,23 @@ export class LmPanelGroup extends LumbreElement {
     panel?.removeAttribute('data-relocating');
     source?.removeAttribute('data-relocating');
 
-    if (panel && source && target && target !== source) this.movePanel(panel, source, target);
+    if (!panel || !source || !target) return;
+    if (target !== source) {
+      this.movePanel(panel, source, target);
+      return;
+    }
+    if (!event) return;
+
+    const result = source.reorderAt(panel.name, event.clientX, event.clientY);
+    if (result && result.from !== result.to) {
+      this.emit('lm-panel-reorder', {
+        name: panel.name,
+        zone: source.name,
+        from: result.from,
+        to: result.to,
+      });
+    }
+    void source.updateComplete.then(() => source.focusPanel(panel.name));
   }
 
   private movePanel(panel: LmPanel, source: LmPanelZone, target: LmPanelZone): void {
@@ -333,26 +358,48 @@ export class LmPanelGroup extends LumbreElement {
   }
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
+    const arrowKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+    const path = event.composedPath();
+    const target = this.panelAndZoneFromPath(path);
+
     if (
       this.relocatable &&
       this === this.relocationRoot &&
       event.altKey &&
-      ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)
+      event.shiftKey &&
+      arrowKeys.includes(event.key) &&
+      target
     ) {
-      const path = event.composedPath();
-      const zone = path.find(
-        (node): node is LmPanelZone =>
-          node instanceof HTMLElement && node.localName === 'lm-panel-zone',
-      );
-      const tab = path.find(
-        (node): node is HTMLElement =>
-          node instanceof HTMLElement && node.hasAttribute('data-lm-panel-tab'),
-      );
-      const panel = zone?.panels.find((candidate) => candidate.name === tab?.dataset.panelName);
-      if (zone && panel) {
-        this.relocateWithKeyboard(event, panel, zone);
+      const keys =
+        target.zone.layout === 'tabs' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
+      if (keys.includes(event.key)) {
+        event.preventDefault();
+        event.stopPropagation();
+        const index = target.zone.panels.indexOf(target.panel);
+        const delta = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1;
+        const result = target.zone.reorderTo(target.panel.name, index + delta);
+        if (result && result.from !== result.to) {
+          this.emit('lm-panel-reorder', {
+            name: target.panel.name,
+            zone: target.zone.name,
+            from: result.from,
+            to: result.to,
+          });
+        }
+        void target.zone.updateComplete.then(() => target.zone.focusPanel(target.panel.name));
         return;
       }
+    }
+
+    if (
+      this.relocatable &&
+      this === this.relocationRoot &&
+      event.altKey &&
+      arrowKeys.includes(event.key) &&
+      target
+    ) {
+      this.relocateWithKeyboard(event, target.panel, target.zone);
+      return;
     }
 
     const result = this.childFromHandle(event);
@@ -379,7 +426,16 @@ export class LmPanelGroup extends LumbreElement {
   private readonly handleSlotChange = (): void => {
     this.sync();
     this.requestUpdate();
+    this.scheduleAutoRemove();
   };
+
+  private scheduleAutoRemove(): void {
+    if (!this.autoCreated || !this.isConnected || !this.hasUpdated) return;
+    queueMicrotask(() => {
+      if (!this.isConnected || !this.autoCreated || this.layoutChildren.length > 0) return;
+      this.remove();
+    });
+  }
 }
 
 defineElement('lm-panel-group', LmPanelGroup);

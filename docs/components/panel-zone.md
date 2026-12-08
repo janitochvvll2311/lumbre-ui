@@ -57,6 +57,7 @@ Stack:
 | `size`          | `size`         | `number`                 | equal    | Percentage size in the group                |
 | `resize-handle` | `resizeHandle` | `horizontal \| vertical` | assigned | Divider orientation from the group          |
 | `relocatable`   | `relocatable`  | `boolean`                | `false`  | Shows relocation handles on panels and tabs |
+| `auto-created`  | `autoCreated`  | `boolean`                | `false`  | Removes the zone when it becomes empty      |
 
 ### Methods
 
@@ -108,6 +109,10 @@ Stack:
   not canceled, the zone removes the panel.
 - Closing the selected tab selects the next available panel and moves focus.
 - Panels are direct light DOM children; order follows DOM order.
+- `reorderAt` and `reorderTo` move panels inside the zone for pointer and
+  keyboard reordering; the group owns the gesture and emits `lm-panel-reorder`.
+- `auto-created` removes the zone when its last panel disappears. This allows
+  dynamic layouts to cascade empty nested groups upwards.
 
 ## Accessibility
 
