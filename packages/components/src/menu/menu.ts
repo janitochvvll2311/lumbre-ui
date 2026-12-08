@@ -129,16 +129,16 @@ export class LmMenu extends LumbreOverlayElement {
   }
 
   /** Clears every nested sheet view. @internal */
-  resetNavigation(): void {
-    this.clearNavigation(false);
+  resetNavigation(requestUpdate = true, configure = true): void {
+    this.clearNavigation(false, configure);
     for (const item of this.items) {
       item.expanded = false;
       item.submenuElement?.resetNavigation();
     }
-    this.requestUpdate();
+    if (requestUpdate) this.requestUpdate();
   }
 
-  private clearNavigation(requestUpdate = true): void {
+  private clearNavigation(requestUpdate = true, configure = true): void {
     const item = this.navigationItem;
     if (item) {
       item.removeAttribute('data-navigation-parent');
@@ -147,7 +147,7 @@ export class LmMenu extends LumbreOverlayElement {
     }
     this.navigationItem = null;
     this.removeAttribute('data-navigation-active');
-    this.floating.configure({ dismissOnEscape: true });
+    if (configure) this.floating.configure({ dismissOnEscape: true });
     if (requestUpdate) this.requestUpdate();
   }
 
@@ -217,7 +217,8 @@ export class LmMenu extends LumbreOverlayElement {
         const first = this.items.find((item) => !item.disabled);
         if (first) first.active = true;
       } else {
-        this.resetNavigation();
+        this.resetNavigation(false, false);
+        queueMicrotask(() => this.floating.configure({ dismissOnEscape: true }));
       }
     }
   }
