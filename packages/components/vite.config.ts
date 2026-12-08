@@ -26,6 +26,7 @@ export default defineConfig({
         'divider/index': fileURLToPath(new URL('./src/divider/index.ts', import.meta.url)),
         'drawer/index': fileURLToPath(new URL('./src/drawer/index.ts', import.meta.url)),
         'dropdown/index': fileURLToPath(new URL('./src/dropdown/index.ts', import.meta.url)),
+        'empty-state/index': fileURLToPath(new URL('./src/empty-state/index.ts', import.meta.url)),
         'field/index': fileURLToPath(new URL('./src/field/index.ts', import.meta.url)),
         'form/index': fileURLToPath(new URL('./src/form/index.ts', import.meta.url)),
         'format-bytes/index': fileURLToPath(
@@ -53,6 +54,7 @@ export default defineConfig({
         ),
         'scrollbar/index': fileURLToPath(new URL('./src/scrollbar/index.ts', import.meta.url)),
         'select/index': fileURLToPath(new URL('./src/select/index.ts', import.meta.url)),
+        'skeleton/index': fileURLToPath(new URL('./src/skeleton/index.ts', import.meta.url)),
         'slider/index': fileURLToPath(new URL('./src/slider/index.ts', import.meta.url)),
         'spinner/index': fileURLToPath(new URL('./src/spinner/index.ts', import.meta.url)),
         'stack/index': fileURLToPath(new URL('./src/stack/index.ts', import.meta.url)),

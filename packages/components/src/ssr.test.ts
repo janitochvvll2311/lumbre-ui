@@ -18,6 +18,7 @@ import './dialog/dialog.js';
 import './divider/divider.js';
 import './drawer/drawer.js';
 import './dropdown/dropdown.js';
+import './empty-state/empty-state.js';
 import './field/field.js';
 import './form/form.js';
 import './format-bytes/format-bytes.js';
@@ -38,6 +39,7 @@ import './radio-group/radio-group.js';
 import './relative-time/relative-time.js';
 import './scrollbar/scrollbar.js';
 import './select/select.js';
+import './skeleton/skeleton.js';
 import './slider/slider.js';
 import './spinner/spinner.js';
 import './stack/stack.js';
@@ -93,6 +95,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
       ><button slot="trigger">Actions</button><lm-option value="edit">Edit</lm-option></lm-dropdown
     >`,
   ],
+  ['lm-empty-state', html`<lm-empty-state heading="Nothing here"></lm-empty-state>`],
   ['lm-field', html`<lm-field label="Name"><input /></lm-field>`],
   ['lm-form', html`<lm-form><input name="name" /></lm-form>`],
   ['lm-format-bytes', html`<lm-format-bytes value="1536" display="long"></lm-format-bytes>`],
@@ -150,6 +153,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
       <option value="b">B</option></lm-select
     >`,
   ],
+  ['lm-skeleton', html`<lm-skeleton animated lines="3"></lm-skeleton>`],
   ['lm-slider', html`<lm-slider label="Volume" value="40"></lm-slider>`],
   ['lm-spinner', html`<lm-spinner></lm-spinner>`],
   ['lm-stack', html`<lm-stack><span>A</span></lm-stack>`],

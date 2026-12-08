@@ -23,6 +23,7 @@ import '@lumbre-ui/components/dialog';
 import '@lumbre-ui/components/divider';
 import '@lumbre-ui/components/drawer';
 import '@lumbre-ui/components/dropdown';
+import '@lumbre-ui/components/empty-state';
 import '@lumbre-ui/components/field';
 import '@lumbre-ui/components/form';
 import '@lumbre-ui/components/format-bytes';
@@ -43,6 +44,7 @@ import '@lumbre-ui/components/radio-group';
 import '@lumbre-ui/components/relative-time';
 import '@lumbre-ui/components/scrollbar';
 import '@lumbre-ui/components/select';
+import '@lumbre-ui/components/skeleton';
 import '@lumbre-ui/components/slider';
 import '@lumbre-ui/components/spinner';
 import '@lumbre-ui/components/stack';
@@ -160,6 +162,16 @@ app.innerHTML = `
     <section class="section">
       <h2>Table</h2>
       <lm-table id="demo-table" caption="Team" striped sticky-header></lm-table>
+    </section>
+
+    <section class="section">
+      <h2>Empty state &amp; skeleton</h2>
+      <div class="row">
+        <lm-empty-state compact heading="No results" description="Try another search.">
+          <lm-button slot="actions" variant="outline" size="sm">Clear filters</lm-button>
+        </lm-empty-state>
+      </div>
+      <lm-skeleton animated lines="3"></lm-skeleton>
     </section>
 
     <section class="section">

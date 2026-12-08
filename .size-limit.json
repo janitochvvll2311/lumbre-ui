@@ -78,6 +78,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-empty-state",
+    "path": "packages/components/dist/empty-state/index.js",
+    "limit": "1.2 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-field",
     "path": "packages/components/dist/field/index.js",
     "limit": "1.2 kB",
@@ -189,6 +195,12 @@
     "name": "lm-select",
     "path": "packages/components/dist/select/index.js",
     "limit": "5.2 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-skeleton",
+    "path": "packages/components/dist/skeleton/index.js",
+    "limit": "1.2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
