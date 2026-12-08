@@ -22,6 +22,8 @@ import '@lumbre-ui/components/dialog';
 import '@lumbre-ui/components/divider';
 import '@lumbre-ui/components/drawer';
 import '@lumbre-ui/components/dropdown';
+import '@lumbre-ui/components/field';
+import '@lumbre-ui/components/form';
 import '@lumbre-ui/components/format-bytes';
 import '@lumbre-ui/components/format-date';
 import '@lumbre-ui/components/format-number';
@@ -114,6 +116,23 @@ app.innerHTML = `
         <lm-button loading>Loading</lm-button>
         <lm-button aria-label="Close" variant="outline">×</lm-button>
       </div>
+    </section>
+
+    <section class="section">
+      <h2>Field &amp; form</h2>
+      <lm-form class="fields">
+        <lm-field label="Nickname" help-text="Visible to your team." required>
+          <input name="nickname" placeholder="ada" />
+        </lm-field>
+        <lm-field label="Invalid example" invalid error-message="This value is not allowed.">
+          <input name="invalid-field" value="blocked" />
+        </lm-field>
+        <lm-input label="Email" name="form-email" type="email"></lm-input>
+        <div class="row">
+          <lm-button type="submit" size="sm">Submit</lm-button>
+          <lm-button type="reset" variant="ghost" size="sm">Reset</lm-button>
+        </div>
+      </lm-form>
     </section>
 
     <section class="section">

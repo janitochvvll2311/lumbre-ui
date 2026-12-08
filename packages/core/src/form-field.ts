@@ -133,6 +133,8 @@ export interface FormFieldRenderOptions {
   field: FormFieldController;
   /** The control markup. For inline fields, it is placed next to the label. */
   control: unknown;
+  /** Id used by the label's `for`. Defaults to `field.id`. */
+  controlId?: string;
   /** Renders the label beside the control instead of above it. */
   inline?: boolean;
   /** Adds the disabled class to the inline control wrapper. */
@@ -157,13 +159,14 @@ export interface FormFieldRenderOptions {
 export function renderFormField({
   field,
   control,
+  controlId = field.id,
   inline = false,
   disabled = false,
 }: FormFieldRenderOptions) {
   const errorText = field.errorText;
 
   const label = html`
-    <label part="label" class="label" for=${field.id} id=${field.labelId}>
+    <label part="label" class="label" for=${controlId} id=${field.labelId}>
       <slot name="label">${field.label}</slot>
       ${
         field.required

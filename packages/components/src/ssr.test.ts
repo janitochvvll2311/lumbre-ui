@@ -18,6 +18,8 @@ import './dialog/dialog.js';
 import './divider/divider.js';
 import './drawer/drawer.js';
 import './dropdown/dropdown.js';
+import './field/field.js';
+import './form/form.js';
 import './format-bytes/format-bytes.js';
 import './format-date/format-date.js';
 import './format-number/format-number.js';
@@ -88,6 +90,8 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
       ><button slot="trigger">Actions</button><lm-option value="edit">Edit</lm-option></lm-dropdown
     >`,
   ],
+  ['lm-field', html`<lm-field label="Name"><input /></lm-field>`],
+  ['lm-form', html`<lm-form><input name="name" /></lm-form>`],
   ['lm-format-bytes', html`<lm-format-bytes value="1536" display="long"></lm-format-bytes>`],
   [
     'lm-format-date',
