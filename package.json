@@ -15,7 +15,7 @@
     "build:core": "cd packages/core && bun run build",
     "build:router": "cd packages/router && bun run build",
     "build:components": "cd packages/components && bun run build",
-    "build:react": "cd packages/react && bun run build",
+    "build:react": "bun run react:generate && cd packages/react && bun run build",
     "build:cem": "cem analyze --config custom-elements-manifest.config.mjs",
     "build:docs": "cd apps/docs && bun run build",
     "check:cem": "bun run build:cem && bun scripts/check-cem.mjs",

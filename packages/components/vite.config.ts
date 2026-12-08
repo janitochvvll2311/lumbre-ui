@@ -26,6 +26,13 @@ export default defineConfig({
         'divider/index': fileURLToPath(new URL('./src/divider/index.ts', import.meta.url)),
         'drawer/index': fileURLToPath(new URL('./src/drawer/index.ts', import.meta.url)),
         'dropdown/index': fileURLToPath(new URL('./src/dropdown/index.ts', import.meta.url)),
+        'format-bytes/index': fileURLToPath(
+          new URL('./src/format-bytes/index.ts', import.meta.url),
+        ),
+        'format-date/index': fileURLToPath(new URL('./src/format-date/index.ts', import.meta.url)),
+        'format-number/index': fileURLToPath(
+          new URL('./src/format-number/index.ts', import.meta.url),
+        ),
         'grid/index': fileURLToPath(new URL('./src/grid/index.ts', import.meta.url)),
         'icon/index': fileURLToPath(new URL('./src/icon/index.ts', import.meta.url)),
         'input/index': fileURLToPath(new URL('./src/input/index.ts', import.meta.url)),
@@ -35,6 +42,9 @@ export default defineConfig({
         'pagination/index': fileURLToPath(new URL('./src/pagination/index.ts', import.meta.url)),
         'radio/index': fileURLToPath(new URL('./src/radio/index.ts', import.meta.url)),
         'radio-group/index': fileURLToPath(new URL('./src/radio-group/index.ts', import.meta.url)),
+        'relative-time/index': fileURLToPath(
+          new URL('./src/relative-time/index.ts', import.meta.url),
+        ),
         'scrollbar/index': fileURLToPath(new URL('./src/scrollbar/index.ts', import.meta.url)),
         'select/index': fileURLToPath(new URL('./src/select/index.ts', import.meta.url)),
         'slider/index': fileURLToPath(new URL('./src/slider/index.ts', import.meta.url)),

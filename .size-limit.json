@@ -214,5 +214,29 @@
     "path": "packages/react/dist/index.js",
     "limit": "2 kB",
     "ignore": ["react", "react/*", "@lit/react", "@lumbre-ui/components", "@lumbre-ui/components/*"]
+  },
+  {
+    "name": "lm-format-bytes",
+    "path": "packages/components/dist/format-bytes/index.js",
+    "limit": "1.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-format-date",
+    "path": "packages/components/dist/format-date/index.js",
+    "limit": "1.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-format-number",
+    "path": "packages/components/dist/format-number/index.js",
+    "limit": "1.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-relative-time",
+    "path": "packages/components/dist/relative-time/index.js",
+    "limit": "1.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   }
 ]
