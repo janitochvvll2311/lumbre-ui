@@ -227,16 +227,42 @@ export class LmPanelGroup extends LumbreElement {
 
   private applyDelta(index: number, delta: number): void {
     const children = this.layoutChildren;
-    const first = children[index];
-    const second = children[index + 1];
-    if (!first || !second) return;
+    if (index < 0 || index >= children.length - 1) return;
 
-    const startFirst = this.dragSizes[index] ?? first.size;
-    const startSecond = this.dragSizes[index + 1] ?? second.size;
-    const total = startFirst + startSecond;
-    const nextFirst = Math.min(Math.max(startFirst + delta, MIN_SIZE), total - MIN_SIZE);
-    first.size = nextFirst;
-    second.size = total - nextFirst;
+    const start = children.map((child, childIndex) => {
+      const value = this.dragSizes[childIndex];
+      return typeof value === 'number' && Number.isFinite(value)
+        ? value
+        : Math.max(0, child.size);
+    });
+    const left = start.slice(0, index + 1);
+    const right = start.slice(index + 1);
+    const leftTotal = left.reduce((sum, size) => sum + size, 0);
+    const rightTotal = right.reduce((sum, size) => sum + size, 0);
+    const total = leftTotal + rightTotal;
+    if (total <= 0) return;
+
+    const minimumFactor = (sizes: number[]): number =>
+      sizes.length === 0 ? 0 : Math.max(...sizes.map((size) => MIN_SIZE / Math.max(size, 0.0001)));
+    const minLeft = leftTotal * minimumFactor(left);
+    const maxLeft = total - rightTotal * minimumFactor(right);
+    const nextLeftTotal =
+      maxLeft <= minLeft
+        ? Math.min(Math.max(leftTotal, minLeft), total)
+        : Math.min(Math.max(leftTotal + delta, minLeft), maxLeft);
+
+    const leftScale = leftTotal > 0 ? nextLeftTotal / leftTotal : 1;
+    const rightScale = rightTotal > 0 ? (total - nextLeftTotal) / rightTotal : 1;
+
+    let cursor = 0;
+    for (const size of left) {
+      children[cursor]!.size = Math.max(0, size) * leftScale;
+      cursor += 1;
+    }
+    for (const size of right) {
+      children[cursor]!.size = Math.max(0, size) * rightScale;
+      cursor += 1;
+    }
     this.applySizes();
   }
 

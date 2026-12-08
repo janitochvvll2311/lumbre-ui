@@ -114,10 +114,13 @@ Explicit sizes:
 - Pointer resizing is delegated to `ResizableController` in core.
 - Keyboard resizing: Left/Right on horizontal dividers, Up/Down on vertical
   dividers; Shift increases the step from 2% to 10%.
-- Resizing clamps both adjacent children to 10%.
-- Only the two children sharing the dragged divider change size. A divider inside
-  a nested group is owned by that group; ancestor groups do not resize their own
-  children in response.
+- Resizing splits the children into two sides at the dragged divider. The side
+  that gains space expands proportionally and the side that loses space shrinks
+  proportionally, so the divider still follows the pointer exactly. This is the
+  current experimental UX and can be reverted at the
+  `checkpoint/pre-proportional-resize` tag.
+- A divider inside a nested group is owned by that group; ancestor groups do not
+  resize their own children in response.
 - Nested groups resize independently.
 - `lm-panel-resize` is emitted after pointer and keyboard resizing.
 - With `relocatable`, panel and tab drag handles move a panel between descendant
