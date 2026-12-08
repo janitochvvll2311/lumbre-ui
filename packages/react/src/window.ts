@@ -10,6 +10,7 @@ export const Window = createComponent({
   displayName: 'Window',
   events: {
     onLmClose: 'lm-close',
+    onLmDrag: 'lm-drag',
     onLmMove: 'lm-move',
     onLmResize: 'lm-resize',
     onLmMaximize: 'lm-maximize',

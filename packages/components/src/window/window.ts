@@ -111,6 +111,7 @@ if (typeof window !== 'undefined') window.addEventListener('resize', scheduleWin
  * @cssprop --lm-window-min-block - CSS minimum height.
  *
  * @fires lm-close - Emitted when the close button is used.
+ * @fires lm-drag - Emitted while dragging a window. `detail` has `x`, `y`, `clientX` and `clientY`.
  * @fires lm-move - Emitted after dragging. `detail` has `x` and `y`.
  * @fires lm-resize - Emitted after resizing. `detail` has `x`, `y`, `width` and `height`.
  * @fires lm-maximize - Emitted when the window is maximized.
@@ -366,6 +367,14 @@ export class LmWindow extends LumbreElement {
     this.x = x;
     this.y = y;
     this.clampPosition();
+    if (drag.mode === 'move') {
+      this.emit('lm-drag', {
+        x: this.x,
+        y: this.y,
+        clientX: event.clientX,
+        clientY: event.clientY,
+      });
+    }
   };
 
   private readonly handlePointerUp = (): void => {

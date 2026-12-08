@@ -122,14 +122,15 @@ Headerless window:
 
 ### Events
 
-| Event         | Detail                    | Description                  |
-| ------------- | ------------------------- | ---------------------------- |
-| `lm-close`    | —                         | Close button used            |
-| `lm-move`     | `{ x, y }`                | Emitted after dragging       |
-| `lm-resize`   | `{ x, y, width, height }` | Emitted after resizing       |
-| `lm-maximize` | —                         | Window maximized             |
-| `lm-minimize` | —                         | Window minimized             |
-| `lm-restore`  | —                         | Window restored from max/min |
+| Event         | Detail                       | Description                  |
+| ------------- | ---------------------------- | ---------------------------- |
+| `lm-close`    | —                            | Close button used            |
+| `lm-drag`     | `{ x, y, clientX, clientY }` | Continuous while dragging    |
+| `lm-move`     | `{ x, y }`                   | Emitted after dragging       |
+| `lm-resize`   | `{ x, y, width, height }`    | Emitted after resizing       |
+| `lm-maximize` | —                            | Window maximized             |
+| `lm-minimize` | —                            | Window minimized             |
+| `lm-restore`  | —                            | Window restored from max/min |
 
 ### CSS custom properties
 
@@ -163,11 +164,11 @@ Headerless window:
 - `maximized`, `minimized`, `maximizable` and `minimizable` are independent:
   programmatic state changes work even when the matching control is hidden.
 - Header buttons and actions do not start a drag.
-- The window does not dock itself. Hosts listen to the pure `lm-move` event and
-  decide when a window is over a panel zone. A floating window may contain a
-  single panel, a panel zone or a panel group. The playground moves every
-  contained panel into the target zone, preserving order, and removes the
-  window; a panel group is flattened into that zone.
+- The window does not dock itself. Hosts listen to the pure `lm-drag` event to
+  preview a target and `lm-move` to commit. A floating window may contain a
+  single panel, a panel zone or a panel group. The playground outlines the target
+  zone, shows the split half when the pointer is near an edge, docks in the
+  center and flattens groups into the target zone.
 - Without a header, a thin `drag-region` at the top remains draggable.
 - A minimized window without a header renders nothing; use the `minimized`
   property to restore it.
