@@ -569,115 +569,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/divider/divider.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
-          "name": "LmDivider",
-          "cssProperties": [
-            {
-              "description": "Line color.",
-              "name": "--lm-divider-color"
-            },
-            {
-              "description": "Line thickness.",
-              "name": "--lm-divider-thickness"
-            },
-            {
-              "description": "Minimum length of a vertical divider.",
-              "name": "--lm-divider-length"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The separator line.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "vertical",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "attribute": "vertical",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "decorative",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "attribute": "decorative",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "vertical",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "fieldName": "vertical"
-            },
-            {
-              "name": "decorative",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "fieldName": "decorative"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-divider",
-          "customElement": true,
-          "summary": "Horizontal or vertical separator with an optional decorative mode."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "packages/components/src/divider/divider.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/divider/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "./divider.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/format-date/index.ts",
       "declarations": [],
       "exports": [
@@ -1065,6 +956,115 @@
           "declaration": {
             "name": "LmFormatDate",
             "module": "packages/components/src/format-date/format-date.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/divider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
+          "name": "LmDivider",
+          "cssProperties": [
+            {
+              "description": "Line color.",
+              "name": "--lm-divider-color"
+            },
+            {
+              "description": "Line thickness.",
+              "name": "--lm-divider-thickness"
+            },
+            {
+              "description": "Minimum length of a vertical divider.",
+              "name": "--lm-divider-length"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The separator line.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "vertical",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "attribute": "vertical",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "attribute": "decorative",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "vertical",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "fieldName": "vertical"
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "fieldName": "decorative"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-divider",
+          "customElement": true,
+          "summary": "Horizontal or vertical separator with an optional decorative mode."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "packages/components/src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "./divider.js"
           }
         }
       ]
@@ -7264,231 +7264,132 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/list/list-item.ts",
+      "path": "packages/components/src/form/form.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "An item inside `lm-list`.\n\nIt inherits the shared `value`, `label` and `disabled` contract from\n`LumbreItemElement` plus the `media`, `label`, `description` and default\nslots.",
-          "name": "LmListItem",
-          "cssParts": [
-            {
-              "description": "The item surface.",
-              "name": "base"
-            },
-            {
-              "description": "Leading media wrapper.",
-              "name": "media"
-            },
-            {
-              "description": "Text content wrapper.",
-              "name": "content"
-            }
-          ],
+          "description": "A form coordinator that keeps a native `<form>` in its light DOM.\n\nExisting children are moved into the form when it is created, so form\nassociation keeps working for `LumbreFormControl` elements and native\ncontrols. New direct children are adopted into the form automatically.",
+          "name": "LmForm",
           "slots": [
             {
-              "description": "Item content.",
-              "name": ""
-            },
-            {
-              "description": "Leading media.",
-              "name": "media"
-            },
-            {
-              "description": "Item label.",
-              "name": "label"
-            },
-            {
-              "description": "Secondary text.",
-              "name": "description"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the item is selected. Managed by `lm-list`.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the item is selected. Managed by `lm-list`.",
-              "default": "false",
-              "fieldName": "selected"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreItemElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-list-item",
-          "customElement": true,
-          "summary": "List item with selection state."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmListItem",
-          "declaration": {
-            "name": "LmListItem",
-            "module": "packages/components/src/list/list-item.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/list/list.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A vertical list of `lm-list-item` elements with optional selection and roving\nfocus.",
-          "name": "LmList",
-          "cssProperties": [
-            {
-              "description": "Minimum item height.",
-              "name": "--lm-list-item-min-height"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The list container.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-list-item` elements.",
+              "description": "Form controls.",
               "name": ""
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "selectionMode",
+              "name": "action",
               "privacy": "public",
               "type": {
-                "text": "ListSelectionMode"
+                "text": "string"
               },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "attribute": "selection-mode",
+              "description": "Submission URL.",
+              "default": "''",
+              "attribute": "action"
+            },
+            {
+              "kind": "field",
+              "name": "method",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "HTTP method.",
+              "default": "''",
+              "attribute": "method"
+            },
+            {
+              "kind": "field",
+              "name": "noValidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Skips native validation on submit.",
+              "default": "false",
+              "attribute": "novalidate",
               "reflects": true
             },
             {
               "kind": "field",
-              "name": "value",
-              "privacy": "public",
+              "name": "formElement",
               "type": {
-                "text": "string"
+                "text": "HTMLFormElement | null"
               },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the list.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "collection",
               "privacy": "private",
-              "readonly": true,
-              "default": "new ItemCollectionController(this)"
+              "default": "null"
             },
             {
               "kind": "field",
-              "name": "selectedValues",
+              "name": "observer",
               "type": {
-                "text": "string[]"
+                "text": "MutationObserver | null"
               },
-              "description": "Selected values, in DOM order.",
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "moving",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The native form managed by this element.",
               "readonly": true
             },
             {
               "kind": "method",
-              "name": "select",
+              "name": "submit",
               "return": {
                 "type": {
                   "text": "void"
                 }
               },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "default": "true"
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects or deselects an item by value."
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
+              "description": "Submits the form through the native validation path."
             },
             {
               "kind": "method",
-              "name": "itemFromEvent",
-              "privacy": "private",
+              "name": "reset",
               "return": {
                 "type": {
-                  "text": "LmListItem | null"
+                  "text": "void"
                 }
               },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
+              "description": "Resets all controls to their default values."
             },
             {
               "kind": "method",
-              "name": "syncItems",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Runs native validation without reporting it."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Runs native validation and reports the first error."
+            },
+            {
+              "kind": "method",
+              "name": "ensureForm",
               "privacy": "private",
               "return": {
                 "type": {
@@ -7498,49 +7399,17 @@
             },
             {
               "kind": "method",
-              "name": "focusItem",
+              "name": "adoptChildren",
               "privacy": "private",
               "return": {
                 "type": {
                   "text": "void"
                 }
-              },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
+              }
             },
             {
               "kind": "method",
-              "name": "setItemSelected",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "element",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "emitChange",
+              "name": "syncForm",
               "privacy": "private",
               "return": {
                 "type": {
@@ -7549,88 +7418,66 @@
               }
             }
           ],
-          "events": [
-            {
-              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
-              "name": "lm-change"
-            }
-          ],
           "attributes": [
             {
-              "name": "selection-mode",
-              "type": {
-                "text": "ListSelectionMode"
-              },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "fieldName": "selectionMode"
-            },
-            {
-              "name": "value",
+              "name": "action",
               "type": {
                 "text": "string"
               },
-              "description": "Selected value in single-selection mode.",
+              "description": "Submission URL.",
               "default": "''",
-              "fieldName": "value"
+              "fieldName": "action"
             },
             {
-              "name": "label",
+              "name": "method",
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name for the list.",
+              "description": "HTTP method.",
               "default": "''",
-              "fieldName": "label"
+              "fieldName": "method"
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Skips native validation on submit.",
+              "default": "false",
+              "fieldName": "noValidate"
             }
           ],
           "superclass": {
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-list",
+          "tagName": "lm-form",
           "customElement": true,
-          "summary": "Selectable list with keyboard navigation."
+          "summary": "Native form wrapper with form-associated controls."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmList",
+          "name": "LmForm",
           "declaration": {
-            "name": "LmList",
-            "module": "packages/components/src/list/list.ts"
+            "name": "LmForm",
+            "module": "packages/components/src/form/form.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/list/index.ts",
+      "path": "packages/components/src/form/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmList",
+          "name": "LmForm",
           "declaration": {
-            "name": "LmList",
-            "module": "./list.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ListSelectionMode",
-          "declaration": {
-            "name": "ListSelectionMode",
-            "module": "./list.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmListItem",
-          "declaration": {
-            "name": "LmListItem",
-            "module": "./list-item.js"
+            "name": "LmForm",
+            "module": "./form.js"
           }
         }
       ]
@@ -8163,220 +8010,373 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/form/form.ts",
+      "path": "packages/components/src/list/list-item.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A form coordinator that keeps a native `<form>` in its light DOM.\n\nExisting children are moved into the form when it is created, so form\nassociation keeps working for `LumbreFormControl` elements and native\ncontrols. New direct children are adopted into the form automatically.",
-          "name": "LmForm",
+          "description": "An item inside `lm-list`.\n\nIt inherits the shared `value`, `label` and `disabled` contract from\n`LumbreItemElement` plus the `media`, `label`, `description` and default\nslots.",
+          "name": "LmListItem",
+          "cssParts": [
+            {
+              "description": "The item surface.",
+              "name": "base"
+            },
+            {
+              "description": "Leading media wrapper.",
+              "name": "media"
+            },
+            {
+              "description": "Text content wrapper.",
+              "name": "content"
+            }
+          ],
           "slots": [
             {
-              "description": "Form controls.",
+              "description": "Item content.",
               "name": ""
+            },
+            {
+              "description": "Leading media.",
+              "name": "media"
+            },
+            {
+              "description": "Item label.",
+              "name": "label"
+            },
+            {
+              "description": "Secondary text.",
+              "name": "description"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "action",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Submission URL.",
-              "default": "''",
-              "attribute": "action"
-            },
-            {
-              "kind": "field",
-              "name": "method",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "HTTP method.",
-              "default": "''",
-              "attribute": "method"
-            },
-            {
-              "kind": "field",
-              "name": "noValidate",
+              "name": "selected",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
-              "description": "Skips native validation on submit.",
+              "description": "Whether the item is selected. Managed by `lm-list`.",
               "default": "false",
-              "attribute": "novalidate",
+              "attribute": "selected",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "formElement",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "observer",
-              "type": {
-                "text": "MutationObserver | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "moving",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "description": "The native form managed by this element.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "submit",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Submits the form through the native validation path."
-            },
-            {
-              "kind": "method",
-              "name": "reset",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Resets all controls to their default values."
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "description": "Runs native validation without reporting it."
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "description": "Runs native validation and reports the first error."
-            },
-            {
-              "kind": "method",
-              "name": "ensureForm",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "adoptChildren",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncForm",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
             }
           ],
           "attributes": [
             {
-              "name": "action",
-              "type": {
-                "text": "string"
-              },
-              "description": "Submission URL.",
-              "default": "''",
-              "fieldName": "action"
-            },
-            {
-              "name": "method",
-              "type": {
-                "text": "string"
-              },
-              "description": "HTTP method.",
-              "default": "''",
-              "fieldName": "method"
-            },
-            {
-              "name": "novalidate",
+              "name": "selected",
               "type": {
                 "text": "boolean"
               },
-              "description": "Skips native validation on submit.",
+              "description": "Whether the item is selected. Managed by `lm-list`.",
               "default": "false",
-              "fieldName": "noValidate"
+              "fieldName": "selected"
             }
           ],
           "superclass": {
-            "name": "LumbreElement",
+            "name": "LumbreItemElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-form",
+          "tagName": "lm-list-item",
           "customElement": true,
-          "summary": "Native form wrapper with form-associated controls."
+          "summary": "List item with selection state."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmForm",
+          "name": "LmListItem",
           "declaration": {
-            "name": "LmForm",
-            "module": "packages/components/src/form/form.ts"
+            "name": "LmListItem",
+            "module": "packages/components/src/list/list-item.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/form/index.ts",
+      "path": "packages/components/src/list/list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A vertical list of `lm-list-item` elements with optional selection and roving\nfocus.",
+          "name": "LmList",
+          "cssProperties": [
+            {
+              "description": "Minimum item height.",
+              "name": "--lm-list-item-min-height"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The list container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-list-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selectionMode",
+              "privacy": "public",
+              "type": {
+                "text": "ListSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "attribute": "selection-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the list.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "collection",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ItemCollectionController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "selectedValues",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "default": "true"
+                },
+                {
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects or deselects an item by value."
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "itemFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmListItem | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusItem",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setItemSelected",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "emitChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selection-mode",
+              "type": {
+                "text": "ListSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "fieldName": "selectionMode"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the list.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-list",
+          "customElement": true,
+          "summary": "Selectable list with keyboard navigation."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmList",
+          "declaration": {
+            "name": "LmList",
+            "module": "packages/components/src/list/list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/list/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmForm",
+          "name": "LmList",
           "declaration": {
-            "name": "LmForm",
-            "module": "./form.js"
+            "name": "LmList",
+            "module": "./list.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ListSelectionMode",
+          "declaration": {
+            "name": "ListSelectionMode",
+            "module": "./list.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmListItem",
+          "declaration": {
+            "name": "LmListItem",
+            "module": "./list-item.js"
           }
         }
       ]
@@ -9478,6 +9478,191 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/badge/badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A compact label for status, counts or categories.\n\nThe default slot holds the badge content. Badges are not interactive; use a\nbutton or link when the label needs an action.",
+          "name": "LmBadge",
+          "cssProperties": [
+            {
+              "description": "Background color.",
+              "name": "--lm-badge-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--lm-badge-color"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-badge-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-badge-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The badge container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The badge content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeTone"
+              },
+              "description": "Semantic color.",
+              "default": "'neutral'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'soft'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "description": "Badge size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pill",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses a fully rounded shape.",
+              "default": "false",
+              "attribute": "pill",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "BadgeTone"
+              },
+              "description": "Semantic color.",
+              "default": "'neutral'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'soft'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "description": "Badge size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "pill",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses a fully rounded shape.",
+              "default": "false",
+              "fieldName": "pill"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-badge",
+          "customElement": true,
+          "summary": "Compact status or category label with tones and variants."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBadge",
+          "declaration": {
+            "name": "LmBadge",
+            "module": "packages/components/src/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/badge/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBadge",
+          "declaration": {
+            "name": "LmBadge",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeSize",
+          "declaration": {
+            "name": "BadgeSize",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeTone",
+          "declaration": {
+            "name": "BadgeTone",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeVariant",
+          "declaration": {
+            "name": "BadgeVariant",
+            "module": "./badge.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/window/window.ts",
       "declarations": [
         {
@@ -10208,6 +10393,158 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/empty-state/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmEmptyState",
+          "declaration": {
+            "name": "LmEmptyState",
+            "module": "./empty-state.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/empty-state/empty-state.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A centered empty-state message with optional icon and actions.",
+          "name": "LmEmptyState",
+          "cssParts": [
+            {
+              "description": "The centered container.",
+              "name": "base"
+            },
+            {
+              "description": "Icon wrapper.",
+              "name": "icon"
+            },
+            {
+              "description": "Heading.",
+              "name": "heading"
+            },
+            {
+              "description": "Description.",
+              "name": "description"
+            },
+            {
+              "description": "Action wrapper.",
+              "name": "actions"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Additional content.",
+              "name": ""
+            },
+            {
+              "description": "Leading icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Replaces the heading.",
+              "name": "heading"
+            },
+            {
+              "description": "Replaces the description.",
+              "name": "description"
+            },
+            {
+              "description": "Action buttons.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Main message.",
+              "default": "''",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Supporting message.",
+              "default": "''",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "compact",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reduces vertical padding.",
+              "default": "false",
+              "attribute": "compact",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Main message.",
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Supporting message.",
+              "default": "''",
+              "fieldName": "description"
+            },
+            {
+              "name": "compact",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reduces vertical padding.",
+              "default": "false",
+              "fieldName": "compact"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-empty-state",
+          "customElement": true,
+          "summary": "Empty-state placeholder."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmEmptyState",
+          "declaration": {
+            "name": "LmEmptyState",
+            "module": "packages/components/src/empty-state/empty-state.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/format-number/format-number.ts",
       "declarations": [
         {
@@ -10445,343 +10782,6 @@
           "declaration": {
             "name": "FormatNumberType",
             "module": "./format-number.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/empty-state/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmEmptyState",
-          "declaration": {
-            "name": "LmEmptyState",
-            "module": "./empty-state.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/empty-state/empty-state.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A centered empty-state message with optional icon and actions.",
-          "name": "LmEmptyState",
-          "cssParts": [
-            {
-              "description": "The centered container.",
-              "name": "base"
-            },
-            {
-              "description": "Icon wrapper.",
-              "name": "icon"
-            },
-            {
-              "description": "Heading.",
-              "name": "heading"
-            },
-            {
-              "description": "Description.",
-              "name": "description"
-            },
-            {
-              "description": "Action wrapper.",
-              "name": "actions"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Additional content.",
-              "name": ""
-            },
-            {
-              "description": "Leading icon.",
-              "name": "icon"
-            },
-            {
-              "description": "Replaces the heading.",
-              "name": "heading"
-            },
-            {
-              "description": "Replaces the description.",
-              "name": "description"
-            },
-            {
-              "description": "Action buttons.",
-              "name": "actions"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "heading",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Main message.",
-              "default": "''",
-              "attribute": "heading"
-            },
-            {
-              "kind": "field",
-              "name": "description",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Supporting message.",
-              "default": "''",
-              "attribute": "description"
-            },
-            {
-              "kind": "field",
-              "name": "compact",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Reduces vertical padding.",
-              "default": "false",
-              "attribute": "compact",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "heading",
-              "type": {
-                "text": "string"
-              },
-              "description": "Main message.",
-              "default": "''",
-              "fieldName": "heading"
-            },
-            {
-              "name": "description",
-              "type": {
-                "text": "string"
-              },
-              "description": "Supporting message.",
-              "default": "''",
-              "fieldName": "description"
-            },
-            {
-              "name": "compact",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Reduces vertical padding.",
-              "default": "false",
-              "fieldName": "compact"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-empty-state",
-          "customElement": true,
-          "summary": "Empty-state placeholder."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmEmptyState",
-          "declaration": {
-            "name": "LmEmptyState",
-            "module": "packages/components/src/empty-state/empty-state.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/badge/badge.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A compact label for status, counts or categories.\n\nThe default slot holds the badge content. Badges are not interactive; use a\nbutton or link when the label needs an action.",
-          "name": "LmBadge",
-          "cssProperties": [
-            {
-              "description": "Background color.",
-              "name": "--lm-badge-bg"
-            },
-            {
-              "description": "Text color.",
-              "name": "--lm-badge-color"
-            },
-            {
-              "description": "Border color.",
-              "name": "--lm-badge-border"
-            },
-            {
-              "description": "Corner radius.",
-              "name": "--lm-badge-radius"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The badge container.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The badge content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeTone"
-              },
-              "description": "Semantic color.",
-              "default": "'neutral'",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "variant",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'soft'",
-              "attribute": "variant",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeSize"
-              },
-              "description": "Badge size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "pill",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Uses a fully rounded shape.",
-              "default": "false",
-              "attribute": "pill",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "tone",
-              "type": {
-                "text": "BadgeTone"
-              },
-              "description": "Semantic color.",
-              "default": "'neutral'",
-              "fieldName": "tone"
-            },
-            {
-              "name": "variant",
-              "type": {
-                "text": "BadgeVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'soft'",
-              "fieldName": "variant"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "BadgeSize"
-              },
-              "description": "Badge size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "pill",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Uses a fully rounded shape.",
-              "default": "false",
-              "fieldName": "pill"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-badge",
-          "customElement": true,
-          "summary": "Compact status or category label with tones and variants."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmBadge",
-          "declaration": {
-            "name": "LmBadge",
-            "module": "packages/components/src/badge/badge.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/badge/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmBadge",
-          "declaration": {
-            "name": "LmBadge",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeSize",
-          "declaration": {
-            "name": "BadgeSize",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeTone",
-          "declaration": {
-            "name": "BadgeTone",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeVariant",
-          "declaration": {
-            "name": "BadgeVariant",
-            "module": "./badge.js"
           }
         }
       ]
@@ -14781,6 +14781,327 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/skeleton/skeleton.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A loading placeholder for arbitrary shapes and shape groups.\n\n`text`, `rect` and `circle` are shortcuts. Use `width`, `height`, `radius`\nand `aspect-ratio` to describe custom shapes, and `count` plus `direction` to\nrepeat them.",
+          "name": "LmSkeleton",
+          "cssProperties": [
+            {
+              "description": "Skeleton width.",
+              "name": "--lm-skeleton-width"
+            },
+            {
+              "description": "Skeleton height.",
+              "name": "--lm-skeleton-height"
+            },
+            {
+              "description": "Border radius.",
+              "name": "--lm-skeleton-radius"
+            },
+            {
+              "description": "Gap between shapes.",
+              "name": "--lm-skeleton-gap"
+            },
+            {
+              "description": "Animation duration.",
+              "name": "--lm-skeleton-duration"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "SkeletonVariant"
+              },
+              "description": "Shape shortcut.",
+              "default": "'text'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "animation",
+              "privacy": "public",
+              "type": {
+                "text": "SkeletonAnimation"
+              },
+              "description": "Animation mode.",
+              "default": "'none'",
+              "attribute": "animation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "direction",
+              "privacy": "public",
+              "type": {
+                "text": "SkeletonDirection"
+              },
+              "description": "Repeat direction for multiple shapes.",
+              "default": "'column'",
+              "attribute": "direction",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "width",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS width.",
+              "default": "''",
+              "attribute": "width"
+            },
+            {
+              "kind": "field",
+              "name": "height",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS height.",
+              "default": "''",
+              "attribute": "height"
+            },
+            {
+              "kind": "field",
+              "name": "radius",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS border radius.",
+              "default": "''",
+              "attribute": "radius"
+            },
+            {
+              "kind": "field",
+              "name": "aspectRatio",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS aspect ratio, for example `16 / 9`.",
+              "default": "''",
+              "attribute": "aspect-ratio"
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of shapes.",
+              "default": "0",
+              "attribute": "count"
+            },
+            {
+              "kind": "field",
+              "name": "lastWidth",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional different width for the last text line.",
+              "default": "''",
+              "attribute": "last-width"
+            },
+            {
+              "kind": "field",
+              "name": "lines",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Backwards-compatible alias for `count` in text mode.",
+              "default": "1",
+              "attribute": "lines"
+            },
+            {
+              "kind": "field",
+              "name": "animated",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Backwards-compatible shorthand for `animation=\"shimmer\"`.",
+              "default": "false",
+              "attribute": "animated",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible loading label. Omit to keep the skeleton decorative.",
+              "default": "''",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "SkeletonVariant"
+              },
+              "description": "Shape shortcut.",
+              "default": "'text'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "animation",
+              "type": {
+                "text": "SkeletonAnimation"
+              },
+              "description": "Animation mode.",
+              "default": "'none'",
+              "fieldName": "animation"
+            },
+            {
+              "name": "direction",
+              "type": {
+                "text": "SkeletonDirection"
+              },
+              "description": "Repeat direction for multiple shapes.",
+              "default": "'column'",
+              "fieldName": "direction"
+            },
+            {
+              "name": "width",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS width.",
+              "default": "''",
+              "fieldName": "width"
+            },
+            {
+              "name": "height",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS height.",
+              "default": "''",
+              "fieldName": "height"
+            },
+            {
+              "name": "radius",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS border radius.",
+              "default": "''",
+              "fieldName": "radius"
+            },
+            {
+              "name": "aspect-ratio",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS aspect ratio, for example `16 / 9`.",
+              "default": "''",
+              "fieldName": "aspectRatio"
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of shapes.",
+              "default": "0",
+              "fieldName": "count"
+            },
+            {
+              "name": "last-width",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional different width for the last text line.",
+              "default": "''",
+              "fieldName": "lastWidth"
+            },
+            {
+              "name": "lines",
+              "type": {
+                "text": "number"
+              },
+              "description": "Backwards-compatible alias for `count` in text mode.",
+              "default": "1",
+              "fieldName": "lines"
+            },
+            {
+              "name": "animated",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Backwards-compatible shorthand for `animation=\"shimmer\"`.",
+              "default": "false",
+              "fieldName": "animated"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible loading label. Omit to keep the skeleton decorative.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-skeleton",
+          "customElement": true,
+          "summary": "Loading skeleton."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSkeleton",
+          "declaration": {
+            "name": "LmSkeleton",
+            "module": "packages/components/src/skeleton/skeleton.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/skeleton/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSkeleton",
+          "declaration": {
+            "name": "LmSkeleton",
+            "module": "./skeleton.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SkeletonVariant",
+          "declaration": {
+            "name": "SkeletonVariant",
+            "module": "./skeleton.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/option/index.ts",
       "declarations": [],
       "exports": [
@@ -14869,177 +15190,6 @@
           "declaration": {
             "name": "LmOption",
             "module": "packages/components/src/option/option.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/skeleton/skeleton.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A loading placeholder for text, rectangles and circles.",
-          "name": "LmSkeleton",
-          "cssProperties": [
-            {
-              "description": "Skeleton width.",
-              "name": "--lm-skeleton-width"
-            },
-            {
-              "description": "Skeleton height.",
-              "name": "--lm-skeleton-height"
-            },
-            {
-              "description": "Gap between text lines.",
-              "name": "--lm-skeleton-gap"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "variant",
-              "privacy": "public",
-              "type": {
-                "text": "SkeletonVariant"
-              },
-              "description": "Shape variant.",
-              "default": "'text'",
-              "attribute": "variant",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "width",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "CSS width.",
-              "default": "''",
-              "attribute": "width"
-            },
-            {
-              "kind": "field",
-              "name": "height",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "CSS height.",
-              "default": "''",
-              "attribute": "height"
-            },
-            {
-              "kind": "field",
-              "name": "lines",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Number of text lines.",
-              "default": "1",
-              "attribute": "lines"
-            },
-            {
-              "kind": "field",
-              "name": "animated",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables the shimmer animation.",
-              "default": "false",
-              "attribute": "animated",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "variant",
-              "type": {
-                "text": "SkeletonVariant"
-              },
-              "description": "Shape variant.",
-              "default": "'text'",
-              "fieldName": "variant"
-            },
-            {
-              "name": "width",
-              "type": {
-                "text": "string"
-              },
-              "description": "CSS width.",
-              "default": "''",
-              "fieldName": "width"
-            },
-            {
-              "name": "height",
-              "type": {
-                "text": "string"
-              },
-              "description": "CSS height.",
-              "default": "''",
-              "fieldName": "height"
-            },
-            {
-              "name": "lines",
-              "type": {
-                "text": "number"
-              },
-              "description": "Number of text lines.",
-              "default": "1",
-              "fieldName": "lines"
-            },
-            {
-              "name": "animated",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables the shimmer animation.",
-              "default": "false",
-              "fieldName": "animated"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-skeleton",
-          "customElement": true,
-          "summary": "Loading skeleton."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSkeleton",
-          "declaration": {
-            "name": "LmSkeleton",
-            "module": "packages/components/src/skeleton/skeleton.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/skeleton/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSkeleton",
-          "declaration": {
-            "name": "LmSkeleton",
-            "module": "./skeleton.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "SkeletonVariant",
-          "declaration": {
-            "name": "SkeletonVariant",
-            "module": "./skeleton.js"
           }
         }
       ]
