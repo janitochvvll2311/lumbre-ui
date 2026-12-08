@@ -171,6 +171,10 @@
       "types": "./dist/panel-group/index.d.ts",
       "import": "./dist/panel-group/index.js"
     },
+    "./popover": {
+      "types": "./dist/popover/index.d.ts",
+      "import": "./dist/popover/index.js"
+    },
     "./progress": {
       "types": "./dist/progress/index.d.ts",
       "import": "./dist/progress/index.js"

@@ -180,6 +180,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-popover",
+    "path": "packages/components/dist/popover/index.js",
+    "limit": "2.2 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-progress",
     "path": "packages/components/dist/progress/index.js",
     "limit": "1.5 kB",

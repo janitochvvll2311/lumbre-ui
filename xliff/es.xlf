@@ -174,6 +174,10 @@
   <source>Dismiss</source>
   <target state="translated">Descartar</target>
 </trans-unit>
+<trans-unit id="popover.label">
+  <source>Dialog</source>
+  <target state="translated">Diálogo</target>
+</trans-unit>
 <trans-unit id="progress.label">
   <source>Loading</source>
   <target state="translated">Cargando</target>

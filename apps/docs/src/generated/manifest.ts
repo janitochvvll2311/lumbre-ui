@@ -4526,6 +4526,126 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-popover",
+    "name": "LmPopover",
+    "summary": "Generic anchored popover with dialog semantics.",
+    "description": "A generic anchored popover with dialog semantics.\n\nThe trigger is supplied through the `trigger` slot and the content through\nthe default slot. The component only owns opening, closing, positioning and\nthe trigger ARIA; the content is entirely composed by the application.",
+    "attributes": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when the trigger text is not enough."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables opening the popover."
+      },
+      {
+        "name": "trigger",
+        "type": "PopoverTrigger",
+        "default": "'click'",
+        "description": "Interaction that opens the popover."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when the trigger text is not enough."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables opening the popover."
+      },
+      {
+        "name": "resolvedPresentation",
+        "type": "'popover' | 'sheet'",
+        "default": "",
+        "description": "Effective presentation for the current viewport."
+      },
+      {
+        "name": "trigger",
+        "type": "PopoverTrigger",
+        "default": "'click'",
+        "description": "Interaction that opens the popover."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the popover closes. `detail.presentation` is effective."
+      },
+      {
+        "name": "lm-open",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the popover opens. `detail.presentation` is effective."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "The popover content."
+      },
+      {
+        "name": "trigger",
+        "type": "",
+        "default": "",
+        "description": "The element that opens the popover."
+      }
+    ],
+    "parts": [
+      {
+        "name": "backdrop",
+        "type": "",
+        "default": "",
+        "description": "The modal backdrop in the sheet presentation."
+      },
+      {
+        "name": "dialog",
+        "type": "",
+        "default": "",
+        "description": "The dialog container."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "The floating surface."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-popover-max-inline",
+        "type": "",
+        "default": "",
+        "description": "Maximum dialog width."
+      },
+      {
+        "name": "--lm-popover-min-inline",
+        "type": "",
+        "default": "",
+        "description": "Minimum dialog width."
+      },
+      {
+        "name": "--lm-popover-padding",
+        "type": "",
+        "default": "",
+        "description": "Inner padding of the dialog."
+      }
+    ]
+  },
+  {
     "tagName": "lm-progress",
     "name": "LmProgress",
     "summary": "Determinate and indeterminate progress.",

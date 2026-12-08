@@ -48,6 +48,7 @@ export default defineConfig({
         'panel/index': fileURLToPath(new URL('./src/panel/index.ts', import.meta.url)),
         'panel-zone/index': fileURLToPath(new URL('./src/panel-zone/index.ts', import.meta.url)),
         'panel-group/index': fileURLToPath(new URL('./src/panel-group/index.ts', import.meta.url)),
+        'popover/index': fileURLToPath(new URL('./src/popover/index.ts', import.meta.url)),
         'progress/index': fileURLToPath(new URL('./src/progress/index.ts', import.meta.url)),
         'radio/index': fileURLToPath(new URL('./src/radio/index.ts', import.meta.url)),
         'radio-group/index': fileURLToPath(new URL('./src/radio-group/index.ts', import.meta.url)),
