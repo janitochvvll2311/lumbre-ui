@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/lit/lit/main/packages/localize-tools/config.schema.json",
+  "sourceLocale": "en",
+  "targetLocales": ["es"],
+  "tsConfig": "tsconfig.localize.json",
+  "output": {
+    "mode": "runtime",
+    "outputDir": "packages/core/src/generated",
+    "localeCodesModule": "packages/core/src/generated/locale-codes.ts"
+  },
+  "interchange": {
+    "format": "xliff",
+    "xliffDir": "xliff"
+  }
+}

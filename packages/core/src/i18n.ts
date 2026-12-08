@@ -1,11 +1,16 @@
 import { configureLocalization, updateWhenLocaleChanges } from '@lit/localize';
+import type { LocaleModule } from '@lit/localize';
 import type { ReactiveControllerHost } from 'lit';
-import { templates } from './locales.js';
+import { sourceLocale, targetLocales } from './generated/locale-codes.js';
+import * as es from './generated/es.js';
 
 export { msg, str } from '@lit/localize';
 
-export const SOURCE_LOCALE = 'en';
-export const TARGET_LOCALES = ['es'] as const;
+export const SOURCE_LOCALE = sourceLocale;
+export const TARGET_LOCALES = targetLocales;
+
+/** Generated catalogs. Translations are maintained in `xliff/`. */
+const localeModules: Record<string, LocaleModule> = { es };
 
 export interface ConfigureLocalizationOptions {
   /** Explicit BCP 47 locale. Takes precedence over the document language. */
@@ -50,7 +55,7 @@ export async function configureLumbreLocalization(
     localization = configureLocalization({
       sourceLocale: SOURCE_LOCALE,
       targetLocales: TARGET_LOCALES,
-      loadLocale: async (locale) => templates[locale] ?? { templates: {} },
+      loadLocale: async (locale) => localeModules[locale] ?? { templates: {} },
     });
   }
 
