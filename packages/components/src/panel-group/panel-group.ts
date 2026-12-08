@@ -65,6 +65,7 @@ export class LmPanelGroup extends LumbreElement {
   private relocationSource: LmPanelZone | null = null;
   private relocationSourceElement: HTMLElement | null = null;
   private relocationKind: 'panel' | 'tab' = 'panel';
+  private relocationFrom = -1;
   private previewTarget: LmPanelZone | null = null;
   private splitTarget: LmPanelZone | null = null;
   private splitSide: 'left' | 'right' | 'top' | 'bottom' | null = null;
@@ -306,6 +307,7 @@ export class LmPanelGroup extends LumbreElement {
     this.relocationPanel = result.panel;
     this.relocationSource = result.zone;
     this.relocationKind = tab ? 'tab' : 'panel';
+    this.relocationFrom = result.zone.panels.indexOf(result.panel);
     this.relocationSourceElement = tab ?? result.panel;
     this.dragOriginX = event.clientX;
     this.dragOriginY = event.clientY;
@@ -370,6 +372,9 @@ export class LmPanelGroup extends LumbreElement {
 
   private updateTabPreview(target: LmPanelZone | null, event: PointerEvent): void {
     if (!this.isTabOutsideStrip(event)) {
+      if (this.relocationKind === 'tab' && this.relocationPanel && this.relocationSource) {
+        this.relocationSource.reorderAt(this.relocationPanel.name, event.clientX, event.clientY);
+      }
       this.deactivateDragVisual();
       this.clearSplitDwell();
       this.previewTarget?.removeAttribute('data-drop-target');
@@ -490,11 +495,13 @@ export class LmPanelGroup extends LumbreElement {
     const splitSide = this.splitSide;
     const sourceElement = this.relocationSourceElement;
     const tabVisual = this.tabVisual;
+    const relocationFrom = this.relocationFrom;
 
     this.clearSplitDwell();
     this.relocationPanel = null;
     this.relocationSource = null;
     this.relocationSourceElement = null;
+    this.relocationFrom = -1;
     this.previewTarget = null;
     this.splitTarget = null;
     this.splitSide = null;
@@ -522,7 +529,20 @@ export class LmPanelGroup extends LumbreElement {
       return;
     }
     if (!event) return;
-    if (this.relocationKind === 'tab' && tabVisual) return;
+
+    if (this.relocationKind === 'tab') {
+      const to = source.panels.indexOf(panel);
+      if (relocationFrom >= 0 && to !== relocationFrom) {
+        this.emit('lm-panel-reorder', {
+          name: panel.name,
+          zone: source.name,
+          from: relocationFrom,
+          to,
+        });
+      }
+      return;
+    }
+    if (tabVisual) return;
 
     const result = source.reorderAt(panel.name, event.clientX, event.clientY);
     if (result && result.from !== result.to) {

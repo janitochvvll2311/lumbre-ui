@@ -522,20 +522,26 @@ const relocation = new RelocationController(group, {
 
 ## Utilities
 
-| Utility                  | Description                            |
-| ------------------------ | -------------------------------------- |
-| `createId(prefix?)`      | Unique id for ARIA relationships       |
-| `prefersReducedMotion()` | Reads `prefers-reduced-motion: reduce` |
-| `prefersContrast()`      | Reads `prefers-contrast: more`         |
-| `visuallyHiddenStyles`   | CSSResult for visually hidden content  |
-| `formFieldStyles`        | CSSResult for the shared field chrome  |
-| `rectOf(element)`        | Viewport rectangle of an element       |
-| `isPointInRect(rect, p)` | Point-in-rectangle test                |
-| `isPointInSafeLoop(...)` | Safe-loop test for multi-level menus   |
+| Utility                         | Description                            |
+| ------------------------------- | -------------------------------------- |
+| `createId(prefix?)`             | Unique id for ARIA relationships       |
+| `animateFlip(elements, mutate)` | FLIP reorder animation helper          |
+| `prefersReducedMotion()`        | Reads `prefers-reduced-motion: reduce` |
+| `prefersContrast()`             | Reads `prefers-contrast: more`         |
+| `visuallyHiddenStyles`          | CSSResult for visually hidden content  |
+| `formFieldStyles`               | CSSResult for the shared field chrome  |
+| `rectOf(element)`               | Viewport rectangle of an element       |
+| `isPointInRect(rect, p)`        | Point-in-rectangle test                |
+| `isPointInSafeLoop(...)`        | Safe-loop test for multi-level menus   |
 
 ```ts
 static styles = [baseStyles, visuallyHiddenStyles];
 ```
+
+`animateFlip(elements, mutate, options)` measures the elements, runs `mutate()`
+synchronously and animates each element from its previous rectangle to the new
+one. It is the shared reorder animation behind `ReorderController` and the tab
+strip in `lm-panel-zone`. `prefers-reduced-motion` skips the transforms.
 
 ## SSR
 

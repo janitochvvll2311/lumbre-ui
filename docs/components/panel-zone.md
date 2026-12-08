@@ -112,6 +112,7 @@ Stack:
 - Panels are direct light DOM children; order follows DOM order.
 - `reorderAt` and `reorderTo` move panels inside the zone for pointer and
   keyboard reordering; the group owns the gesture and emits `lm-panel-reorder`.
+  Tab-layout reordering animates with the shared FLIP helper from core.
 - `auto-created` removes the zone when its last panel disappears. This allows
   dynamic layouts to cascade empty nested groups upwards.
 

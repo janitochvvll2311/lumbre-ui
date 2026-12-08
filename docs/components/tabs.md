@@ -66,6 +66,11 @@ tabs.addEventListener('lm-close', (event) => {
 
 With `reorderable`, tabs can be dragged with the pointer or moved with Alt+Left/Right. The component moves the matching panel and emits `lm-reorder` with `{ name, from, to }`. Tabs animate into their new positions with a short FLIP transition, including the dragged tab; `prefers-reduced-motion` disables it. Each tab shows a drag handle (`part="drag-handle"`) with `touch-action: none`, so touch users can start the gesture without scrolling the tab list.
 
+`lm-tabs` stays the standalone tab primitive (`lm-tab` + slotted panels).
+Panel zones provide the equivalent tab strip for panels and reuse the same
+`animateFlip` reorder animation from core, so both move tabs with the same FLIP
+transition even though their public markup differs.
+
 ```html
 <lm-tabs reorderable>…</lm-tabs>
 ```

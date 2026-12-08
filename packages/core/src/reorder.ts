@@ -1,4 +1,4 @@
-import { prefersReducedMotion } from './media.js';
+import { animateFlip } from './flip.js';
 
 export interface ReorderDetail<T extends HTMLElement = HTMLElement> {
   item: T;
@@ -81,37 +81,19 @@ export class ReorderController<T extends HTMLElement = HTMLElement> {
 
   /** Moves an item relative to a target, with optional companion elements. */
   move(item: T, target: T, after: boolean, skipAnimationFor?: T): void {
-    const reduceMotion = prefersReducedMotion();
-    const duration = this.options.duration ?? 160;
-    const easing = this.options.easing ?? 'cubic-bezier(0.2, 0, 0, 1)';
-    const before = new Map<T, DOMRect>();
-
-    if (!reduceMotion) {
-      for (const current of this.options.items()) {
-        for (const animation of current.getAnimations?.() ?? []) animation.cancel();
-        before.set(current, current.getBoundingClientRect());
-      }
-    }
-
-    if (after) this.host.insertBefore(item, target.nextSibling);
-    else this.host.insertBefore(item, target);
-    this.moveCompanions(item, target, after);
-
-    if (reduceMotion) return;
-
-    for (const current of this.options.items()) {
-      if (current === skipAnimationFor) continue;
-      const previous = before.get(current);
-      if (!previous || typeof current.animate !== 'function') continue;
-      const next = current.getBoundingClientRect();
-      const x = previous.left - next.left;
-      const y = previous.top - next.top;
-      if (x === 0 && y === 0) continue;
-      current.animate(
-        [{ transform: `translate(${x}px, ${y}px)` }, { transform: 'translate(0, 0)' }],
-        { duration, easing },
-      );
-    }
+    animateFlip(
+      this.options.items(),
+      () => {
+        if (after) this.host.insertBefore(item, target.nextSibling);
+        else this.host.insertBefore(item, target);
+        this.moveCompanions(item, target, after);
+      },
+      {
+        duration: this.options.duration,
+        easing: this.options.easing,
+        skip: skipAnimationFor,
+      },
+    );
   }
 
   destroy(): void {

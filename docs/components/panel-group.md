@@ -138,6 +138,8 @@ Explicit sizes:
 - For tabs, the drag ghost and source animation only start once the dragged tab's
   bounds leave the tab strip completely. While the tab stays inside the strip it
   behaves as a reorder, with no floating ghost.
+- Tab reordering inside the strip runs live and uses the same FLIP animation as
+  `lm-tabs`, including the dragged tab. Reduced motion disables it.
 - Panel header drags animate from the threshold and use the edge preview.
 - While dragging, focus outlines are suppressed for the gesture.
 - Dropping outside every zone emits a pure `lm-panel-detach` event with the panel
