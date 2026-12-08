@@ -281,9 +281,14 @@ export class LmPanelZone extends LumbreElement {
       this.insertBefore(panel, remaining[targetIndex] ?? null);
       this.sync();
       if (tabsElement) {
+        let index = 0;
         for (const candidate of this.panels) {
           const tab = tabByName.get(candidate.name);
-          if (tab) tabsElement.append(tab);
+          if (!tab) continue;
+          if (tabsElement.children[index] !== tab) {
+            tabsElement.insertBefore(tab, tabsElement.children[index] ?? null);
+          }
+          index += 1;
         }
       }
       this.requestUpdate();
