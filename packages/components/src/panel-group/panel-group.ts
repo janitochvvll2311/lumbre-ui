@@ -365,7 +365,6 @@ export class LmPanelGroup extends LumbreElement {
         to: result.to,
       });
     }
-    void source.updateComplete.then(() => source.focusPanel(panel.name));
   }
 
   private clearDropTarget(zone: LmPanelZone | null): void {
@@ -422,7 +421,6 @@ export class LmPanelGroup extends LumbreElement {
     else group.append(newZone);
 
     newZone.select(panel.name);
-    void newZone.updateComplete.then(() => newZone.focusPanel(panel.name));
     this.emit('lm-panel-split', {
       target: target.name,
       zone: name,
@@ -432,11 +430,11 @@ export class LmPanelGroup extends LumbreElement {
     this.emit('lm-panel-move', { name: panel.name, from: source.name, to: name });
   }
 
-  private movePanel(panel: LmPanel, source: LmPanelZone, target: LmPanelZone): void {
+  private movePanel(panel: LmPanel, source: LmPanelZone, target: LmPanelZone, focus = false): void {
     const name = panel.name;
     target.append(panel);
     target.select(name);
-    void target.updateComplete.then(() => target.focusPanel(name));
+    if (focus) void target.updateComplete.then(() => target.focusPanel(name));
     this.emit('lm-panel-move', { name, from: source.name, to: target.name });
   }
 
@@ -464,7 +462,7 @@ export class LmPanelGroup extends LumbreElement {
     if (!target) return;
     event.preventDefault();
     event.stopPropagation();
-    this.movePanel(panel, source, target);
+    this.movePanel(panel, source, target, true);
   }
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
