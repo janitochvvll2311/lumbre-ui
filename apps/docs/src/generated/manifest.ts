@@ -205,6 +205,18 @@ export const components: ComponentDoc[] = [
         "description": "Divider color."
       },
       {
+        "name": "--lm-accordion-duration",
+        "type": "",
+        "default": "",
+        "description": "Expand and collapse duration."
+      },
+      {
+        "name": "--lm-accordion-easing",
+        "type": "",
+        "default": "",
+        "description": "Expand and collapse easing."
+      },
+      {
         "name": "--lm-accordion-header-padding",
         "type": "",
         "default": "",

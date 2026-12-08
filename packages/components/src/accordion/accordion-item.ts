@@ -22,6 +22,8 @@ import { accordionItemStyles } from './accordion.styles.js';
  *
  * @cssprop --lm-accordion-header-padding - Header padding.
  * @cssprop --lm-accordion-panel-padding - Panel padding.
+ * @cssprop --lm-accordion-duration - Expand and collapse duration.
+ * @cssprop --lm-accordion-easing - Expand and collapse easing.
  * @cssprop --lm-accordion-border - Divider color.
  *
  * @fires lm-open - Emitted when the item opens.
@@ -113,9 +115,11 @@ export class LmAccordionItem extends LumbreElement {
           id=${this.panelId}
           role="region"
           aria-labelledby=${this.headerId}
-          ?hidden=${!this.open}
+          ?inert=${!this.open}
         >
-          <slot></slot>
+          <div class="panel-clip">
+            <div class="panel-content"><slot></slot></div>
+          </div>
         </div>
       </div>
     `;
