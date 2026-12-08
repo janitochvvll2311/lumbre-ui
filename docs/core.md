@@ -525,6 +525,7 @@ const relocation = new RelocationController(group, {
 | Utility                         | Description                            |
 | ------------------------------- | -------------------------------------- |
 | `createId(prefix?)`             | Unique id for ARIA relationships       |
+| `resetIdCounter(value?)`        | Resets ids for SSR and hydration       |
 | `animateFlip(elements, mutate)` | FLIP reorder animation helper          |
 | `prefersReducedMotion()`        | Reads `prefers-reduced-motion: reduce` |
 | `prefersContrast()`             | Reads `prefers-contrast: more`         |
@@ -547,4 +548,6 @@ strip in `lm-panel-zone`. `prefers-reduced-motion` skips the transforms.
 
 - No `window` or `document` access in constructors.
 - Controllers guard browser APIs.
-- `createId()` is client-side only for now; a hydration-stable strategy is pending.
+- `createId()` uses a module counter. Call `resetIdCounter()` before a server
+  render and again before client hydration so both sides generate the same ids
+  in the same order.
