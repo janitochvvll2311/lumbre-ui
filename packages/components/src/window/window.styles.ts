@@ -69,6 +69,7 @@ export const windowStyles = css`
     gap: var(--lm-space-1, 0.25rem);
   }
 
+  .control,
   .close {
     display: inline-flex;
     flex: none;
@@ -86,9 +87,19 @@ export const windowStyles = css`
     cursor: pointer;
   }
 
+  .control:hover {
+    background: var(--lm-color-surface, #ffffff);
+  }
+
   .close:hover {
-    background: var(--lm-color-danger-soft, #fce8ea);
-    color: var(--lm-color-danger-text, #b42333);
+    background: color-mix(in srgb, var(--lm-color-danger) 12%, transparent);
+    color: var(--lm-color-danger-text);
+  }
+
+  .control:focus-visible,
+  .close:focus-visible {
+    outline: 2px solid var(--lm-color-focus, #4666e0);
+    outline-offset: 1px;
   }
 
   .body {
@@ -177,6 +188,36 @@ export const windowStyles = css`
 
   :host([data-dragging]) .header {
     cursor: grabbing;
+  }
+
+  :host([data-maximized]) .window {
+    min-inline-size: 0;
+    min-block-size: 0;
+    border-radius: 0;
+    border: 0;
+  }
+
+  :host([data-maximized]) .header {
+    cursor: default;
+  }
+
+  :host([data-maximized]) .resize,
+  :host([data-minimized]) .resize {
+    display: none;
+  }
+
+  :host([data-minimized]) .window {
+    min-block-size: 0;
+    box-shadow: var(--lm-shadow-md, 0 8px 24px rgb(16 24 40 / 0.16));
+  }
+
+  :host([data-minimized]) .header {
+    cursor: default;
+    border-block-end: 0;
+  }
+
+  :host([data-minimized]) .body {
+    display: none;
   }
 
   @media (forced-colors: active) {

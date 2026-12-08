@@ -259,115 +259,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/divider/divider.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
-          "name": "LmDivider",
-          "cssProperties": [
-            {
-              "description": "Line color.",
-              "name": "--lm-divider-color"
-            },
-            {
-              "description": "Line thickness.",
-              "name": "--lm-divider-thickness"
-            },
-            {
-              "description": "Minimum length of a vertical divider.",
-              "name": "--lm-divider-length"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The separator line.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "vertical",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "attribute": "vertical",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "decorative",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "attribute": "decorative",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "vertical",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "fieldName": "vertical"
-            },
-            {
-              "name": "decorative",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "fieldName": "decorative"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-divider",
-          "customElement": true,
-          "summary": "Horizontal or vertical separator with an optional decorative mode."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "packages/components/src/divider/divider.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/divider/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "./divider.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/card/card.ts",
       "declarations": [
         {
@@ -7297,6 +7188,22 @@
               "name": "drag-region"
             },
             {
+              "description": "Header window controls.",
+              "name": "control"
+            },
+            {
+              "description": "Minimize control.",
+              "name": "minimize"
+            },
+            {
+              "description": "Maximize control.",
+              "name": "maximize"
+            },
+            {
+              "description": "Restore control.",
+              "name": "restore"
+            },
+            {
               "description": "North resize handle (and other directions).",
               "name": "resize-n"
             }
@@ -7397,6 +7304,52 @@
             },
             {
               "kind": "field",
+              "name": "maximized",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the window is maximized. On mobile it is effectively always maximized.",
+              "default": "false",
+              "attribute": "maximized",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "minimized",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the window is collapsed to its header.",
+              "default": "false",
+              "attribute": "minimized",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maximizable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the maximize/restore control.",
+              "default": "true",
+              "attribute": "maximizable"
+            },
+            {
+              "kind": "field",
+              "name": "minimizable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the minimize control.",
+              "default": "true",
+              "attribute": "minimizable"
+            },
+            {
+              "kind": "field",
               "name": "x",
               "privacy": "public",
               "type": {
@@ -7459,6 +7412,13 @@
             },
             {
               "kind": "field",
+              "name": "viewport",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ViewportController(this)"
+            },
+            {
+              "kind": "field",
               "name": "drag",
               "type": {
                 "text": "WindowDragState | null"
@@ -7474,6 +7434,25 @@
               },
               "privacy": "private",
               "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "stackInline",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "stackBlock",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "stackWidth",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
             },
             {
               "kind": "method",
@@ -7496,8 +7475,47 @@
               "description": "Closes the window and emits `lm-close`."
             },
             {
+              "kind": "field",
+              "name": "maximizedEffective",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the effective layout is maximized (explicit or mobile).",
+              "readonly": true
+            },
+            {
               "kind": "method",
-              "name": "viewport",
+              "name": "maximize",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Maximizes the window and emits `lm-maximize`."
+            },
+            {
+              "kind": "method",
+              "name": "minimize",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Collapses the window to its header and emits `lm-minimize`."
+            },
+            {
+              "kind": "method",
+              "name": "restore",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restores a minimized or maximized window and emits `lm-restore`."
+            },
+            {
+              "kind": "method",
+              "name": "viewportSize",
               "privacy": "private",
               "return": {
                 "type": {
@@ -7577,6 +7595,21 @@
             },
             {
               "kind": "method",
+              "name": "surfaceStyle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderControls",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
               "name": "renderResizeHandles",
               "privacy": "private"
             }
@@ -7593,6 +7626,18 @@
             {
               "description": "Emitted after resizing. `detail` has `x`, `y`, `width` and `height`.",
               "name": "lm-resize"
+            },
+            {
+              "description": "Emitted when the window is maximized.",
+              "name": "lm-maximize"
+            },
+            {
+              "description": "Emitted when the window is minimized.",
+              "name": "lm-minimize"
+            },
+            {
+              "description": "Emitted when a maximized or minimized window is restored.",
+              "name": "lm-restore"
             }
           ],
           "attributes": [
@@ -7658,6 +7703,42 @@
               "description": "Enables the resize handles.",
               "default": "true",
               "fieldName": "resizable"
+            },
+            {
+              "name": "maximized",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the window is maximized. On mobile it is effectively always maximized.",
+              "default": "false",
+              "fieldName": "maximized"
+            },
+            {
+              "name": "minimized",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the window is collapsed to its header.",
+              "default": "false",
+              "fieldName": "minimized"
+            },
+            {
+              "name": "maximizable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the maximize/restore control.",
+              "default": "true",
+              "fieldName": "maximizable"
+            },
+            {
+              "name": "minimizable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the minimize control.",
+              "default": "true",
+              "fieldName": "minimizable"
             },
             {
               "name": "x",
@@ -9824,6 +9905,477 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/button/button.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A button for actions, navigation and form submission.",
+          "name": "LmButton",
+          "cssProperties": [
+            {
+              "description": "Background color.",
+              "name": "--lm-button-bg"
+            },
+            {
+              "description": "Foreground color.",
+              "name": "--lm-button-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-button-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native button element.",
+              "name": "base"
+            },
+            {
+              "description": "The wrapper around the default slot.",
+              "name": "label"
+            },
+            {
+              "description": "The loading indicator.",
+              "name": "spinner"
+            },
+            {
+              "description": "The start icon slot.",
+              "name": "icon-start"
+            },
+            {
+              "description": "The end icon slot.",
+              "name": "icon-end"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The button label.",
+              "name": ""
+            },
+            {
+              "description": "Optional icon before the label.",
+              "name": "icon-start"
+            },
+            {
+              "description": "Optional icon after the label.",
+              "name": "icon-end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonVariant"
+              },
+              "description": "Visual structure of the button.",
+              "default": "'solid'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonTone"
+              },
+              "description": "Semantic intent of the button.",
+              "default": "'primary'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form submission.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner and blocks interaction.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonType"
+              },
+              "description": "Native form behavior.",
+              "default": "'button'",
+              "attribute": "type"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitting.",
+              "default": "''",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value used when submitting.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for icon-only buttons.",
+              "default": "''",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals | undefined"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "formDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "submitter",
+              "type": {
+                "text": "HTMLButtonElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "formAssociatedCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "button",
+              "type": {
+                "text": "HTMLButtonElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "submit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncSubmitter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "removeSubmitter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Native click event. It bubbles and is composed.",
+              "name": "click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "ButtonVariant"
+              },
+              "description": "Visual structure of the button.",
+              "default": "'solid'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "ButtonTone"
+              },
+              "description": "Semantic intent of the button.",
+              "default": "'primary'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "ButtonSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form submission.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner and blocks interaction.",
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "ButtonType"
+              },
+              "description": "Native form behavior.",
+              "default": "'button'",
+              "fieldName": "type"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name used when submitting.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value used when submitting.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for icon-only buttons.",
+              "default": "''",
+              "fieldName": "ariaLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-button",
+          "customElement": true,
+          "summary": "Action button with variants, tones, sizes and a loading state."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmButton",
+          "declaration": {
+            "name": "LmButton",
+            "module": "packages/components/src/button/button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/button/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmButton",
+          "declaration": {
+            "name": "LmButton",
+            "module": "./button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ButtonSize",
+          "declaration": {
+            "name": "ButtonSize",
+            "module": "./button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ButtonTone",
+          "declaration": {
+            "name": "ButtonTone",
+            "module": "./button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ButtonType",
+          "declaration": {
+            "name": "ButtonType",
+            "module": "./button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ButtonVariant",
+          "declaration": {
+            "name": "ButtonVariant",
+            "module": "./button.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/dropdown/dropdown.ts",
       "declarations": [
         {
@@ -10449,471 +11001,192 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/button/button.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A button for actions, navigation and form submission.",
-          "name": "LmButton",
-          "cssProperties": [
-            {
-              "description": "Background color.",
-              "name": "--lm-button-bg"
-            },
-            {
-              "description": "Foreground color.",
-              "name": "--lm-button-fg"
-            },
-            {
-              "description": "Border color.",
-              "name": "--lm-button-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The native button element.",
-              "name": "base"
-            },
-            {
-              "description": "The wrapper around the default slot.",
-              "name": "label"
-            },
-            {
-              "description": "The loading indicator.",
-              "name": "spinner"
-            },
-            {
-              "description": "The start icon slot.",
-              "name": "icon-start"
-            },
-            {
-              "description": "The end icon slot.",
-              "name": "icon-end"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The button label.",
-              "name": ""
-            },
-            {
-              "description": "Optional icon before the label.",
-              "name": "icon-start"
-            },
-            {
-              "description": "Optional icon after the label.",
-              "name": "icon-end"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "formAssociated",
-              "type": {
-                "text": "boolean"
-              },
-              "static": true,
-              "default": "true"
-            },
-            {
-              "kind": "field",
-              "name": "variant",
-              "privacy": "public",
-              "type": {
-                "text": "ButtonVariant"
-              },
-              "description": "Visual structure of the button.",
-              "default": "'solid'",
-              "attribute": "variant",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "ButtonTone"
-              },
-              "description": "Semantic intent of the button.",
-              "default": "'primary'",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "ButtonSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form submission.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "loading",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a spinner and blocks interaction.",
-              "default": "false",
-              "attribute": "loading",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "type",
-              "privacy": "public",
-              "type": {
-                "text": "ButtonType"
-              },
-              "description": "Native form behavior.",
-              "default": "'button'",
-              "attribute": "type"
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name used when submitting.",
-              "default": "''",
-              "attribute": "name"
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value used when submitting.",
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "ariaLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for icon-only buttons.",
-              "default": "''",
-              "attribute": "aria-label"
-            },
-            {
-              "kind": "field",
-              "name": "internals",
-              "type": {
-                "text": "ElementInternals | undefined"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "formDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "submitter",
-              "type": {
-                "text": "HTMLButtonElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "formAssociatedCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formDisabledCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "disabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "click",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "button",
-              "type": {
-                "text": "HTMLButtonElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "submit",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncSubmitter",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "removeSubmitter",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Native click event. It bubbles and is composed.",
-              "name": "click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "variant",
-              "type": {
-                "text": "ButtonVariant"
-              },
-              "description": "Visual structure of the button.",
-              "default": "'solid'",
-              "fieldName": "variant"
-            },
-            {
-              "name": "tone",
-              "type": {
-                "text": "ButtonTone"
-              },
-              "description": "Semantic intent of the button.",
-              "default": "'primary'",
-              "fieldName": "tone"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "ButtonSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form submission.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "loading",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a spinner and blocks interaction.",
-              "default": "false",
-              "fieldName": "loading"
-            },
-            {
-              "name": "type",
-              "type": {
-                "text": "ButtonType"
-              },
-              "description": "Native form behavior.",
-              "default": "'button'",
-              "fieldName": "type"
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name used when submitting.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value used when submitting.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "aria-label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for icon-only buttons.",
-              "default": "''",
-              "fieldName": "ariaLabel"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-button",
-          "customElement": true,
-          "summary": "Action button with variants, tones, sizes and a loading state."
-        }
-      ],
+      "path": "packages/components/src/drawer/index.ts",
+      "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmButton",
+          "name": "LmDrawer",
           "declaration": {
-            "name": "LmButton",
-            "module": "packages/components/src/button/button.ts"
+            "name": "LmDrawer",
+            "module": "./drawer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DrawerPlacement",
+          "declaration": {
+            "name": "DrawerPlacement",
+            "module": "./drawer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DrawerSize",
+          "declaration": {
+            "name": "DrawerSize",
+            "module": "./drawer.js"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/button/index.ts",
-      "declarations": [],
+      "path": "packages/components/src/drawer/drawer.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A modal drawer anchored to a viewport edge.",
+          "name": "LmDrawer",
+          "cssProperties": [
+            {
+              "description": "Inline size for start/end drawers.",
+              "name": "--lm-drawer-size"
+            },
+            {
+              "description": "Maximum height for top/bottom drawers.",
+              "name": "--lm-drawer-max-block"
+            },
+            {
+              "description": "Radius for top/bottom drawers.",
+              "name": "--lm-drawer-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native dialog surface.",
+              "name": "dialog"
+            },
+            {
+              "description": "The header wrapper.",
+              "name": "header"
+            },
+            {
+              "description": "The title element.",
+              "name": "title"
+            },
+            {
+              "description": "The close button.",
+              "name": "close"
+            },
+            {
+              "description": "The body wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "The footer wrapper.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Drawer body.",
+              "name": ""
+            },
+            {
+              "description": "Header content. Takes precedence over `label`.",
+              "name": "header"
+            },
+            {
+              "description": "Footer actions.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "DrawerPlacement"
+              },
+              "description": "Edge where the drawer is anchored.",
+              "default": "'end'",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "DrawerSize"
+              },
+              "description": "Drawer width for start/end placements.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openDetail",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Record<string, unknown>"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the drawer opens. `detail` includes placement and size.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Cancelable before closing. `detail.reason` is the source.",
+              "name": "lm-before-close"
+            },
+            {
+              "description": "Emitted when the drawer closes. `detail.reason` is the source.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "placement",
+              "type": {
+                "text": "DrawerPlacement"
+              },
+              "description": "Edge where the drawer is anchored.",
+              "default": "'end'",
+              "fieldName": "placement"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "DrawerSize"
+              },
+              "description": "Drawer width for start/end placements.",
+              "default": "'md'",
+              "fieldName": "size"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreModalElement",
+            "package": "@lumbre-ui/core/modal"
+          },
+          "tagName": "lm-drawer",
+          "customElement": true,
+          "summary": "Side or edge modal with native dialog semantics."
+        }
+      ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmButton",
+          "name": "LmDrawer",
           "declaration": {
-            "name": "LmButton",
-            "module": "./button.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ButtonSize",
-          "declaration": {
-            "name": "ButtonSize",
-            "module": "./button.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ButtonTone",
-          "declaration": {
-            "name": "ButtonTone",
-            "module": "./button.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ButtonType",
-          "declaration": {
-            "name": "ButtonType",
-            "module": "./button.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ButtonVariant",
-          "declaration": {
-            "name": "ButtonVariant",
-            "module": "./button.js"
+            "name": "LmDrawer",
+            "module": "packages/components/src/drawer/drawer.ts"
           }
         }
       ]
@@ -11008,6 +11281,115 @@
           "declaration": {
             "name": "LmOption",
             "module": "packages/components/src/option/option.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/divider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
+          "name": "LmDivider",
+          "cssProperties": [
+            {
+              "description": "Line color.",
+              "name": "--lm-divider-color"
+            },
+            {
+              "description": "Line thickness.",
+              "name": "--lm-divider-thickness"
+            },
+            {
+              "description": "Minimum length of a vertical divider.",
+              "name": "--lm-divider-length"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The separator line.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "vertical",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "attribute": "vertical",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "attribute": "decorative",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "vertical",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "fieldName": "vertical"
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "fieldName": "decorative"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-divider",
+          "customElement": true,
+          "summary": "Horizontal or vertical separator with an optional decorative mode."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "packages/components/src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "./divider.js"
           }
         }
       ]
@@ -11240,198 +11622,6 @@
           "declaration": {
             "name": "getIcon",
             "module": "packages/components/src/icon/icons.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/drawer/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDrawer",
-          "declaration": {
-            "name": "LmDrawer",
-            "module": "./drawer.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DrawerPlacement",
-          "declaration": {
-            "name": "DrawerPlacement",
-            "module": "./drawer.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DrawerSize",
-          "declaration": {
-            "name": "DrawerSize",
-            "module": "./drawer.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/drawer/drawer.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A modal drawer anchored to a viewport edge.",
-          "name": "LmDrawer",
-          "cssProperties": [
-            {
-              "description": "Inline size for start/end drawers.",
-              "name": "--lm-drawer-size"
-            },
-            {
-              "description": "Maximum height for top/bottom drawers.",
-              "name": "--lm-drawer-max-block"
-            },
-            {
-              "description": "Radius for top/bottom drawers.",
-              "name": "--lm-drawer-radius"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The native dialog surface.",
-              "name": "dialog"
-            },
-            {
-              "description": "The header wrapper.",
-              "name": "header"
-            },
-            {
-              "description": "The title element.",
-              "name": "title"
-            },
-            {
-              "description": "The close button.",
-              "name": "close"
-            },
-            {
-              "description": "The body wrapper.",
-              "name": "body"
-            },
-            {
-              "description": "The footer wrapper.",
-              "name": "footer"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Drawer body.",
-              "name": ""
-            },
-            {
-              "description": "Header content. Takes precedence over `label`.",
-              "name": "header"
-            },
-            {
-              "description": "Footer actions.",
-              "name": "footer"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "placement",
-              "privacy": "public",
-              "type": {
-                "text": "DrawerPlacement"
-              },
-              "description": "Edge where the drawer is anchored.",
-              "default": "'end'",
-              "attribute": "placement",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "DrawerSize"
-              },
-              "description": "Drawer width for start/end placements.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "closeLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "protected",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "openDetail",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "Record<string, unknown>"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the drawer opens. `detail` includes placement and size.",
-              "name": "lm-open"
-            },
-            {
-              "description": "Cancelable before closing. `detail.reason` is the source.",
-              "name": "lm-before-close"
-            },
-            {
-              "description": "Emitted when the drawer closes. `detail.reason` is the source.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "placement",
-              "type": {
-                "text": "DrawerPlacement"
-              },
-              "description": "Edge where the drawer is anchored.",
-              "default": "'end'",
-              "fieldName": "placement"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "DrawerSize"
-              },
-              "description": "Drawer width for start/end placements.",
-              "default": "'md'",
-              "fieldName": "size"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreModalElement",
-            "package": "@lumbre-ui/core/modal"
-          },
-          "tagName": "lm-drawer",
-          "customElement": true,
-          "summary": "Side or edge modal with native dialog semantics."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDrawer",
-          "declaration": {
-            "name": "LmDrawer",
-            "module": "packages/components/src/drawer/drawer.ts"
           }
         }
       ]
@@ -12808,369 +12998,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/dialog/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDialog",
-          "declaration": {
-            "name": "LmDialog",
-            "module": "./dialog.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DialogLayout",
-          "declaration": {
-            "name": "DialogLayout",
-            "module": "./dialog.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/dialog/dialog.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A modal dialog with a native `<dialog>` surface.\n\n`dialog` is a centered decision surface. `task` grows on desktop and becomes\nfullscreen on mobile or in a container below 40rem. `fullscreen` is an\nexplicit variant. Bottom sheets live in `lm-drawer` with\n`placement=\"bottom\"`.",
-          "name": "LmDialog",
-          "cssProperties": [
-            {
-              "description": "Maximum width for dialog/task layouts.",
-              "name": "--lm-dialog-max-inline"
-            },
-            {
-              "description": "Maximum height.",
-              "name": "--lm-dialog-max-block"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The native dialog surface.",
-              "name": "dialog"
-            },
-            {
-              "description": "The header wrapper.",
-              "name": "header"
-            },
-            {
-              "description": "The title element.",
-              "name": "title"
-            },
-            {
-              "description": "The close button.",
-              "name": "close"
-            },
-            {
-              "description": "The body wrapper.",
-              "name": "body"
-            },
-            {
-              "description": "The footer wrapper.",
-              "name": "footer"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Dialog body.",
-              "name": ""
-            },
-            {
-              "description": "Header content. Takes precedence over `label`.",
-              "name": "header"
-            },
-            {
-              "description": "Footer actions.",
-              "name": "footer"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "layout",
-              "privacy": "public",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Requested layout.",
-              "default": "'dialog'",
-              "attribute": "layout",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "viewport",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ViewportController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "containerWidth",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "observer",
-              "type": {
-                "text": "ResizeObserver | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "resolvedLayout",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Effective layout after the mobile/container fallback.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "closeLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "protected",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "openDetail",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "Record<string, unknown>"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the dialog opens. `detail.layout` is effective.",
-              "name": "lm-open"
-            },
-            {
-              "description": "Cancelable before closing. `detail.reason` is the source.",
-              "name": "lm-before-close"
-            },
-            {
-              "description": "Emitted when the dialog closes. `detail.reason` is the source.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "layout",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Requested layout.",
-              "default": "'dialog'",
-              "fieldName": "layout"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreModalElement",
-            "package": "@lumbre-ui/core/modal"
-          },
-          "tagName": "lm-dialog",
-          "customElement": true,
-          "summary": "Adaptive modal dialog with focus trap, scroll lock and Escape."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDialog",
-          "declaration": {
-            "name": "LmDialog",
-            "module": "packages/components/src/dialog/dialog.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/cluster/cluster.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Groups its children in a wrapping row.",
-          "name": "LmCluster",
-          "cssProperties": [
-            {
-              "description": "Space between children. Defaults to the `gap` attribute.",
-              "name": "--lm-cluster-gap"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The grouped content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "gap",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "attribute": "gap",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "align",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'center'",
-              "attribute": "align",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "justify",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "attribute": "justify",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "container",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "attribute": "container",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "gap",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "fieldName": "gap"
-            },
-            {
-              "name": "align",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'center'",
-              "fieldName": "align"
-            },
-            {
-              "name": "justify",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "fieldName": "justify"
-            },
-            {
-              "name": "container",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "fieldName": "container"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-cluster",
-          "customElement": true,
-          "summary": "Horizontal wrapping layout for groups of inline items."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmCluster",
-          "declaration": {
-            "name": "LmCluster",
-            "module": "packages/components/src/cluster/cluster.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/cluster/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmCluster",
-          "declaration": {
-            "name": "LmCluster",
-            "module": "./cluster.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutAlign",
-          "declaration": {
-            "name": "LayoutAlign",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutContainer",
-          "declaration": {
-            "name": "LayoutContainer",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutGap",
-          "declaration": {
-            "name": "LayoutGap",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutJustify",
-          "declaration": {
-            "name": "LayoutJustify",
-            "module": "../layout/shared.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/grid/grid.ts",
       "declarations": [
         {
@@ -13402,6 +13229,369 @@
           "declaration": {
             "name": "LayoutGap",
             "module": "../layout/shared.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/cluster/cluster.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Groups its children in a wrapping row.",
+          "name": "LmCluster",
+          "cssProperties": [
+            {
+              "description": "Space between children. Defaults to the `gap` attribute.",
+              "name": "--lm-cluster-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The grouped content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutGap"
+              },
+              "description": "Space between children.",
+              "default": "'md'",
+              "attribute": "gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutAlign"
+              },
+              "description": "Cross-axis alignment of the children.",
+              "default": "'center'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "justify",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutJustify"
+              },
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "attribute": "justify",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "attribute": "container",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "gap",
+              "type": {
+                "text": "LayoutGap"
+              },
+              "description": "Space between children.",
+              "default": "'md'",
+              "fieldName": "gap"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "LayoutAlign"
+              },
+              "description": "Cross-axis alignment of the children.",
+              "default": "'center'",
+              "fieldName": "align"
+            },
+            {
+              "name": "justify",
+              "type": {
+                "text": "LayoutJustify"
+              },
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "fieldName": "justify"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "fieldName": "container"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-cluster",
+          "customElement": true,
+          "summary": "Horizontal wrapping layout for groups of inline items."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCluster",
+          "declaration": {
+            "name": "LmCluster",
+            "module": "packages/components/src/cluster/cluster.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/cluster/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCluster",
+          "declaration": {
+            "name": "LmCluster",
+            "module": "./cluster.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutAlign",
+          "declaration": {
+            "name": "LayoutAlign",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutContainer",
+          "declaration": {
+            "name": "LayoutContainer",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutGap",
+          "declaration": {
+            "name": "LayoutGap",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutJustify",
+          "declaration": {
+            "name": "LayoutJustify",
+            "module": "../layout/shared.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/dialog/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDialog",
+          "declaration": {
+            "name": "LmDialog",
+            "module": "./dialog.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DialogLayout",
+          "declaration": {
+            "name": "DialogLayout",
+            "module": "./dialog.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/dialog/dialog.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A modal dialog with a native `<dialog>` surface.\n\n`dialog` is a centered decision surface. `task` grows on desktop and becomes\nfullscreen on mobile or in a container below 40rem. `fullscreen` is an\nexplicit variant. Bottom sheets live in `lm-drawer` with\n`placement=\"bottom\"`.",
+          "name": "LmDialog",
+          "cssProperties": [
+            {
+              "description": "Maximum width for dialog/task layouts.",
+              "name": "--lm-dialog-max-inline"
+            },
+            {
+              "description": "Maximum height.",
+              "name": "--lm-dialog-max-block"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native dialog surface.",
+              "name": "dialog"
+            },
+            {
+              "description": "The header wrapper.",
+              "name": "header"
+            },
+            {
+              "description": "The title element.",
+              "name": "title"
+            },
+            {
+              "description": "The close button.",
+              "name": "close"
+            },
+            {
+              "description": "The body wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "The footer wrapper.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Dialog body.",
+              "name": ""
+            },
+            {
+              "description": "Header content. Takes precedence over `label`.",
+              "name": "header"
+            },
+            {
+              "description": "Footer actions.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "layout",
+              "privacy": "public",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Requested layout.",
+              "default": "'dialog'",
+              "attribute": "layout",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "viewport",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ViewportController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "containerWidth",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLayout",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Effective layout after the mobile/container fallback.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openDetail",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Record<string, unknown>"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the dialog opens. `detail.layout` is effective.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Cancelable before closing. `detail.reason` is the source.",
+              "name": "lm-before-close"
+            },
+            {
+              "description": "Emitted when the dialog closes. `detail.reason` is the source.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "layout",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Requested layout.",
+              "default": "'dialog'",
+              "fieldName": "layout"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreModalElement",
+            "package": "@lumbre-ui/core/modal"
+          },
+          "tagName": "lm-dialog",
+          "customElement": true,
+          "summary": "Adaptive modal dialog with focus trap, scroll lock and Escape."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDialog",
+          "declaration": {
+            "name": "LmDialog",
+            "module": "packages/components/src/dialog/dialog.ts"
           }
         }
       ]

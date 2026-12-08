@@ -1,5 +1,5 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { defineElement, LumbreElement } from '@lumbre-ui/core';
+import { defineElement, LumbreElement, ViewportController } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { windowStyles } from './window.styles.js';
 
@@ -14,6 +14,62 @@ interface WindowDragState {
   width: number;
   height: number;
 }
+
+const MINIMIZED_WIDTH = 240;
+const STACK_GAP = 8;
+const STACK_MARGIN = 8;
+const FALLBACK_MINIMIZED_HEIGHT = 40;
+
+const stackMembers = new Set<LmWindow>();
+let stackScheduled = false;
+
+function scheduleWindowStack(): void {
+  if (typeof window === 'undefined' || stackScheduled) return;
+  stackScheduled = true;
+  window.requestAnimationFrame(() => {
+    stackScheduled = false;
+    layoutWindowStack();
+  });
+}
+
+function layoutWindowStack(): void {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+
+  const members = [...stackMembers]
+    .filter((element) => element.open && element.minimized && element.isConnected)
+    .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  if (members.length === 0) return;
+
+  const viewport = {
+    width: document.documentElement.clientWidth || window.innerWidth,
+    height: document.documentElement.clientHeight || window.innerHeight,
+  };
+  const available = Math.max(160, viewport.width - STACK_MARGIN * 2);
+  const width = Math.min(MINIMIZED_WIDTH, available);
+  const perRow = Math.max(
+    1,
+    Math.floor((viewport.width - STACK_MARGIN * 2 + STACK_GAP) / (width + STACK_GAP)),
+  );
+
+  const rows: LmWindow[][] = [];
+  for (let index = 0; index < members.length; index += 1) {
+    const row = Math.floor(index / perRow);
+    (rows[row] ??= []).push(members[index]!);
+  }
+
+  let bottom = viewport.height - STACK_MARGIN;
+  for (const row of rows) {
+    let height = FALLBACK_MINIMIZED_HEIGHT;
+    for (const element of row) height = Math.max(height, element.minimizedHeight());
+    const top = bottom - height;
+    row.forEach((element, column) => {
+      element.applyStackLayout(STACK_MARGIN + column * (width + STACK_GAP), top, width);
+    });
+    bottom = top - STACK_GAP;
+  }
+}
+
+if (typeof window !== 'undefined') window.addEventListener('resize', scheduleWindowStack);
 
 /**
  * A non-modal floating window with an optional header, close action, drag and
@@ -37,6 +93,10 @@ interface WindowDragState {
  * @part close - The close button.
  * @part body - The body content wrapper.
  * @part drag-region - The top drag region used without a header.
+ * @part control - Header window controls.
+ * @part minimize - Minimize control.
+ * @part maximize - Maximize control.
+ * @part restore - Restore control.
  * @part resize-n - North resize handle (and other directions).
  *
  * @cssprop --lm-window-bg - Surface background.
@@ -53,6 +113,9 @@ interface WindowDragState {
  * @fires lm-close - Emitted when the close button is used.
  * @fires lm-move - Emitted after dragging. `detail` has `x` and `y`.
  * @fires lm-resize - Emitted after resizing. `detail` has `x`, `y`, `width` and `height`.
+ * @fires lm-maximize - Emitted when the window is maximized.
+ * @fires lm-minimize - Emitted when the window is minimized.
+ * @fires lm-restore - Emitted when a maximized or minimized window is restored.
  */
 export class LmWindow extends LumbreElement {
   static styles = windowStyles;
@@ -65,6 +128,10 @@ export class LmWindow extends LumbreElement {
     noHeader: { attribute: 'no-header', type: Boolean, reflect: true },
     movable: { type: Boolean },
     resizable: { type: Boolean },
+    maximized: { type: Boolean, reflect: true },
+    minimized: { type: Boolean, reflect: true },
+    maximizable: { type: Boolean },
+    minimizable: { type: Boolean },
     x: { type: Number },
     y: { type: Number },
     width: { type: Number },
@@ -87,6 +154,14 @@ export class LmWindow extends LumbreElement {
   declare movable: boolean;
   /** Enables the resize handles. */
   declare resizable: boolean;
+  /** Whether the window is maximized. On mobile it is effectively always maximized. */
+  declare maximized: boolean;
+  /** Whether the window is collapsed to its header. */
+  declare minimized: boolean;
+  /** Shows the maximize/restore control. */
+  declare maximizable: boolean;
+  /** Shows the minimize control. */
+  declare minimizable: boolean;
   /** Horizontal position in pixels. Unset centers the window. */
   declare x: number;
   /** Vertical position in pixels. Unset centers the window. */
@@ -100,8 +175,12 @@ export class LmWindow extends LumbreElement {
   /** Minimum height in pixels. */
   declare minHeight: number;
 
+  private readonly viewport = new ViewportController(this);
   private drag: WindowDragState | null = null;
   private lastInteraction: 'move' | 'resize' | null = null;
+  private stackInline = Number.NaN;
+  private stackBlock = Number.NaN;
+  private stackWidth = 0;
 
   constructor() {
     super();
@@ -112,6 +191,10 @@ export class LmWindow extends LumbreElement {
     this.noHeader = false;
     this.movable = true;
     this.resizable = true;
+    this.maximized = false;
+    this.minimized = false;
+    this.maximizable = true;
+    this.minimizable = true;
     this.x = Number.NaN;
     this.y = Number.NaN;
     this.width = 30 * 16;
@@ -119,6 +202,18 @@ export class LmWindow extends LumbreElement {
     this.minWidth = 240;
     this.minHeight = 160;
     enableLocaleUpdates(this);
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    stackMembers.add(this);
+    scheduleWindowStack();
+  }
+
+  override disconnectedCallback(): void {
+    stackMembers.delete(this);
+    scheduleWindowStack();
+    super.disconnectedCallback();
   }
 
   protected override firstUpdated(changed: PropertyValues<this>): void {
@@ -130,7 +225,7 @@ export class LmWindow extends LumbreElement {
 
   /** Centers the window in the layout viewport. */
   center(): void {
-    const viewport = this.viewport();
+    const viewport = this.viewportSize();
     this.x = Math.max(8, Math.round((viewport.width - this.width) / 2));
     this.y = Math.max(8, Math.round((viewport.height - this.height) / 2));
   }
@@ -142,7 +237,58 @@ export class LmWindow extends LumbreElement {
     this.emit('lm-close');
   }
 
-  private viewport(): { width: number; height: number } {
+  /** Whether the effective layout is maximized (explicit or mobile). */
+  get maximizedEffective(): boolean {
+    return !this.minimized && (this.maximized || this.viewport.current === 'mobile');
+  }
+
+  /** Maximizes the window and emits `lm-maximize`. */
+  maximize(): void {
+    this.minimized = false;
+    this.maximized = true;
+    this.emit('lm-maximize');
+  }
+
+  /** Collapses the window to its header and emits `lm-minimize`. */
+  minimize(): void {
+    if (this.minimized) return;
+    this.minimized = true;
+    this.emit('lm-minimize');
+  }
+
+  /** Restores a minimized or maximized window and emits `lm-restore`. */
+  restore(): void {
+    if (!this.minimized && !this.maximized) return;
+    this.minimized = false;
+    this.maximized = false;
+    this.emit('lm-restore');
+  }
+
+  protected override updated(changed: PropertyValues<this>): void {
+    super.updated(changed);
+    this.toggleAttribute('data-maximized', this.maximizedEffective);
+    this.toggleAttribute('data-minimized', this.minimized);
+    if (this.minimized || changed.has('minimized')) scheduleWindowStack();
+  }
+
+  /** @internal Height of the collapsed surface, used by the minimized stack. */
+  minimizedHeight(): number {
+    const surface = this.shadowRoot?.querySelector<HTMLElement>('.window');
+    return surface?.getBoundingClientRect().height || FALLBACK_MINIMIZED_HEIGHT;
+  }
+
+  /** @internal Applies the computed position from the minimized window stack. */
+  applyStackLayout(inline: number, block: number, width: number): void {
+    if (this.stackInline === inline && this.stackBlock === block && this.stackWidth === width) {
+      return;
+    }
+    this.stackInline = inline;
+    this.stackBlock = block;
+    this.stackWidth = width;
+    this.requestUpdate();
+  }
+
+  private viewportSize(): { width: number; height: number } {
     if (typeof window === 'undefined') return { width: 0, height: 0 };
     return {
       width: document.documentElement.clientWidth || window.innerWidth,
@@ -151,7 +297,7 @@ export class LmWindow extends LumbreElement {
   }
 
   private clampPosition(): void {
-    const viewport = this.viewport();
+    const viewport = this.viewportSize();
     const margin = 8;
     const maxX = Math.max(margin, viewport.width - this.width - margin);
     const maxY = Math.max(margin, viewport.height - this.height - margin);
@@ -182,7 +328,7 @@ export class LmWindow extends LumbreElement {
     const drag = this.drag;
     if (!drag) return;
 
-    const viewport = this.viewport();
+    const viewport = this.viewportSize();
     const margin = 8;
     const dx = event.clientX - drag.startX;
     const dy = event.clientY - drag.startY;
@@ -244,14 +390,14 @@ export class LmWindow extends LumbreElement {
   };
 
   private readonly handleHeaderPointerDown = (event: PointerEvent): void => {
-    if (!this.movable) return;
+    if (!this.movable || this.maximizedEffective || this.minimized) return;
     const target = event.target as Element | null;
     if (target?.closest('button, a, input, select, textarea, [data-window-no-drag]')) return;
     this.beginInteraction(event, 'move');
   };
 
   private readonly handleHeaderKeydown = (event: KeyboardEvent): void => {
-    if (!this.movable || !event.altKey) return;
+    if (!this.movable || this.maximizedEffective || this.minimized || !event.altKey) return;
     const step = event.shiftKey ? 32 : 8;
     if (event.key === 'ArrowLeft') this.x -= step;
     else if (event.key === 'ArrowRight') this.x += step;
@@ -266,7 +412,7 @@ export class LmWindow extends LumbreElement {
     event: PointerEvent,
     direction: WindowResizeDirection,
   ): void => {
-    if (!this.resizable) return;
+    if (!this.resizable || this.maximizedEffective || this.minimized) return;
     this.beginInteraction(event, direction);
   };
 
@@ -274,8 +420,68 @@ export class LmWindow extends LumbreElement {
     this.close();
   };
 
+  private surfaceStyle(): string {
+    if (this.maximizedEffective) {
+      return 'inset: 0; inline-size: auto; block-size: auto';
+    }
+
+    if (this.minimized) {
+      const viewport = this.viewportSize();
+      const inline = Number.isFinite(this.stackInline) ? this.stackInline : STACK_MARGIN;
+      const block = Number.isFinite(this.stackBlock)
+        ? this.stackBlock
+        : Math.max(STACK_MARGIN, viewport.height - STACK_MARGIN - FALLBACK_MINIMIZED_HEIGHT);
+      const width =
+        this.stackWidth ||
+        Math.max(160, Math.min(MINIMIZED_WIDTH, viewport.width - STACK_MARGIN * 2));
+      return `inset-inline-start: ${inline}px; inset-block-start: ${block}px; inline-size: ${width}px; block-size: var(--lm-window-header-height)`;
+    }
+
+    const x = Number.isFinite(this.x) ? this.x : 0;
+    const y = Number.isFinite(this.y) ? this.y : 0;
+    return `inset-inline-start: ${x}px; inset-block-start: ${y}px; inline-size: ${this.width}px; block-size: ${this.height}px`;
+  }
+
+  private renderControls() {
+    const controls = [];
+    if (this.minimizable && !this.minimized) {
+      controls.push(
+        html`<button
+          part="control minimize"
+          class="control"
+          type="button"
+          aria-label=${msg('Minimize', { id: 'window.minimize' })}
+          @click=${() => this.minimize()}
+        >
+          −
+        </button>`,
+      );
+    }
+
+    if (this.minimized || (this.maximizable && this.viewport.current !== 'mobile')) {
+      const restoring = this.minimized || this.maximized;
+      controls.push(
+        html`<button
+          part="control ${restoring ? 'restore' : 'maximize'}"
+          class="control"
+          type="button"
+          aria-label=${
+            restoring
+              ? msg('Restore', { id: 'window.restore' })
+              : msg('Maximize', { id: 'window.maximize' })
+          }
+          @click=${() => (restoring ? this.restore() : this.maximize())}
+        >
+          ${restoring ? '❐' : '□'}
+        </button>`,
+      );
+    }
+
+    return controls;
+  }
+
   protected override render() {
-    if (!this.open) return nothing;
+    if (!this.open || (this.minimized && this.noHeader)) return nothing;
 
     const name = this.label || this.heading || msg('Window', { id: 'window.label' });
 
@@ -286,9 +492,7 @@ export class LmWindow extends LumbreElement {
         role="dialog"
         aria-modal="false"
         aria-label=${name}
-        style="inset-inline-start: ${Number.isFinite(this.x) ? this.x : 0}px; inset-block-start: ${
-          Number.isFinite(this.y) ? this.y : 0
-        }px; inline-size: ${this.width}px; block-size: ${this.height}px"
+        style=${this.surfaceStyle()}
       >
         ${
           this.noHeader
@@ -308,6 +512,7 @@ export class LmWindow extends LumbreElement {
               >
                 <slot name="header"><span part="title" class="title">${this.heading}</span></slot>
                 <span part="actions" class="actions"><slot name="actions"></slot></span>
+                ${this.renderControls()}
                 ${
                   this.closable
                     ? html`<button

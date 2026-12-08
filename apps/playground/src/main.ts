@@ -634,12 +634,24 @@ app.innerHTML = `
     <section class="section">
       <h2>Floating window</h2>
       <div class="row">
-        <lm-button id="open-window">Open window</lm-button>
+        <lm-button id="open-window">Open inspector</lm-button>
+        <lm-button id="open-console-window" variant="outline">Open console</lm-button>
       </div>
-      <lm-window id="demo-window" heading="Inspector" width="360" height="240">
+      <lm-window id="demo-window" width="360" height="240">
+        <span slot="header" class="window-heading">
+          <lm-icon name="search"></lm-icon>
+          Inspector
+        </span>
         <lm-button slot="actions" size="sm" variant="ghost">Pin</lm-button>
         <p>Drag the header to move the window.</p>
-        <p>Resize it from any edge or corner.</p>
+        <p>Resize it from any edge or corner. Minimize both windows to see them stack.</p>
+      </lm-window>
+      <lm-window id="demo-console" heading="Console" width="320" height="200">
+        <span slot="header" class="window-heading">
+          <lm-icon name="info"></lm-icon>
+          Console
+        </span>
+        <p>Minimized windows dock at the bottom and stack horizontally.</p>
       </lm-window>
     </section>
 
@@ -943,8 +955,12 @@ function wireOpen(buttonId: string, targetId: string): void {
 }
 
 const demoWindow = document.querySelector<LmWindow>('#demo-window');
+const demoConsole = document.querySelector<LmWindow>('#demo-console');
 document.querySelector('#open-window')?.addEventListener('click', () => {
   if (demoWindow) demoWindow.open = true;
+});
+document.querySelector('#open-console-window')?.addEventListener('click', () => {
+  if (demoConsole) demoConsole.open = true;
 });
 
 function wireClose(buttonId: string, targetId: string): void {

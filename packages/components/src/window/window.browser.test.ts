@@ -1,16 +1,18 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { page } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './window.js';
 import type { LmWindow } from './window.js';
 
-function createWindow(): LmWindow {
+function createWindow(x = 20, y = 20): LmWindow {
   const windowElement = document.createElement('lm-window') as LmWindow;
   windowElement.open = true;
   windowElement.heading = 'Inspector';
-  windowElement.x = 20;
-  windowElement.y = 20;
+  windowElement.x = x;
+  windowElement.y = y;
   windowElement.width = 200;
   windowElement.height = 120;
   windowElement.minWidth = 100;
@@ -20,12 +22,19 @@ function createWindow(): LmWindow {
   return windowElement;
 }
 
-afterEach(() => {
+async function settledFrames(): Promise<void> {
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+}
+
+afterEach(async () => {
   document.body.replaceChildren();
+  resetViewport();
+  await page.viewport(414, 896);
 });
 
 describe('lm-window in the browser', () => {
   it('drags from the header and clamps inside the viewport', async () => {
+    await page.viewport(900, 700);
     const windowElement = createWindow();
     await windowElement.updateComplete;
     const header = windowElement.shadowRoot?.querySelector<HTMLElement>('[part~="header"]');
@@ -60,6 +69,7 @@ describe('lm-window in the browser', () => {
   });
 
   it('resizes from a corner handle', async () => {
+    await page.viewport(900, 700);
     const windowElement = createWindow();
     await windowElement.updateComplete;
     const handle = windowElement.shadowRoot?.querySelector<HTMLElement>('[part~="resize-se"]');
@@ -94,7 +104,105 @@ describe('lm-window in the browser', () => {
     });
   });
 
+  it('maximizes to the viewport and restores the previous box', async () => {
+    await page.viewport(900, 700);
+    const windowElement = createWindow(40, 60);
+    await windowElement.updateComplete;
+    const surface = windowElement.shadowRoot?.querySelector<HTMLElement>('[part~="window"]');
+    if (!surface) throw new Error('Missing surface');
+
+    windowElement.shadowRoot?.querySelector<HTMLButtonElement>('[part~="maximize"]')?.click();
+    await windowElement.updateComplete;
+
+    expect(windowElement.maximizedEffective).toBe(true);
+    expect(surface.getBoundingClientRect().toJSON()).toMatchObject({
+      x: 0,
+      y: 0,
+      width: 900,
+      height: 700,
+    });
+
+    windowElement.shadowRoot?.querySelector<HTMLButtonElement>('[part~="restore"]')?.click();
+    await windowElement.updateComplete;
+
+    expect(windowElement.maximizedEffective).toBe(false);
+    expect(surface.getBoundingClientRect().toJSON()).toMatchObject({
+      x: 40,
+      y: 60,
+      width: 240,
+      height: 160,
+    });
+  });
+
+  it('stacks minimized windows horizontally', async () => {
+    await page.viewport(900, 700);
+    const first = createWindow(20, 20);
+    const second = createWindow(400, 40);
+    await Promise.all([first.updateComplete, second.updateComplete]);
+
+    first.shadowRoot?.querySelector<HTMLButtonElement>('[part~="minimize"]')?.click();
+    second.shadowRoot?.querySelector<HTMLButtonElement>('[part~="minimize"]')?.click();
+    await Promise.all([first.updateComplete, second.updateComplete]);
+    await settledFrames();
+    await Promise.all([first.updateComplete, second.updateComplete]);
+
+    const firstRect = first.shadowRoot
+      ?.querySelector<HTMLElement>('[part~="window"]')
+      ?.getBoundingClientRect();
+    const secondRect = second.shadowRoot
+      ?.querySelector<HTMLElement>('[part~="window"]')
+      ?.getBoundingClientRect();
+    if (!firstRect || !secondRect) throw new Error('Missing minimized surfaces');
+
+    expect(firstRect.top).toBeCloseTo(secondRect.top, 0);
+    expect(secondRect.left).toBeGreaterThan(firstRect.right);
+    expect(firstRect.width).toBe(secondRect.width);
+    expect(Math.round(firstRect.bottom)).toBe(692);
+  });
+
+  it('is maximized on mobile and disables drag and resize', async () => {
+    setViewport('mobile');
+    const windowElement = createWindow(40, 60);
+    windowElement.width = 120;
+    windowElement.height = 80;
+    await windowElement.updateComplete;
+
+    const surface = windowElement.shadowRoot?.querySelector<HTMLElement>('[part~="window"]');
+    const header = windowElement.shadowRoot?.querySelector<HTMLElement>('[part~="header"]');
+    if (!surface || !header) throw new Error('Missing surface');
+
+    expect(windowElement.maximizedEffective).toBe(true);
+    expect(windowElement.hasAttribute('data-maximized')).toBe(true);
+    expect(surface.getBoundingClientRect().width).toBe(window.innerWidth);
+
+    const rect = header.getBoundingClientRect();
+    header.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        clientX: rect.left + 20,
+        clientY: rect.top + 10,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: rect.left + 80,
+        clientY: rect.top + 60,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    await windowElement.updateComplete;
+
+    expect(windowElement.x).toBe(40);
+    expect(windowElement.y).toBe(60);
+    expect(windowElement.width).toBe(120);
+    expect(windowElement.height).toBe(80);
+  });
+
   it('has no axe violations', async () => {
+    await page.viewport(900, 700);
     const windowElement = createWindow();
     await windowElement.updateComplete;
     await expectAxeClean();
