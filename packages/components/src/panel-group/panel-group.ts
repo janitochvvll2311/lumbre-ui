@@ -14,6 +14,9 @@ import type { LmPanel } from '../panel/panel.js';
 
 const MIN_SIZE = 10;
 
+/** Modifier that switches a pointer resize to the adjacent-pair behavior. */
+export type ResizeModifier = 'alt' | 'ctrl' | 'meta' | 'shift' | 'none';
+
 /**
  * A recursive layout node for panel zones and nested panel groups.
  *
@@ -45,6 +48,7 @@ export class LmPanelGroup extends LumbreElement {
     orientation: { type: String, reflect: true },
     size: { type: Number },
     resizeHandle: { attribute: 'resize-handle', type: String, reflect: true },
+    resizeModifier: { attribute: 'resize-modifier', type: String, reflect: true },
     relocatable: { type: Boolean, reflect: true },
     autoCreated: { attribute: 'auto-created', type: Boolean, reflect: true },
   };
@@ -55,12 +59,18 @@ export class LmPanelGroup extends LumbreElement {
   declare size: number;
   /** Divider orientation assigned by the parent group. */
   declare resizeHandle: ResizeOrientation | '';
+  /**
+   * Modifier held during pointer resizing to use the adjacent-pair behavior
+   * instead of the default proportional two-side behavior.
+   */
+  declare resizeModifier: ResizeModifier;
   /** Enables moving panels between descendant zones. */
   declare relocatable: boolean;
   /** Removes the group automatically when it has no layout children. */
   declare autoCreated: boolean;
 
   private dragSizes: number[] = [];
+  private resizeMode: 'proportional' | 'pair' = 'proportional';
   private normalizeScheduled = false;
   private reconciling = false;
   private relocationPanel: LmPanel | null = null;
@@ -86,12 +96,14 @@ export class LmPanelGroup extends LumbreElement {
   private readonly resizable = new ResizableController(this, {
     orientation: () => this.orientation,
     origin: () => this,
-    onStart: () => {
+    onStart: (_, event) => {
       this.dragSizes = this.layoutChildren.map((child) => child.size);
+      this.resizeMode = this.modifierPressed(event) ? 'pair' : 'proportional';
     },
-    onResize: (index, delta) => this.applyDelta(index, delta),
+    onResize: (index, delta) => this.applyDelta(index, delta, this.resizeMode),
     onEnd: () => {
       this.dragSizes = [];
+      this.resizeMode = 'proportional';
       this.emitResize();
     },
   });
@@ -125,6 +137,7 @@ export class LmPanelGroup extends LumbreElement {
     this.orientation = 'horizontal';
     this.size = Number.NaN;
     this.resizeHandle = '';
+    this.resizeModifier = 'alt';
     this.relocatable = false;
     this.autoCreated = false;
   }
@@ -225,15 +238,21 @@ export class LmPanelGroup extends LumbreElement {
     });
   }
 
-  private applyDelta(index: number, delta: number): void {
+  private applyDelta(
+    index: number,
+    delta: number,
+    mode: 'proportional' | 'pair' = this.resizeMode,
+  ): void {
+    if (mode === 'pair') {
+      this.applyPairDelta(index, delta);
+      return;
+    }
     const children = this.layoutChildren;
     if (index < 0 || index >= children.length - 1) return;
 
     const start = children.map((child, childIndex) => {
       const value = this.dragSizes[childIndex];
-      return typeof value === 'number' && Number.isFinite(value)
-        ? value
-        : Math.max(0, child.size);
+      return typeof value === 'number' && Number.isFinite(value) ? value : Math.max(0, child.size);
     });
     const left = start.slice(0, index + 1);
     const right = start.slice(index + 1);
@@ -264,6 +283,43 @@ export class LmPanelGroup extends LumbreElement {
       cursor += 1;
     }
     this.applySizes();
+  }
+
+  private applyPairDelta(index: number, delta: number): void {
+    const children = this.layoutChildren;
+    const first = children[index];
+    const second = children[index + 1];
+    if (!first || !second) return;
+
+    const startFirst = this.dragSizes[index] ?? first.size;
+    const startSecond = this.dragSizes[index + 1] ?? second.size;
+    const total = startFirst + startSecond;
+    const nextFirst = Math.min(Math.max(startFirst + delta, MIN_SIZE), total - MIN_SIZE);
+    first.size = nextFirst;
+    second.size = total - nextFirst;
+    this.applySizes();
+  }
+
+  private modifierPressed(event: {
+    altKey: boolean;
+    ctrlKey: boolean;
+    metaKey: boolean;
+    shiftKey: boolean;
+  }): boolean {
+    switch (this.resizeModifier) {
+      case 'alt':
+        return event.altKey;
+      case 'ctrl':
+        return event.ctrlKey;
+      case 'meta':
+        return event.metaKey;
+      case 'shift':
+        return event.shiftKey;
+      case 'none':
+        return false;
+      default:
+        return event.altKey;
+    }
   }
 
   private emitResize(): void {
@@ -755,7 +811,11 @@ export class LmPanelGroup extends LumbreElement {
     const rtl = orientation === 'horizontal' && getComputedStyle(this).direction === 'rtl';
     const direction = (positive ? 1 : -1) * (rtl ? -1 : 1);
     this.dragSizes = this.layoutChildren.map((child) => child.size);
-    this.applyDelta(result.index, direction * step);
+    this.applyDelta(
+      result.index,
+      direction * step,
+      this.modifierPressed(event) ? 'pair' : 'proportional',
+    );
     this.dragSizes = [];
     this.emitResize();
   };

@@ -69,13 +69,14 @@ Explicit sizes:
 
 ### Attributes and properties
 
-| Attribute       | Property       | Type                     | Default      | Description                                      |
-| --------------- | -------------- | ------------------------ | ------------ | ------------------------------------------------ |
-| `orientation`   | `orientation`  | `horizontal \| vertical` | `horizontal` | Split direction                                  |
-| `size`          | `size`         | `number`                 | distributed  | Percentage size in the parent                    |
-| `resize-handle` | `resizeHandle` | `horizontal \| vertical` | assigned     | Divider orientation from parent                  |
-| `relocatable`   | `relocatable`  | `boolean`                | `false`      | Moves panels between descendant zones            |
-| `auto-created`  | `autoCreated`  | `boolean`                | `false`      | Removes the group when it has no layout children |
+| Attribute         | Property         | Type                                   | Default      | Description                                      |
+| ----------------- | ---------------- | -------------------------------------- | ------------ | ------------------------------------------------ |
+| `orientation`     | `orientation`    | `horizontal \| vertical`               | `horizontal` | Split direction                                  |
+| `size`            | `size`           | `number`                               | distributed  | Percentage size in the parent                    |
+| `resize-handle`   | `resizeHandle`   | `horizontal \| vertical`               | assigned     | Divider orientation from parent                  |
+| `resize-modifier` | `resizeModifier` | `alt \| ctrl \| meta \| shift \| none` | `alt`        | Modifier for adjacent-pair resizing              |
+| `relocatable`     | `relocatable`    | `boolean`                              | `false`      | Moves panels between descendant zones            |
+| `auto-created`    | `autoCreated`    | `boolean`                              | `false`      | Removes the group when it has no layout children |
 
 ### Slots
 
@@ -114,11 +115,13 @@ Explicit sizes:
 - Pointer resizing is delegated to `ResizableController` in core.
 - Keyboard resizing: Left/Right on horizontal dividers, Up/Down on vertical
   dividers; Shift increases the step from 2% to 10%.
-- Resizing splits the children into two sides at the dragged divider. The side
-  that gains space expands proportionally and the side that loses space shrinks
-  proportionally, so the divider still follows the pointer exactly. This is the
-  current experimental UX and can be reverted at the
-  `checkpoint/pre-proportional-resize` tag.
+- By default, resizing splits the children into two sides at the dragged divider.
+  The side that gains space expands proportionally and the side that loses space
+  shrinks proportionally, so the divider still follows the pointer exactly.
+- Holding the configured `resize-modifier` (Alt by default) switches that gesture
+  to the adjacent-pair behavior: only the two children sharing the divider change.
+  Set `resize-modifier="ctrl"`, `"meta"`, `"shift"` or `"none"` as needed; the
+  modifier is read when the pointer resize starts.
 - A divider inside a nested group is owned by that group; ancestor groups do not
   resize their own children in response.
 - Nested groups resize independently.

@@ -3545,6 +3545,12 @@ export const components: ComponentDoc[] = [
         "description": "Divider orientation assigned by the parent group."
       },
       {
+        "name": "resize-modifier",
+        "type": "ResizeModifier",
+        "default": "'alt'",
+        "description": "Modifier held during pointer resizing to use the adjacent-pair behavior\ninstead of the default proportional two-side behavior."
+      },
+      {
         "name": "size",
         "type": "number",
         "default": "",
@@ -3587,6 +3593,12 @@ export const components: ComponentDoc[] = [
         "type": "ResizeOrientation | ''",
         "default": "''",
         "description": "Divider orientation assigned by the parent group."
+      },
+      {
+        "name": "resizeModifier",
+        "type": "ResizeModifier",
+        "default": "'alt'",
+        "description": "Modifier held during pointer resizing to use the adjacent-pair behavior\ninstead of the default proportional two-side behavior."
       },
       {
         "name": "size",
