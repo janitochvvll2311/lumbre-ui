@@ -178,3 +178,14 @@ body {
   font-size: var(--lm-text-sm-size);
   font-weight: var(--lm-weight-semibold);
 }
+
+.tabbed-window::part(body) {
+  display: flex;
+  padding: 0;
+  overflow: hidden;
+}
+
+.tabbed-window lm-panel-group {
+  flex: 1;
+  min-block-size: 0;
+}

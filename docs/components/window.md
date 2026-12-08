@@ -49,6 +49,36 @@ Headerless window:
 </lm-window>
 ```
 
+Window with tabs:
+
+```html
+<lm-window heading="Editor" width="420" height="300" class="tabbed-window">
+  <lm-panel-group relocatable>
+    <lm-panel-zone name="window-tabs" label="Window tabs">
+      <lm-panel name="overview" heading="Overview" closable>…</lm-panel>
+      <lm-panel name="details" heading="Details" closable>…</lm-panel>
+    </lm-panel-zone>
+  </lm-panel-group>
+</lm-window>
+```
+
+```css
+.tabbed-window::part(body) {
+  display: flex;
+  padding: 0;
+  overflow: hidden;
+}
+
+.tabbed-window lm-panel-group {
+  flex: 1;
+  min-block-size: 0;
+}
+```
+
+`lm-window` accepts arbitrary content, so the tab strip can be composed from
+`lm-panel-zone`. The surrounding `lm-panel-group` enables tab dragging and
+reordering. Docking and detaching remain host-composed behaviors.
+
 ```html
 <lm-window
   closable="false"
