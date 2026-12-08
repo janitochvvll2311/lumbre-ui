@@ -1,0 +1,292 @@
+import { html, nothing, type PropertyValues } from 'lit';
+import { createId, defineElement, LumbreElement } from '@lumbre-ui/core';
+import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
+import { panelZoneStyles } from './panel-zone.styles.js';
+import type { LmPanel } from '../panel/panel.js';
+
+export type PanelZoneLayout = 'tabs' | 'stack';
+
+/**
+ * A leaf region that arranges its `lm-panel` children as tabs or as a stack.
+ *
+ * The zone owns selection, tab roving focus and close handling for its direct
+ * panels. It does not move panels between zones; that is the parent
+ * `lm-panel-group`'s responsibility.
+ *
+ * @summary Leaf panel zone with tabs or stacked panels.
+ *
+ * @customElement lm-panel-zone
+ *
+ * @slot - `lm-panel` elements.
+ *
+ * @part base - The zone container.
+ * @part tablist - The tab strip.
+ * @part tab - The tab trigger.
+ * @part tab-close - The tab close control.
+ * @part panels - The panel container.
+ *
+ * @cssprop --lm-panel-zone-bg - Zone background.
+ * @cssprop --lm-panel-zone-border - Tab strip border.
+ * @cssprop --lm-panel-zone-tab-gap - Space between tabs.
+ * @cssprop --lm-panel-zone-tab-height - Tab strip minimum height.
+ * @cssprop --lm-panel-zone-stack-gap - Space between stacked panels.
+ * @cssprop --lm-panel-zone-stack-padding - Stack padding.
+ *
+ * @fires lm-zone-select - Emitted when the selected panel changes. `detail` has `name` and `previous`.
+ */
+export class LmPanelZone extends LumbreElement {
+  static styles = panelZoneStyles;
+
+  static properties = {
+    name: { type: String, reflect: true },
+    layout: { type: String, reflect: true },
+    selected: { type: String, reflect: true },
+    label: { type: String },
+  };
+
+  /** Identifier used by the parent group. */
+  declare name: string;
+  /** Tabbed or stacked arrangement. */
+  declare layout: PanelZoneLayout;
+  /** Selected panel name in tab layout. */
+  declare selected: string;
+  /** Accessible name for the tab list. */
+  declare label: string;
+
+  constructor() {
+    super();
+    this.name = '';
+    this.layout = 'tabs';
+    this.selected = '';
+    this.label = '';
+    enableLocaleUpdates(this);
+  }
+
+  /** Direct panel children, in DOM order. */
+  get panels(): LmPanel[] {
+    return Array.from(this.children ?? []).filter(
+      (child): child is LmPanel => child.localName === 'lm-panel',
+    );
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.addEventListener('keydown', this.handleKeydown);
+    this.addEventListener('lm-panel-close-request', this.handleCloseRequest);
+  }
+
+  override disconnectedCallback(): void {
+    this.removeEventListener('keydown', this.handleKeydown);
+    this.removeEventListener('lm-panel-close-request', this.handleCloseRequest);
+    super.disconnectedCallback();
+  }
+
+  /** Selects a panel by name and emits `lm-zone-select`. */
+  select(name: string, emit = true): void {
+    if (!this.panels.some((panel) => panel.name === name)) return;
+    const previous = this.selected;
+    if (previous === name) return;
+    this.selected = name;
+    if (emit) this.emit('lm-zone-select', { name, previous });
+  }
+
+  protected override willUpdate(changed: PropertyValues<this>): void {
+    super.willUpdate(changed);
+    if (this.children) this.sync();
+  }
+
+  protected render() {
+    const panels = this.panels;
+    const tabs = this.layout === 'tabs';
+
+    return html`<div part="base" class="base">
+      ${
+        tabs
+          ? html`<div
+              part="tablist"
+              class="tablist"
+              role="tablist"
+              aria-label=${this.label || msg('Panels', { id: 'panelZone.label' })}
+            >
+              ${panels.map((panel, index) => this.renderTab(panel, index))}
+            </div>`
+          : nothing
+      }
+      <div part="panels" class="panels">
+        <slot @slotchange=${this.handleSlotChange}></slot>
+      </div>
+    </div>`;
+  }
+
+  private renderTab(panel: LmPanel, index: number) {
+    const selected = panel.name === this.selected;
+    return html`<button
+      part="tab"
+      class="tab-button"
+      type="button"
+      role="tab"
+      id=${this.tabId(panel)}
+      aria-selected=${selected ? 'true' : 'false'}
+      tabindex=${selected ? 0 : -1}
+      data-lm-panel-tab
+      data-panel-name=${panel.name}
+      data-index=${index}
+      data-selected=${selected ? '' : nothing}
+      @click=${() => this.select(panel.name)}
+    >
+      ${panel.icon ? html`<lm-icon name=${panel.icon}></lm-icon>` : nothing}
+      <span>${this.labelOf(panel)}</span>
+      ${
+        panel.closable
+          ? html`<span
+              part="tab-close"
+              class="tab-close"
+              aria-hidden="true"
+              @pointerdown=${(event: Event) => event.stopPropagation()}
+              @click=${(event: Event) => {
+                event.stopPropagation();
+                this.requestClose(panel);
+              }}
+              >×</span
+            >`
+          : nothing
+      }
+    </button>`;
+  }
+
+  private sync(): void {
+    const panels = this.panels;
+    const tabs = this.layout === 'tabs';
+    const names = panels.map((panel) => panel.name);
+
+    if (tabs && !names.includes(this.selected)) {
+      this.selected = names[0] ?? '';
+    }
+    if (!tabs && this.selected !== '') this.selected = '';
+
+    for (const panel of panels) {
+      if (!panel.id) panel.id = createId('lm-panel');
+      if (tabs) {
+        panel.panelMode = 'tab';
+        panel.labelledBy = '';
+        panel.selected = panel.name === this.selected;
+      } else {
+        panel.panelMode = 'stack';
+        panel.labelledBy = '';
+        panel.selected = true;
+      }
+    }
+  }
+
+  private tabId(panel: LmPanel): string {
+    return panel.id ? `${panel.id}-tab` : '';
+  }
+
+  private labelOf(panel: LmPanel): string {
+    const header = panel.querySelector('[slot="header"]');
+    return (
+      header?.textContent?.trim() || panel.heading || panel.getAttribute('aria-label') || panel.name
+    );
+  }
+
+  private focusTab(name: string): void {
+    const buttons = this.shadowRoot?.querySelectorAll<HTMLButtonElement>('[data-lm-panel-tab]');
+    for (const button of buttons ?? []) {
+      if (button.dataset.panelName === name) {
+        button.focus();
+        return;
+      }
+    }
+  }
+
+  private removePanel(name: string, wasSelected: boolean): void {
+    const panel = this.panels.find((candidate) => candidate.name === name);
+    if (!panel) return;
+    panel.remove();
+    void this.updateComplete.then(() => {
+      if (wasSelected) this.focusTab(this.selected);
+    });
+  }
+
+  private requestClose(panel: LmPanel): void {
+    const event = this.emit('lm-panel-close-request', { name: panel.name }, { cancelable: true });
+    if (event.defaultPrevented) return;
+    const wasSelected = panel.name === this.selected;
+    queueMicrotask(() => this.removePanel(panel.name, wasSelected));
+  }
+
+  private readonly handleSlotChange = (): void => {
+    this.sync();
+    this.requestUpdate();
+  };
+
+  private readonly handleCloseRequest = (event: Event): void => {
+    if (event.target === this) return;
+    const panel = event
+      .composedPath()
+      .find(
+        (node): node is LmPanel =>
+          node instanceof HTMLElement &&
+          node.localName === 'lm-panel' &&
+          node.parentElement === this,
+      );
+    if (!panel) return;
+    const wasSelected = panel.name === this.selected;
+    const request = event as CustomEvent;
+    queueMicrotask(() => {
+      if (!request.defaultPrevented) this.removePanel(panel.name, wasSelected);
+    });
+  };
+
+  private readonly handleKeydown = (event: KeyboardEvent): void => {
+    const button = event
+      .composedPath()
+      .find(
+        (node): node is HTMLButtonElement =>
+          node instanceof HTMLButtonElement && node.hasAttribute('data-lm-panel-tab'),
+      );
+    if (!button) return;
+
+    const targetPanel = this.panels.find((panel) => panel.name === button.dataset.panelName);
+    if ((event.key === 'Delete' || event.key === 'Backspace') && targetPanel?.closable) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.requestClose(targetPanel);
+      return;
+    }
+
+    const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+    if (!keys.includes(event.key)) return;
+
+    const panels = this.panels;
+    if (panels.length === 0) return;
+    const index = panels.findIndex((panel) => panel.name === button.dataset.panelName);
+    if (index < 0) return;
+
+    const rtl = getComputedStyle(this).direction === 'rtl';
+    const forward = rtl ? -1 : 1;
+    const nextIndex =
+      event.key === 'Home'
+        ? 0
+        : event.key === 'End'
+          ? panels.length - 1
+          : event.key === 'ArrowRight'
+            ? (index + forward + panels.length) % panels.length
+            : (index - forward + panels.length) % panels.length;
+
+    const next = panels[nextIndex];
+    if (!next) return;
+
+    event.preventDefault();
+    this.select(next.name);
+    void this.updateComplete.then(() => this.focusTab(next.name));
+  };
+}
+
+defineElement('lm-panel-zone', LmPanelZone);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'lm-panel-zone': LmPanelZone;
+  }
+}

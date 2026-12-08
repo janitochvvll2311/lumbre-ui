@@ -24,6 +24,7 @@ import '@lumbre-ui/components/option';
 import '@lumbre-ui/components/page-grid';
 import '@lumbre-ui/components/pagination';
 import '@lumbre-ui/components/panel';
+import '@lumbre-ui/components/panel-zone';
 import '@lumbre-ui/components/radio-group';
 import '@lumbre-ui/components/relative-time';
 import '@lumbre-ui/components/scrollbar';
@@ -404,6 +405,21 @@ app.innerHTML = `
         <lm-icon slot="icon" name="search"></lm-icon>
         <p>Standalone panel with composable header actions.</p>
       </lm-panel>
+    </section>
+
+    <section class="section">
+      <h2>Panel zone</h2>
+      <lm-panel-zone name="demo-zone" label="Panel zone" style="block-size: 12rem">
+        <lm-panel name="properties" heading="Properties" closable>
+          <p>Properties content.</p>
+        </lm-panel>
+        <lm-panel name="styles" heading="Styles">
+          <p>Styles content.</p>
+        </lm-panel>
+        <lm-panel name="history" heading="History">
+          <p>History content.</p>
+        </lm-panel>
+      </lm-panel-zone>
     </section>
 
     <section class="section">

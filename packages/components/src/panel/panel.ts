@@ -1,5 +1,5 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { createId, defineElement, LazyContentController, LumbreElement } from '@lumbre-ui/core';
+import { defineElement, LazyContentController, LumbreElement } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { panelStyles } from './panel.styles.js';
 
@@ -90,7 +90,6 @@ export class LmPanel extends LumbreElement {
   private readonly lazyContent = new LazyContentController(this, {
     active: () => this.lazy && this.selected,
   });
-  private readonly titleId = createId('lm-panel-title');
 
   constructor() {
     super();
@@ -115,17 +114,26 @@ export class LmPanel extends LumbreElement {
     if (this.panelMode === 'tab') {
       this.setAttribute('role', 'tabpanel');
       this.tabIndex = 0;
-      if (this.labelledBy) this.setAttribute('aria-labelledby', this.labelledBy);
-      else this.removeAttribute('aria-labelledby');
+      if (this.labelledBy) {
+        this.setAttribute('aria-labelledby', this.labelledBy);
+        this.removeAttribute('aria-label');
+      } else if (this.heading) {
+        this.setAttribute('aria-label', this.heading);
+        this.removeAttribute('aria-labelledby');
+      } else {
+        this.removeAttribute('aria-label');
+        this.removeAttribute('aria-labelledby');
+      }
       this.toggleAttribute('hidden', !this.selected);
     } else {
       if (this.heading && !this.noHeader) {
         this.setAttribute('role', 'region');
-        this.setAttribute('aria-labelledby', this.titleId);
+        this.setAttribute('aria-label', this.heading);
       } else {
         this.removeAttribute('role');
-        this.removeAttribute('aria-labelledby');
+        this.removeAttribute('aria-label');
       }
+      this.removeAttribute('aria-labelledby');
       this.removeAttribute('hidden');
       this.removeAttribute('tabindex');
     }
@@ -171,9 +179,7 @@ export class LmPanel extends LumbreElement {
                   >${this.icon ? html`<lm-icon name=${this.icon}></lm-icon>` : nothing}</slot
                 >
               </span>
-              <slot name="header"
-                ><span part="title" class="title" id=${this.titleId}>${this.heading}</span></slot
-              >
+              <slot name="header"><span part="title" class="title">${this.heading}</span></slot>
               <span part="actions" class="actions"><slot name="actions"></slot></span>
               ${
                 this.detachable
