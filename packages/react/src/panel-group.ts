@@ -13,8 +13,6 @@ export const PanelGroup = createComponent({
     onLmPanelMove: 'lm-panel-move',
     onLmPanelReorder: 'lm-panel-reorder',
     onLmPanelSplit: 'lm-panel-split',
-    onLmPanelDetachRequest: 'lm-panel-detach-request',
     onLmPanelDetach: 'lm-panel-detach',
-    onLmPanelDock: 'lm-panel-dock',
   },
 });

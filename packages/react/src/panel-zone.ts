@@ -10,5 +10,6 @@ export const PanelZone = createComponent({
   displayName: 'PanelZone',
   events: {
     onLmZoneSelect: 'lm-zone-select',
+    onLmPanelClose: 'lm-panel-close',
   },
 });

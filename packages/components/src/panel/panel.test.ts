@@ -35,22 +35,30 @@ describe('lm-panel', () => {
     expect(panel.hasAttribute('role')).toBe(false);
   });
 
-  it('emits cancelable close and detach requests without acting', async () => {
+  it('emits pure close and detach events without acting', async () => {
     const panel = createPanel();
+    panel.name = 'panel';
     panel.closable = true;
     panel.detachable = true;
     await panel.updateComplete;
-    const onClose = vi.fn((event: Event) => event.preventDefault());
-    const onDetach = vi.fn((event: Event) => event.preventDefault());
-    panel.addEventListener('lm-panel-close-request', onClose);
-    panel.addEventListener('lm-panel-detach-request', onDetach);
+    const onClose = vi.fn();
+    const onDetach = vi.fn();
+    panel.addEventListener('lm-panel-close', onClose);
+    panel.addEventListener('lm-panel-detach', onDetach);
 
     panel.shadowRoot?.querySelector<HTMLButtonElement>('[part~="close"]')?.click();
     panel.shadowRoot?.querySelector<HTMLButtonElement>('[part~="detach"]')?.click();
 
     expect(onClose).toHaveBeenCalledOnce();
     expect(onDetach).toHaveBeenCalledOnce();
+    const closeEvent = onClose.mock.calls[0]?.[0] as CustomEvent;
+    const detachEvent = onDetach.mock.calls[0]?.[0] as CustomEvent;
+    expect(closeEvent.detail).toEqual({ name: 'panel' });
+    expect(detachEvent.detail).toEqual({ name: 'panel' });
+    expect(closeEvent.cancelable).toBe(false);
+    expect(detachEvent.cancelable).toBe(false);
     expect(panel.isConnected).toBe(true);
+    expect(panel.collapsed).toBe(false);
   });
 
   it('collapses locally unless a parent cancels the request', async () => {

@@ -73,29 +73,41 @@ describe('lm-panel-zone', () => {
     expect(panels[0]?.shadowRoot?.querySelector('[part~="header"]')).not.toBeNull();
   });
 
-  it('removes a panel after an uncancelled close request', async () => {
+  it('removes a panel after its tab close control', async () => {
     const { zone, panels } = createZone();
     await zone.updateComplete;
+    const onClose = vi.fn();
+    zone.addEventListener('lm-panel-close', onClose);
 
     zone.shadowRoot?.querySelectorAll<HTMLButtonElement>('[part~="tab-close"]')[0]?.click();
     await Promise.resolve();
     await zone.updateComplete;
 
+    expect(onClose).toHaveBeenCalledOnce();
+    const event = onClose.mock.calls[0]?.[0] as CustomEvent;
+    expect(event.detail).toEqual({ name: panels[1]?.name });
+    expect(event.cancelable).toBe(false);
     expect(panels[1]?.isConnected).toBe(false);
     expect(zone.panels).toHaveLength(2);
   });
 
-  it('keeps the panel when the close request is canceled', async () => {
+  it('removes a panel that emits a pure close event', async () => {
     const { zone, panels } = createZone();
     await zone.updateComplete;
-    zone.addEventListener('lm-panel-close-request', (event) => event.preventDefault());
+    const panel = panels[1]!;
 
-    zone.shadowRoot?.querySelectorAll<HTMLButtonElement>('[part~="tab-close"]')[0]?.click();
+    panel.dispatchEvent(
+      new CustomEvent('lm-panel-close', {
+        detail: { name: panel.name },
+        bubbles: true,
+        composed: true,
+      }),
+    );
     await Promise.resolve();
     await zone.updateComplete;
 
-    expect(panels[1]?.isConnected).toBe(true);
-    expect(zone.panels).toHaveLength(3);
+    expect(panel.isConnected).toBe(false);
+    expect(zone.panels).toHaveLength(2);
   });
 
   it('reorders panels inside the zone', async () => {
