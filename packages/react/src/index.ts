@@ -46,4 +46,6 @@ export { Tabs } from './tabs.js';
 export { Textarea } from './textarea.js';
 export { Toast } from './toast.js';
 export { Tooltip } from './tooltip.js';
+export { Tree } from './tree.js';
+export { TreeItem } from './tree-item.js';
 export { Window } from './window.js';

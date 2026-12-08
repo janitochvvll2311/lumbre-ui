@@ -66,6 +66,7 @@ Normative contracts live here. They are written in English because they are part
 - [Textarea](./components/textarea.md)
 - [Toast](./components/toast.md)
 - [Tooltip](./components/tooltip.md)
+- [Tree](./components/tree.md)
 - [Window](./components/window.md)
 
 ## Design

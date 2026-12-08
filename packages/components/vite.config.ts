@@ -64,6 +64,7 @@ export default defineConfig({
         'textarea/index': fileURLToPath(new URL('./src/textarea/index.ts', import.meta.url)),
         'toast/index': fileURLToPath(new URL('./src/toast/index.ts', import.meta.url)),
         'tooltip/index': fileURLToPath(new URL('./src/tooltip/index.ts', import.meta.url)),
+        'tree/index': fileURLToPath(new URL('./src/tree/index.ts', import.meta.url)),
         'window/index': fileURLToPath(new URL('./src/window/index.ts', import.meta.url)),
       },
       formats: ['es'],

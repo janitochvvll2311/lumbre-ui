@@ -41,4 +41,5 @@ export * from './tabs/index.js';
 export * from './textarea/index.js';
 export * from './toast/index.js';
 export * from './tooltip/index.js';
+export * from './tree/index.js';
 export * from './window/index.js';

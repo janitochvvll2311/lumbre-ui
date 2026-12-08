@@ -54,6 +54,7 @@ import '@lumbre-ui/components/tabs';
 import '@lumbre-ui/components/textarea';
 import '@lumbre-ui/components/toast';
 import '@lumbre-ui/components/tooltip';
+import '@lumbre-ui/components/tree';
 import '@lumbre-ui/components/window';
 import './router-demo.js';
 import './styles.css';
@@ -157,6 +158,21 @@ app.innerHTML = `
           <span slot="label">Archive</span>
         </lm-list-item>
       </lm-list>
+    </section>
+
+    <section class="section">
+      <h2>Tree</h2>
+      <lm-tree label="Project files">
+        <lm-tree-item value="src" label="src" expanded>
+          <lm-tree-item value="components" label="components">
+            <lm-tree-item value="button" label="button.ts"></lm-tree-item>
+            <lm-tree-item value="panel" label="panel.ts"></lm-tree-item>
+          </lm-tree-item>
+          <lm-tree-item value="index" label="index.ts"></lm-tree-item>
+        </lm-tree-item>
+        <lm-tree-item value="readme" label="README.md"></lm-tree-item>
+        <lm-tree-item value="lazy" label="Lazy folder" has-children></lm-tree-item>
+      </lm-tree>
     </section>
 
     <section class="section">

@@ -1,0 +1,111 @@
+import { css } from 'lit';
+
+export const treeItemStyles = css`
+  :host {
+    display: block;
+    color: var(--lm-color-text, #16181d);
+    font-family: var(--lm-font-sans, ui-sans-serif, system-ui, sans-serif);
+    font-size: var(--lm-text-base-size, 0.875rem);
+    line-height: var(--lm-text-base-line, 1.25rem);
+    outline: none;
+  }
+
+  :host([disabled]) {
+    opacity: 0.5;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: var(--lm-space-1, 0.25rem);
+    min-block-size: 2rem;
+    padding-inline: var(--lm-space-2, 0.5rem);
+    border-radius: var(--lm-radius-sm, 0.375rem);
+    cursor: pointer;
+  }
+
+  :host(:not([disabled]):hover) .row {
+    background: var(--lm-color-surface-sunken, #eceff4);
+  }
+
+  :host([selected]) .row {
+    background: var(--lm-color-accent-soft, #e7ecff);
+    color: var(--lm-color-accent-text, #2a3f9e);
+  }
+
+  :host(:focus-visible) .row {
+    outline: 2px solid var(--lm-color-focus, #4666e0);
+    outline-offset: -2px;
+  }
+
+  .toggle,
+  .spacer {
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--lm-radius-sm, 0.375rem);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .toggle::before {
+    content: '▸';
+    transition: transform var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
+  }
+
+  :host([expanded]) .toggle::before {
+    transform: rotate(90deg);
+  }
+
+  .media {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .media:empty {
+    display: none;
+  }
+
+  .label {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .group {
+    margin-inline-start: var(--lm-space-5, 1.25rem);
+  }
+
+  .group[hidden] {
+    display: none;
+  }
+`;
+
+export const treeStyles = css`
+  :host {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  .base {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  ::slotted(lm-tree-item) {
+    margin: 0;
+  }
+`;

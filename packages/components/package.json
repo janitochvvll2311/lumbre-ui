@@ -227,6 +227,10 @@
       "types": "./dist/tooltip/index.d.ts",
       "import": "./dist/tooltip/index.js"
     },
+    "./tree": {
+      "types": "./dist/tree/index.d.ts",
+      "import": "./dist/tree/index.js"
+    },
     "./package.json": "./package.json",
     "./window": {
       "types": "./dist/window/index.d.ts",
