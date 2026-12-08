@@ -171,6 +171,54 @@ describe('lm-panel-group', () => {
     expect(zoneC.size).toBe(50);
   });
 
+  it('flattens same-orientation auto-created groups', async () => {
+    const root = document.createElement('lm-panel-group') as LmPanelGroup;
+    root.innerHTML = `
+      <lm-panel-group orientation="horizontal" auto-created>
+        <lm-panel-zone name="a" label="A" auto-created><lm-panel name="a" heading="A">A</lm-panel></lm-panel-zone>
+        <lm-panel-zone name="b" label="B" auto-created><lm-panel name="b" heading="B">B</lm-panel></lm-panel-zone>
+      </lm-panel-group>
+      <lm-panel-zone name="c" label="C"><lm-panel name="c" heading="C">C</lm-panel></lm-panel-zone>
+    `;
+    document.body.append(root);
+    await root.updateComplete;
+    await Promise.resolve();
+    await root.updateComplete;
+
+    expect(root.layoutChildren.map((child) => child.localName)).toEqual([
+      'lm-panel-zone',
+      'lm-panel-zone',
+      'lm-panel-zone',
+    ]);
+    expect(root.layoutChildren.map((child) => (child as LmPanelZone).name)).toEqual([
+      'a',
+      'b',
+      'c',
+    ]);
+    expect(root.layoutChildren.map((child) => child.size)).toEqual([25, 25, 50]);
+  });
+
+  it('unwraps a single-child auto-created group', async () => {
+    const root = document.createElement('lm-panel-group') as LmPanelGroup;
+    root.innerHTML = `
+      <lm-panel-group orientation="vertical" auto-created size="40">
+        <lm-panel-zone name="a" label="A" auto-created><lm-panel name="a" heading="A">A</lm-panel></lm-panel-zone>
+      </lm-panel-group>
+      <lm-panel-zone name="b" label="B" size="60"><lm-panel name="b" heading="B">B</lm-panel></lm-panel-zone>
+    `;
+    document.body.append(root);
+    await root.updateComplete;
+    await Promise.resolve();
+    await root.updateComplete;
+
+    expect(root.layoutChildren.map((child) => child.localName)).toEqual([
+      'lm-panel-zone',
+      'lm-panel-zone',
+    ]);
+    expect(root.layoutChildren[0]?.size).toBe(40);
+    expect(root.layoutChildren[1]?.size).toBe(60);
+  });
+
   it('moves a panel between zones with the pointer', async () => {
     const { group, zones } = createGroup();
     group.relocatable = true;
@@ -494,12 +542,14 @@ describe('lm-panel-group', () => {
     document.dispatchEvent(new PointerEvent('pointerup', { clientX: 150, clientY: 100 }));
     await group.updateComplete;
 
-    const nested = group.querySelector('lm-panel-group') as LmPanelGroup;
-    expect(nested).not.toBeNull();
-    expect(left.parentElement).toBe(nested);
+    const nested = group.querySelector('lm-panel-group');
+    expect(nested).toBeNull();
+    expect(left.parentElement).toBe(group);
     expect(left.panels).toHaveLength(0);
-    expect(nested.querySelectorAll('lm-panel-zone')).toHaveLength(2);
-    expect(nested.querySelector('lm-panel')).toBe(panel);
+    expect([...group.children].filter((child) => child.localName === 'lm-panel-zone')).toHaveLength(
+      3,
+    );
+    expect(group.querySelector('lm-panel')).toBe(panel);
     expect(onSplit).toHaveBeenCalledWith(
       expect.objectContaining({ detail: expect.objectContaining({ target: 'left' }) }),
     );
@@ -589,7 +639,7 @@ describe('lm-panel-group', () => {
     );
   });
 
-  it('removes empty auto-created nested groups', async () => {
+  it('removes empty auto-created zones and groups', async () => {
     const root = document.createElement('lm-panel-group') as LmPanelGroup;
     root.innerHTML = `
       <lm-panel-group auto-created>
@@ -600,16 +650,16 @@ describe('lm-panel-group', () => {
     `;
     document.body.append(root);
     await root.updateComplete;
-    const nested = root.querySelector('lm-panel-group') as LmPanelGroup;
-    const zone = nested.querySelector('lm-panel-zone') as LmPanelZone;
-    await Promise.all([nested.updateComplete, zone.updateComplete]);
+    await Promise.resolve();
+    expect(root.querySelector('lm-panel-group')).toBeNull();
+    const zone = root.querySelector('lm-panel-zone') as LmPanelZone;
+    await zone.updateComplete;
 
     zone.querySelector('lm-panel')?.remove();
     await new Promise((resolve) => setTimeout(resolve, 0));
     await root.updateComplete;
 
     expect(zone.isConnected).toBe(false);
-    expect(nested.isConnected).toBe(false);
     expect(root.layoutChildren).toHaveLength(0);
   });
 
@@ -710,12 +760,12 @@ describe('lm-panel-group', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     await group.updateComplete;
 
-    const nested = group.querySelector('lm-panel-group') as LmPanelGroup;
-    expect(nested).not.toBeNull();
-    expect(nested.orientation).toBe('horizontal');
-    expect(nested.autoCreated).toBe(true);
-    expect(left.parentElement).toBe(nested);
-    expect(nested.querySelectorAll('lm-panel-zone')).toHaveLength(2);
+    const nested = group.querySelector('lm-panel-group');
+    expect(nested).toBeNull();
+    expect(left.parentElement).toBe(group);
+    expect([...group.children].filter((child) => child.localName === 'lm-panel-zone')).toHaveLength(
+      3,
+    );
     expect(onSplit).toHaveBeenCalledWith(
       expect.objectContaining({
         detail: expect.objectContaining({
