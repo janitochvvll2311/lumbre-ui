@@ -1621,6 +1621,118 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-empty-state",
+    "name": "LmEmptyState",
+    "summary": "Empty-state placeholder.",
+    "description": "A centered empty-state message with optional icon and actions.",
+    "attributes": [
+      {
+        "name": "compact",
+        "type": "boolean",
+        "default": "false",
+        "description": "Reduces vertical padding."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "default": "''",
+        "description": "Supporting message."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "default": "''",
+        "description": "Main message."
+      }
+    ],
+    "properties": [
+      {
+        "name": "compact",
+        "type": "boolean",
+        "default": "false",
+        "description": "Reduces vertical padding."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "default": "''",
+        "description": "Supporting message."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "default": "''",
+        "description": "Main message."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Additional content."
+      },
+      {
+        "name": "actions",
+        "type": "",
+        "default": "",
+        "description": "Action buttons."
+      },
+      {
+        "name": "description",
+        "type": "",
+        "default": "",
+        "description": "Replaces the description."
+      },
+      {
+        "name": "heading",
+        "type": "",
+        "default": "",
+        "description": "Replaces the heading."
+      },
+      {
+        "name": "icon",
+        "type": "",
+        "default": "",
+        "description": "Leading icon."
+      }
+    ],
+    "parts": [
+      {
+        "name": "actions",
+        "type": "",
+        "default": "",
+        "description": "Action wrapper."
+      },
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The centered container."
+      },
+      {
+        "name": "description",
+        "type": "",
+        "default": "",
+        "description": "Description."
+      },
+      {
+        "name": "heading",
+        "type": "",
+        "default": "",
+        "description": "Heading."
+      },
+      {
+        "name": "icon",
+        "type": "",
+        "default": "",
+        "description": "Icon wrapper."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
     "tagName": "lm-field",
     "name": "LmField",
     "summary": "Label, help and validation wrapper for native or custom controls.",
@@ -5252,6 +5364,99 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Trigger height."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-skeleton",
+    "name": "LmSkeleton",
+    "summary": "Loading skeleton.",
+    "description": "A loading placeholder for text, rectangles and circles.",
+    "attributes": [
+      {
+        "name": "animated",
+        "type": "boolean",
+        "default": "false",
+        "description": "Enables the shimmer animation."
+      },
+      {
+        "name": "height",
+        "type": "string",
+        "default": "''",
+        "description": "CSS height."
+      },
+      {
+        "name": "lines",
+        "type": "number",
+        "default": "1",
+        "description": "Number of text lines."
+      },
+      {
+        "name": "variant",
+        "type": "SkeletonVariant",
+        "default": "'text'",
+        "description": "Shape variant."
+      },
+      {
+        "name": "width",
+        "type": "string",
+        "default": "''",
+        "description": "CSS width."
+      }
+    ],
+    "properties": [
+      {
+        "name": "animated",
+        "type": "boolean",
+        "default": "false",
+        "description": "Enables the shimmer animation."
+      },
+      {
+        "name": "height",
+        "type": "string",
+        "default": "''",
+        "description": "CSS height."
+      },
+      {
+        "name": "lines",
+        "type": "number",
+        "default": "1",
+        "description": "Number of text lines."
+      },
+      {
+        "name": "variant",
+        "type": "SkeletonVariant",
+        "default": "'text'",
+        "description": "Shape variant."
+      },
+      {
+        "name": "width",
+        "type": "string",
+        "default": "''",
+        "description": "CSS width."
+      }
+    ],
+    "events": [],
+    "slots": [],
+    "parts": [],
+    "cssProperties": [
+      {
+        "name": "--lm-skeleton-gap",
+        "type": "",
+        "default": "",
+        "description": "Gap between text lines."
+      },
+      {
+        "name": "--lm-skeleton-height",
+        "type": "",
+        "default": "",
+        "description": "Skeleton height."
+      },
+      {
+        "name": "--lm-skeleton-width",
+        "type": "",
+        "default": "",
+        "description": "Skeleton width."
       }
     ]
   },
