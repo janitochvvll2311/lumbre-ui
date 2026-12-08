@@ -12,6 +12,7 @@ import type { LmPanel } from '../panel/panel.js';
 import '../tabs/tab.js';
 import '../tabs/tabs.js';
 import type { LmTabs } from '../tabs/tabs.js';
+import type { LmTab } from '../tabs/tab.js';
 
 export type PanelZoneLayout = 'tabs' | 'stack';
 
@@ -144,11 +145,11 @@ export class LmPanelZone extends LumbreElement {
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated(changed);
+    this.syncTabs();
     this.scheduleAutoRemove();
   }
 
   protected render() {
-    const panels = this.panels;
     const tabs = this.layout === 'tabs';
 
     return html`<div part="base" class="base">
@@ -161,9 +162,7 @@ export class LmPanelZone extends LumbreElement {
               .label=${this.label || msg('Panels', { id: 'panelZone.label' })}
               @lm-change=${this.handleTabsChange}
               @lm-close=${this.handleTabClose}
-            >
-              ${panels.map((panel) => this.renderTab(panel))}
-            </lm-tabs>`
+            ></lm-tabs>`
           : nothing
       }
       <div part="panels" class="panels">
@@ -183,25 +182,72 @@ export class LmPanelZone extends LumbreElement {
     </div>`;
   }
 
-  private renderTab(panel: LmPanel) {
-    const selected = panel.name === this.selected;
-    return html`<lm-tab
-      exportparts="base: tab, close: tab-close"
-      name=${panel.name}
-      id=${this.tabId(panel)}
-      ?selected=${selected}
-      ?closable=${panel.closable}
-      data-lm-panel-tab
-      data-panel-name=${panel.name}
-    >
-      ${panel.icon ? html`<lm-icon name=${panel.icon}></lm-icon>` : nothing}
-      ${
-        this.relocatable
-          ? html`<span part="drag-handle" class="drag-handle" aria-hidden="true">⠿</span>`
-          : nothing
+  private syncTabs(): void {
+    const tabsElement = this.shadowRoot?.querySelector<LmTabs>('lm-tabs');
+    if (!tabsElement) return;
+
+    const panels = this.panels;
+    const tabs = new Map<string, LmTab>();
+    for (const tab of tabsElement.querySelectorAll<LmTab>('lm-tab')) {
+      tabs.set(tab.name, tab);
+    }
+
+    for (const panel of panels) {
+      let tab = tabs.get(panel.name);
+      if (!tab) {
+        tab = document.createElement('lm-tab') as LmTab;
+        tab.name = panel.name;
+        tab.setAttribute('exportparts', 'base: tab, close: tab-close');
+        tab.setAttribute('data-lm-panel-tab', '');
+        tabsElement.append(tab);
+        tabs.set(panel.name, tab);
       }
-      <span>${this.labelOf(panel)}</span>
-    </lm-tab>`;
+      tab.dataset.panelName = panel.name;
+      tab.id = this.tabId(panel);
+      tab.closable = panel.closable;
+      tab.selected = panel.name === this.selected;
+      this.updateTabContent(tab, panel);
+    }
+
+    for (const [name, tab] of tabs) {
+      if (!panels.some((panel) => panel.name === name)) tab.remove();
+    }
+
+    let index = 0;
+    for (const panel of panels) {
+      const tab = tabs.get(panel.name);
+      if (!tab) continue;
+      if (tabsElement.children[index] !== tab) {
+        tabsElement.insertBefore(tab, tabsElement.children[index] ?? null);
+      }
+      index += 1;
+    }
+  }
+
+  private updateTabContent(tab: LmTab, panel: LmPanel): void {
+    const label = this.labelOf(panel);
+    const signature = `${panel.icon}\u0000${label}\u0000${this.relocatable}`;
+    if (tab.dataset.content === signature) return;
+    tab.dataset.content = signature;
+
+    const children: Node[] = [];
+    if (panel.icon) {
+      const icon = document.createElement('lm-icon');
+      icon.setAttribute('name', panel.icon);
+      children.push(icon);
+    }
+    if (this.relocatable) {
+      const handle = document.createElement('span');
+      handle.className = 'drag-handle';
+      handle.setAttribute('part', 'drag-handle');
+      handle.setAttribute('aria-hidden', 'true');
+      handle.textContent = '⠿';
+      children.push(handle);
+    }
+    const text = document.createElement('span');
+    text.textContent = label;
+    children.push(text);
+    tab.replaceChildren(...children);
   }
 
   /** Focuses the tab trigger for a panel name. */
@@ -250,13 +296,22 @@ export class LmPanelZone extends LumbreElement {
   reorderAt(name: string, x: number, y: number): { from: number; to: number } | null {
     const panel = this.panels.find((candidate) => candidate.name === name);
     if (!panel) return null;
+    const from = this.panels.indexOf(panel);
     const remaining = this.panels.filter((candidate) => candidate !== panel);
     let index: number;
 
     if (this.layout === 'tabs') {
-      const tabs = [
+      const allTabs = [
         ...(this.shadowRoot?.querySelectorAll<HTMLElement>('[data-lm-panel-tab]') ?? []),
-      ].filter((button) => button.dataset.panelName !== name);
+      ];
+      const dragged = allTabs.find((tab) => tab.dataset.panelName === name);
+      if (dragged) {
+        const rect = this.layoutRect(dragged);
+        if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+          return { from, to: from };
+        }
+      }
+      const tabs = allTabs.filter((button) => button.dataset.panelName !== name);
       const entries = tabs.map((button) => ({ button, rect: this.layoutRect(button) }));
       const arranged = entries.some(({ rect }) => rect.width > 0 || rect.height > 0);
 

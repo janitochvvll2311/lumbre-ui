@@ -726,6 +726,7 @@ app.innerHTML = `
       <div class="row">
         <lm-button id="open-window">Open inspector</lm-button>
         <lm-button id="open-console-window" variant="outline">Open console</lm-button>
+        <lm-button id="open-panel-window" variant="ghost">Open panel window</lm-button>
       </div>
       <lm-window id="demo-window" width="360" height="240">
         <span slot="header" class="window-heading">
@@ -1079,10 +1080,12 @@ function openDetachedWindow(panel: LmPanel, returnTo?: Element | null): void {
 
 function zoneUnderWindow(
   windowElement: LmWindow,
+  left?: number,
+  top?: number,
 ): (Element & { select?(name: string): void }) | null {
   const rect = windowElement.getBoundingClientRect();
-  const x = rect.left + rect.width / 2;
-  const y = rect.top + Math.min(24, rect.height / 2);
+  const x = (left ?? rect.left) + windowElement.width / 2;
+  const y = (top ?? rect.top) + Math.min(24, windowElement.height / 2);
   for (const zone of document.querySelectorAll('lm-panel-zone')) {
     if (windowElement.contains(zone)) continue;
     const zoneRect = zone.getBoundingClientRect();
@@ -1093,10 +1096,10 @@ function zoneUnderWindow(
   return null;
 }
 
-function dockWindowIntoZone(windowElement: LmWindow): void {
+function dockWindowIntoZone(windowElement: LmWindow, left?: number, top?: number): void {
   const panels = [...windowElement.querySelectorAll<LmPanel>('lm-panel')];
   if (panels.length === 0) return;
-  const zone = zoneUnderWindow(windowElement);
+  const zone = zoneUnderWindow(windowElement, left, top);
   if (!zone) return;
 
   const info = detachedPanels.get(windowElement);
@@ -1113,7 +1116,8 @@ function dockWindowIntoZone(windowElement: LmWindow): void {
 
 document.addEventListener('lm-move', (event) => {
   if (!(event.target instanceof HTMLElement) || event.target.localName !== 'lm-window') return;
-  dockWindowIntoZone(event.target as LmWindow);
+  const detail = (event as CustomEvent<{ x: number; y: number }>).detail;
+  dockWindowIntoZone(event.target as LmWindow, detail?.x, detail?.y);
 });
 
 document.addEventListener('lm-panel-detach', (event) => {
@@ -1145,6 +1149,22 @@ document.querySelector('#open-window')?.addEventListener('click', () => {
 document.querySelector('#open-console-window')?.addEventListener('click', () => {
   if (demoConsole) demoConsole.open = true;
 });
+
+function openPanelWindowDemo(): void {
+  const windowElement = document.createElement('lm-window') as LmWindow;
+  windowElement.open = true;
+  windowElement.heading = 'Detached panel';
+  windowElement.width = 320;
+  windowElement.height = 220;
+  const panel = document.createElement('lm-panel') as LmPanel;
+  panel.name = `floating-${Date.now()}`;
+  panel.heading = 'Detached panel';
+  panel.innerHTML = '<p>Drag this window over a panel zone to dock it.</p>';
+  windowElement.append(panel);
+  document.body.append(windowElement);
+}
+
+document.querySelector('#open-panel-window')?.addEventListener('click', openPanelWindowDemo);
 
 function wireClose(buttonId: string, targetId: string): void {
   const button = document.querySelector(buttonId);

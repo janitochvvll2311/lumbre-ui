@@ -124,6 +124,25 @@ describe('lm-panel-zone', () => {
 
     expect(result).toEqual({ from: 0, to: 2 });
     expect(zone.panels.map((panel) => panel.name)).toEqual(['styles', 'history', 'properties']);
+    expect(
+      [...zone.shadowRoot!.querySelectorAll('lm-tab')].map((tab) => tab.getAttribute('name')),
+    ).toEqual(['styles', 'history', 'properties']);
+  });
+
+  it('removes the tab element when its panel leaves the zone', async () => {
+    const { zone } = createZone();
+    await zone.updateComplete;
+    zone.reorderAt('properties', 1000, 0);
+    await zone.updateComplete;
+
+    zone.querySelector('lm-panel[name="properties"]')?.remove();
+    await zone.updateComplete;
+    await Promise.resolve();
+
+    expect(zone.panels.map((panel) => panel.name)).toEqual(['styles', 'history']);
+    expect(
+      [...zone.shadowRoot!.querySelectorAll('lm-tab')].map((tab) => tab.getAttribute('name')),
+    ).toEqual(['styles', 'history']);
   });
 
   it('removes an empty auto-created zone', async () => {
