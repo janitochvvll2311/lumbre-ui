@@ -62,6 +62,7 @@ export class LmPanelGroup extends LumbreElement {
 
   private dragSizes: number[] = [];
   private normalizeScheduled = false;
+  private reconciling = false;
   private relocationPanel: LmPanel | null = null;
   private relocationSource: LmPanelZone | null = null;
   private relocationSourceElement: HTMLElement | null = null;
@@ -184,6 +185,7 @@ export class LmPanelGroup extends LumbreElement {
   }
 
   private sync(): void {
+    if (this.reconciling) return;
     const children = this.layoutChildren;
     if (children.length === 0) return;
 
@@ -195,6 +197,15 @@ export class LmPanelGroup extends LumbreElement {
     children.forEach((child) => {
       if (!Number.isFinite(child.size)) child.size = fallback;
     });
+
+    const total = children.reduce((sum, child) => sum + Math.max(0, child.size), 0);
+    if (total <= 0) {
+      children.forEach((child) => (child.size = 100 / children.length));
+    } else if (Math.abs(total - 100) > 0.01) {
+      const scale = 100 / total;
+      children.forEach((child) => (child.size = Math.max(0, child.size) * scale));
+    }
+
     this.applySizes();
     const relocatable = this.relocationRoot.relocatable;
     this.querySelectorAll<LmPanelZone>('lm-panel-zone').forEach((zone) => {
@@ -770,22 +781,34 @@ export class LmPanelGroup extends LumbreElement {
     const parent = group.parentElement;
     if (!parent) return;
     const size = Number.isFinite(group.size) ? group.size : 100;
+    const parentGroup = parent instanceof LmPanelGroup ? parent : null;
+    const previous = this.reconciling;
+    this.reconciling = true;
+    group.reconciling = true;
     for (const child of [...group.layoutChildren]) {
       const childSize = Number.isFinite(child.size) ? child.size : 100;
       child.size = (size * childSize) / 100;
       parent.insertBefore(child, group);
     }
     group.remove();
+    group.reconciling = false;
+    this.reconciling = previous;
+    parentGroup?.sync();
   }
 
   private unwrap(child: LmPanelZone | LmPanelGroup): void {
     const parent = this.parentElement;
     if (!parent) return;
+    const parentGroup = parent instanceof LmPanelGroup ? parent : null;
+    const previous = this.reconciling;
+    this.reconciling = true;
     const size = Number.isFinite(this.size) ? this.size : child.size;
     if (Number.isFinite(size)) child.size = size;
     parent.insertBefore(child, this);
     this.remove();
-    if (parent instanceof LmPanelGroup) parent.normalize();
+    this.reconciling = previous;
+    parentGroup?.sync();
+    parentGroup?.normalize();
   }
 
   private scheduleAutoRemove(): void {
