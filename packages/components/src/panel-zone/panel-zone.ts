@@ -34,6 +34,7 @@ export type PanelZoneLayout = 'tabs' | 'stack';
  * @cssprop --lm-panel-zone-stack-padding - Stack padding.
  *
  * @fires lm-zone-select - Emitted when the selected panel changes. `detail` has `name` and `previous`.
+ * @fires lm-panel-close - Emitted when a tab close control removes a panel.
  */
 export class LmPanelZone extends LumbreElement {
   static styles = panelZoneStyles;
@@ -86,15 +87,36 @@ export class LmPanelZone extends LumbreElement {
     );
   }
 
+  /** Bounding rectangle of the tab strip, or null when stacked. */
+  get tabStripRect(): DOMRect | null {
+    const strip = this.shadowRoot?.querySelector<HTMLElement>('[part~="tablist"]');
+    return strip ? strip.getBoundingClientRect() : null;
+  }
+
+  /** Bounding rectangle of the content area that holds the panels. */
+  get contentRect(): DOMRect | null {
+    const content = this.shadowRoot?.querySelector<HTMLElement>('[part~="panels"]');
+    return content ? content.getBoundingClientRect() : null;
+  }
+
+  /** Bounding rectangle of a tab trigger, by panel name. */
+  tabRect(name: string): DOMRect | null {
+    const buttons = this.shadowRoot?.querySelectorAll<HTMLElement>('[data-lm-panel-tab]');
+    for (const button of buttons ?? []) {
+      if (button.dataset.panelName === name) return button.getBoundingClientRect();
+    }
+    return null;
+  }
+
   override connectedCallback(): void {
     super.connectedCallback();
     this.addEventListener('keydown', this.handleKeydown);
-    this.addEventListener('lm-panel-close-request', this.handleCloseRequest);
+    this.addEventListener('lm-panel-close', this.handleClose);
   }
 
   override disconnectedCallback(): void {
     this.removeEventListener('keydown', this.handleKeydown);
-    this.removeEventListener('lm-panel-close-request', this.handleCloseRequest);
+    this.removeEventListener('lm-panel-close', this.handleClose);
     super.disconnectedCallback();
   }
 
@@ -299,8 +321,7 @@ export class LmPanelZone extends LumbreElement {
   }
 
   private requestClose(panel: LmPanel): void {
-    const event = this.emit('lm-panel-close-request', { name: panel.name }, { cancelable: true });
-    if (event.defaultPrevented) return;
+    this.emit('lm-panel-close', { name: panel.name });
     const wasSelected = panel.name === this.selected;
     queueMicrotask(() => this.removePanel(panel.name, wasSelected));
   }
@@ -311,7 +332,7 @@ export class LmPanelZone extends LumbreElement {
     this.scheduleAutoRemove();
   };
 
-  private readonly handleCloseRequest = (event: Event): void => {
+  private readonly handleClose = (event: Event): void => {
     if (event.target === this) return;
     const panel = event
       .composedPath()
@@ -323,10 +344,7 @@ export class LmPanelZone extends LumbreElement {
       );
     if (!panel) return;
     const wasSelected = panel.name === this.selected;
-    const request = event as CustomEvent;
-    queueMicrotask(() => {
-      if (!request.defaultPrevented) this.removePanel(panel.name, wasSelected);
-    });
+    queueMicrotask(() => this.removePanel(panel.name, wasSelected));
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {

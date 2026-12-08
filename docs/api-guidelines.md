@@ -71,6 +71,13 @@ Form reset restores the initial value. Programmatic updates do not emit user eve
 - User-driven events bubble and are composed.
 - `detail` is a typed, documented object.
 - Events are cancelable only when the action can be prevented; document it.
+- **Composable behaviors use pure events.** A behavior that needs more than one
+  component to work (close, detach, move, split, dock) is reported with a plain,
+  non-cancelable `lm-*` event. The emitting component never implements the
+  action; a parent, controller or application composes it optionally.
+- Cancelable events are reserved for self-contained state changes or lifecycle
+  guards where the same component owns the action, such as
+  `lm-panel-collapse-request` or `lm-before-close`.
 - `lm-open` may include `detail.presentation` (`popover` or `sheet`).
 - Do not emit events for internal state changes that the consumer did not cause.
 

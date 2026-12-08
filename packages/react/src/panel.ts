@@ -9,8 +9,8 @@ export const Panel = createComponent({
   elementClass: LmPanel,
   displayName: 'Panel',
   events: {
-    onLmPanelCloseRequest: 'lm-panel-close-request',
-    onLmPanelDetachRequest: 'lm-panel-detach-request',
+    onLmPanelClose: 'lm-panel-close',
+    onLmPanelDetach: 'lm-panel-detach',
     onLmPanelCollapseRequest: 'lm-panel-collapse-request',
   },
 });

@@ -1,10 +1,9 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '../panel/panel.js';
 import '../panel-zone/panel-zone.js';
-import '../window/window.js';
 import './panel-group.js';
 import type { LmPanelGroup } from './panel-group.js';
 import type { LmPanelZone } from '../panel-zone/panel-zone.js';
@@ -173,11 +172,14 @@ describe('lm-panel-group in the browser', () => {
     expect(nested.querySelectorAll('lm-panel-zone')).toHaveLength(2);
   });
 
-  it('detaches outside a zone and docks back when the window closes', async () => {
+  it('emits a pure detach event after the tab leaves its strip', async () => {
     const { group, zones } = createGroup();
     group.relocatable = true;
     await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
     const left = zones[0]!;
+    const panel = left.panels[0]!;
+    const onDetach = vi.fn();
+    group.addEventListener('lm-panel-detach', onDetach);
     const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
     if (!handle) throw new Error('Missing drag handle');
     const rect = handle.getBoundingClientRect();
@@ -205,18 +207,14 @@ describe('lm-panel-group in the browser', () => {
     );
     await new Promise((resolve) => setTimeout(resolve, 50));
 
-    const windowElement = document.querySelector('lm-window') as
-      (HTMLElement & { close(): void }) | null;
-    expect(windowElement).not.toBeNull();
-    expect(windowElement?.querySelector('lm-panel')).not.toBeNull();
+    expect(onDetach).toHaveBeenCalledOnce();
+    const event = onDetach.mock.calls[0]?.[0] as CustomEvent;
+    expect(event.cancelable).toBe(false);
+    expect(event.detail).toMatchObject({ name: 'one', from: 'left' });
+    expect(event.detail.panel).toBe(panel);
     expect(ghost?.hidden).toBe(true);
-
-    windowElement?.close();
-    await new Promise((resolve) => setTimeout(resolve, 50));
-    await group.updateComplete;
-
-    expect(left.panels).toHaveLength(1);
     expect(document.querySelector('lm-window')).toBeNull();
+    expect(left.panels).toHaveLength(1);
   });
 
   it('resizes with the pointer', async () => {

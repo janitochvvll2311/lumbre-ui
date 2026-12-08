@@ -92,15 +92,13 @@ Explicit sizes:
 
 ### Events
 
-| Event                     | Detail                                | Description                   |
-| ------------------------- | ------------------------------------- | ----------------------------- |
-| `lm-panel-resize`         | `{ orientation, sizes }`              | Sizes were resized            |
-| `lm-panel-move`           | `{ name, from, to }`                  | Panel moved between zones     |
-| `lm-panel-reorder`        | `{ name, zone, from, to }`            | Panel reordered inside a zone |
-| `lm-panel-split`          | `{ target, zone, orientation, side }` | A split zone was created      |
-| `lm-panel-detach-request` | `{ name, from }`                      | Cancelable request to detach  |
-| `lm-panel-detach`         | `{ name, from, window }`              | A panel moved into a window   |
-| `lm-panel-dock`           | `{ name, to }`                        | A floating panel returned     |
+| Event              | Detail                                | Description                   |
+| ------------------ | ------------------------------------- | ----------------------------- |
+| `lm-panel-resize`  | `{ orientation, sizes }`              | Sizes were resized            |
+| `lm-panel-move`    | `{ name, from, to }`                  | Panel moved between zones     |
+| `lm-panel-reorder` | `{ name, zone, from, to }`            | Panel reordered inside a zone |
+| `lm-panel-split`   | `{ target, zone, orientation, side }` | A split zone was created      |
+| `lm-panel-detach`  | `{ name, from, panel }`               | Panel dropped outside zones   |
 
 ### CSS custom properties
 
@@ -125,32 +123,28 @@ Explicit sizes:
 - `Alt+Arrow` moves a focused tab's panel to the nearest zone in that direction.
 - `Alt+Shift+Arrow` reorders the focused tab within its zone; horizontal zones
   use Left/Right and stacked zones use Up/Down.
-- Dragging and dropping inside the same zone reorders the panel. Tab drags within
-  their own zone never split it, so reordering stays predictable.
+- Dragging and dropping inside the same zone reorders the panel. Tabs reorder
+  while their bounds stay inside the tab strip; dropping them over the content
+  area can split the zone instead.
 - Dropping within 25% of a target zone edge splits that zone. Left/Right create a
   horizontal nested group; Top/Bottom create a vertical one.
+- A tab dragged over the content area for 50 ms also triggers a split, including
+  over its own zone. Before that interval the drop only reorders or moves.
 - Splits create an `auto-created` group and zone, so repeated splits support N
   divisions and empty branches clean themselves up.
 - The drop preview distinguishes a move (zone outline) from a split (half-zone
   highlight).
 - Pointer relocation starts after a 4 px threshold, so clicks keep selecting tabs.
-- While dragging, a floating ghost follows the pointer and the source tab or panel
-  animates; focus outlines are suppressed for the gesture.
-- Dropping outside every zone is a **cancelable** `lm-panel-detach-request`. Without
-  a `preventDefault()`, the group creates an `lm-window` with the same panel,
-  selects it and emits `lm-panel-detach`.
-- The default only runs when the host has registered `lm-window`. Registering that
-  element is the opt-in for the built-in floating window; without it the drop is a
-  no-op, so hosts can compose their own behavior.
-- Calling `preventDefault()` on that request leaves the layout untouched, so a host
-  can compose its own detach behavior instead of using the built-in window.
-- The detach control on `lm-panel` also emits `lm-panel-detach-request`; the
-  enclosing group applies the same default.
-- Closing the window docks the panel back into its source zone, or the first
-  available zone if the source was removed.
-- Dragging the window header over a zone docks it and emits `lm-panel-dock`.
+- For tabs, the drag ghost and source animation only start once the dragged tab's
+  bounds leave the tab strip completely. While the tab stays inside the strip it
+  behaves as a reorder, with no floating ghost.
+- Panel header drags animate from the threshold and use the edge preview.
+- While dragging, focus outlines are suppressed for the gesture.
+- Dropping outside every zone emits a pure `lm-panel-detach` event with the panel
+  and its source zone. The group does not create a window by default.
+- Hosts can listen to `lm-panel-detach` and compose their own behavior, for
+  example moving the panel into an `lm-window`.
 - Moves append the same panel to the target zone, select it and focus its tab.
-- Reordering inside a zone and detaching to windows are separate behaviours.
 - `auto-created` marks a group for automatic removal when it has no layout
   children. Marking empty auto-created zones as well cascades the cleanup from
   the leaf to the parent groups. Explicitly authored groups are never removed.

@@ -41,9 +41,9 @@ export type PanelMode = 'standalone' | 'tab' | 'stack' | 'window';
  * @cssprop --lm-panel-header-padding - Header padding.
  * @cssprop --lm-panel-padding - Content padding.
  *
- * @fires lm-panel-close-request - Cancelable close request. `detail` has `name`.
- * @fires lm-panel-detach-request - Cancelable detach request. `detail` has `name`.
- * @fires lm-panel-collapse-request - Cancelable collapse request. `detail` has `name` and `collapsed`.
+ * @fires lm-panel-close - Pure close notification. `detail` has `name`.
+ * @fires lm-panel-detach - Pure detach notification. `detail` has `name`.
+ * @fires lm-panel-collapse-request - Cancelable local collapse request. `detail` has `name` and `collapsed`.
  */
 export class LmPanel extends LumbreElement {
   static styles = panelStyles;
@@ -230,11 +230,11 @@ export class LmPanel extends LumbreElement {
   }
 
   private readonly requestClose = (): void => {
-    this.emit('lm-panel-close-request', { name: this.name }, { cancelable: true });
+    this.emit('lm-panel-close', { name: this.name });
   };
 
   private readonly requestDetach = (): void => {
-    this.emit('lm-panel-detach-request', { name: this.name }, { cancelable: true });
+    this.emit('lm-panel-detach', { name: this.name });
   };
 
   private readonly requestCollapse = (): void => {

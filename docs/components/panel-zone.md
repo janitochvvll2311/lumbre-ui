@@ -84,9 +84,10 @@ Stack:
 
 ### Events
 
-| Event            | Detail               | Description            |
-| ---------------- | -------------------- | ---------------------- |
-| `lm-zone-select` | `{ name, previous }` | Selected panel changed |
+| Event            | Detail               | Description                     |
+| ---------------- | -------------------- | ------------------------------- |
+| `lm-zone-select` | `{ name, previous }` | Selected panel changed          |
+| `lm-panel-close` | `{ name }`           | A panel was removed by the zone |
 
 ### CSS custom properties
 
@@ -105,8 +106,8 @@ Stack:
 - Panels receive `panel-mode="tab"`, `selected` and `labelled-by`.
 - Stack layout uses `panel-mode="stack"` and keeps every panel visible.
 - Tab layout supports Left/Right, Home and End with roving tabindex.
-- Closing a closable tab emits a cancelable `lm-panel-close-request`; if it is
-  not canceled, the zone removes the panel.
+- Closing a closable tab emits a pure `lm-panel-close` and then removes the
+  panel. A panel that emits `lm-panel-close` is removed by its zone.
 - Closing the selected tab selects the next available panel and moves focus.
 - Panels are direct light DOM children; order follows DOM order.
 - `reorderAt` and `reorderTo` move panels inside the zone for pointer and
@@ -123,7 +124,6 @@ Stack:
   as an accessible name instead.
 - Panels use `role="tabpanel"` in tab mode.
 - Stacked panels are labelled regions with their own collapse controls.
-- A closing panel can be preserved by calling `preventDefault()` on the request.
 
 ## Related
 

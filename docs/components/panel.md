@@ -6,8 +6,9 @@ Status: **experimental**.
 in the future, by panel zones and floating windows.
 
 The panel is usable on its own. Parent coordinators decide its mode, selection,
-movement and detach behavior. The panel only emits **requests** and never
-removes, moves or detaches itself.
+movement and detach behavior. The panel emits **pure events** for close and
+detach and never removes, moves or detaches itself; those behaviors are optional
+and composed by a parent or application.
 
 ## Installation
 
@@ -64,8 +65,8 @@ role. The panel header is hidden in tab mode; the tab trigger is owned by
 | `selected`    | `selected`    | `boolean`                              | `false`      | Selection in tab mode                |
 | `labelled-by` | `labelledBy`  | `string`                               | `""`         | ID of the controlling tab or trigger |
 | `lazy`        | `lazy`        | `boolean`                              | `false`      | Defers content until first selection |
-| `closable`    | `closable`    | `boolean`                              | `false`      | Shows the close request control      |
-| `detachable`  | `detachable`  | `boolean`                              | `false`      | Shows the detach request control     |
+| `closable`    | `closable`    | `boolean`                              | `false`      | Shows the close control              |
+| `detachable`  | `detachable`  | `boolean`                              | `false`      | Shows the detach control             |
 | `relocatable` | `relocatable` | `boolean`                              | `false`      | Shows the relocation drag handle     |
 | `collapsible` | `collapsible` | `boolean`                              | `false`      | Shows the collapse control           |
 | `collapsed`   | `collapsed`   | `boolean`                              | `false`      | Collapses the content                |
@@ -97,15 +98,20 @@ role. The panel header is hidden in tab mode; the tab trigger is owned by
 
 ### Events
 
-| Event                       | Detail                | Description                 |
-| --------------------------- | --------------------- | --------------------------- |
-| `lm-panel-close-request`    | `{ name }`            | Cancelable close request    |
-| `lm-panel-detach-request`   | `{ name }`            | Cancelable detach request   |
-| `lm-panel-collapse-request` | `{ name, collapsed }` | Cancelable collapse request |
+| Event                       | Detail                | Description               |
+| --------------------------- | --------------------- | ------------------------- |
+| `lm-panel-close`            | `{ name }`            | Pure close notification   |
+| `lm-panel-detach`           | `{ name }`            | Pure detach notification  |
+| `lm-panel-collapse-request` | `{ name, collapsed }` | Cancelable local collapse |
 
-All requests are cancelable. If a parent calls `preventDefault()`, it owns the
-behavior. The close and detach requests never act on their own; collapse toggles
-locally only when the request is not canceled.
+`lm-panel-close` and `lm-panel-detach` are pure notifications: the panel never
+removes, moves or detaches itself, and it does not provide a default
+implementation. A parent or application listens and composes the behavior, for
+example an `lm-panel-zone` removing the panel on close or an app moving it into
+an `lm-window` on detach.
+
+Collapse is self-contained: the panel toggles locally unless a parent cancels
+`lm-panel-collapse-request`.
 
 ### CSS custom properties
 
@@ -130,7 +136,7 @@ locally only when the request is not canceled.
 - `relocatable` shows the drag handle; only a parent panel group enables the
   actual gesture.
 - A coordinator such as `lm-tabs`, a panel zone or a panel group decides what to
-  do with each request.
+  do with each event. Close and detach have no default implementation.
 
 ## Accessibility
 

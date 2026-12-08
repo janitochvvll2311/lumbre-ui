@@ -3363,22 +3363,22 @@ export const components: ComponentDoc[] = [
     ],
     "events": [
       {
-        "name": "lm-panel-close-request",
+        "name": "lm-panel-close",
         "type": "",
         "default": "",
-        "description": "Cancelable close request. `detail` has `name`."
+        "description": "Pure close notification. `detail` has `name`."
       },
       {
         "name": "lm-panel-collapse-request",
         "type": "",
         "default": "",
-        "description": "Cancelable collapse request. `detail` has `name` and `collapsed`."
+        "description": "Cancelable local collapse request. `detail` has `name` and `collapsed`."
       },
       {
-        "name": "lm-panel-detach-request",
+        "name": "lm-panel-detach",
         "type": "",
         "default": "",
-        "description": "Cancelable detach request. `detail` has `name`."
+        "description": "Pure detach notification. `detail` has `name`."
       }
     ],
     "slots": [
@@ -3600,19 +3600,7 @@ export const components: ComponentDoc[] = [
         "name": "lm-panel-detach",
         "type": "",
         "default": "",
-        "description": "Emitted after a panel moved into a floating window."
-      },
-      {
-        "name": "lm-panel-detach-request",
-        "type": "",
-        "default": "",
-        "description": "Cancelable request to move a panel into a window."
-      },
-      {
-        "name": "lm-panel-dock",
-        "type": "",
-        "default": "",
-        "description": "Emitted after a floating panel returned to a zone."
+        "description": "Emitted when a panel is dropped outside every zone."
       },
       {
         "name": "lm-panel-move",
@@ -3733,6 +3721,12 @@ export const components: ComponentDoc[] = [
         "description": "Removes the zone automatically when it becomes empty."
       },
       {
+        "name": "contentRect",
+        "type": "DOMRect | null",
+        "default": "",
+        "description": "Bounding rectangle of the content area that holds the panels."
+      },
+      {
         "name": "label",
         "type": "string",
         "default": "''",
@@ -3779,9 +3773,21 @@ export const components: ComponentDoc[] = [
         "type": "number",
         "default": "",
         "description": "Percentage size assigned by the parent group."
+      },
+      {
+        "name": "tabStripRect",
+        "type": "DOMRect | null",
+        "default": "",
+        "description": "Bounding rectangle of the tab strip, or null when stacked."
       }
     ],
     "events": [
+      {
+        "name": "lm-panel-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted when a tab close control removes a panel."
+      },
       {
         "name": "lm-zone-select",
         "type": "",
