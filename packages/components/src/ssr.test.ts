@@ -7,6 +7,7 @@ import { collectResultSync } from '@lit-labs/ssr/lib/render-result.js';
 
 import './accordion/accordion.js';
 import './accordion/accordion-item.js';
+import './alert/alert.js';
 import './button/button.js';
 import './badge/badge.js';
 import './breadcrumb/breadcrumb.js';
@@ -50,6 +51,7 @@ import './tabs/tab.js';
 import './panel/panel.js';
 import './panel-zone/panel-zone.js';
 import './panel-group/panel-group.js';
+import './progress/progress.js';
 import './textarea/textarea.js';
 import './toast/toast.js';
 import './tooltip/tooltip.js';
@@ -106,6 +108,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
     html`<lm-format-date date="2024-03-05T12:00:00Z" time-zone="UTC"></lm-format-date>`,
   ],
   ['lm-format-number', html`<lm-format-number value="1234.5" locale="en-US"></lm-format-number>`],
+  ['lm-alert', html`<lm-alert tone="success" heading="Saved">Changes saved.</lm-alert>`],
   ['lm-grid', html`<lm-grid><span>A</span></lm-grid>`],
   ['lm-icon', html`<lm-icon name="check"></lm-icon>`],
   ['lm-input', html`<lm-input label="Name" name="name"></lm-input>`],
@@ -138,6 +141,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
       ></lm-panel-group
     >`,
   ],
+  ['lm-progress', html`<lm-progress label="Upload" value="40"></lm-progress>`],
   ['lm-pagination', html`<lm-pagination total="12" page="6"></lm-pagination>`],
   ['lm-radio', html`<lm-radio value="a">A</lm-radio>`],
   [

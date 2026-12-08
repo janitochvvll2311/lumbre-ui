@@ -63,6 +63,10 @@
       "types": "./dist/accordion/index.d.ts",
       "import": "./dist/accordion/index.js"
     },
+    "./alert": {
+      "types": "./dist/alert/index.d.ts",
+      "import": "./dist/alert/index.js"
+    },
     "./badge": {
       "types": "./dist/badge/index.d.ts",
       "import": "./dist/badge/index.js"
@@ -166,6 +170,10 @@
     "./panel-group": {
       "types": "./dist/panel-group/index.d.ts",
       "import": "./dist/panel-group/index.js"
+    },
+    "./progress": {
+      "types": "./dist/progress/index.d.ts",
+      "import": "./dist/progress/index.js"
     },
     "./radio": {
       "types": "./dist/radio/index.d.ts",

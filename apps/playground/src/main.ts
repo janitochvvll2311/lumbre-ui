@@ -13,6 +13,7 @@ import type {
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/accordion';
+import '@lumbre-ui/components/alert';
 import '@lumbre-ui/components/badge';
 import '@lumbre-ui/components/breadcrumb';
 import '@lumbre-ui/components/button';
@@ -40,6 +41,7 @@ import '@lumbre-ui/components/pagination';
 import '@lumbre-ui/components/panel';
 import '@lumbre-ui/components/panel-group';
 import '@lumbre-ui/components/panel-zone';
+import '@lumbre-ui/components/progress';
 import '@lumbre-ui/components/radio-group';
 import '@lumbre-ui/components/relative-time';
 import '@lumbre-ui/components/scrollbar';
@@ -188,6 +190,31 @@ app.innerHTML = `
         </lm-empty-state>
       </div>
       <lm-skeleton animated lines="3"></lm-skeleton>
+      <div class="row">
+        <lm-skeleton variant="circle" width="2.5rem" height="2.5rem" animation="pulse"></lm-skeleton>
+        <lm-skeleton count="3" direction="row" width="3rem" height="3rem" radius="1rem"></lm-skeleton>
+      </div>
+      <lm-skeleton
+        variant="rect"
+        height="6rem"
+        aspect-ratio="16 / 9"
+        animation="shimmer"
+      ></lm-skeleton>
+      <lm-skeleton label="Loading summary" count="2" last-width="40%"></lm-skeleton>
+    </section>
+
+    <section class="section">
+      <h2>Alert &amp; progress</h2>
+      <lm-alert tone="success" heading="Changes saved">
+        Your profile is up to date.
+      </lm-alert>
+      <lm-alert tone="warning" heading="Quota almost reached" dismissible>
+        You have used 90% of your storage.
+        <lm-button slot="actions" size="sm" variant="outline">Upgrade</lm-button>
+      </lm-alert>
+      <lm-progress label="Upload" value="40" show-value></lm-progress>
+      <lm-progress label="Saving" indeterminate></lm-progress>
+      <lm-progress label="Storage" type="circular" value="72"></lm-progress>
     </section>
 
     <section class="section">

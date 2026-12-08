@@ -30,6 +30,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-alert",
+    "path": "packages/components/dist/alert/index.js",
+    "limit": "1.3 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-badge",
     "path": "packages/components/dist/badge/index.js",
     "limit": "1.5 kB",
@@ -174,6 +180,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-progress",
+    "path": "packages/components/dist/progress/index.js",
+    "limit": "1.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-radio",
     "path": "packages/components/dist/radio/index.js",
     "limit": "2.1 kB",
@@ -272,7 +284,7 @@
   {
     "name": "@lumbre-ui/react",
     "path": "packages/react/dist/index.js",
-    "limit": "2.1 kB",
+    "limit": "2.2 kB",
     "ignore": ["react", "react/*", "@lit/react", "@lumbre-ui/components", "@lumbre-ui/components/*"]
   },
   {
