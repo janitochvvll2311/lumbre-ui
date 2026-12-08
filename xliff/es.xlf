@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+<file target-language="es" source-language="en" original="lit-localize-inputs" datatype="plaintext">
+<body>
+<trans-unit id="breadcrumb.label">
+  <source>Breadcrumb</source>
+  <target state="translated">Migas de pan</target>
+</trans-unit>
+<trans-unit id="checkbox.invalid">
+  <source>Invalid value</source>
+  <target state="translated">Valor no válido</target>
+</trans-unit>
+<trans-unit id="checkbox.valueMissing">
+  <source>Please check this box.</source>
+  <target state="translated">Marca esta casilla.</target>
+</trans-unit>
+<trans-unit id="dialog.close">
+  <source>Close</source>
+  <target state="translated">Cerrar</target>
+</trans-unit>
+<trans-unit id="input.invalid">
+  <source>Invalid value</source>
+  <target state="translated">Valor no válido</target>
+</trans-unit>
+<trans-unit id="menu.label">
+  <source>Menu</source>
+  <target state="translated">Menú</target>
+</trans-unit>
+<trans-unit id="pagination.label">
+  <source>Pagination</source>
+  <target state="translated">Paginación</target>
+</trans-unit>
+<trans-unit id="pagination.previous">
+  <source>Previous page</source>
+  <target state="translated">Página anterior</target>
+</trans-unit>
+<trans-unit id="pagination.next">
+  <source>Next page</source>
+  <target state="translated">Página siguiente</target>
+</trans-unit>
+<trans-unit id="radioGroup.invalid">
+  <source>Invalid value</source>
+  <target state="translated">Valor no válido</target>
+</trans-unit>
+<trans-unit id="radioGroup.valueMissing">
+  <source>Please select an option.</source>
+  <target state="translated">Selecciona una opción.</target>
+</trans-unit>
+<trans-unit id="select.invalid">
+  <source>Invalid value</source>
+  <target state="translated">Valor no válido</target>
+</trans-unit>
+<trans-unit id="select.valueMissing">
+  <source>Please select an option.</source>
+  <target state="translated">Selecciona una opción.</target>
+</trans-unit>
+<trans-unit id="select.empty">
+  <source>No options</source>
+  <target state="translated">Sin opciones</target>
+</trans-unit>
+<trans-unit id="select.placeholder">
+  <source>Select an option</source>
+  <target state="translated">Selecciona una opción</target>
+</trans-unit>
+<trans-unit id="slider.invalid">
+  <source>Invalid value</source>
+  <target state="translated">Valor no válido</target>
+</trans-unit>
+<trans-unit id="spinner.loading">
+  <source>Loading</source>
+  <target state="translated">Cargando</target>
+</trans-unit>
+<trans-unit id="switch.invalid">
+  <source>Invalid value</source>
+  <target state="translated">Valor no válido</target>
+</trans-unit>
+<trans-unit id="switch.valueMissing">
+  <source>Please enable this switch.</source>
+  <target state="translated">Activa este interruptor.</target>
+</trans-unit>
+<trans-unit id="tabs.label">
+  <source>Tabs</source>
+  <target state="translated">Pestañas</target>
+</trans-unit>
+<trans-unit id="textarea.invalid">
+  <source>Invalid value</source>
+  <target state="translated">Valor no válido</target>
+</trans-unit>
+<trans-unit id="toast.close">
+  <source>Close</source>
+  <target state="translated">Cerrar</target>
+</trans-unit>
+<trans-unit id="toast.region">
+  <source>Notifications</source>
+  <target state="translated">Notificaciones</target>
+</trans-unit>
+<trans-unit id="window.minimize">
+  <source>Minimize</source>
+  <target state="translated">Minimizar</target>
+</trans-unit>
+<trans-unit id="window.restore">
+  <source>Restore</source>
+  <target state="translated">Restaurar</target>
+</trans-unit>
+<trans-unit id="window.maximize">
+  <source>Maximize</source>
+  <target state="translated">Maximizar</target>
+</trans-unit>
+<trans-unit id="window.label">
+  <source>Window</source>
+  <target state="translated">Ventana</target>
+</trans-unit>
+<trans-unit id="window.close">
+  <source>Close</source>
+  <target state="translated">Cerrar</target>
+</trans-unit>
+<trans-unit id="form.valueMissing">
+  <source>Please fill out this field.</source>
+  <target state="translated">Completa este campo.</target>
+</trans-unit>
+<trans-unit id="form.invalid">
+  <source>Invalid value</source>
+  <target state="translated">Valor no válido</target>
+</trans-unit>
+</body>
+</file>
+</xliff>

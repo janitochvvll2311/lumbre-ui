@@ -1,0 +1,43 @@
+
+    // Do not modify this file by hand!
+    // Re-generate this file by running lit-localize
+
+    
+    
+
+    /* eslint-disable no-irregular-whitespace */
+    /* eslint-disable @typescript-eslint/no-explicit-any */
+
+    export const templates = {
+      'breadcrumb.label': `Migas de pan`,
+'checkbox.invalid': `Valor no válido`,
+'checkbox.valueMissing': `Marca esta casilla.`,
+'dialog.close': `Cerrar`,
+'form.invalid': `Valor no válido`,
+'form.valueMissing': `Completa este campo.`,
+'input.invalid': `Valor no válido`,
+'menu.label': `Menú`,
+'pagination.label': `Paginación`,
+'pagination.next': `Página siguiente`,
+'pagination.previous': `Página anterior`,
+'radioGroup.invalid': `Valor no válido`,
+'radioGroup.valueMissing': `Selecciona una opción.`,
+'select.empty': `Sin opciones`,
+'select.invalid': `Valor no válido`,
+'select.placeholder': `Selecciona una opción`,
+'select.valueMissing': `Selecciona una opción.`,
+'slider.invalid': `Valor no válido`,
+'spinner.loading': `Cargando`,
+'switch.invalid': `Valor no válido`,
+'switch.valueMissing': `Activa este interruptor.`,
+'tabs.label': `Pestañas`,
+'textarea.invalid': `Valor no válido`,
+'toast.close': `Cerrar`,
+'toast.region': `Notificaciones`,
+'window.close': `Cerrar`,
+'window.label': `Ventana`,
+'window.maximize': `Maximizar`,
+'window.minimize': `Minimizar`,
+'window.restore': `Restaurar`,
+    };
+  

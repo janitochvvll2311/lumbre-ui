@@ -7,6 +7,7 @@ export default tseslint.config(
     ignores: [
       '**/dist/**',
       '**/node_modules/**',
+      'packages/core/src/generated/**',
       '**/vite-cache/**',
       '.pack/**',
       'coverage/**',
