@@ -234,6 +234,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-tree",
+    "path": "packages/components/dist/tree/index.js",
+    "limit": "2.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-tabs",
     "path": "packages/components/dist/tabs/index.js",
     "limit": "4 kB",
@@ -266,7 +272,7 @@
   {
     "name": "@lumbre-ui/react",
     "path": "packages/react/dist/index.js",
-    "limit": "2 kB",
+    "limit": "2.1 kB",
     "ignore": ["react", "react/*", "@lit/react", "@lumbre-ui/components", "@lumbre-ui/components/*"]
   },
   {

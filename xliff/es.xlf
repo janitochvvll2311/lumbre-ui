@@ -158,6 +158,18 @@
   <source>No data</source>
   <target state="translated">Sin datos</target>
 </trans-unit>
+<trans-unit id="tree.collapse">
+  <source>Collapse</source>
+  <target state="translated">Contraer</target>
+</trans-unit>
+<trans-unit id="tree.expand">
+  <source>Expand</source>
+  <target state="translated">Expandir</target>
+</trans-unit>
+<trans-unit id="tree.label">
+  <source>Tree</source>
+  <target state="translated">Árbol</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

@@ -7140,6 +7140,202 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-tree",
+    "name": "LmTree",
+    "summary": "Accessible tree with keyboard navigation.",
+    "description": "A hierarchical tree of `lm-tree-item` elements with roving focus, selection\nand lazy expansion.\n\nExpanding an item with `has-children` and no loaded children emits\n`lm-expand`; the host can then append child items.",
+    "attributes": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the tree."
+      },
+      {
+        "name": "selection-mode",
+        "type": "TreeSelectionMode",
+        "default": "'single'",
+        "description": "Selection behavior."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Selected value in single-selection mode."
+      }
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the tree."
+      },
+      {
+        "name": "selectedValues",
+        "type": "string[]",
+        "default": "",
+        "description": "Selected values, in DOM order."
+      },
+      {
+        "name": "selectionMode",
+        "type": "TreeSelectionMode",
+        "default": "'single'",
+        "description": "Selection behavior."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Selected value in single-selection mode."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Selection changed. `detail` has `value` and `values`."
+      },
+      {
+        "name": "lm-expand",
+        "type": "",
+        "default": "",
+        "description": "A lazy node needs children. `detail` has `item` and `value`."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "`lm-tree-item` elements."
+      }
+    ],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The tree container."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
+    "tagName": "lm-tree-item",
+    "name": "LmTreeItem",
+    "summary": "Tree node with expansion and selection.",
+    "description": "A node inside `lm-tree`.\n\nNested `lm-tree-item` elements go in the default slot. Use `has-children` for\nlazy nodes that have no children loaded yet.",
+    "attributes": [
+      {
+        "name": "expanded",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the node is expanded."
+      },
+      {
+        "name": "has-children",
+        "type": "boolean",
+        "default": "false",
+        "description": "True when the node has children that may not be loaded yet."
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the node is selected. Managed by `lm-tree`."
+      }
+    ],
+    "properties": [
+      {
+        "name": "expanded",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the node is expanded."
+      },
+      {
+        "name": "hasChildren",
+        "type": "boolean",
+        "default": "false",
+        "description": "True when the node has children that may not be loaded yet."
+      },
+      {
+        "name": "hasNestedItems",
+        "type": "boolean",
+        "default": "",
+        "description": "Whether the node shows an expand control."
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the node is selected. Managed by `lm-tree`."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-toggle",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the node is expanded or collapsed."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Nested `lm-tree-item` elements."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Node label."
+      },
+      {
+        "name": "media",
+        "type": "",
+        "default": "",
+        "description": "Leading media."
+      }
+    ],
+    "parts": [
+      {
+        "name": "group",
+        "type": "",
+        "default": "",
+        "description": "Nested children group."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Node label."
+      },
+      {
+        "name": "media",
+        "type": "",
+        "default": "",
+        "description": "Leading media wrapper."
+      },
+      {
+        "name": "row",
+        "type": "",
+        "default": "",
+        "description": "The node row."
+      },
+      {
+        "name": "toggle",
+        "type": "",
+        "default": "",
+        "description": "The expand/collapse control."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
     "tagName": "lm-window",
     "name": "LmWindow",
     "summary": "Floating, draggable and resizable window.",

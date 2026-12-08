@@ -356,6 +356,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/tree/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/window/index.js"
           }
         }
@@ -555,6 +563,115 @@
           "declaration": {
             "name": "CardVariant",
             "module": "./card.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/divider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
+          "name": "LmDivider",
+          "cssProperties": [
+            {
+              "description": "Line color.",
+              "name": "--lm-divider-color"
+            },
+            {
+              "description": "Line thickness.",
+              "name": "--lm-divider-thickness"
+            },
+            {
+              "description": "Minimum length of a vertical divider.",
+              "name": "--lm-divider-length"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The separator line.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "vertical",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "attribute": "vertical",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "attribute": "decorative",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "vertical",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "fieldName": "vertical"
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "fieldName": "decorative"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-divider",
+          "customElement": true,
+          "summary": "Horizontal or vertical separator with an optional decorative mode."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "packages/components/src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "./divider.js"
           }
         }
       ]
@@ -948,115 +1065,6 @@
           "declaration": {
             "name": "LmFormatDate",
             "module": "packages/components/src/format-date/format-date.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/divider/divider.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
-          "name": "LmDivider",
-          "cssProperties": [
-            {
-              "description": "Line color.",
-              "name": "--lm-divider-color"
-            },
-            {
-              "description": "Line thickness.",
-              "name": "--lm-divider-thickness"
-            },
-            {
-              "description": "Minimum length of a vertical divider.",
-              "name": "--lm-divider-length"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The separator line.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "vertical",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "attribute": "vertical",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "decorative",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "attribute": "decorative",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "vertical",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "fieldName": "vertical"
-            },
-            {
-              "name": "decorative",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "fieldName": "decorative"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-divider",
-          "customElement": true,
-          "summary": "Horizontal or vertical separator with an optional decorative mode."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "packages/components/src/divider/divider.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/divider/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "./divider.js"
           }
         }
       ]
@@ -7256,220 +7264,373 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/form/form.ts",
+      "path": "packages/components/src/list/list-item.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A form coordinator that keeps a native `<form>` in its light DOM.\n\nExisting children are moved into the form when it is created, so form\nassociation keeps working for `LumbreFormControl` elements and native\ncontrols. New direct children are adopted into the form automatically.",
-          "name": "LmForm",
+          "description": "An item inside `lm-list`.\n\nIt inherits the shared `value`, `label` and `disabled` contract from\n`LumbreItemElement` plus the `media`, `label`, `description` and default\nslots.",
+          "name": "LmListItem",
+          "cssParts": [
+            {
+              "description": "The item surface.",
+              "name": "base"
+            },
+            {
+              "description": "Leading media wrapper.",
+              "name": "media"
+            },
+            {
+              "description": "Text content wrapper.",
+              "name": "content"
+            }
+          ],
           "slots": [
             {
-              "description": "Form controls.",
+              "description": "Item content.",
               "name": ""
+            },
+            {
+              "description": "Leading media.",
+              "name": "media"
+            },
+            {
+              "description": "Item label.",
+              "name": "label"
+            },
+            {
+              "description": "Secondary text.",
+              "name": "description"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "action",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Submission URL.",
-              "default": "''",
-              "attribute": "action"
-            },
-            {
-              "kind": "field",
-              "name": "method",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "HTTP method.",
-              "default": "''",
-              "attribute": "method"
-            },
-            {
-              "kind": "field",
-              "name": "noValidate",
+              "name": "selected",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
-              "description": "Skips native validation on submit.",
+              "description": "Whether the item is selected. Managed by `lm-list`.",
               "default": "false",
-              "attribute": "novalidate",
+              "attribute": "selected",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "formElement",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "observer",
-              "type": {
-                "text": "MutationObserver | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "moving",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "description": "The native form managed by this element.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "submit",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Submits the form through the native validation path."
-            },
-            {
-              "kind": "method",
-              "name": "reset",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Resets all controls to their default values."
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "description": "Runs native validation without reporting it."
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "description": "Runs native validation and reports the first error."
-            },
-            {
-              "kind": "method",
-              "name": "ensureForm",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "adoptChildren",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncForm",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
             }
           ],
           "attributes": [
             {
-              "name": "action",
-              "type": {
-                "text": "string"
-              },
-              "description": "Submission URL.",
-              "default": "''",
-              "fieldName": "action"
-            },
-            {
-              "name": "method",
-              "type": {
-                "text": "string"
-              },
-              "description": "HTTP method.",
-              "default": "''",
-              "fieldName": "method"
-            },
-            {
-              "name": "novalidate",
+              "name": "selected",
               "type": {
                 "text": "boolean"
               },
-              "description": "Skips native validation on submit.",
+              "description": "Whether the item is selected. Managed by `lm-list`.",
               "default": "false",
-              "fieldName": "noValidate"
+              "fieldName": "selected"
             }
           ],
           "superclass": {
-            "name": "LumbreElement",
+            "name": "LumbreItemElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-form",
+          "tagName": "lm-list-item",
           "customElement": true,
-          "summary": "Native form wrapper with form-associated controls."
+          "summary": "List item with selection state."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmForm",
+          "name": "LmListItem",
           "declaration": {
-            "name": "LmForm",
-            "module": "packages/components/src/form/form.ts"
+            "name": "LmListItem",
+            "module": "packages/components/src/list/list-item.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/form/index.ts",
+      "path": "packages/components/src/list/list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A vertical list of `lm-list-item` elements with optional selection and roving\nfocus.",
+          "name": "LmList",
+          "cssProperties": [
+            {
+              "description": "Minimum item height.",
+              "name": "--lm-list-item-min-height"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The list container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-list-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selectionMode",
+              "privacy": "public",
+              "type": {
+                "text": "ListSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "attribute": "selection-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the list.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "collection",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ItemCollectionController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "selectedValues",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "default": "true"
+                },
+                {
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects or deselects an item by value."
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "itemFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmListItem | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusItem",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setItemSelected",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "emitChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selection-mode",
+              "type": {
+                "text": "ListSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "fieldName": "selectionMode"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the list.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-list",
+          "customElement": true,
+          "summary": "Selectable list with keyboard navigation."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmList",
+          "declaration": {
+            "name": "LmList",
+            "module": "packages/components/src/list/list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/list/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmForm",
+          "name": "LmList",
           "declaration": {
-            "name": "LmForm",
-            "module": "./form.js"
+            "name": "LmList",
+            "module": "./list.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ListSelectionMode",
+          "declaration": {
+            "name": "ListSelectionMode",
+            "module": "./list.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmListItem",
+          "declaration": {
+            "name": "LmListItem",
+            "module": "./list-item.js"
           }
         }
       ]
@@ -8002,231 +8163,132 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/list/list-item.ts",
+      "path": "packages/components/src/form/form.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "An item inside `lm-list`.\n\nIt inherits the shared `value`, `label` and `disabled` contract from\n`LumbreItemElement` plus the `media`, `label`, `description` and default\nslots.",
-          "name": "LmListItem",
-          "cssParts": [
-            {
-              "description": "The item surface.",
-              "name": "base"
-            },
-            {
-              "description": "Leading media wrapper.",
-              "name": "media"
-            },
-            {
-              "description": "Text content wrapper.",
-              "name": "content"
-            }
-          ],
+          "description": "A form coordinator that keeps a native `<form>` in its light DOM.\n\nExisting children are moved into the form when it is created, so form\nassociation keeps working for `LumbreFormControl` elements and native\ncontrols. New direct children are adopted into the form automatically.",
+          "name": "LmForm",
           "slots": [
             {
-              "description": "Item content.",
-              "name": ""
-            },
-            {
-              "description": "Leading media.",
-              "name": "media"
-            },
-            {
-              "description": "Item label.",
-              "name": "label"
-            },
-            {
-              "description": "Secondary text.",
-              "name": "description"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the item is selected. Managed by `lm-list`.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the item is selected. Managed by `lm-list`.",
-              "default": "false",
-              "fieldName": "selected"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreItemElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-list-item",
-          "customElement": true,
-          "summary": "List item with selection state."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmListItem",
-          "declaration": {
-            "name": "LmListItem",
-            "module": "packages/components/src/list/list-item.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/list/list.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A vertical list of `lm-list-item` elements with optional selection and roving\nfocus.",
-          "name": "LmList",
-          "cssProperties": [
-            {
-              "description": "Minimum item height.",
-              "name": "--lm-list-item-min-height"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The list container.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-list-item` elements.",
+              "description": "Form controls.",
               "name": ""
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "selectionMode",
+              "name": "action",
               "privacy": "public",
               "type": {
-                "text": "ListSelectionMode"
+                "text": "string"
               },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "attribute": "selection-mode",
+              "description": "Submission URL.",
+              "default": "''",
+              "attribute": "action"
+            },
+            {
+              "kind": "field",
+              "name": "method",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "HTTP method.",
+              "default": "''",
+              "attribute": "method"
+            },
+            {
+              "kind": "field",
+              "name": "noValidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Skips native validation on submit.",
+              "default": "false",
+              "attribute": "novalidate",
               "reflects": true
             },
             {
               "kind": "field",
-              "name": "value",
-              "privacy": "public",
+              "name": "formElement",
               "type": {
-                "text": "string"
+                "text": "HTMLFormElement | null"
               },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the list.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "collection",
               "privacy": "private",
-              "readonly": true,
-              "default": "new ItemCollectionController(this)"
+              "default": "null"
             },
             {
               "kind": "field",
-              "name": "selectedValues",
+              "name": "observer",
               "type": {
-                "text": "string[]"
+                "text": "MutationObserver | null"
               },
-              "description": "Selected values, in DOM order.",
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "moving",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The native form managed by this element.",
               "readonly": true
             },
             {
               "kind": "method",
-              "name": "select",
+              "name": "submit",
               "return": {
                 "type": {
                   "text": "void"
                 }
               },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "default": "true"
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects or deselects an item by value."
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
+              "description": "Submits the form through the native validation path."
             },
             {
               "kind": "method",
-              "name": "itemFromEvent",
-              "privacy": "private",
+              "name": "reset",
               "return": {
                 "type": {
-                  "text": "LmListItem | null"
+                  "text": "void"
                 }
               },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
+              "description": "Resets all controls to their default values."
             },
             {
               "kind": "method",
-              "name": "syncItems",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Runs native validation without reporting it."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Runs native validation and reports the first error."
+            },
+            {
+              "kind": "method",
+              "name": "ensureForm",
               "privacy": "private",
               "return": {
                 "type": {
@@ -8236,49 +8298,17 @@
             },
             {
               "kind": "method",
-              "name": "focusItem",
+              "name": "adoptChildren",
               "privacy": "private",
               "return": {
                 "type": {
                   "text": "void"
                 }
-              },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
+              }
             },
             {
               "kind": "method",
-              "name": "setItemSelected",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "element",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "emitChange",
+              "name": "syncForm",
               "privacy": "private",
               "return": {
                 "type": {
@@ -8287,88 +8317,66 @@
               }
             }
           ],
-          "events": [
-            {
-              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
-              "name": "lm-change"
-            }
-          ],
           "attributes": [
             {
-              "name": "selection-mode",
-              "type": {
-                "text": "ListSelectionMode"
-              },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "fieldName": "selectionMode"
-            },
-            {
-              "name": "value",
+              "name": "action",
               "type": {
                 "text": "string"
               },
-              "description": "Selected value in single-selection mode.",
+              "description": "Submission URL.",
               "default": "''",
-              "fieldName": "value"
+              "fieldName": "action"
             },
             {
-              "name": "label",
+              "name": "method",
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name for the list.",
+              "description": "HTTP method.",
               "default": "''",
-              "fieldName": "label"
+              "fieldName": "method"
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Skips native validation on submit.",
+              "default": "false",
+              "fieldName": "noValidate"
             }
           ],
           "superclass": {
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-list",
+          "tagName": "lm-form",
           "customElement": true,
-          "summary": "Selectable list with keyboard navigation."
+          "summary": "Native form wrapper with form-associated controls."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmList",
+          "name": "LmForm",
           "declaration": {
-            "name": "LmList",
-            "module": "packages/components/src/list/list.ts"
+            "name": "LmForm",
+            "module": "packages/components/src/form/form.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/list/index.ts",
+      "path": "packages/components/src/form/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmList",
+          "name": "LmForm",
           "declaration": {
-            "name": "LmList",
-            "module": "./list.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ListSelectionMode",
-          "declaration": {
-            "name": "ListSelectionMode",
-            "module": "./list.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmListItem",
-          "declaration": {
-            "name": "LmListItem",
-            "module": "./list-item.js"
+            "name": "LmForm",
+            "module": "./form.js"
           }
         }
       ]
@@ -17994,6 +18002,897 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/tree/tree.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A hierarchical tree of `lm-tree-item` elements with roving focus, selection\nand lazy expansion.\n\nExpanding an item with `has-children` and no loaded children emits\n`lm-expand`; the host can then append child items.",
+          "name": "LmTree",
+          "cssParts": [
+            {
+              "description": "The tree container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-tree-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selectionMode",
+              "privacy": "public",
+              "type": {
+                "text": "TreeSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'single'",
+              "attribute": "selection-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the tree.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "activeValue",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "type": {
+                "text": "MutationObserver | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "selectedValues",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "default": "true"
+                },
+                {
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects or deselects a node by value."
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleToggle",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setExpanded",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "LmTreeItem"
+                  }
+                },
+                {
+                  "name": "expanded",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "hasLoadedChildren",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "LmTreeItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "firstChildItem",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTreeItem | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "LmTreeItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "itemFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTreeItem | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "items",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTreeItem[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "itemByValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTreeItem | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "visibleEntries",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TreeEntry[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusItem",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "emitChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Selection changed. `detail` has `value` and `values`.",
+              "name": "lm-change"
+            },
+            {
+              "description": "A lazy node needs children. `detail` has `item` and `value`.",
+              "name": "lm-expand"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selection-mode",
+              "type": {
+                "text": "TreeSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'single'",
+              "fieldName": "selectionMode"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the tree.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tree",
+          "customElement": true,
+          "summary": "Accessible tree with keyboard navigation."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTree",
+          "declaration": {
+            "name": "LmTree",
+            "module": "packages/components/src/tree/tree.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tree/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTree",
+          "declaration": {
+            "name": "LmTree",
+            "module": "./tree.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TreeSelectionMode",
+          "declaration": {
+            "name": "TreeSelectionMode",
+            "module": "./tree.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmTreeItem",
+          "declaration": {
+            "name": "LmTreeItem",
+            "module": "./tree-item.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tree/tree-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A node inside `lm-tree`.\n\nNested `lm-tree-item` elements go in the default slot. Use `has-children` for\nlazy nodes that have no children loaded yet.",
+          "name": "LmTreeItem",
+          "cssParts": [
+            {
+              "description": "The node row.",
+              "name": "row"
+            },
+            {
+              "description": "The expand/collapse control.",
+              "name": "toggle"
+            },
+            {
+              "description": "Leading media wrapper.",
+              "name": "media"
+            },
+            {
+              "description": "Node label.",
+              "name": "label"
+            },
+            {
+              "description": "Nested children group.",
+              "name": "group"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Nested `lm-tree-item` elements.",
+              "name": ""
+            },
+            {
+              "description": "Leading media.",
+              "name": "media"
+            },
+            {
+              "description": "Node label.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "expanded",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the node is expanded.",
+              "default": "false",
+              "attribute": "expanded",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hasChildren",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True when the node has children that may not be loaded yet.",
+              "default": "false",
+              "attribute": "has-children",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the node is selected. Managed by `lm-tree`.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hasNestedItems",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the node shows an expand control.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleToggle",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the node is expanded or collapsed.",
+              "name": "lm-toggle"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the node is expanded.",
+              "default": "false",
+              "fieldName": "expanded"
+            },
+            {
+              "name": "has-children",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True when the node has children that may not be loaded yet.",
+              "default": "false",
+              "fieldName": "hasChildren"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the node is selected. Managed by `lm-tree`.",
+              "default": "false",
+              "fieldName": "selected"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreItemElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tree-item",
+          "customElement": true,
+          "summary": "Tree node with expansion and selection."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTreeItem",
+          "declaration": {
+            "name": "LmTreeItem",
+            "module": "packages/components/src/tree/tree-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/cluster/cluster.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Groups its children in a wrapping row.",
+          "name": "LmCluster",
+          "cssProperties": [
+            {
+              "description": "Space between children. Defaults to the `gap` attribute.",
+              "name": "--lm-cluster-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The grouped content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutGap"
+              },
+              "description": "Space between children.",
+              "default": "'md'",
+              "attribute": "gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutAlign"
+              },
+              "description": "Cross-axis alignment of the children.",
+              "default": "'center'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "justify",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutJustify"
+              },
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "attribute": "justify",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "attribute": "container",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "gap",
+              "type": {
+                "text": "LayoutGap"
+              },
+              "description": "Space between children.",
+              "default": "'md'",
+              "fieldName": "gap"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "LayoutAlign"
+              },
+              "description": "Cross-axis alignment of the children.",
+              "default": "'center'",
+              "fieldName": "align"
+            },
+            {
+              "name": "justify",
+              "type": {
+                "text": "LayoutJustify"
+              },
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "fieldName": "justify"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "fieldName": "container"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-cluster",
+          "customElement": true,
+          "summary": "Horizontal wrapping layout for groups of inline items."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCluster",
+          "declaration": {
+            "name": "LmCluster",
+            "module": "packages/components/src/cluster/cluster.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/cluster/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCluster",
+          "declaration": {
+            "name": "LmCluster",
+            "module": "./cluster.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutAlign",
+          "declaration": {
+            "name": "LayoutAlign",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutContainer",
+          "declaration": {
+            "name": "LayoutContainer",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutGap",
+          "declaration": {
+            "name": "LayoutGap",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutJustify",
+          "declaration": {
+            "name": "LayoutJustify",
+            "module": "../layout/shared.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/dialog/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDialog",
+          "declaration": {
+            "name": "LmDialog",
+            "module": "./dialog.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DialogLayout",
+          "declaration": {
+            "name": "DialogLayout",
+            "module": "./dialog.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/dialog/dialog.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A modal dialog with a native `<dialog>` surface.\n\n`dialog` is a centered decision surface. `task` grows on desktop and becomes\nfullscreen on mobile or in a container below 40rem. `fullscreen` is an\nexplicit variant. Bottom sheets live in `lm-drawer` with\n`placement=\"bottom\"`.",
+          "name": "LmDialog",
+          "cssProperties": [
+            {
+              "description": "Maximum width for dialog/task layouts.",
+              "name": "--lm-dialog-max-inline"
+            },
+            {
+              "description": "Maximum height.",
+              "name": "--lm-dialog-max-block"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native dialog surface.",
+              "name": "dialog"
+            },
+            {
+              "description": "The header wrapper.",
+              "name": "header"
+            },
+            {
+              "description": "The title element.",
+              "name": "title"
+            },
+            {
+              "description": "The close button.",
+              "name": "close"
+            },
+            {
+              "description": "The body wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "The footer wrapper.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Dialog body.",
+              "name": ""
+            },
+            {
+              "description": "Header content. Takes precedence over `label`.",
+              "name": "header"
+            },
+            {
+              "description": "Footer actions.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "layout",
+              "privacy": "public",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Requested layout.",
+              "default": "'dialog'",
+              "attribute": "layout",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "viewport",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ViewportController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "containerWidth",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLayout",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Effective layout after the mobile/container fallback.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openDetail",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Record<string, unknown>"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the dialog opens. `detail.layout` is effective.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Cancelable before closing. `detail.reason` is the source.",
+              "name": "lm-before-close"
+            },
+            {
+              "description": "Emitted when the dialog closes. `detail.reason` is the source.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "layout",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Requested layout.",
+              "default": "'dialog'",
+              "fieldName": "layout"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreModalElement",
+            "package": "@lumbre-ui/core/modal"
+          },
+          "tagName": "lm-dialog",
+          "customElement": true,
+          "summary": "Adaptive modal dialog with focus trap, scroll lock and Escape."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDialog",
+          "declaration": {
+            "name": "LmDialog",
+            "module": "packages/components/src/dialog/dialog.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/menu/menu.ts",
       "declarations": [
         {
@@ -18686,181 +19585,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/cluster/cluster.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Groups its children in a wrapping row.",
-          "name": "LmCluster",
-          "cssProperties": [
-            {
-              "description": "Space between children. Defaults to the `gap` attribute.",
-              "name": "--lm-cluster-gap"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The grouped content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "gap",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "attribute": "gap",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "align",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'center'",
-              "attribute": "align",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "justify",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "attribute": "justify",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "container",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "attribute": "container",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "gap",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "fieldName": "gap"
-            },
-            {
-              "name": "align",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'center'",
-              "fieldName": "align"
-            },
-            {
-              "name": "justify",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "fieldName": "justify"
-            },
-            {
-              "name": "container",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "fieldName": "container"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-cluster",
-          "customElement": true,
-          "summary": "Horizontal wrapping layout for groups of inline items."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmCluster",
-          "declaration": {
-            "name": "LmCluster",
-            "module": "packages/components/src/cluster/cluster.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/cluster/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmCluster",
-          "declaration": {
-            "name": "LmCluster",
-            "module": "./cluster.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutAlign",
-          "declaration": {
-            "name": "LayoutAlign",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutContainer",
-          "declaration": {
-            "name": "LayoutContainer",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutGap",
-          "declaration": {
-            "name": "LayoutGap",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutJustify",
-          "declaration": {
-            "name": "LayoutJustify",
-            "module": "../layout/shared.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/breadcrumb/breadcrumb.ts",
       "declarations": [
         {
@@ -19087,194 +19811,6 @@
           "declaration": {
             "name": "LmBreadcrumbItem",
             "module": "./breadcrumb-item.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/dialog/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDialog",
-          "declaration": {
-            "name": "LmDialog",
-            "module": "./dialog.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DialogLayout",
-          "declaration": {
-            "name": "DialogLayout",
-            "module": "./dialog.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/dialog/dialog.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A modal dialog with a native `<dialog>` surface.\n\n`dialog` is a centered decision surface. `task` grows on desktop and becomes\nfullscreen on mobile or in a container below 40rem. `fullscreen` is an\nexplicit variant. Bottom sheets live in `lm-drawer` with\n`placement=\"bottom\"`.",
-          "name": "LmDialog",
-          "cssProperties": [
-            {
-              "description": "Maximum width for dialog/task layouts.",
-              "name": "--lm-dialog-max-inline"
-            },
-            {
-              "description": "Maximum height.",
-              "name": "--lm-dialog-max-block"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The native dialog surface.",
-              "name": "dialog"
-            },
-            {
-              "description": "The header wrapper.",
-              "name": "header"
-            },
-            {
-              "description": "The title element.",
-              "name": "title"
-            },
-            {
-              "description": "The close button.",
-              "name": "close"
-            },
-            {
-              "description": "The body wrapper.",
-              "name": "body"
-            },
-            {
-              "description": "The footer wrapper.",
-              "name": "footer"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Dialog body.",
-              "name": ""
-            },
-            {
-              "description": "Header content. Takes precedence over `label`.",
-              "name": "header"
-            },
-            {
-              "description": "Footer actions.",
-              "name": "footer"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "layout",
-              "privacy": "public",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Requested layout.",
-              "default": "'dialog'",
-              "attribute": "layout",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "viewport",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ViewportController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "containerWidth",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "observer",
-              "type": {
-                "text": "ResizeObserver | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "resolvedLayout",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Effective layout after the mobile/container fallback.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "closeLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "protected",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "openDetail",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "Record<string, unknown>"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the dialog opens. `detail.layout` is effective.",
-              "name": "lm-open"
-            },
-            {
-              "description": "Cancelable before closing. `detail.reason` is the source.",
-              "name": "lm-before-close"
-            },
-            {
-              "description": "Emitted when the dialog closes. `detail.reason` is the source.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "layout",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Requested layout.",
-              "default": "'dialog'",
-              "fieldName": "layout"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreModalElement",
-            "package": "@lumbre-ui/core/modal"
-          },
-          "tagName": "lm-dialog",
-          "customElement": true,
-          "summary": "Adaptive modal dialog with focus trap, scroll lock and Escape."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDialog",
-          "declaration": {
-            "name": "LmDialog",
-            "module": "packages/components/src/dialog/dialog.ts"
           }
         }
       ]

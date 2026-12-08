@@ -53,6 +53,8 @@ import './panel-group/panel-group.js';
 import './textarea/textarea.js';
 import './toast/toast.js';
 import './tooltip/tooltip.js';
+import './tree/tree.js';
+import './tree/tree-item.js';
 import './window/window.js';
 
 const cases: Array<[tag: string, template: TemplateResult]> = [
@@ -178,6 +180,14 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-textarea', html`<lm-textarea label="Note" name="note"></lm-textarea>`],
   ['lm-toast', html`<lm-toast label="Notifications"></lm-toast>`],
   ['lm-tooltip', html`<lm-tooltip content="Helpful text"><button>Trigger</button></lm-tooltip>`],
+  [
+    'lm-tree',
+    html`<lm-tree label="Files">
+      <lm-tree-item value="src" label="src" expanded
+        ><lm-tree-item value="index" label="index.ts"></lm-tree-item
+      ></lm-tree-item>
+    </lm-tree>`,
+  ],
   ['lm-window', html`<lm-window open heading="Inspector"><p>Body</p></lm-window>`],
 ];
 
