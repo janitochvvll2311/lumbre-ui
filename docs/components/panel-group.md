@@ -69,12 +69,13 @@ Explicit sizes:
 
 ### Attributes and properties
 
-| Attribute       | Property       | Type                     | Default      | Description                           |
-| --------------- | -------------- | ------------------------ | ------------ | ------------------------------------- |
-| `orientation`   | `orientation`  | `horizontal \| vertical` | `horizontal` | Split direction                       |
-| `size`          | `size`         | `number`                 | distributed  | Percentage size in the parent         |
-| `resize-handle` | `resizeHandle` | `horizontal \| vertical` | assigned     | Divider orientation from parent       |
-| `relocatable`   | `relocatable`  | `boolean`                | `false`      | Moves panels between descendant zones |
+| Attribute       | Property       | Type                     | Default      | Description                                      |
+| --------------- | -------------- | ------------------------ | ------------ | ------------------------------------------------ |
+| `orientation`   | `orientation`  | `horizontal \| vertical` | `horizontal` | Split direction                                  |
+| `size`          | `size`         | `number`                 | distributed  | Percentage size in the parent                    |
+| `resize-handle` | `resizeHandle` | `horizontal \| vertical` | assigned     | Divider orientation from parent                  |
+| `relocatable`   | `relocatable`  | `boolean`                | `false`      | Moves panels between descendant zones            |
+| `auto-created`  | `autoCreated`  | `boolean`                | `false`      | Removes the group when it has no layout children |
 
 ### Slots
 
@@ -91,10 +92,11 @@ Explicit sizes:
 
 ### Events
 
-| Event             | Detail                   | Description               |
-| ----------------- | ------------------------ | ------------------------- |
-| `lm-panel-resize` | `{ orientation, sizes }` | Sizes were resized        |
-| `lm-panel-move`   | `{ name, from, to }`     | Panel moved between zones |
+| Event              | Detail                     | Description                   |
+| ------------------ | -------------------------- | ----------------------------- |
+| `lm-panel-resize`  | `{ orientation, sizes }`   | Sizes were resized            |
+| `lm-panel-move`    | `{ name, from, to }`       | Panel moved between zones     |
+| `lm-panel-reorder` | `{ name, zone, from, to }` | Panel reordered inside a zone |
 
 ### CSS custom properties
 
@@ -117,8 +119,14 @@ Explicit sizes:
   zones. The target zone highlights during the gesture.
 - Escape or pointercancel cancels a relocation.
 - `Alt+Arrow` moves a focused tab's panel to the nearest zone in that direction.
+- `Alt+Shift+Arrow` reorders the focused tab within its zone; horizontal zones
+  use Left/Right and stacked zones use Up/Down.
+- Dragging and dropping inside the same zone reorders the panel.
 - Moves append the same panel to the target zone, select it and focus its tab.
 - Reordering inside a zone and detaching to windows are separate behaviours.
+- `auto-created` marks a group for automatic removal when it has no layout
+  children. Marking empty auto-created zones as well cascades the cleanup from
+  the leaf to the parent groups. Explicitly authored groups are never removed.
 
 ## Accessibility
 

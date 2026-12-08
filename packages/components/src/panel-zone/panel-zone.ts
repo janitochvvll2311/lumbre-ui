@@ -46,6 +46,7 @@ export class LmPanelZone extends LumbreElement {
     size: { type: Number },
     resizeHandle: { attribute: 'resize-handle', type: String, reflect: true },
     relocatable: { type: Boolean, reflect: true },
+    autoCreated: { attribute: 'auto-created', type: Boolean, reflect: true },
   };
 
   /** Identifier used by the parent group. */
@@ -62,6 +63,8 @@ export class LmPanelZone extends LumbreElement {
   declare resizeHandle: ResizeOrientation | '';
   /** Enables relocation handles on panels and tabs. */
   declare relocatable: boolean;
+  /** Removes the zone automatically when it becomes empty. */
+  declare autoCreated: boolean;
 
   constructor() {
     super();
@@ -72,6 +75,7 @@ export class LmPanelZone extends LumbreElement {
     this.size = Number.NaN;
     this.resizeHandle = '';
     this.relocatable = false;
+    this.autoCreated = false;
     enableLocaleUpdates(this);
   }
 
@@ -106,6 +110,11 @@ export class LmPanelZone extends LumbreElement {
   protected override willUpdate(changed: PropertyValues<this>): void {
     super.willUpdate(changed);
     if (this.children) this.sync();
+  }
+
+  protected override updated(changed: PropertyValues<this>): void {
+    super.updated(changed);
+    this.scheduleAutoRemove();
   }
 
   protected render() {
@@ -188,6 +197,52 @@ export class LmPanelZone extends LumbreElement {
     this.focusTab(name);
   }
 
+  /** Reorders a panel to an absolute index. @internal */
+  reorderTo(name: string, index: number): { from: number; to: number } | null {
+    const panel = this.panels.find((candidate) => candidate.name === name);
+    if (!panel) return null;
+    const from = this.panels.indexOf(panel);
+    const remaining = this.panels.filter((candidate) => candidate !== panel);
+    const targetIndex = Math.min(Math.max(0, index), remaining.length);
+    this.insertBefore(panel, remaining[targetIndex] ?? null);
+    this.sync();
+    this.requestUpdate();
+    return { from, to: this.panels.indexOf(panel) };
+  }
+
+  /** Reorders a panel at a pointer position inside the zone. @internal */
+  reorderAt(name: string, x: number, y: number): { from: number; to: number } | null {
+    const panel = this.panels.find((candidate) => candidate.name === name);
+    if (!panel) return null;
+    const remaining = this.panels.filter((candidate) => candidate !== panel);
+    let index: number;
+
+    if (this.layout === 'tabs') {
+      const buttons = [
+        ...(this.shadowRoot?.querySelectorAll<HTMLElement>('[data-lm-panel-tab]') ?? []),
+      ].filter((button) => button.dataset.panelName !== name);
+      index = buttons.filter((button) => {
+        const rect = button.getBoundingClientRect();
+        return x > rect.left + rect.width / 2;
+      }).length;
+    } else {
+      index = remaining.filter((candidate) => {
+        const rect = candidate.getBoundingClientRect();
+        return y > rect.top + rect.height / 2;
+      }).length;
+    }
+
+    return this.reorderTo(name, index);
+  }
+
+  private scheduleAutoRemove(): void {
+    if (!this.autoCreated || !this.isConnected || !this.hasUpdated) return;
+    queueMicrotask(() => {
+      if (!this.isConnected || !this.autoCreated || this.panels.length > 0) return;
+      this.remove();
+    });
+  }
+
   private sync(): void {
     const panels = this.panels;
     const tabs = this.layout === 'tabs';
@@ -253,6 +308,7 @@ export class LmPanelZone extends LumbreElement {
   private readonly handleSlotChange = (): void => {
     this.sync();
     this.requestUpdate();
+    this.scheduleAutoRemove();
   };
 
   private readonly handleCloseRequest = (event: Event): void => {

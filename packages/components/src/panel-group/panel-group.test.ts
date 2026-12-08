@@ -209,4 +209,65 @@ describe('lm-panel-group', () => {
     expect(left.panels).toHaveLength(0);
     expect(right.panels).toHaveLength(2);
   });
+
+  it('reorders with Alt+Shift+Arrow and emits lm-panel-reorder', async () => {
+    const group = document.createElement('lm-panel-group') as LmPanelGroup;
+    group.relocatable = true;
+    group.innerHTML = `
+      <lm-panel-zone name="left" label="Left">
+        <lm-panel name="a" heading="A">A</lm-panel>
+        <lm-panel name="b" heading="B">B</lm-panel>
+        <lm-panel name="c" heading="C">C</lm-panel>
+      </lm-panel-zone>
+    `;
+    document.body.append(group);
+    await group.updateComplete;
+    const zone = group.querySelector('lm-panel-zone') as LmPanelZone;
+    await zone.updateComplete;
+    const onReorder = vi.fn();
+    group.addEventListener('lm-panel-reorder', onReorder);
+    const tab = zone.shadowRoot?.querySelector<HTMLElement>('[role="tab"]');
+    if (!tab) throw new Error('Missing tab');
+
+    tab.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'ArrowRight',
+        altKey: true,
+        shiftKey: true,
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      }),
+    );
+    await group.updateComplete;
+
+    expect(zone.panels.map((panel) => panel.name)).toEqual(['b', 'a', 'c']);
+    expect(onReorder).toHaveBeenCalledWith(
+      expect.objectContaining({ detail: { name: 'a', zone: 'left', from: 0, to: 1 } }),
+    );
+  });
+
+  it('removes empty auto-created nested groups', async () => {
+    const root = document.createElement('lm-panel-group') as LmPanelGroup;
+    root.innerHTML = `
+      <lm-panel-group auto-created>
+        <lm-panel-zone name="auto" label="Auto" auto-created>
+          <lm-panel name="one" heading="One">One</lm-panel>
+        </lm-panel-zone>
+      </lm-panel-group>
+    `;
+    document.body.append(root);
+    await root.updateComplete;
+    const nested = root.querySelector('lm-panel-group') as LmPanelGroup;
+    const zone = nested.querySelector('lm-panel-zone') as LmPanelZone;
+    await Promise.all([nested.updateComplete, zone.updateComplete]);
+
+    zone.querySelector('lm-panel')?.remove();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await root.updateComplete;
+
+    expect(zone.isConnected).toBe(false);
+    expect(nested.isConnected).toBe(false);
+    expect(root.layoutChildren).toHaveLength(0);
+  });
 });

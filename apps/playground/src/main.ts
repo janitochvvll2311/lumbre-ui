@@ -426,19 +426,19 @@ app.innerHTML = `
     <section class="section">
       <h2>Panel group</h2>
       <lm-panel-group relocatable style="block-size: 16rem">
-        <lm-panel-group orientation="vertical">
-          <lm-panel-zone name="top-left" label="Top left">
+        <lm-panel-group orientation="vertical" auto-created>
+          <lm-panel-zone name="top-left" auto-created label="Top left">
             <lm-panel name="a" heading="Top left"><p>Panel A</p></lm-panel>
           </lm-panel-zone>
-          <lm-panel-zone name="bottom-left" label="Bottom left">
+          <lm-panel-zone name="bottom-left" auto-created label="Bottom left">
             <lm-panel name="b" heading="Bottom left"><p>Panel B</p></lm-panel>
           </lm-panel-zone>
         </lm-panel-group>
-        <lm-panel-group orientation="vertical">
-          <lm-panel-zone name="top-right" label="Top right">
+        <lm-panel-group orientation="vertical" auto-created>
+          <lm-panel-zone name="top-right" auto-created label="Top right">
             <lm-panel name="c" heading="Top right"><p>Panel C</p></lm-panel>
           </lm-panel-zone>
-          <lm-panel-zone name="bottom-right" label="Bottom right">
+          <lm-panel-zone name="bottom-right" auto-created label="Bottom right">
             <lm-panel name="d" heading="Bottom right"><p>Panel D</p></lm-panel>
           </lm-panel-zone>
         </lm-panel-group>
