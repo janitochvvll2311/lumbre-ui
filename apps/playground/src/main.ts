@@ -736,6 +736,7 @@ app.innerHTML = `
         <lm-button id="open-window">Open inspector</lm-button>
         <lm-button id="open-console-window" variant="outline">Open console</lm-button>
         <lm-button id="open-panel-window" variant="ghost">Open panel window</lm-button>
+        <lm-button id="open-tabs-window" variant="ghost">Open tabs window</lm-button>
       </div>
       <lm-window id="demo-window" width="360" height="240">
         <span slot="header" class="window-heading">
@@ -1304,6 +1305,39 @@ function openPanelWindowDemo(): void {
 }
 
 document.querySelector('#open-panel-window')?.addEventListener('click', openPanelWindowDemo);
+
+let tabsWindowCount = 0;
+
+function openTabsWindowDemo(): void {
+  const id = ++tabsWindowCount;
+  const windowElement = document.createElement('lm-window') as LmWindow;
+  windowElement.classList.add('tabbed-window');
+  windowElement.open = true;
+  windowElement.heading = 'Tabbed window';
+  windowElement.width = 420;
+  windowElement.height = 300;
+
+  const group = document.createElement('lm-panel-group') as LmPanelGroup;
+  group.relocatable = true;
+  const zone = document.createElement('lm-panel-zone') as LmPanelZone;
+  zone.name = `window-zone-${id}`;
+  zone.label = 'Window tabs';
+
+  for (const [index, title] of ['Overview', 'Details', 'Activity'].entries()) {
+    const panel = document.createElement('lm-panel') as LmPanel;
+    panel.name = `window-${id}-panel-${index}`;
+    panel.heading = title;
+    panel.closable = true;
+    panel.innerHTML = `<p>${title} panel inside a floating window.</p>`;
+    zone.append(panel);
+  }
+
+  group.append(zone);
+  windowElement.append(group);
+  document.body.append(windowElement);
+}
+
+document.querySelector('#open-tabs-window')?.addEventListener('click', openTabsWindowDemo);
 
 function wireClose(buttonId: string, targetId: string): void {
   const button = document.querySelector(buttonId);
