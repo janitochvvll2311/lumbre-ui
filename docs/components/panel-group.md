@@ -153,6 +153,11 @@ Explicit sizes:
 - `auto-created` marks a group for automatic removal when it has no layout
   children. Marking empty auto-created zones as well cascades the cleanup from
   the leaf to the parent groups. Explicitly authored groups are never removed.
+- Auto-created groups with the same orientation as their parent are flattened,
+  and an auto-created group with a single layout child is replaced by that child.
+  Repeated splits therefore stay a flat sequence of zones instead of chaining
+  one-child groups, and each divider still resizes only its two adjacent
+  children.
 
 ## Accessibility
 

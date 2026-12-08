@@ -61,6 +61,7 @@ export class LmPanelGroup extends LumbreElement {
   declare autoCreated: boolean;
 
   private dragSizes: number[] = [];
+  private normalizeScheduled = false;
   private relocationPanel: LmPanel | null = null;
   private relocationSource: LmPanelZone | null = null;
   private relocationSourceElement: HTMLElement | null = null;
@@ -159,6 +160,7 @@ export class LmPanelGroup extends LumbreElement {
     super.updated(changed);
     if (this.children) this.sync();
     this.scheduleAutoRemove();
+    this.scheduleNormalize();
   }
 
   protected render() {
@@ -725,7 +727,66 @@ export class LmPanelGroup extends LumbreElement {
     this.sync();
     this.requestUpdate();
     this.scheduleAutoRemove();
+    this.scheduleNormalize();
   };
+
+  private scheduleNormalize(): void {
+    if (this.normalizeScheduled || !this.hasUpdated) return;
+    this.normalizeScheduled = true;
+    queueMicrotask(() => {
+      this.normalizeScheduled = false;
+      this.normalize();
+    });
+  }
+
+  /**
+   * Collapses redundant auto-created groups.
+   *
+   * Same-orientation groups are flattened into their parent and single-child
+   * auto-created groups are replaced by that child. Explicitly authored groups
+   * are left as nesting boundaries.
+   */
+  normalize(): void {
+    for (const child of this.layoutChildren) {
+      if (child instanceof LmPanelGroup) child.normalize();
+    }
+
+    for (const child of [...this.layoutChildren]) {
+      if (!(child instanceof LmPanelGroup)) continue;
+      if (!child.autoCreated || child.orientation !== this.orientation) continue;
+      this.flattenGroup(child);
+    }
+
+    if (
+      this.autoCreated &&
+      this.parentElement?.localName === 'lm-panel-group' &&
+      this.layoutChildren.length === 1
+    ) {
+      this.unwrap(this.layoutChildren[0]!);
+    }
+  }
+
+  private flattenGroup(group: LmPanelGroup): void {
+    const parent = group.parentElement;
+    if (!parent) return;
+    const size = Number.isFinite(group.size) ? group.size : 100;
+    for (const child of [...group.layoutChildren]) {
+      const childSize = Number.isFinite(child.size) ? child.size : 100;
+      child.size = (size * childSize) / 100;
+      parent.insertBefore(child, group);
+    }
+    group.remove();
+  }
+
+  private unwrap(child: LmPanelZone | LmPanelGroup): void {
+    const parent = this.parentElement;
+    if (!parent) return;
+    const size = Number.isFinite(this.size) ? this.size : child.size;
+    if (Number.isFinite(size)) child.size = size;
+    parent.insertBefore(child, this);
+    this.remove();
+    if (parent instanceof LmPanelGroup) parent.normalize();
+  }
 
   private scheduleAutoRemove(): void {
     if (!this.autoCreated || !this.isConnected || !this.hasUpdated) return;
