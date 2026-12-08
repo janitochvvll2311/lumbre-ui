@@ -121,6 +121,44 @@ describe('lm-panel-group in the browser', () => {
     expect(zone.panels.map((panel) => panel.name)).toEqual(['b', 'c', 'a']);
   });
 
+  it('splits the target zone when dropping near an edge', async () => {
+    const { group, zones } = createGroup();
+    group.relocatable = true;
+    await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+    const left = zones[0]!;
+    const right = zones[1]!;
+    const handle = right.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    if (!handle) throw new Error('Missing drag handle');
+    const handleRect = handle.getBoundingClientRect();
+    const leftRect = left.getBoundingClientRect();
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        clientX: handleRect.left + 4,
+        clientY: handleRect.top + 8,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: leftRect.left + 5,
+        clientY: leftRect.top + leftRect.height / 2,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    await group.updateComplete;
+
+    const nested = group.querySelector('lm-panel-group') as LmPanelGroup;
+    expect(nested).not.toBeNull();
+    expect(nested.orientation).toBe('horizontal');
+    expect(left.parentElement).toBe(nested);
+    expect(nested.querySelectorAll('lm-panel-zone')).toHaveLength(2);
+  });
+
   it('resizes with the pointer', async () => {
     const { group, zones } = createGroup();
     await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);

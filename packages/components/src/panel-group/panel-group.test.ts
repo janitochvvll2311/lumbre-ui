@@ -270,4 +270,70 @@ describe('lm-panel-group', () => {
     expect(nested.isConnected).toBe(false);
     expect(root.layoutChildren).toHaveLength(0);
   });
+
+  it('splits a zone automatically when dropping on an edge', async () => {
+    const { group, zones } = createGroup();
+    group.relocatable = true;
+    await group.updateComplete;
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+    const left = zones[0]!;
+    const right = zones[1]!;
+    left.getBoundingClientRect = () =>
+      ({
+        left: 0,
+        top: 0,
+        right: 400,
+        bottom: 100,
+        width: 400,
+        height: 100,
+        x: 0,
+        y: 0,
+      }) as DOMRect;
+    right.getBoundingClientRect = () =>
+      ({
+        left: 400,
+        top: 0,
+        right: 800,
+        bottom: 100,
+        width: 400,
+        height: 100,
+        x: 400,
+        y: 0,
+      }) as DOMRect;
+    const onSplit = vi.fn();
+    group.addEventListener('lm-panel-split', onSplit);
+    const handle = right.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    if (!handle) throw new Error('Missing drag handle');
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        button: 0,
+        isPrimary: true,
+        clientX: 700,
+        clientY: 50,
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 20, clientY: 50 }));
+    document.dispatchEvent(new PointerEvent('pointerup', { clientX: 20, clientY: 50 }));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await group.updateComplete;
+
+    const nested = group.querySelector('lm-panel-group') as LmPanelGroup;
+    expect(nested).not.toBeNull();
+    expect(nested.orientation).toBe('horizontal');
+    expect(nested.autoCreated).toBe(true);
+    expect(left.parentElement).toBe(nested);
+    expect(nested.querySelectorAll('lm-panel-zone')).toHaveLength(2);
+    expect(onSplit).toHaveBeenCalledWith(
+      expect.objectContaining({
+        detail: expect.objectContaining({
+          target: 'left',
+          side: 'left',
+          orientation: 'horizontal',
+        }),
+      }),
+    );
+  });
 });

@@ -26,8 +26,41 @@ export const panelZoneStyles = css`
     outline-offset: -2px;
   }
 
-  :host([data-relocating]) .base {
-    opacity: 0.7;
+  .base::after {
+    position: absolute;
+    z-index: 4;
+    border: 2px solid var(--lm-color-accent, #4666e0);
+    background: color-mix(in srgb, var(--lm-color-accent, #4666e0) 18%, transparent);
+    content: '';
+    pointer-events: none;
+  }
+
+  :host([data-drop-split='left']) .base::after {
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 50%;
+  }
+
+  :host([data-drop-split='right']) .base::after {
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: 50%;
+  }
+
+  :host([data-drop-split='top']) .base::after {
+    inset-inline: 0;
+    inset-block-start: 0;
+    block-size: 50%;
+  }
+
+  :host([data-drop-split='bottom']) .base::after {
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 50%;
+  }
+
+  :host(:not([data-drop-split])) .base::after {
+    display: none;
   }
 
   .tablist {
@@ -88,6 +121,11 @@ export const panelZoneStyles = css`
 
   .drag-handle:hover {
     opacity: 0.9;
+  }
+
+  .tab-button[data-relocating] {
+    opacity: 0.55;
+    transition: opacity var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
   }
 
   .tab-close {

@@ -36,8 +36,8 @@ describe('RelocationController', () => {
     document.dispatchEvent(new PointerEvent('pointerup', { clientX: 80, clientY: 0 }));
 
     expect(onStart).toHaveBeenCalledOnce();
-    expect(onTargetChange).toHaveBeenNthCalledWith(1, a, null);
-    expect(onTargetChange).toHaveBeenNthCalledWith(2, b, a);
+    expect(onTargetChange).toHaveBeenNthCalledWith(1, a, null, expect.any(PointerEvent));
+    expect(onTargetChange).toHaveBeenNthCalledWith(2, b, a, expect.any(PointerEvent));
     expect(onDrop).toHaveBeenCalledWith(b, expect.any(PointerEvent));
   });
 

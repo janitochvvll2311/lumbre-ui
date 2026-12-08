@@ -92,11 +92,12 @@ Explicit sizes:
 
 ### Events
 
-| Event              | Detail                     | Description                   |
-| ------------------ | -------------------------- | ----------------------------- |
-| `lm-panel-resize`  | `{ orientation, sizes }`   | Sizes were resized            |
-| `lm-panel-move`    | `{ name, from, to }`       | Panel moved between zones     |
-| `lm-panel-reorder` | `{ name, zone, from, to }` | Panel reordered inside a zone |
+| Event              | Detail                                | Description                   |
+| ------------------ | ------------------------------------- | ----------------------------- |
+| `lm-panel-resize`  | `{ orientation, sizes }`              | Sizes were resized            |
+| `lm-panel-move`    | `{ name, from, to }`                  | Panel moved between zones     |
+| `lm-panel-reorder` | `{ name, zone, from, to }`            | Panel reordered inside a zone |
+| `lm-panel-split`   | `{ target, zone, orientation, side }` | A split zone was created      |
 
 ### CSS custom properties
 
@@ -121,7 +122,14 @@ Explicit sizes:
 - `Alt+Arrow` moves a focused tab's panel to the nearest zone in that direction.
 - `Alt+Shift+Arrow` reorders the focused tab within its zone; horizontal zones
   use Left/Right and stacked zones use Up/Down.
-- Dragging and dropping inside the same zone reorders the panel.
+- Dragging and dropping inside the same zone reorders the panel. Tab drags within
+  their own zone never split it, so reordering stays predictable.
+- Dropping within 25% of a target zone edge splits that zone. Left/Right create a
+  horizontal nested group; Top/Bottom create a vertical one.
+- Splits create an `auto-created` group and zone, so repeated splits support N
+  divisions and empty branches clean themselves up.
+- The drop preview distinguishes a move (zone outline) from a split (half-zone
+  highlight).
 - Moves append the same panel to the target zone, select it and focus its tab.
 - Reordering inside a zone and detaching to windows are separate behaviours.
 - `auto-created` marks a group for automatic removal when it has no layout

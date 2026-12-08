@@ -3613,6 +3613,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Emitted after resizing. `detail` has `orientation` and `sizes`."
+      },
+      {
+        "name": "lm-panel-split",
+        "type": "",
+        "default": "",
+        "description": "Emitted after creating an automatic split zone."
       }
     ],
     "slots": [

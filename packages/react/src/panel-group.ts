@@ -12,5 +12,6 @@ export const PanelGroup = createComponent({
     onLmPanelResize: 'lm-panel-resize',
     onLmPanelMove: 'lm-panel-move',
     onLmPanelReorder: 'lm-panel-reorder',
+    onLmPanelSplit: 'lm-panel-split',
   },
 });
