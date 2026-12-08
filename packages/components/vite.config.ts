@@ -26,6 +26,8 @@ export default defineConfig({
         'divider/index': fileURLToPath(new URL('./src/divider/index.ts', import.meta.url)),
         'drawer/index': fileURLToPath(new URL('./src/drawer/index.ts', import.meta.url)),
         'dropdown/index': fileURLToPath(new URL('./src/dropdown/index.ts', import.meta.url)),
+        'field/index': fileURLToPath(new URL('./src/field/index.ts', import.meta.url)),
+        'form/index': fileURLToPath(new URL('./src/form/index.ts', import.meta.url)),
         'format-bytes/index': fileURLToPath(
           new URL('./src/format-bytes/index.ts', import.meta.url),
         ),

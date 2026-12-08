@@ -1621,6 +1621,236 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-field",
+    "name": "LmField",
+    "summary": "Label, help and validation wrapper for native or custom controls.",
+    "description": "A field wrapper that adds a label, help text and validation message to an\narbitrary slotted control.\n\nUnlike the form controls built on `LumbreFormControl`, `lm-field` does not own\na value or form association. It wires the label and ARIA attributes to the\nfirst slotted control.",
+    "attributes": [
+      {
+        "name": "error-message",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when invalid."
+      },
+      {
+        "name": "for",
+        "type": "string",
+        "default": "''",
+        "description": "Explicit id of the slotted control, used by the label's `for`."
+      },
+      {
+        "name": "help-text",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "default": "false",
+        "description": "Places the label beside the control."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the field as required."
+      }
+    ],
+    "properties": [
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when invalid."
+      },
+      {
+        "name": "helpText",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "htmlFor",
+        "type": "string",
+        "default": "''",
+        "description": "Explicit id of the slotted control, used by the label's `for`."
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "default": "false",
+        "description": "Places the label beside the control."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the field as required."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "The control."
+      },
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "Replaces the help text."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Replaces the label text."
+      }
+    ],
+    "parts": [
+      {
+        "name": "control",
+        "type": "",
+        "default": "",
+        "description": "The inline control row."
+      },
+      {
+        "name": "field",
+        "type": "",
+        "default": "",
+        "description": "The field wrapper."
+      },
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "The help or error message."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "The label."
+      },
+      {
+        "name": "required",
+        "type": "",
+        "default": "",
+        "description": "The required marker."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-field-gap",
+        "type": "",
+        "default": "",
+        "description": "Space between label, control and message."
+      },
+      {
+        "name": "--lm-field-help-color",
+        "type": "",
+        "default": "",
+        "description": "Help text color."
+      },
+      {
+        "name": "--lm-field-label-color",
+        "type": "",
+        "default": "",
+        "description": "Label color."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-form",
+    "name": "LmForm",
+    "summary": "Native form wrapper with form-associated controls.",
+    "description": "A form coordinator that keeps a native `<form>` in its light DOM.\n\nExisting children are moved into the form when it is created, so form\nassociation keeps working for `LumbreFormControl` elements and native\ncontrols. New direct children are adopted into the form automatically.",
+    "attributes": [
+      {
+        "name": "action",
+        "type": "string",
+        "default": "''",
+        "description": "Submission URL."
+      },
+      {
+        "name": "method",
+        "type": "string",
+        "default": "''",
+        "description": "HTTP method."
+      },
+      {
+        "name": "novalidate",
+        "type": "boolean",
+        "default": "false",
+        "description": "Skips native validation on submit."
+      }
+    ],
+    "properties": [
+      {
+        "name": "action",
+        "type": "string",
+        "default": "''",
+        "description": "Submission URL."
+      },
+      {
+        "name": "form",
+        "type": "HTMLFormElement | null",
+        "default": "",
+        "description": "The native form managed by this element."
+      },
+      {
+        "name": "method",
+        "type": "string",
+        "default": "''",
+        "description": "HTTP method."
+      },
+      {
+        "name": "noValidate",
+        "type": "boolean",
+        "default": "false",
+        "description": "Skips native validation on submit."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Form controls."
+      }
+    ],
+    "parts": [],
+    "cssProperties": []
+  },
+  {
     "tagName": "lm-format-bytes",
     "name": "LmFormatBytes",
     "summary": "Human-readable byte and bit formatting.",

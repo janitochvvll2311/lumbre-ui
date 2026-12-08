@@ -99,6 +99,14 @@
       "types": "./dist/dropdown/index.d.ts",
       "import": "./dist/dropdown/index.js"
     },
+    "./field": {
+      "types": "./dist/field/index.d.ts",
+      "import": "./dist/field/index.js"
+    },
+    "./form": {
+      "types": "./dist/form/index.d.ts",
+      "import": "./dist/form/index.js"
+    },
     "./format-bytes": {
       "types": "./dist/format-bytes/index.d.ts",
       "import": "./dist/format-bytes/index.js"

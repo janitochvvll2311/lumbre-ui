@@ -78,6 +78,18 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-field",
+    "path": "packages/components/dist/field/index.js",
+    "limit": "1.2 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-form",
+    "path": "packages/components/dist/form/index.js",
+    "limit": "1 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-dialog",
     "path": "packages/components/dist/dialog/index.js",
     "limit": "4 kB",
