@@ -513,115 +513,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/divider/divider.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
-          "name": "LmDivider",
-          "cssProperties": [
-            {
-              "description": "Line color.",
-              "name": "--lm-divider-color"
-            },
-            {
-              "description": "Line thickness.",
-              "name": "--lm-divider-thickness"
-            },
-            {
-              "description": "Minimum length of a vertical divider.",
-              "name": "--lm-divider-length"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The separator line.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "vertical",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "attribute": "vertical",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "decorative",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "attribute": "decorative",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "vertical",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "fieldName": "vertical"
-            },
-            {
-              "name": "decorative",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "fieldName": "decorative"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-divider",
-          "customElement": true,
-          "summary": "Horizontal or vertical separator with an optional decorative mode."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "packages/components/src/divider/divider.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/divider/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "./divider.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/format-date/index.ts",
       "declarations": [],
       "exports": [
@@ -1009,6 +900,115 @@
           "declaration": {
             "name": "LmFormatDate",
             "module": "packages/components/src/format-date/format-date.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/divider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
+          "name": "LmDivider",
+          "cssProperties": [
+            {
+              "description": "Line color.",
+              "name": "--lm-divider-color"
+            },
+            {
+              "description": "Line thickness.",
+              "name": "--lm-divider-thickness"
+            },
+            {
+              "description": "Minimum length of a vertical divider.",
+              "name": "--lm-divider-length"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The separator line.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "vertical",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "attribute": "vertical",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "attribute": "decorative",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "vertical",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "fieldName": "vertical"
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "fieldName": "decorative"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-divider",
+          "customElement": true,
+          "summary": "Horizontal or vertical separator with an optional decorative mode."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "packages/components/src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "./divider.js"
           }
         }
       ]
@@ -7865,6 +7865,15 @@
               },
               "privacy": "private",
               "default": "'panel'"
+            },
+            {
+              "kind": "field",
+              "name": "relocationFrom",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "-1"
             },
             {
               "kind": "field",
@@ -16307,6 +16316,194 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/dialog/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDialog",
+          "declaration": {
+            "name": "LmDialog",
+            "module": "./dialog.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DialogLayout",
+          "declaration": {
+            "name": "DialogLayout",
+            "module": "./dialog.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/dialog/dialog.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A modal dialog with a native `<dialog>` surface.\n\n`dialog` is a centered decision surface. `task` grows on desktop and becomes\nfullscreen on mobile or in a container below 40rem. `fullscreen` is an\nexplicit variant. Bottom sheets live in `lm-drawer` with\n`placement=\"bottom\"`.",
+          "name": "LmDialog",
+          "cssProperties": [
+            {
+              "description": "Maximum width for dialog/task layouts.",
+              "name": "--lm-dialog-max-inline"
+            },
+            {
+              "description": "Maximum height.",
+              "name": "--lm-dialog-max-block"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native dialog surface.",
+              "name": "dialog"
+            },
+            {
+              "description": "The header wrapper.",
+              "name": "header"
+            },
+            {
+              "description": "The title element.",
+              "name": "title"
+            },
+            {
+              "description": "The close button.",
+              "name": "close"
+            },
+            {
+              "description": "The body wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "The footer wrapper.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Dialog body.",
+              "name": ""
+            },
+            {
+              "description": "Header content. Takes precedence over `label`.",
+              "name": "header"
+            },
+            {
+              "description": "Footer actions.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "layout",
+              "privacy": "public",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Requested layout.",
+              "default": "'dialog'",
+              "attribute": "layout",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "viewport",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ViewportController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "containerWidth",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLayout",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Effective layout after the mobile/container fallback.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openDetail",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Record<string, unknown>"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the dialog opens. `detail.layout` is effective.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Cancelable before closing. `detail.reason` is the source.",
+              "name": "lm-before-close"
+            },
+            {
+              "description": "Emitted when the dialog closes. `detail.reason` is the source.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "layout",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Requested layout.",
+              "default": "'dialog'",
+              "fieldName": "layout"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreModalElement",
+            "package": "@lumbre-ui/core/modal"
+          },
+          "tagName": "lm-dialog",
+          "customElement": true,
+          "summary": "Adaptive modal dialog with focus trap, scroll lock and Escape."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDialog",
+          "declaration": {
+            "name": "LmDialog",
+            "module": "packages/components/src/dialog/dialog.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/menu/menu.ts",
       "declarations": [
         {
@@ -16989,194 +17186,6 @@
           "declaration": {
             "name": "LmMenuItem",
             "module": "./menu-item.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/dialog/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDialog",
-          "declaration": {
-            "name": "LmDialog",
-            "module": "./dialog.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DialogLayout",
-          "declaration": {
-            "name": "DialogLayout",
-            "module": "./dialog.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/dialog/dialog.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A modal dialog with a native `<dialog>` surface.\n\n`dialog` is a centered decision surface. `task` grows on desktop and becomes\nfullscreen on mobile or in a container below 40rem. `fullscreen` is an\nexplicit variant. Bottom sheets live in `lm-drawer` with\n`placement=\"bottom\"`.",
-          "name": "LmDialog",
-          "cssProperties": [
-            {
-              "description": "Maximum width for dialog/task layouts.",
-              "name": "--lm-dialog-max-inline"
-            },
-            {
-              "description": "Maximum height.",
-              "name": "--lm-dialog-max-block"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The native dialog surface.",
-              "name": "dialog"
-            },
-            {
-              "description": "The header wrapper.",
-              "name": "header"
-            },
-            {
-              "description": "The title element.",
-              "name": "title"
-            },
-            {
-              "description": "The close button.",
-              "name": "close"
-            },
-            {
-              "description": "The body wrapper.",
-              "name": "body"
-            },
-            {
-              "description": "The footer wrapper.",
-              "name": "footer"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Dialog body.",
-              "name": ""
-            },
-            {
-              "description": "Header content. Takes precedence over `label`.",
-              "name": "header"
-            },
-            {
-              "description": "Footer actions.",
-              "name": "footer"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "layout",
-              "privacy": "public",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Requested layout.",
-              "default": "'dialog'",
-              "attribute": "layout",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "viewport",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ViewportController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "containerWidth",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "observer",
-              "type": {
-                "text": "ResizeObserver | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "resolvedLayout",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Effective layout after the mobile/container fallback.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "closeLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "protected",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "openDetail",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "Record<string, unknown>"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the dialog opens. `detail.layout` is effective.",
-              "name": "lm-open"
-            },
-            {
-              "description": "Cancelable before closing. `detail.reason` is the source.",
-              "name": "lm-before-close"
-            },
-            {
-              "description": "Emitted when the dialog closes. `detail.reason` is the source.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "layout",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Requested layout.",
-              "default": "'dialog'",
-              "fieldName": "layout"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreModalElement",
-            "package": "@lumbre-ui/core/modal"
-          },
-          "tagName": "lm-dialog",
-          "customElement": true,
-          "summary": "Adaptive modal dialog with focus trap, scroll lock and Escape."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDialog",
-          "declaration": {
-            "name": "LmDialog",
-            "module": "packages/components/src/dialog/dialog.ts"
           }
         }
       ]

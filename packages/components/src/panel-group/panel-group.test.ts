@@ -217,6 +217,84 @@ describe('lm-panel-group', () => {
     document.dispatchEvent(new PointerEvent('pointerup', { clientX: 70, clientY: 10 }));
   });
 
+  it('reorders tabs live inside the strip and emits once on drop', async () => {
+    const group = document.createElement('lm-panel-group') as LmPanelGroup;
+    group.relocatable = true;
+    group.innerHTML = `
+      <lm-panel-zone name="left" label="Left">
+        <lm-panel name="a" heading="A">A</lm-panel>
+        <lm-panel name="b" heading="B">B</lm-panel>
+        <lm-panel name="c" heading="C">C</lm-panel>
+      </lm-panel-zone>
+    `;
+    document.body.append(group);
+    await group.updateComplete;
+    const zone = group.querySelector('lm-panel-zone') as LmPanelZone;
+    await zone.updateComplete;
+    zone.getBoundingClientRect = () =>
+      ({
+        left: 0,
+        top: 0,
+        right: 400,
+        bottom: 200,
+        width: 400,
+        height: 200,
+        x: 0,
+        y: 0,
+      }) as DOMRect;
+    vi.spyOn(zone, 'tabRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      right: 100,
+      bottom: 30,
+      width: 100,
+      height: 30,
+      x: 0,
+      y: 0,
+    } as DOMRect);
+    Object.defineProperty(zone, 'tabStripRect', {
+      configurable: true,
+      value: {
+        left: 0,
+        top: 0,
+        right: 400,
+        bottom: 30,
+        width: 400,
+        height: 30,
+        x: 0,
+        y: 0,
+      } as DOMRect,
+    });
+    const onReorder = vi.fn();
+    group.addEventListener('lm-panel-reorder', onReorder);
+    const handle = zone.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    if (!handle) throw new Error('Missing drag handle');
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        button: 0,
+        isPrimary: true,
+        clientX: 10,
+        clientY: 10,
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 50, clientY: 10 }));
+    await group.updateComplete;
+
+    expect(zone.panels.map((panel) => panel.name)).toEqual(['b', 'c', 'a']);
+    expect(onReorder).not.toHaveBeenCalled();
+
+    document.dispatchEvent(new PointerEvent('pointerup', { clientX: 50, clientY: 10 }));
+    await group.updateComplete;
+
+    expect(onReorder).toHaveBeenCalledOnce();
+    expect(onReorder).toHaveBeenCalledWith(
+      expect.objectContaining({ detail: { name: 'a', zone: 'left', from: 0, to: 2 } }),
+    );
+  });
+
   it('moves a tab to another zone when dropped before the dwell', async () => {
     const { group, zones } = createGroup();
     group.relocatable = true;

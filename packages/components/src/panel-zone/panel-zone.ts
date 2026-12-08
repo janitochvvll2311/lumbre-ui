@@ -1,5 +1,11 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { createId, defineElement, LumbreElement, type ResizeOrientation } from '@lumbre-ui/core';
+import {
+  animateFlip,
+  createId,
+  defineElement,
+  LumbreElement,
+  type ResizeOrientation,
+} from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { panelZoneStyles } from './panel-zone.styles.js';
 import type { LmPanel } from '../panel/panel.js';
@@ -226,10 +232,20 @@ export class LmPanelZone extends LumbreElement {
     const from = this.panels.indexOf(panel);
     const remaining = this.panels.filter((candidate) => candidate !== panel);
     const targetIndex = Math.min(Math.max(0, index), remaining.length);
-    this.insertBefore(panel, remaining[targetIndex] ?? null);
-    this.sync();
-    this.requestUpdate();
-    return { from, to: this.panels.indexOf(panel) };
+    if (targetIndex === from) return { from, to: from };
+
+    const elements =
+      this.layout === 'tabs'
+        ? [...(this.shadowRoot?.querySelectorAll<HTMLElement>('[data-lm-panel-tab]') ?? [])]
+        : this.panels;
+    let to = from;
+    animateFlip(elements, () => {
+      this.insertBefore(panel, remaining[targetIndex] ?? null);
+      this.sync();
+      this.requestUpdate();
+      to = this.panels.indexOf(panel);
+    });
+    return { from, to };
   }
 
   /** Reorders a panel at a pointer position inside the zone. @internal */

@@ -1,5 +1,6 @@
 export { defineElement } from './define-element.js';
 export { emit, type LumbreEventOptions } from './emit.js';
+export { animateFlip, type FlipOptions } from './flip.js';
 export { createId } from './id.js';
 export { lockBodyScroll } from './scroll-lock.js';
 export { prefersContrast, prefersReducedMotion } from './media.js';
