@@ -74,6 +74,11 @@ export {
 } from './snapping.js';
 export { ReorderController, type ReorderControllerOptions, type ReorderDetail } from './reorder.js';
 export {
+  RelocationController,
+  type RelocationCancelReason,
+  type RelocationControllerOptions,
+} from './relocation.js';
+export {
   ResizableController,
   type ResizableControllerOptions,
   type ResizeOrientation,

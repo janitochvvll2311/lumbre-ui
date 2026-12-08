@@ -24,6 +24,7 @@ export type PanelMode = 'standalone' | 'tab' | 'stack' | 'window';
  *
  * @part base - The panel surface.
  * @part header - The panel header.
+ * @part drag-handle - The relocation drag handle.
  * @part icon - The icon wrapper.
  * @part title - The default title.
  * @part actions - Header actions wrapper.
@@ -57,6 +58,7 @@ export class LmPanel extends LumbreElement {
     lazy: { type: Boolean, reflect: true },
     closable: { type: Boolean, reflect: true },
     detachable: { type: Boolean, reflect: true },
+    relocatable: { type: Boolean, reflect: true },
     collapsible: { type: Boolean, reflect: true },
     collapsed: { type: Boolean, reflect: true },
     noHeader: { attribute: 'no-header', type: Boolean, reflect: true },
@@ -80,6 +82,8 @@ export class LmPanel extends LumbreElement {
   declare closable: boolean;
   /** Shows the detach request control. */
   declare detachable: boolean;
+  /** Shows the relocation drag handle. */
+  declare relocatable: boolean;
   /** Shows the collapse control. */
   declare collapsible: boolean;
   /** Collapses the content locally. */
@@ -102,6 +106,7 @@ export class LmPanel extends LumbreElement {
     this.lazy = false;
     this.closable = false;
     this.detachable = false;
+    this.relocatable = false;
     this.collapsible = false;
     this.collapsed = false;
     this.noHeader = false;
@@ -149,6 +154,7 @@ export class LmPanel extends LumbreElement {
         this.icon !== '' ||
         this.closable ||
         this.detachable ||
+        this.relocatable ||
         this.collapsible ||
         this.hasSlottedHeader());
 
@@ -156,6 +162,11 @@ export class LmPanel extends LumbreElement {
       ${
         showHeader
           ? html`<header part="header" class="header">
+              ${
+                this.relocatable
+                  ? html`<span part="drag-handle" class="drag-handle" aria-hidden="true">⠿</span>`
+                  : nothing
+              }
               ${
                 this.collapsible
                   ? html`<button

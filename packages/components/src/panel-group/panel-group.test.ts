@@ -106,4 +106,107 @@ describe('lm-panel-group', () => {
     expect(zones[0]?.size).toBe(40);
     expect(zones[1]?.size).toBe(60);
   });
+
+  it('moves a panel between zones with the pointer', async () => {
+    const { group, zones } = createGroup();
+    group.relocatable = true;
+    await group.updateComplete;
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+    const left = zones[0]!;
+    const right = zones[1]!;
+    left.getBoundingClientRect = () =>
+      ({
+        left: 0,
+        top: 0,
+        right: 400,
+        bottom: 100,
+        width: 400,
+        height: 100,
+        x: 0,
+        y: 0,
+      }) as DOMRect;
+    right.getBoundingClientRect = () =>
+      ({
+        left: 400,
+        top: 0,
+        right: 800,
+        bottom: 100,
+        width: 400,
+        height: 100,
+        x: 400,
+        y: 0,
+      }) as DOMRect;
+    const onMove = vi.fn();
+    group.addEventListener('lm-panel-move', onMove);
+    const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    if (!handle) throw new Error('Missing drag handle');
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        button: 0,
+        isPrimary: true,
+        clientX: 100,
+        clientY: 50,
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 600, clientY: 50 }));
+    document.dispatchEvent(new PointerEvent('pointerup', { clientX: 600, clientY: 50 }));
+    await group.updateComplete;
+
+    expect(left.panels).toHaveLength(0);
+    expect(right.panels).toHaveLength(2);
+    expect(onMove).toHaveBeenCalledWith(
+      expect.objectContaining({ detail: { name: 'one', from: 'left', to: 'right' } }),
+    );
+    expect(right.selected).toBe('one');
+  });
+
+  it('relocates with Alt+Arrow using zone geometry', async () => {
+    const { group, zones } = createGroup();
+    group.relocatable = true;
+    await group.updateComplete;
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+    const left = zones[0]!;
+    const right = zones[1]!;
+    left.getBoundingClientRect = () =>
+      ({
+        left: 0,
+        top: 0,
+        right: 400,
+        bottom: 100,
+        width: 400,
+        height: 100,
+        x: 0,
+        y: 0,
+      }) as DOMRect;
+    right.getBoundingClientRect = () =>
+      ({
+        left: 400,
+        top: 0,
+        right: 800,
+        bottom: 100,
+        width: 400,
+        height: 100,
+        x: 400,
+        y: 0,
+      }) as DOMRect;
+    const tab = left.shadowRoot?.querySelector<HTMLElement>('[role="tab"]');
+    if (!tab) throw new Error('Missing tab');
+
+    tab.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'ArrowRight',
+        altKey: true,
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      }),
+    );
+    await group.updateComplete;
+
+    expect(left.panels).toHaveLength(0);
+    expect(right.panels).toHaveLength(2);
+  });
 });

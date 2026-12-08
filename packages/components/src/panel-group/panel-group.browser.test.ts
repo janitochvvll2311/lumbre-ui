@@ -38,6 +38,42 @@ describe('lm-panel-group in the browser', () => {
     await expectAxeClean();
   });
 
+  it('moves a panel between zones with the pointer', async () => {
+    const { group, zones } = createGroup();
+    group.relocatable = true;
+    await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+    const handle = zones[0]?.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    if (!handle) throw new Error('Missing drag handle');
+    const left = zones[0]!;
+    const right = zones[1]!;
+    const handleRect = handle.getBoundingClientRect();
+    const targetRect = right.getBoundingClientRect();
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        clientX: handleRect.left + 4,
+        clientY: handleRect.top + 8,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: targetRect.left + targetRect.width / 2,
+        clientY: targetRect.top + targetRect.height / 2,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    await group.updateComplete;
+
+    expect(left.panels).toHaveLength(0);
+    expect(right.panels).toHaveLength(2);
+    expect(right.selected).toBe('one');
+  });
+
   it('resizes with the pointer', async () => {
     const { group, zones } = createGroup();
     await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);

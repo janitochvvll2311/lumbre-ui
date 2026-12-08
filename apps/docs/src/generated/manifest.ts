@@ -3269,6 +3269,12 @@ export const components: ComponentDoc[] = [
         "description": "Layout mode controlled by the parent coordinator."
       },
       {
+        "name": "relocatable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the relocation drag handle."
+      },
+      {
         "name": "selected",
         "type": "boolean",
         "default": "false",
@@ -3341,6 +3347,12 @@ export const components: ComponentDoc[] = [
         "type": "PanelMode",
         "default": "'standalone'",
         "description": "Layout mode controlled by the parent coordinator."
+      },
+      {
+        "name": "relocatable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the relocation drag handle."
       },
       {
         "name": "selected",
@@ -3433,6 +3445,12 @@ export const components: ComponentDoc[] = [
         "description": "Detach control."
       },
       {
+        "name": "drag-handle",
+        "type": "",
+        "default": "",
+        "description": "The relocation drag handle."
+      },
+      {
         "name": "header",
         "type": "",
         "default": "",
@@ -3509,6 +3527,12 @@ export const components: ComponentDoc[] = [
         "description": "Split direction."
       },
       {
+        "name": "relocatable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Enables moving panels between descendant zones."
+      },
+      {
         "name": "resize-handle",
         "type": "ResizeOrientation | ''",
         "default": "''",
@@ -3533,6 +3557,18 @@ export const components: ComponentDoc[] = [
         "type": "ResizeOrientation",
         "default": "'horizontal'",
         "description": "Split direction."
+      },
+      {
+        "name": "relocatable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Enables moving panels between descendant zones."
+      },
+      {
+        "name": "relocationRoot",
+        "type": "LmPanelGroup",
+        "default": "",
+        "description": "Topmost group that enables relocation for the tree."
       },
       {
         "name": "resizeHandle",
@@ -3611,6 +3647,12 @@ export const components: ComponentDoc[] = [
         "description": "Identifier used by the parent group."
       },
       {
+        "name": "relocatable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Enables relocation handles on panels and tabs."
+      },
+      {
         "name": "resize-handle",
         "type": "ResizeOrientation | ''",
         "default": "''",
@@ -3653,6 +3695,12 @@ export const components: ComponentDoc[] = [
         "type": "LmPanel[]",
         "default": "",
         "description": "Direct panel children, in DOM order."
+      },
+      {
+        "name": "relocatable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Enables relocation handles on panels and tabs."
       },
       {
         "name": "resizeHandle",

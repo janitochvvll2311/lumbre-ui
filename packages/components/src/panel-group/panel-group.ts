@@ -2,12 +2,14 @@ import { html, type PropertyValues } from 'lit';
 import {
   defineElement,
   LumbreElement,
+  RelocationController,
   ResizableController,
   type ResizeOrientation,
 } from '@lumbre-ui/core';
 import { msg } from '@lumbre-ui/core/i18n';
 import { panelGroupStyles } from './panel-group.styles.js';
 import type { LmPanelZone } from '../panel-zone/panel-zone.js';
+import type { LmPanel } from '../panel/panel.js';
 
 const MIN_SIZE = 10;
 
@@ -38,6 +40,7 @@ export class LmPanelGroup extends LumbreElement {
     orientation: { type: String, reflect: true },
     size: { type: Number },
     resizeHandle: { attribute: 'resize-handle', type: String, reflect: true },
+    relocatable: { type: Boolean, reflect: true },
   };
 
   /** Split direction. */
@@ -46,8 +49,13 @@ export class LmPanelGroup extends LumbreElement {
   declare size: number;
   /** Divider orientation assigned by the parent group. */
   declare resizeHandle: ResizeOrientation | '';
+  /** Enables moving panels between descendant zones. */
+  declare relocatable: boolean;
 
   private dragSizes: number[] = [];
+  private relocationPanel: LmPanel | null = null;
+  private relocationSource: LmPanelZone | null = null;
+
   private readonly resizable = new ResizableController(this, {
     orientation: () => this.orientation,
     origin: () => this,
@@ -61,11 +69,35 @@ export class LmPanelGroup extends LumbreElement {
     },
   });
 
+  private readonly relocation = new RelocationController<LmPanelZone>(this, {
+    targetAtPoint: (x, y) => this.zoneAtPoint(x, y),
+    onStart: () => {
+      this.setAttribute('data-relocating', '');
+      this.relocationPanel?.setAttribute('data-relocating', '');
+      this.relocationSource?.setAttribute('data-relocating', '');
+    },
+    onTargetChange: (target, previous) => {
+      previous?.removeAttribute('data-drop-target');
+      if (target && target !== this.relocationSource) {
+        target.setAttribute('data-drop-target', '');
+      }
+    },
+    onDrop: (target) => this.finishRelocation(target),
+    onCancel: () => this.finishRelocation(null),
+  });
+
   constructor() {
     super();
     this.orientation = 'horizontal';
     this.size = Number.NaN;
     this.resizeHandle = '';
+    this.relocatable = false;
+  }
+
+  /** Topmost group that enables relocation for the tree. */
+  get relocationRoot(): LmPanelGroup {
+    const parent = this.parentElement?.closest('lm-panel-group') as LmPanelGroup | null;
+    return parent?.relocationRoot ?? this;
   }
 
   /** Direct zones and nested groups, in DOM order. */
@@ -124,6 +156,10 @@ export class LmPanelGroup extends LumbreElement {
       if (!Number.isFinite(child.size)) child.size = fallback;
     });
     this.applySizes();
+    const relocatable = this.relocationRoot.relocatable;
+    this.querySelectorAll<LmPanelZone>('lm-panel-zone').forEach((zone) => {
+      zone.relocatable = relocatable;
+    });
     children.forEach((child, index) => {
       child.resizeHandle = index === children.length - 1 ? '' : this.orientation;
       if (index === children.length - 1) child.size = Math.max(child.size, 0);
@@ -183,13 +219,142 @@ export class LmPanelGroup extends LumbreElement {
   }
 
   private readonly handlePointerDown = (event: PointerEvent): void => {
+    if (this.startRelocation(event)) {
+      event.stopPropagation();
+      return;
+    }
     const result = this.childFromHandle(event);
     if (!result) return;
     event.stopPropagation();
     this.resizable.start(result.index, event);
   };
 
+  private startRelocation(event: PointerEvent): boolean {
+    if (!this.relocatable || this !== this.relocationRoot) return false;
+    const path = event.composedPath();
+    const handle = path.find(
+      (node): node is HTMLElement =>
+        node instanceof HTMLElement && node.classList.contains('drag-handle'),
+    );
+    if (!handle) return false;
+
+    const zone = path.find(
+      (node): node is LmPanelZone =>
+        node instanceof HTMLElement && node.localName === 'lm-panel-zone',
+    );
+    if (!zone) return false;
+
+    const panelElement = path.find(
+      (node): node is LmPanel => node instanceof HTMLElement && node.localName === 'lm-panel',
+    );
+    const tab = path.find(
+      (node): node is HTMLElement =>
+        node instanceof HTMLElement && node.hasAttribute('data-lm-panel-tab'),
+    );
+    const name = tab?.dataset.panelName;
+    const panel =
+      panelElement ??
+      (name ? zone.panels.find((candidate) => candidate.name === name) : undefined) ??
+      null;
+    if (!panel || !zone.panels.includes(panel)) return false;
+
+    this.relocationPanel = panel;
+    this.relocationSource = zone;
+    this.relocation.start(event);
+    return true;
+  }
+
+  private relocationZones(): LmPanelZone[] {
+    return Array.from(this.querySelectorAll<LmPanelZone>('lm-panel-zone'));
+  }
+
+  private zoneAtPoint(x: number, y: number): LmPanelZone | null {
+    const elements =
+      typeof document.elementsFromPoint === 'function' ? document.elementsFromPoint(x, y) : [];
+    for (const element of elements) {
+      if (element instanceof HTMLElement && element.localName === 'lm-panel-zone') {
+        return element as LmPanelZone;
+      }
+    }
+
+    for (const zone of this.relocationZones()) {
+      const rect = zone.getBoundingClientRect();
+      if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) return zone;
+    }
+    return null;
+  }
+
+  private finishRelocation(target: LmPanelZone | null): void {
+    const panel = this.relocationPanel;
+    const source = this.relocationSource;
+    this.relocationPanel = null;
+    this.relocationSource = null;
+    this.removeAttribute('data-relocating');
+    this.relocationZones().forEach((zone) => zone.removeAttribute('data-drop-target'));
+    panel?.removeAttribute('data-relocating');
+    source?.removeAttribute('data-relocating');
+
+    if (panel && source && target && target !== source) this.movePanel(panel, source, target);
+  }
+
+  private movePanel(panel: LmPanel, source: LmPanelZone, target: LmPanelZone): void {
+    const name = panel.name;
+    target.append(panel);
+    target.select(name);
+    void target.updateComplete.then(() => target.focusPanel(name));
+    this.emit('lm-panel-move', { name, from: source.name, to: target.name });
+  }
+
+  private relocateWithKeyboard(event: KeyboardEvent, panel: LmPanel, source: LmPanelZone): void {
+    const zones = this.relocationZones().filter((zone) => zone !== source);
+    if (zones.length === 0) return;
+    const rect = source.getBoundingClientRect();
+    const sourceX = rect.left + rect.width / 2;
+    const sourceY = rect.top + rect.height / 2;
+    const vertical = event.key === 'ArrowUp' || event.key === 'ArrowDown';
+    const positive = event.key === 'ArrowRight' || event.key === 'ArrowDown';
+    const candidates = zones
+      .map((zone) => {
+        const zoneRect = zone.getBoundingClientRect();
+        const x = zoneRect.left + zoneRect.width / 2;
+        const y = zoneRect.top + zoneRect.height / 2;
+        return { zone, dx: x - sourceX, dy: y - sourceY };
+      })
+      .filter(({ dx, dy }) => {
+        const delta = vertical ? dy : dx;
+        return positive ? delta > 1 : delta < -1;
+      })
+      .sort((a, b) => Math.hypot(a.dx, a.dy) - Math.hypot(b.dx, b.dy));
+    const target = candidates[0]?.zone;
+    if (!target) return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.movePanel(panel, source, target);
+  }
+
   private readonly handleKeydown = (event: KeyboardEvent): void => {
+    if (
+      this.relocatable &&
+      this === this.relocationRoot &&
+      event.altKey &&
+      ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)
+    ) {
+      const path = event.composedPath();
+      const zone = path.find(
+        (node): node is LmPanelZone =>
+          node instanceof HTMLElement && node.localName === 'lm-panel-zone',
+      );
+      const tab = path.find(
+        (node): node is HTMLElement =>
+          node instanceof HTMLElement && node.hasAttribute('data-lm-panel-tab'),
+      );
+      const panel = zone?.panels.find((candidate) => candidate.name === tab?.dataset.panelName);
+      if (zone && panel) {
+        this.relocateWithKeyboard(event, panel, zone);
+        return;
+      }
+    }
+
     const result = this.childFromHandle(event);
     if (!result) return;
 
