@@ -196,6 +196,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/panel-group/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/radio/index.js"
           }
         },
@@ -301,204 +309,6 @@
           "declaration": {
             "name": "*",
             "module": "packages/components/src/window/index.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/card/card.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A surface that groups related content.\n\nUse the default slot for the body and the optional `media`, `header` and\n`footer` slots for the other regions. Cards do not add heading semantics:\nchoose the right heading level inside the slotted content.",
-          "name": "LmCard",
-          "cssProperties": [
-            {
-              "description": "Surface background.",
-              "name": "--lm-card-bg"
-            },
-            {
-              "description": "Surface border color.",
-              "name": "--lm-card-border"
-            },
-            {
-              "description": "Inner padding.",
-              "name": "--lm-card-padding"
-            },
-            {
-              "description": "Corner radius.",
-              "name": "--lm-card-radius"
-            },
-            {
-              "description": "Surface shadow.",
-              "name": "--lm-card-shadow"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The card surface.",
-              "name": "base"
-            },
-            {
-              "description": "The media region.",
-              "name": "media"
-            },
-            {
-              "description": "The header region.",
-              "name": "header"
-            },
-            {
-              "description": "The body region.",
-              "name": "body"
-            },
-            {
-              "description": "The footer region.",
-              "name": "footer"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The card body.",
-              "name": ""
-            },
-            {
-              "description": "Edge-to-edge media above the body.",
-              "name": "media"
-            },
-            {
-              "description": "Title or summary above the body.",
-              "name": "header"
-            },
-            {
-              "description": "Actions or metadata below the body.",
-              "name": "footer"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "variant",
-              "privacy": "public",
-              "type": {
-                "text": "CardVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'default'",
-              "attribute": "variant",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "hasMedia",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "hasMedia"
-            },
-            {
-              "kind": "field",
-              "name": "hasHeader",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "hasHeader"
-            },
-            {
-              "kind": "field",
-              "name": "hasFooter",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "hasFooter"
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "variant",
-              "type": {
-                "text": "CardVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'default'",
-              "fieldName": "variant"
-            },
-            {
-              "name": "hasMedia",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasMedia"
-            },
-            {
-              "name": "hasHeader",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasHeader"
-            },
-            {
-              "name": "hasFooter",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasFooter"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-card",
-          "customElement": true,
-          "summary": "Content surface with optional media, header and footer regions."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmCard",
-          "declaration": {
-            "name": "LmCard",
-            "module": "packages/components/src/card/card.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/card/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmCard",
-          "declaration": {
-            "name": "LmCard",
-            "module": "./card.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "CardVariant",
-          "declaration": {
-            "name": "CardVariant",
-            "module": "./card.js"
           }
         }
       ]
@@ -892,6 +702,204 @@
           "declaration": {
             "name": "LmFormatDate",
             "module": "packages/components/src/format-date/format-date.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/card/card.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A surface that groups related content.\n\nUse the default slot for the body and the optional `media`, `header` and\n`footer` slots for the other regions. Cards do not add heading semantics:\nchoose the right heading level inside the slotted content.",
+          "name": "LmCard",
+          "cssProperties": [
+            {
+              "description": "Surface background.",
+              "name": "--lm-card-bg"
+            },
+            {
+              "description": "Surface border color.",
+              "name": "--lm-card-border"
+            },
+            {
+              "description": "Inner padding.",
+              "name": "--lm-card-padding"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-card-radius"
+            },
+            {
+              "description": "Surface shadow.",
+              "name": "--lm-card-shadow"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The card surface.",
+              "name": "base"
+            },
+            {
+              "description": "The media region.",
+              "name": "media"
+            },
+            {
+              "description": "The header region.",
+              "name": "header"
+            },
+            {
+              "description": "The body region.",
+              "name": "body"
+            },
+            {
+              "description": "The footer region.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The card body.",
+              "name": ""
+            },
+            {
+              "description": "Edge-to-edge media above the body.",
+              "name": "media"
+            },
+            {
+              "description": "Title or summary above the body.",
+              "name": "header"
+            },
+            {
+              "description": "Actions or metadata below the body.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "CardVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'default'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hasMedia",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasMedia"
+            },
+            {
+              "kind": "field",
+              "name": "hasHeader",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasHeader"
+            },
+            {
+              "kind": "field",
+              "name": "hasFooter",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasFooter"
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "CardVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'default'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "hasMedia",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasMedia"
+            },
+            {
+              "name": "hasHeader",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasHeader"
+            },
+            {
+              "name": "hasFooter",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasFooter"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-card",
+          "customElement": true,
+          "summary": "Content surface with optional media, header and footer regions."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCard",
+          "declaration": {
+            "name": "LmCard",
+            "module": "packages/components/src/card/card.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/card/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCard",
+          "declaration": {
+            "name": "LmCard",
+            "module": "./card.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CardVariant",
+          "declaration": {
+            "name": "CardVariant",
+            "module": "./card.js"
           }
         }
       ]
@@ -7726,6 +7734,256 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/panel-group/panel-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A recursive layout node for panel zones and nested panel groups.\n\nChildren are direct `lm-panel-zone` or `lm-panel-group` elements. The group\ndistributes percentage sizes, renders a divider on every child except the\nlast and coordinates pointer and keyboard resizing.",
+          "name": "LmPanelGroup",
+          "cssProperties": [
+            {
+              "description": "Divider color.",
+              "name": "--lm-panel-zone-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The layout container.",
+              "name": "base"
+            },
+            {
+              "description": "The divider handle assigned by the parent group.",
+              "name": "resize-handle"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-panel-zone` or nested `lm-panel-group` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "ResizeOrientation"
+              },
+              "description": "Split direction.",
+              "default": "'horizontal'",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Percentage size assigned by the parent group.",
+              "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "resizeHandle",
+              "privacy": "public",
+              "type": {
+                "text": "ResizeOrientation | ''"
+              },
+              "description": "Divider orientation assigned by the parent group.",
+              "default": "''",
+              "attribute": "resize-handle",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dragSizes",
+              "type": {
+                "text": "number[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "resizable",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizableController(this, { orientation: () => this.orientation, origin: () => this, onStart: () => { this.dragSizes = this.layoutChildren.map((child) => child.size); }, onResize: (index, delta) => this.applyDelta(index, delta), onEnd: () => { this.dragSizes = []; this.emitResize(); }, })"
+            },
+            {
+              "kind": "field",
+              "name": "layoutChildren",
+              "type": {
+                "text": "Array<LmPanelZone | LmPanelGroup>"
+              },
+              "description": "Direct zones and nested groups, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "applySizes",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "applyDelta",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "delta",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "emitResize",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "childFromHandle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{\n    child: LmPanelZone | LmPanelGroup;\n    index: number;\n  } | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted after resizing. `detail` has `orientation` and `sizes`.",
+              "name": "lm-panel-resize"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "ResizeOrientation"
+              },
+              "description": "Split direction.",
+              "default": "'horizontal'",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Percentage size assigned by the parent group.",
+              "fieldName": "size"
+            },
+            {
+              "name": "resize-handle",
+              "type": {
+                "text": "ResizeOrientation | ''"
+              },
+              "description": "Divider orientation assigned by the parent group.",
+              "default": "''",
+              "fieldName": "resizeHandle"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-panel-group",
+          "customElement": true,
+          "summary": "Recursive, resizable panel layout."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPanelGroup",
+          "declaration": {
+            "name": "LmPanelGroup",
+            "module": "packages/components/src/panel-group/panel-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/panel-group/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPanelGroup",
+          "declaration": {
+            "name": "LmPanelGroup",
+            "module": "./panel-group.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/window/window.ts",
       "declarations": [
         {
@@ -12877,6 +13135,10 @@
             {
               "description": "The panel container.",
               "name": "panels"
+            },
+            {
+              "description": "The divider handle assigned by the group.",
+              "name": "resize-handle"
             }
           ],
           "slots": [
@@ -12932,6 +13194,28 @@
               "description": "Accessible name for the tab list.",
               "default": "''",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Percentage size assigned by the parent group.",
+              "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "resizeHandle",
+              "privacy": "public",
+              "type": {
+                "text": "ResizeOrientation | ''"
+              },
+              "description": "Divider orientation assigned by the parent group.",
+              "default": "''",
+              "attribute": "resize-handle",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -13150,6 +13434,23 @@
               "description": "Accessible name for the tab list.",
               "default": "''",
               "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Percentage size assigned by the parent group.",
+              "fieldName": "size"
+            },
+            {
+              "name": "resize-handle",
+              "type": {
+                "text": "ResizeOrientation | ''"
+              },
+              "description": "Divider orientation assigned by the parent group.",
+              "default": "''",
+              "fieldName": "resizeHandle"
             }
           ],
           "superclass": {
@@ -15384,238 +15685,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/breadcrumb/breadcrumb.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A navigation trail for the current page position.\n\nThe default slot takes `lm-breadcrumb-item` children. The container renders\na labelled navigation landmark and an ordered list; each item supplies its\nown separator and link semantics.",
-          "name": "LmBreadcrumb",
-          "cssProperties": [
-            {
-              "description": "Space between items.",
-              "name": "--lm-breadcrumb-gap"
-            },
-            {
-              "description": "Separator color.",
-              "name": "--lm-breadcrumb-separator-color"
-            },
-            {
-              "description": "Link color.",
-              "name": "--lm-breadcrumb-link-color"
-            },
-            {
-              "description": "Current page color.",
-              "name": "--lm-breadcrumb-current-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The navigation landmark.",
-              "name": "nav"
-            },
-            {
-              "description": "The ordered list.",
-              "name": "list"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-breadcrumb-item` elements.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the navigation landmark.",
-              "default": "''",
-              "attribute": "label"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the navigation landmark.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-breadcrumb",
-          "customElement": true,
-          "summary": "Accessible breadcrumb navigation landmark."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmBreadcrumb",
-          "declaration": {
-            "name": "LmBreadcrumb",
-            "module": "packages/components/src/breadcrumb/breadcrumb.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/breadcrumb/breadcrumb-item.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "One step in an `lm-breadcrumb` trail.\n\nSet `href` for a navigable ancestor or `current` for the page the user is on.\nWithout either, the label renders as plain text. The separator is hidden on\nthe first item automatically.",
-          "name": "LmBreadcrumbItem",
-          "cssProperties": [
-            {
-              "description": "Separator color.",
-              "name": "--lm-breadcrumb-separator-color"
-            },
-            {
-              "description": "Link color.",
-              "name": "--lm-breadcrumb-link-color"
-            },
-            {
-              "description": "Current page color.",
-              "name": "--lm-breadcrumb-current-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The separator before the step.",
-              "name": "separator"
-            },
-            {
-              "description": "The link, current-page label or plain text wrapper.",
-              "name": "link"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Step label.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "href",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Destination for an ancestor step.",
-              "default": "''",
-              "attribute": "href"
-            },
-            {
-              "kind": "field",
-              "name": "current",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the step as the current page.",
-              "default": "false",
-              "attribute": "current",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "separator",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Separator rendered before the step.",
-              "default": "'›'",
-              "attribute": "separator"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "href",
-              "type": {
-                "text": "string"
-              },
-              "description": "Destination for an ancestor step.",
-              "default": "''",
-              "fieldName": "href"
-            },
-            {
-              "name": "current",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the step as the current page.",
-              "default": "false",
-              "fieldName": "current"
-            },
-            {
-              "name": "separator",
-              "type": {
-                "text": "string"
-              },
-              "description": "Separator rendered before the step.",
-              "default": "'›'",
-              "fieldName": "separator"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-breadcrumb-item",
-          "customElement": true,
-          "summary": "Breadcrumb step with a link, current-page state and separator."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmBreadcrumbItem",
-          "declaration": {
-            "name": "LmBreadcrumbItem",
-            "module": "packages/components/src/breadcrumb/breadcrumb-item.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/breadcrumb/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmBreadcrumb",
-          "declaration": {
-            "name": "LmBreadcrumb",
-            "module": "./breadcrumb.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmBreadcrumbItem",
-          "declaration": {
-            "name": "LmBreadcrumbItem",
-            "module": "./breadcrumb-item.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/menu/menu.ts",
       "declarations": [
         {
@@ -16298,6 +16367,238 @@
           "declaration": {
             "name": "LmMenuItem",
             "module": "./menu-item.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/breadcrumb/breadcrumb.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A navigation trail for the current page position.\n\nThe default slot takes `lm-breadcrumb-item` children. The container renders\na labelled navigation landmark and an ordered list; each item supplies its\nown separator and link semantics.",
+          "name": "LmBreadcrumb",
+          "cssProperties": [
+            {
+              "description": "Space between items.",
+              "name": "--lm-breadcrumb-gap"
+            },
+            {
+              "description": "Separator color.",
+              "name": "--lm-breadcrumb-separator-color"
+            },
+            {
+              "description": "Link color.",
+              "name": "--lm-breadcrumb-link-color"
+            },
+            {
+              "description": "Current page color.",
+              "name": "--lm-breadcrumb-current-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The navigation landmark.",
+              "name": "nav"
+            },
+            {
+              "description": "The ordered list.",
+              "name": "list"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-breadcrumb-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the navigation landmark.",
+              "default": "''",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the navigation landmark.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-breadcrumb",
+          "customElement": true,
+          "summary": "Accessible breadcrumb navigation landmark."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBreadcrumb",
+          "declaration": {
+            "name": "LmBreadcrumb",
+            "module": "packages/components/src/breadcrumb/breadcrumb.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/breadcrumb/breadcrumb-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One step in an `lm-breadcrumb` trail.\n\nSet `href` for a navigable ancestor or `current` for the page the user is on.\nWithout either, the label renders as plain text. The separator is hidden on\nthe first item automatically.",
+          "name": "LmBreadcrumbItem",
+          "cssProperties": [
+            {
+              "description": "Separator color.",
+              "name": "--lm-breadcrumb-separator-color"
+            },
+            {
+              "description": "Link color.",
+              "name": "--lm-breadcrumb-link-color"
+            },
+            {
+              "description": "Current page color.",
+              "name": "--lm-breadcrumb-current-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The separator before the step.",
+              "name": "separator"
+            },
+            {
+              "description": "The link, current-page label or plain text wrapper.",
+              "name": "link"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Step label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Destination for an ancestor step.",
+              "default": "''",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the step as the current page.",
+              "default": "false",
+              "attribute": "current",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "separator",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Separator rendered before the step.",
+              "default": "'›'",
+              "attribute": "separator"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Destination for an ancestor step.",
+              "default": "''",
+              "fieldName": "href"
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the step as the current page.",
+              "default": "false",
+              "fieldName": "current"
+            },
+            {
+              "name": "separator",
+              "type": {
+                "text": "string"
+              },
+              "description": "Separator rendered before the step.",
+              "default": "'›'",
+              "fieldName": "separator"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-breadcrumb-item",
+          "customElement": true,
+          "summary": "Breadcrumb step with a link, current-page state and separator."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBreadcrumbItem",
+          "declaration": {
+            "name": "LmBreadcrumbItem",
+            "module": "packages/components/src/breadcrumb/breadcrumb-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/breadcrumb/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBreadcrumb",
+          "declaration": {
+            "name": "LmBreadcrumb",
+            "module": "./breadcrumb.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmBreadcrumbItem",
+          "declaration": {
+            "name": "LmBreadcrumbItem",
+            "module": "./breadcrumb-item.js"
           }
         }
       ]

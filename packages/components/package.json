@@ -34,6 +34,7 @@
     "./dist/pagination/index.js",
     "./dist/panel/index.js",
     "./dist/panel-zone/index.js",
+    "./dist/panel-group/index.js",
     "./dist/radio/index.js",
     "./dist/radio-group/index.js",
     "./dist/relative-time/index.js",
@@ -145,6 +146,10 @@
     "./panel-zone": {
       "types": "./dist/panel-zone/index.d.ts",
       "import": "./dist/panel-zone/index.js"
+    },
+    "./panel-group": {
+      "types": "./dist/panel-group/index.d.ts",
+      "import": "./dist/panel-group/index.js"
     },
     "./radio": {
       "types": "./dist/radio/index.d.ts",
