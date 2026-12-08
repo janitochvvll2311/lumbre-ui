@@ -1621,6 +1621,393 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-format-bytes",
+    "name": "LmFormatBytes",
+    "summary": "Human-readable byte and bit formatting.",
+    "description": "Formats a byte or bit count with binary (1024) scaling, for example\n`1.5 MB` or `512 bytes`.",
+    "attributes": [
+      {
+        "name": "display",
+        "type": "FormatBytesDisplay",
+        "default": "'short'",
+        "description": "Unit display style."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "maximum-fraction-digits",
+        "type": "number",
+        "default": "1",
+        "description": "Maximum fraction digits."
+      },
+      {
+        "name": "unit",
+        "type": "FormatBytesUnit",
+        "default": "'byte'",
+        "description": "Base unit."
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "default": "0",
+        "description": "Number of bytes or bits."
+      }
+    ],
+    "properties": [
+      {
+        "name": "display",
+        "type": "FormatBytesDisplay",
+        "default": "'short'",
+        "description": "Unit display style."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "maximumFractionDigits",
+        "type": "number",
+        "default": "1",
+        "description": "Maximum fraction digits."
+      },
+      {
+        "name": "unit",
+        "type": "FormatBytesUnit",
+        "default": "'byte'",
+        "description": "Base unit."
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "default": "0",
+        "description": "Number of bytes or bits."
+      }
+    ],
+    "events": [],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The formatted text."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
+    "tagName": "lm-format-date",
+    "name": "LmFormatDate",
+    "summary": "Localized date and time formatting.",
+    "description": "Formats a date with `Intl.DateTimeFormat`.\n\nThe `date` attribute accepts any value understood by `new Date()`. When no\ndate parts are set, the locale's default date representation is used.",
+    "attributes": [
+      {
+        "name": "date",
+        "type": "string",
+        "default": "''",
+        "description": "Date string or timestamp."
+      },
+      {
+        "name": "day",
+        "type": "FormatDateDay",
+        "default": "'numeric'",
+        "description": "Day representation."
+      },
+      {
+        "name": "era",
+        "type": "FormatDateEra",
+        "default": "''",
+        "description": "Era representation."
+      },
+      {
+        "name": "hour",
+        "type": "FormatDateHour",
+        "default": "''",
+        "description": "Hour representation."
+      },
+      {
+        "name": "hour-format",
+        "type": "FormatDateHourFormat",
+        "default": "'auto'",
+        "description": "12-hour, 24-hour or locale default."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "minute",
+        "type": "FormatDateMinute",
+        "default": "''",
+        "description": "Minute representation."
+      },
+      {
+        "name": "month",
+        "type": "FormatDateMonth",
+        "default": "'numeric'",
+        "description": "Month representation."
+      },
+      {
+        "name": "second",
+        "type": "FormatDateSecond",
+        "default": "''",
+        "description": "Second representation."
+      },
+      {
+        "name": "time-zone",
+        "type": "string",
+        "default": "''",
+        "description": "IANA time zone."
+      },
+      {
+        "name": "time-zone-name",
+        "type": "FormatDateTimeZoneName",
+        "default": "''",
+        "description": "Time-zone name representation."
+      },
+      {
+        "name": "weekday",
+        "type": "FormatDateWeekday",
+        "default": "''",
+        "description": "Weekday representation."
+      },
+      {
+        "name": "year",
+        "type": "FormatDateYear",
+        "default": "'numeric'",
+        "description": "Year representation."
+      }
+    ],
+    "properties": [
+      {
+        "name": "date",
+        "type": "string",
+        "default": "''",
+        "description": "Date string or timestamp."
+      },
+      {
+        "name": "day",
+        "type": "FormatDateDay",
+        "default": "'numeric'",
+        "description": "Day representation."
+      },
+      {
+        "name": "era",
+        "type": "FormatDateEra",
+        "default": "''",
+        "description": "Era representation."
+      },
+      {
+        "name": "hour",
+        "type": "FormatDateHour",
+        "default": "''",
+        "description": "Hour representation."
+      },
+      {
+        "name": "hourFormat",
+        "type": "FormatDateHourFormat",
+        "default": "'auto'",
+        "description": "12-hour, 24-hour or locale default."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "minute",
+        "type": "FormatDateMinute",
+        "default": "''",
+        "description": "Minute representation."
+      },
+      {
+        "name": "month",
+        "type": "FormatDateMonth",
+        "default": "'numeric'",
+        "description": "Month representation."
+      },
+      {
+        "name": "second",
+        "type": "FormatDateSecond",
+        "default": "''",
+        "description": "Second representation."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "default": "''",
+        "description": "IANA time zone."
+      },
+      {
+        "name": "timeZoneName",
+        "type": "FormatDateTimeZoneName",
+        "default": "''",
+        "description": "Time-zone name representation."
+      },
+      {
+        "name": "weekday",
+        "type": "FormatDateWeekday",
+        "default": "''",
+        "description": "Weekday representation."
+      },
+      {
+        "name": "year",
+        "type": "FormatDateYear",
+        "default": "'numeric'",
+        "description": "Year representation."
+      }
+    ],
+    "events": [],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The formatted text."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
+    "tagName": "lm-format-number",
+    "name": "LmFormatNumber",
+    "summary": "Localized decimal, percent and currency formatting.",
+    "description": "Formats a number with `Intl.NumberFormat`.",
+    "attributes": [
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "''",
+        "description": "ISO 4217 currency code for `type=\"currency\"`."
+      },
+      {
+        "name": "currency-display",
+        "type": "FormatNumberCurrencyDisplay",
+        "default": "'symbol'",
+        "description": "How the currency is displayed."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "maximum-fraction-digits",
+        "type": "number",
+        "default": "",
+        "description": "Maximum fraction digits."
+      },
+      {
+        "name": "minimum-fraction-digits",
+        "type": "number",
+        "default": "",
+        "description": "Minimum fraction digits."
+      },
+      {
+        "name": "minimum-integer-digits",
+        "type": "number",
+        "default": "",
+        "description": "Minimum integer digits."
+      },
+      {
+        "name": "no-grouping",
+        "type": "boolean",
+        "default": "false",
+        "description": "Removes digit grouping separators."
+      },
+      {
+        "name": "type",
+        "type": "FormatNumberType",
+        "default": "'decimal'",
+        "description": "Format style."
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "default": "0",
+        "description": "Number to format."
+      }
+    ],
+    "properties": [
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "''",
+        "description": "ISO 4217 currency code for `type=\"currency\"`."
+      },
+      {
+        "name": "currencyDisplay",
+        "type": "FormatNumberCurrencyDisplay",
+        "default": "'symbol'",
+        "description": "How the currency is displayed."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "maximumFractionDigits",
+        "type": "number",
+        "default": "",
+        "description": "Maximum fraction digits."
+      },
+      {
+        "name": "minimumFractionDigits",
+        "type": "number",
+        "default": "",
+        "description": "Minimum fraction digits."
+      },
+      {
+        "name": "minimumIntegerDigits",
+        "type": "number",
+        "default": "",
+        "description": "Minimum integer digits."
+      },
+      {
+        "name": "noGrouping",
+        "type": "boolean",
+        "default": "false",
+        "description": "Removes digit grouping separators."
+      },
+      {
+        "name": "type",
+        "type": "FormatNumberType",
+        "default": "'decimal'",
+        "description": "Format style."
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "default": "0",
+        "description": "Number to format."
+      }
+    ],
+    "events": [],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The formatted text."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
     "tagName": "lm-grid",
     "name": "LmGrid",
     "summary": "Responsive grid that fits as many columns as the container allows.",
@@ -3275,6 +3662,87 @@ export const components: ComponentDoc[] = [
         "description": "Gap between vertical options."
       }
     ]
+  },
+  {
+    "tagName": "lm-relative-time",
+    "name": "LmRelativeTime",
+    "summary": "Localized relative time such as \"3 days ago\" or \"in 2 hours\".",
+    "description": "Formats a date relative to now with `Intl.RelativeTimeFormat`.\n\nSet `sync` to refresh the output periodically while the element is\nconnected. Synchronization runs only in the browser.",
+    "attributes": [
+      {
+        "name": "date",
+        "type": "string",
+        "default": "''",
+        "description": "Date string or timestamp."
+      },
+      {
+        "name": "format",
+        "type": "RelativeTimeFormat",
+        "default": "'long'",
+        "description": "Relative time style."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "numeric",
+        "type": "RelativeTimeNumeric",
+        "default": "'auto'",
+        "description": "Always returns a numeric value or allows \"yesterday\"-style output."
+      },
+      {
+        "name": "sync",
+        "type": "boolean",
+        "default": "false",
+        "description": "Refreshes the output periodically while connected."
+      }
+    ],
+    "properties": [
+      {
+        "name": "date",
+        "type": "string",
+        "default": "''",
+        "description": "Date string or timestamp."
+      },
+      {
+        "name": "format",
+        "type": "RelativeTimeFormat",
+        "default": "'long'",
+        "description": "Relative time style."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "numeric",
+        "type": "RelativeTimeNumeric",
+        "default": "'auto'",
+        "description": "Always returns a numeric value or allows \"yesterday\"-style output."
+      },
+      {
+        "name": "sync",
+        "type": "boolean",
+        "default": "false",
+        "description": "Refreshes the output periodically while connected."
+      }
+    ],
+    "events": [],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The formatted text."
+      }
+    ],
+    "cssProperties": []
   },
   {
     "tagName": "lm-scrollbar",

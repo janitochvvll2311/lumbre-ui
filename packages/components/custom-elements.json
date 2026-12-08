@@ -100,6 +100,30 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/format-bytes/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/format-date/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/format-number/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/grid/index.js"
           }
         },
@@ -165,6 +189,14 @@
           "declaration": {
             "name": "*",
             "module": "packages/components/src/radio-group/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/relative-time/index.js"
           }
         },
         {
@@ -457,6 +489,399 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/format-date/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmFormatDate",
+          "declaration": {
+            "name": "LmFormatDate",
+            "module": "./format-date.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatDateDay",
+          "declaration": {
+            "name": "FormatDateDay",
+            "module": "./format-date.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatDateEra",
+          "declaration": {
+            "name": "FormatDateEra",
+            "module": "./format-date.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatDateHour",
+          "declaration": {
+            "name": "FormatDateHour",
+            "module": "./format-date.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatDateHourFormat",
+          "declaration": {
+            "name": "FormatDateHourFormat",
+            "module": "./format-date.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatDateMinute",
+          "declaration": {
+            "name": "FormatDateMinute",
+            "module": "./format-date.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatDateMonth",
+          "declaration": {
+            "name": "FormatDateMonth",
+            "module": "./format-date.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatDateSecond",
+          "declaration": {
+            "name": "FormatDateSecond",
+            "module": "./format-date.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatDateTimeZoneName",
+          "declaration": {
+            "name": "FormatDateTimeZoneName",
+            "module": "./format-date.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatDateWeekday",
+          "declaration": {
+            "name": "FormatDateWeekday",
+            "module": "./format-date.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatDateYear",
+          "declaration": {
+            "name": "FormatDateYear",
+            "module": "./format-date.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/format-date/format-date.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Formats a date with `Intl.DateTimeFormat`.\n\nThe `date` attribute accepts any value understood by `new Date()`. When no\ndate parts are set, the locale's default date representation is used.",
+          "name": "LmFormatDate",
+          "cssParts": [
+            {
+              "description": "The formatted text.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "date",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Date string or timestamp.",
+              "default": "''",
+              "attribute": "date"
+            },
+            {
+              "kind": "field",
+              "name": "weekday",
+              "privacy": "public",
+              "type": {
+                "text": "FormatDateWeekday"
+              },
+              "description": "Weekday representation.",
+              "default": "''",
+              "attribute": "weekday"
+            },
+            {
+              "kind": "field",
+              "name": "era",
+              "privacy": "public",
+              "type": {
+                "text": "FormatDateEra"
+              },
+              "description": "Era representation.",
+              "default": "''",
+              "attribute": "era"
+            },
+            {
+              "kind": "field",
+              "name": "year",
+              "privacy": "public",
+              "type": {
+                "text": "FormatDateYear"
+              },
+              "description": "Year representation.",
+              "default": "'numeric'",
+              "attribute": "year"
+            },
+            {
+              "kind": "field",
+              "name": "month",
+              "privacy": "public",
+              "type": {
+                "text": "FormatDateMonth"
+              },
+              "description": "Month representation.",
+              "default": "'numeric'",
+              "attribute": "month"
+            },
+            {
+              "kind": "field",
+              "name": "day",
+              "privacy": "public",
+              "type": {
+                "text": "FormatDateDay"
+              },
+              "description": "Day representation.",
+              "default": "'numeric'",
+              "attribute": "day"
+            },
+            {
+              "kind": "field",
+              "name": "hour",
+              "privacy": "public",
+              "type": {
+                "text": "FormatDateHour"
+              },
+              "description": "Hour representation.",
+              "default": "''",
+              "attribute": "hour"
+            },
+            {
+              "kind": "field",
+              "name": "minute",
+              "privacy": "public",
+              "type": {
+                "text": "FormatDateMinute"
+              },
+              "description": "Minute representation.",
+              "default": "''",
+              "attribute": "minute"
+            },
+            {
+              "kind": "field",
+              "name": "second",
+              "privacy": "public",
+              "type": {
+                "text": "FormatDateSecond"
+              },
+              "description": "Second representation.",
+              "default": "''",
+              "attribute": "second"
+            },
+            {
+              "kind": "field",
+              "name": "timeZoneName",
+              "privacy": "public",
+              "type": {
+                "text": "FormatDateTimeZoneName"
+              },
+              "description": "Time-zone name representation.",
+              "default": "''",
+              "attribute": "time-zone-name"
+            },
+            {
+              "kind": "field",
+              "name": "timeZone",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "IANA time zone.",
+              "default": "''",
+              "attribute": "time-zone"
+            },
+            {
+              "kind": "field",
+              "name": "hourFormat",
+              "privacy": "public",
+              "type": {
+                "text": "FormatDateHourFormat"
+              },
+              "description": "12-hour, 24-hour or locale default.",
+              "default": "'auto'",
+              "attribute": "hour-format"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "attribute": "locale"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "date",
+              "type": {
+                "text": "string"
+              },
+              "description": "Date string or timestamp.",
+              "default": "''",
+              "fieldName": "date"
+            },
+            {
+              "name": "weekday",
+              "type": {
+                "text": "FormatDateWeekday"
+              },
+              "description": "Weekday representation.",
+              "default": "''",
+              "fieldName": "weekday"
+            },
+            {
+              "name": "era",
+              "type": {
+                "text": "FormatDateEra"
+              },
+              "description": "Era representation.",
+              "default": "''",
+              "fieldName": "era"
+            },
+            {
+              "name": "year",
+              "type": {
+                "text": "FormatDateYear"
+              },
+              "description": "Year representation.",
+              "default": "'numeric'",
+              "fieldName": "year"
+            },
+            {
+              "name": "month",
+              "type": {
+                "text": "FormatDateMonth"
+              },
+              "description": "Month representation.",
+              "default": "'numeric'",
+              "fieldName": "month"
+            },
+            {
+              "name": "day",
+              "type": {
+                "text": "FormatDateDay"
+              },
+              "description": "Day representation.",
+              "default": "'numeric'",
+              "fieldName": "day"
+            },
+            {
+              "name": "hour",
+              "type": {
+                "text": "FormatDateHour"
+              },
+              "description": "Hour representation.",
+              "default": "''",
+              "fieldName": "hour"
+            },
+            {
+              "name": "minute",
+              "type": {
+                "text": "FormatDateMinute"
+              },
+              "description": "Minute representation.",
+              "default": "''",
+              "fieldName": "minute"
+            },
+            {
+              "name": "second",
+              "type": {
+                "text": "FormatDateSecond"
+              },
+              "description": "Second representation.",
+              "default": "''",
+              "fieldName": "second"
+            },
+            {
+              "name": "time-zone-name",
+              "type": {
+                "text": "FormatDateTimeZoneName"
+              },
+              "description": "Time-zone name representation.",
+              "default": "''",
+              "fieldName": "timeZoneName"
+            },
+            {
+              "name": "time-zone",
+              "type": {
+                "text": "string"
+              },
+              "description": "IANA time zone.",
+              "default": "''",
+              "fieldName": "timeZone"
+            },
+            {
+              "name": "hour-format",
+              "type": {
+                "text": "FormatDateHourFormat"
+              },
+              "description": "12-hour, 24-hour or locale default.",
+              "default": "'auto'",
+              "fieldName": "hourFormat"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "fieldName": "locale"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-format-date",
+          "customElement": true,
+          "summary": "Localized date and time formatting."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmFormatDate",
+          "declaration": {
+            "name": "LmFormatDate",
+            "module": "packages/components/src/format-date/format-date.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/divider/divider.ts",
       "declarations": [
         {
@@ -560,6 +985,203 @@
           "declaration": {
             "name": "LmDivider",
             "module": "./divider.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/relative-time/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmRelativeTime",
+          "declaration": {
+            "name": "LmRelativeTime",
+            "module": "./relative-time.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RelativeTimeFormat",
+          "declaration": {
+            "name": "RelativeTimeFormat",
+            "module": "./relative-time.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RelativeTimeNumeric",
+          "declaration": {
+            "name": "RelativeTimeNumeric",
+            "module": "./relative-time.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/relative-time/relative-time.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Formats a date relative to now with `Intl.RelativeTimeFormat`.\n\nSet `sync` to refresh the output periodically while the element is\nconnected. Synchronization runs only in the browser.",
+          "name": "LmRelativeTime",
+          "cssParts": [
+            {
+              "description": "The formatted text.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "date",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Date string or timestamp.",
+              "default": "''",
+              "attribute": "date"
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "RelativeTimeFormat"
+              },
+              "description": "Relative time style.",
+              "default": "'long'",
+              "attribute": "format"
+            },
+            {
+              "kind": "field",
+              "name": "numeric",
+              "privacy": "public",
+              "type": {
+                "text": "RelativeTimeNumeric"
+              },
+              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
+              "default": "'auto'",
+              "attribute": "numeric"
+            },
+            {
+              "kind": "field",
+              "name": "sync",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Refreshes the output periodically while connected.",
+              "default": "false",
+              "attribute": "sync"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "timer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "startTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "stopTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "date",
+              "type": {
+                "text": "string"
+              },
+              "description": "Date string or timestamp.",
+              "default": "''",
+              "fieldName": "date"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "RelativeTimeFormat"
+              },
+              "description": "Relative time style.",
+              "default": "'long'",
+              "fieldName": "format"
+            },
+            {
+              "name": "numeric",
+              "type": {
+                "text": "RelativeTimeNumeric"
+              },
+              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
+              "default": "'auto'",
+              "fieldName": "numeric"
+            },
+            {
+              "name": "sync",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Refreshes the output periodically while connected.",
+              "default": "false",
+              "fieldName": "sync"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "fieldName": "locale"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-relative-time",
+          "customElement": true,
+          "summary": "Localized relative time such as \"3 days ago\" or \"in 2 hours\"."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmRelativeTime",
+          "declaration": {
+            "name": "LmRelativeTime",
+            "module": "packages/components/src/relative-time/relative-time.ts"
           }
         }
       ]
@@ -7945,6 +8567,249 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/format-number/format-number.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Formats a number with `Intl.NumberFormat`.",
+          "name": "LmFormatNumber",
+          "cssParts": [
+            {
+              "description": "The formatted text.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number to format.",
+              "default": "0",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "FormatNumberType"
+              },
+              "description": "Format style.",
+              "default": "'decimal'",
+              "attribute": "type"
+            },
+            {
+              "kind": "field",
+              "name": "currency",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "ISO 4217 currency code for `type=\"currency\"`.",
+              "default": "''",
+              "attribute": "currency"
+            },
+            {
+              "kind": "field",
+              "name": "currencyDisplay",
+              "privacy": "public",
+              "type": {
+                "text": "FormatNumberCurrencyDisplay"
+              },
+              "description": "How the currency is displayed.",
+              "default": "'symbol'",
+              "attribute": "currency-display"
+            },
+            {
+              "kind": "field",
+              "name": "minimumFractionDigits",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum fraction digits.",
+              "attribute": "minimum-fraction-digits"
+            },
+            {
+              "kind": "field",
+              "name": "maximumFractionDigits",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum fraction digits.",
+              "attribute": "maximum-fraction-digits"
+            },
+            {
+              "kind": "field",
+              "name": "minimumIntegerDigits",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum integer digits.",
+              "attribute": "minimum-integer-digits"
+            },
+            {
+              "kind": "field",
+              "name": "noGrouping",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Removes digit grouping separators.",
+              "default": "false",
+              "attribute": "no-grouping"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "attribute": "locale"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number to format.",
+              "default": "0",
+              "fieldName": "value"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "FormatNumberType"
+              },
+              "description": "Format style.",
+              "default": "'decimal'",
+              "fieldName": "type"
+            },
+            {
+              "name": "currency",
+              "type": {
+                "text": "string"
+              },
+              "description": "ISO 4217 currency code for `type=\"currency\"`.",
+              "default": "''",
+              "fieldName": "currency"
+            },
+            {
+              "name": "currency-display",
+              "type": {
+                "text": "FormatNumberCurrencyDisplay"
+              },
+              "description": "How the currency is displayed.",
+              "default": "'symbol'",
+              "fieldName": "currencyDisplay"
+            },
+            {
+              "name": "minimum-fraction-digits",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum fraction digits.",
+              "fieldName": "minimumFractionDigits"
+            },
+            {
+              "name": "maximum-fraction-digits",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum fraction digits.",
+              "fieldName": "maximumFractionDigits"
+            },
+            {
+              "name": "minimum-integer-digits",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum integer digits.",
+              "fieldName": "minimumIntegerDigits"
+            },
+            {
+              "name": "no-grouping",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Removes digit grouping separators.",
+              "default": "false",
+              "fieldName": "noGrouping"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "fieldName": "locale"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-format-number",
+          "customElement": true,
+          "summary": "Localized decimal, percent and currency formatting."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmFormatNumber",
+          "declaration": {
+            "name": "LmFormatNumber",
+            "module": "packages/components/src/format-number/format-number.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/format-number/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmFormatNumber",
+          "declaration": {
+            "name": "LmFormatNumber",
+            "module": "./format-number.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatNumberCurrencyDisplay",
+          "declaration": {
+            "name": "FormatNumberCurrencyDisplay",
+            "module": "./format-number.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatNumberType",
+          "declaration": {
+            "name": "FormatNumberType",
+            "module": "./format-number.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/badge/badge.ts",
       "declarations": [
         {
@@ -12892,6 +13757,223 @@
           "declaration": {
             "name": "TextareaSize",
             "module": "./textarea.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/format-bytes/format-bytes.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Formats a byte or bit count with binary (1024) scaling, for example\n`1.5 MB` or `512 bytes`.",
+          "name": "LmFormatBytes",
+          "cssParts": [
+            {
+              "description": "The formatted text.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of bytes or bits.",
+              "default": "0",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "unit",
+              "privacy": "public",
+              "type": {
+                "text": "FormatBytesUnit"
+              },
+              "description": "Base unit.",
+              "default": "'byte'",
+              "attribute": "unit"
+            },
+            {
+              "kind": "field",
+              "name": "display",
+              "privacy": "public",
+              "type": {
+                "text": "FormatBytesDisplay"
+              },
+              "description": "Unit display style.",
+              "default": "'short'",
+              "attribute": "display"
+            },
+            {
+              "kind": "field",
+              "name": "maximumFractionDigits",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum fraction digits.",
+              "default": "1",
+              "attribute": "maximum-fraction-digits"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "attribute": "locale"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of bytes or bits.",
+              "default": "0",
+              "fieldName": "value"
+            },
+            {
+              "name": "unit",
+              "type": {
+                "text": "FormatBytesUnit"
+              },
+              "description": "Base unit.",
+              "default": "'byte'",
+              "fieldName": "unit"
+            },
+            {
+              "name": "display",
+              "type": {
+                "text": "FormatBytesDisplay"
+              },
+              "description": "Unit display style.",
+              "default": "'short'",
+              "fieldName": "display"
+            },
+            {
+              "name": "maximum-fraction-digits",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum fraction digits.",
+              "default": "1",
+              "fieldName": "maximumFractionDigits"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "fieldName": "locale"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-format-bytes",
+          "customElement": true,
+          "summary": "Human-readable byte and bit formatting."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmFormatBytes",
+          "declaration": {
+            "name": "LmFormatBytes",
+            "module": "packages/components/src/format-bytes/format-bytes.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/format-bytes/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmFormatBytes",
+          "declaration": {
+            "name": "LmFormatBytes",
+            "module": "./format-bytes.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatBytesDisplay",
+          "declaration": {
+            "name": "FormatBytesDisplay",
+            "module": "./format-bytes.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatBytesUnit",
+          "declaration": {
+            "name": "FormatBytesUnit",
+            "module": "./format-bytes.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/format/format.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "formatStyles",
+          "default": "css` :host { display: inline; } .base { font: inherit; white-space: nowrap; } `",
+          "description": "Shared presentation for text formatting primitives."
+        },
+        {
+          "kind": "function",
+          "name": "formatLocale",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Resolves the component override or the active Lumbre locale."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "formatStyles",
+          "declaration": {
+            "name": "formatStyles",
+            "module": "packages/components/src/format/format.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatLocale",
+          "declaration": {
+            "name": "formatLocale",
+            "module": "packages/components/src/format/format.ts"
           }
         }
       ]

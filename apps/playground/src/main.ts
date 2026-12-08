@@ -589,6 +589,38 @@ app.innerHTML = `
     </section>
 
     <section class="section">
+      <h2>Format</h2>
+      <div class="fields">
+        <div class="row">
+          <span class="muted">Number</span>
+          <lm-format-number value="1234.5"></lm-format-number>
+        </div>
+        <div class="row">
+          <span class="muted">Currency</span>
+          <lm-format-number value="12.5" type="currency" currency="EUR"></lm-format-number>
+        </div>
+        <div class="row">
+          <span class="muted">Date</span>
+          <lm-format-date
+            date="2024-03-05T12:00:00Z"
+            time-zone="UTC"
+            weekday="long"
+            month="long"
+            day="numeric"
+          ></lm-format-date>
+        </div>
+        <div class="row">
+          <span class="muted">Bytes</span>
+          <lm-format-bytes value="1536" display="long"></lm-format-bytes>
+        </div>
+        <div class="row">
+          <span class="muted">Relative</span>
+          <lm-relative-time date="2024-01-07T12:00:00Z"></lm-relative-time>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
       <h2>Menu</h2>
       <div class="row">
         <lm-menu>

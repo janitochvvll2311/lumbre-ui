@@ -32,7 +32,7 @@ The playground is served at `http://0.0.0.0:5179` and through the HTTPS proxy at
 - `@lumbre-ui/tokens` — tokens DTCG, `tokens.css`, `base.css`, `tokens.js` y `tokens.d.ts`.
 - `@lumbre-ui/core` — `LumbreElement`, `defineElement`, `emit` y `ViewportController`.
 - `@lumbre-ui/router` — `RouterController` sobre `URLPattern`, con polyfill condicional y navegación SPA.
-- `@lumbre-ui/components` — componentes publicados; hoy incluye `lm-accordion`, `lm-badge`, `lm-breadcrumb`, `lm-button`, `lm-card`, `lm-checkbox`, `lm-cluster`, `lm-dialog`, `lm-divider`, `lm-drawer`, `lm-dropdown`, `lm-grid`, `lm-icon`, `lm-input`, `lm-menu`, `lm-option`, `lm-page-grid`, `lm-pagination`, `lm-radio`, `lm-radio-group`, `lm-scrollbar`, `lm-select`, `lm-slider`, `lm-spinner`, `lm-stack`, `lm-switch`, `lm-tabs`, `lm-textarea`, `lm-toast`, `lm-tooltip` y `lm-window`.
+- `@lumbre-ui/components` — componentes publicados; hoy incluye `lm-accordion`, `lm-badge`, `lm-breadcrumb`, `lm-button`, `lm-card`, `lm-checkbox`, `lm-cluster`, `lm-dialog`, `lm-divider`, `lm-drawer`, `lm-dropdown`, `lm-format-bytes`, `lm-format-date`, `lm-format-number`, `lm-grid`, `lm-icon`, `lm-input`, `lm-menu`, `lm-option`, `lm-page-grid`, `lm-pagination`, `lm-radio`, `lm-radio-group`, `lm-relative-time`, `lm-scrollbar`, `lm-select`, `lm-slider`, `lm-spinner`, `lm-stack`, `lm-switch`, `lm-tabs`, `lm-textarea`, `lm-toast`, `lm-tooltip` y `lm-window`.
 - `@lumbre-ui/react` — wrappers React generados desde el Custom Elements Manifest, con props tipadas y eventos `onLm*`.
 
 ## Licencia

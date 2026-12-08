@@ -18,6 +18,9 @@ import './dialog/dialog.js';
 import './divider/divider.js';
 import './drawer/drawer.js';
 import './dropdown/dropdown.js';
+import './format-bytes/format-bytes.js';
+import './format-date/format-date.js';
+import './format-number/format-number.js';
 import './grid/grid.js';
 import './icon/icon.js';
 import './input/input.js';
@@ -28,6 +31,7 @@ import './page-grid/page-grid.js';
 import './pagination/pagination.js';
 import './radio/radio.js';
 import './radio-group/radio-group.js';
+import './relative-time/relative-time.js';
 import './scrollbar/scrollbar.js';
 import './select/select.js';
 import './slider/slider.js';
@@ -82,6 +86,12 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
       ><button slot="trigger">Actions</button><lm-option value="edit">Edit</lm-option></lm-dropdown
     >`,
   ],
+  ['lm-format-bytes', html`<lm-format-bytes value="1536" display="long"></lm-format-bytes>`],
+  [
+    'lm-format-date',
+    html`<lm-format-date date="2024-03-05T12:00:00Z" time-zone="UTC"></lm-format-date>`,
+  ],
+  ['lm-format-number', html`<lm-format-number value="1234.5" locale="en-US"></lm-format-number>`],
   ['lm-grid', html`<lm-grid><span>A</span></lm-grid>`],
   ['lm-icon', html`<lm-icon name="check"></lm-icon>`],
   ['lm-input', html`<lm-input label="Name" name="name"></lm-input>`],
@@ -101,6 +111,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
       ><lm-radio value="a">A</lm-radio><lm-radio value="b">B</lm-radio></lm-radio-group
     >`,
   ],
+  ['lm-relative-time', html`<lm-relative-time date="2024-01-01T00:00:00Z"></lm-relative-time>`],
   ['lm-scrollbar', html`<lm-scrollbar label="Log"><p>Entry</p></lm-scrollbar>`],
   [
     'lm-select',
