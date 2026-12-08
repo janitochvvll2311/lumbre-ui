@@ -3497,6 +3497,96 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-panel-group",
+    "name": "LmPanelGroup",
+    "summary": "Recursive, resizable panel layout.",
+    "description": "A recursive layout node for panel zones and nested panel groups.\n\nChildren are direct `lm-panel-zone` or `lm-panel-group` elements. The group\ndistributes percentage sizes, renders a divider on every child except the\nlast and coordinates pointer and keyboard resizing.",
+    "attributes": [
+      {
+        "name": "orientation",
+        "type": "ResizeOrientation",
+        "default": "'horizontal'",
+        "description": "Split direction."
+      },
+      {
+        "name": "resize-handle",
+        "type": "ResizeOrientation | ''",
+        "default": "''",
+        "description": "Divider orientation assigned by the parent group."
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": "",
+        "description": "Percentage size assigned by the parent group."
+      }
+    ],
+    "properties": [
+      {
+        "name": "layoutChildren",
+        "type": "Array<LmPanelZone | LmPanelGroup>",
+        "default": "",
+        "description": "Direct zones and nested groups, in DOM order."
+      },
+      {
+        "name": "orientation",
+        "type": "ResizeOrientation",
+        "default": "'horizontal'",
+        "description": "Split direction."
+      },
+      {
+        "name": "resizeHandle",
+        "type": "ResizeOrientation | ''",
+        "default": "''",
+        "description": "Divider orientation assigned by the parent group."
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": "",
+        "description": "Percentage size assigned by the parent group."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-panel-resize",
+        "type": "",
+        "default": "",
+        "description": "Emitted after resizing. `detail` has `orientation` and `sizes`."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "`lm-panel-zone` or nested `lm-panel-group` elements."
+      }
+    ],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The layout container."
+      },
+      {
+        "name": "resize-handle",
+        "type": "",
+        "default": "",
+        "description": "The divider handle assigned by the parent group."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-panel-zone-border",
+        "type": "",
+        "default": "",
+        "description": "Divider color."
+      }
+    ]
+  },
+  {
     "tagName": "lm-panel-zone",
     "name": "LmPanelZone",
     "summary": "Leaf panel zone with tabs or stacked panels.",
@@ -3521,10 +3611,22 @@ export const components: ComponentDoc[] = [
         "description": "Identifier used by the parent group."
       },
       {
+        "name": "resize-handle",
+        "type": "ResizeOrientation | ''",
+        "default": "''",
+        "description": "Divider orientation assigned by the parent group."
+      },
+      {
         "name": "selected",
         "type": "string",
         "default": "''",
         "description": "Selected panel name in tab layout."
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": "",
+        "description": "Percentage size assigned by the parent group."
       }
     ],
     "properties": [
@@ -3553,10 +3655,22 @@ export const components: ComponentDoc[] = [
         "description": "Direct panel children, in DOM order."
       },
       {
+        "name": "resizeHandle",
+        "type": "ResizeOrientation | ''",
+        "default": "''",
+        "description": "Divider orientation assigned by the parent group."
+      },
+      {
         "name": "selected",
         "type": "string",
         "default": "''",
         "description": "Selected panel name in tab layout."
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": "",
+        "description": "Percentage size assigned by the parent group."
       }
     ],
     "events": [
@@ -3587,6 +3701,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The panel container."
+      },
+      {
+        "name": "resize-handle",
+        "type": "",
+        "default": "",
+        "description": "The divider handle assigned by the group."
       },
       {
         "name": "tab",

@@ -1,0 +1,126 @@
+# Panel group
+
+Status: **experimental**.
+
+`<lm-panel-group>` is a recursive layout node. It contains `lm-panel-zone` leaves
+or nested `lm-panel-group` nodes, distributes percentage sizes and provides
+pointer and keyboard resizing.
+
+There is no separate split-panel component: a group with two children covers
+that case, and nested groups cover quadrants and arbitrary split trees.
+
+## Installation
+
+```ts
+import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/components/panel';
+import '@lumbre-ui/components/panel-zone';
+import '@lumbre-ui/components/panel-group';
+```
+
+## Examples
+
+Two columns:
+
+```html
+<lm-panel-group orientation="horizontal">
+  <lm-panel-zone name="sidebar" label="Sidebar">
+    <lm-panel name="explorer" heading="Explorer"><p>Files.</p></lm-panel>
+  </lm-panel-zone>
+  <lm-panel-zone name="editor" label="Editor">
+    <lm-panel name="file" heading="index.ts"><p>Source.</p></lm-panel>
+  </lm-panel-zone>
+</lm-panel-group>
+```
+
+Quadrants:
+
+```html
+<lm-panel-group orientation="horizontal">
+  <lm-panel-group orientation="vertical">
+    <lm-panel-zone name="top-left" label="Top left">
+      <lm-panel name="a" heading="A">A</lm-panel>
+    </lm-panel-zone>
+    <lm-panel-zone name="bottom-left" label="Bottom left">
+      <lm-panel name="b" heading="B">B</lm-panel>
+    </lm-panel-zone>
+  </lm-panel-group>
+  <lm-panel-group orientation="vertical">
+    <lm-panel-zone name="top-right" label="Top right">
+      <lm-panel name="c" heading="C">C</lm-panel>
+    </lm-panel-zone>
+    <lm-panel-zone name="bottom-right" label="Bottom right">
+      <lm-panel name="d" heading="D">D</lm-panel>
+    </lm-panel-zone>
+  </lm-panel-group>
+</lm-panel-group>
+```
+
+Explicit sizes:
+
+```html
+<lm-panel-group>
+  <lm-panel-zone name="sidebar" label="Sidebar" size="22">…</lm-panel-zone>
+  <lm-panel-zone name="editor" label="Editor" size="78">…</lm-panel-zone>
+</lm-panel-group>
+```
+
+## API
+
+### Attributes and properties
+
+| Attribute       | Property       | Type                     | Default      | Description                     |
+| --------------- | -------------- | ------------------------ | ------------ | ------------------------------- |
+| `orientation`   | `orientation`  | `horizontal \| vertical` | `horizontal` | Split direction                 |
+| `size`          | `size`         | `number`                 | distributed  | Percentage size in the parent   |
+| `resize-handle` | `resizeHandle` | `horizontal \| vertical` | assigned     | Divider orientation from parent |
+
+### Slots
+
+| Slot    | Description                         |
+| ------- | ----------------------------------- |
+| default | `lm-panel-zone` or `lm-panel-group` |
+
+### Parts
+
+| Part            | Description          |
+| --------------- | -------------------- |
+| `base`          | The layout container |
+| `resize-handle` | The divider handle   |
+
+### Events
+
+| Event             | Detail                   | Description        |
+| ----------------- | ------------------------ | ------------------ |
+| `lm-panel-resize` | `{ orientation, sizes }` | Sizes were resized |
+
+### CSS custom properties
+
+| Property                 | Description   |
+| ------------------------ | ------------- |
+| `--lm-panel-zone-border` | Divider color |
+
+## Behavior
+
+- Children are direct `lm-panel-zone` or nested `lm-panel-group` elements.
+- Missing sizes are distributed equally or from the remaining percentage.
+- Every child except the last receives a divider handle.
+- Pointer resizing is delegated to `ResizableController` in core.
+- Keyboard resizing: Left/Right on horizontal dividers, Up/Down on vertical
+  dividers; Shift increases the step from 2% to 10%.
+- Resizing clamps both adjacent children to 10%.
+- Nested groups resize independently.
+- `lm-panel-resize` is emitted after pointer and keyboard resizing.
+
+## Accessibility
+
+- Divider handles are focusable separators with orientation and value.
+- The handle label is localized.
+- Keyboard resizing is available without pointer drag.
+- Focus remains on the handle after resizing.
+
+## Related
+
+- [Panel](./panel.md)
+- [Panel zone](./panel-zone.md)
+- [Window](./window.md)

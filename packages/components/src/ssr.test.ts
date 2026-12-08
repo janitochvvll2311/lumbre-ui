@@ -42,6 +42,7 @@ import './tabs/tabs.js';
 import './tabs/tab.js';
 import './panel/panel.js';
 import './panel-zone/panel-zone.js';
+import './panel-group/panel-group.js';
 import './textarea/textarea.js';
 import './toast/toast.js';
 import './tooltip/tooltip.js';
@@ -109,6 +110,14 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
     'lm-panel-zone',
     html`<lm-panel-zone name="zone" label="Panels"
       ><lm-panel name="one" heading="One">Body</lm-panel></lm-panel-zone
+    >`,
+  ],
+  [
+    'lm-panel-group',
+    html`<lm-panel-group
+      ><lm-panel-zone name="zone" label="Panels"
+        ><lm-panel name="one" heading="One">Body</lm-panel></lm-panel-zone
+      ></lm-panel-group
     >`,
   ],
   ['lm-pagination', html`<lm-pagination total="12" page="6"></lm-pagination>`],

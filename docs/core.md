@@ -466,6 +466,32 @@ const reorder = new ReorderController(list, {
 - `destroy()` removes the pointer listener. Item selection and keyboard policy
   stay in the consumer.
 
+## ResizableController
+
+`ResizableController` tracks a pointer resize between two adjacent children. It
+owns the pointer lifecycle and percentage math; the host decides which children
+are adjacent, how sizes are clamped and how they are stored.
+
+```ts
+import { ResizableController } from '@lumbre-ui/core';
+
+const resizable = new ResizableController(group, {
+  orientation: () => group.orientation,
+  origin: () => group,
+  onResize: (index, delta) => resizePair(index, delta),
+});
+```
+
+- `start(index, event)` begins a primary-pointer resize for the divider after
+  `index`.
+- `orientation` returns `horizontal` or `vertical`; deltas are percentages of
+  the measured container.
+- RTL is handled for horizontal deltas using the origin's computed direction.
+- `onStart`, `onResize` and `onEnd` receive the child index and pointer event.
+- `hostDisconnected()` and `destroy()` remove document listeners.
+- Keyboard resizing, minimum sizes and layout policy stay in the consumer.
+- `lm-panel-group` uses it for its dividers.
+
 ## Utilities
 
 | Utility                  | Description                            |

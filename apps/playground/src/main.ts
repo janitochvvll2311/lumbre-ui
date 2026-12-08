@@ -24,6 +24,7 @@ import '@lumbre-ui/components/option';
 import '@lumbre-ui/components/page-grid';
 import '@lumbre-ui/components/pagination';
 import '@lumbre-ui/components/panel';
+import '@lumbre-ui/components/panel-group';
 import '@lumbre-ui/components/panel-zone';
 import '@lumbre-ui/components/radio-group';
 import '@lumbre-ui/components/relative-time';
@@ -420,6 +421,28 @@ app.innerHTML = `
           <p>History content.</p>
         </lm-panel>
       </lm-panel-zone>
+    </section>
+
+    <section class="section">
+      <h2>Panel group</h2>
+      <lm-panel-group style="block-size: 16rem">
+        <lm-panel-group orientation="vertical">
+          <lm-panel-zone name="top-left" label="Top left">
+            <lm-panel name="a" heading="Top left"><p>Panel A</p></lm-panel>
+          </lm-panel-zone>
+          <lm-panel-zone name="bottom-left" label="Bottom left">
+            <lm-panel name="b" heading="Bottom left"><p>Panel B</p></lm-panel>
+          </lm-panel-zone>
+        </lm-panel-group>
+        <lm-panel-group orientation="vertical">
+          <lm-panel-zone name="top-right" label="Top right">
+            <lm-panel name="c" heading="Top right"><p>Panel C</p></lm-panel>
+          </lm-panel-zone>
+          <lm-panel-zone name="bottom-right" label="Bottom right">
+            <lm-panel name="d" heading="Bottom right"><p>Panel D</p></lm-panel>
+          </lm-panel-zone>
+        </lm-panel-group>
+      </lm-panel-group>
     </section>
 
     <section class="section">

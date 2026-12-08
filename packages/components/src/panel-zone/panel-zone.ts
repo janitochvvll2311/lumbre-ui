@@ -1,5 +1,5 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { createId, defineElement, LumbreElement } from '@lumbre-ui/core';
+import { createId, defineElement, LumbreElement, type ResizeOrientation } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { panelZoneStyles } from './panel-zone.styles.js';
 import type { LmPanel } from '../panel/panel.js';
@@ -24,6 +24,7 @@ export type PanelZoneLayout = 'tabs' | 'stack';
  * @part tab - The tab trigger.
  * @part tab-close - The tab close control.
  * @part panels - The panel container.
+ * @part resize-handle - The divider handle assigned by the group.
  *
  * @cssprop --lm-panel-zone-bg - Zone background.
  * @cssprop --lm-panel-zone-border - Tab strip border.
@@ -42,6 +43,8 @@ export class LmPanelZone extends LumbreElement {
     layout: { type: String, reflect: true },
     selected: { type: String, reflect: true },
     label: { type: String },
+    size: { type: Number },
+    resizeHandle: { attribute: 'resize-handle', type: String, reflect: true },
   };
 
   /** Identifier used by the parent group. */
@@ -52,6 +55,10 @@ export class LmPanelZone extends LumbreElement {
   declare selected: string;
   /** Accessible name for the tab list. */
   declare label: string;
+  /** Percentage size assigned by the parent group. */
+  declare size: number;
+  /** Divider orientation assigned by the parent group. */
+  declare resizeHandle: ResizeOrientation | '';
 
   constructor() {
     super();
@@ -59,6 +66,8 @@ export class LmPanelZone extends LumbreElement {
     this.layout = 'tabs';
     this.selected = '';
     this.label = '';
+    this.size = Number.NaN;
+    this.resizeHandle = '';
     enableLocaleUpdates(this);
   }
 
@@ -115,6 +124,17 @@ export class LmPanelZone extends LumbreElement {
       <div part="panels" class="panels">
         <slot @slotchange=${this.handleSlotChange}></slot>
       </div>
+      <div
+        part="resize-handle"
+        class="resize-handle"
+        role="separator"
+        tabindex=${this.resizeHandle ? 0 : -1}
+        aria-orientation=${this.resizeHandle === 'vertical' ? 'vertical' : 'horizontal'}
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow=${Math.round(Number.isFinite(this.size) ? this.size : 0)}
+        aria-label=${msg('Resize panels', { id: 'panelGroup.resize' })}
+      ></div>
     </div>`;
   }
 

@@ -23,6 +23,7 @@ export { Option } from './option.js';
 export { PageGrid } from './page-grid.js';
 export { Pagination } from './pagination.js';
 export { Panel } from './panel.js';
+export { PanelGroup } from './panel-group.js';
 export { PanelZone } from './panel-zone.js';
 export { Radio } from './radio.js';
 export { RadioGroup } from './radio-group.js';

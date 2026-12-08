@@ -48,12 +48,14 @@ Stack:
 
 ### Attributes and properties
 
-| Attribute  | Property   | Type            | Default | Description                  |
-| ---------- | ---------- | --------------- | ------- | ---------------------------- |
-| `name`     | `name`     | `string`        | `""`    | Identifier used by the group |
-| `layout`   | `layout`   | `tabs \| stack` | `tabs`  | Panel arrangement            |
-| `selected` | `selected` | `string`        | `""`    | Selected panel in tab layout |
-| `label`    | `label`    | `string`        | `""`    | Accessible tab-list name     |
+| Attribute       | Property       | Type                     | Default  | Description                        |
+| --------------- | -------------- | ------------------------ | -------- | ---------------------------------- |
+| `name`          | `name`         | `string`                 | `""`     | Identifier used by the group       |
+| `layout`        | `layout`       | `tabs \| stack`          | `tabs`   | Panel arrangement                  |
+| `selected`      | `selected`     | `string`                 | `""`     | Selected panel in tab layout       |
+| `label`         | `label`        | `string`                 | `""`     | Accessible tab-list name           |
+| `size`          | `size`         | `number`                 | equal    | Percentage size in the group       |
+| `resize-handle` | `resizeHandle` | `horizontal \| vertical` | assigned | Divider orientation from the group |
 
 ### Methods
 
@@ -69,13 +71,14 @@ Stack:
 
 ### Parts
 
-| Part        | Description           |
-| ----------- | --------------------- |
-| `base`      | The zone container    |
-| `tablist`   | The tab strip         |
-| `tab`       | The tab trigger       |
-| `tab-close` | The tab close control |
-| `panels`    | The panel container   |
+| Part            | Description                          |
+| --------------- | ------------------------------------ |
+| `base`          | The zone container                   |
+| `tablist`       | The tab strip                        |
+| `tab`           | The tab trigger                      |
+| `tab-close`     | The tab close control                |
+| `panels`        | The panel container                  |
+| `resize-handle` | Divider handle assigned by the group |
 
 ### Events
 
