@@ -5259,5 +5259,323 @@ export const components: ComponentDoc[] = [
         "description": "Tooltip text color."
       }
     ]
+  },
+  {
+    "tagName": "lm-window",
+    "name": "LmWindow",
+    "summary": "Floating, draggable and resizable window.",
+    "description": "A non-modal floating window with an optional header, close action, drag and\neight-direction resize.\n\nThe window is positioned in the layout viewport and clamped inside it. Use\n`no-header` for headerless windows; they keep a thin drag region at the top.",
+    "attributes": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when the title is not enough."
+      },
+      {
+        "name": "closable",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the close button."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "default": "''",
+        "description": "Header title."
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "default": "",
+        "description": "Height in pixels."
+      },
+      {
+        "name": "min-height",
+        "type": "number",
+        "default": "160",
+        "description": "Minimum height in pixels."
+      },
+      {
+        "name": "min-width",
+        "type": "number",
+        "default": "240",
+        "description": "Minimum width in pixels."
+      },
+      {
+        "name": "movable",
+        "type": "boolean",
+        "default": "true",
+        "description": "Enables pointer and Alt+Arrow movement."
+      },
+      {
+        "name": "no-header",
+        "type": "boolean",
+        "default": "false",
+        "description": "Hides the header and leaves a thin drag region."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the window is visible."
+      },
+      {
+        "name": "resizable",
+        "type": "boolean",
+        "default": "true",
+        "description": "Enables the resize handles."
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "default": "",
+        "description": "Width in pixels."
+      },
+      {
+        "name": "x",
+        "type": "number",
+        "default": "",
+        "description": "Horizontal position in pixels. Unset centers the window."
+      },
+      {
+        "name": "y",
+        "type": "number",
+        "default": "",
+        "description": "Vertical position in pixels. Unset centers the window."
+      }
+    ],
+    "properties": [
+      {
+        "name": "closable",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the close button."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "default": "''",
+        "description": "Header title."
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "default": "",
+        "description": "Height in pixels."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when the title is not enough."
+      },
+      {
+        "name": "minHeight",
+        "type": "number",
+        "default": "160",
+        "description": "Minimum height in pixels."
+      },
+      {
+        "name": "minWidth",
+        "type": "number",
+        "default": "240",
+        "description": "Minimum width in pixels."
+      },
+      {
+        "name": "movable",
+        "type": "boolean",
+        "default": "true",
+        "description": "Enables pointer and Alt+Arrow movement."
+      },
+      {
+        "name": "noHeader",
+        "type": "boolean",
+        "default": "false",
+        "description": "Hides the header and leaves a thin drag region."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the window is visible."
+      },
+      {
+        "name": "resizable",
+        "type": "boolean",
+        "default": "true",
+        "description": "Enables the resize handles."
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "default": "",
+        "description": "Width in pixels."
+      },
+      {
+        "name": "x",
+        "type": "number",
+        "default": "",
+        "description": "Horizontal position in pixels. Unset centers the window."
+      },
+      {
+        "name": "y",
+        "type": "number",
+        "default": "",
+        "description": "Vertical position in pixels. Unset centers the window."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the close button is used."
+      },
+      {
+        "name": "lm-move",
+        "type": "",
+        "default": "",
+        "description": "Emitted after dragging. `detail` has `x` and `y`."
+      },
+      {
+        "name": "lm-resize",
+        "type": "",
+        "default": "",
+        "description": "Emitted after resizing. `detail` has `x`, `y`, `width` and `height`."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Window body."
+      },
+      {
+        "name": "actions",
+        "type": "",
+        "default": "",
+        "description": "Extra header actions before the close button."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "Replaces the default title in the header."
+      }
+    ],
+    "parts": [
+      {
+        "name": "actions",
+        "type": "",
+        "default": "",
+        "description": "Header actions wrapper."
+      },
+      {
+        "name": "body",
+        "type": "",
+        "default": "",
+        "description": "The body content wrapper."
+      },
+      {
+        "name": "close",
+        "type": "",
+        "default": "",
+        "description": "The close button."
+      },
+      {
+        "name": "drag-region",
+        "type": "",
+        "default": "",
+        "description": "The top drag region used without a header."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "The draggable header."
+      },
+      {
+        "name": "resize-n",
+        "type": "",
+        "default": "",
+        "description": "North resize handle (and other directions)."
+      },
+      {
+        "name": "title",
+        "type": "",
+        "default": "",
+        "description": "The default title."
+      },
+      {
+        "name": "window",
+        "type": "",
+        "default": "",
+        "description": "The window surface."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-window-bg",
+        "type": "",
+        "default": "",
+        "description": "Surface background."
+      },
+      {
+        "name": "--lm-window-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-window-fg",
+        "type": "",
+        "default": "",
+        "description": "Text color."
+      },
+      {
+        "name": "--lm-window-header-bg",
+        "type": "",
+        "default": "",
+        "description": "Header background."
+      },
+      {
+        "name": "--lm-window-header-height",
+        "type": "",
+        "default": "",
+        "description": "Header height."
+      },
+      {
+        "name": "--lm-window-min-block",
+        "type": "",
+        "default": "",
+        "description": "CSS minimum height."
+      },
+      {
+        "name": "--lm-window-min-inline",
+        "type": "",
+        "default": "",
+        "description": "CSS minimum width."
+      },
+      {
+        "name": "--lm-window-radius",
+        "type": "",
+        "default": "",
+        "description": "Corner radius."
+      },
+      {
+        "name": "--lm-window-shadow",
+        "type": "",
+        "default": "",
+        "description": "Shadow."
+      },
+      {
+        "name": "--lm-window-z",
+        "type": "",
+        "default": "",
+        "description": "Stacking order."
+      }
+    ]
   }
 ];

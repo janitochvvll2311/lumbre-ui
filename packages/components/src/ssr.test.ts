@@ -40,6 +40,7 @@ import './tabs/tab-panel.js';
 import './textarea/textarea.js';
 import './toast/toast.js';
 import './tooltip/tooltip.js';
+import './window/window.js';
 
 const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-button', html`<lm-button>Save</lm-button>`],
@@ -122,6 +123,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-textarea', html`<lm-textarea label="Note" name="note"></lm-textarea>`],
   ['lm-toast', html`<lm-toast label="Notifications"></lm-toast>`],
   ['lm-tooltip', html`<lm-tooltip content="Helpful text"><button>Trigger</button></lm-tooltip>`],
+  ['lm-window', html`<lm-window open heading="Inspector"><p>Body</p></lm-window>`],
 ];
 
 describe('SSR smoke test', () => {

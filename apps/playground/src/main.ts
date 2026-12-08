@@ -1,5 +1,5 @@
 import { ReorderController, resolveViewport, type ViewportMode } from '@lumbre-ui/core';
-import type { LmMenu, LmTab, LmTabPanel, LmTabs, LmToast } from '@lumbre-ui/components';
+import type { LmMenu, LmTab, LmTabPanel, LmTabs, LmToast, LmWindow } from '@lumbre-ui/components';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/accordion';
@@ -31,6 +31,7 @@ import '@lumbre-ui/components/tabs';
 import '@lumbre-ui/components/textarea';
 import '@lumbre-ui/components/toast';
 import '@lumbre-ui/components/tooltip';
+import '@lumbre-ui/components/window';
 import './router-demo.js';
 import './styles.css';
 
@@ -631,6 +632,18 @@ app.innerHTML = `
     </section>
 
     <section class="section">
+      <h2>Floating window</h2>
+      <div class="row">
+        <lm-button id="open-window">Open window</lm-button>
+      </div>
+      <lm-window id="demo-window" heading="Inspector" width="360" height="240">
+        <lm-button slot="actions" size="sm" variant="ghost">Pin</lm-button>
+        <p>Drag the header to move the window.</p>
+        <p>Resize it from any edge or corner.</p>
+      </lm-window>
+    </section>
+
+    <section class="section">
       <h2>Dialog</h2>
       <div class="row">
         <lm-button id="open-dialog">Open dialog</lm-button>
@@ -928,6 +941,11 @@ function wireOpen(buttonId: string, targetId: string): void {
   const target = document.querySelector<HTMLElement & { show(): void }>(targetId);
   button?.addEventListener('click', () => target?.show());
 }
+
+const demoWindow = document.querySelector<LmWindow>('#demo-window');
+document.querySelector('#open-window')?.addEventListener('click', () => {
+  if (demoWindow) demoWindow.open = true;
+});
 
 function wireClose(buttonId: string, targetId: string): void {
   const button = document.querySelector(buttonId);

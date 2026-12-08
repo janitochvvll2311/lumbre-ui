@@ -202,5 +202,11 @@
     "path": "packages/components/dist/tooltip/index.js",
     "limit": "3 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-window",
+    "path": "packages/components/dist/window/index.js",
+    "limit": "4 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   }
 ]

@@ -40,6 +40,7 @@
     "./dist/tabs/index.js",
     "./dist/textarea/index.js",
     "./dist/toast/index.js",
+    "./dist/window/index.js",
     "./dist/*-*.js"
   ],
   "exports": {
@@ -167,7 +168,11 @@
       "types": "./dist/tooltip/index.d.ts",
       "import": "./dist/tooltip/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./window": {
+      "types": "./dist/window/index.d.ts",
+      "import": "./dist/window/index.js"
+    }
   },
   "scripts": {
     "build": "vite build",
