@@ -602,7 +602,7 @@ Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y
 ### Fase 5 — Ecosistema y v1.0
 
 - Router propio `@lumbre-ui/router` con `URLPattern` nativo y polyfill condicional (ADR 0005): hecho, con SSR, rutas anidadas y resolución síncrona inicial.
-- Wrappers React/Vue generados.
+- Wrappers React `@lumbre-ui/react` generados desde el CEM: hecho. Wrappers Vue pendientes.
 - SSR completo e hidratación.
 - Catálogos de locale completos y traducciones adicionales.
 - Documentación pública.

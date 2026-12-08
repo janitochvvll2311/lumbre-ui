@@ -25,17 +25,37 @@ function resolve(path: string): string {
 
 export default defineConfig({
   optimizeDeps: {
-    include: ['axe-core', 'lit/directives/unsafe-svg.js'],
+    include: [
+      'axe-core',
+      'lit/directives/unsafe-svg.js',
+      'react',
+      'react-dom/client',
+      '@lit/react',
+    ],
   },
   resolve: {
-    alias: {
-      '@lumbre-ui/core/i18n': resolve('./packages/core/src/i18n.ts'),
-      '@lumbre-ui/core/modal': resolve('./packages/core/src/modal.ts'),
-      '@lumbre-ui/core': resolve('./packages/core/src/index.ts'),
-      '@test-utils': resolve('./test-utils'),
-      '@lumbre-ui/tokens/tokens.css': resolve('./packages/tokens/dist/tokens.css'),
-      '@lumbre-ui/tokens/base.css': resolve('./packages/tokens/dist/base.css'),
-    },
+    alias: [
+      { find: '@lumbre-ui/core/i18n', replacement: resolve('./packages/core/src/i18n.ts') },
+      { find: '@lumbre-ui/core/modal', replacement: resolve('./packages/core/src/modal.ts') },
+      { find: '@lumbre-ui/core', replacement: resolve('./packages/core/src/index.ts') },
+      {
+        find: /^@lumbre-ui\/components\/(.+)$/,
+        replacement: resolve('./packages/components/src/$1/index.ts'),
+      },
+      {
+        find: '@lumbre-ui/components',
+        replacement: resolve('./packages/components/src/index.ts'),
+      },
+      { find: '@test-utils', replacement: resolve('./test-utils') },
+      {
+        find: '@lumbre-ui/tokens/tokens.css',
+        replacement: resolve('./packages/tokens/dist/tokens.css'),
+      },
+      {
+        find: '@lumbre-ui/tokens/base.css',
+        replacement: resolve('./packages/tokens/dist/base.css'),
+      },
+    ],
   },
   test: {
     include: ['packages/**/*.browser.test.ts'],

@@ -3,16 +3,34 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   resolve: {
-    alias: {
-      '@lumbre-ui/core/i18n': fileURLToPath(
-        new URL('./packages/core/src/i18n.ts', import.meta.url),
-      ),
-      '@lumbre-ui/core/modal': fileURLToPath(
-        new URL('./packages/core/src/modal.ts', import.meta.url),
-      ),
-      '@lumbre-ui/core': fileURLToPath(new URL('./packages/core/src/index.ts', import.meta.url)),
-      '@test-utils': fileURLToPath(new URL('./test-utils', import.meta.url)),
-    },
+    alias: [
+      {
+        find: '@lumbre-ui/core/i18n',
+        replacement: fileURLToPath(new URL('./packages/core/src/i18n.ts', import.meta.url)),
+      },
+      {
+        find: '@lumbre-ui/core/modal',
+        replacement: fileURLToPath(new URL('./packages/core/src/modal.ts', import.meta.url)),
+      },
+      {
+        find: '@lumbre-ui/core',
+        replacement: fileURLToPath(new URL('./packages/core/src/index.ts', import.meta.url)),
+      },
+      {
+        find: /^@lumbre-ui\/components\/(.+)$/,
+        replacement: fileURLToPath(
+          new URL('./packages/components/src/$1/index.ts', import.meta.url),
+        ),
+      },
+      {
+        find: '@lumbre-ui/components',
+        replacement: fileURLToPath(new URL('./packages/components/src/index.ts', import.meta.url)),
+      },
+      {
+        find: '@test-utils',
+        replacement: fileURLToPath(new URL('./test-utils', import.meta.url)),
+      },
+    ],
   },
   test: {
     environment: 'happy-dom',
