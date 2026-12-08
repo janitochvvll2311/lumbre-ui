@@ -29,6 +29,7 @@
 'panel.expand': `Expandir`,
 'panelGroup.resize': `Redimensionar paneles`,
 'panelZone.label': `Paneles`,
+'popover.label': `Diálogo`,
 'progress.label': `Cargando`,
 'radioGroup.invalid': `Valor no válido`,
 'radioGroup.valueMissing': `Selecciona una opción.`,

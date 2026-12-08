@@ -51,6 +51,7 @@ import './tabs/tab.js';
 import './panel/panel.js';
 import './panel-zone/panel-zone.js';
 import './panel-group/panel-group.js';
+import './popover/popover.js';
 import './progress/progress.js';
 import './textarea/textarea.js';
 import './toast/toast.js';
@@ -142,6 +143,13 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
     >`,
   ],
   ['lm-progress', html`<lm-progress label="Upload" value="40"></lm-progress>`],
+  [
+    'lm-popover',
+    html`<lm-popover
+      ><button slot="trigger">Filters</button>
+      <div>Content</div></lm-popover
+    >`,
+  ],
   ['lm-pagination', html`<lm-pagination total="12" page="6"></lm-pagination>`],
   ['lm-radio', html`<lm-radio value="a">A</lm-radio>`],
   [

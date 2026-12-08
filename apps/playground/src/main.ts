@@ -41,6 +41,7 @@ import '@lumbre-ui/components/pagination';
 import '@lumbre-ui/components/panel';
 import '@lumbre-ui/components/panel-group';
 import '@lumbre-ui/components/panel-zone';
+import '@lumbre-ui/components/popover';
 import '@lumbre-ui/components/progress';
 import '@lumbre-ui/components/radio-group';
 import '@lumbre-ui/components/relative-time';
@@ -215,6 +216,17 @@ app.innerHTML = `
       <lm-progress label="Upload" value="40" show-value></lm-progress>
       <lm-progress label="Saving" indeterminate></lm-progress>
       <lm-progress label="Storage" type="circular" value="72"></lm-progress>
+    </section>
+
+    <section class="section">
+      <h2>Popover</h2>
+      <lm-popover>
+        <lm-button slot="trigger" variant="outline">Filters</lm-button>
+        <div class="stack">
+          <lm-input label="Search" name="popover-search"></lm-input>
+          <lm-button size="sm">Apply</lm-button>
+        </div>
+      </lm-popover>
     </section>
 
     <section class="section">

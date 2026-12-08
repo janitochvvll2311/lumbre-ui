@@ -27,6 +27,7 @@ export * from './pagination/index.js';
 export * from './panel/index.js';
 export * from './panel-zone/index.js';
 export * from './panel-group/index.js';
+export * from './popover/index.js';
 export * from './progress/index.js';
 export * from './radio/index.js';
 export * from './radio-group/index.js';
