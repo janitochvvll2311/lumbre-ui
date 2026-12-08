@@ -1,5 +1,6 @@
 export { Accordion } from './accordion.js';
 export { AccordionItem } from './accordion-item.js';
+export { Alert } from './alert.js';
 export { Badge } from './badge.js';
 export { Breadcrumb } from './breadcrumb.js';
 export { BreadcrumbItem } from './breadcrumb-item.js';
@@ -30,6 +31,7 @@ export { Pagination } from './pagination.js';
 export { Panel } from './panel.js';
 export { PanelGroup } from './panel-group.js';
 export { PanelZone } from './panel-zone.js';
+export { Progress } from './progress.js';
 export { Radio } from './radio.js';
 export { RadioGroup } from './radio-group.js';
 export { RelativeTime } from './relative-time.js';

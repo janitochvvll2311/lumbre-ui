@@ -9,7 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
-      'breadcrumb.label': `Migas de pan`,
+      'alert.dismiss': `Descartar`,
+'breadcrumb.label': `Migas de pan`,
 'checkbox.invalid': `Valor no válido`,
 'checkbox.valueMissing': `Marca esta casilla.`,
 'dialog.close': `Cerrar`,
@@ -28,6 +29,7 @@
 'panel.expand': `Expandir`,
 'panelGroup.resize': `Redimensionar paneles`,
 'panelZone.label': `Paneles`,
+'progress.label': `Cargando`,
 'radioGroup.invalid': `Valor no válido`,
 'radioGroup.valueMissing': `Selecciona una opción.`,
 'select.empty': `Sin opciones`,

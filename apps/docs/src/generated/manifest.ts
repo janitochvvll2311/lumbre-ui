@@ -231,6 +231,143 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-alert",
+    "name": "LmAlert",
+    "summary": "Inline alert or banner.",
+    "description": "An inline message with semantic tones, optional actions and dismissal.",
+    "attributes": [
+      {
+        "name": "dismissible",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the dismiss button."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "default": "''",
+        "description": "Optional heading."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether the alert is visible."
+      },
+      {
+        "name": "tone",
+        "type": "AlertTone",
+        "default": "'neutral'",
+        "description": "Semantic tone."
+      }
+    ],
+    "properties": [
+      {
+        "name": "dismissible",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the dismiss button."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "default": "''",
+        "description": "Optional heading."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether the alert is visible."
+      },
+      {
+        "name": "tone",
+        "type": "AlertTone",
+        "default": "'neutral'",
+        "description": "Semantic tone."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted after the alert is dismissed."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Alert body."
+      },
+      {
+        "name": "actions",
+        "type": "",
+        "default": "",
+        "description": "Action buttons."
+      },
+      {
+        "name": "heading",
+        "type": "",
+        "default": "",
+        "description": "Replaces the heading."
+      },
+      {
+        "name": "icon",
+        "type": "",
+        "default": "",
+        "description": "Leading icon."
+      }
+    ],
+    "parts": [
+      {
+        "name": "actions",
+        "type": "",
+        "default": "",
+        "description": "Actions wrapper."
+      },
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The alert surface."
+      },
+      {
+        "name": "body",
+        "type": "",
+        "default": "",
+        "description": "Body slot wrapper."
+      },
+      {
+        "name": "close",
+        "type": "",
+        "default": "",
+        "description": "Dismiss button."
+      },
+      {
+        "name": "content",
+        "type": "",
+        "default": "",
+        "description": "Content wrapper."
+      },
+      {
+        "name": "heading",
+        "type": "",
+        "default": "",
+        "description": "Heading."
+      },
+      {
+        "name": "icon",
+        "type": "",
+        "default": "",
+        "description": "Icon wrapper."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
     "tagName": "lm-badge",
     "name": "LmBadge",
     "summary": "Compact status or category label with tones and variants.",
@@ -4385,6 +4522,135 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Tab strip minimum height."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-progress",
+    "name": "LmProgress",
+    "summary": "Determinate and indeterminate progress.",
+    "description": "A linear or circular progress indicator.",
+    "attributes": [
+      {
+        "name": "indeterminate",
+        "type": "boolean",
+        "default": "false",
+        "description": "Hides the specific value and animates continuously."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "100",
+        "description": "Maximum value."
+      },
+      {
+        "name": "show-value",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the percentage next to a linear bar."
+      },
+      {
+        "name": "tone",
+        "type": "ProgressTone",
+        "default": "'primary'",
+        "description": "Semantic tone."
+      },
+      {
+        "name": "type",
+        "type": "ProgressType",
+        "default": "'linear'",
+        "description": "Linear or circular."
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "default": "0",
+        "description": "Current value."
+      }
+    ],
+    "properties": [
+      {
+        "name": "indeterminate",
+        "type": "boolean",
+        "default": "false",
+        "description": "Hides the specific value and animates continuously."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "100",
+        "description": "Maximum value."
+      },
+      {
+        "name": "percent",
+        "type": "number",
+        "default": "",
+        "description": "Clamped percentage from 0 to 100."
+      },
+      {
+        "name": "showValue",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the percentage next to a linear bar."
+      },
+      {
+        "name": "tone",
+        "type": "ProgressTone",
+        "default": "'primary'",
+        "description": "Semantic tone."
+      },
+      {
+        "name": "type",
+        "type": "ProgressType",
+        "default": "'linear'",
+        "description": "Linear or circular."
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "default": "0",
+        "description": "Current value."
+      }
+    ],
+    "events": [],
+    "slots": [],
+    "parts": [],
+    "cssProperties": [
+      {
+        "name": "--lm-progress-accent",
+        "type": "",
+        "default": "",
+        "description": "Indicator color."
+      },
+      {
+        "name": "--lm-progress-height",
+        "type": "",
+        "default": "",
+        "description": "Linear bar height."
+      },
+      {
+        "name": "--lm-progress-size",
+        "type": "",
+        "default": "",
+        "description": "Circular indicator size."
+      },
+      {
+        "name": "--lm-progress-track",
+        "type": "",
+        "default": "",
+        "description": "Track color."
       }
     ]
   },

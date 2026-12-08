@@ -24,6 +24,7 @@ Normative contracts live here. They are written in English because they are part
 ## Components
 
 - [Accordion](./components/accordion.md)
+- [Alert](./components/alert.md)
 - [Badge](./components/badge.md)
 - [Breadcrumb](./components/breadcrumb.md)
 - [Button](./components/button.md)
@@ -51,6 +52,7 @@ Normative contracts live here. They are written in English because they are part
 - [Panel](./components/panel.md)
 - [Panel zone](./components/panel-zone.md)
 - [Panel group](./components/panel-group.md)
+- [Progress](./components/progress.md)
 - [Radio](./components/radio.md)
 - [Radio group](./components/radio-group.md)
 - [Relative time](./components/relative-time.md)

@@ -170,6 +170,14 @@
   <source>Tree</source>
   <target state="translated">Árbol</target>
 </trans-unit>
+<trans-unit id="alert.dismiss">
+  <source>Dismiss</source>
+  <target state="translated">Descartar</target>
+</trans-unit>
+<trans-unit id="progress.label">
+  <source>Loading</source>
+  <target state="translated">Cargando</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

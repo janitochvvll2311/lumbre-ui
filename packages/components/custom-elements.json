@@ -20,6 +20,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/alert/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/badge/index.js"
           }
         },
@@ -236,6 +244,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/progress/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/radio/index.js"
           }
         },
@@ -365,6 +381,208 @@
           "declaration": {
             "name": "*",
             "module": "packages/components/src/window/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/alert/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmAlert",
+          "declaration": {
+            "name": "LmAlert",
+            "module": "./alert.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "AlertTone",
+          "declaration": {
+            "name": "AlertTone",
+            "module": "./alert.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/alert/alert.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An inline message with semantic tones, optional actions and dismissal.",
+          "name": "LmAlert",
+          "cssParts": [
+            {
+              "description": "The alert surface.",
+              "name": "base"
+            },
+            {
+              "description": "Icon wrapper.",
+              "name": "icon"
+            },
+            {
+              "description": "Content wrapper.",
+              "name": "content"
+            },
+            {
+              "description": "Heading.",
+              "name": "heading"
+            },
+            {
+              "description": "Body slot wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "Actions wrapper.",
+              "name": "actions"
+            },
+            {
+              "description": "Dismiss button.",
+              "name": "close"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Alert body.",
+              "name": ""
+            },
+            {
+              "description": "Leading icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Replaces the heading.",
+              "name": "heading"
+            },
+            {
+              "description": "Action buttons.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "AlertTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'neutral'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional heading.",
+              "default": "''",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "dismissible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the dismiss button.",
+              "default": "false",
+              "attribute": "dismissible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the alert is visible.",
+              "default": "true",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Hides the alert and emits `lm-close`."
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted after the alert is dismissed.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "AlertTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'neutral'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional heading.",
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the dismiss button.",
+              "default": "false",
+              "fieldName": "dismissible"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the alert is visible.",
+              "default": "true",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-alert",
+          "customElement": true,
+          "summary": "Inline alert or banner."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmAlert",
+          "declaration": {
+            "name": "LmAlert",
+            "module": "packages/components/src/alert/alert.ts"
           }
         }
       ]
@@ -9478,185 +9696,269 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/badge/badge.ts",
+      "path": "packages/components/src/progress/progress.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A compact label for status, counts or categories.\n\nThe default slot holds the badge content. Badges are not interactive; use a\nbutton or link when the label needs an action.",
-          "name": "LmBadge",
+          "description": "A linear or circular progress indicator.",
+          "name": "LmProgress",
           "cssProperties": [
             {
-              "description": "Background color.",
-              "name": "--lm-badge-bg"
+              "description": "Linear bar height.",
+              "name": "--lm-progress-height"
             },
             {
-              "description": "Text color.",
-              "name": "--lm-badge-color"
+              "description": "Circular indicator size.",
+              "name": "--lm-progress-size"
             },
             {
-              "description": "Border color.",
-              "name": "--lm-badge-border"
+              "description": "Track color.",
+              "name": "--lm-progress-track"
             },
             {
-              "description": "Corner radius.",
-              "name": "--lm-badge-radius"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The badge container.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The badge content.",
-              "name": ""
+              "description": "Indicator color.",
+              "name": "--lm-progress-accent"
             }
           ],
           "members": [
             {
               "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "ProgressType"
+              },
+              "description": "Linear or circular.",
+              "default": "'linear'",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "tone",
               "privacy": "public",
               "type": {
-                "text": "BadgeTone"
+                "text": "ProgressTone"
               },
-              "description": "Semantic color.",
-              "default": "'neutral'",
+              "description": "Semantic tone.",
+              "default": "'primary'",
               "attribute": "tone",
               "reflects": true
             },
             {
               "kind": "field",
-              "name": "variant",
+              "name": "value",
               "privacy": "public",
               "type": {
-                "text": "BadgeVariant"
+                "text": "number"
               },
-              "description": "Visual treatment.",
-              "default": "'soft'",
-              "attribute": "variant",
-              "reflects": true
+              "description": "Current value.",
+              "default": "0",
+              "attribute": "value"
             },
             {
               "kind": "field",
-              "name": "size",
+              "name": "max",
               "privacy": "public",
               "type": {
-                "text": "BadgeSize"
+                "text": "number"
               },
-              "description": "Badge size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
+              "description": "Maximum value.",
+              "default": "100",
+              "attribute": "max"
             },
             {
               "kind": "field",
-              "name": "pill",
+              "name": "indeterminate",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
-              "description": "Uses a fully rounded shape.",
+              "description": "Hides the specific value and animates continuously.",
               "default": "false",
-              "attribute": "pill",
+              "attribute": "indeterminate",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "showValue",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the percentage next to a linear bar.",
+              "default": "false",
+              "attribute": "show-value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "percent",
+              "type": {
+                "text": "number"
+              },
+              "description": "Clamped percentage from 0 to 100.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "renderLinear",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderCircular",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
             }
           ],
           "attributes": [
             {
+              "name": "type",
+              "type": {
+                "text": "ProgressType"
+              },
+              "description": "Linear or circular.",
+              "default": "'linear'",
+              "fieldName": "type"
+            },
+            {
               "name": "tone",
               "type": {
-                "text": "BadgeTone"
+                "text": "ProgressTone"
               },
-              "description": "Semantic color.",
-              "default": "'neutral'",
+              "description": "Semantic tone.",
+              "default": "'primary'",
               "fieldName": "tone"
             },
             {
-              "name": "variant",
+              "name": "value",
               "type": {
-                "text": "BadgeVariant"
+                "text": "number"
               },
-              "description": "Visual treatment.",
-              "default": "'soft'",
-              "fieldName": "variant"
+              "description": "Current value.",
+              "default": "0",
+              "fieldName": "value"
             },
             {
-              "name": "size",
+              "name": "max",
               "type": {
-                "text": "BadgeSize"
+                "text": "number"
               },
-              "description": "Badge size.",
-              "default": "'md'",
-              "fieldName": "size"
+              "description": "Maximum value.",
+              "default": "100",
+              "fieldName": "max"
             },
             {
-              "name": "pill",
+              "name": "indeterminate",
               "type": {
                 "text": "boolean"
               },
-              "description": "Uses a fully rounded shape.",
+              "description": "Hides the specific value and animates continuously.",
               "default": "false",
-              "fieldName": "pill"
+              "fieldName": "indeterminate"
+            },
+            {
+              "name": "show-value",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the percentage next to a linear bar.",
+              "default": "false",
+              "fieldName": "showValue"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name.",
+              "default": "''",
+              "fieldName": "label"
             }
           ],
           "superclass": {
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-badge",
+          "tagName": "lm-progress",
           "customElement": true,
-          "summary": "Compact status or category label with tones and variants."
+          "summary": "Determinate and indeterminate progress."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmBadge",
+          "name": "LmProgress",
           "declaration": {
-            "name": "LmBadge",
-            "module": "packages/components/src/badge/badge.ts"
+            "name": "LmProgress",
+            "module": "packages/components/src/progress/progress.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/badge/index.ts",
+      "path": "packages/components/src/progress/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmBadge",
+          "name": "LmProgress",
           "declaration": {
-            "name": "LmBadge",
-            "module": "./badge.js"
+            "name": "LmProgress",
+            "module": "./progress.js"
           }
         },
         {
           "kind": "js",
-          "name": "BadgeSize",
+          "name": "ProgressTone",
           "declaration": {
-            "name": "BadgeSize",
-            "module": "./badge.js"
+            "name": "ProgressTone",
+            "module": "./progress.js"
           }
         },
         {
           "kind": "js",
-          "name": "BadgeTone",
+          "name": "ProgressType",
           "declaration": {
-            "name": "BadgeTone",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeVariant",
-          "declaration": {
-            "name": "BadgeVariant",
-            "module": "./badge.js"
+            "name": "ProgressType",
+            "module": "./progress.js"
           }
         }
       ]
@@ -10393,158 +10695,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/empty-state/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmEmptyState",
-          "declaration": {
-            "name": "LmEmptyState",
-            "module": "./empty-state.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/empty-state/empty-state.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A centered empty-state message with optional icon and actions.",
-          "name": "LmEmptyState",
-          "cssParts": [
-            {
-              "description": "The centered container.",
-              "name": "base"
-            },
-            {
-              "description": "Icon wrapper.",
-              "name": "icon"
-            },
-            {
-              "description": "Heading.",
-              "name": "heading"
-            },
-            {
-              "description": "Description.",
-              "name": "description"
-            },
-            {
-              "description": "Action wrapper.",
-              "name": "actions"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Additional content.",
-              "name": ""
-            },
-            {
-              "description": "Leading icon.",
-              "name": "icon"
-            },
-            {
-              "description": "Replaces the heading.",
-              "name": "heading"
-            },
-            {
-              "description": "Replaces the description.",
-              "name": "description"
-            },
-            {
-              "description": "Action buttons.",
-              "name": "actions"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "heading",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Main message.",
-              "default": "''",
-              "attribute": "heading"
-            },
-            {
-              "kind": "field",
-              "name": "description",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Supporting message.",
-              "default": "''",
-              "attribute": "description"
-            },
-            {
-              "kind": "field",
-              "name": "compact",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Reduces vertical padding.",
-              "default": "false",
-              "attribute": "compact",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "heading",
-              "type": {
-                "text": "string"
-              },
-              "description": "Main message.",
-              "default": "''",
-              "fieldName": "heading"
-            },
-            {
-              "name": "description",
-              "type": {
-                "text": "string"
-              },
-              "description": "Supporting message.",
-              "default": "''",
-              "fieldName": "description"
-            },
-            {
-              "name": "compact",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Reduces vertical padding.",
-              "default": "false",
-              "fieldName": "compact"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-empty-state",
-          "customElement": true,
-          "summary": "Empty-state placeholder."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmEmptyState",
-          "declaration": {
-            "name": "LmEmptyState",
-            "module": "packages/components/src/empty-state/empty-state.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/format-number/format-number.ts",
       "declarations": [
         {
@@ -10782,6 +10932,343 @@
           "declaration": {
             "name": "FormatNumberType",
             "module": "./format-number.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/empty-state/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmEmptyState",
+          "declaration": {
+            "name": "LmEmptyState",
+            "module": "./empty-state.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/empty-state/empty-state.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A centered empty-state message with optional icon and actions.",
+          "name": "LmEmptyState",
+          "cssParts": [
+            {
+              "description": "The centered container.",
+              "name": "base"
+            },
+            {
+              "description": "Icon wrapper.",
+              "name": "icon"
+            },
+            {
+              "description": "Heading.",
+              "name": "heading"
+            },
+            {
+              "description": "Description.",
+              "name": "description"
+            },
+            {
+              "description": "Action wrapper.",
+              "name": "actions"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Additional content.",
+              "name": ""
+            },
+            {
+              "description": "Leading icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Replaces the heading.",
+              "name": "heading"
+            },
+            {
+              "description": "Replaces the description.",
+              "name": "description"
+            },
+            {
+              "description": "Action buttons.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Main message.",
+              "default": "''",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Supporting message.",
+              "default": "''",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "compact",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reduces vertical padding.",
+              "default": "false",
+              "attribute": "compact",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Main message.",
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Supporting message.",
+              "default": "''",
+              "fieldName": "description"
+            },
+            {
+              "name": "compact",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reduces vertical padding.",
+              "default": "false",
+              "fieldName": "compact"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-empty-state",
+          "customElement": true,
+          "summary": "Empty-state placeholder."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmEmptyState",
+          "declaration": {
+            "name": "LmEmptyState",
+            "module": "packages/components/src/empty-state/empty-state.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/badge/badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A compact label for status, counts or categories.\n\nThe default slot holds the badge content. Badges are not interactive; use a\nbutton or link when the label needs an action.",
+          "name": "LmBadge",
+          "cssProperties": [
+            {
+              "description": "Background color.",
+              "name": "--lm-badge-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--lm-badge-color"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-badge-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-badge-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The badge container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The badge content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeTone"
+              },
+              "description": "Semantic color.",
+              "default": "'neutral'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'soft'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "description": "Badge size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pill",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses a fully rounded shape.",
+              "default": "false",
+              "attribute": "pill",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "BadgeTone"
+              },
+              "description": "Semantic color.",
+              "default": "'neutral'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'soft'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "description": "Badge size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "pill",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses a fully rounded shape.",
+              "default": "false",
+              "fieldName": "pill"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-badge",
+          "customElement": true,
+          "summary": "Compact status or category label with tones and variants."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBadge",
+          "declaration": {
+            "name": "LmBadge",
+            "module": "packages/components/src/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/badge/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBadge",
+          "declaration": {
+            "name": "LmBadge",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeSize",
+          "declaration": {
+            "name": "BadgeSize",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeTone",
+          "declaration": {
+            "name": "BadgeTone",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeVariant",
+          "declaration": {
+            "name": "BadgeVariant",
+            "module": "./badge.js"
           }
         }
       ]
@@ -14781,6 +15268,100 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/option/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "./option.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/option/option.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A rich option for `lm-select` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout.",
+          "name": "LmOption",
+          "cssProperties": [
+            {
+              "description": "Minimum row height (2.25rem by default).",
+              "name": "--lm-option-min-block"
+            },
+            {
+              "description": "Space between media and content.",
+              "name": "--lm-option-gap"
+            },
+            {
+              "description": "Primary text color.",
+              "name": "--lm-option-label-color"
+            },
+            {
+              "description": "Secondary text color.",
+              "name": "--lm-option-description-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The item row.",
+              "name": "base"
+            },
+            {
+              "description": "The media wrapper.",
+              "name": "media"
+            },
+            {
+              "description": "The label and description wrapper.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Arbitrary option content.",
+              "name": ""
+            },
+            {
+              "description": "Optional visual content such as an avatar or icon.",
+              "name": "media"
+            },
+            {
+              "description": "Primary text.",
+              "name": "label"
+            },
+            {
+              "description": "Secondary text.",
+              "name": "description"
+            }
+          ],
+          "members": [],
+          "superclass": {
+            "name": "LumbreItemElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-option",
+          "customElement": true,
+          "summary": "Rich selectable option with arbitrary content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "packages/components/src/option/option.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/skeleton/skeleton.ts",
       "declarations": [
         {
@@ -15096,100 +15677,6 @@
           "declaration": {
             "name": "SkeletonVariant",
             "module": "./skeleton.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/option/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmOption",
-          "declaration": {
-            "name": "LmOption",
-            "module": "./option.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/option/option.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A rich option for `lm-select` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout.",
-          "name": "LmOption",
-          "cssProperties": [
-            {
-              "description": "Minimum row height (2.25rem by default).",
-              "name": "--lm-option-min-block"
-            },
-            {
-              "description": "Space between media and content.",
-              "name": "--lm-option-gap"
-            },
-            {
-              "description": "Primary text color.",
-              "name": "--lm-option-label-color"
-            },
-            {
-              "description": "Secondary text color.",
-              "name": "--lm-option-description-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The item row.",
-              "name": "base"
-            },
-            {
-              "description": "The media wrapper.",
-              "name": "media"
-            },
-            {
-              "description": "The label and description wrapper.",
-              "name": "content"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Arbitrary option content.",
-              "name": ""
-            },
-            {
-              "description": "Optional visual content such as an avatar or icon.",
-              "name": "media"
-            },
-            {
-              "description": "Primary text.",
-              "name": "label"
-            },
-            {
-              "description": "Secondary text.",
-              "name": "description"
-            }
-          ],
-          "members": [],
-          "superclass": {
-            "name": "LumbreItemElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-option",
-          "customElement": true,
-          "summary": "Rich selectable option with arbitrary content."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmOption",
-          "declaration": {
-            "name": "LmOption",
-            "module": "packages/components/src/option/option.ts"
           }
         }
       ]

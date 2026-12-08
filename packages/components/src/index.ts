@@ -1,4 +1,5 @@
 export * from './accordion/index.js';
+export * from './alert/index.js';
 export * from './badge/index.js';
 export * from './breadcrumb/index.js';
 export * from './button/index.js';
@@ -26,6 +27,7 @@ export * from './pagination/index.js';
 export * from './panel/index.js';
 export * from './panel-zone/index.js';
 export * from './panel-group/index.js';
+export * from './progress/index.js';
 export * from './radio/index.js';
 export * from './radio-group/index.js';
 export * from './relative-time/index.js';

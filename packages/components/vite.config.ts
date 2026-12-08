@@ -16,6 +16,7 @@ export default defineConfig({
       entry: {
         index: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
         'accordion/index': fileURLToPath(new URL('./src/accordion/index.ts', import.meta.url)),
+        'alert/index': fileURLToPath(new URL('./src/alert/index.ts', import.meta.url)),
         'badge/index': fileURLToPath(new URL('./src/badge/index.ts', import.meta.url)),
         'breadcrumb/index': fileURLToPath(new URL('./src/breadcrumb/index.ts', import.meta.url)),
         'button/index': fileURLToPath(new URL('./src/button/index.ts', import.meta.url)),
@@ -47,6 +48,7 @@ export default defineConfig({
         'panel/index': fileURLToPath(new URL('./src/panel/index.ts', import.meta.url)),
         'panel-zone/index': fileURLToPath(new URL('./src/panel-zone/index.ts', import.meta.url)),
         'panel-group/index': fileURLToPath(new URL('./src/panel-group/index.ts', import.meta.url)),
+        'progress/index': fileURLToPath(new URL('./src/progress/index.ts', import.meta.url)),
         'radio/index': fileURLToPath(new URL('./src/radio/index.ts', import.meta.url)),
         'radio-group/index': fileURLToPath(new URL('./src/radio-group/index.ts', import.meta.url)),
         'relative-time/index': fileURLToPath(
