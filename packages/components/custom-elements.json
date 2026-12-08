@@ -180,6 +180,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/panel/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/radio/index.js"
           }
         },
@@ -483,6 +491,115 @@
           "declaration": {
             "name": "CardVariant",
             "module": "./card.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/divider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
+          "name": "LmDivider",
+          "cssProperties": [
+            {
+              "description": "Line color.",
+              "name": "--lm-divider-color"
+            },
+            {
+              "description": "Line thickness.",
+              "name": "--lm-divider-thickness"
+            },
+            {
+              "description": "Minimum length of a vertical divider.",
+              "name": "--lm-divider-length"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The separator line.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "vertical",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "attribute": "vertical",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "attribute": "decorative",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "vertical",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "fieldName": "vertical"
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "fieldName": "decorative"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-divider",
+          "customElement": true,
+          "summary": "Horizontal or vertical separator with an optional decorative mode."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "packages/components/src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "./divider.js"
           }
         }
       ]
@@ -876,115 +993,6 @@
           "declaration": {
             "name": "LmFormatDate",
             "module": "packages/components/src/format-date/format-date.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/divider/divider.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
-          "name": "LmDivider",
-          "cssProperties": [
-            {
-              "description": "Line color.",
-              "name": "--lm-divider-color"
-            },
-            {
-              "description": "Line thickness.",
-              "name": "--lm-divider-thickness"
-            },
-            {
-              "description": "Minimum length of a vertical divider.",
-              "name": "--lm-divider-length"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The separator line.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "vertical",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "attribute": "vertical",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "decorative",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "attribute": "decorative",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "vertical",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "fieldName": "vertical"
-            },
-            {
-              "name": "decorative",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "fieldName": "decorative"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-divider",
-          "customElement": true,
-          "summary": "Horizontal or vertical separator with an optional decorative mode."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "packages/components/src/divider/divider.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/divider/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "./divider.js"
           }
         }
       ]
@@ -7240,7 +7248,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Identifier matched with an `lm-tab-panel` name.",
+              "description": "Identifier matched with an `lm-panel` name.",
               "default": "''",
               "attribute": "name",
               "reflects": true
@@ -7328,7 +7336,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Identifier matched with an `lm-tab-panel` name.",
+              "description": "Identifier matched with an `lm-panel` name.",
               "default": "''",
               "fieldName": "name"
             },
@@ -7429,149 +7437,18 @@
         },
         {
           "kind": "js",
-          "name": "LmTabPanel",
+          "name": "LmPanel",
           "declaration": {
-            "name": "LmTabPanel",
-            "module": "./tab-panel.js"
+            "name": "LmPanel",
+            "module": "../panel/panel.js"
           }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/tab-panel.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A tab panel inside `lm-tabs`.\n\nThe host receives `role=\"tabpanel\"`, `aria-labelledby` and `hidden` from the\nparent. The default slot holds the panel content.",
-          "name": "LmTabPanel",
-          "cssProperties": [
-            {
-              "description": "Panel padding.",
-              "name": "--lm-tab-panel-padding"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The panel surface.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Panel content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched with an `lm-tab` name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the panel is visible.",
-              "default": "false",
-              "attribute": "selected"
-            },
-            {
-              "kind": "field",
-              "name": "labelledBy",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the associated tab, managed by `lm-tabs`.",
-              "default": "''",
-              "attribute": "labelled-by"
-            },
-            {
-              "kind": "field",
-              "name": "lazy",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Defers light DOM content until the panel is first selected.",
-              "default": "false",
-              "attribute": "lazy",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "lazyContent",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new LazyContentController(this, { active: () => this.lazy && this.selected, })"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched with an `lm-tab` name.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the panel is visible.",
-              "default": "false",
-              "fieldName": "selected"
-            },
-            {
-              "name": "labelled-by",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the associated tab, managed by `lm-tabs`.",
-              "default": "''",
-              "fieldName": "labelledBy"
-            },
-            {
-              "name": "lazy",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Defers light DOM content until the panel is first selected.",
-              "default": "false",
-              "fieldName": "lazy"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tab-panel",
-          "customElement": true,
-          "summary": "Tab panel region controlled by an `lm-tab`."
-        }
-      ],
-      "exports": [
+        },
         {
           "kind": "js",
-          "name": "LmTabPanel",
+          "name": "PanelMode",
           "declaration": {
-            "name": "LmTabPanel",
-            "module": "packages/components/src/tabs/tab-panel.ts"
+            "name": "PanelMode",
+            "module": "../panel/panel.js"
           }
         }
       ]
@@ -7610,7 +7487,7 @@
               "name": ""
             },
             {
-              "description": "`lm-tab-panel` elements.",
+              "description": "`lm-panel` elements.",
               "name": "panel"
             }
           ],
@@ -7670,7 +7547,7 @@
               "kind": "field",
               "name": "panels",
               "type": {
-                "text": "LmTabPanel[]"
+                "text": "LmPanel[]"
               },
               "description": "Direct panel children, in DOM order.",
               "readonly": true
@@ -8995,169 +8872,190 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/layout/shared.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "layoutGaps",
-          "type": {
-            "text": "Record<LayoutGap, string>"
-          },
-          "default": "{ none: '0', xs: 'var(--lm-space-1, 0.25rem)', sm: 'var(--lm-space-2, 0.5rem)', md: 'var(--lm-space-4, 1rem)', lg: 'var(--lm-space-6, 1.5rem)', xl: 'var(--lm-space-8, 2rem)', }",
-          "description": "Spacing scale shared by the layout primitives."
-        },
-        {
-          "kind": "function",
-          "name": "gapAlignmentStyles",
-          "return": {
-            "type": {
-              "text": "CSSResult"
-            }
-          },
-          "parameters": [
-            {
-              "name": "prefix",
-              "type": {
-                "text": "'lm-stack' | 'lm-cluster' | 'lm-grid'"
-              }
-            },
-            {
-              "name": "defaultAlign",
-              "type": {
-                "text": "LayoutAlign"
-              }
-            },
-            {
-              "name": "includeJustify",
-              "default": "true"
-            }
-          ],
-          "description": "Declarations for `gap`, `align` and (optionally) `justify`.\n\nCustom properties are scoped per primitive so nested layouts do not inherit\neach other's spacing or alignment."
-        }
-      ],
+      "path": "packages/components/src/panel/index.ts",
+      "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "layoutGaps",
+          "name": "LmPanel",
           "declaration": {
-            "name": "layoutGaps",
-            "module": "packages/components/src/layout/shared.ts"
+            "name": "LmPanel",
+            "module": "./panel.js"
           }
         },
         {
           "kind": "js",
-          "name": "gapAlignmentStyles",
+          "name": "PanelMode",
           "declaration": {
-            "name": "gapAlignmentStyles",
-            "module": "packages/components/src/layout/shared.ts"
+            "name": "PanelMode",
+            "module": "./panel.js"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/accordion/accordion-item.ts",
+      "path": "packages/components/src/panel/panel.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "One collapsible panel inside an `lm-accordion`.\n\nThe header slot holds the trigger content. The default slot is the panel\nbody. Headers are native buttons inside a configurable heading level.",
-          "name": "LmAccordionItem",
+          "description": "A neutral content panel with an optional header and composable actions.\n\nThe panel works standalone. Parent coordinators such as `lm-tabs` or a\nfuture panel zone decide its mode, selection and layout. Close, detach and\ncollapse are requests: the panel emits cancelable events and never removes,\nmoves or detaches itself.",
+          "name": "LmPanel",
           "cssProperties": [
             {
+              "description": "Panel background.",
+              "name": "--lm-panel-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--lm-panel-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-panel-border"
+            },
+            {
+              "description": "Header background.",
+              "name": "--lm-panel-header-bg"
+            },
+            {
+              "description": "Header minimum height.",
+              "name": "--lm-panel-header-height"
+            },
+            {
               "description": "Header padding.",
-              "name": "--lm-accordion-header-padding"
+              "name": "--lm-panel-header-padding"
             },
             {
-              "description": "Panel padding.",
-              "name": "--lm-accordion-panel-padding"
-            },
-            {
-              "description": "Expand and collapse duration.",
-              "name": "--lm-accordion-duration"
-            },
-            {
-              "description": "Expand and collapse easing.",
-              "name": "--lm-accordion-easing"
-            },
-            {
-              "description": "Divider color.",
-              "name": "--lm-accordion-border"
+              "description": "Content padding.",
+              "name": "--lm-panel-padding"
             }
           ],
           "cssParts": [
             {
-              "description": "The item surface.",
-              "name": "item"
+              "description": "The panel surface.",
+              "name": "base"
             },
             {
-              "description": "The heading wrapper.",
-              "name": "heading"
-            },
-            {
-              "description": "The trigger button.",
+              "description": "The panel header.",
               "name": "header"
             },
             {
-              "description": "The panel region.",
-              "name": "panel"
+              "description": "The icon wrapper.",
+              "name": "icon"
+            },
+            {
+              "description": "The default title.",
+              "name": "title"
+            },
+            {
+              "description": "Header actions wrapper.",
+              "name": "actions"
+            },
+            {
+              "description": "Collapse control.",
+              "name": "collapse"
+            },
+            {
+              "description": "Detach control.",
+              "name": "detach"
+            },
+            {
+              "description": "Close control.",
+              "name": "close"
+            },
+            {
+              "description": "The content wrapper.",
+              "name": "content"
             }
           ],
           "slots": [
             {
-              "description": "Panel body.",
+              "description": "Panel content.",
               "name": ""
             },
             {
-              "description": "Header content. Takes precedence over `label`.",
+              "description": "Replaces the default title.",
               "name": "header"
+            },
+            {
+              "description": "Replaces the default icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Extra header actions.",
+              "name": "actions"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the panel is expanded.",
-              "default": "false",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents toggling.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
+              "name": "name",
               "privacy": "public",
               "type": {
                 "text": "string"
               },
-              "description": "Header text fallback when no `header` content is slotted.",
+              "description": "Identifier used by tabs, zones and persistence.",
               "default": "''",
-              "attribute": "label"
+              "attribute": "name",
+              "reflects": true
             },
             {
               "kind": "field",
-              "name": "headingLevel",
+              "name": "heading",
               "privacy": "public",
               "type": {
-                "text": "number"
+                "text": "string"
               },
-              "description": "Heading level for the trigger, 1–6.",
-              "default": "3",
-              "attribute": "heading-level"
+              "description": "Default header title.",
+              "default": "''",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Icon name rendered through `lm-icon`.",
+              "default": "''",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "panelMode",
+              "privacy": "public",
+              "type": {
+                "text": "PanelMode"
+              },
+              "description": "Layout mode controlled by the parent coordinator.",
+              "default": "'standalone'",
+              "attribute": "panel-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is selected in tab mode.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "labelledBy",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlling tab or trigger.",
+              "default": "''",
+              "attribute": "labelled-by"
             },
             {
               "kind": "field",
@@ -9166,9 +9064,69 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Defers light DOM content until the panel opens for the first time.",
+              "description": "Defers content until the panel is first selected.",
               "default": "false",
               "attribute": "lazy",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the close request control.",
+              "default": "false",
+              "attribute": "closable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "detachable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the detach request control.",
+              "default": "false",
+              "attribute": "detachable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapsible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the collapse control.",
+              "default": "false",
+              "attribute": "collapsible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Collapses the content locally.",
+              "default": "false",
+              "attribute": "collapsed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "noHeader",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the header entirely.",
+              "default": "false",
+              "attribute": "no-header",
               "reflects": true
             },
             {
@@ -9176,238 +9134,183 @@
               "name": "lazyContent",
               "privacy": "private",
               "readonly": true,
-              "default": "new LazyContentController(this, { active: () => this.lazy && this.open, })"
+              "default": "new LazyContentController(this, { active: () => this.lazy && this.selected, })"
             },
             {
               "kind": "field",
-              "name": "headerId",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "panelId",
+              "name": "titleId",
               "privacy": "private",
               "readonly": true
             },
             {
               "kind": "method",
-              "name": "focusHeader",
+              "name": "hasSlottedHeader",
+              "privacy": "private",
               "return": {
                 "type": {
-                  "text": "void"
+                  "text": "boolean"
                 }
-              },
-              "description": "Focuses the header trigger."
-            },
-            {
-              "kind": "method",
-              "name": "toggle",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Toggles the panel unless disabled."
+              }
             },
             {
               "kind": "field",
-              "name": "level",
-              "type": {
-                "text": "number"
-              },
+              "name": "requestClose",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "requestDetach",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "requestCollapse",
               "privacy": "private",
               "readonly": true
             }
           ],
           "events": [
             {
-              "description": "Emitted when the item opens.",
-              "name": "lm-open"
+              "description": "Cancelable close request. `detail` has `name`.",
+              "name": "lm-panel-close-request"
             },
             {
-              "description": "Emitted when the item closes.",
-              "name": "lm-close"
+              "description": "Cancelable detach request. `detail` has `name`.",
+              "name": "lm-panel-detach-request"
+            },
+            {
+              "description": "Cancelable collapse request. `detail` has `name` and `collapsed`.",
+              "name": "lm-panel-collapse-request"
             }
           ],
           "attributes": [
             {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the panel is expanded.",
-              "default": "false",
-              "fieldName": "open"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents toggling.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "label",
+              "name": "name",
               "type": {
                 "text": "string"
               },
-              "description": "Header text fallback when no `header` content is slotted.",
+              "description": "Identifier used by tabs, zones and persistence.",
               "default": "''",
-              "fieldName": "label"
+              "fieldName": "name"
             },
             {
-              "name": "heading-level",
+              "name": "heading",
               "type": {
-                "text": "number"
+                "text": "string"
               },
-              "description": "Heading level for the trigger, 1–6.",
-              "default": "3",
-              "fieldName": "headingLevel"
+              "description": "Default header title.",
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "Icon name rendered through `lm-icon`.",
+              "default": "''",
+              "fieldName": "icon"
+            },
+            {
+              "name": "panel-mode",
+              "type": {
+                "text": "PanelMode"
+              },
+              "description": "Layout mode controlled by the parent coordinator.",
+              "default": "'standalone'",
+              "fieldName": "panelMode"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is selected in tab mode.",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "labelled-by",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlling tab or trigger.",
+              "default": "''",
+              "fieldName": "labelledBy"
             },
             {
               "name": "lazy",
               "type": {
                 "text": "boolean"
               },
-              "description": "Defers light DOM content until the panel opens for the first time.",
+              "description": "Defers content until the panel is first selected.",
               "default": "false",
               "fieldName": "lazy"
+            },
+            {
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the close request control.",
+              "default": "false",
+              "fieldName": "closable"
+            },
+            {
+              "name": "detachable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the detach request control.",
+              "default": "false",
+              "fieldName": "detachable"
+            },
+            {
+              "name": "collapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the collapse control.",
+              "default": "false",
+              "fieldName": "collapsible"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Collapses the content locally.",
+              "default": "false",
+              "fieldName": "collapsed"
+            },
+            {
+              "name": "no-header",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the header entirely.",
+              "default": "false",
+              "fieldName": "noHeader"
             }
           ],
           "superclass": {
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-accordion-item",
+          "tagName": "lm-panel",
           "customElement": true,
-          "summary": "Collapsible accordion item with a heading trigger and panel."
+          "summary": "Standalone content panel for tabs, docks and windows."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmAccordionItem",
+          "name": "LmPanel",
           "declaration": {
-            "name": "LmAccordionItem",
-            "module": "packages/components/src/accordion/accordion-item.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/accordion/accordion.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A set of collapsible `lm-accordion-item` panels.\n\nSingle mode opens one item at a time; set `multiple` to allow several.\nArrow keys, Home and End move focus between enabled headers.",
-          "name": "LmAccordion",
-          "cssProperties": [
-            {
-              "description": "Divider color.",
-              "name": "--lm-accordion-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The accordion wrapper.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-accordion-item` elements.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "multiple",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Allows more than one open item.",
-              "default": "false",
-              "attribute": "multiple",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "items",
-              "type": {
-                "text": "LmAccordionItem[]"
-              },
-              "description": "Direct accordion items, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleItemOpen",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "multiple",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Allows more than one open item.",
-              "default": "false",
-              "fieldName": "multiple"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-accordion",
-          "customElement": true,
-          "summary": "Single or multiple accordion with keyboard navigation."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmAccordion",
-          "declaration": {
-            "name": "LmAccordion",
-            "module": "packages/components/src/accordion/accordion.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/accordion/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmAccordion",
-          "declaration": {
-            "name": "LmAccordion",
-            "module": "./accordion.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmAccordionItem",
-          "declaration": {
-            "name": "LmAccordionItem",
-            "module": "./accordion-item.js"
+            "name": "LmPanel",
+            "module": "packages/components/src/panel/panel.ts"
           }
         }
       ]
@@ -10480,6 +10383,425 @@
           "declaration": {
             "name": "InputType",
             "module": "./input.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/accordion/accordion-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One collapsible panel inside an `lm-accordion`.\n\nThe header slot holds the trigger content. The default slot is the panel\nbody. Headers are native buttons inside a configurable heading level.",
+          "name": "LmAccordionItem",
+          "cssProperties": [
+            {
+              "description": "Header padding.",
+              "name": "--lm-accordion-header-padding"
+            },
+            {
+              "description": "Panel padding.",
+              "name": "--lm-accordion-panel-padding"
+            },
+            {
+              "description": "Expand and collapse duration.",
+              "name": "--lm-accordion-duration"
+            },
+            {
+              "description": "Expand and collapse easing.",
+              "name": "--lm-accordion-easing"
+            },
+            {
+              "description": "Divider color.",
+              "name": "--lm-accordion-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The item surface.",
+              "name": "item"
+            },
+            {
+              "description": "The heading wrapper.",
+              "name": "heading"
+            },
+            {
+              "description": "The trigger button.",
+              "name": "header"
+            },
+            {
+              "description": "The panel region.",
+              "name": "panel"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Panel body.",
+              "name": ""
+            },
+            {
+              "description": "Header content. Takes precedence over `label`.",
+              "name": "header"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is expanded.",
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents toggling.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Header text fallback when no `header` content is slotted.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "headingLevel",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Heading level for the trigger, 1–6.",
+              "default": "3",
+              "attribute": "heading-level"
+            },
+            {
+              "kind": "field",
+              "name": "lazy",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Defers light DOM content until the panel opens for the first time.",
+              "default": "false",
+              "attribute": "lazy",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lazyContent",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LazyContentController(this, { active: () => this.lazy && this.open, })"
+            },
+            {
+              "kind": "field",
+              "name": "headerId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "panelId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focusHeader",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Focuses the header trigger."
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Toggles the panel unless disabled."
+            },
+            {
+              "kind": "field",
+              "name": "level",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the item opens.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Emitted when the item closes.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is expanded.",
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents toggling.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Header text fallback when no `header` content is slotted.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "heading-level",
+              "type": {
+                "text": "number"
+              },
+              "description": "Heading level for the trigger, 1–6.",
+              "default": "3",
+              "fieldName": "headingLevel"
+            },
+            {
+              "name": "lazy",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Defers light DOM content until the panel opens for the first time.",
+              "default": "false",
+              "fieldName": "lazy"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-accordion-item",
+          "customElement": true,
+          "summary": "Collapsible accordion item with a heading trigger and panel."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmAccordionItem",
+          "declaration": {
+            "name": "LmAccordionItem",
+            "module": "packages/components/src/accordion/accordion-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/accordion/accordion.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A set of collapsible `lm-accordion-item` panels.\n\nSingle mode opens one item at a time; set `multiple` to allow several.\nArrow keys, Home and End move focus between enabled headers.",
+          "name": "LmAccordion",
+          "cssProperties": [
+            {
+              "description": "Divider color.",
+              "name": "--lm-accordion-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The accordion wrapper.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-accordion-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "multiple",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows more than one open item.",
+              "default": "false",
+              "attribute": "multiple",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "LmAccordionItem[]"
+              },
+              "description": "Direct accordion items, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleItemOpen",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows more than one open item.",
+              "default": "false",
+              "fieldName": "multiple"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-accordion",
+          "customElement": true,
+          "summary": "Single or multiple accordion with keyboard navigation."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmAccordion",
+          "declaration": {
+            "name": "LmAccordion",
+            "module": "packages/components/src/accordion/accordion.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/accordion/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmAccordion",
+          "declaration": {
+            "name": "LmAccordion",
+            "module": "./accordion.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmAccordionItem",
+          "declaration": {
+            "name": "LmAccordionItem",
+            "module": "./accordion-item.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/layout/shared.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "layoutGaps",
+          "type": {
+            "text": "Record<LayoutGap, string>"
+          },
+          "default": "{ none: '0', xs: 'var(--lm-space-1, 0.25rem)', sm: 'var(--lm-space-2, 0.5rem)', md: 'var(--lm-space-4, 1rem)', lg: 'var(--lm-space-6, 1.5rem)', xl: 'var(--lm-space-8, 2rem)', }",
+          "description": "Spacing scale shared by the layout primitives."
+        },
+        {
+          "kind": "function",
+          "name": "gapAlignmentStyles",
+          "return": {
+            "type": {
+              "text": "CSSResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "prefix",
+              "type": {
+                "text": "'lm-stack' | 'lm-cluster' | 'lm-grid'"
+              }
+            },
+            {
+              "name": "defaultAlign",
+              "type": {
+                "text": "LayoutAlign"
+              }
+            },
+            {
+              "name": "includeJustify",
+              "default": "true"
+            }
+          ],
+          "description": "Declarations for `gap`, `align` and (optionally) `justify`.\n\nCustom properties are scoped per primitive so nested layouts do not inherit\neach other's spacing or alignment."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "layoutGaps",
+          "declaration": {
+            "name": "layoutGaps",
+            "module": "packages/components/src/layout/shared.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "gapAlignmentStyles",
+          "declaration": {
+            "name": "gapAlignmentStyles",
+            "module": "packages/components/src/layout/shared.ts"
           }
         }
       ]
@@ -13980,114 +14302,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/spinner/spinner.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A loading indicator with a status role.",
-          "name": "LmSpinner",
-          "cssProperties": [
-            {
-              "description": "Spinner width and height.",
-              "name": "--lm-spinner-size"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The spinning element.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "SpinnerSize"
-              },
-              "description": "Spinner size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible loading message.",
-              "default": "''",
-              "attribute": "label"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "size",
-              "type": {
-                "text": "SpinnerSize"
-              },
-              "description": "Spinner size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible loading message.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-spinner",
-          "customElement": true,
-          "summary": "Accessible loading spinner."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSpinner",
-          "declaration": {
-            "name": "LmSpinner",
-            "module": "packages/components/src/spinner/spinner.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/spinner/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSpinner",
-          "declaration": {
-            "name": "LmSpinner",
-            "module": "./spinner.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "SpinnerSize",
-          "declaration": {
-            "name": "SpinnerSize",
-            "module": "./spinner.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/grid/grid.ts",
       "declarations": [
         {
@@ -14319,6 +14533,114 @@
           "declaration": {
             "name": "LayoutGap",
             "module": "../layout/shared.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/spinner/spinner.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A loading indicator with a status role.",
+          "name": "LmSpinner",
+          "cssProperties": [
+            {
+              "description": "Spinner width and height.",
+              "name": "--lm-spinner-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The spinning element.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "SpinnerSize"
+              },
+              "description": "Spinner size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible loading message.",
+              "default": "''",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "SpinnerSize"
+              },
+              "description": "Spinner size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible loading message.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-spinner",
+          "customElement": true,
+          "summary": "Accessible loading spinner."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSpinner",
+          "declaration": {
+            "name": "LmSpinner",
+            "module": "packages/components/src/spinner/spinner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/spinner/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSpinner",
+          "declaration": {
+            "name": "LmSpinner",
+            "module": "./spinner.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SpinnerSize",
+          "declaration": {
+            "name": "SpinnerSize",
+            "module": "./spinner.js"
           }
         }
       ]

@@ -19,15 +19,15 @@ import '@lumbre-ui/components/tabs';
   <lm-tab name="security">Security</lm-tab>
   <lm-tab name="billing" disabled>Billing</lm-tab>
 
-  <lm-tab-panel slot="panel" name="account">
+  <lm-panel slot="panel" name="account">
     <p>Signed in as Ada.</p>
-  </lm-tab-panel>
-  <lm-tab-panel slot="panel" name="security">
+  </lm-panel>
+  <lm-panel slot="panel" name="security">
     <p>Two-factor authentication is enabled.</p>
-  </lm-tab-panel>
-  <lm-tab-panel slot="panel" name="billing">
+  </lm-panel>
+  <lm-panel slot="panel" name="billing">
     <p>Billing is unavailable.</p>
-  </lm-tab-panel>
+  </lm-panel>
 </lm-tabs>
 ```
 
@@ -73,25 +73,25 @@ With `reorderable`, tabs can be dragged with the pointer or moved with Alt+Left/
 Lazy panel:
 
 ```html
-<lm-tab-panel slot="panel" name="reports" lazy>
+<lm-panel slot="panel" name="reports" lazy>
   <template>
     <heavy-chart></heavy-chart>
   </template>
-</lm-tab-panel>
+</lm-panel>
 ```
 
 The template content stays inert until the panel is selected for the first time. Then it is cloned once and kept mounted while the tabs live. This avoids upgrading custom elements, fetching data or running layout for offscreen panels.
 
 ## Dynamic tabs
 
-Dynamic tabs use the same component. Add, remove or reorder `lm-tab` and `lm-tab-panel` light DOM children; `lm-tabs` re-syncs through its slots and keeps matching by `name`.
+Dynamic tabs use the same component. Add, remove or reorder `lm-tab` and `lm-panel` light DOM children; `lm-tabs` re-syncs through its slots and keeps matching by `name`.
 
 ```ts
 const tab = document.createElement('lm-tab');
 tab.name = 'reports';
 tab.textContent = 'Reports';
 
-const panel = document.createElement('lm-tab-panel');
+const panel = document.createElement('lm-panel');
 panel.slot = 'panel';
 panel.name = 'reports';
 panel.textContent = 'Report content';
@@ -110,16 +110,16 @@ tabs.select('reports');
 
 ### Attributes and properties
 
-| Element        | Attribute     | Property      | Type      | Default | Description                           |
-| -------------- | ------------- | ------------- | --------- | ------- | ------------------------------------- |
-| `lm-tabs`      | `selected`    | `selected`    | `string`  | `""`    | Selected tab name                     |
-| `lm-tabs`      | `label`       | `label`       | `string`  | `""`    | Accessible tab-list name              |
-| `lm-tabs`      | `reorderable` | `reorderable` | `boolean` | `false` | Enables drag and Alt+Arrow reordering |
-| `lm-tab`       | `name`        | `name`        | `string`  | `""`    | Matches a panel name                  |
-| `lm-tab`       | `disabled`    | `disabled`    | `boolean` | `false` | Prevents selection and focus          |
-| `lm-tab`       | `closable`    | `closable`    | `boolean` | `false` | Shows close and enables Delete        |
-| `lm-tab-panel` | `name`        | `name`        | `string`  | `""`    | Matches a tab name                    |
-| `lm-tab-panel` | `lazy`        | `lazy`        | `boolean` | `false` | Defers content until first selection  |
+| Element    | Attribute     | Property      | Type      | Default | Description                           |
+| ---------- | ------------- | ------------- | --------- | ------- | ------------------------------------- |
+| `lm-tabs`  | `selected`    | `selected`    | `string`  | `""`    | Selected tab name                     |
+| `lm-tabs`  | `label`       | `label`       | `string`  | `""`    | Accessible tab-list name              |
+| `lm-tabs`  | `reorderable` | `reorderable` | `boolean` | `false` | Enables drag and Alt+Arrow reordering |
+| `lm-tab`   | `name`        | `name`        | `string`  | `""`    | Matches a panel name                  |
+| `lm-tab`   | `disabled`    | `disabled`    | `boolean` | `false` | Prevents selection and focus          |
+| `lm-tab`   | `closable`    | `closable`    | `boolean` | `false` | Shows close and enables Delete        |
+| `lm-panel` | `name`        | `name`        | `string`  | `""`    | Matches a tab name                    |
+| `lm-panel` | `lazy`        | `lazy`        | `boolean` | `false` | Defers content until first selection  |
 
 When `selected` is empty or invalid, the first enabled tab is selected. The read-only `tabs` and `panels` properties expose direct children.
 
@@ -131,23 +131,23 @@ When `selected` is empty or invalid, the first enabled tab is selected. The read
 
 ### Slots
 
-| Element        | Slot    | Description             |
-| -------------- | ------- | ----------------------- |
-| `lm-tabs`      | —       | `lm-tab` elements       |
-| `lm-tabs`      | `panel` | `lm-tab-panel` elements |
-| `lm-tab`       | —       | Tab label               |
-| `lm-tab-panel` | —       | Panel content           |
+| Element    | Slot    | Description         |
+| ---------- | ------- | ------------------- |
+| `lm-tabs`  | —       | `lm-tab` elements   |
+| `lm-tabs`  | `panel` | `lm-panel` elements |
+| `lm-tab`   | —       | Tab label           |
+| `lm-panel` | —       | Panel content       |
 
 ### Parts
 
-| Element        | Part          | Description             |
-| -------------- | ------------- | ----------------------- |
-| `lm-tabs`      | `tablist`     | The horizontal scroller |
-| `lm-tabs`      | `panels`      | The panel wrapper       |
-| `lm-tab`       | `base`        | The tab surface         |
-| `lm-tab`       | `drag-handle` | The reorder drag handle |
-| `lm-tab`       | `close`       | The close affordance    |
-| `lm-tab-panel` | `base`        | The panel surface       |
+| Element    | Part          | Description             |
+| ---------- | ------------- | ----------------------- |
+| `lm-tabs`  | `tablist`     | The horizontal scroller |
+| `lm-tabs`  | `panels`      | The panel wrapper       |
+| `lm-tab`   | `base`        | The tab surface         |
+| `lm-tab`   | `drag-handle` | The reorder drag handle |
+| `lm-tab`   | `close`       | The close affordance    |
+| `lm-panel` | `base`        | The panel surface       |
 
 ### Events
 
@@ -168,7 +168,7 @@ When `selected` is empty or invalid, the first enabled tab is selected. The read
 | `--lm-tab-color`          | Tab text color           |
 | `--lm-tab-selected-color` | Selected tab color       |
 | `--lm-tab-indicator`      | Selected indicator color |
-| `--lm-tab-panel-padding`  | Panel padding            |
+| `--lm-panel-padding`      | Panel padding            |
 
 ## Accessibility
 
@@ -183,9 +183,11 @@ When `selected` is empty or invalid, the first enabled tab is selected. The read
 - Tabs accept arbitrary inline content; keep a clear text label so the tab keeps an accessible name.
 - Closable tabs close with Delete or Backspace; move focus to another tab after removing it.
 - Reorderable tabs support pointer drag and Alt+Left/Right; the matching panel moves with the tab.
+- `lm-panel` works standalone; in tab mode its header is hidden and `lm-tabs` owns the trigger, role and selection.
 
 ## Related
 
 - [Accordion](./accordion.md)
 - [Breadcrumb](./breadcrumb.md)
+- [Panel](./panel.md)
 - [Accessibility](../accessibility.md)

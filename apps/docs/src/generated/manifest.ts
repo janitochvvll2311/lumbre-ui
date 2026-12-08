@@ -3197,6 +3197,306 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-panel",
+    "name": "LmPanel",
+    "summary": "Standalone content panel for tabs, docks and windows.",
+    "description": "A neutral content panel with an optional header and composable actions.\n\nThe panel works standalone. Parent coordinators such as `lm-tabs` or a\nfuture panel zone decide its mode, selection and layout. Close, detach and\ncollapse are requests: the panel emits cancelable events and never removes,\nmoves or detaches itself.",
+    "attributes": [
+      {
+        "name": "closable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the close request control."
+      },
+      {
+        "name": "collapsed",
+        "type": "boolean",
+        "default": "false",
+        "description": "Collapses the content locally."
+      },
+      {
+        "name": "collapsible",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the collapse control."
+      },
+      {
+        "name": "detachable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the detach request control."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "default": "''",
+        "description": "Default header title."
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "default": "''",
+        "description": "Icon name rendered through `lm-icon`."
+      },
+      {
+        "name": "labelled-by",
+        "type": "string",
+        "default": "''",
+        "description": "ID of the controlling tab or trigger."
+      },
+      {
+        "name": "lazy",
+        "type": "boolean",
+        "default": "false",
+        "description": "Defers content until the panel is first selected."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Identifier used by tabs, zones and persistence."
+      },
+      {
+        "name": "no-header",
+        "type": "boolean",
+        "default": "false",
+        "description": "Hides the header entirely."
+      },
+      {
+        "name": "panel-mode",
+        "type": "PanelMode",
+        "default": "'standalone'",
+        "description": "Layout mode controlled by the parent coordinator."
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the panel is selected in tab mode."
+      }
+    ],
+    "properties": [
+      {
+        "name": "closable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the close request control."
+      },
+      {
+        "name": "collapsed",
+        "type": "boolean",
+        "default": "false",
+        "description": "Collapses the content locally."
+      },
+      {
+        "name": "collapsible",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the collapse control."
+      },
+      {
+        "name": "detachable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the detach request control."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "default": "''",
+        "description": "Default header title."
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "default": "''",
+        "description": "Icon name rendered through `lm-icon`."
+      },
+      {
+        "name": "labelledBy",
+        "type": "string",
+        "default": "''",
+        "description": "ID of the controlling tab or trigger."
+      },
+      {
+        "name": "lazy",
+        "type": "boolean",
+        "default": "false",
+        "description": "Defers content until the panel is first selected."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Identifier used by tabs, zones and persistence."
+      },
+      {
+        "name": "noHeader",
+        "type": "boolean",
+        "default": "false",
+        "description": "Hides the header entirely."
+      },
+      {
+        "name": "panelMode",
+        "type": "PanelMode",
+        "default": "'standalone'",
+        "description": "Layout mode controlled by the parent coordinator."
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the panel is selected in tab mode."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-panel-close-request",
+        "type": "",
+        "default": "",
+        "description": "Cancelable close request. `detail` has `name`."
+      },
+      {
+        "name": "lm-panel-collapse-request",
+        "type": "",
+        "default": "",
+        "description": "Cancelable collapse request. `detail` has `name` and `collapsed`."
+      },
+      {
+        "name": "lm-panel-detach-request",
+        "type": "",
+        "default": "",
+        "description": "Cancelable detach request. `detail` has `name`."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Panel content."
+      },
+      {
+        "name": "actions",
+        "type": "",
+        "default": "",
+        "description": "Extra header actions."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "Replaces the default title."
+      },
+      {
+        "name": "icon",
+        "type": "",
+        "default": "",
+        "description": "Replaces the default icon."
+      }
+    ],
+    "parts": [
+      {
+        "name": "actions",
+        "type": "",
+        "default": "",
+        "description": "Header actions wrapper."
+      },
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The panel surface."
+      },
+      {
+        "name": "close",
+        "type": "",
+        "default": "",
+        "description": "Close control."
+      },
+      {
+        "name": "collapse",
+        "type": "",
+        "default": "",
+        "description": "Collapse control."
+      },
+      {
+        "name": "content",
+        "type": "",
+        "default": "",
+        "description": "The content wrapper."
+      },
+      {
+        "name": "detach",
+        "type": "",
+        "default": "",
+        "description": "Detach control."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "The panel header."
+      },
+      {
+        "name": "icon",
+        "type": "",
+        "default": "",
+        "description": "The icon wrapper."
+      },
+      {
+        "name": "title",
+        "type": "",
+        "default": "",
+        "description": "The default title."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-panel-bg",
+        "type": "",
+        "default": "",
+        "description": "Panel background."
+      },
+      {
+        "name": "--lm-panel-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-panel-fg",
+        "type": "",
+        "default": "",
+        "description": "Text color."
+      },
+      {
+        "name": "--lm-panel-header-bg",
+        "type": "",
+        "default": "",
+        "description": "Header background."
+      },
+      {
+        "name": "--lm-panel-header-height",
+        "type": "",
+        "default": "",
+        "description": "Header minimum height."
+      },
+      {
+        "name": "--lm-panel-header-padding",
+        "type": "",
+        "default": "",
+        "description": "Header padding."
+      },
+      {
+        "name": "--lm-panel-padding",
+        "type": "",
+        "default": "",
+        "description": "Content padding."
+      }
+    ]
+  },
+  {
     "tagName": "lm-radio",
     "name": "LmRadio",
     "summary": "Radio input with a label.",
@@ -4901,7 +5201,7 @@ export const components: ComponentDoc[] = [
         "name": "name",
         "type": "string",
         "default": "''",
-        "description": "Identifier matched with an `lm-tab-panel` name."
+        "description": "Identifier matched with an `lm-panel` name."
       },
       {
         "name": "selected",
@@ -4939,7 +5239,7 @@ export const components: ComponentDoc[] = [
         "name": "name",
         "type": "string",
         "default": "''",
-        "description": "Identifier matched with an `lm-tab-panel` name."
+        "description": "Identifier matched with an `lm-panel` name."
       },
       {
         "name": "selected",
@@ -5018,89 +5318,6 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
-    "tagName": "lm-tab-panel",
-    "name": "LmTabPanel",
-    "summary": "Tab panel region controlled by an `lm-tab`.",
-    "description": "A tab panel inside `lm-tabs`.\n\nThe host receives `role=\"tabpanel\"`, `aria-labelledby` and `hidden` from the\nparent. The default slot holds the panel content.",
-    "attributes": [
-      {
-        "name": "labelled-by",
-        "type": "string",
-        "default": "''",
-        "description": "ID of the associated tab, managed by `lm-tabs`."
-      },
-      {
-        "name": "lazy",
-        "type": "boolean",
-        "default": "false",
-        "description": "Defers light DOM content until the panel is first selected."
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Identifier matched with an `lm-tab` name."
-      },
-      {
-        "name": "selected",
-        "type": "boolean",
-        "default": "false",
-        "description": "Whether the panel is visible."
-      }
-    ],
-    "properties": [
-      {
-        "name": "labelledBy",
-        "type": "string",
-        "default": "''",
-        "description": "ID of the associated tab, managed by `lm-tabs`."
-      },
-      {
-        "name": "lazy",
-        "type": "boolean",
-        "default": "false",
-        "description": "Defers light DOM content until the panel is first selected."
-      },
-      {
-        "name": "name",
-        "type": "string",
-        "default": "''",
-        "description": "Identifier matched with an `lm-tab` name."
-      },
-      {
-        "name": "selected",
-        "type": "boolean",
-        "default": "false",
-        "description": "Whether the panel is visible."
-      }
-    ],
-    "events": [],
-    "slots": [
-      {
-        "name": "",
-        "type": "",
-        "default": "",
-        "description": "Panel content."
-      }
-    ],
-    "parts": [
-      {
-        "name": "base",
-        "type": "",
-        "default": "",
-        "description": "The panel surface."
-      }
-    ],
-    "cssProperties": [
-      {
-        "name": "--lm-tab-panel-padding",
-        "type": "",
-        "default": "",
-        "description": "Panel padding."
-      }
-    ]
-  },
-  {
     "tagName": "lm-tabs",
     "name": "LmTabs",
     "summary": "Accessible tabs with roving tabindex, keyboard navigation and panels.",
@@ -5134,7 +5351,7 @@ export const components: ComponentDoc[] = [
       },
       {
         "name": "panels",
-        "type": "LmTabPanel[]",
+        "type": "LmPanel[]",
         "default": "",
         "description": "Direct panel children, in DOM order."
       },
@@ -5182,7 +5399,7 @@ export const components: ComponentDoc[] = [
         "name": "panel",
         "type": "",
         "default": "",
-        "description": "`lm-tab-panel` elements."
+        "description": "`lm-panel` elements."
       }
     ],
     "parts": [

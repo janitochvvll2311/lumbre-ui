@@ -119,23 +119,3 @@ export const tabStyles = css`
     }
   }
 `;
-
-export const tabPanelStyles = css`
-  :host {
-    display: block;
-    padding: var(--lm-tab-panel-padding, var(--lm-space-4, 1rem) 0);
-    color: var(--lm-color-text, #16181d);
-    font-family: var(--lm-font-sans, ui-sans-serif, system-ui, sans-serif);
-    font-size: var(--lm-text-base-size, 0.875rem);
-    line-height: var(--lm-text-base-line, 1.25rem);
-  }
-
-  :host([hidden]) {
-    display: none;
-  }
-
-  .base {
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
-  }
-`;

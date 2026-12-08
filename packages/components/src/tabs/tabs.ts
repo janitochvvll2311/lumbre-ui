@@ -3,7 +3,7 @@ import { createId, defineElement, LumbreElement, ReorderController } from '@lumb
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { tabsStyles } from './tabs.styles.js';
 import type { LmTab } from './tab.js';
-import type { LmTabPanel } from './tab-panel.js';
+import type { LmPanel } from '../panel/panel.js';
 
 export interface TabsChangeDetail {
   /** Selected tab name. */
@@ -25,7 +25,7 @@ export interface TabsChangeDetail {
  * @customElement lm-tabs
  *
  * @slot - `lm-tab` elements.
- * @slot panel - `lm-tab-panel` elements.
+ * @slot panel - `lm-panel` elements.
  *
  * @part tablist - The tab list and horizontal scroller.
  * @part panels - The panel wrapper.
@@ -83,9 +83,10 @@ export class LmTabs extends LumbreElement {
   }
 
   /** Direct panel children, in DOM order. */
-  get panels(): LmTabPanel[] {
+  get panels(): LmPanel[] {
     return Array.from(this.children).filter(
-      (child): child is LmTabPanel => child.localName === 'lm-tab-panel',
+      (child): child is LmPanel =>
+        child.localName === 'lm-panel' && child.getAttribute('slot') === 'panel',
     );
   }
 
@@ -151,11 +152,12 @@ export class LmTabs extends LumbreElement {
     for (const tab of tabs) {
       const panel = panels.find((candidate) => candidate.name === tab.name);
       if (!tab.id) tab.id = createId('lm-tab');
-      if (panel && !panel.id) panel.id = createId('lm-tab-panel');
+      if (panel && !panel.id) panel.id = createId('lm-panel');
       tab.controls = panel?.id ?? '';
       tab.selected = tab.name === selected;
       if (tab.dragHandle !== this.reorderable) tab.dragHandle = this.reorderable;
       if (panel) {
+        panel.panelMode = 'tab';
         panel.labelledBy = tab.id;
         panel.selected = tab.name === selected;
       }

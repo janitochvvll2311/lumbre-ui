@@ -126,6 +126,22 @@
   <source>Back</source>
   <target state="translated">Atrás</target>
 </trans-unit>
+<trans-unit id="panel.expand">
+  <source>Expand</source>
+  <target state="translated">Expandir</target>
+</trans-unit>
+<trans-unit id="panel.collapse">
+  <source>Collapse</source>
+  <target state="translated">Contraer</target>
+</trans-unit>
+<trans-unit id="panel.detach">
+  <source>Detach</source>
+  <target state="translated">Desacoplar</target>
+</trans-unit>
+<trans-unit id="panel.close">
+  <source>Close</source>
+  <target state="translated">Cerrar</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

@@ -1,0 +1,90 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import './panel.js';
+import type { LmPanel } from './panel.js';
+
+function createPanel(): LmPanel {
+  const panel = document.createElement('lm-panel') as LmPanel;
+  panel.heading = 'Inspector';
+  panel.innerHTML = '<p>Body</p>';
+  document.body.append(panel);
+  return panel;
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+describe('lm-panel', () => {
+  it('renders a standalone region with header and content', async () => {
+    const panel = createPanel();
+    await panel.updateComplete;
+
+    const header = panel.shadowRoot?.querySelector('[part~="header"]');
+    expect(panel.getAttribute('role')).toBe('region');
+    expect(header).not.toBeNull();
+    expect(panel.textContent).toContain('Body');
+    expect(panel.shadowRoot?.querySelector('[part~="title"]')?.textContent).toBe('Inspector');
+  });
+
+  it('can hide the header and becomes a neutral container', async () => {
+    const panel = createPanel();
+    panel.noHeader = true;
+    await panel.updateComplete;
+
+    expect(panel.shadowRoot?.querySelector('[part~="header"]')).toBeNull();
+    expect(panel.hasAttribute('role')).toBe(false);
+  });
+
+  it('emits cancelable close and detach requests without acting', async () => {
+    const panel = createPanel();
+    panel.closable = true;
+    panel.detachable = true;
+    await panel.updateComplete;
+    const onClose = vi.fn((event: Event) => event.preventDefault());
+    const onDetach = vi.fn((event: Event) => event.preventDefault());
+    panel.addEventListener('lm-panel-close-request', onClose);
+    panel.addEventListener('lm-panel-detach-request', onDetach);
+
+    panel.shadowRoot?.querySelector<HTMLButtonElement>('[part~="close"]')?.click();
+    panel.shadowRoot?.querySelector<HTMLButtonElement>('[part~="detach"]')?.click();
+
+    expect(onClose).toHaveBeenCalledOnce();
+    expect(onDetach).toHaveBeenCalledOnce();
+    expect(panel.isConnected).toBe(true);
+  });
+
+  it('collapses locally unless a parent cancels the request', async () => {
+    const panel = createPanel();
+    panel.collapsible = true;
+    await panel.updateComplete;
+    const content = panel.shadowRoot?.querySelector<HTMLElement>('[part~="content"]');
+    const collapse = panel.shadowRoot?.querySelector<HTMLButtonElement>('[part~="collapse"]');
+
+    collapse?.click();
+    await panel.updateComplete;
+    expect(panel.collapsed).toBe(true);
+    expect(content?.hasAttribute('hidden')).toBe(true);
+
+    panel.addEventListener('lm-panel-collapse-request', (event) => event.preventDefault());
+    collapse?.click();
+    await panel.updateComplete;
+    expect(panel.collapsed).toBe(true);
+  });
+
+  it('becomes a tabpanel controlled by a parent coordinator', async () => {
+    const panel = createPanel();
+    panel.panelMode = 'tab';
+    panel.labelledBy = 'tab-id';
+    panel.selected = true;
+    await panel.updateComplete;
+
+    expect(panel.getAttribute('role')).toBe('tabpanel');
+    expect(panel.getAttribute('aria-labelledby')).toBe('tab-id');
+    expect(panel.hasAttribute('hidden')).toBe(false);
+    expect(panel.shadowRoot?.querySelector('[part~="header"]')).toBeNull();
+
+    panel.selected = false;
+    await panel.updateComplete;
+    expect(panel.hasAttribute('hidden')).toBe(true);
+  });
+});

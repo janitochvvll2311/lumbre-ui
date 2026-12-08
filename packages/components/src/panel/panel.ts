@@ -1,0 +1,240 @@
+import { html, nothing, type PropertyValues } from 'lit';
+import { createId, defineElement, LazyContentController, LumbreElement } from '@lumbre-ui/core';
+import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
+import { panelStyles } from './panel.styles.js';
+
+export type PanelMode = 'standalone' | 'tab' | 'stack' | 'window';
+
+/**
+ * A neutral content panel with an optional header and composable actions.
+ *
+ * The panel works standalone. Parent coordinators such as `lm-tabs` or a
+ * future panel zone decide its mode, selection and layout. Close, detach and
+ * collapse are requests: the panel emits cancelable events and never removes,
+ * moves or detaches itself.
+ *
+ * @summary Standalone content panel for tabs, docks and windows.
+ *
+ * @customElement lm-panel
+ *
+ * @slot - Panel content.
+ * @slot header - Replaces the default title.
+ * @slot icon - Replaces the default icon.
+ * @slot actions - Extra header actions.
+ *
+ * @part base - The panel surface.
+ * @part header - The panel header.
+ * @part icon - The icon wrapper.
+ * @part title - The default title.
+ * @part actions - Header actions wrapper.
+ * @part collapse - Collapse control.
+ * @part detach - Detach control.
+ * @part close - Close control.
+ * @part content - The content wrapper.
+ *
+ * @cssprop --lm-panel-bg - Panel background.
+ * @cssprop --lm-panel-fg - Text color.
+ * @cssprop --lm-panel-border - Border color.
+ * @cssprop --lm-panel-header-bg - Header background.
+ * @cssprop --lm-panel-header-height - Header minimum height.
+ * @cssprop --lm-panel-header-padding - Header padding.
+ * @cssprop --lm-panel-padding - Content padding.
+ *
+ * @fires lm-panel-close-request - Cancelable close request. `detail` has `name`.
+ * @fires lm-panel-detach-request - Cancelable detach request. `detail` has `name`.
+ * @fires lm-panel-collapse-request - Cancelable collapse request. `detail` has `name` and `collapsed`.
+ */
+export class LmPanel extends LumbreElement {
+  static styles = panelStyles;
+
+  static properties = {
+    name: { type: String, reflect: true },
+    heading: { type: String },
+    icon: { type: String },
+    panelMode: { attribute: 'panel-mode', type: String, reflect: true },
+    selected: { type: Boolean, reflect: true },
+    labelledBy: { attribute: 'labelled-by', type: String },
+    lazy: { type: Boolean, reflect: true },
+    closable: { type: Boolean, reflect: true },
+    detachable: { type: Boolean, reflect: true },
+    collapsible: { type: Boolean, reflect: true },
+    collapsed: { type: Boolean, reflect: true },
+    noHeader: { attribute: 'no-header', type: Boolean, reflect: true },
+  };
+
+  /** Identifier used by tabs, zones and persistence. */
+  declare name: string;
+  /** Default header title. */
+  declare heading: string;
+  /** Icon name rendered through `lm-icon`. */
+  declare icon: string;
+  /** Layout mode controlled by the parent coordinator. */
+  declare panelMode: PanelMode;
+  /** Whether the panel is selected in tab mode. */
+  declare selected: boolean;
+  /** ID of the controlling tab or trigger. */
+  declare labelledBy: string;
+  /** Defers content until the panel is first selected. */
+  declare lazy: boolean;
+  /** Shows the close request control. */
+  declare closable: boolean;
+  /** Shows the detach request control. */
+  declare detachable: boolean;
+  /** Shows the collapse control. */
+  declare collapsible: boolean;
+  /** Collapses the content locally. */
+  declare collapsed: boolean;
+  /** Hides the header entirely. */
+  declare noHeader: boolean;
+
+  private readonly lazyContent = new LazyContentController(this, {
+    active: () => this.lazy && this.selected,
+  });
+  private readonly titleId = createId('lm-panel-title');
+
+  constructor() {
+    super();
+    this.name = '';
+    this.heading = '';
+    this.icon = '';
+    this.panelMode = 'standalone';
+    this.selected = false;
+    this.labelledBy = '';
+    this.lazy = false;
+    this.closable = false;
+    this.detachable = false;
+    this.collapsible = false;
+    this.collapsed = false;
+    this.noHeader = false;
+    enableLocaleUpdates(this);
+  }
+
+  protected override updated(changed: PropertyValues<this>): void {
+    super.updated(changed);
+
+    if (this.panelMode === 'tab') {
+      this.setAttribute('role', 'tabpanel');
+      this.tabIndex = 0;
+      if (this.labelledBy) this.setAttribute('aria-labelledby', this.labelledBy);
+      else this.removeAttribute('aria-labelledby');
+      this.toggleAttribute('hidden', !this.selected);
+    } else {
+      if (this.heading && !this.noHeader) {
+        this.setAttribute('role', 'region');
+        this.setAttribute('aria-labelledby', this.titleId);
+      } else {
+        this.removeAttribute('role');
+        this.removeAttribute('aria-labelledby');
+      }
+      this.removeAttribute('hidden');
+      this.removeAttribute('tabindex');
+    }
+
+    if (this.lazy && this.selected) this.lazyContent.hydrate();
+  }
+
+  protected render() {
+    const showHeader =
+      !this.noHeader &&
+      this.panelMode !== 'tab' &&
+      (this.heading !== '' ||
+        this.icon !== '' ||
+        this.closable ||
+        this.detachable ||
+        this.collapsible ||
+        this.hasSlottedHeader());
+
+    return html`<div part="base" class="base">
+      ${
+        showHeader
+          ? html`<header part="header" class="header">
+              ${
+                this.collapsible
+                  ? html`<button
+                      part="collapse"
+                      class="control"
+                      type="button"
+                      aria-expanded=${this.collapsed ? 'false' : 'true'}
+                      aria-label=${
+                        this.collapsed
+                          ? msg('Expand', { id: 'panel.expand' })
+                          : msg('Collapse', { id: 'panel.collapse' })
+                      }
+                      @click=${this.requestCollapse}
+                    >
+                      ${this.collapsed ? '▸' : '▾'}
+                    </button>`
+                  : nothing
+              }
+              <span part="icon" class="icon">
+                <slot name="icon"
+                  >${this.icon ? html`<lm-icon name=${this.icon}></lm-icon>` : nothing}</slot
+                >
+              </span>
+              <slot name="header"
+                ><span part="title" class="title" id=${this.titleId}>${this.heading}</span></slot
+              >
+              <span part="actions" class="actions"><slot name="actions"></slot></span>
+              ${
+                this.detachable
+                  ? html`<button
+                      part="detach"
+                      class="control"
+                      type="button"
+                      aria-label=${msg('Detach', { id: 'panel.detach' })}
+                      @click=${this.requestDetach}
+                    >
+                      ⧉
+                    </button>`
+                  : nothing
+              }
+              ${
+                this.closable
+                  ? html`<button
+                      part="close"
+                      class="control"
+                      type="button"
+                      aria-label=${msg('Close', { id: 'panel.close' })}
+                      @click=${this.requestClose}
+                    >
+                      ×
+                    </button>`
+                  : nothing
+              }
+            </header>`
+          : nothing
+      }
+      <div part="content" class="content" ?hidden=${this.collapsed}><slot></slot></div>
+    </div>`;
+  }
+
+  private hasSlottedHeader(): boolean {
+    return this.querySelector?.('[slot="header"], [slot="icon"], [slot="actions"]') != null;
+  }
+
+  private readonly requestClose = (): void => {
+    this.emit('lm-panel-close-request', { name: this.name }, { cancelable: true });
+  };
+
+  private readonly requestDetach = (): void => {
+    this.emit('lm-panel-detach-request', { name: this.name }, { cancelable: true });
+  };
+
+  private readonly requestCollapse = (): void => {
+    const collapsed = !this.collapsed;
+    const event = this.emit(
+      'lm-panel-collapse-request',
+      { name: this.name, collapsed },
+      { cancelable: true },
+    );
+    if (!event.defaultPrevented) this.collapsed = collapsed;
+  };
+}
+
+defineElement('lm-panel', LmPanel);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'lm-panel': LmPanel;
+  }
+}
