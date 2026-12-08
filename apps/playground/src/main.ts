@@ -5,6 +5,7 @@ import type {
   LmPanel,
   LmPanelGroup,
   LmPanelZone,
+  LmTable,
   LmTabs,
   LmToast,
   LmWindow,
@@ -30,6 +31,7 @@ import '@lumbre-ui/components/format-number';
 import '@lumbre-ui/components/grid';
 import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
+import '@lumbre-ui/components/list';
 import '@lumbre-ui/components/menu';
 import '@lumbre-ui/components/option';
 import '@lumbre-ui/components/page-grid';
@@ -45,6 +47,7 @@ import '@lumbre-ui/components/slider';
 import '@lumbre-ui/components/spinner';
 import '@lumbre-ui/components/stack';
 import '@lumbre-ui/components/switch';
+import '@lumbre-ui/components/table';
 import '@lumbre-ui/components/tabs';
 import '@lumbre-ui/components/textarea';
 import '@lumbre-ui/components/toast';
@@ -133,6 +136,30 @@ app.innerHTML = `
           <lm-button type="reset" variant="ghost" size="sm">Reset</lm-button>
         </div>
       </lm-form>
+    </section>
+
+    <section class="section">
+      <h2>List</h2>
+      <lm-list selection-mode="single" value="inbox" label="Folders">
+        <lm-list-item value="inbox">
+          <lm-icon slot="media" name="search"></lm-icon>
+          <span slot="label">Inbox</span>
+          <span slot="description">12 unread</span>
+        </lm-list-item>
+        <lm-list-item value="sent">
+          <lm-icon slot="media" name="info"></lm-icon>
+          <span slot="label">Sent</span>
+        </lm-list-item>
+        <lm-list-item value="archive" disabled>
+          <lm-icon slot="media" name="close"></lm-icon>
+          <span slot="label">Archive</span>
+        </lm-list-item>
+      </lm-list>
+    </section>
+
+    <section class="section">
+      <h2>Table</h2>
+      <lm-table id="demo-table" caption="Team" striped sticky-header></lm-table>
     </section>
 
     <section class="section">
@@ -548,10 +575,10 @@ app.innerHTML = `
           <span class="avatar">A</span>
           <span>Team</span>
         </lm-tab>
-        <lm-tab name="archive">Archive</lm-tab>
+        <lm-tab name="close">Archive</lm-tab>
         <lm-panel slot="panel" name="inbox"><p>Arbitrary content in the tab trigger.</p></lm-panel>
         <lm-panel slot="panel" name="team"><p>Icons, avatars, badges and text all fit.</p></lm-panel>
-        <lm-panel slot="panel" name="archive"><p>Nothing archived.</p></lm-panel>
+        <lm-panel slot="panel" name="close"><p>Nothing archived.</p></lm-panel>
       </lm-tabs>
     </section>
 
@@ -1076,6 +1103,19 @@ function wireOpen(buttonId: string, targetId: string): void {
 
 const demoWindow = document.querySelector<LmWindow>('#demo-window');
 const demoConsole = document.querySelector<LmWindow>('#demo-console');
+const demoTable = document.querySelector<LmTable>('#demo-table');
+if (demoTable) {
+  demoTable.columns = [
+    { key: 'name', label: 'Name', sortable: true },
+    { key: 'role', label: 'Role' },
+    { key: 'status', label: 'Status', align: 'end' },
+  ];
+  demoTable.rows = [
+    { name: 'Ada Lovelace', role: 'Engineer', status: 'Active' },
+    { name: 'Grace Hopper', role: 'Admiral', status: 'Active' },
+    { name: 'Alan Turing', role: 'Researcher', status: 'Away' },
+  ];
+}
 
 const detachedPanels = new WeakMap<
   LmWindow,

@@ -120,6 +120,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-list",
+    "path": "packages/components/dist/list/index.js",
+    "limit": "1.8 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-menu",
     "path": "packages/components/dist/menu/index.js",
     "limit": "4 kB",
@@ -207,6 +213,12 @@
     "name": "lm-switch",
     "path": "packages/components/dist/switch/index.js",
     "limit": "2.3 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-table",
+    "path": "packages/components/dist/table/index.js",
+    "limit": "1.6 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

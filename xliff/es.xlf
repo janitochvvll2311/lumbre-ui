@@ -150,6 +150,14 @@
   <source>Resize panels</source>
   <target state="translated">Redimensionar paneles</target>
 </trans-unit>
+<trans-unit id="list.label">
+  <source>List</source>
+  <target state="translated">Lista</target>
+</trans-unit>
+<trans-unit id="table.empty">
+  <source>No data</source>
+  <target state="translated">Sin datos</target>
+</trans-unit>
 </body>
 </file>
 </xliff>
