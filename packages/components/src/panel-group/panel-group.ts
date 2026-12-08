@@ -1,5 +1,6 @@
 import { html, type PropertyValues } from 'lit';
 import {
+  createId,
   defineElement,
   LumbreElement,
   RelocationController,
@@ -34,6 +35,7 @@ const MIN_SIZE = 10;
  * @fires lm-panel-resize - Emitted after resizing. `detail` has `orientation` and `sizes`.
  * @fires lm-panel-move - Emitted after moving a panel between zones.
  * @fires lm-panel-reorder - Emitted after reordering a panel inside a zone.
+ * @fires lm-panel-split - Emitted after creating an automatic split zone.
  */
 export class LmPanelGroup extends LumbreElement {
   static styles = panelGroupStyles;
@@ -60,6 +62,11 @@ export class LmPanelGroup extends LumbreElement {
   private dragSizes: number[] = [];
   private relocationPanel: LmPanel | null = null;
   private relocationSource: LmPanelZone | null = null;
+  private relocationSourceElement: HTMLElement | null = null;
+  private relocationKind: 'panel' | 'tab' = 'panel';
+  private previewTarget: LmPanelZone | null = null;
+  private splitTarget: LmPanelZone | null = null;
+  private splitSide: 'left' | 'right' | 'top' | 'bottom' | null = null;
 
   private readonly resizable = new ResizableController(this, {
     orientation: () => this.orientation,
@@ -78,13 +85,10 @@ export class LmPanelGroup extends LumbreElement {
     targetAtPoint: (x, y) => this.zoneAtPoint(x, y),
     onStart: () => {
       this.setAttribute('data-relocating', '');
-      this.relocationPanel?.setAttribute('data-relocating', '');
-      this.relocationSource?.setAttribute('data-relocating', '');
+      this.setAttribute('data-relocation-kind', this.relocationKind);
+      this.relocationSourceElement?.setAttribute('data-relocating', '');
     },
-    onTargetChange: (target, previous) => {
-      previous?.removeAttribute('data-drop-target');
-      if (target) target.setAttribute('data-drop-target', '');
-    },
+    onMove: (target, event) => this.updatePreview(target, event),
     onDrop: (target, event) => this.finishRelocation(target, event),
     onCancel: () => this.finishRelocation(null),
   });
@@ -267,8 +271,14 @@ export class LmPanelGroup extends LumbreElement {
     const result = this.panelAndZoneFromPath(path);
     if (!result) return false;
 
+    const tab = path.find(
+      (node): node is HTMLElement =>
+        node instanceof HTMLElement && node.hasAttribute('data-lm-panel-tab'),
+    );
     this.relocationPanel = result.panel;
     this.relocationSource = result.zone;
+    this.relocationKind = tab ? 'tab' : 'panel';
+    this.relocationSourceElement = tab ?? result.panel;
     this.relocation.start(event);
     return true;
   }
@@ -293,17 +303,53 @@ export class LmPanelGroup extends LumbreElement {
     return null;
   }
 
+  private updatePreview(target: LmPanelZone | null, event: PointerEvent): void {
+    if (target !== this.previewTarget) {
+      this.clearDropTarget(this.previewTarget);
+      this.previewTarget = target;
+    }
+    this.splitTarget = null;
+    this.splitSide = null;
+    if (!target) return;
+
+    const side =
+      this.relocationKind !== 'tab' || target !== this.relocationSource
+        ? this.splitSideAt(target, event.clientX, event.clientY)
+        : null;
+    target.removeAttribute('data-drop-target');
+    target.removeAttribute('data-drop-split');
+    if (side) {
+      this.splitTarget = target;
+      this.splitSide = side;
+      target.setAttribute('data-drop-split', side);
+    } else {
+      target.setAttribute('data-drop-target', '');
+    }
+  }
+
   private finishRelocation(target: LmPanelZone | null, event?: PointerEvent): void {
     const panel = this.relocationPanel;
     const source = this.relocationSource;
+    const splitTarget = this.splitTarget;
+    const splitSide = this.splitSide;
+    const sourceElement = this.relocationSourceElement;
+
     this.relocationPanel = null;
     this.relocationSource = null;
+    this.relocationSourceElement = null;
+    this.previewTarget = null;
+    this.splitTarget = null;
+    this.splitSide = null;
     this.removeAttribute('data-relocating');
-    this.relocationZones().forEach((zone) => zone.removeAttribute('data-drop-target'));
-    panel?.removeAttribute('data-relocating');
-    source?.removeAttribute('data-relocating');
+    this.removeAttribute('data-relocation-kind');
+    this.relocationZones().forEach((zone) => this.clearDropTarget(zone));
+    sourceElement?.removeAttribute('data-relocating');
 
     if (!panel || !source || !target) return;
+    if (splitTarget && splitSide) {
+      this.splitZone(splitTarget, splitSide, panel, source);
+      return;
+    }
     if (target !== source) {
       this.movePanel(panel, source, target);
       return;
@@ -320,6 +366,70 @@ export class LmPanelGroup extends LumbreElement {
       });
     }
     void source.updateComplete.then(() => source.focusPanel(panel.name));
+  }
+
+  private clearDropTarget(zone: LmPanelZone | null): void {
+    zone?.removeAttribute('data-drop-target');
+    zone?.removeAttribute('data-drop-split');
+  }
+
+  private splitSideAt(
+    zone: LmPanelZone,
+    x: number,
+    y: number,
+  ): 'left' | 'right' | 'top' | 'bottom' | null {
+    const rect = zone.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return null;
+    const distances = [
+      { side: 'left' as const, value: (x - rect.left) / rect.width },
+      { side: 'right' as const, value: (rect.right - x) / rect.width },
+      { side: 'top' as const, value: (y - rect.top) / rect.height },
+      { side: 'bottom' as const, value: (rect.bottom - y) / rect.height },
+    ].sort((a, b) => a.value - b.value);
+    const nearest = distances[0];
+    return nearest && nearest.value <= 0.25 ? nearest.side : null;
+  }
+
+  private splitZone(
+    target: LmPanelZone,
+    side: 'left' | 'right' | 'top' | 'bottom',
+    panel: LmPanel,
+    source: LmPanelZone,
+  ): void {
+    const parent = target.parentElement;
+    if (!(parent instanceof HTMLElement)) return;
+
+    const group = document.createElement('lm-panel-group') as LmPanelGroup;
+    const newZone = document.createElement('lm-panel-zone') as LmPanelZone;
+    const originalSize = target.size;
+    const name = createId('lm-panel-zone');
+    const horizontal = side === 'left' || side === 'right';
+
+    group.orientation = horizontal ? 'horizontal' : 'vertical';
+    group.autoCreated = true;
+    group.size = Number.isFinite(originalSize) ? originalSize : 50;
+    newZone.name = name;
+    newZone.label = panel.heading || panel.name || name;
+    newZone.autoCreated = true;
+    newZone.size = 50;
+    newZone.relocatable = this.relocationRoot.relocatable;
+    target.size = 50;
+
+    target.replaceWith(group);
+    group.append(target);
+    newZone.append(panel);
+    if (side === 'left' || side === 'top') group.insertBefore(newZone, target);
+    else group.append(newZone);
+
+    newZone.select(panel.name);
+    void newZone.updateComplete.then(() => newZone.focusPanel(panel.name));
+    this.emit('lm-panel-split', {
+      target: target.name,
+      zone: name,
+      orientation: group.orientation,
+      side,
+    });
+    this.emit('lm-panel-move', { name: panel.name, from: source.name, to: name });
   }
 
   private movePanel(panel: LmPanel, source: LmPanelZone, target: LmPanelZone): void {

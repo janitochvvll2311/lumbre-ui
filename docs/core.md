@@ -509,7 +509,8 @@ const relocation = new RelocationController(group, {
 ```
 
 - `start(event)` begins a primary-pointer gesture and prevents the default drag.
-- `onStart`, `onTargetChange`, `onDrop` and `onCancel` carry the gesture state.
+- `onStart`, `onTargetChange`, `onMove`, `onDrop` and `onCancel` carry the gesture state.
+- `onMove` runs on every pointer move, so hosts can update edge-preview effects even when the target zone does not change.
 - Escape and `pointercancel` cancel and clear the current target.
 - `hostDisconnected()` and `destroy()` remove document listeners.
 - Target discovery, visual feedback, keyboard moves and state live in the host.

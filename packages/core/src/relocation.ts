@@ -8,7 +8,9 @@ export interface RelocationControllerOptions<T extends HTMLElement> {
   /** Called when a relocation gesture starts. */
   onStart?: (event: PointerEvent) => void;
   /** Called when the drop target changes. */
-  onTargetChange?: (target: T | null, previous: T | null) => void;
+  onTargetChange?: (target: T | null, previous: T | null, event?: PointerEvent) => void;
+  /** Called on every pointer move with the current target. */
+  onMove?: (target: T | null, event: PointerEvent) => void;
   /** Called on pointerup. The target is `null` outside a valid destination. */
   onDrop: (target: T | null, event: PointerEvent) => void;
   /** Called when Escape or pointercancel aborts the gesture. */
@@ -57,10 +59,11 @@ export class RelocationController<T extends HTMLElement> implements ReactiveCont
   private readonly handlePointerMove = (event: PointerEvent): void => {
     if (!this.active) return;
     const next = this.options.targetAtPoint(event.clientX, event.clientY);
+    this.options.onMove?.(next, event);
     if (next === this.target) return;
     const previous = this.target;
     this.target = next;
-    this.options.onTargetChange?.(next, previous);
+    this.options.onTargetChange?.(next, previous, event);
   };
 
   private readonly handlePointerUp = (event: PointerEvent): void => {
