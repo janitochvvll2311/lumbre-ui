@@ -89,6 +89,10 @@ describe('lm-panel-group in the browser', () => {
     const main = document.createElement('main');
     main.append(group);
     document.body.append(main);
+    const outside = document.createElement('button');
+    outside.textContent = 'Outside';
+    document.body.append(outside);
+    outside.focus();
     await group.updateComplete;
     const zone = group.querySelector('lm-panel-zone') as LmPanelZone;
     await zone.updateComplete;
@@ -115,10 +119,17 @@ describe('lm-panel-group in the browser', () => {
         clientY: targetRect.top + targetRect.height / 2,
       }),
     );
-    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    document.dispatchEvent(
+      new PointerEvent('pointerup', {
+        bubbles: true,
+        clientX: targetRect.right - 2,
+        clientY: targetRect.top + targetRect.height / 2,
+      }),
+    );
     await group.updateComplete;
 
     expect(zone.panels.map((panel) => panel.name)).toEqual(['b', 'c', 'a']);
+    expect(document.activeElement).toBe(outside);
   });
 
   it('splits the target zone when dropping near an edge', async () => {
