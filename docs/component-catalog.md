@@ -120,14 +120,14 @@ to every template. The pair costs about 1 kB each and keeps intent explicit.
 
 ### `*-item` pairs
 
-| Pair                                   | Decision | Reason                                                                                                                            |
-| -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `lm-accordion` + `lm-details`          | Keep     | The detail owns the native summary, panel, open state and `lm-toggle`; the accordion coordinates single mode and keyboard focus.  |
-| `lm-breadcrumb` + `lm-breadcrumb-item` | Keep     | The parent coordinates first/separator/current; the item owns link/current rendering.                                             |
-| `lm-list` + `lm-option`                | Keep     | The shared option owns value, selection, disabled and media/description slots.                                                    |
-| `lm-menu` + `lm-menu-item`             | Keep     | The item owns link/button semantics, submenu trigger and safe-triangle behavior.                                                  |
-| `lm-tree` + `lm-tree-item`             | Keep     | The item owns expansion, lazy children, selection and `treeitem` semantics.                                                       |
-| `lm-option`                            | Keep     | Rich option shared by select and menu; not a pair but the same item contract.                                                     |
+| Pair                                   | Decision | Reason                                                                                                                           |
+| -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `lm-accordion` + `lm-details`          | Keep     | The detail owns the native summary, panel, open state and `lm-toggle`; the accordion coordinates single mode and keyboard focus. |
+| `lm-breadcrumb` + `lm-breadcrumb-item` | Keep     | The parent coordinates first/separator/current; the item owns link/current rendering.                                            |
+| `lm-list` + `lm-option`                | Keep     | The shared option owns value, selection, disabled and media/description slots.                                                   |
+| `lm-menu` + `lm-menu-item`             | Keep     | The item owns link/button semantics, submenu trigger and safe-triangle behavior.                                                 |
+| `lm-tree` + `lm-tree-item`             | Keep     | The item owns expansion, lazy children, selection and `treeitem` semantics.                                                      |
+| `lm-option`                            | Keep     | Rich option shared by select and menu; not a pair but the same item contract.                                                    |
 
 Removing an item element would move its slots, state and ARIA into the parent,
 making the parent larger and preventing per-item composition. None of the

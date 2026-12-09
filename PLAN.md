@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **Fases 1–3.5 completadas; Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table` y `lm-tree` ya están implementados; quedan `lm-date-picker` y la validación con apps piloto. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Router y wrappers React están hechos. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta la fase de publicación del repositorio.
+> Estado: **Fases 1–3.5 completadas; Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table` y `lm-tree` ya están implementados; quedan `lm-date-picker` y la validación con apps piloto. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta la fase de publicación del repositorio.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -594,7 +594,7 @@ Estado: **completada**.
 
 Estado: **completada**.
 
-- [x] `lm-list` y `lm-list-item` con selección simple/múltiple, roving focus y eventos puros.
+- [x] `lm-list` con selección simple/múltiple, roving focus y eventos puros; `lm-option` es la fila compartida con select.
 - [x] `lm-table` simple.
 - [x] `lm-tree` y `lm-tree-item` con selección simple/múltiple y carga lazy mediante `has-children` + `lm-expand`.
 - [x] `lm-empty-state`.
@@ -602,6 +602,8 @@ Estado: **completada**.
 - [x] `lm-alert` con tones, slots y cierre.
 - [x] `lm-progress` lineal y circular, determinado e indeterminado.
 - [x] `lm-popover` genérico sobre `LumbreOverlayElement`.
+- [x] `lm-details` nativo y `lm-accordion` como coordinador de disclosures.
+- [x] `lm-breadcrumb` con separador de padre, override por item y `auto-current`.
 
 ### Fase 4 — Componentes complejos
 
@@ -757,3 +759,6 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-09 | `lm-combobox` descartado antes de `1.0`                    | Redundante con `lm-select`; la búsqueda inline se compone con input + popover + list           |
 | 2026-12-09 | `lm-stack`/`lm-cluster` renombrados a `lm-column`/`lm-row` | Los nombres describen el eje y el wrap sin ambigüedad; se mantiene la separación de primitivas |
 | 2026-12-09 | `lm-dropdown` eliminado antes de `1.0`                     | Se solapa con `lm-select` y `lm-menu`; sin uso previsto en las apps piloto                     |
+| 2026-12-09 | `lm-list-item` fusionado en `lm-option`                    | Select y list comparten fila, estados y estilos                                                |
+| 2026-12-09 | `lm-accordion-item` sustituido por `lm-details`            | `<details>/<summary>` cubre el disclosure; el acordeón conserva single y teclado               |
+| 2026-12-09 | Breadcrumb automatizado por el padre                       | El padre aplica separador, primer item y `auto-current`; el item sigue siendo el hijo          |
