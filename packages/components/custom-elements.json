@@ -395,202 +395,198 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/alert/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmAlert",
-          "declaration": {
-            "name": "LmAlert",
-            "module": "./alert.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "AlertTone",
-          "declaration": {
-            "name": "AlertTone",
-            "module": "./alert.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/alert/alert.ts",
+      "path": "packages/components/src/card/card.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "An inline message with semantic tones, optional actions and dismissal.",
-          "name": "LmAlert",
+          "description": "A surface that groups related content.\n\nUse the default slot for the body and the optional `media`, `header` and\n`footer` slots for the other regions. Cards do not add heading semantics:\nchoose the right heading level inside the slotted content.",
+          "name": "LmCard",
+          "cssProperties": [
+            {
+              "description": "Surface background.",
+              "name": "--lm-card-bg"
+            },
+            {
+              "description": "Surface border color.",
+              "name": "--lm-card-border"
+            },
+            {
+              "description": "Inner padding.",
+              "name": "--lm-card-padding"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-card-radius"
+            },
+            {
+              "description": "Surface shadow.",
+              "name": "--lm-card-shadow"
+            }
+          ],
           "cssParts": [
             {
-              "description": "The alert surface.",
+              "description": "The card surface.",
               "name": "base"
             },
             {
-              "description": "Icon wrapper.",
-              "name": "icon"
+              "description": "The media region.",
+              "name": "media"
             },
             {
-              "description": "Content wrapper.",
-              "name": "content"
+              "description": "The header region.",
+              "name": "header"
             },
             {
-              "description": "Heading.",
-              "name": "heading"
-            },
-            {
-              "description": "Body slot wrapper.",
+              "description": "The body region.",
               "name": "body"
             },
             {
-              "description": "Actions wrapper.",
-              "name": "actions"
-            },
-            {
-              "description": "Dismiss button.",
-              "name": "close"
+              "description": "The footer region.",
+              "name": "footer"
             }
           ],
           "slots": [
             {
-              "description": "Alert body.",
+              "description": "The card body.",
               "name": ""
             },
             {
-              "description": "Leading icon.",
-              "name": "icon"
+              "description": "Edge-to-edge media above the body.",
+              "name": "media"
             },
             {
-              "description": "Replaces the heading.",
-              "name": "heading"
+              "description": "Title or summary above the body.",
+              "name": "header"
             },
             {
-              "description": "Action buttons.",
-              "name": "actions"
+              "description": "Actions or metadata below the body.",
+              "name": "footer"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "tone",
+              "name": "variant",
               "privacy": "public",
               "type": {
-                "text": "AlertTone"
+                "text": "CardVariant"
               },
-              "description": "Semantic tone.",
-              "default": "'neutral'",
-              "attribute": "tone",
+              "description": "Visual treatment.",
+              "default": "'default'",
+              "attribute": "variant",
               "reflects": true
             },
             {
               "kind": "field",
-              "name": "heading",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Optional heading.",
-              "default": "''",
-              "attribute": "heading"
-            },
-            {
-              "kind": "field",
-              "name": "dismissible",
-              "privacy": "public",
+              "name": "hasMedia",
+              "privacy": "private",
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows the dismiss button.",
               "default": "false",
-              "attribute": "dismissible",
-              "reflects": true
+              "attribute": "hasMedia"
             },
             {
               "kind": "field",
-              "name": "open",
-              "privacy": "public",
+              "name": "hasHeader",
+              "privacy": "private",
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the alert is visible.",
-              "default": "true",
-              "attribute": "open",
-              "reflects": true
+              "default": "false",
+              "attribute": "hasHeader"
             },
             {
-              "kind": "method",
-              "name": "close",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
+              "kind": "field",
+              "name": "hasFooter",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
               },
-              "description": "Hides the alert and emits `lm-close`."
-            }
-          ],
-          "events": [
+              "default": "false",
+              "attribute": "hasFooter"
+            },
             {
-              "description": "Emitted after the alert is dismissed.",
-              "name": "lm-close"
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
             }
           ],
           "attributes": [
             {
-              "name": "tone",
+              "name": "variant",
               "type": {
-                "text": "AlertTone"
+                "text": "CardVariant"
               },
-              "description": "Semantic tone.",
-              "default": "'neutral'",
-              "fieldName": "tone"
+              "description": "Visual treatment.",
+              "default": "'default'",
+              "fieldName": "variant"
             },
             {
-              "name": "heading",
-              "type": {
-                "text": "string"
-              },
-              "description": "Optional heading.",
-              "default": "''",
-              "fieldName": "heading"
-            },
-            {
-              "name": "dismissible",
+              "name": "hasMedia",
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows the dismiss button.",
               "default": "false",
-              "fieldName": "dismissible"
+              "fieldName": "hasMedia"
             },
             {
-              "name": "open",
+              "name": "hasHeader",
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the alert is visible.",
-              "default": "true",
-              "fieldName": "open"
+              "default": "false",
+              "fieldName": "hasHeader"
+            },
+            {
+              "name": "hasFooter",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasFooter"
             }
           ],
           "superclass": {
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-alert",
+          "tagName": "lm-card",
           "customElement": true,
-          "summary": "Inline alert or banner."
+          "summary": "Content surface with optional media, header and footer regions."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmAlert",
+          "name": "LmCard",
           "declaration": {
-            "name": "LmAlert",
-            "module": "packages/components/src/alert/alert.ts"
+            "name": "LmCard",
+            "module": "packages/components/src/card/card.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/card/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCard",
+          "declaration": {
+            "name": "LmCard",
+            "module": "./card.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CardVariant",
+          "declaration": {
+            "name": "CardVariant",
+            "module": "./card.js"
           }
         }
       ]
@@ -982,198 +978,202 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/card/card.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A surface that groups related content.\n\nUse the default slot for the body and the optional `media`, `header` and\n`footer` slots for the other regions. Cards do not add heading semantics:\nchoose the right heading level inside the slotted content.",
-          "name": "LmCard",
-          "cssProperties": [
-            {
-              "description": "Surface background.",
-              "name": "--lm-card-bg"
-            },
-            {
-              "description": "Surface border color.",
-              "name": "--lm-card-border"
-            },
-            {
-              "description": "Inner padding.",
-              "name": "--lm-card-padding"
-            },
-            {
-              "description": "Corner radius.",
-              "name": "--lm-card-radius"
-            },
-            {
-              "description": "Surface shadow.",
-              "name": "--lm-card-shadow"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The card surface.",
-              "name": "base"
-            },
-            {
-              "description": "The media region.",
-              "name": "media"
-            },
-            {
-              "description": "The header region.",
-              "name": "header"
-            },
-            {
-              "description": "The body region.",
-              "name": "body"
-            },
-            {
-              "description": "The footer region.",
-              "name": "footer"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The card body.",
-              "name": ""
-            },
-            {
-              "description": "Edge-to-edge media above the body.",
-              "name": "media"
-            },
-            {
-              "description": "Title or summary above the body.",
-              "name": "header"
-            },
-            {
-              "description": "Actions or metadata below the body.",
-              "name": "footer"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "variant",
-              "privacy": "public",
-              "type": {
-                "text": "CardVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'default'",
-              "attribute": "variant",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "hasMedia",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "hasMedia"
-            },
-            {
-              "kind": "field",
-              "name": "hasHeader",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "hasHeader"
-            },
-            {
-              "kind": "field",
-              "name": "hasFooter",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "hasFooter"
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "variant",
-              "type": {
-                "text": "CardVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'default'",
-              "fieldName": "variant"
-            },
-            {
-              "name": "hasMedia",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasMedia"
-            },
-            {
-              "name": "hasHeader",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasHeader"
-            },
-            {
-              "name": "hasFooter",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasFooter"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-card",
-          "customElement": true,
-          "summary": "Content surface with optional media, header and footer regions."
-        }
-      ],
+      "path": "packages/components/src/alert/index.ts",
+      "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmCard",
+          "name": "LmAlert",
           "declaration": {
-            "name": "LmCard",
-            "module": "packages/components/src/card/card.ts"
+            "name": "LmAlert",
+            "module": "./alert.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "AlertTone",
+          "declaration": {
+            "name": "AlertTone",
+            "module": "./alert.js"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/card/index.ts",
-      "declarations": [],
+      "path": "packages/components/src/alert/alert.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An inline message with semantic tones, optional actions and dismissal.",
+          "name": "LmAlert",
+          "cssParts": [
+            {
+              "description": "The alert surface.",
+              "name": "base"
+            },
+            {
+              "description": "Icon wrapper.",
+              "name": "icon"
+            },
+            {
+              "description": "Content wrapper.",
+              "name": "content"
+            },
+            {
+              "description": "Heading.",
+              "name": "heading"
+            },
+            {
+              "description": "Body slot wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "Actions wrapper.",
+              "name": "actions"
+            },
+            {
+              "description": "Dismiss button.",
+              "name": "close"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Alert body.",
+              "name": ""
+            },
+            {
+              "description": "Leading icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Replaces the heading.",
+              "name": "heading"
+            },
+            {
+              "description": "Action buttons.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "AlertTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'neutral'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional heading.",
+              "default": "''",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "dismissible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the dismiss button.",
+              "default": "false",
+              "attribute": "dismissible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the alert is visible.",
+              "default": "true",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Hides the alert and emits `lm-close`."
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted after the alert is dismissed.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "AlertTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'neutral'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional heading.",
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the dismiss button.",
+              "default": "false",
+              "fieldName": "dismissible"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the alert is visible.",
+              "default": "true",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-alert",
+          "customElement": true,
+          "summary": "Inline alert or banner."
+        }
+      ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmCard",
+          "name": "LmAlert",
           "declaration": {
-            "name": "LmCard",
-            "module": "./card.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "CardVariant",
-          "declaration": {
-            "name": "CardVariant",
-            "module": "./card.js"
+            "name": "LmAlert",
+            "module": "packages/components/src/alert/alert.ts"
           }
         }
       ]
@@ -1710,115 +1710,6 @@
           "declaration": {
             "name": "LmFormatDate",
             "module": "packages/components/src/format-date/format-date.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/divider/divider.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
-          "name": "LmDivider",
-          "cssProperties": [
-            {
-              "description": "Line color.",
-              "name": "--lm-divider-color"
-            },
-            {
-              "description": "Line thickness.",
-              "name": "--lm-divider-thickness"
-            },
-            {
-              "description": "Minimum length of a vertical divider.",
-              "name": "--lm-divider-length"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The separator line.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "vertical",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "attribute": "vertical",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "decorative",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "attribute": "decorative",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "vertical",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "fieldName": "vertical"
-            },
-            {
-              "name": "decorative",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "fieldName": "decorative"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-divider",
-          "customElement": true,
-          "summary": "Horizontal or vertical separator with an optional decorative mode."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "packages/components/src/divider/divider.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/divider/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "./divider.js"
           }
         }
       ]
@@ -2796,6 +2687,115 @@
           "declaration": {
             "name": "SwitchSize",
             "module": "./switch.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/divider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
+          "name": "LmDivider",
+          "cssProperties": [
+            {
+              "description": "Line color.",
+              "name": "--lm-divider-color"
+            },
+            {
+              "description": "Line thickness.",
+              "name": "--lm-divider-thickness"
+            },
+            {
+              "description": "Minimum length of a vertical divider.",
+              "name": "--lm-divider-length"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The separator line.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "vertical",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "attribute": "vertical",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "attribute": "decorative",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "vertical",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "fieldName": "vertical"
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "fieldName": "decorative"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-divider",
+          "customElement": true,
+          "summary": "Horizontal or vertical separator with an optional decorative mode."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "packages/components/src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "./divider.js"
           }
         }
       ]
@@ -14472,316 +14472,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/drawer/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDrawer",
-          "declaration": {
-            "name": "LmDrawer",
-            "module": "./drawer.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DrawerPlacement",
-          "declaration": {
-            "name": "DrawerPlacement",
-            "module": "./drawer.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DrawerSize",
-          "declaration": {
-            "name": "DrawerSize",
-            "module": "./drawer.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/drawer/drawer.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A modal drawer anchored to a viewport edge.",
-          "name": "LmDrawer",
-          "cssProperties": [
-            {
-              "description": "Inline size for start/end drawers.",
-              "name": "--lm-drawer-size"
-            },
-            {
-              "description": "Maximum height for top/bottom drawers.",
-              "name": "--lm-drawer-max-block"
-            },
-            {
-              "description": "Radius for top/bottom drawers.",
-              "name": "--lm-drawer-radius"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The native dialog surface.",
-              "name": "dialog"
-            },
-            {
-              "description": "The header wrapper.",
-              "name": "header"
-            },
-            {
-              "description": "The title element.",
-              "name": "title"
-            },
-            {
-              "description": "The close button.",
-              "name": "close"
-            },
-            {
-              "description": "The body wrapper.",
-              "name": "body"
-            },
-            {
-              "description": "The footer wrapper.",
-              "name": "footer"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Drawer body.",
-              "name": ""
-            },
-            {
-              "description": "Header content. Takes precedence over `label`.",
-              "name": "header"
-            },
-            {
-              "description": "Footer actions.",
-              "name": "footer"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "placement",
-              "privacy": "public",
-              "type": {
-                "text": "DrawerPlacement"
-              },
-              "description": "Edge where the drawer is anchored.",
-              "default": "'end'",
-              "attribute": "placement",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "DrawerSize"
-              },
-              "description": "Drawer width for start/end placements.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "closeLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "protected",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "openDetail",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "Record<string, unknown>"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the drawer opens. `detail` includes placement and size.",
-              "name": "lm-open"
-            },
-            {
-              "description": "Cancelable before closing. `detail.reason` is the source.",
-              "name": "lm-before-close"
-            },
-            {
-              "description": "Emitted when the drawer closes. `detail.reason` is the source.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "placement",
-              "type": {
-                "text": "DrawerPlacement"
-              },
-              "description": "Edge where the drawer is anchored.",
-              "default": "'end'",
-              "fieldName": "placement"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "DrawerSize"
-              },
-              "description": "Drawer width for start/end placements.",
-              "default": "'md'",
-              "fieldName": "size"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreModalElement",
-            "package": "@lumbre-ui/core/modal"
-          },
-          "tagName": "lm-drawer",
-          "customElement": true,
-          "summary": "Side or edge modal with native dialog semantics."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDrawer",
-          "declaration": {
-            "name": "LmDrawer",
-            "module": "packages/components/src/drawer/drawer.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/option/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmOption",
-          "declaration": {
-            "name": "LmOption",
-            "module": "./option.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/option/option.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A rich option for `lm-select`, `lm-list` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout. Selection\nstate is managed by the parent component.",
-          "name": "LmOption",
-          "cssProperties": [
-            {
-              "description": "Minimum row height (2.25rem by default).",
-              "name": "--lm-option-min-block"
-            },
-            {
-              "description": "Space between media and content.",
-              "name": "--lm-option-gap"
-            },
-            {
-              "description": "Primary text color.",
-              "name": "--lm-option-label-color"
-            },
-            {
-              "description": "Secondary text color.",
-              "name": "--lm-option-description-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The item row.",
-              "name": "base"
-            },
-            {
-              "description": "The media wrapper.",
-              "name": "media"
-            },
-            {
-              "description": "The label and description wrapper.",
-              "name": "content"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Arbitrary option content.",
-              "name": ""
-            },
-            {
-              "description": "Optional visual content such as an avatar or icon.",
-              "name": "media"
-            },
-            {
-              "description": "Primary text.",
-              "name": "label"
-            },
-            {
-              "description": "Secondary text.",
-              "name": "description"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the option is selected. Managed by the parent listbox.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the option is selected. Managed by the parent listbox.",
-              "default": "false",
-              "fieldName": "selected"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreItemElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-option",
-          "customElement": true,
-          "summary": "Rich selectable option with arbitrary content."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmOption",
-          "declaration": {
-            "name": "LmOption",
-            "module": "packages/components/src/option/option.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/skeleton/skeleton.ts",
       "declarations": [
         {
@@ -15097,6 +14787,316 @@
           "declaration": {
             "name": "SkeletonVariant",
             "module": "./skeleton.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/option/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "./option.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/option/option.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A rich option for `lm-select`, `lm-list` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout. Selection\nstate is managed by the parent component.",
+          "name": "LmOption",
+          "cssProperties": [
+            {
+              "description": "Minimum row height (2.25rem by default).",
+              "name": "--lm-option-min-block"
+            },
+            {
+              "description": "Space between media and content.",
+              "name": "--lm-option-gap"
+            },
+            {
+              "description": "Primary text color.",
+              "name": "--lm-option-label-color"
+            },
+            {
+              "description": "Secondary text color.",
+              "name": "--lm-option-description-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The item row.",
+              "name": "base"
+            },
+            {
+              "description": "The media wrapper.",
+              "name": "media"
+            },
+            {
+              "description": "The label and description wrapper.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Arbitrary option content.",
+              "name": ""
+            },
+            {
+              "description": "Optional visual content such as an avatar or icon.",
+              "name": "media"
+            },
+            {
+              "description": "Primary text.",
+              "name": "label"
+            },
+            {
+              "description": "Secondary text.",
+              "name": "description"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the option is selected. Managed by the parent listbox.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the option is selected. Managed by the parent listbox.",
+              "default": "false",
+              "fieldName": "selected"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreItemElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-option",
+          "customElement": true,
+          "summary": "Rich selectable option with arbitrary content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "packages/components/src/option/option.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/drawer/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDrawer",
+          "declaration": {
+            "name": "LmDrawer",
+            "module": "./drawer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DrawerPlacement",
+          "declaration": {
+            "name": "DrawerPlacement",
+            "module": "./drawer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DrawerSize",
+          "declaration": {
+            "name": "DrawerSize",
+            "module": "./drawer.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/drawer/drawer.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A modal drawer anchored to a viewport edge.",
+          "name": "LmDrawer",
+          "cssProperties": [
+            {
+              "description": "Inline size for start/end drawers.",
+              "name": "--lm-drawer-size"
+            },
+            {
+              "description": "Maximum height for top/bottom drawers.",
+              "name": "--lm-drawer-max-block"
+            },
+            {
+              "description": "Radius for top/bottom drawers.",
+              "name": "--lm-drawer-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native dialog surface.",
+              "name": "dialog"
+            },
+            {
+              "description": "The header wrapper.",
+              "name": "header"
+            },
+            {
+              "description": "The title element.",
+              "name": "title"
+            },
+            {
+              "description": "The close button.",
+              "name": "close"
+            },
+            {
+              "description": "The body wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "The footer wrapper.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Drawer body.",
+              "name": ""
+            },
+            {
+              "description": "Header content. Takes precedence over `label`.",
+              "name": "header"
+            },
+            {
+              "description": "Footer actions.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "DrawerPlacement"
+              },
+              "description": "Edge where the drawer is anchored.",
+              "default": "'end'",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "DrawerSize"
+              },
+              "description": "Drawer width for start/end placements.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openDetail",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Record<string, unknown>"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the drawer opens. `detail` includes placement and size.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Cancelable before closing. `detail.reason` is the source.",
+              "name": "lm-before-close"
+            },
+            {
+              "description": "Emitted when the drawer closes. `detail.reason` is the source.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "placement",
+              "type": {
+                "text": "DrawerPlacement"
+              },
+              "description": "Edge where the drawer is anchored.",
+              "default": "'end'",
+              "fieldName": "placement"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "DrawerSize"
+              },
+              "description": "Drawer width for start/end placements.",
+              "default": "'md'",
+              "fieldName": "size"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreModalElement",
+            "package": "@lumbre-ui/core/modal"
+          },
+          "tagName": "lm-drawer",
+          "customElement": true,
+          "summary": "Side or edge modal with native dialog semantics."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDrawer",
+          "declaration": {
+            "name": "LmDrawer",
+            "module": "packages/components/src/drawer/drawer.ts"
           }
         }
       ]
@@ -19822,7 +19822,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A navigation trail for the current page position.\n\nThe default slot takes `lm-breadcrumb-item` children. The container renders\na labelled navigation landmark and an ordered list; each item supplies its\nown separator and link semantics.",
+          "description": "A navigation trail for the current page position.\n\nThe default slot takes `lm-breadcrumb-item` children. The container\ncoordinates the trail: it marks the first item, applies the default\nseparator and can mark the last item as the current page.",
           "name": "LmBreadcrumb",
           "cssProperties": [
             {
@@ -19869,6 +19869,63 @@
               "description": "Accessible name for the navigation landmark.",
               "default": "''",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "separator",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Default separator applied to items without an explicit one.",
+              "default": "'›'",
+              "attribute": "separator"
+            },
+            {
+              "kind": "field",
+              "name": "autoCurrent",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the last item as current when no item declares `current`.",
+              "default": "true",
+              "attribute": "auto-current",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "autoCurrentItem",
+              "type": {
+                "text": "LmBreadcrumbItem | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "LmBreadcrumbItem[]"
+              },
+              "description": "Direct breadcrumb items, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
             }
           ],
           "attributes": [
@@ -19880,6 +19937,24 @@
               "description": "Accessible name for the navigation landmark.",
               "default": "''",
               "fieldName": "label"
+            },
+            {
+              "name": "separator",
+              "type": {
+                "text": "string"
+              },
+              "description": "Default separator applied to items without an explicit one.",
+              "default": "'›'",
+              "fieldName": "separator"
+            },
+            {
+              "name": "auto-current",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the last item as current when no item declares `current`.",
+              "default": "true",
+              "fieldName": "autoCurrent"
             }
           ],
           "superclass": {
@@ -19974,6 +20049,18 @@
               "description": "Separator rendered before the step.",
               "default": "'›'",
               "attribute": "separator"
+            },
+            {
+              "kind": "field",
+              "name": "first",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether this is the first step. Managed by `lm-breadcrumb`.",
+              "default": "false",
+              "attribute": "first",
+              "reflects": true
             }
           ],
           "attributes": [
@@ -20003,6 +20090,15 @@
               "description": "Separator rendered before the step.",
               "default": "'›'",
               "fieldName": "separator"
+            },
+            {
+              "name": "first",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether this is the first step. Managed by `lm-breadcrumb`.",
+              "default": "false",
+              "fieldName": "first"
             }
           ],
           "superclass": {

@@ -39,6 +39,54 @@ describe('lm-breadcrumb', () => {
 
     expect(breadcrumb.shadowRoot?.querySelector('nav')?.getAttribute('aria-label')).toBe('Ruta');
   });
+
+  it('marks the last item as current by default', async () => {
+    const breadcrumb = document.createElement('lm-breadcrumb') as LmBreadcrumb;
+    breadcrumb.innerHTML = `
+      <lm-breadcrumb-item href="/">Home</lm-breadcrumb-item>
+      <lm-breadcrumb-item href="/library">Library</lm-breadcrumb-item>
+      <lm-breadcrumb-item>Data</lm-breadcrumb-item>
+    `;
+    document.body.append(breadcrumb);
+    await breadcrumb.updateComplete;
+    const items = [...breadcrumb.querySelectorAll('lm-breadcrumb-item')] as LmBreadcrumbItem[];
+    await Promise.all(items.map((item) => item.updateComplete));
+
+    expect(items[2]?.current).toBe(true);
+    expect(items[2]?.shadowRoot?.querySelector('[aria-current="page"]')).not.toBeNull();
+  });
+
+  it('applies the parent separator and lets items override it', async () => {
+    const breadcrumb = document.createElement('lm-breadcrumb') as LmBreadcrumb;
+    breadcrumb.separator = '/';
+    breadcrumb.innerHTML = `
+      <lm-breadcrumb-item href="/">Home</lm-breadcrumb-item>
+      <lm-breadcrumb-item href="/library" separator="·">Library</lm-breadcrumb-item>
+      <lm-breadcrumb-item>Data</lm-breadcrumb-item>
+    `;
+    document.body.append(breadcrumb);
+    await breadcrumb.updateComplete;
+    const items = [...breadcrumb.querySelectorAll('lm-breadcrumb-item')] as LmBreadcrumbItem[];
+    await Promise.all(items.map((item) => item.updateComplete));
+
+    expect(items[0]?.separator).toBe('/');
+    expect(items[1]?.separator).toBe('·');
+  });
+
+  it('can opt out of automatic current', async () => {
+    const breadcrumb = document.createElement('lm-breadcrumb') as LmBreadcrumb;
+    breadcrumb.autoCurrent = false;
+    breadcrumb.innerHTML = `
+      <lm-breadcrumb-item href="/">Home</lm-breadcrumb-item>
+      <lm-breadcrumb-item>Data</lm-breadcrumb-item>
+    `;
+    document.body.append(breadcrumb);
+    await breadcrumb.updateComplete;
+    const items = [...breadcrumb.querySelectorAll('lm-breadcrumb-item')] as LmBreadcrumbItem[];
+    await Promise.all(items.map((item) => item.updateComplete));
+
+    expect(items[1]?.current).toBe(false);
+  });
 });
 
 describe('lm-breadcrumb-item', () => {

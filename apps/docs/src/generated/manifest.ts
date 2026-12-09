@@ -316,21 +316,51 @@ export const components: ComponentDoc[] = [
     "tagName": "lm-breadcrumb",
     "name": "LmBreadcrumb",
     "summary": "Accessible breadcrumb navigation landmark.",
-    "description": "A navigation trail for the current page position.\n\nThe default slot takes `lm-breadcrumb-item` children. The container renders\na labelled navigation landmark and an ordered list; each item supplies its\nown separator and link semantics.",
+    "description": "A navigation trail for the current page position.\n\nThe default slot takes `lm-breadcrumb-item` children. The container\ncoordinates the trail: it marks the first item, applies the default\nseparator and can mark the last item as the current page.",
     "attributes": [
+      {
+        "name": "auto-current",
+        "type": "boolean",
+        "default": "true",
+        "description": "Marks the last item as current when no item declares `current`."
+      },
       {
         "name": "label",
         "type": "string",
         "default": "''",
         "description": "Accessible name for the navigation landmark."
+      },
+      {
+        "name": "separator",
+        "type": "string",
+        "default": "'›'",
+        "description": "Default separator applied to items without an explicit one."
       }
     ],
     "properties": [
       {
+        "name": "autoCurrent",
+        "type": "boolean",
+        "default": "true",
+        "description": "Marks the last item as current when no item declares `current`."
+      },
+      {
+        "name": "items",
+        "type": "LmBreadcrumbItem[]",
+        "default": "",
+        "description": "Direct breadcrumb items, in DOM order."
+      },
+      {
         "name": "label",
         "type": "string",
         "default": "''",
         "description": "Accessible name for the navigation landmark."
+      },
+      {
+        "name": "separator",
+        "type": "string",
+        "default": "'›'",
+        "description": "Default separator applied to items without an explicit one."
       }
     ],
     "events": [],
@@ -396,6 +426,12 @@ export const components: ComponentDoc[] = [
         "description": "Marks the step as the current page."
       },
       {
+        "name": "first",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether this is the first step. Managed by `lm-breadcrumb`."
+      },
+      {
         "name": "href",
         "type": "string",
         "default": "''",
@@ -414,6 +450,12 @@ export const components: ComponentDoc[] = [
         "type": "boolean",
         "default": "false",
         "description": "Marks the step as the current page."
+      },
+      {
+        "name": "first",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether this is the first step. Managed by `lm-breadcrumb`."
       },
       {
         "name": "href",
