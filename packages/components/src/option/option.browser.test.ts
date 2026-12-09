@@ -25,11 +25,13 @@ describe('lm-option in the browser', () => {
   it('uses a comfortable default row height', async () => {
     const option = createOption();
     await option.updateComplete;
+    const base = option.shadowRoot?.querySelector('.base') as HTMLElement;
 
     expect(option.getBoundingClientRect().height).toBeGreaterThanOrEqual(35);
-    expect(getComputedStyle(option).minBlockSize).toBe('36px');
+    expect(getComputedStyle(base).minBlockSize).toBe('36px');
 
     option.style.setProperty('--lm-option-min-block', '3rem');
+    expect(getComputedStyle(base).minBlockSize).toBe('48px');
     expect(option.getBoundingClientRect().height).toBeGreaterThanOrEqual(47);
   });
 

@@ -395,198 +395,345 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/card/card.ts",
+      "path": "packages/components/src/row/row.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A surface that groups related content.\n\nUse the default slot for the body and the optional `media`, `header` and\n`footer` slots for the other regions. Cards do not add heading semantics:\nchoose the right heading level inside the slotted content.",
-          "name": "LmCard",
+          "description": "Groups its children in a wrapping horizontal row.",
+          "name": "LmRow",
           "cssProperties": [
             {
-              "description": "Surface background.",
-              "name": "--lm-card-bg"
-            },
-            {
-              "description": "Surface border color.",
-              "name": "--lm-card-border"
-            },
-            {
-              "description": "Inner padding.",
-              "name": "--lm-card-padding"
-            },
-            {
-              "description": "Corner radius.",
-              "name": "--lm-card-radius"
-            },
-            {
-              "description": "Surface shadow.",
-              "name": "--lm-card-shadow"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The card surface.",
-              "name": "base"
-            },
-            {
-              "description": "The media region.",
-              "name": "media"
-            },
-            {
-              "description": "The header region.",
-              "name": "header"
-            },
-            {
-              "description": "The body region.",
-              "name": "body"
-            },
-            {
-              "description": "The footer region.",
-              "name": "footer"
+              "description": "Space between children. Defaults to the `gap` attribute.",
+              "name": "--lm-row-gap"
             }
           ],
           "slots": [
             {
-              "description": "The card body.",
+              "description": "The row content.",
               "name": ""
-            },
-            {
-              "description": "Edge-to-edge media above the body.",
-              "name": "media"
-            },
-            {
-              "description": "Title or summary above the body.",
-              "name": "header"
-            },
-            {
-              "description": "Actions or metadata below the body.",
-              "name": "footer"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "variant",
+              "name": "gap",
               "privacy": "public",
               "type": {
-                "text": "CardVariant"
+                "text": "LayoutGap"
               },
-              "description": "Visual treatment.",
-              "default": "'default'",
-              "attribute": "variant",
+              "description": "Space between children.",
+              "default": "'md'",
+              "attribute": "gap",
               "reflects": true
             },
             {
               "kind": "field",
-              "name": "hasMedia",
-              "privacy": "private",
+              "name": "align",
+              "privacy": "public",
               "type": {
-                "text": "boolean"
+                "text": "LayoutAlign"
               },
-              "default": "false",
-              "attribute": "hasMedia"
+              "description": "Cross-axis alignment of the children.",
+              "default": "'center'",
+              "attribute": "align",
+              "reflects": true
             },
             {
               "kind": "field",
-              "name": "hasHeader",
-              "privacy": "private",
+              "name": "justify",
+              "privacy": "public",
               "type": {
-                "text": "boolean"
+                "text": "LayoutJustify"
               },
-              "default": "false",
-              "attribute": "hasHeader"
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "attribute": "justify",
+              "reflects": true
             },
             {
               "kind": "field",
-              "name": "hasFooter",
-              "privacy": "private",
+              "name": "container",
+              "privacy": "public",
               "type": {
-                "text": "boolean"
+                "text": "LayoutContainer"
               },
-              "default": "false",
-              "attribute": "hasFooter"
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "attribute": "container",
+              "reflects": true
             }
           ],
           "attributes": [
             {
-              "name": "variant",
+              "name": "gap",
               "type": {
-                "text": "CardVariant"
+                "text": "LayoutGap"
               },
-              "description": "Visual treatment.",
-              "default": "'default'",
-              "fieldName": "variant"
+              "description": "Space between children.",
+              "default": "'md'",
+              "fieldName": "gap"
             },
             {
-              "name": "hasMedia",
+              "name": "align",
               "type": {
-                "text": "boolean"
+                "text": "LayoutAlign"
               },
-              "default": "false",
-              "fieldName": "hasMedia"
+              "description": "Cross-axis alignment of the children.",
+              "default": "'center'",
+              "fieldName": "align"
             },
             {
-              "name": "hasHeader",
+              "name": "justify",
               "type": {
-                "text": "boolean"
+                "text": "LayoutJustify"
               },
-              "default": "false",
-              "fieldName": "hasHeader"
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "fieldName": "justify"
             },
             {
-              "name": "hasFooter",
+              "name": "container",
               "type": {
-                "text": "boolean"
+                "text": "LayoutContainer"
               },
-              "default": "false",
-              "fieldName": "hasFooter"
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "fieldName": "container"
             }
           ],
           "superclass": {
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-card",
+          "tagName": "lm-row",
           "customElement": true,
-          "summary": "Content surface with optional media, header and footer regions."
+          "summary": "Horizontal wrapping layout for groups of inline items."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmCard",
+          "name": "LmRow",
           "declaration": {
-            "name": "LmCard",
-            "module": "packages/components/src/card/card.ts"
+            "name": "LmRow",
+            "module": "packages/components/src/row/row.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/card/index.ts",
+      "path": "packages/components/src/row/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmCard",
+          "name": "LmRow",
           "declaration": {
-            "name": "LmCard",
-            "module": "./card.js"
+            "name": "LmRow",
+            "module": "./row.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/alert/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmAlert",
+          "declaration": {
+            "name": "LmAlert",
+            "module": "./alert.js"
           }
         },
         {
           "kind": "js",
-          "name": "CardVariant",
+          "name": "AlertTone",
           "declaration": {
-            "name": "CardVariant",
-            "module": "./card.js"
+            "name": "AlertTone",
+            "module": "./alert.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/alert/alert.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An inline message with semantic tones, optional actions and dismissal.",
+          "name": "LmAlert",
+          "cssParts": [
+            {
+              "description": "The alert surface.",
+              "name": "base"
+            },
+            {
+              "description": "Icon wrapper.",
+              "name": "icon"
+            },
+            {
+              "description": "Content wrapper.",
+              "name": "content"
+            },
+            {
+              "description": "Heading.",
+              "name": "heading"
+            },
+            {
+              "description": "Body slot wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "Actions wrapper.",
+              "name": "actions"
+            },
+            {
+              "description": "Dismiss button.",
+              "name": "close"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Alert body.",
+              "name": ""
+            },
+            {
+              "description": "Leading icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Replaces the heading.",
+              "name": "heading"
+            },
+            {
+              "description": "Action buttons.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "AlertTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'neutral'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional heading.",
+              "default": "''",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "dismissible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the dismiss button.",
+              "default": "false",
+              "attribute": "dismissible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the alert is visible.",
+              "default": "true",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Hides the alert and emits `lm-close`."
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted after the alert is dismissed.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "AlertTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'neutral'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional heading.",
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the dismiss button.",
+              "default": "false",
+              "fieldName": "dismissible"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the alert is visible.",
+              "default": "true",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-alert",
+          "customElement": true,
+          "summary": "Inline alert or banner."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmAlert",
+          "declaration": {
+            "name": "LmAlert",
+            "module": "packages/components/src/alert/alert.ts"
           }
         }
       ]
@@ -978,345 +1125,198 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/alert/index.ts",
+      "path": "packages/components/src/card/card.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A surface that groups related content.\n\nUse the default slot for the body and the optional `media`, `header` and\n`footer` slots for the other regions. Cards do not add heading semantics:\nchoose the right heading level inside the slotted content.",
+          "name": "LmCard",
+          "cssProperties": [
+            {
+              "description": "Surface background.",
+              "name": "--lm-card-bg"
+            },
+            {
+              "description": "Surface border color.",
+              "name": "--lm-card-border"
+            },
+            {
+              "description": "Inner padding.",
+              "name": "--lm-card-padding"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-card-radius"
+            },
+            {
+              "description": "Surface shadow.",
+              "name": "--lm-card-shadow"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The card surface.",
+              "name": "base"
+            },
+            {
+              "description": "The media region.",
+              "name": "media"
+            },
+            {
+              "description": "The header region.",
+              "name": "header"
+            },
+            {
+              "description": "The body region.",
+              "name": "body"
+            },
+            {
+              "description": "The footer region.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The card body.",
+              "name": ""
+            },
+            {
+              "description": "Edge-to-edge media above the body.",
+              "name": "media"
+            },
+            {
+              "description": "Title or summary above the body.",
+              "name": "header"
+            },
+            {
+              "description": "Actions or metadata below the body.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "CardVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'default'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hasMedia",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasMedia"
+            },
+            {
+              "kind": "field",
+              "name": "hasHeader",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasHeader"
+            },
+            {
+              "kind": "field",
+              "name": "hasFooter",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasFooter"
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "CardVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'default'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "hasMedia",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasMedia"
+            },
+            {
+              "name": "hasHeader",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasHeader"
+            },
+            {
+              "name": "hasFooter",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasFooter"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-card",
+          "customElement": true,
+          "summary": "Content surface with optional media, header and footer regions."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCard",
+          "declaration": {
+            "name": "LmCard",
+            "module": "packages/components/src/card/card.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/card/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmAlert",
+          "name": "LmCard",
           "declaration": {
-            "name": "LmAlert",
-            "module": "./alert.js"
+            "name": "LmCard",
+            "module": "./card.js"
           }
         },
         {
           "kind": "js",
-          "name": "AlertTone",
+          "name": "CardVariant",
           "declaration": {
-            "name": "AlertTone",
-            "module": "./alert.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/alert/alert.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "An inline message with semantic tones, optional actions and dismissal.",
-          "name": "LmAlert",
-          "cssParts": [
-            {
-              "description": "The alert surface.",
-              "name": "base"
-            },
-            {
-              "description": "Icon wrapper.",
-              "name": "icon"
-            },
-            {
-              "description": "Content wrapper.",
-              "name": "content"
-            },
-            {
-              "description": "Heading.",
-              "name": "heading"
-            },
-            {
-              "description": "Body slot wrapper.",
-              "name": "body"
-            },
-            {
-              "description": "Actions wrapper.",
-              "name": "actions"
-            },
-            {
-              "description": "Dismiss button.",
-              "name": "close"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Alert body.",
-              "name": ""
-            },
-            {
-              "description": "Leading icon.",
-              "name": "icon"
-            },
-            {
-              "description": "Replaces the heading.",
-              "name": "heading"
-            },
-            {
-              "description": "Action buttons.",
-              "name": "actions"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "AlertTone"
-              },
-              "description": "Semantic tone.",
-              "default": "'neutral'",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "heading",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Optional heading.",
-              "default": "''",
-              "attribute": "heading"
-            },
-            {
-              "kind": "field",
-              "name": "dismissible",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the dismiss button.",
-              "default": "false",
-              "attribute": "dismissible",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the alert is visible.",
-              "default": "true",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "method",
-              "name": "close",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Hides the alert and emits `lm-close`."
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted after the alert is dismissed.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "tone",
-              "type": {
-                "text": "AlertTone"
-              },
-              "description": "Semantic tone.",
-              "default": "'neutral'",
-              "fieldName": "tone"
-            },
-            {
-              "name": "heading",
-              "type": {
-                "text": "string"
-              },
-              "description": "Optional heading.",
-              "default": "''",
-              "fieldName": "heading"
-            },
-            {
-              "name": "dismissible",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the dismiss button.",
-              "default": "false",
-              "fieldName": "dismissible"
-            },
-            {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the alert is visible.",
-              "default": "true",
-              "fieldName": "open"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-alert",
-          "customElement": true,
-          "summary": "Inline alert or banner."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmAlert",
-          "declaration": {
-            "name": "LmAlert",
-            "module": "packages/components/src/alert/alert.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/row/row.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Groups its children in a wrapping horizontal row.",
-          "name": "LmRow",
-          "cssProperties": [
-            {
-              "description": "Space between children. Defaults to the `gap` attribute.",
-              "name": "--lm-row-gap"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The row content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "gap",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "attribute": "gap",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "align",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'center'",
-              "attribute": "align",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "justify",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "attribute": "justify",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "container",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "attribute": "container",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "gap",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "fieldName": "gap"
-            },
-            {
-              "name": "align",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'center'",
-              "fieldName": "align"
-            },
-            {
-              "name": "justify",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "fieldName": "justify"
-            },
-            {
-              "name": "container",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "fieldName": "container"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-row",
-          "customElement": true,
-          "summary": "Horizontal wrapping layout for groups of inline items."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmRow",
-          "declaration": {
-            "name": "LmRow",
-            "module": "packages/components/src/row/row.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/row/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmRow",
-          "declaration": {
-            "name": "LmRow",
-            "module": "./row.js"
+            "name": "CardVariant",
+            "module": "./card.js"
           }
         }
       ]
@@ -1716,197 +1716,109 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/relative-time/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmRelativeTime",
-          "declaration": {
-            "name": "LmRelativeTime",
-            "module": "./relative-time.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "RelativeTimeFormat",
-          "declaration": {
-            "name": "RelativeTimeFormat",
-            "module": "./relative-time.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "RelativeTimeNumeric",
-          "declaration": {
-            "name": "RelativeTimeNumeric",
-            "module": "./relative-time.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/relative-time/relative-time.ts",
+      "path": "packages/components/src/divider/divider.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "Formats a date relative to now with `Intl.RelativeTimeFormat`.\n\nSet `sync` to refresh the output periodically while the element is\nconnected. Synchronization runs only in the browser.",
-          "name": "LmRelativeTime",
+          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
+          "name": "LmDivider",
+          "cssProperties": [
+            {
+              "description": "Line color.",
+              "name": "--lm-divider-color"
+            },
+            {
+              "description": "Line thickness.",
+              "name": "--lm-divider-thickness"
+            },
+            {
+              "description": "Minimum length of a vertical divider.",
+              "name": "--lm-divider-length"
+            }
+          ],
           "cssParts": [
             {
-              "description": "The formatted text.",
+              "description": "The separator line.",
               "name": "base"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "date",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Date string or timestamp.",
-              "default": "''",
-              "attribute": "date"
-            },
-            {
-              "kind": "field",
-              "name": "format",
-              "privacy": "public",
-              "type": {
-                "text": "RelativeTimeFormat"
-              },
-              "description": "Relative time style.",
-              "default": "'long'",
-              "attribute": "format"
-            },
-            {
-              "kind": "field",
-              "name": "numeric",
-              "privacy": "public",
-              "type": {
-                "text": "RelativeTimeNumeric"
-              },
-              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
-              "default": "'auto'",
-              "attribute": "numeric"
-            },
-            {
-              "kind": "field",
-              "name": "sync",
+              "name": "vertical",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
-              "description": "Refreshes the output periodically while connected.",
+              "description": "Renders a vertical divider between inline items.",
               "default": "false",
-              "attribute": "sync"
+              "attribute": "vertical",
+              "reflects": true
             },
             {
               "kind": "field",
-              "name": "locale",
+              "name": "decorative",
               "privacy": "public",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "attribute": "locale"
-            },
-            {
-              "kind": "field",
-              "name": "timer",
-              "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "startTimer",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "stopTimer",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "attribute": "decorative",
+              "reflects": true
             }
           ],
           "attributes": [
             {
-              "name": "date",
-              "type": {
-                "text": "string"
-              },
-              "description": "Date string or timestamp.",
-              "default": "''",
-              "fieldName": "date"
-            },
-            {
-              "name": "format",
-              "type": {
-                "text": "RelativeTimeFormat"
-              },
-              "description": "Relative time style.",
-              "default": "'long'",
-              "fieldName": "format"
-            },
-            {
-              "name": "numeric",
-              "type": {
-                "text": "RelativeTimeNumeric"
-              },
-              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
-              "default": "'auto'",
-              "fieldName": "numeric"
-            },
-            {
-              "name": "sync",
+              "name": "vertical",
               "type": {
                 "text": "boolean"
               },
-              "description": "Refreshes the output periodically while connected.",
+              "description": "Renders a vertical divider between inline items.",
               "default": "false",
-              "fieldName": "sync"
+              "fieldName": "vertical"
             },
             {
-              "name": "locale",
+              "name": "decorative",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "fieldName": "locale"
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "fieldName": "decorative"
             }
           ],
           "superclass": {
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-relative-time",
+          "tagName": "lm-divider",
           "customElement": true,
-          "summary": "Localized relative time such as \"3 days ago\" or \"in 2 hours\"."
+          "summary": "Horizontal or vertical separator with an optional decorative mode."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmRelativeTime",
+          "name": "LmDivider",
           "declaration": {
-            "name": "LmRelativeTime",
-            "module": "packages/components/src/relative-time/relative-time.ts"
+            "name": "LmDivider",
+            "module": "packages/components/src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "./divider.js"
           }
         }
       ]
@@ -2693,109 +2605,197 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/divider/divider.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
-          "name": "LmDivider",
-          "cssProperties": [
-            {
-              "description": "Line color.",
-              "name": "--lm-divider-color"
-            },
-            {
-              "description": "Line thickness.",
-              "name": "--lm-divider-thickness"
-            },
-            {
-              "description": "Minimum length of a vertical divider.",
-              "name": "--lm-divider-length"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The separator line.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "vertical",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "attribute": "vertical",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "decorative",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "attribute": "decorative",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "vertical",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "fieldName": "vertical"
-            },
-            {
-              "name": "decorative",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "fieldName": "decorative"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-divider",
-          "customElement": true,
-          "summary": "Horizontal or vertical separator with an optional decorative mode."
-        }
-      ],
+      "path": "packages/components/src/relative-time/index.ts",
+      "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmDivider",
+          "name": "LmRelativeTime",
           "declaration": {
-            "name": "LmDivider",
-            "module": "packages/components/src/divider/divider.ts"
+            "name": "LmRelativeTime",
+            "module": "./relative-time.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RelativeTimeFormat",
+          "declaration": {
+            "name": "RelativeTimeFormat",
+            "module": "./relative-time.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RelativeTimeNumeric",
+          "declaration": {
+            "name": "RelativeTimeNumeric",
+            "module": "./relative-time.js"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/divider/index.ts",
-      "declarations": [],
+      "path": "packages/components/src/relative-time/relative-time.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Formats a date relative to now with `Intl.RelativeTimeFormat`.\n\nSet `sync` to refresh the output periodically while the element is\nconnected. Synchronization runs only in the browser.",
+          "name": "LmRelativeTime",
+          "cssParts": [
+            {
+              "description": "The formatted text.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "date",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Date string or timestamp.",
+              "default": "''",
+              "attribute": "date"
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "RelativeTimeFormat"
+              },
+              "description": "Relative time style.",
+              "default": "'long'",
+              "attribute": "format"
+            },
+            {
+              "kind": "field",
+              "name": "numeric",
+              "privacy": "public",
+              "type": {
+                "text": "RelativeTimeNumeric"
+              },
+              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
+              "default": "'auto'",
+              "attribute": "numeric"
+            },
+            {
+              "kind": "field",
+              "name": "sync",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Refreshes the output periodically while connected.",
+              "default": "false",
+              "attribute": "sync"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "timer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "startTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "stopTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "date",
+              "type": {
+                "text": "string"
+              },
+              "description": "Date string or timestamp.",
+              "default": "''",
+              "fieldName": "date"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "RelativeTimeFormat"
+              },
+              "description": "Relative time style.",
+              "default": "'long'",
+              "fieldName": "format"
+            },
+            {
+              "name": "numeric",
+              "type": {
+                "text": "RelativeTimeNumeric"
+              },
+              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
+              "default": "'auto'",
+              "fieldName": "numeric"
+            },
+            {
+              "name": "sync",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Refreshes the output periodically while connected.",
+              "default": "false",
+              "fieldName": "sync"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "fieldName": "locale"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-relative-time",
+          "customElement": true,
+          "summary": "Localized relative time such as \"3 days ago\" or \"in 2 hours\"."
+        }
+      ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmDivider",
+          "name": "LmRelativeTime",
           "declaration": {
-            "name": "LmDivider",
-            "module": "./divider.js"
+            "name": "LmRelativeTime",
+            "module": "packages/components/src/relative-time/relative-time.ts"
           }
         }
       ]
@@ -4385,6 +4385,12 @@
               "description": "Accessible name for the scrollable region.",
               "default": "''",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private",
+              "readonly": true
             }
           ],
           "attributes": [
@@ -11537,6 +11543,67 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/layout/shared.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "layoutGaps",
+          "type": {
+            "text": "Record<LayoutGap, string>"
+          },
+          "default": "{ none: '0', xs: 'var(--lm-space-1, 0.25rem)', sm: 'var(--lm-space-2, 0.5rem)', md: 'var(--lm-space-4, 1rem)', lg: 'var(--lm-space-6, 1.5rem)', xl: 'var(--lm-space-8, 2rem)', }",
+          "description": "Spacing scale shared by the layout primitives."
+        },
+        {
+          "kind": "function",
+          "name": "gapAlignmentStyles",
+          "return": {
+            "type": {
+              "text": "CSSResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "prefix",
+              "type": {
+                "text": "'lm-column' | 'lm-row' | 'lm-grid'"
+              }
+            },
+            {
+              "name": "defaultAlign",
+              "type": {
+                "text": "LayoutAlign"
+              }
+            },
+            {
+              "name": "includeJustify",
+              "default": "true"
+            }
+          ],
+          "description": "Declarations for `gap`, `align` and (optionally) `justify`.\n\nCustom properties are scoped per primitive so nested layouts do not inherit\neach other's spacing or alignment."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "layoutGaps",
+          "declaration": {
+            "name": "layoutGaps",
+            "module": "packages/components/src/layout/shared.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "gapAlignmentStyles",
+          "declaration": {
+            "name": "gapAlignmentStyles",
+            "module": "packages/components/src/layout/shared.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/panel/index.ts",
       "declarations": [],
       "exports": [
@@ -11995,67 +12062,6 @@
           "declaration": {
             "name": "LmPanel",
             "module": "packages/components/src/panel/panel.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/layout/shared.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "layoutGaps",
-          "type": {
-            "text": "Record<LayoutGap, string>"
-          },
-          "default": "{ none: '0', xs: 'var(--lm-space-1, 0.25rem)', sm: 'var(--lm-space-2, 0.5rem)', md: 'var(--lm-space-4, 1rem)', lg: 'var(--lm-space-6, 1.5rem)', xl: 'var(--lm-space-8, 2rem)', }",
-          "description": "Spacing scale shared by the layout primitives."
-        },
-        {
-          "kind": "function",
-          "name": "gapAlignmentStyles",
-          "return": {
-            "type": {
-              "text": "CSSResult"
-            }
-          },
-          "parameters": [
-            {
-              "name": "prefix",
-              "type": {
-                "text": "'lm-column' | 'lm-row' | 'lm-grid'"
-              }
-            },
-            {
-              "name": "defaultAlign",
-              "type": {
-                "text": "LayoutAlign"
-              }
-            },
-            {
-              "name": "includeJustify",
-              "default": "true"
-            }
-          ],
-          "description": "Declarations for `gap`, `align` and (optionally) `justify`.\n\nCustom properties are scoped per primitive so nested layouts do not inherit\neach other's spacing or alignment."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "layoutGaps",
-          "declaration": {
-            "name": "layoutGaps",
-            "module": "packages/components/src/layout/shared.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "gapAlignmentStyles",
-          "declaration": {
-            "name": "gapAlignmentStyles",
-            "module": "packages/components/src/layout/shared.ts"
           }
         }
       ]
@@ -14472,6 +14478,316 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/drawer/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDrawer",
+          "declaration": {
+            "name": "LmDrawer",
+            "module": "./drawer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DrawerPlacement",
+          "declaration": {
+            "name": "DrawerPlacement",
+            "module": "./drawer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DrawerSize",
+          "declaration": {
+            "name": "DrawerSize",
+            "module": "./drawer.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/drawer/drawer.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A modal drawer anchored to a viewport edge.",
+          "name": "LmDrawer",
+          "cssProperties": [
+            {
+              "description": "Inline size for start/end drawers.",
+              "name": "--lm-drawer-size"
+            },
+            {
+              "description": "Maximum height for top/bottom drawers.",
+              "name": "--lm-drawer-max-block"
+            },
+            {
+              "description": "Radius for top/bottom drawers.",
+              "name": "--lm-drawer-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native dialog surface.",
+              "name": "dialog"
+            },
+            {
+              "description": "The header wrapper.",
+              "name": "header"
+            },
+            {
+              "description": "The title element.",
+              "name": "title"
+            },
+            {
+              "description": "The close button.",
+              "name": "close"
+            },
+            {
+              "description": "The body wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "The footer wrapper.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Drawer body.",
+              "name": ""
+            },
+            {
+              "description": "Header content. Takes precedence over `label`.",
+              "name": "header"
+            },
+            {
+              "description": "Footer actions.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "DrawerPlacement"
+              },
+              "description": "Edge where the drawer is anchored.",
+              "default": "'end'",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "DrawerSize"
+              },
+              "description": "Drawer width for start/end placements.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openDetail",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Record<string, unknown>"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the drawer opens. `detail` includes placement and size.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Cancelable before closing. `detail.reason` is the source.",
+              "name": "lm-before-close"
+            },
+            {
+              "description": "Emitted when the drawer closes. `detail.reason` is the source.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "placement",
+              "type": {
+                "text": "DrawerPlacement"
+              },
+              "description": "Edge where the drawer is anchored.",
+              "default": "'end'",
+              "fieldName": "placement"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "DrawerSize"
+              },
+              "description": "Drawer width for start/end placements.",
+              "default": "'md'",
+              "fieldName": "size"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreModalElement",
+            "package": "@lumbre-ui/core/modal"
+          },
+          "tagName": "lm-drawer",
+          "customElement": true,
+          "summary": "Side or edge modal with native dialog semantics."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDrawer",
+          "declaration": {
+            "name": "LmDrawer",
+            "module": "packages/components/src/drawer/drawer.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/option/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "./option.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/option/option.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A rich option for `lm-select`, `lm-list` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout. Selection\nstate is managed by the parent component.",
+          "name": "LmOption",
+          "cssProperties": [
+            {
+              "description": "Minimum row height (2.25rem by default).",
+              "name": "--lm-option-min-block"
+            },
+            {
+              "description": "Space between media and content.",
+              "name": "--lm-option-gap"
+            },
+            {
+              "description": "Primary text color.",
+              "name": "--lm-option-label-color"
+            },
+            {
+              "description": "Secondary text color.",
+              "name": "--lm-option-description-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The item row.",
+              "name": "base"
+            },
+            {
+              "description": "The media wrapper.",
+              "name": "media"
+            },
+            {
+              "description": "The label and description wrapper.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Arbitrary option content.",
+              "name": ""
+            },
+            {
+              "description": "Optional visual content such as an avatar or icon.",
+              "name": "media"
+            },
+            {
+              "description": "Primary text.",
+              "name": "label"
+            },
+            {
+              "description": "Secondary text.",
+              "name": "description"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the option is selected. Managed by the parent listbox.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the option is selected. Managed by the parent listbox.",
+              "default": "false",
+              "fieldName": "selected"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreItemElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-option",
+          "customElement": true,
+          "summary": "Rich selectable option with arbitrary content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "packages/components/src/option/option.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/skeleton/skeleton.ts",
       "declarations": [
         {
@@ -14787,316 +15103,6 @@
           "declaration": {
             "name": "SkeletonVariant",
             "module": "./skeleton.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/option/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmOption",
-          "declaration": {
-            "name": "LmOption",
-            "module": "./option.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/option/option.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A rich option for `lm-select`, `lm-list` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout. Selection\nstate is managed by the parent component.",
-          "name": "LmOption",
-          "cssProperties": [
-            {
-              "description": "Minimum row height (2.25rem by default).",
-              "name": "--lm-option-min-block"
-            },
-            {
-              "description": "Space between media and content.",
-              "name": "--lm-option-gap"
-            },
-            {
-              "description": "Primary text color.",
-              "name": "--lm-option-label-color"
-            },
-            {
-              "description": "Secondary text color.",
-              "name": "--lm-option-description-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The item row.",
-              "name": "base"
-            },
-            {
-              "description": "The media wrapper.",
-              "name": "media"
-            },
-            {
-              "description": "The label and description wrapper.",
-              "name": "content"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Arbitrary option content.",
-              "name": ""
-            },
-            {
-              "description": "Optional visual content such as an avatar or icon.",
-              "name": "media"
-            },
-            {
-              "description": "Primary text.",
-              "name": "label"
-            },
-            {
-              "description": "Secondary text.",
-              "name": "description"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the option is selected. Managed by the parent listbox.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the option is selected. Managed by the parent listbox.",
-              "default": "false",
-              "fieldName": "selected"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreItemElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-option",
-          "customElement": true,
-          "summary": "Rich selectable option with arbitrary content."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmOption",
-          "declaration": {
-            "name": "LmOption",
-            "module": "packages/components/src/option/option.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/drawer/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDrawer",
-          "declaration": {
-            "name": "LmDrawer",
-            "module": "./drawer.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DrawerPlacement",
-          "declaration": {
-            "name": "DrawerPlacement",
-            "module": "./drawer.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DrawerSize",
-          "declaration": {
-            "name": "DrawerSize",
-            "module": "./drawer.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/drawer/drawer.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A modal drawer anchored to a viewport edge.",
-          "name": "LmDrawer",
-          "cssProperties": [
-            {
-              "description": "Inline size for start/end drawers.",
-              "name": "--lm-drawer-size"
-            },
-            {
-              "description": "Maximum height for top/bottom drawers.",
-              "name": "--lm-drawer-max-block"
-            },
-            {
-              "description": "Radius for top/bottom drawers.",
-              "name": "--lm-drawer-radius"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The native dialog surface.",
-              "name": "dialog"
-            },
-            {
-              "description": "The header wrapper.",
-              "name": "header"
-            },
-            {
-              "description": "The title element.",
-              "name": "title"
-            },
-            {
-              "description": "The close button.",
-              "name": "close"
-            },
-            {
-              "description": "The body wrapper.",
-              "name": "body"
-            },
-            {
-              "description": "The footer wrapper.",
-              "name": "footer"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Drawer body.",
-              "name": ""
-            },
-            {
-              "description": "Header content. Takes precedence over `label`.",
-              "name": "header"
-            },
-            {
-              "description": "Footer actions.",
-              "name": "footer"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "placement",
-              "privacy": "public",
-              "type": {
-                "text": "DrawerPlacement"
-              },
-              "description": "Edge where the drawer is anchored.",
-              "default": "'end'",
-              "attribute": "placement",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "DrawerSize"
-              },
-              "description": "Drawer width for start/end placements.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "closeLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "protected",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "openDetail",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "Record<string, unknown>"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the drawer opens. `detail` includes placement and size.",
-              "name": "lm-open"
-            },
-            {
-              "description": "Cancelable before closing. `detail.reason` is the source.",
-              "name": "lm-before-close"
-            },
-            {
-              "description": "Emitted when the drawer closes. `detail.reason` is the source.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "placement",
-              "type": {
-                "text": "DrawerPlacement"
-              },
-              "description": "Edge where the drawer is anchored.",
-              "default": "'end'",
-              "fieldName": "placement"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "DrawerSize"
-              },
-              "description": "Drawer width for start/end placements.",
-              "default": "'md'",
-              "fieldName": "size"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreModalElement",
-            "package": "@lumbre-ui/core/modal"
-          },
-          "tagName": "lm-drawer",
-          "customElement": true,
-          "summary": "Side or edge modal with native dialog semantics."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDrawer",
-          "declaration": {
-            "name": "LmDrawer",
-            "module": "packages/components/src/drawer/drawer.ts"
           }
         }
       ]

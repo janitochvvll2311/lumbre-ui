@@ -20,6 +20,8 @@ function createMenu(): {
   const trigger = document.createElement('button');
   trigger.slot = 'trigger';
   trigger.textContent = 'Menu';
+  trigger.style.cssText =
+    'background: #16181d; color: #ffffff; border: 0; padding: 0.5rem 0.75rem; font: inherit;';
 
   const profile = document.createElement('lm-menu-item') as LmMenuItem;
   profile.textContent = 'Profile';

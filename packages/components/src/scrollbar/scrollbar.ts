@@ -42,6 +42,31 @@ export class LmScrollbar extends LumbreElement {
     this.label = '';
   }
 
+  private readonly handleKeyDown = (event: KeyboardEvent): void => {
+    const viewport = event.currentTarget as HTMLElement;
+    if (event.target !== viewport || event.defaultPrevented || event.altKey) return;
+    if (event.ctrlKey || event.metaKey) return;
+
+    switch (event.key) {
+      case 'PageDown':
+        viewport.scrollBy({ top: viewport.clientHeight * 0.9 });
+        break;
+      case 'PageUp':
+        viewport.scrollBy({ top: -viewport.clientHeight * 0.9 });
+        break;
+      case 'Home':
+        viewport.scrollTo({ top: 0 });
+        break;
+      case 'End':
+        viewport.scrollTo({ top: viewport.scrollHeight });
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+  };
+
   protected render() {
     return html`
       <div
@@ -50,6 +75,7 @@ export class LmScrollbar extends LumbreElement {
         tabindex="0"
         role=${this.label ? 'region' : nothing}
         aria-label=${this.label || nothing}
+        @keydown=${this.handleKeyDown}
       >
         <slot></slot>
       </div>
