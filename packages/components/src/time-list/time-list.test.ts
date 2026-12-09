@@ -19,14 +19,14 @@ afterEach(() => {
 });
 
 describe('lm-time-list', () => {
-  it('renders a single horizontal listbox with 15-minute slots', async () => {
+  it('renders a single vertical listbox with 15-minute slots', async () => {
     const list = createList({ value: '09:30' });
     await list.updateComplete;
 
     const listboxes = list.shadowRoot?.querySelectorAll('[role="listbox"]');
     const options = list.shadowRoot?.querySelectorAll('[role="option"]');
     expect(listboxes).toHaveLength(1);
-    expect(listboxes?.[0]?.getAttribute('aria-orientation')).toBe('horizontal');
+    expect(listboxes?.[0]?.getAttribute('aria-orientation')).toBe('vertical');
     expect(options).toHaveLength(96);
     expect(selectedText(list)).toContain('9:30');
   });
@@ -86,7 +86,7 @@ describe('lm-time-list', () => {
 
     const track = list.shadowRoot?.querySelector<HTMLElement>('.track');
     track?.focus();
-    track?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    track?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
     await list.updateComplete;
 
     expect(list.value).toBe('09:45');

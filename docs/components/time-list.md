@@ -3,7 +3,7 @@
 Status: **experimental**.
 
 `<lm-time-list>` is a presentational time selector rendered as one continuous
-horizontal strip of step slots. It owns the time grid, step filtering, min/max
+vertical strip of step slots. It owns the time grid, step filtering, min/max
 bounds and keyboard navigation, but it does not render an input, popover or form
 state. Pair it with [Time picker](./time-picker.md) for a form control.
 
@@ -78,20 +78,19 @@ Bounded office hours:
 
 ### Parts
 
-| Part     | Description                     |
-| -------- | ------------------------------- |
-| `base`   | The list wrapper                |
-| `strip`  | The horizontal scroll container |
-| `track`  | The focusable option track      |
-| `option` | A time slot                     |
+| Part     | Description                   |
+| -------- | ----------------------------- |
+| `base`   | The list wrapper              |
+| `strip`  | The vertical scroll container |
+| `track`  | The focusable option track    |
+| `option` | A time slot                   |
 
 ### CSS custom properties
 
-| Property                           | Description                       |
-| ---------------------------------- | --------------------------------- |
-| `--lm-time-list-option-size`       | Minimum slot height               |
-| `--lm-time-list-option-min-inline` | Minimum slot width                |
-| `--lm-time-list-max-inline`        | Maximum strip width before scroll |
+| Property                     | Description                        |
+| ---------------------------- | ---------------------------------- |
+| `--lm-time-list-option-size` | Minimum slot height                |
+| `--lm-time-list-max-block`   | Maximum strip height before scroll |
 
 ## Value handling
 
@@ -105,9 +104,9 @@ Bounded office hours:
 
 ## Keyboard and accessibility
 
-- The strip is one horizontal listbox with `aria-activedescendant`.
-- Right and Down move to the next slot; Left and Up move back; PageUp and
-  PageDown jump one hour; Home and End jump to the bounds.
+- The strip is one vertical listbox with `aria-activedescendant`.
+- Down moves to the next slot; Up moves back; PageUp and PageDown jump one hour;
+  Home and End jump to the bounds.
 - Enter confirms through `lm-confirm`.
 - Disabled slots use `aria-disabled` and are skipped.
 

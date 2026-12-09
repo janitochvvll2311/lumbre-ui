@@ -34,12 +34,12 @@ const DAY_SECONDS = 86400;
  * does not render an input, popover or form state; pair it with
  * `lm-time-picker` for that.
  *
- * @summary Accessible horizontal strip of time steps.
+ * @summary Accessible vertical strip of time steps.
  *
  * @customElement lm-time-list
  *
  * @part base - The list wrapper.
- * @part strip - The horizontal scroll container.
+ * @part strip - The vertical scroll container.
  * @part track - The focusable option track.
  * @part option - A time option.
  *
@@ -214,7 +214,7 @@ export class LmTimeList extends LumbreElement {
 
   private scrollSelectedIntoView(): void {
     const selected = this.renderRoot?.querySelector<HTMLElement>('[aria-selected="true"]');
-    selected?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    selected?.scrollIntoView({ block: 'center', inline: 'nearest' });
   }
 
   private selectSeconds(seconds: number): void {
@@ -256,13 +256,11 @@ export class LmTimeList extends LumbreElement {
     };
 
     switch (event.key) {
-      case 'ArrowRight':
       case 'ArrowDown':
         event.preventDefault();
         event.stopPropagation();
         move(1);
         break;
-      case 'ArrowLeft':
       case 'ArrowUp':
         event.preventDefault();
         event.stopPropagation();
@@ -320,7 +318,7 @@ export class LmTimeList extends LumbreElement {
             class="track"
             role="listbox"
             aria-label=${baseLabel}
-            aria-orientation="horizontal"
+            aria-orientation="vertical"
             aria-activedescendant=${activeSeconds !== undefined ? this.optionId(activeSeconds) : nothing}
             tabindex="0"
             @keydown=${this.handleKeydown}
