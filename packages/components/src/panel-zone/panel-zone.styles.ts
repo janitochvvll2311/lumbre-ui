@@ -73,7 +73,6 @@ export const panelZoneStyles = css`
     min-block-size: var(--lm-panel-zone-tab-height, 2.5rem);
     padding-inline: var(--lm-space-2, 0.5rem);
     border-block-end: 1px solid var(--lm-panel-zone-border, var(--lm-color-border, #dfe3ea));
-    scrollbar-width: thin;
   }
 
   lm-tabs::part(panels) {

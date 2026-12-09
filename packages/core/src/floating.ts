@@ -747,9 +747,14 @@ export const floatingStyles = css`
     box-shadow: var(--lm-floating-surface-shadow);
     color: var(--lm-floating-surface-color);
     outline: none;
-    scrollbar-width: thin;
-    scrollbar-color: var(--lm-floating-scroll-thumb) var(--lm-floating-scroll-track);
     scrollbar-gutter: stable;
+  }
+
+  @supports (-moz-appearance: none) {
+    .surface {
+      scrollbar-width: thin;
+      scrollbar-color: var(--lm-floating-scroll-thumb) var(--lm-floating-scroll-track);
+    }
   }
 
   .surface::-webkit-scrollbar {

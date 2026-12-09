@@ -111,10 +111,15 @@ export const modalStyles = css`
     min-block-size: 0;
     overflow: auto;
     padding: 0 var(--lm-modal-padding) var(--lm-space-2, 0.5rem);
-    scrollbar-width: thin;
-    scrollbar-color: var(--lm-scrollbar-thumb, var(--lm-color-border-strong, #c9cfda))
-      var(--lm-scrollbar-track, transparent);
     scrollbar-gutter: stable;
+  }
+
+  @supports (-moz-appearance: none) {
+    .body {
+      scrollbar-width: thin;
+      scrollbar-color: var(--lm-scrollbar-thumb, var(--lm-color-border-strong, #c9cfda))
+        var(--lm-scrollbar-track, transparent);
+    }
   }
 
   .body::-webkit-scrollbar {

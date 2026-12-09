@@ -24,8 +24,14 @@ export const scrollbarStyles = css`
     overflow: auto;
     overscroll-behavior: var(--lm-scrollbar-overscroll, auto);
     scrollbar-gutter: var(--lm-scrollbar-gutter, auto);
-    scrollbar-width: var(--lm-scrollbar-width, thin);
-    scrollbar-color: var(--lm-scrollbar-thumb) var(--lm-scrollbar-track);
+  }
+
+  /* Firefox uses native scrollbar styling; Chromium keeps the custom pseudo-elements. */
+  @supports (-moz-appearance: none) {
+    .viewport {
+      scrollbar-width: var(--lm-scrollbar-width, thin);
+      scrollbar-color: var(--lm-scrollbar-thumb) var(--lm-scrollbar-track);
+    }
   }
 
   .viewport:focus-visible {
