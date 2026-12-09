@@ -76,6 +76,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/command-palette/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/dialog/index.js"
           }
         },
@@ -1573,6 +1581,312 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/divider/divider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
+          "name": "LmDivider",
+          "cssProperties": [
+            {
+              "description": "Line color.",
+              "name": "--lm-divider-color"
+            },
+            {
+              "description": "Line thickness.",
+              "name": "--lm-divider-thickness"
+            },
+            {
+              "description": "Minimum length of a vertical divider.",
+              "name": "--lm-divider-length"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The separator line.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "vertical",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "attribute": "vertical",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "attribute": "decorative",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "vertical",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders a vertical divider between inline items.",
+              "default": "false",
+              "fieldName": "vertical"
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the separator from assistive technology.",
+              "default": "false",
+              "fieldName": "decorative"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-divider",
+          "customElement": true,
+          "summary": "Horizontal or vertical separator with an optional decorative mode."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "packages/components/src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/divider/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDivider",
+          "declaration": {
+            "name": "LmDivider",
+            "module": "./divider.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/relative-time/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmRelativeTime",
+          "declaration": {
+            "name": "LmRelativeTime",
+            "module": "./relative-time.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RelativeTimeFormat",
+          "declaration": {
+            "name": "RelativeTimeFormat",
+            "module": "./relative-time.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RelativeTimeNumeric",
+          "declaration": {
+            "name": "RelativeTimeNumeric",
+            "module": "./relative-time.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/relative-time/relative-time.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Formats a date relative to now with `Intl.RelativeTimeFormat`.\n\nSet `sync` to refresh the output periodically while the element is\nconnected. Synchronization runs only in the browser.",
+          "name": "LmRelativeTime",
+          "cssParts": [
+            {
+              "description": "The formatted text.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "date",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Date string or timestamp.",
+              "default": "''",
+              "attribute": "date"
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "RelativeTimeFormat"
+              },
+              "description": "Relative time style.",
+              "default": "'long'",
+              "attribute": "format"
+            },
+            {
+              "kind": "field",
+              "name": "numeric",
+              "privacy": "public",
+              "type": {
+                "text": "RelativeTimeNumeric"
+              },
+              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
+              "default": "'auto'",
+              "attribute": "numeric"
+            },
+            {
+              "kind": "field",
+              "name": "sync",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Refreshes the output periodically while connected.",
+              "default": "false",
+              "attribute": "sync"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "timer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "startTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "stopTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "date",
+              "type": {
+                "text": "string"
+              },
+              "description": "Date string or timestamp.",
+              "default": "''",
+              "fieldName": "date"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "RelativeTimeFormat"
+              },
+              "description": "Relative time style.",
+              "default": "'long'",
+              "fieldName": "format"
+            },
+            {
+              "name": "numeric",
+              "type": {
+                "text": "RelativeTimeNumeric"
+              },
+              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
+              "default": "'auto'",
+              "fieldName": "numeric"
+            },
+            {
+              "name": "sync",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Refreshes the output periodically while connected.",
+              "default": "false",
+              "fieldName": "sync"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "fieldName": "locale"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-relative-time",
+          "customElement": true,
+          "summary": "Localized relative time such as \"3 days ago\" or \"in 2 hours\"."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmRelativeTime",
+          "declaration": {
+            "name": "LmRelativeTime",
+            "module": "packages/components/src/relative-time/relative-time.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/switch/switch.ts",
       "declarations": [
         {
@@ -2347,312 +2661,6 @@
           "declaration": {
             "name": "SwitchSize",
             "module": "./switch.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/relative-time/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmRelativeTime",
-          "declaration": {
-            "name": "LmRelativeTime",
-            "module": "./relative-time.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "RelativeTimeFormat",
-          "declaration": {
-            "name": "RelativeTimeFormat",
-            "module": "./relative-time.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "RelativeTimeNumeric",
-          "declaration": {
-            "name": "RelativeTimeNumeric",
-            "module": "./relative-time.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/relative-time/relative-time.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Formats a date relative to now with `Intl.RelativeTimeFormat`.\n\nSet `sync` to refresh the output periodically while the element is\nconnected. Synchronization runs only in the browser.",
-          "name": "LmRelativeTime",
-          "cssParts": [
-            {
-              "description": "The formatted text.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "date",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Date string or timestamp.",
-              "default": "''",
-              "attribute": "date"
-            },
-            {
-              "kind": "field",
-              "name": "format",
-              "privacy": "public",
-              "type": {
-                "text": "RelativeTimeFormat"
-              },
-              "description": "Relative time style.",
-              "default": "'long'",
-              "attribute": "format"
-            },
-            {
-              "kind": "field",
-              "name": "numeric",
-              "privacy": "public",
-              "type": {
-                "text": "RelativeTimeNumeric"
-              },
-              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
-              "default": "'auto'",
-              "attribute": "numeric"
-            },
-            {
-              "kind": "field",
-              "name": "sync",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Refreshes the output periodically while connected.",
-              "default": "false",
-              "attribute": "sync"
-            },
-            {
-              "kind": "field",
-              "name": "locale",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "attribute": "locale"
-            },
-            {
-              "kind": "field",
-              "name": "timer",
-              "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "startTimer",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "stopTimer",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "date",
-              "type": {
-                "text": "string"
-              },
-              "description": "Date string or timestamp.",
-              "default": "''",
-              "fieldName": "date"
-            },
-            {
-              "name": "format",
-              "type": {
-                "text": "RelativeTimeFormat"
-              },
-              "description": "Relative time style.",
-              "default": "'long'",
-              "fieldName": "format"
-            },
-            {
-              "name": "numeric",
-              "type": {
-                "text": "RelativeTimeNumeric"
-              },
-              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
-              "default": "'auto'",
-              "fieldName": "numeric"
-            },
-            {
-              "name": "sync",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Refreshes the output periodically while connected.",
-              "default": "false",
-              "fieldName": "sync"
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "fieldName": "locale"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-relative-time",
-          "customElement": true,
-          "summary": "Localized relative time such as \"3 days ago\" or \"in 2 hours\"."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmRelativeTime",
-          "declaration": {
-            "name": "LmRelativeTime",
-            "module": "packages/components/src/relative-time/relative-time.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/divider/divider.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A separator between groups of content.\n\nHorizontal by default; set `vertical` for a divider between inline items.\nUse `decorative` when the line is purely visual and should be hidden from\nassistive technology.",
-          "name": "LmDivider",
-          "cssProperties": [
-            {
-              "description": "Line color.",
-              "name": "--lm-divider-color"
-            },
-            {
-              "description": "Line thickness.",
-              "name": "--lm-divider-thickness"
-            },
-            {
-              "description": "Minimum length of a vertical divider.",
-              "name": "--lm-divider-length"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The separator line.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "vertical",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "attribute": "vertical",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "decorative",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "attribute": "decorative",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "vertical",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders a vertical divider between inline items.",
-              "default": "false",
-              "fieldName": "vertical"
-            },
-            {
-              "name": "decorative",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the separator from assistive technology.",
-              "default": "false",
-              "fieldName": "decorative"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-divider",
-          "customElement": true,
-          "summary": "Horizontal or vertical separator with an optional decorative mode."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "packages/components/src/divider/divider.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/divider/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDivider",
-          "declaration": {
-            "name": "LmDivider",
-            "module": "./divider.js"
           }
         }
       ]
@@ -3515,238 +3523,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/scrollbar/scrollbar.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A themed scroll container for overflowing content.\n\nIt uses native scrolling and styles the native scrollbar where the platform\nallows it: `scrollbar-width`/`scrollbar-color` in Firefox and the\n`::-webkit-scrollbar` pseudo-elements in Chromium and WebKit. The viewport is\nfocusable so keyboard users can scroll the content.",
-          "name": "LmScrollbar",
-          "cssProperties": [
-            {
-              "description": "Scrollbar thickness in Chromium and WebKit.",
-              "name": "--lm-scrollbar-size"
-            },
-            {
-              "description": "Track color.",
-              "name": "--lm-scrollbar-track"
-            },
-            {
-              "description": "Thumb color.",
-              "name": "--lm-scrollbar-thumb"
-            },
-            {
-              "description": "Thumb color on hover.",
-              "name": "--lm-scrollbar-thumb-hover"
-            },
-            {
-              "description": "Scrollbar radius.",
-              "name": "--lm-scrollbar-radius"
-            },
-            {
-              "description": "`scrollbar-width` for Firefox (`auto`, `thin`, `none`).",
-              "name": "--lm-scrollbar-width"
-            },
-            {
-              "description": "`scrollbar-gutter` (`auto`, `stable`, `both-edges`).",
-              "name": "--lm-scrollbar-gutter"
-            },
-            {
-              "description": "Overscroll behavior.",
-              "name": "--lm-scrollbar-overscroll"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The scrolling element.",
-              "name": "viewport"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Scrollable content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the scrollable region.",
-              "default": "''",
-              "attribute": "label"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the scrollable region.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-scrollbar",
-          "customElement": true,
-          "summary": "Themeable native scroll container."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmScrollbar",
-          "declaration": {
-            "name": "LmScrollbar",
-            "module": "packages/components/src/scrollbar/scrollbar.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/scrollbar/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmScrollbar",
-          "declaration": {
-            "name": "LmScrollbar",
-            "module": "./scrollbar.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/page-grid/page-grid.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Lays out a page in 12 columns on desktop, 8 on tablet and 4 on mobile.\n\nDirect children span the full width by default. Use `data-span` on a child\nto occupy columns; the span is clamped to the current mode.",
-          "name": "LmPageGrid",
-          "cssProperties": [
-            {
-              "description": "Column count override. Defaults to 12/8/4 by mode.",
-              "name": "--lm-page-columns"
-            },
-            {
-              "description": "Space between rows and columns.",
-              "name": "--lm-page-grid-gap"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Page sections.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "gap",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutGap | undefined"
-              },
-              "description": "Space between rows and columns. Defaults to the mode spacing.",
-              "attribute": "gap",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "container",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "attribute": "container",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "gap",
-              "type": {
-                "text": "LayoutGap | undefined"
-              },
-              "description": "Space between rows and columns. Defaults to the mode spacing.",
-              "fieldName": "gap"
-            },
-            {
-              "name": "container",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "fieldName": "container"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-page-grid",
-          "customElement": true,
-          "summary": "Twelve-column page grid driven by the inherited viewport mode."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPageGrid",
-          "declaration": {
-            "name": "LmPageGrid",
-            "module": "packages/components/src/page-grid/page-grid.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/page-grid/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPageGrid",
-          "declaration": {
-            "name": "LmPageGrid",
-            "module": "./page-grid.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutContainer",
-          "declaration": {
-            "name": "LayoutContainer",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutGap",
-          "declaration": {
-            "name": "LayoutGap",
-            "module": "../layout/shared.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/toast/toast.ts",
       "declarations": [
         {
@@ -4286,6 +4062,238 @@
           "declaration": {
             "name": "ToastTone",
             "module": "./toast.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/page-grid/page-grid.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lays out a page in 12 columns on desktop, 8 on tablet and 4 on mobile.\n\nDirect children span the full width by default. Use `data-span` on a child\nto occupy columns; the span is clamped to the current mode.",
+          "name": "LmPageGrid",
+          "cssProperties": [
+            {
+              "description": "Column count override. Defaults to 12/8/4 by mode.",
+              "name": "--lm-page-columns"
+            },
+            {
+              "description": "Space between rows and columns.",
+              "name": "--lm-page-grid-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Page sections.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutGap | undefined"
+              },
+              "description": "Space between rows and columns. Defaults to the mode spacing.",
+              "attribute": "gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "attribute": "container",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "gap",
+              "type": {
+                "text": "LayoutGap | undefined"
+              },
+              "description": "Space between rows and columns. Defaults to the mode spacing.",
+              "fieldName": "gap"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "fieldName": "container"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-page-grid",
+          "customElement": true,
+          "summary": "Twelve-column page grid driven by the inherited viewport mode."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPageGrid",
+          "declaration": {
+            "name": "LmPageGrid",
+            "module": "packages/components/src/page-grid/page-grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/page-grid/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPageGrid",
+          "declaration": {
+            "name": "LmPageGrid",
+            "module": "./page-grid.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutContainer",
+          "declaration": {
+            "name": "LayoutContainer",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutGap",
+          "declaration": {
+            "name": "LayoutGap",
+            "module": "../layout/shared.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/scrollbar/scrollbar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A themed scroll container for overflowing content.\n\nIt uses native scrolling and styles the native scrollbar where the platform\nallows it: `scrollbar-width`/`scrollbar-color` in Firefox and the\n`::-webkit-scrollbar` pseudo-elements in Chromium and WebKit. The viewport is\nfocusable so keyboard users can scroll the content.",
+          "name": "LmScrollbar",
+          "cssProperties": [
+            {
+              "description": "Scrollbar thickness in Chromium and WebKit.",
+              "name": "--lm-scrollbar-size"
+            },
+            {
+              "description": "Track color.",
+              "name": "--lm-scrollbar-track"
+            },
+            {
+              "description": "Thumb color.",
+              "name": "--lm-scrollbar-thumb"
+            },
+            {
+              "description": "Thumb color on hover.",
+              "name": "--lm-scrollbar-thumb-hover"
+            },
+            {
+              "description": "Scrollbar radius.",
+              "name": "--lm-scrollbar-radius"
+            },
+            {
+              "description": "`scrollbar-width` for Firefox (`auto`, `thin`, `none`).",
+              "name": "--lm-scrollbar-width"
+            },
+            {
+              "description": "`scrollbar-gutter` (`auto`, `stable`, `both-edges`).",
+              "name": "--lm-scrollbar-gutter"
+            },
+            {
+              "description": "Overscroll behavior.",
+              "name": "--lm-scrollbar-overscroll"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The scrolling element.",
+              "name": "viewport"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Scrollable content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the scrollable region.",
+              "default": "''",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the scrollable region.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-scrollbar",
+          "customElement": true,
+          "summary": "Themeable native scroll container."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmScrollbar",
+          "declaration": {
+            "name": "LmScrollbar",
+            "module": "packages/components/src/scrollbar/scrollbar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/scrollbar/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmScrollbar",
+          "declaration": {
+            "name": "LmScrollbar",
+            "module": "./scrollbar.js"
           }
         }
       ]
@@ -8621,53 +8629,126 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/progress/progress.ts",
+      "path": "packages/components/src/list/list-item.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A linear or circular progress indicator.",
-          "name": "LmProgress",
-          "cssProperties": [
+          "description": "An item inside `lm-list`.\n\nIt inherits the shared `value`, `label` and `disabled` contract from\n`LumbreItemElement` plus the `media`, `label`, `description` and default\nslots.",
+          "name": "LmListItem",
+          "cssParts": [
             {
-              "description": "Linear bar height.",
-              "name": "--lm-progress-height"
+              "description": "The item surface.",
+              "name": "base"
             },
             {
-              "description": "Circular indicator size.",
-              "name": "--lm-progress-size"
+              "description": "Leading media wrapper.",
+              "name": "media"
             },
             {
-              "description": "Track color.",
-              "name": "--lm-progress-track"
+              "description": "Text content wrapper.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Item content.",
+              "name": ""
             },
             {
-              "description": "Indicator color.",
-              "name": "--lm-progress-accent"
+              "description": "Leading media.",
+              "name": "media"
+            },
+            {
+              "description": "Item label.",
+              "name": "label"
+            },
+            {
+              "description": "Secondary text.",
+              "name": "description"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "type",
+              "name": "selected",
               "privacy": "public",
               "type": {
-                "text": "ProgressType"
+                "text": "boolean"
               },
-              "description": "Linear or circular.",
-              "default": "'linear'",
-              "attribute": "type",
+              "description": "Whether the item is selected. Managed by `lm-list`.",
+              "default": "false",
+              "attribute": "selected",
               "reflects": true
-            },
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the item is selected. Managed by `lm-list`.",
+              "default": "false",
+              "fieldName": "selected"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreItemElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-list-item",
+          "customElement": true,
+          "summary": "List item with selection state."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmListItem",
+          "declaration": {
+            "name": "LmListItem",
+            "module": "packages/components/src/list/list-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/list/list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A vertical list of `lm-list-item` elements with optional selection and roving\nfocus.",
+          "name": "LmList",
+          "cssProperties": [
+            {
+              "description": "Minimum item height.",
+              "name": "--lm-list-item-min-height"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The list container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-list-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
             {
               "kind": "field",
-              "name": "tone",
+              "name": "selectionMode",
               "privacy": "public",
               "type": {
-                "text": "ProgressTone"
+                "text": "ListSelectionMode"
               },
-              "description": "Semantic tone.",
-              "default": "'primary'",
-              "attribute": "tone",
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "attribute": "selection-mode",
               "reflects": true
             },
             {
@@ -8675,46 +8756,11 @@
               "name": "value",
               "privacy": "public",
               "type": {
-                "text": "number"
+                "text": "string"
               },
-              "description": "Current value.",
-              "default": "0",
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
               "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "max",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum value.",
-              "default": "100",
-              "attribute": "max"
-            },
-            {
-              "kind": "field",
-              "name": "indeterminate",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the specific value and animates continuously.",
-              "default": "false",
-              "attribute": "indeterminate",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "showValue",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the percentage next to a linear bar.",
-              "default": "false",
-              "attribute": "show-value",
-              "reflects": true
             },
             {
               "kind": "field",
@@ -8723,35 +8769,110 @@
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name.",
+              "description": "Accessible name for the list.",
               "default": "''",
               "attribute": "label"
             },
             {
               "kind": "field",
-              "name": "percent",
+              "name": "collection",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ItemCollectionController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "selectedValues",
               "type": {
-                "text": "number"
+                "text": "string[]"
               },
-              "description": "Clamped percentage from 0 to 100.",
+              "description": "Selected values, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "default": "true"
+                },
+                {
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects or deselects an item by value."
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
               "readonly": true
             },
             {
               "kind": "field",
-              "name": "current",
-              "type": {
-                "text": "number"
-              },
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
               "privacy": "private",
               "readonly": true
             },
             {
               "kind": "method",
-              "name": "renderLinear",
+              "name": "itemFromEvent",
               "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmListItem | null"
+                }
+              },
               "parameters": [
                 {
-                  "name": "name",
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusItem",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
                   "type": {
                     "text": "string"
                   }
@@ -8760,79 +8881,70 @@
             },
             {
               "kind": "method",
-              "name": "renderCircular",
+              "name": "setItemSelected",
               "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
               "parameters": [
                 {
-                  "name": "name",
+                  "name": "element",
                   "type": {
-                    "text": "string"
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "boolean"
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "emitChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
+              "name": "lm-change"
             }
           ],
           "attributes": [
             {
-              "name": "type",
+              "name": "selection-mode",
               "type": {
-                "text": "ProgressType"
+                "text": "ListSelectionMode"
               },
-              "description": "Linear or circular.",
-              "default": "'linear'",
-              "fieldName": "type"
-            },
-            {
-              "name": "tone",
-              "type": {
-                "text": "ProgressTone"
-              },
-              "description": "Semantic tone.",
-              "default": "'primary'",
-              "fieldName": "tone"
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "fieldName": "selectionMode"
             },
             {
               "name": "value",
               "type": {
-                "text": "number"
+                "text": "string"
               },
-              "description": "Current value.",
-              "default": "0",
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
               "fieldName": "value"
-            },
-            {
-              "name": "max",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum value.",
-              "default": "100",
-              "fieldName": "max"
-            },
-            {
-              "name": "indeterminate",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the specific value and animates continuously.",
-              "default": "false",
-              "fieldName": "indeterminate"
-            },
-            {
-              "name": "show-value",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the percentage next to a linear bar.",
-              "default": "false",
-              "fieldName": "showValue"
             },
             {
               "name": "label",
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name.",
+              "description": "Accessible name for the list.",
               "default": "''",
               "fieldName": "label"
             }
@@ -8841,49 +8953,49 @@
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-progress",
+          "tagName": "lm-list",
           "customElement": true,
-          "summary": "Determinate and indeterminate progress."
+          "summary": "Selectable list with keyboard navigation."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmProgress",
+          "name": "LmList",
           "declaration": {
-            "name": "LmProgress",
-            "module": "packages/components/src/progress/progress.ts"
+            "name": "LmList",
+            "module": "packages/components/src/list/list.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/progress/index.ts",
+      "path": "packages/components/src/list/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmProgress",
+          "name": "LmList",
           "declaration": {
-            "name": "LmProgress",
-            "module": "./progress.js"
+            "name": "LmList",
+            "module": "./list.js"
           }
         },
         {
           "kind": "js",
-          "name": "ProgressTone",
+          "name": "ListSelectionMode",
           "declaration": {
-            "name": "ProgressTone",
-            "module": "./progress.js"
+            "name": "ListSelectionMode",
+            "module": "./list.js"
           }
         },
         {
           "kind": "js",
-          "name": "ProgressType",
+          "name": "LmListItem",
           "declaration": {
-            "name": "ProgressType",
-            "module": "./progress.js"
+            "name": "LmListItem",
+            "module": "./list-item.js"
           }
         }
       ]
@@ -9985,126 +10097,53 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/list/list-item.ts",
+      "path": "packages/components/src/progress/progress.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "An item inside `lm-list`.\n\nIt inherits the shared `value`, `label` and `disabled` contract from\n`LumbreItemElement` plus the `media`, `label`, `description` and default\nslots.",
-          "name": "LmListItem",
-          "cssParts": [
-            {
-              "description": "The item surface.",
-              "name": "base"
-            },
-            {
-              "description": "Leading media wrapper.",
-              "name": "media"
-            },
-            {
-              "description": "Text content wrapper.",
-              "name": "content"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Item content.",
-              "name": ""
-            },
-            {
-              "description": "Leading media.",
-              "name": "media"
-            },
-            {
-              "description": "Item label.",
-              "name": "label"
-            },
-            {
-              "description": "Secondary text.",
-              "name": "description"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the item is selected. Managed by `lm-list`.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the item is selected. Managed by `lm-list`.",
-              "default": "false",
-              "fieldName": "selected"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreItemElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-list-item",
-          "customElement": true,
-          "summary": "List item with selection state."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmListItem",
-          "declaration": {
-            "name": "LmListItem",
-            "module": "packages/components/src/list/list-item.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/list/list.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A vertical list of `lm-list-item` elements with optional selection and roving\nfocus.",
-          "name": "LmList",
+          "description": "A linear or circular progress indicator.",
+          "name": "LmProgress",
           "cssProperties": [
             {
-              "description": "Minimum item height.",
-              "name": "--lm-list-item-min-height"
-            }
-          ],
-          "cssParts": [
+              "description": "Linear bar height.",
+              "name": "--lm-progress-height"
+            },
             {
-              "description": "The list container.",
-              "name": "base"
-            }
-          ],
-          "slots": [
+              "description": "Circular indicator size.",
+              "name": "--lm-progress-size"
+            },
             {
-              "description": "`lm-list-item` elements.",
-              "name": ""
+              "description": "Track color.",
+              "name": "--lm-progress-track"
+            },
+            {
+              "description": "Indicator color.",
+              "name": "--lm-progress-accent"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "selectionMode",
+              "name": "type",
               "privacy": "public",
               "type": {
-                "text": "ListSelectionMode"
+                "text": "ProgressType"
               },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "attribute": "selection-mode",
+              "description": "Linear or circular.",
+              "default": "'linear'",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "ProgressTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'primary'",
+              "attribute": "tone",
               "reflects": true
             },
             {
@@ -10112,11 +10151,46 @@
               "name": "value",
               "privacy": "public",
               "type": {
-                "text": "string"
+                "text": "number"
               },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
+              "description": "Current value.",
+              "default": "0",
               "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum value.",
+              "default": "100",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "indeterminate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the specific value and animates continuously.",
+              "default": "false",
+              "attribute": "indeterminate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "showValue",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the percentage next to a linear bar.",
+              "default": "false",
+              "attribute": "show-value",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -10125,110 +10199,35 @@
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name for the list.",
+              "description": "Accessible name.",
               "default": "''",
               "attribute": "label"
             },
             {
               "kind": "field",
-              "name": "collection",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ItemCollectionController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "selectedValues",
+              "name": "percent",
               "type": {
-                "text": "string[]"
+                "text": "number"
               },
-              "description": "Selected values, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "default": "true"
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects or deselects an item by value."
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
+              "description": "Clamped percentage from 0 to 100.",
               "readonly": true
             },
             {
               "kind": "field",
-              "name": "handleClick",
+              "name": "current",
+              "type": {
+                "text": "number"
+              },
               "privacy": "private",
               "readonly": true
             },
             {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
               "kind": "method",
-              "name": "itemFromEvent",
+              "name": "renderLinear",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmListItem | null"
-                }
-              },
               "parameters": [
                 {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "syncItems",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "focusItem",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "value",
+                  "name": "name",
                   "type": {
                     "text": "string"
                   }
@@ -10237,70 +10236,79 @@
             },
             {
               "kind": "method",
-              "name": "setItemSelected",
+              "name": "renderCircular",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
               "parameters": [
                 {
-                  "name": "element",
+                  "name": "name",
                   "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "type": {
-                    "text": "boolean"
+                    "text": "string"
                   }
                 }
               ]
-            },
-            {
-              "kind": "method",
-              "name": "emitChange",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
-              "name": "lm-change"
             }
           ],
           "attributes": [
             {
-              "name": "selection-mode",
+              "name": "type",
               "type": {
-                "text": "ListSelectionMode"
+                "text": "ProgressType"
               },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "fieldName": "selectionMode"
+              "description": "Linear or circular.",
+              "default": "'linear'",
+              "fieldName": "type"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "ProgressTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'primary'",
+              "fieldName": "tone"
             },
             {
               "name": "value",
               "type": {
-                "text": "string"
+                "text": "number"
               },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
+              "description": "Current value.",
+              "default": "0",
               "fieldName": "value"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum value.",
+              "default": "100",
+              "fieldName": "max"
+            },
+            {
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the specific value and animates continuously.",
+              "default": "false",
+              "fieldName": "indeterminate"
+            },
+            {
+              "name": "show-value",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the percentage next to a linear bar.",
+              "default": "false",
+              "fieldName": "showValue"
             },
             {
               "name": "label",
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name for the list.",
+              "description": "Accessible name.",
               "default": "''",
               "fieldName": "label"
             }
@@ -10309,49 +10317,49 @@
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-list",
+          "tagName": "lm-progress",
           "customElement": true,
-          "summary": "Selectable list with keyboard navigation."
+          "summary": "Determinate and indeterminate progress."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmList",
+          "name": "LmProgress",
           "declaration": {
-            "name": "LmList",
-            "module": "packages/components/src/list/list.ts"
+            "name": "LmProgress",
+            "module": "packages/components/src/progress/progress.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/list/index.ts",
+      "path": "packages/components/src/progress/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmList",
+          "name": "LmProgress",
           "declaration": {
-            "name": "LmList",
-            "module": "./list.js"
+            "name": "LmProgress",
+            "module": "./progress.js"
           }
         },
         {
           "kind": "js",
-          "name": "ListSelectionMode",
+          "name": "ProgressTone",
           "declaration": {
-            "name": "ListSelectionMode",
-            "module": "./list.js"
+            "name": "ProgressTone",
+            "module": "./progress.js"
           }
         },
         {
           "kind": "js",
-          "name": "LmListItem",
+          "name": "ProgressType",
           "declaration": {
-            "name": "LmListItem",
-            "module": "./list-item.js"
+            "name": "ProgressType",
+            "module": "./progress.js"
           }
         }
       ]
@@ -15463,6 +15471,586 @@
           "declaration": {
             "name": "ButtonVariant",
             "module": "./button.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/command-palette/command-palette.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A modal command palette with search, keyboard navigation and pure selection\nevents.\n\nItems are `lm-command-item` children. The component filters by label,\nkeywords and text content, and emits `lm-select`; navigation and command\nexecution are composed by the application.",
+          "name": "LmCommandPalette",
+          "cssProperties": [
+            {
+              "description": "Maximum dialog width.",
+              "name": "--lm-command-width"
+            },
+            {
+              "description": "Maximum dialog height.",
+              "name": "--lm-command-max-block"
+            },
+            {
+              "description": "Inner padding.",
+              "name": "--lm-command-padding"
+            },
+            {
+              "description": "Surface background.",
+              "name": "--lm-command-bg"
+            },
+            {
+              "description": "Surface text color.",
+              "name": "--lm-command-color"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-command-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-command-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native dialog surface.",
+              "name": "dialog"
+            },
+            {
+              "description": "The search row.",
+              "name": "search"
+            },
+            {
+              "description": "The search input.",
+              "name": "input"
+            },
+            {
+              "description": "The option list.",
+              "name": "listbox"
+            },
+            {
+              "description": "Empty-results message.",
+              "name": "empty"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-command-item` children.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the palette is open.",
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "query",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current search query.",
+              "default": "''",
+              "attribute": "query"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the dialog and list.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Placeholder for the search input.",
+              "default": "''",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "listId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "activeIndex",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "returnFocus",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "releaseScrollLock",
+              "type": {
+                "text": "() => void | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "opened",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "pendingReason",
+              "type": {
+                "text": "CommandPaletteCloseReason | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the palette and resets the query."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "reason",
+                  "default": "'api'",
+                  "type": {
+                    "text": "CommandPaletteCloseReason"
+                  }
+                }
+              ],
+              "description": "Closes the palette."
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "LmCommandItem[]"
+              },
+              "description": "Direct `lm-command-item` children, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "filteredItems",
+              "type": {
+                "text": "LmCommandItem[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "enabledFilteredItems",
+              "type": {
+                "text": "LmCommandItem[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "dialogElement",
+              "type": {
+                "text": "HTMLDialogElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "inputElement",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "LmCommandItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "moveActive",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleInput",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCancel",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleDialogKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleItemClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleDialogClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleDialogClose",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the palette opens.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Emitted when an item is activated. `detail.value` and `detail.label`.",
+              "name": "lm-select"
+            },
+            {
+              "description": "Emitted when the palette closes. `detail.reason` is the source.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the palette is open.",
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "name": "query",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current search query.",
+              "default": "''",
+              "fieldName": "query"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the dialog and list.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Placeholder for the search input.",
+              "default": "''",
+              "fieldName": "placeholder"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-command-palette",
+          "customElement": true,
+          "summary": "Searchable modal command list with keyboard navigation."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCommandPalette",
+          "declaration": {
+            "name": "LmCommandPalette",
+            "module": "packages/components/src/command-palette/command-palette.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/command-palette/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCommandPalette",
+          "declaration": {
+            "name": "LmCommandPalette",
+            "module": "./command-palette.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CommandPaletteCloseReason",
+          "declaration": {
+            "name": "CommandPaletteCloseReason",
+            "module": "./command-palette.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmCommandItem",
+          "declaration": {
+            "name": "LmCommandItem",
+            "module": "./command-item.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/command-palette/command-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An item inside `lm-command-palette`.\n\nIt inherits the shared `value`, `label` and `disabled` contract plus\n`keywords` for extra search terms and `shortcut` for a keyboard hint.",
+          "name": "LmCommandItem",
+          "cssParts": [
+            {
+              "description": "The item surface.",
+              "name": "base"
+            },
+            {
+              "description": "Leading media wrapper.",
+              "name": "media"
+            },
+            {
+              "description": "Text content wrapper.",
+              "name": "content"
+            },
+            {
+              "description": "Label wrapper.",
+              "name": "label"
+            },
+            {
+              "description": "Description wrapper.",
+              "name": "description"
+            },
+            {
+              "description": "Keyboard shortcut hint.",
+              "name": "shortcut"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Additional content.",
+              "name": ""
+            },
+            {
+              "description": "Leading media.",
+              "name": "media"
+            },
+            {
+              "description": "Item label.",
+              "name": "label"
+            },
+            {
+              "description": "Secondary text.",
+              "name": "description"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "keywords",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra search terms that are not shown.",
+              "default": "''",
+              "attribute": "keywords"
+            },
+            {
+              "kind": "field",
+              "name": "shortcut",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Keyboard shortcut hint, for example `⌘K`.",
+              "default": "''",
+              "attribute": "shortcut"
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the item is the active option. Managed by the palette.",
+              "default": "false",
+              "attribute": "active",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "searchText",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text used by the palette to match the current query.",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "keywords",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra search terms that are not shown.",
+              "default": "''",
+              "fieldName": "keywords"
+            },
+            {
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "Keyboard shortcut hint, for example `⌘K`.",
+              "default": "''",
+              "fieldName": "shortcut"
+            },
+            {
+              "name": "active",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the item is the active option. Managed by the palette.",
+              "default": "false",
+              "fieldName": "active"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreItemElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-command-item",
+          "customElement": true,
+          "summary": "Command palette item with search keywords and shortcut hint."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCommandItem",
+          "declaration": {
+            "name": "LmCommandItem",
+            "module": "packages/components/src/command-palette/command-item.ts"
           }
         }
       ]

@@ -78,6 +78,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-command-palette",
+    "path": "packages/components/dist/command-palette/index.js",
+    "limit": "4 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-dropdown",
     "path": "packages/components/dist/dropdown/index.js",
     "limit": "4 kB",
@@ -290,7 +296,7 @@
   {
     "name": "@lumbre-ui/react",
     "path": "packages/react/dist/index.js",
-    "limit": "2.2 kB",
+    "limit": "2.3 kB",
     "ignore": ["react", "react/*", "@lit/react", "@lumbre-ui/components", "@lumbre-ui/components/*"]
   },
   {
