@@ -32,6 +32,22 @@ export function formatTime(parts: TimeParts, precision: TimePrecision = 'minute'
   return precision === 'second' ? `${base}:${pad(parts.seconds)}` : base;
 }
 
+/** Formats a second offset from midnight using the canonical precision. */
+export function formatTimeFromSeconds(
+  seconds: number,
+  precision: TimePrecision = 'minute',
+): string {
+  const normalized = ((Math.floor(seconds) % 86400) + 86400) % 86400;
+  return formatTime(
+    {
+      hours: Math.floor(normalized / 3600),
+      minutes: Math.floor((normalized % 3600) / 60),
+      seconds: normalized % 60,
+    },
+    precision,
+  );
+}
+
 /** Total seconds since midnight, used for range comparisons. */
 export function timeToSeconds(value: string): number | null {
   const parts = parseTime(value);

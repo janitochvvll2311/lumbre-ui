@@ -59,12 +59,7 @@ describe('lm-time-picker', () => {
     const list = picker.shadowRoot?.querySelector('lm-time-list') as LmTimeList;
     await list.updateComplete;
 
-    list.shadowRoot
-      ?.querySelector<HTMLElement>('[data-kind="hours"] [aria-selected="true"]')
-      ?.click();
-    list.shadowRoot
-      ?.querySelector<HTMLElement>('[data-kind="minutes"] [role="option"]:last-child')
-      ?.click();
+    list.shadowRoot?.querySelector<HTMLElement>('[data-value="09:45"]')?.click();
     await picker.updateComplete;
 
     expect(picker.value).toBe('09:45');

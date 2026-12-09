@@ -83,7 +83,7 @@ Force a presentation:
 | `min`           | `min`          | `string`                   | `""`     | Minimum selectable time                       |
 | `max`           | `max`          | `string`                   | `""`     | Maximum selectable time                       |
 | `step`          | `step`         | `number`                   | `15`     | Minute increment                              |
-| `precision`     | `precision`    | `hour \| minute \| second` | `minute` | Visible columns                               |
+| `precision`     | `precision`    | `hour \| minute \| second` | `minute` | Slot precision                                |
 | `hour-format`   | `hourFormat`   | `auto \| 12 \| 24`         | `auto`   | Hour display format                           |
 | `locale`        | `locale`       | `string`                   | `""`     | BCP 47 locale override                        |
 | `required`      | `required`     | `boolean`                  | `false`  | Requires a time                               |
@@ -176,8 +176,8 @@ written to the form.
   focus to the trigger.
 - The trigger uses `aria-haspopup="dialog"` with `aria-expanded` and
   `aria-controls`.
-- Focus moves into the first column on open. Column navigation is documented in
-  [Time list](./time-list.md); Enter confirms and closes.
+- Focus moves into the horizontal step strip on open. Strip navigation is
+  documented in [Time list](./time-list.md); Enter confirms and closes.
 - A `Done` button confirms the selection without changing it.
 - `presentation="auto"` uses a sheet on mobile and a popover otherwise.
 - The sheet is a modal dialog: it traps focus, locks document scroll, closes

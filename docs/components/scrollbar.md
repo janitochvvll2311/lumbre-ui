@@ -45,9 +45,10 @@ Set a height or max-height on the host to constrain the scroll area:
 
 ### Attributes and properties
 
-| Attribute | Property | Type     | Default | Description                           |
-| --------- | -------- | -------- | ------- | ------------------------------------- |
-| `label`   | `label`  | `string` | `""`    | Accessible name for the scroll region |
+| Attribute | Property    | Type      | Default | Description                              |
+| --------- | ----------- | --------- | ------- | ---------------------------------------- |
+| `label`   | `label`     | `string`  | `""`    | Accessible name for the scroll region    |
+| —         | `focusable` | `boolean` | `true`  | Whether the viewport joins the tab order |
 
 ### Slots
 

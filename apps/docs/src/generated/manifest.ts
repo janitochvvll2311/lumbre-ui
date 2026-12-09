@@ -6277,6 +6277,12 @@ export const components: ComponentDoc[] = [
     "description": "A themed scroll container for overflowing content.\n\nIt uses native scrolling and styles the native scrollbar where the platform\nallows it: `scrollbar-width`/`scrollbar-color` in Firefox and the\n`::-webkit-scrollbar` pseudo-elements in Chromium and WebKit. The viewport is\nfocusable so keyboard users can scroll the content.",
     "attributes": [
       {
+        "name": "focusable",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether the viewport participates in the tab order."
+      },
+      {
         "name": "label",
         "type": "string",
         "default": "''",
@@ -6284,6 +6290,12 @@ export const components: ComponentDoc[] = [
       }
     ],
     "properties": [
+      {
+        "name": "focusable",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether the viewport participates in the tab order."
+      },
       {
         "name": "label",
         "type": "string",
@@ -8270,8 +8282,8 @@ export const components: ComponentDoc[] = [
   {
     "tagName": "lm-time-list",
     "name": "LmTimeList",
-    "summary": "Accessible time columns with localized labels.",
-    "description": "A presentational time selector built from hour, minute and second columns.\n\nThe list owns the time grid, step filtering, min/max bounds and keyboard\nnavigation. It emits the chosen local time in `HH:mm` or `HH:mm:ss` format but\ndoes not render an input, popover or form state; pair it with\n`lm-time-picker` for that.",
+    "summary": "Accessible horizontal strip of time steps.",
+    "description": "A presentational time selector rendered as a continuous strip of step slots.\n\nThe list owns the time grid, step filtering, min/max bounds and keyboard\nnavigation. It emits the chosen local time in `HH:mm` or `HH:mm:ss` format but\ndoes not render an input, popover or form state; pair it with\n`lm-time-picker` for that.",
     "attributes": [
       {
         "name": "hour-format",
@@ -8283,7 +8295,7 @@ export const components: ComponentDoc[] = [
         "name": "label",
         "type": "string",
         "default": "''",
-        "description": "Accessible name for the time columns."
+        "description": "Accessible name for the time strip."
       },
       {
         "name": "locale",
@@ -8307,13 +8319,13 @@ export const components: ComponentDoc[] = [
         "name": "precision",
         "type": "TimePrecision",
         "default": "'minute'",
-        "description": "Visible columns."
+        "description": "Formatting precision of the value and labels."
       },
       {
         "name": "step",
         "type": "number",
         "default": "15",
-        "description": "Minute increment used to build the minute column."
+        "description": "Increment between slots, interpreted in minutes (or seconds for second precision)."
       },
       {
         "name": "value",
@@ -8333,7 +8345,7 @@ export const components: ComponentDoc[] = [
         "name": "label",
         "type": "string",
         "default": "''",
-        "description": "Accessible name for the time columns."
+        "description": "Accessible name for the time strip."
       },
       {
         "name": "locale",
@@ -8357,7 +8369,7 @@ export const components: ComponentDoc[] = [
         "name": "precision",
         "type": "TimePrecision",
         "default": "'minute'",
-        "description": "Visible columns."
+        "description": "Formatting precision of the value and labels."
       },
       {
         "name": "resolvedValue",
@@ -8369,7 +8381,7 @@ export const components: ComponentDoc[] = [
         "name": "step",
         "type": "number",
         "default": "15",
-        "description": "Minute increment used to build the minute column."
+        "description": "Increment between slots, interpreted in minutes (or seconds for second precision)."
       },
       {
         "name": "value",
@@ -8389,7 +8401,7 @@ export const components: ComponentDoc[] = [
         "name": "lm-confirm",
         "type": "",
         "default": "",
-        "description": "Emitted when the user presses Enter on a column."
+        "description": "Emitted when the user presses Enter on the strip."
       }
     ],
     "slots": [],
@@ -8401,36 +8413,36 @@ export const components: ComponentDoc[] = [
         "description": "The list wrapper."
       },
       {
-        "name": "column",
-        "type": "",
-        "default": "",
-        "description": "A time column."
-      },
-      {
-        "name": "columns",
-        "type": "",
-        "default": "",
-        "description": "The column container."
-      },
-      {
         "name": "option",
         "type": "",
         "default": "",
         "description": "A time option."
+      },
+      {
+        "name": "strip",
+        "type": "",
+        "default": "",
+        "description": "The horizontal scroll container."
+      },
+      {
+        "name": "track",
+        "type": "",
+        "default": "",
+        "description": "The focusable option track."
       }
     ],
     "cssProperties": [
       {
-        "name": "--lm-time-list-column-size",
+        "name": "--lm-time-list-max-inline",
         "type": "",
         "default": "",
-        "description": "Column width."
+        "description": "Maximum strip width before scrolling."
       },
       {
-        "name": "--lm-time-list-max-block",
+        "name": "--lm-time-list-option-min-inline",
         "type": "",
         "default": "",
-        "description": "Maximum column height before scrolling."
+        "description": "Minimum option width."
       },
       {
         "name": "--lm-time-list-option-size",
@@ -8443,8 +8455,8 @@ export const components: ComponentDoc[] = [
   {
     "tagName": "lm-time-picker",
     "name": "LmTimePicker",
-    "summary": "Form-associated time picker with popover or sheet columns.",
-    "description": "A form-associated time picker with localized columns and adaptive overlay.\n\nThe trigger shows the selected time as text and opens an `lm-time-list` in an\nanchored popover or a bottom sheet. The submitted value is always a local time\n(`HH:mm` or `HH:mm:ss`); the visible text follows the active locale and hour\nformat.",
+    "summary": "Form-associated time picker with popover or sheet step strip.",
+    "description": "A form-associated time picker with a localized step strip and adaptive overlay.\n\nThe trigger shows the selected time as text and opens an `lm-time-list` in an\nanchored popover or a bottom sheet. The submitted value is always a local time\n(`HH:mm` or `HH:mm:ss`); the visible text follows the active locale and hour\nformat.",
     "attributes": [
       {
         "name": "aria-label",
@@ -8492,7 +8504,7 @@ export const components: ComponentDoc[] = [
         "name": "locale",
         "type": "string",
         "default": "''",
-        "description": "BCP 47 locale override for the displayed time and columns."
+        "description": "BCP 47 locale override for the displayed time and strip."
       },
       {
         "name": "max",
@@ -8528,7 +8540,7 @@ export const components: ComponentDoc[] = [
         "name": "precision",
         "type": "TimePrecision",
         "default": "'minute'",
-        "description": "Visible columns."
+        "description": "Slot precision and labels."
       },
       {
         "name": "presentation",
@@ -8552,7 +8564,7 @@ export const components: ComponentDoc[] = [
         "name": "step",
         "type": "number",
         "default": "15",
-        "description": "Minute increment used to build the minute column."
+        "description": "Increment used to build the time strip."
       },
       {
         "name": "value",
@@ -8620,7 +8632,7 @@ export const components: ComponentDoc[] = [
         "name": "locale",
         "type": "string",
         "default": "''",
-        "description": "BCP 47 locale override for the displayed time and columns."
+        "description": "BCP 47 locale override for the displayed time and strip."
       },
       {
         "name": "max",
@@ -8656,7 +8668,7 @@ export const components: ComponentDoc[] = [
         "name": "precision",
         "type": "TimePrecision",
         "default": "'minute'",
-        "description": "Visible columns."
+        "description": "Slot precision and labels."
       },
       {
         "name": "presentation",
@@ -8692,7 +8704,7 @@ export const components: ComponentDoc[] = [
         "name": "step",
         "type": "number",
         "default": "15",
-        "description": "Minute increment used to build the minute column."
+        "description": "Increment used to build the time strip."
       },
       {
         "name": "validationMessage",

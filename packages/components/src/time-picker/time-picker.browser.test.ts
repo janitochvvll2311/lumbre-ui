@@ -70,15 +70,15 @@ describe('lm-time-picker in the browser', () => {
     const list = picker.shadowRoot?.querySelector('lm-time-list') as LmTimeList;
     expect(list).not.toBeNull();
 
-    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await userEvent.keyboard('{ArrowRight}{Enter}');
     await picker.updateComplete;
 
-    expect(picker.value).toBe('10:30');
+    expect(picker.value).toBe('09:45');
     expect(picker.open).toBe(false);
     expect(picker.shadowRoot?.activeElement?.classList.contains('trigger')).toBe(true);
   });
 
-  it('moves between columns with the arrow keys', async () => {
+  it('moves through steps with the arrow keys', async () => {
     const picker = createPicker({ value: '09:30' });
     await picker.updateComplete;
 
@@ -86,10 +86,10 @@ describe('lm-time-picker in the browser', () => {
     await picker.updateComplete;
     await new Promise((resolve) => setTimeout(resolve, 0));
 
-    await userEvent.keyboard('{ArrowRight}{ArrowDown}');
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
     await picker.updateComplete;
 
-    expect(picker.value).toBe('09:45');
+    expect(picker.value).toBe('10:00');
   });
 
   it('closes the popover when focus leaves the picker', async () => {
@@ -122,7 +122,7 @@ describe('lm-time-picker in the browser', () => {
     expect(picker.resolvedPresentation).toBe('sheet');
     expect(document.body.style.overflow).toBe('hidden');
     const list = picker.shadowRoot?.querySelector('lm-time-list') as LmTimeList;
-    expect(list.shadowRoot?.activeElement?.getAttribute('data-kind')).toBe('hours');
+    expect(list.shadowRoot?.activeElement?.getAttribute('role')).toBe('listbox');
 
     const close = picker.shadowRoot?.querySelector<HTMLButtonElement>('.close');
     close?.click();

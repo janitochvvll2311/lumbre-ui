@@ -10,120 +10,115 @@ function createList(options: { value?: string } = {}): LmTimeList {
   return list;
 }
 
+function selectedText(list: LmTimeList): string | undefined {
+  return list.shadowRoot?.querySelector('[aria-selected="true"]')?.textContent?.trim();
+}
+
 afterEach(() => {
   document.body.replaceChildren();
 });
 
 describe('lm-time-list', () => {
-  it('renders hour and minute columns with a 15-minute step', async () => {
+  it('renders a single horizontal listbox with 15-minute slots', async () => {
     const list = createList({ value: '09:30' });
     await list.updateComplete;
 
-    const columns = list.shadowRoot?.querySelectorAll('[role="listbox"]');
-    expect(columns).toHaveLength(2);
-    expect(columns?.[0]?.getAttribute('aria-label')).toBe('Hours');
-    expect(columns?.[1]?.getAttribute('aria-label')).toBe('Minutes');
-
-    const minutes = list.shadowRoot?.querySelectorAll('[data-kind="minutes"] [role="option"]');
-    expect(minutes).toHaveLength(4);
-    expect(Array.from(minutes ?? []).map((item) => item.textContent?.trim())).toEqual([
-      '00',
-      '15',
-      '30',
-      '45',
-    ]);
-    expect(
-      list.shadowRoot
-        ?.querySelector('[data-kind="minutes"] [aria-selected="true"]')
-        ?.textContent?.trim(),
-    ).toBe('30');
+    const listboxes = list.shadowRoot?.querySelectorAll('[role="listbox"]');
+    const options = list.shadowRoot?.querySelectorAll('[role="option"]');
+    expect(listboxes).toHaveLength(1);
+    expect(listboxes?.[0]?.getAttribute('aria-orientation')).toBe('horizontal');
+    expect(options).toHaveLength(96);
+    expect(selectedText(list)).toContain('9:30');
   });
 
-  it('shows only the hour column for hour precision', async () => {
+  it('shows one slot per hour for hour precision', async () => {
     const list = createList({ value: '09:00' });
     list.precision = 'hour';
     await list.updateComplete;
 
-    const columns = list.shadowRoot?.querySelectorAll('[role="listbox"]');
-    expect(columns).toHaveLength(1);
+    expect(list.shadowRoot?.querySelectorAll('[role="option"]')).toHaveLength(24);
+    expect(selectedText(list)).toBe('9 AM');
   });
 
-  it('shows seconds for second precision', async () => {
-    const list = createList({ value: '09:30:45' });
+  it('supports second precision with a bounded strip', async () => {
+    const list = createList({ value: '09:30:15' });
     list.precision = 'second';
+    list.min = '09:30:00';
+    list.max = '09:31:00';
     await list.updateComplete;
 
-    const columns = list.shadowRoot?.querySelectorAll('[role="listbox"]');
-    expect(columns).toHaveLength(3);
+    const options = list.shadowRoot?.querySelectorAll('[role="option"]');
+    expect(options).toHaveLength(5);
+    expect(selectedText(list)).toContain('30:15');
     expect(
-      list.shadowRoot
-        ?.querySelector('[data-kind="seconds"] [aria-selected="true"]')
-        ?.textContent?.trim(),
-    ).toBe('45');
+      list.shadowRoot?.querySelector('[aria-selected="true"]')?.getAttribute('data-value'),
+    ).toBe('09:30:15');
   });
 
-  it('emits the selected time when a value is clicked', async () => {
+  it('limits the strip to the min and max bounds', async () => {
+    const list = createList({ value: '12:00' });
+    list.min = '10:00';
+    list.max = '13:30';
+    await list.updateComplete;
+
+    const options = list.shadowRoot?.querySelectorAll('[role="option"]');
+    expect(options).toHaveLength(15);
+    expect(options?.[0]?.textContent?.trim()).toContain('10:00');
+    expect(options?.[14]?.textContent?.trim()).toContain('1:30');
+  });
+
+  it('emits the selected time when a slot is clicked', async () => {
     const list = createList({ value: '09:30' });
     const onChange = vi.fn();
     list.addEventListener('lm-change', onChange);
     await list.updateComplete;
 
-    list.shadowRoot
-      ?.querySelector<HTMLElement>('[data-kind="hours"] [aria-selected="true"]')
-      ?.click();
-    list.shadowRoot
-      ?.querySelector<HTMLElement>('[data-kind="minutes"] [role="option"]:last-child')
-      ?.click();
+    list.shadowRoot?.querySelector<HTMLElement>('[data-value="09:45"]')?.click();
     await list.updateComplete;
 
     expect(list.value).toBe('09:45');
     expect((onChange.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ value: '09:45' });
   });
 
-  it('disables options outside the min and max bounds', async () => {
-    const list = createList({ value: '12:00' });
-    list.min = '10:00';
-    list.max = '13:30';
-    await list.updateComplete;
-
-    const hours = list.shadowRoot?.querySelectorAll('[data-kind="hours"] [role="option"]');
-    expect(hours?.[9]?.getAttribute('aria-disabled')).toBe('true');
-    expect(hours?.[10]?.getAttribute('aria-disabled')).toBeNull();
-    expect(hours?.[13]?.getAttribute('aria-disabled')).toBeNull();
-    expect(hours?.[14]?.getAttribute('aria-disabled')).toBe('true');
-  });
-
   it('moves the selection with the keyboard', async () => {
     const list = createList({ value: '09:30' });
     await list.updateComplete;
 
-    list.shadowRoot?.querySelector<HTMLElement>('[data-kind="hours"]')?.focus();
+    const track = list.shadowRoot?.querySelector<HTMLElement>('.track');
+    track?.focus();
+    track?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await list.updateComplete;
+
+    expect(list.value).toBe('09:45');
+  });
+
+  it('jumps one hour with PageDown', async () => {
+    const list = createList({ value: '09:30' });
+    await list.updateComplete;
+
     list.shadowRoot
-      ?.querySelector<HTMLElement>('[data-kind="hours"]')
-      ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+      ?.querySelector<HTMLElement>('.track')
+      ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageDown', bubbles: true }));
     await list.updateComplete;
 
     expect(list.value).toBe('10:30');
   });
 
-  it('uses 12-hour hour labels for a 12-hour locale', async () => {
+  it('uses 12-hour labels for a 12-hour locale', async () => {
     const list = createList({ value: '13:00' });
     list.hourFormat = '12';
     await list.updateComplete;
 
-    const selected = list.shadowRoot?.querySelector('[data-kind="hours"] [aria-selected="true"]');
-    expect(selected?.textContent?.trim().toLowerCase()).toContain('pm');
+    expect(selectedText(list)?.toLowerCase()).toContain('pm');
   });
 
   it('snaps the selected value down to the step grid', async () => {
     const list = createList({ value: '09:07' });
     await list.updateComplete;
 
-    list.shadowRoot
-      ?.querySelector<HTMLElement>('[data-kind="minutes"] [role="option"]:last-child')
-      ?.click();
+    list.shadowRoot?.querySelector<HTMLElement>('[role="option"]:last-child')?.click();
     await list.updateComplete;
 
-    expect(list.value).toBe('09:45');
+    expect(list.value).toBe('23:45');
   });
 });

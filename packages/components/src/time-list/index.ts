@@ -2,6 +2,7 @@ export { LmTimeList } from './time-list.js';
 export {
   formatHourLabel,
   formatTime,
+  formatTimeFromSeconds,
   normalizeTime,
   parseTime,
   resolveHourFormat,
