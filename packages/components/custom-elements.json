@@ -1734,8 +1734,12 @@
               "name": "--lm-calendar-day-size"
             },
             {
-              "description": "Gap between grid cells.",
+              "description": "Horizontal gap between weekday header cells.",
               "name": "--lm-calendar-gap"
+            },
+            {
+              "description": "Vertical gap between week rows.",
+              "name": "--lm-calendar-row-gap"
             },
             {
               "description": "Calendar background.",

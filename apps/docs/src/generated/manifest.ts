@@ -929,7 +929,7 @@ export const components: ComponentDoc[] = [
         "name": "--lm-calendar-gap",
         "type": "",
         "default": "",
-        "description": "Gap between grid cells."
+        "description": "Horizontal gap between weekday header cells."
       },
       {
         "name": "--lm-calendar-muted",
@@ -948,6 +948,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "In-range day text color."
+      },
+      {
+        "name": "--lm-calendar-row-gap",
+        "type": "",
+        "default": "",
+        "description": "Vertical gap between week rows."
       },
       {
         "name": "--lm-calendar-selected-bg",

@@ -99,7 +99,8 @@ Highlight a range. When `range-end` is empty, hovering previews the period from
 | Property                    | Description                     |
 | --------------------------- | ------------------------------- |
 | `--lm-calendar-day-size`    | Minimum size of a day cell      |
-| `--lm-calendar-gap`         | Gap between grid cells          |
+| `--lm-calendar-gap`         | Horizontal gap between weekdays |
+| `--lm-calendar-row-gap`     | Vertical gap between week rows  |
 | `--lm-calendar-bg`          | Calendar background             |
 | `--lm-calendar-fg`          | Calendar text color             |
 | `--lm-calendar-muted`       | Outside-month and disabled text |

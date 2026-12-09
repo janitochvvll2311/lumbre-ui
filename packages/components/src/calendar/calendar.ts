@@ -69,7 +69,8 @@ function formatLocaleDate(
  * @part day - A day button.
  *
  * @cssprop --lm-calendar-day-size - Minimum size of a day cell.
- * @cssprop --lm-calendar-gap - Gap between grid cells.
+ * @cssprop --lm-calendar-gap - Horizontal gap between weekday header cells.
+ * @cssprop --lm-calendar-row-gap - Vertical gap between week rows.
  * @cssprop --lm-calendar-bg - Calendar background.
  * @cssprop --lm-calendar-fg - Calendar text color.
  * @cssprop --lm-calendar-muted - Outside-month and disabled text color.
