@@ -1,21 +1,21 @@
 import { html } from 'lit';
 import { defineElement, LumbreElement } from '@lumbre-ui/core';
 import type { LayoutAlign, LayoutContainer, LayoutGap, LayoutJustify } from '../layout/shared.js';
-import { stackStyles } from './stack.styles.js';
+import { rowStyles } from './row.styles.js';
 
 /**
- * Stacks its children vertically with a consistent gap.
+ * Groups its children in a wrapping horizontal row.
  *
- * @summary Vertical flow layout with token-based spacing and alignment.
+ * @summary Horizontal wrapping layout for groups of inline items.
  *
- * @customElement lm-stack
+ * @customElement lm-row
  *
- * @slot - The stacked content.
+ * @slot - The row content.
  *
- * @cssprop --lm-stack-gap - Space between children. Defaults to the `gap` attribute.
+ * @cssprop --lm-row-gap - Space between children. Defaults to the `gap` attribute.
  */
-export class LmStack extends LumbreElement {
-  static styles = stackStyles;
+export class LmRow extends LumbreElement {
+  static styles = rowStyles;
 
   static properties = {
     gap: { type: String, reflect: true },
@@ -36,7 +36,7 @@ export class LmStack extends LumbreElement {
   constructor() {
     super();
     this.gap = 'md';
-    this.align = 'stretch';
+    this.align = 'center';
     this.justify = 'start';
     this.container = 'inline-size';
   }
@@ -46,10 +46,10 @@ export class LmStack extends LumbreElement {
   }
 }
 
-defineElement('lm-stack', LmStack);
+defineElement('lm-row', LmRow);
 
 declare global {
   interface HTMLElementTagNameMap {
-    'lm-stack': LmStack;
+    'lm-row': LmRow;
   }
 }

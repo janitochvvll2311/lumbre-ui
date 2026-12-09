@@ -1,21 +1,21 @@
 import { html } from 'lit';
 import { defineElement, LumbreElement } from '@lumbre-ui/core';
 import type { LayoutAlign, LayoutContainer, LayoutGap, LayoutJustify } from '../layout/shared.js';
-import { clusterStyles } from './cluster.styles.js';
+import { columnStyles } from './column.styles.js';
 
 /**
- * Groups its children in a wrapping row.
+ * Lays out its children in a vertical column with a consistent gap.
  *
- * @summary Horizontal wrapping layout for groups of inline items.
+ * @summary Vertical flow layout with token-based spacing and alignment.
  *
- * @customElement lm-cluster
+ * @customElement lm-column
  *
- * @slot - The grouped content.
+ * @slot - The column content.
  *
- * @cssprop --lm-cluster-gap - Space between children. Defaults to the `gap` attribute.
+ * @cssprop --lm-column-gap - Space between children. Defaults to the `gap` attribute.
  */
-export class LmCluster extends LumbreElement {
-  static styles = clusterStyles;
+export class LmColumn extends LumbreElement {
+  static styles = columnStyles;
 
   static properties = {
     gap: { type: String, reflect: true },
@@ -36,7 +36,7 @@ export class LmCluster extends LumbreElement {
   constructor() {
     super();
     this.gap = 'md';
-    this.align = 'center';
+    this.align = 'stretch';
     this.justify = 'start';
     this.container = 'inline-size';
   }
@@ -46,10 +46,10 @@ export class LmCluster extends LumbreElement {
   }
 }
 
-defineElement('lm-cluster', LmCluster);
+defineElement('lm-column', LmColumn);
 
 declare global {
   interface HTMLElementTagNameMap {
-    'lm-cluster': LmCluster;
+    'lm-column': LmColumn;
   }
 }

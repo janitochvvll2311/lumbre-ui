@@ -15,15 +15,15 @@ Status: **normative**. Accessibility is a release requirement, not a follow-up t
 
 Global conventions:
 
-| Key | Behavior |
-|---|---|
-| `Tab` / `Shift+Tab` | Move focus; never trap it outside a modal |
-| `Enter` | Activate the focused control; in forms, submit |
-| `Space` | Activate buttons, toggle checkboxes and switches |
-| `Escape` | Close the innermost overlay or cancel the current action |
-| Arrow keys | Move within a composite widget (listbox, tabs, menu, radio group) |
-| `Home` / `End` | First / last item in a composite widget |
-| Printable characters | Typeahead in listboxes, selects and menus |
+| Key                  | Behavior                                                          |
+| -------------------- | ----------------------------------------------------------------- |
+| `Tab` / `Shift+Tab`  | Move focus; never trap it outside a modal                         |
+| `Enter`              | Activate the focused control; in forms, submit                    |
+| `Space`              | Activate buttons, toggle checkboxes and switches                  |
+| `Escape`             | Close the innermost overlay or cancel the current action          |
+| Arrow keys           | Move within a composite widget (listbox, tabs, menu, radio group) |
+| `Home` / `End`       | First / last item in a composite widget                           |
+| Printable characters | Typeahead in listboxes, selects and menus                         |
 
 Component patterns:
 

@@ -17,7 +17,7 @@
     "./dist/button/index.js",
     "./dist/card/index.js",
     "./dist/checkbox/index.js",
-    "./dist/cluster/index.js",
+    "./dist/column/index.js",
     "./dist/dialog/index.js",
     "./dist/divider/index.js",
     "./dist/drawer/index.js",
@@ -38,11 +38,11 @@
     "./dist/radio/index.js",
     "./dist/radio-group/index.js",
     "./dist/relative-time/index.js",
+    "./dist/row/index.js",
     "./dist/scrollbar/index.js",
     "./dist/select/index.js",
     "./dist/slider/index.js",
     "./dist/spinner/index.js",
-    "./dist/stack/index.js",
     "./dist/switch/index.js",
     "./dist/tabs/index.js",
     "./dist/textarea/index.js",
@@ -83,9 +83,9 @@
       "types": "./dist/checkbox/index.d.ts",
       "import": "./dist/checkbox/index.js"
     },
-    "./cluster": {
-      "types": "./dist/cluster/index.d.ts",
-      "import": "./dist/cluster/index.js"
+    "./column": {
+      "types": "./dist/column/index.d.ts",
+      "import": "./dist/column/index.js"
     },
     "./dialog": {
       "types": "./dist/dialog/index.d.ts",
@@ -191,6 +191,10 @@
       "types": "./dist/relative-time/index.d.ts",
       "import": "./dist/relative-time/index.js"
     },
+    "./row": {
+      "types": "./dist/row/index.d.ts",
+      "import": "./dist/row/index.js"
+    },
     "./scrollbar": {
       "types": "./dist/scrollbar/index.d.ts",
       "import": "./dist/scrollbar/index.js"
@@ -210,10 +214,6 @@
     "./spinner": {
       "types": "./dist/spinner/index.d.ts",
       "import": "./dist/spinner/index.js"
-    },
-    "./stack": {
-      "types": "./dist/stack/index.d.ts",
-      "import": "./dist/stack/index.js"
     },
     "./switch": {
       "types": "./dist/switch/index.d.ts",

@@ -28,8 +28,8 @@ Decision values:
 
 | Tag            | Use                                        | Composes with        | Decision |
 | -------------- | ------------------------------------------ | -------------------- | -------- |
-| `lm-stack`     | Vertical rhythm with consistent gaps       | Any content          | Keep     |
-| `lm-cluster`   | Wrapping horizontal group                  | Toolbars, tag rows   | Keep     |
+| `lm-column`    | Vertical rhythm with consistent gaps       | Any content          | Keep     |
+| `lm-row`       | Wrapping horizontal group                  | Toolbars, tag rows   | Keep     |
 | `lm-grid`      | Responsive auto grid                       | Cards, dashboards    | Keep     |
 | `lm-page-grid` | 12/8/4 page columns per viewport           | App shells           | Keep     |
 | `lm-card`      | Surface with header, body and footer slots | Grids, lists, panels | Review   |
@@ -111,10 +111,10 @@ select or menu and drop it before `1.0`.
 
 ## Pair review
 
-### `lm-stack` / `lm-cluster`
+### `lm-column` / `lm-row`
 
 Keep both. They share `gapAlignmentStyles` and only differ in axis and wrapping:
-`stack` is a vertical flow, `cluster` is a wrapping inline row. Merging them
+`column` is a vertical flow, `row` is a wrapping inline row. Merging them
 into one `lm-flow` would save one tag but add `direction`/`wrap` configuration
 to every template. The pair costs about 1 kB each and keeps intent explicit.
 
@@ -145,6 +145,6 @@ app needs a persistent-value rich picker that must not look like a form field.
 1. **`lm-dropdown` vs `lm-select` vs `lm-menu`**: choose one rich picker and one
    action menu; drop the middle layer if no pilot app needs it.
 2. **`lm-card` vs plain layout**: keep only if its slots and states carry real
-   behavior; otherwise document a recipe with `lm-stack` and tokens.
+   behavior; otherwise document a recipe with `lm-column` and tokens.
 3. **`lm-scrollbar`**: keep only if custom scrollbars are a real product need.
 4. **`lm-window`**: validate with a pilot app; it overlaps with panel groups.

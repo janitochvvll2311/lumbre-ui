@@ -46,7 +46,7 @@ const justifies: Record<LayoutJustify, string> = {
  * each other's spacing or alignment.
  */
 export function gapAlignmentStyles(
-  prefix: 'lm-stack' | 'lm-cluster' | 'lm-grid',
+  prefix: 'lm-column' | 'lm-row' | 'lm-grid',
   defaultAlign: LayoutAlign,
   includeJustify = true,
 ): CSSResult {

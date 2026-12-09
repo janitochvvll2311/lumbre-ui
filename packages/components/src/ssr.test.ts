@@ -14,7 +14,7 @@ import './breadcrumb/breadcrumb.js';
 import './breadcrumb/breadcrumb-item.js';
 import './card/card.js';
 import './checkbox/checkbox.js';
-import './cluster/cluster.js';
+import './row/row.js';
 import './dialog/dialog.js';
 import './divider/divider.js';
 import './drawer/drawer.js';
@@ -43,7 +43,7 @@ import './select/select.js';
 import './skeleton/skeleton.js';
 import './slider/slider.js';
 import './spinner/spinner.js';
-import './stack/stack.js';
+import './column/column.js';
 import './switch/switch.js';
 import './table/table.js';
 import './tabs/tabs.js';
@@ -84,7 +84,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
       ><lm-breadcrumb-item current>Data</lm-breadcrumb-item></lm-breadcrumb
     >`,
   ],
-  ['lm-cluster', html`<lm-cluster><span>A</span></lm-cluster>`],
+  ['lm-row', html`<lm-row><span>A</span></lm-row>`],
   ['lm-divider', html`<lm-divider></lm-divider>`],
   [
     'lm-dialog',
@@ -170,7 +170,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-skeleton', html`<lm-skeleton animated lines="3"></lm-skeleton>`],
   ['lm-slider', html`<lm-slider label="Volume" value="40"></lm-slider>`],
   ['lm-spinner', html`<lm-spinner></lm-spinner>`],
-  ['lm-stack', html`<lm-stack><span>A</span></lm-stack>`],
+  ['lm-column', html`<lm-column><span>A</span></lm-column>`],
   ['lm-switch', html`<lm-switch>Notify</lm-switch>`],
   [
     'lm-table',

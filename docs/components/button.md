@@ -46,53 +46,53 @@ Form submission:
 
 ### Attributes and properties
 
-| Attribute | Property | Type | Default | Description |
-|---|---|---|---|---|
-| `variant` | `variant` | `solid \| outline \| ghost \| plain` | `solid` | Visual structure |
-| `tone` | `tone` | `neutral \| primary \| success \| warning \| danger` | `primary` | Semantic intent |
-| `size` | `size` | `sm \| md \| lg` | `md` | Control size |
-| `disabled` | `disabled` | `boolean` | `false` | Disables interaction |
-| `loading` | `loading` | `boolean` | `false` | Shows a spinner and blocks interaction |
-| `type` | `type` | `button \| submit \| reset` | `button` | Native form behavior |
-| `name` | `name` | `string` | `""` | Form field name |
-| `value` | `value` | `string` | `""` | Form field value |
-| `aria-label` | `ariaLabel` | `string` | `""` | Accessible name for icon-only buttons |
+| Attribute    | Property    | Type                                                 | Default   | Description                            |
+| ------------ | ----------- | ---------------------------------------------------- | --------- | -------------------------------------- |
+| `variant`    | `variant`   | `solid \| outline \| ghost \| plain`                 | `solid`   | Visual structure                       |
+| `tone`       | `tone`      | `neutral \| primary \| success \| warning \| danger` | `primary` | Semantic intent                        |
+| `size`       | `size`      | `sm \| md \| lg`                                     | `md`      | Control size                           |
+| `disabled`   | `disabled`  | `boolean`                                            | `false`   | Disables interaction                   |
+| `loading`    | `loading`   | `boolean`                                            | `false`   | Shows a spinner and blocks interaction |
+| `type`       | `type`      | `button \| submit \| reset`                          | `button`  | Native form behavior                   |
+| `name`       | `name`      | `string`                                             | `""`      | Form field name                        |
+| `value`      | `value`     | `string`                                             | `""`      | Form field value                       |
+| `aria-label` | `ariaLabel` | `string`                                             | `""`      | Accessible name for icon-only buttons  |
 
 Boolean attributes are presence-based. The attribute is the initial value; the property is the live state.
 
 ### Events
 
-| Event | Description |
-|---|---|
+| Event   | Description                                  |
+| ------- | -------------------------------------------- |
 | `click` | Native click event. Bubbles and is composed. |
 
 ### Slots
 
-| Slot | Description |
-|---|---|
-| default | Button label |
+| Slot         | Description           |
+| ------------ | --------------------- |
+| default      | Button label          |
 | `icon-start` | Icon before the label |
-| `icon-end` | Icon after the label |
+| `icon-end`   | Icon after the label  |
 
 ### Parts
 
-| Part | Description |
-|---|---|
-| `base` | Native `<button>` |
-| `label` | Wrapper around the default slot |
-| `spinner` | Loading indicator |
-| `icon-start` | Start icon slot |
-| `icon-end` | End icon slot |
+| Part         | Description                     |
+| ------------ | ------------------------------- |
+| `base`       | Native `<button>`               |
+| `label`      | Wrapper around the default slot |
+| `spinner`    | Loading indicator               |
+| `icon-start` | Start icon slot                 |
+| `icon-end`   | End icon slot                   |
 
 ### CSS custom properties
 
-| Property | Description |
-|---|---|
-| `--lm-button-bg` | Background color |
-| `--lm-button-fg` | Foreground color |
-| `--lm-button-border` | Border color |
-| `--lm-button-height` | Control height |
-| `--lm-button-radius` | Border radius |
+| Property             | Description      |
+| -------------------- | ---------------- |
+| `--lm-button-bg`     | Background color |
+| `--lm-button-fg`     | Foreground color |
+| `--lm-button-border` | Border color     |
+| `--lm-button-height` | Control height   |
+| `--lm-button-radius` | Border radius    |
 
 Component properties fall back to semantic tokens, so a theme override at the app or brand level is enough.
 
@@ -115,7 +115,7 @@ Component properties fall back to semantic tokens, so a theme override at the ap
 ## Theming
 
 ```css
-[data-lm-brand="acme"] {
+[data-lm-brand='acme'] {
   --lm-color-accent: #0b6bcb;
   --lm-radius-md: 0.75rem;
 }

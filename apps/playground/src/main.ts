@@ -19,7 +19,7 @@ import '@lumbre-ui/components/breadcrumb';
 import '@lumbre-ui/components/button';
 import '@lumbre-ui/components/card';
 import '@lumbre-ui/components/checkbox';
-import '@lumbre-ui/components/cluster';
+import '@lumbre-ui/components/row';
 import '@lumbre-ui/components/dialog';
 import '@lumbre-ui/components/divider';
 import '@lumbre-ui/components/drawer';
@@ -50,7 +50,7 @@ import '@lumbre-ui/components/select';
 import '@lumbre-ui/components/skeleton';
 import '@lumbre-ui/components/slider';
 import '@lumbre-ui/components/spinner';
-import '@lumbre-ui/components/stack';
+import '@lumbre-ui/components/column';
 import '@lumbre-ui/components/switch';
 import '@lumbre-ui/components/table';
 import '@lumbre-ui/components/tabs';
@@ -453,13 +453,13 @@ app.innerHTML = `
 
     <section class="section">
       <h2>Layout primitives</h2>
-      <lm-stack gap="lg">
-        <lm-cluster gap="sm">
+      <lm-column gap="lg">
+        <lm-row gap="sm">
           <strong>Cluster</strong>
           <lm-button size="sm">Save</lm-button>
           <lm-button size="sm" variant="outline">Cancel</lm-button>
           <lm-button size="sm" variant="ghost">Reset</lm-button>
-        </lm-cluster>
+        </lm-row>
         <lm-grid min="12rem" gap="sm">
           <div class="demo-item">Auto 1</div>
           <div class="demo-item">Auto 2</div>
@@ -471,7 +471,7 @@ app.innerHTML = `
           <div class="demo-item">Fixed 2</div>
           <div class="demo-item">Fixed 3</div>
         </lm-grid>
-      </lm-stack>
+      </lm-column>
     </section>
 
     <section class="section">
@@ -496,10 +496,10 @@ app.innerHTML = `
 
     <section class="section">
       <h2>Pagination</h2>
-      <lm-stack gap="sm">
+      <lm-column gap="sm">
         <lm-pagination id="pagination-demo" total="12" page="6"></lm-pagination>
         <span id="pagination-value" class="muted">Page 6 of 12</span>
-      </lm-stack>
+      </lm-column>
     </section>
 
     <section class="section">
@@ -693,18 +693,18 @@ app.innerHTML = `
 
     <section class="section">
       <h2>Divider</h2>
-      <lm-stack gap="md">
+      <lm-column gap="md">
         <span>Section above</span>
         <lm-divider></lm-divider>
         <span>Section below</span>
-        <lm-cluster gap="sm">
+        <lm-row gap="sm">
           <span>Inbox</span>
           <lm-divider vertical></lm-divider>
           <span>Archive</span>
           <lm-divider vertical></lm-divider>
           <span>Trash</span>
-        </lm-cluster>
-      </lm-stack>
+        </lm-row>
+      </lm-column>
     </section>
 
     <section class="section">

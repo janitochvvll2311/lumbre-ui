@@ -1,33 +1,33 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import axe from 'axe-core';
 import '@lumbre-ui/tokens/tokens.css';
-import './cluster.js';
-import type { LmCluster } from './cluster.js';
+import './row.js';
+import type { LmRow } from './row.js';
 
-function createCluster(children = 3): LmCluster {
+function createRow(children = 3): LmRow {
   const main = document.createElement('main');
   main.style.inlineSize = '320px';
-  const cluster = document.createElement('lm-cluster') as LmCluster;
+  const row = document.createElement('lm-row') as LmRow;
   for (let index = 0; index < children; index += 1) {
     const item = document.createElement('span');
     item.textContent = `Item ${index + 1}`;
-    cluster.append(item);
+    row.append(item);
   }
-  main.append(cluster);
+  main.append(row);
   document.body.append(main);
-  return cluster;
+  return row;
 }
 
 afterEach(() => {
   document.body.replaceChildren();
 });
 
-describe('lm-cluster in the browser', () => {
+describe('lm-row in the browser', () => {
   it('lays out children in a wrapping row', async () => {
-    const cluster = createCluster();
-    await cluster.updateComplete;
+    const row = createRow();
+    await row.updateComplete;
 
-    const styles = getComputedStyle(cluster);
+    const styles = getComputedStyle(row);
     expect(styles.display).toBe('flex');
     expect(styles.flexWrap).toBe('wrap');
     expect(styles.rowGap).toBe('16px');
@@ -37,21 +37,21 @@ describe('lm-cluster in the browser', () => {
   });
 
   it('applies gap, align and justify from attributes', async () => {
-    const cluster = createCluster();
-    cluster.gap = 'sm';
-    cluster.align = 'end';
-    cluster.justify = 'around';
-    await cluster.updateComplete;
+    const row = createRow();
+    row.gap = 'sm';
+    row.align = 'end';
+    row.justify = 'around';
+    await row.updateComplete;
 
-    const styles = getComputedStyle(cluster);
+    const styles = getComputedStyle(row);
     expect(styles.columnGap).toBe('8px');
     expect(styles.alignItems).toBe('end');
     expect(styles.justifyContent).toBe('space-around');
   });
 
   it('has no axe violations', async () => {
-    const cluster = createCluster();
-    await cluster.updateComplete;
+    const row = createRow();
+    await row.updateComplete;
 
     const results = await axe.run(document.body);
     expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
