@@ -13,6 +13,7 @@ Normative contracts live here. They are written in English because they are part
 - [i18n](./i18n.md) — `@lit/localize` runtime catalogs, locale resolution, RTL.
 - [Browser support](./browser-support.md) — baseline, features, polyfills, test matrix.
 - [Versioning](./versioning.md) — lockstep, SemVer, changesets, deprecation.
+- [Release](./release.md) — publicación manual, verificación y tag.
 
 ## Guides
 
@@ -45,7 +46,8 @@ Normative contracts live here. They are written in English because they are part
 - [Grid](./components/grid.md)
 - [Icon](./components/icon.md)
 - [Input](./components/input.md)
-- [List](./components/list.md)- [Menu](./components/menu.md)
+- [List](./components/list.md)
+- [Menu](./components/menu.md)
 - [Option](./components/option.md)
 - [Page grid](./components/page-grid.md)
 - [Pagination](./components/pagination.md)
