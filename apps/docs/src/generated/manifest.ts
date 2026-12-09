@@ -719,6 +719,257 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-calendar",
+    "name": "LmCalendar",
+    "summary": "Accessible month grid with localized dates.",
+    "description": "A presentational month calendar with a focusable date grid.\n\nThe calendar owns month navigation, localized labels, min/max bounds and\nroving keyboard focus. It emits the chosen ISO date but does not render an\ninput, popover or form state; pair it with `lm-date-picker` for that.",
+    "attributes": [
+      {
+        "name": "first-day-of-week",
+        "type": "number | undefined",
+        "default": "",
+        "description": "First day of the week: 0 = Sunday … 6 = Saturday. Derived from the locale when unset."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the date grid."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "max",
+        "type": "string",
+        "default": "''",
+        "description": "Maximum selectable ISO date."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "default": "''",
+        "description": "Minimum selectable ISO date."
+      },
+      {
+        "name": "month",
+        "type": "string",
+        "default": "''",
+        "description": "Visible month (`YYYY-MM`). Derived from the value or today when empty."
+      },
+      {
+        "name": "range-end",
+        "type": "string",
+        "default": "''",
+        "description": "End of a highlighted range. When empty, hovering previews the range."
+      },
+      {
+        "name": "range-start",
+        "type": "string",
+        "default": "''",
+        "description": "Start of a highlighted range."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Selected ISO date (`YYYY-MM-DD`)."
+      }
+    ],
+    "properties": [
+      {
+        "name": "firstDayOfWeek",
+        "type": "number | undefined",
+        "default": "",
+        "description": "First day of the week: 0 = Sunday … 6 = Saturday. Derived from the locale when unset."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the date grid."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "max",
+        "type": "string",
+        "default": "''",
+        "description": "Maximum selectable ISO date."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "default": "''",
+        "description": "Minimum selectable ISO date."
+      },
+      {
+        "name": "month",
+        "type": "string",
+        "default": "''",
+        "description": "Visible month (`YYYY-MM`). Derived from the value or today when empty."
+      },
+      {
+        "name": "rangeEnd",
+        "type": "string",
+        "default": "''",
+        "description": "End of a highlighted range. When empty, hovering previews the range."
+      },
+      {
+        "name": "rangeStart",
+        "type": "string",
+        "default": "''",
+        "description": "Start of a highlighted range."
+      },
+      {
+        "name": "resolvedLocale",
+        "type": "string",
+        "default": "",
+        "description": "Effective locale used for labels."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Selected ISO date (`YYYY-MM-DD`)."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the user chooses a date. `detail.value` is an ISO date."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The calendar wrapper."
+      },
+      {
+        "name": "day",
+        "type": "",
+        "default": "",
+        "description": "A day button."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "The month header."
+      },
+      {
+        "name": "month",
+        "type": "",
+        "default": "",
+        "description": "The visible month label."
+      },
+      {
+        "name": "nav-button",
+        "type": "",
+        "default": "",
+        "description": "Previous and next month buttons."
+      },
+      {
+        "name": "week",
+        "type": "",
+        "default": "",
+        "description": "A week row."
+      },
+      {
+        "name": "weekday",
+        "type": "",
+        "default": "",
+        "description": "A weekday header cell."
+      },
+      {
+        "name": "weekdays",
+        "type": "",
+        "default": "",
+        "description": "The weekday header row."
+      },
+      {
+        "name": "weeks",
+        "type": "",
+        "default": "",
+        "description": "The week rows wrapper."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-calendar-bg",
+        "type": "",
+        "default": "",
+        "description": "Calendar background."
+      },
+      {
+        "name": "--lm-calendar-day-size",
+        "type": "",
+        "default": "",
+        "description": "Minimum size of a day cell."
+      },
+      {
+        "name": "--lm-calendar-fg",
+        "type": "",
+        "default": "",
+        "description": "Calendar text color."
+      },
+      {
+        "name": "--lm-calendar-gap",
+        "type": "",
+        "default": "",
+        "description": "Gap between grid cells."
+      },
+      {
+        "name": "--lm-calendar-muted",
+        "type": "",
+        "default": "",
+        "description": "Outside-month and disabled text color."
+      },
+      {
+        "name": "--lm-calendar-range-bg",
+        "type": "",
+        "default": "",
+        "description": "In-range day background."
+      },
+      {
+        "name": "--lm-calendar-range-fg",
+        "type": "",
+        "default": "",
+        "description": "In-range day text color."
+      },
+      {
+        "name": "--lm-calendar-selected-bg",
+        "type": "",
+        "default": "",
+        "description": "Selected day background."
+      },
+      {
+        "name": "--lm-calendar-selected-fg",
+        "type": "",
+        "default": "",
+        "description": "Selected day text color."
+      },
+      {
+        "name": "--lm-calendar-today-color",
+        "type": "",
+        "default": "",
+        "description": "Today marker color."
+      }
+    ]
+  },
+  {
     "tagName": "lm-card",
     "name": "LmCard",
     "summary": "Content surface with optional media, header and footer regions.",
@@ -1180,6 +1431,834 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Space between children. Defaults to the `gap` attribute."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-date-picker",
+    "name": "LmDatePicker",
+    "summary": "Form-associated date picker with popover or sheet calendar.",
+    "description": "A form-associated date picker with a localized calendar and adaptive overlay.\n\nThe trigger shows the selected date as text and opens an `lm-calendar` in an\nanchored popover or a bottom sheet. The submitted value is always the ISO\ndate (`YYYY-MM-DD`); the visible text follows the active locale.",
+    "attributes": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
+      },
+      {
+        "name": "error-message",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when the control is invalid."
+      },
+      {
+        "name": "first-day-of-week",
+        "type": "number | undefined",
+        "default": "",
+        "description": "First day of the week: 0 = Sunday … 6 = Saturday. Derived from the locale when unset."
+      },
+      {
+        "name": "help-text",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override for the displayed date and calendar."
+      },
+      {
+        "name": "max",
+        "type": "string",
+        "default": "''",
+        "description": "Maximum selectable ISO date."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "default": "''",
+        "description": "Minimum selectable ISO date."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the calendar is open."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Text shown when no date is selected."
+      },
+      {
+        "name": "presentation",
+        "type": "DatePickerPresentation",
+        "default": "'auto'",
+        "description": "Presentation request: auto, popover or sheet."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "size",
+        "type": "DatePickerSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when the control is invalid."
+      },
+      {
+        "name": "firstDayOfWeek",
+        "type": "number | undefined",
+        "default": "",
+        "description": "First day of the week: 0 = Sunday … 6 = Saturday. Derived from the locale when unset."
+      },
+      {
+        "name": "form",
+        "type": "HTMLFormElement | null",
+        "default": "",
+        "description": "The associated form, when available."
+      },
+      {
+        "name": "helpText",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "default": "",
+        "description": "Effective disabled state, including a disabled fieldset/form."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override for the displayed date and calendar."
+      },
+      {
+        "name": "max",
+        "type": "string",
+        "default": "''",
+        "description": "Maximum selectable ISO date."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "default": "''",
+        "description": "Minimum selectable ISO date."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the calendar is open."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Text shown when no date is selected."
+      },
+      {
+        "name": "presentation",
+        "type": "DatePickerPresentation",
+        "default": "'auto'",
+        "description": "Presentation request: auto, popover or sheet."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "resolvedPresentation",
+        "type": "'popover' | 'sheet'",
+        "default": "",
+        "description": "Effective presentation for the current viewport."
+      },
+      {
+        "name": "size",
+        "type": "DatePickerSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "validationMessage",
+        "type": "string",
+        "default": "",
+        "description": "Current validity message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the selected date changes. `detail.value` is an ISO date."
+      },
+      {
+        "name": "lm-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the calendar closes. `detail.presentation` is effective."
+      },
+      {
+        "name": "lm-open",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the calendar opens. `detail.presentation` is effective."
+      }
+    ],
+    "slots": [
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "Help content. Takes precedence over the `help-text` property."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Label content. Takes precedence over the `label` property."
+      }
+    ],
+    "parts": [
+      {
+        "name": "backdrop",
+        "type": "",
+        "default": "",
+        "description": "The sheet backdrop."
+      },
+      {
+        "name": "calendar",
+        "type": "",
+        "default": "",
+        "description": "The nested calendar element."
+      },
+      {
+        "name": "close",
+        "type": "",
+        "default": "",
+        "description": "The sheet close button."
+      },
+      {
+        "name": "field",
+        "type": "",
+        "default": "",
+        "description": "The label, trigger and help wrapper."
+      },
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "The help or error message."
+      },
+      {
+        "name": "icon",
+        "type": "",
+        "default": "",
+        "description": "The calendar icon."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "The visible label."
+      },
+      {
+        "name": "popover",
+        "type": "",
+        "default": "",
+        "description": "The anchored popover panel."
+      },
+      {
+        "name": "required",
+        "type": "",
+        "default": "",
+        "description": "The required indicator."
+      },
+      {
+        "name": "sheet",
+        "type": "",
+        "default": "",
+        "description": "The sheet panel."
+      },
+      {
+        "name": "sheet-header",
+        "type": "",
+        "default": "",
+        "description": "The sheet title and close button row."
+      },
+      {
+        "name": "sheet-title",
+        "type": "",
+        "default": "",
+        "description": "The sheet title."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "The floating surface."
+      },
+      {
+        "name": "trigger",
+        "type": "",
+        "default": "",
+        "description": "The trigger button."
+      },
+      {
+        "name": "value",
+        "type": "",
+        "default": "",
+        "description": "The selected date or placeholder."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-date-picker-bg",
+        "type": "",
+        "default": "",
+        "description": "Trigger background."
+      },
+      {
+        "name": "--lm-date-picker-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-date-picker-fg",
+        "type": "",
+        "default": "",
+        "description": "Text color."
+      },
+      {
+        "name": "--lm-date-picker-height",
+        "type": "",
+        "default": "",
+        "description": "Trigger height."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-date-range-picker",
+    "name": "LmDateRangePicker",
+    "summary": "Form-associated date range picker with popover or sheet calendar.",
+    "description": "A form-associated date range picker with a localized two-click calendar.\n\nThe first day selects the start, the second selects the end and closes the\noverlay. Selecting an earlier day than the start swaps the endpoints. The\nsubmitted values are always strict ISO dates (`YYYY-MM-DD`).",
+    "attributes": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
+      },
+      {
+        "name": "end",
+        "type": "string",
+        "default": "''",
+        "description": "End of the selected range."
+      },
+      {
+        "name": "end-name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name for the end date. Defaults to `${name}-end`."
+      },
+      {
+        "name": "error-message",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when the control is invalid."
+      },
+      {
+        "name": "first-day-of-week",
+        "type": "number | undefined",
+        "default": "",
+        "description": "First day of the week: 0 = Sunday … 6 = Saturday."
+      },
+      {
+        "name": "help-text",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override for the displayed dates and calendar."
+      },
+      {
+        "name": "max",
+        "type": "string",
+        "default": "''",
+        "description": "Maximum selectable ISO date."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "default": "''",
+        "description": "Minimum selectable ISO date."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the calendar is open."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Text shown when no range is selected."
+      },
+      {
+        "name": "presentation",
+        "type": "DateRangePickerPresentation",
+        "default": "'auto'",
+        "description": "Presentation request: auto, popover or sheet."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "size",
+        "type": "DateRangePickerSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "start",
+        "type": "string",
+        "default": "''",
+        "description": "Start of the selected range."
+      },
+      {
+        "name": "start-name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name for the start date. Defaults to `${name}-start`."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
+      },
+      {
+        "name": "end",
+        "type": "string",
+        "default": "''",
+        "description": "End of the selected range."
+      },
+      {
+        "name": "endName",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name for the end date. Defaults to `${name}-end`."
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when the control is invalid."
+      },
+      {
+        "name": "firstDayOfWeek",
+        "type": "number | undefined",
+        "default": "",
+        "description": "First day of the week: 0 = Sunday … 6 = Saturday."
+      },
+      {
+        "name": "form",
+        "type": "HTMLFormElement | null",
+        "default": "",
+        "description": "The associated form, when available."
+      },
+      {
+        "name": "helpText",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "default": "",
+        "description": "Effective disabled state, including a disabled fieldset/form."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override for the displayed dates and calendar."
+      },
+      {
+        "name": "max",
+        "type": "string",
+        "default": "''",
+        "description": "Maximum selectable ISO date."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "default": "''",
+        "description": "Minimum selectable ISO date."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the calendar is open."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Text shown when no range is selected."
+      },
+      {
+        "name": "presentation",
+        "type": "DateRangePickerPresentation",
+        "default": "'auto'",
+        "description": "Presentation request: auto, popover or sheet."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "resolvedPresentation",
+        "type": "'popover' | 'sheet'",
+        "default": "",
+        "description": "Effective presentation for the current viewport."
+      },
+      {
+        "name": "size",
+        "type": "DateRangePickerSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "start",
+        "type": "string",
+        "default": "''",
+        "description": "Start of the selected range."
+      },
+      {
+        "name": "startName",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name for the start date. Defaults to `${name}-start`."
+      },
+      {
+        "name": "validationMessage",
+        "type": "string",
+        "default": "",
+        "description": "Current validity message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when a complete range is chosen. `detail` has `start` and `end`."
+      },
+      {
+        "name": "lm-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the calendar closes. `detail.presentation` is effective."
+      },
+      {
+        "name": "lm-open",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the calendar opens. `detail.presentation` is effective."
+      }
+    ],
+    "slots": [
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "Help content. Takes precedence over the `help-text` property."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Label content. Takes precedence over the `label` property."
+      }
+    ],
+    "parts": [
+      {
+        "name": "backdrop",
+        "type": "",
+        "default": "",
+        "description": "The sheet backdrop."
+      },
+      {
+        "name": "calendar",
+        "type": "",
+        "default": "",
+        "description": "The nested calendar element."
+      },
+      {
+        "name": "close",
+        "type": "",
+        "default": "",
+        "description": "The sheet close button."
+      },
+      {
+        "name": "field",
+        "type": "",
+        "default": "",
+        "description": "The label, trigger and help wrapper."
+      },
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "The help or error message."
+      },
+      {
+        "name": "icon",
+        "type": "",
+        "default": "",
+        "description": "The calendar icon."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "The visible label."
+      },
+      {
+        "name": "popover",
+        "type": "",
+        "default": "",
+        "description": "The anchored popover panel."
+      },
+      {
+        "name": "required",
+        "type": "",
+        "default": "",
+        "description": "The required indicator."
+      },
+      {
+        "name": "sheet",
+        "type": "",
+        "default": "",
+        "description": "The sheet panel."
+      },
+      {
+        "name": "sheet-header",
+        "type": "",
+        "default": "",
+        "description": "The sheet title and close button row."
+      },
+      {
+        "name": "sheet-title",
+        "type": "",
+        "default": "",
+        "description": "The sheet title."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "The floating surface."
+      },
+      {
+        "name": "trigger",
+        "type": "",
+        "default": "",
+        "description": "The trigger button."
+      },
+      {
+        "name": "value",
+        "type": "",
+        "default": "",
+        "description": "The selected range or placeholder."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-date-picker-bg",
+        "type": "",
+        "default": "",
+        "description": "Trigger background."
+      },
+      {
+        "name": "--lm-date-picker-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-date-picker-fg",
+        "type": "",
+        "default": "",
+        "description": "Text color."
+      },
+      {
+        "name": "--lm-date-picker-height",
+        "type": "",
+        "default": "",
+        "description": "Trigger height."
       }
     ]
   },

@@ -1,0 +1,162 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { expectAxeClean } from '@test-utils/axe';
+import { resetViewport, setViewport } from '@test-utils/viewport';
+import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/tokens/base.css';
+import './date-picker.js';
+import type { LmCalendar } from '../calendar/calendar.js';
+import type { LmDatePicker } from './date-picker.js';
+
+function createPicker(options: { value?: string } = {}): LmDatePicker {
+  const main = document.createElement('main');
+  const picker = document.createElement('lm-date-picker') as LmDatePicker;
+  picker.label = 'Start date';
+  picker.locale = 'en-US';
+  if (options.value) picker.value = options.value;
+  main.append(picker);
+  document.body.append(main);
+  return picker;
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+  document.body.style.overflow = '';
+  document.documentElement.removeAttribute('data-lm-theme');
+  resetViewport();
+});
+
+describe('lm-date-picker in the browser', () => {
+  it('has no axe violations in light, dark, open and invalid states', async () => {
+    const picker = createPicker({ value: '2026-12-09' });
+    picker.helpText = 'Reports use this date.';
+    await picker.updateComplete;
+
+    for (const theme of ['light', 'dark'] as const) {
+      document.documentElement.dataset.lmTheme = theme;
+      await picker.updateComplete;
+      await expectAxeClean();
+    }
+
+    document.documentElement.dataset.lmTheme = 'light';
+    picker.click();
+    await picker.updateComplete;
+    await expectAxeClean();
+
+    picker.click();
+    await picker.updateComplete;
+    picker.presentation = 'sheet';
+    picker.click();
+    await picker.updateComplete;
+    await expectAxeClean();
+
+    picker.click();
+    picker.presentation = 'popover';
+    picker.invalid = true;
+    picker.errorMessage = 'Choose a valid date.';
+    await picker.updateComplete;
+    await expectAxeClean();
+  });
+
+  it('selects a date with the keyboard and restores focus', async () => {
+    const picker = createPicker({ value: '2026-12-09' });
+    await picker.updateComplete;
+
+    picker.focus();
+    await userEvent.keyboard('{Enter}');
+    await picker.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    const calendar = picker.shadowRoot?.querySelector('lm-calendar') as LmCalendar;
+    expect(calendar).not.toBeNull();
+
+    await userEvent.keyboard('{ArrowRight}{Enter}');
+    await picker.updateComplete;
+
+    expect(picker.value).toBe('2026-12-10');
+    expect(picker.open).toBe(false);
+    expect(picker.shadowRoot?.activeElement?.classList.contains('trigger')).toBe(true);
+  });
+
+  it('closes the popover when focus leaves the picker', async () => {
+    const picker = createPicker({ value: '2026-12-09' });
+    const outside = document.createElement('button');
+    outside.textContent = 'Outside';
+    document.body.append(outside);
+    await picker.updateComplete;
+
+    picker.click();
+    await picker.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    outside.focus();
+    await picker.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(picker.open).toBe(false);
+  });
+
+  it('uses a modal sheet with scroll lock and a close button', async () => {
+    setViewport('mobile');
+    const picker = createPicker({ value: '2026-12-09' });
+    await picker.updateComplete;
+
+    picker.click();
+    await picker.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(picker.resolvedPresentation).toBe('sheet');
+    expect(document.body.style.overflow).toBe('hidden');
+    const calendar = picker.shadowRoot?.querySelector('lm-calendar') as LmCalendar;
+    expect(calendar.shadowRoot?.activeElement?.getAttribute('data-date')).toBeTruthy();
+
+    const close = picker.shadowRoot?.querySelector<HTMLButtonElement>('.close');
+    close?.click();
+    await picker.updateComplete;
+
+    expect(picker.open).toBe(false);
+    expect(document.body.style.overflow).toBe('');
+  });
+
+  it('reports required and range validity in a form', async () => {
+    const form = document.createElement('form');
+    const picker = document.createElement('lm-date-picker') as LmDatePicker;
+    picker.name = 'start';
+    picker.label = 'Start date';
+    picker.required = true;
+    form.append(picker);
+    document.body.append(form);
+    await picker.updateComplete;
+
+    expect(form.checkValidity()).toBe(false);
+    expect(picker.validationMessage).toContain('Please choose a date');
+
+    picker.min = '2026-12-10';
+    picker.max = '2026-12-20';
+    picker.value = '2026-12-09';
+    await picker.updateComplete;
+
+    expect(form.checkValidity()).toBe(false);
+    expect(picker.validationMessage).toContain('on or after');
+
+    picker.value = '2026-12-21';
+    await picker.updateComplete;
+
+    expect(form.checkValidity()).toBe(false);
+    expect(picker.validationMessage).toContain('on or before');
+
+    picker.value = '2026-12-15';
+    await picker.updateComplete;
+
+    expect(form.checkValidity()).toBe(true);
+    expect(new FormData(form).get('start')).toBe('2026-12-15');
+  });
+
+  it('keeps the trigger height comfortable', async () => {
+    const picker = createPicker();
+    await picker.updateComplete;
+
+    const trigger = picker.shadowRoot?.querySelector<HTMLElement>('.trigger');
+    expect(trigger?.getBoundingClientRect().height).toBeGreaterThanOrEqual(39);
+  });
+});

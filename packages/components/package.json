@@ -16,9 +16,12 @@
     "./dist/badge/index.js",
     "./dist/breadcrumb/index.js",
     "./dist/button/index.js",
+    "./dist/calendar/index.js",
     "./dist/card/index.js",
     "./dist/checkbox/index.js",
     "./dist/column/index.js",
+    "./dist/date-picker/index.js",
+    "./dist/date-range-picker/index.js",
     "./dist/details/index.js",
     "./dist/dialog/index.js",
     "./dist/divider/index.js",
@@ -86,6 +89,10 @@
       "types": "./dist/breadcrumb/index.d.ts",
       "import": "./dist/breadcrumb/index.js"
     },
+    "./calendar": {
+      "types": "./dist/calendar/index.d.ts",
+      "import": "./dist/calendar/index.js"
+    },
     "./card": {
       "types": "./dist/card/index.d.ts",
       "import": "./dist/card/index.js"
@@ -97,6 +104,14 @@
     "./column": {
       "types": "./dist/column/index.d.ts",
       "import": "./dist/column/index.js"
+    },
+    "./date-picker": {
+      "types": "./dist/date-picker/index.d.ts",
+      "import": "./dist/date-picker/index.js"
+    },
+    "./date-range-picker": {
+      "types": "./dist/date-range-picker/index.d.ts",
+      "import": "./dist/date-range-picker/index.js"
     },
     "./details": {
       "types": "./dist/details/index.d.ts",

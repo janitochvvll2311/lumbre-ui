@@ -17,8 +17,11 @@ import '@lumbre-ui/components/alert';
 import '@lumbre-ui/components/badge';
 import '@lumbre-ui/components/breadcrumb';
 import '@lumbre-ui/components/button';
+import '@lumbre-ui/components/calendar';
 import '@lumbre-ui/components/card';
 import '@lumbre-ui/components/checkbox';
+import '@lumbre-ui/components/date-picker';
+import '@lumbre-ui/components/date-range-picker';
 import '@lumbre-ui/components/row';
 import '@lumbre-ui/components/dialog';
 import '@lumbre-ui/components/divider';
@@ -385,6 +388,40 @@ app.innerHTML = `
           </lm-option>
         </lm-select>
       </div>
+    </section>
+
+    <section class="section">
+      <h2>Pickers</h2>
+      <div class="fields">
+        <lm-date-picker
+          label="Start date"
+          name="start-date"
+          value="2026-12-09"
+          help-text="Reports use this date."
+        ></lm-date-picker>
+        <lm-date-picker
+          label="Deadline"
+          name="deadline"
+          min="2026-12-01"
+          max="2027-01-31"
+          placeholder="Choose a deadline"
+        ></lm-date-picker>
+        <lm-date-picker
+          label="Required date"
+          name="required-date"
+          required
+          invalid
+          error-message="Choose a date to continue."
+        ></lm-date-picker>
+        <lm-date-range-picker
+          label="Reporting period"
+          name="period"
+          start="2026-12-01"
+          end="2026-12-15"
+          help-text="Select the first and last day of the period."
+        ></lm-date-range-picker>
+      </div>
+      <lm-calendar label="Availability" value="2026-12-09"></lm-calendar>
     </section>
 
     <section class="section">
