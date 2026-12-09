@@ -21,7 +21,6 @@ export { Grid } from './grid.js';
 export { Icon } from './icon.js';
 export { Input } from './input.js';
 export { List } from './list.js';
-export { ListItem } from './list-item.js';
 export { Menu } from './menu.js';
 export { MenuItem } from './menu-item.js';
 export { Option } from './option.js';

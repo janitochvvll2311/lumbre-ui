@@ -2,10 +2,11 @@ import { defineElement, LumbreItemElement } from '@lumbre-ui/core';
 import { optionStyles } from './option.styles.js';
 
 /**
- * A rich option for `lm-select` and other listbox components.
+ * A rich option for `lm-select`, `lm-list` and other listbox components.
  *
  * The default slot accepts arbitrary content. The named slots are optional
- * semantic hints for the common media + label + description layout.
+ * semantic hints for the common media + label + description layout. Selection
+ * state is managed by the parent component.
  *
  * @summary Rich selectable option with arbitrary content.
  *
@@ -27,6 +28,19 @@ import { optionStyles } from './option.styles.js';
  */
 export class LmOption extends LumbreItemElement {
   static styles = optionStyles;
+
+  static properties = {
+    ...LumbreItemElement.properties,
+    selected: { type: Boolean, reflect: true },
+  };
+
+  /** Whether the option is selected. Managed by the parent listbox. */
+  declare selected: boolean;
+
+  constructor() {
+    super();
+    this.selected = false;
+  }
 }
 
 defineElement('lm-option', LmOption);
