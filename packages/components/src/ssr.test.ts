@@ -15,6 +15,7 @@ import './breadcrumb/breadcrumb-item.js';
 import './card/card.js';
 import './checkbox/checkbox.js';
 import './cluster/cluster.js';
+import './combobox/combobox.js';
 import './command-palette/command-palette.js';
 import './command-palette/command-item.js';
 import './dialog/dialog.js';
@@ -87,6 +88,13 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
     >`,
   ],
   ['lm-cluster', html`<lm-cluster><span>A</span></lm-cluster>`],
+  [
+    'lm-combobox',
+    html`<lm-combobox label="Country"
+      ><option value="es">Spain</option>
+      <option value="fr">France</option></lm-combobox
+    >`,
+  ],
   [
     'lm-command-palette',
     html`<lm-command-palette label="Commands"

@@ -8,6 +8,7 @@ export { Button } from './button.js';
 export { Card } from './card.js';
 export { Checkbox } from './checkbox.js';
 export { Cluster } from './cluster.js';
+export { Combobox } from './combobox.js';
 export { CommandItem } from './command-item.js';
 export { CommandPalette } from './command-palette.js';
 export { Dialog } from './dialog.js';

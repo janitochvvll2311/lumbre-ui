@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **Fases 1–3.5 completadas; Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table` y `lm-tree` ya están implementados; quedan `lm-combobox`, `lm-date-picker` y la validación con apps piloto. Router y wrappers React están hechos. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta la fase de publicación del repositorio.
+> Estado: **Fases 1–3.5 completadas; Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table`, `lm-tree` y `lm-combobox` ya están implementados; quedan `lm-date-picker` y la validación con apps piloto. Router y wrappers React están hechos. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta la fase de publicación del repositorio.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -612,7 +612,7 @@ Estado: **en curso**.
 
 - [x] `lm-table` — tabla simple.
 - [x] `lm-tree` / `lm-tree-item` — selección simple/múltiple y lazy con `has-children` + `lm-expand`.
-- [ ] `lm-combobox`.
+- [x] `lm-combobox` — búsqueda, filtrado sin acentos y presentación adaptativa.
 - [ ] `lm-date-picker`.
 - [ ] Validar la fase con las apps piloto antes de cerrarla.
 - [ ] Documentar la receta tabla ↔ tarjetas.
