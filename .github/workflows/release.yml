@@ -121,9 +121,18 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           for pkg in tokens core router components react; do
-            published=$(npm view "@lumbre-ui/$pkg@$TAG" version)
+            published=''
+            for attempt in $(seq 1 30); do
+              published=$(npm view "@lumbre-ui/$pkg@$TAG" version 2>/dev/null || true)
+              if [ "$published" = "$VERSION" ]; then
+                break
+              fi
+              echo "Waiting for @lumbre-ui/$pkg@$TAG (attempt $attempt/30, got: ${published:-missing})."
+              sleep 10
+            done
+
             if [ "$published" != "$VERSION" ]; then
-              echo "@lumbre-ui/$pkg@$TAG is $published, expected $VERSION."
+              echo "@lumbre-ui/$pkg@$TAG is ${published:-missing}, expected $VERSION."
               exit 1
             fi
           done
