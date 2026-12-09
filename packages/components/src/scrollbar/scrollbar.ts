@@ -32,17 +32,22 @@ export class LmScrollbar extends LumbreElement {
 
   static properties = {
     label: { type: String },
+    focusable: { type: Boolean },
   };
 
   /** Accessible name for the scrollable region. */
   declare label: string;
+  /** Whether the viewport participates in the tab order. */
+  declare focusable: boolean;
 
   constructor() {
     super();
     this.label = '';
+    this.focusable = true;
   }
 
   private readonly handleKeyDown = (event: KeyboardEvent): void => {
+    if (!this.focusable) return;
     const viewport = event.currentTarget as HTMLElement;
     if (event.target !== viewport || event.defaultPrevented || event.altKey) return;
     if (event.ctrlKey || event.metaKey) return;
@@ -72,7 +77,7 @@ export class LmScrollbar extends LumbreElement {
       <div
         part="viewport"
         class="viewport"
-        tabindex="0"
+        tabindex=${this.focusable ? '0' : '-1'}
         role=${this.label ? 'region' : nothing}
         aria-label=${this.label || nothing}
         @keydown=${this.handleKeyDown}

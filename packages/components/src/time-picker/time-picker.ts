@@ -39,14 +39,14 @@ const CLOCK_ICON = html`<svg
 </svg>`;
 
 /**
- * A form-associated time picker with localized columns and adaptive overlay.
+ * A form-associated time picker with a localized step strip and adaptive overlay.
  *
  * The trigger shows the selected time as text and opens an `lm-time-list` in an
  * anchored popover or a bottom sheet. The submitted value is always a local time
  * (`HH:mm` or `HH:mm:ss`); the visible text follows the active locale and hour
  * format.
  *
- * @summary Form-associated time picker with popover or sheet columns.
+ * @summary Form-associated time picker with popover or sheet step strip.
  *
  * @customElement lm-time-picker
  *
@@ -110,13 +110,13 @@ export class LmTimePicker extends LumbreFormControl {
   declare min: string;
   /** Maximum selectable local time. */
   declare max: string;
-  /** Minute increment used to build the minute column. */
+  /** Increment used to build the time strip. */
   declare step: number;
-  /** Visible columns. */
+  /** Slot precision and labels. */
   declare precision: TimePrecision;
   /** Preferred hour format. `auto` follows the locale. */
   declare hourFormat: HourFormat;
-  /** BCP 47 locale override for the displayed time and columns. */
+  /** BCP 47 locale override for the displayed time and strip. */
   declare locale: string;
   /** Accessible name when no visible label is rendered. */
   declare ariaLabel: string;
@@ -134,14 +134,22 @@ export class LmTimePicker extends LumbreFormControl {
     onOpen: () => {
       if (!this.open) this.open = true;
       this.emit('lm-open', { presentation: this.resolvedPresentation });
-      void this.updateComplete.then(() => this.timeList?.focus());
+      void this.updateComplete.then(async () => {
+        await this.timeList?.updateComplete;
+        this.timeList?.focus();
+      });
     },
     onClose: () => {
       if (this.open) this.open = false;
       this.emit('lm-close', { presentation: this.resolvedPresentation });
     },
     onPresentationChange: () => {
-      if (this.open) void this.updateComplete.then(() => this.timeList?.focus());
+      if (this.open) {
+        void this.updateComplete.then(async () => {
+          await this.timeList?.updateComplete;
+          this.timeList?.focus();
+        });
+      }
     },
   });
 

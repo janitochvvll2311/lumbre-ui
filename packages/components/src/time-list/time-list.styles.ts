@@ -5,13 +5,15 @@ export const timeListStyles = css`
     display: block;
     color: var(--lm-time-list-fg, var(--lm-color-text, #16181d));
 
-    --lm-time-list-option-size: 2rem;
-    --lm-time-list-column-size: 3.25rem;
-    --lm-time-list-max-block: 12rem;
+    --lm-time-list-option-size: 2.25rem;
+    --lm-time-list-option-min-inline: 4.5rem;
+    --lm-time-list-max-inline: 100%;
     --lm-time-list-fg: var(--lm-color-text, #16181d);
     --lm-time-list-muted: var(--lm-color-text-muted, #5b6472);
     --lm-time-list-selected-bg: var(--lm-color-accent, #4666e0);
     --lm-time-list-selected-fg: var(--lm-color-on-accent, #ffffff);
+    --lm-time-list-option-bg: var(--lm-color-surface-raised, #ffffff);
+    --lm-time-list-option-border: var(--lm-color-border, #dfe3ea);
     --lm-time-list-hover: var(--lm-color-surface-sunken, #eceff4);
     --lm-time-list-radius: var(--lm-radius-sm, 0.375rem);
     --lm-time-list-font-family: var(--lm-font-sans, ui-sans-serif, system-ui, sans-serif);
@@ -27,53 +29,64 @@ export const timeListStyles = css`
 
   .base {
     display: block;
-    inline-size: max-content;
+    inline-size: 100%;
     max-inline-size: 100%;
     font-family: var(--lm-time-list-font-family);
     font-size: var(--lm-time-list-font-size);
     line-height: var(--lm-time-list-line-height);
   }
 
-  .columns {
-    display: flex;
-    gap: var(--lm-space-1, 0.25rem);
+  .strip {
+    max-inline-size: var(--lm-time-list-max-inline);
+
+    --lm-scrollbar-size: 0.5rem;
+    --lm-scrollbar-track: transparent;
+    --lm-scrollbar-thumb: var(--lm-color-border-strong, #c9cfda);
+    --lm-scrollbar-thumb-hover: var(--lm-color-text-muted, #5b6472);
+    --lm-scrollbar-gutter: stable;
   }
 
-  .column {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    inline-size: var(--lm-time-list-column-size);
-    max-block-size: var(--lm-time-list-max-block);
+  .strip::part(viewport) {
     padding: 2px;
-    overflow-y: auto;
+    scroll-snap-type: x proximity;
+  }
+
+  .track {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    inline-size: max-content;
+    min-inline-size: 100%;
     border-radius: var(--lm-time-list-radius);
     outline: none;
-    scrollbar-width: thin;
   }
 
-  .column:focus-visible {
+  .track:focus-visible {
     outline: 2px solid var(--lm-color-focus, #4666e0);
-    outline-offset: -2px;
+    outline-offset: 1px;
   }
 
   .option {
-    display: flex;
+    display: inline-flex;
     flex: none;
     align-items: center;
     justify-content: center;
+    min-inline-size: var(--lm-time-list-option-min-inline);
     min-block-size: var(--lm-time-list-option-size);
-    padding-inline: var(--lm-space-1, 0.25rem);
+    padding-inline: var(--lm-space-2, 0.5rem);
+    border: 1px solid var(--lm-time-list-option-border);
     border-radius: var(--lm-time-list-radius);
+    background: var(--lm-time-list-option-bg);
     color: var(--lm-time-list-fg);
+    font: inherit;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    scroll-snap-align: center;
     cursor: pointer;
-    user-select: none;
   }
 
-  .option.hour {
-    justify-content: center;
-    white-space: nowrap;
+  .option.hour-start:not(:first-child) {
+    margin-inline-start: var(--lm-space-1, 0.25rem);
   }
 
   .option:hover {
@@ -81,6 +94,7 @@ export const timeListStyles = css`
   }
 
   .option[aria-selected='true'] {
+    border-color: var(--lm-time-list-selected-bg);
     background: var(--lm-time-list-selected-bg);
     color: var(--lm-time-list-selected-fg);
     font-weight: var(--lm-weight-semibold, 600);
@@ -93,17 +107,22 @@ export const timeListStyles = css`
   }
 
   .option[aria-disabled='true']:hover {
-    background: transparent;
+    background: var(--lm-time-list-option-bg);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .option {
-      transition: background-color var(--lm-duration-fast, 120ms)
-        var(--lm-easing, cubic-bezier(0.2, 0, 0, 1));
+      transition:
+        background-color var(--lm-duration-fast, 120ms) var(--lm-easing, cubic-bezier(0.2, 0, 0, 1)),
+        border-color var(--lm-duration-fast, 120ms) var(--lm-easing, cubic-bezier(0.2, 0, 0, 1));
     }
   }
 
   @media (forced-colors: active) {
+    .option {
+      border-color: ButtonText;
+    }
+
     .option[aria-selected='true'] {
       outline: 2px solid Highlight;
       outline-offset: -2px;

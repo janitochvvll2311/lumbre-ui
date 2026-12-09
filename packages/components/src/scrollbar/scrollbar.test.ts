@@ -43,4 +43,13 @@ describe('lm-scrollbar', () => {
     expect(viewport?.hasAttribute('role')).toBe(false);
     expect(viewport?.hasAttribute('aria-label')).toBe(false);
   });
+
+  it('can keep the viewport out of the tab order', async () => {
+    const element = createScrollbar();
+    element.focusable = false;
+    await element.updateComplete;
+
+    const viewport = element.shadowRoot?.querySelector<HTMLElement>('[part="viewport"]');
+    expect(viewport?.tabIndex).toBe(-1);
+  });
 });

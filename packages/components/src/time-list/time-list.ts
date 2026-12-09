@@ -1,59 +1,54 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { createId, defineElement, LumbreElement } from '@lumbre-ui/core';
 import { enableLocaleUpdates, getLocale, msg } from '@lumbre-ui/core/i18n';
+import '../scrollbar/scrollbar.js';
 import { timeListStyles } from './time-list.styles.js';
 import {
   formatHourLabel,
   formatTime,
+  formatTimeFromSeconds,
   normalizeTime,
   parseTime,
   resolveHourFormat,
+  timeToSeconds,
   type HourFormat,
   type TimeParts,
   type TimePrecision,
 } from './time-utils.js';
 
-interface TimeOption {
-  value: number;
+interface TimeSlot {
+  seconds: number;
+  value: string;
   label: string;
   disabled: boolean;
+  hourStart: boolean;
 }
 
-interface TimeColumn {
-  kind: 'hours' | 'minutes' | 'seconds';
-  part: string;
-  label: string;
-  options: TimeOption[];
-  selected: number;
-}
-
-function pad(value: number): string {
-  return String(value).padStart(2, '0');
-}
+const DAY_SECONDS = 86400;
 
 /**
- * A presentational time selector built from hour, minute and second columns.
+ * A presentational time selector rendered as a continuous strip of step slots.
  *
  * The list owns the time grid, step filtering, min/max bounds and keyboard
  * navigation. It emits the chosen local time in `HH:mm` or `HH:mm:ss` format but
  * does not render an input, popover or form state; pair it with
  * `lm-time-picker` for that.
  *
- * @summary Accessible time columns with localized labels.
+ * @summary Accessible horizontal strip of time steps.
  *
  * @customElement lm-time-list
  *
  * @part base - The list wrapper.
- * @part columns - The column container.
- * @part column - A time column.
+ * @part strip - The horizontal scroll container.
+ * @part track - The focusable option track.
  * @part option - A time option.
  *
  * @cssprop --lm-time-list-option-size - Minimum option height.
- * @cssprop --lm-time-list-column-size - Column width.
- * @cssprop --lm-time-list-max-block - Maximum column height before scrolling.
+ * @cssprop --lm-time-list-option-min-inline - Minimum option width.
+ * @cssprop --lm-time-list-max-inline - Maximum strip width before scrolling.
  *
  * @fires lm-change - Emitted when the user chooses a time. `detail.value` is `HH:mm` or `HH:mm:ss`.
- * @fires lm-confirm - Emitted when the user presses Enter on a column.
+ * @fires lm-confirm - Emitted when the user presses Enter on the strip.
  */
 export class LmTimeList extends LumbreElement {
   static styles = timeListStyles;
@@ -75,19 +70,18 @@ export class LmTimeList extends LumbreElement {
   declare min: string;
   /** Maximum selectable local time. */
   declare max: string;
-  /** Minute increment used to build the minute column. */
+  /** Increment between slots, interpreted in minutes (or seconds for second precision). */
   declare step: number;
-  /** Visible columns. */
+  /** Formatting precision of the value and labels. */
   declare precision: TimePrecision;
   /** Preferred hour format. `auto` follows the locale. */
   declare hourFormat: HourFormat;
   /** BCP 47 locale override. */
   declare locale: string;
-  /** Accessible name for the time columns. */
+  /** Accessible name for the time strip. */
   declare label: string;
 
   private readonly listId = createId('lm-time-list');
-  private activeColumn = 0;
 
   constructor() {
     super();
@@ -119,97 +113,80 @@ export class LmTimeList extends LumbreElement {
     return formatTime(this.baseParts, this.precision);
   }
 
-  private get visibleKinds(): Array<TimeColumn['kind']> {
-    if (this.precision === 'hour') return ['hours'];
-    if (this.precision === 'second') return ['hours', 'minutes', 'seconds'];
-    return ['hours', 'minutes'];
-  }
-
-  private get minValue(): string {
-    return normalizeTime(this.min, 'second', 1) || '';
-  }
-
-  private get maxValue(): string {
-    return normalizeTime(this.max, 'second', 1) || '';
-  }
-
-  private optionId(kind: TimeColumn['kind'], value: number): string {
-    return `${this.listId}-${kind}-${value}`;
-  }
-
-  private columnId(index: number): string {
-    return `${this.listId}-column-${index}`;
-  }
-
-  private candidate(kind: TimeColumn['kind'], value: number): string {
-    const parts = { ...this.baseParts };
-    if (kind === 'hours') parts.hours = value;
-    else if (kind === 'minutes') parts.minutes = value;
-    else parts.seconds = value;
-    return formatTime(parts, 'second');
-  }
-
-  private isDisabled(kind: TimeColumn['kind'], value: number): boolean {
-    const value2 = this.candidate(kind, value);
-    if (this.minValue && value2 < this.minValue) return true;
-    if (this.maxValue && value2 > this.maxValue) return true;
-    return false;
-  }
-
-  private buildColumns(): TimeColumn[] {
+  private get selectedSeconds(): number {
     const parts = this.baseParts;
+    return parts.hours * 3600 + parts.minutes * 60 + parts.seconds;
+  }
+
+  private get stepSeconds(): number {
+    if (this.precision === 'hour') {
+      return Math.max(1, Math.round(Math.max(60, this.step) / 60)) * 3600;
+    }
+    if (this.precision === 'second') return Math.max(1, Math.floor(this.step));
+    return Math.max(1, Math.floor(this.step)) * 60;
+  }
+
+  private get lowerBound(): number {
+    return timeToSeconds(normalizeTime(this.min, 'second', 1)) ?? 0;
+  }
+
+  private get upperBound(): number {
+    return timeToSeconds(normalizeTime(this.max, 'second', 1)) ?? DAY_SECONDS - 1;
+  }
+
+  private optionId(seconds: number): string {
+    return `${this.listId}-slot-${seconds}`;
+  }
+
+  private get track(): HTMLElement | null {
+    return this.renderRoot?.querySelector<HTMLElement>('.track') ?? null;
+  }
+
+  private buildSlots(): TimeSlot[] {
+    const step = this.stepSeconds;
+    const lower = this.lowerBound;
+    const upper = this.upperBound;
+    const start = Math.ceil(lower / step) * step;
+    const slots: TimeSlot[] = [];
     const locale = this.resolvedLocale;
     const format = this.resolvedHourFormat;
-    const columns: TimeColumn[] = [];
 
-    for (const kind of this.visibleKinds) {
-      if (kind === 'hours') {
-        columns.push({
-          kind,
-          part: 'hour',
-          label: this.label || msg('Hours', { id: 'timeList.hours' }),
-          selected: parts.hours,
-          options: Array.from({ length: 24 }, (_, hours) => ({
-            value: hours,
-            label: formatHourLabel(hours, format, locale),
-            disabled: this.isDisabled('hours', hours),
-          })),
+    let formatter: Intl.DateTimeFormat | null = null;
+    if (this.precision !== 'hour') {
+      try {
+        formatter = new Intl.DateTimeFormat(locale, {
+          hour: 'numeric',
+          minute: '2-digit',
+          second: this.precision === 'second' ? '2-digit' : undefined,
+          hour12: format === '12',
+          timeZone: 'UTC',
         });
-        continue;
+      } catch {
+        formatter = null;
+      }
+    }
+
+    for (let seconds = start; seconds <= upper && seconds < DAY_SECONDS; seconds += step) {
+      let label: string;
+      if (this.precision === 'hour') {
+        label = formatHourLabel(Math.floor(seconds / 3600) % 24, format, locale);
+      } else if (formatter) {
+        const date = new Date(Date.UTC(2000, 0, 1, 0, 0, seconds));
+        label = formatter.format(date);
+      } else {
+        label = formatTimeFromSeconds(seconds, this.precision);
       }
 
-      if (kind === 'minutes') {
-        const step = Math.max(1, Math.floor(this.step));
-        const options: number[] = [];
-        for (let minutes = 0; minutes < 60; minutes += step) options.push(minutes);
-        columns.push({
-          kind,
-          part: 'minute',
-          label: msg('Minutes', { id: 'timeList.minutes' }),
-          selected: parts.minutes,
-          options: options.map((minutes) => ({
-            value: minutes,
-            label: pad(minutes),
-            disabled: this.isDisabled('minutes', minutes),
-          })),
-        });
-        continue;
-      }
-
-      columns.push({
-        kind,
-        part: 'second',
-        label: msg('Seconds', { id: 'timeList.seconds' }),
-        selected: parts.seconds,
-        options: Array.from({ length: 60 }, (_, seconds) => ({
-          value: seconds,
-          label: pad(seconds),
-          disabled: this.isDisabled('seconds', seconds),
-        })),
+      slots.push({
+        seconds,
+        value: formatTimeFromSeconds(seconds, this.precision),
+        label,
+        disabled: seconds < lower || seconds > upper,
+        hourStart: seconds % 3600 === 0,
       });
     }
 
-    return columns;
+    return slots;
   }
 
   /** The canonical value for the current precision and step. */
@@ -218,123 +195,103 @@ export class LmTimeList extends LumbreElement {
   }
 
   override focus(options?: FocusOptions): void {
-    this.focusColumn(this.activeColumn, options);
+    const apply = (): void => {
+      this.track?.focus(options);
+      this.scrollSelectedIntoView();
+    };
+    if (this.track) apply();
+    else void this.updateComplete.then(apply);
   }
 
   override blur(): void {
-    this.renderRoot.querySelector<HTMLElement>('.column')?.blur();
+    this.track?.blur();
   }
 
   protected override updated(_changed: PropertyValues<this>): void {
     super.updated?.(_changed);
-    this.scrollActiveIntoView();
+    this.scrollSelectedIntoView();
   }
 
-  private focusColumn(index: number, options?: FocusOptions): void {
-    const columns = this.renderRoot.querySelectorAll<HTMLElement>('.column');
-    if (!columns.length) return;
-    const bounded = Math.max(0, Math.min(index, columns.length - 1));
-    this.activeColumn = bounded;
-    columns[bounded]?.focus(options);
-    this.scrollActiveIntoView();
+  private scrollSelectedIntoView(): void {
+    const selected = this.renderRoot?.querySelector<HTMLElement>('[aria-selected="true"]');
+    selected?.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
 
-  private scrollActiveIntoView(): void {
-    const column = this.columnElements[this.activeColumn];
-    if (!column) return;
-    const active = column.querySelector<HTMLElement>('[aria-selected="true"]');
-    active?.scrollIntoView({ block: 'nearest' });
-  }
-
-  private select(kind: TimeColumn['kind'], value: number): void {
-    if (this.isDisabled(kind, value)) return;
-
-    const parts = { ...this.baseParts };
-    if (kind === 'hours') parts.hours = value;
-    else if (kind === 'minutes') parts.minutes = value;
-    else parts.seconds = value;
-
-    const next = formatTime(parts, this.precision);
+  private selectSeconds(seconds: number): void {
+    const next = formatTimeFromSeconds(seconds, this.precision);
     if (next === this.value) return;
 
     this.value = next;
     this.emit('lm-change', { value: next });
   }
 
-  private columnIndexForKind(kind: TimeColumn['kind']): number {
-    return this.visibleKinds.indexOf(kind);
-  }
-
-  private get columnElements(): HTMLElement[] {
-    return Array.from(this.renderRoot.querySelectorAll<HTMLElement>('.column'));
-  }
-
-  private readonly handleColumnClick = (event: MouseEvent): void => {
-    const target = event.currentTarget as HTMLElement;
-    const index = Number(target.dataset.index ?? 0);
-    this.activeColumn = index;
-  };
-
-  private readonly handleOptionMouseDown = (event: MouseEvent): void => {
-    // Keep focus on the listbox column so aria-activedescendant stays valid.
+  private readonly handleMouseDown = (event: MouseEvent): void => {
     event.preventDefault();
   };
 
-  private readonly handleOptionClick = (
-    event: MouseEvent,
-    kind: TimeColumn['kind'],
-    value: number,
-  ): void => {
+  private readonly handleOptionClick = (event: MouseEvent, seconds: number): void => {
     event.stopPropagation();
-    this.activeColumn = this.columnIndexForKind(kind);
-    this.select(kind, value);
-    this.focusColumn(this.activeColumn);
+    this.selectSeconds(seconds);
+    this.focus();
+    void this.updateComplete.then(() => this.scrollSelectedIntoView());
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.defaultPrevented) return;
-    const origin = event.currentTarget as HTMLElement;
-    const column = origin.closest<HTMLElement>('.column');
-    if (!column) return;
+    const slots = this.buildSlots();
+    if (!slots.length) return;
 
-    const index = Number(column.dataset.index ?? 0);
-    const columns = this.buildColumns();
-    const current = columns[index];
-    if (!current) return;
+    const selected = slots.findIndex((slot) => slot.seconds === this.selectedSeconds);
+    let index = selected >= 0 ? selected : 0;
+    const move = (direction: number): void => {
+      let next = index + direction;
+      while (next >= 0 && next < slots.length && slots[next]?.disabled) next += direction;
+      if (next < 0 || next >= slots.length) return;
+      index = next;
+      const slot = slots[index];
+      if (slot) this.selectSeconds(slot.seconds);
+      void this.updateComplete.then(() => {
+        this.focus();
+        this.scrollSelectedIntoView();
+      });
+    };
 
     switch (event.key) {
+      case 'ArrowRight':
       case 'ArrowDown':
-      case 'ArrowUp': {
         event.preventDefault();
         event.stopPropagation();
-        const direction = event.key === 'ArrowDown' ? 1 : -1;
-        const values = current.options.map((option) => option.value);
-        const selected = values.indexOf(current.selected);
-        let next = selected + direction;
-        while (next >= 0 && next < values.length && current.options[next]?.disabled)
-          next += direction;
-        if (next < 0 || next >= values.length) return;
-        const option = current.options[next];
-        if (option) this.select(current.kind, option.value);
-        void this.updateComplete.then(() => this.focusColumn(index));
+        move(1);
+        break;
+      case 'ArrowLeft':
+      case 'ArrowUp':
+        event.preventDefault();
+        event.stopPropagation();
+        move(-1);
+        break;
+      case 'PageDown':
+        event.preventDefault();
+        event.stopPropagation();
+        move(Math.max(1, Math.round(3600 / this.stepSeconds)));
+        break;
+      case 'PageUp':
+        event.preventDefault();
+        event.stopPropagation();
+        move(-Math.max(1, Math.round(3600 / this.stepSeconds)));
+        break;
+      case 'Home': {
+        event.preventDefault();
+        event.stopPropagation();
+        const first = slots.find((slot) => !slot.disabled);
+        if (first) this.selectSeconds(first.seconds);
+        void this.updateComplete.then(() => this.focus());
         break;
       }
-      case 'Home':
       case 'End': {
         event.preventDefault();
         event.stopPropagation();
-        const ordered = event.key === 'Home' ? current.options : [...current.options].reverse();
-        const option = ordered.find((item) => !item.disabled);
-        if (option) this.select(current.kind, option.value);
-        void this.updateComplete.then(() => this.focusColumn(index));
-        break;
-      }
-      case 'ArrowLeft':
-      case 'ArrowRight': {
-        event.preventDefault();
-        event.stopPropagation();
-        const direction = event.key === 'ArrowRight' ? 1 : -1;
-        this.focusColumn(index + direction);
+        const last = [...slots].reverse().find((slot) => !slot.disabled);
+        if (last) this.selectSeconds(last.seconds);
+        void this.updateComplete.then(() => this.focus());
         break;
       }
       case 'Enter':
@@ -348,49 +305,48 @@ export class LmTimeList extends LumbreElement {
   };
 
   protected render() {
-    const columns = this.buildColumns();
+    const slots = this.buildSlots();
+    const selectedSeconds = this.selectedSeconds;
+    const activeSeconds = slots.some((slot) => slot.seconds === selectedSeconds)
+      ? selectedSeconds
+      : slots[0]?.seconds;
     const baseLabel = this.label || msg('Time', { id: 'timeList.label' });
 
     return html`
       <div part="base" class="base" role="group" aria-label=${baseLabel}>
-        <div part="columns" class="columns">
-          ${columns.map(
-            (column, index) => html`
-              <div
-                part="column"
-                class="column"
-                data-index=${index}
-                data-kind=${column.kind}
-                id=${this.columnId(index)}
-                role="listbox"
-                aria-label=${column.label}
-                aria-activedescendant=${this.optionId(column.kind, column.selected)}
-                tabindex="0"
-                @click=${this.handleColumnClick}
-                @keydown=${this.handleKeydown}
-              >
-                ${column.options.map(
-                  (option) => html`
-                    <div
-                      part="option"
-                      class="option ${column.kind === 'hours' ? 'hour' : ''}"
-                      id=${this.optionId(column.kind, option.value)}
-                      role="option"
-                      aria-selected=${column.selected === option.value ? 'true' : 'false'}
-                      aria-disabled=${option.disabled ? 'true' : nothing}
-                      @mousedown=${this.handleOptionMouseDown}
-                      @click=${(event: MouseEvent) =>
-                        this.handleOptionClick(event, column.kind, option.value)}
-                      @keydown=${this.handleKeydown}
-                    >
-                      ${option.label}
-                    </div>
-                  `,
-                )}
-              </div>
-            `,
-          )}
-        </div>
+        <lm-scrollbar part="strip" class="strip" .focusable=${false}>
+          <div
+            part="track"
+            class="track"
+            role="listbox"
+            aria-label=${baseLabel}
+            aria-orientation="horizontal"
+            aria-activedescendant=${activeSeconds !== undefined ? this.optionId(activeSeconds) : nothing}
+            tabindex="0"
+            @keydown=${this.handleKeydown}
+          >
+            ${slots.map(
+              (slot) => html`
+                <button
+                  part="option"
+                  class="option ${slot.hourStart ? 'hour-start' : ''}"
+                  id=${this.optionId(slot.seconds)}
+                  type="button"
+                  role="option"
+                  tabindex="-1"
+                  aria-selected=${selectedSeconds === slot.seconds ? 'true' : 'false'}
+                  aria-disabled=${slot.disabled ? 'true' : nothing}
+                  data-value=${slot.value}
+                  data-seconds=${slot.seconds}
+                  @mousedown=${this.handleMouseDown}
+                  @click=${(event: MouseEvent) => this.handleOptionClick(event, slot.seconds)}
+                >
+                  ${slot.label}
+                </button>
+              `,
+            )}
+          </div>
+        </lm-scrollbar>
       </div>
     `;
   }

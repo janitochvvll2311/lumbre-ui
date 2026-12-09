@@ -290,7 +290,7 @@
   {
     "name": "lm-time-list",
     "path": "packages/components/dist/time-list/index.js",
-    "limit": "3 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

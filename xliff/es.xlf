@@ -238,18 +238,6 @@
   <source>Time</source>
   <target state="translated">Hora</target>
 </trans-unit>
-<trans-unit id="timeList.hours">
-  <source>Hours</source>
-  <target state="translated">Horas</target>
-</trans-unit>
-<trans-unit id="timeList.minutes">
-  <source>Minutes</source>
-  <target state="translated">Minutos</target>
-</trans-unit>
-<trans-unit id="timeList.seconds">
-  <source>Seconds</source>
-  <target state="translated">Segundos</target>
-</trans-unit>
 <trans-unit id="timePicker.dialogLabel">
   <source>Choose time</source>
   <target state="translated">Elegir hora</target>
