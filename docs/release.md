@@ -3,7 +3,8 @@
 Status: **normative for maintainers**.
 
 All `@lumbre-ui/*` packages share one version and are published together in
-lockstep.
+lockstep. Releases run from GitHub Actions with npm trusted publishing (OIDC)
+and provenance; no long-lived npm token is stored in the repository.
 
 ## Preconditions
 
@@ -11,32 +12,61 @@ lockstep.
 2. The version in every `packages/*/package.json` matches.
 3. `@lumbre-ui/react` points its `@lumbre-ui/components` peer dependency at that
    same version.
-4. `bun install --frozen-lockfile`, `bun run build`, `bun run size-limit` and
-   `bun run pack:check` pass locally.
-5. `bun publish --recursive --dry-run --access public` lists all packages with
-   the expected version.
+4. Trusted publishing is configured once for every package:
+   `tokens`, `core`, `router`, `components` and `react`.
 
-## Publish
+The repository and workflow are `janitochvvll2311/lumbre-ui` and `release.yml`.
 
-```bash
-bun run build
-bun publish --recursive --access public
-```
+## Trusted publishing setup
 
-The token lives in `/tools/lumbre-publish` outside the repository. Never commit
-it or pass it on the command line.
-
-After the upload, npm may answer `202` and take a few minutes to make a version
-visible. A retry during that window returns `409 Cannot publish over previously
-staged version`. Do **not** bump the version or republish while the first upload
-is still processing: poll the public registry instead.
-
-## Verify
+Run this once as an npm owner with 2FA enabled. The command opens a browser to
+complete the 2FA challenge; it does not work with a 2FA-bypass token.
 
 ```bash
 for pkg in tokens core router components react; do
-  curl -s "https://registry.npmjs.org/@lumbre-ui%2f$pkg" \
-    | grep -o '"latest":"[^"]*"'
+  npm trust github "@lumbre-ui/$pkg" \
+    --repo janitochvvll2311/lumbre-ui \
+    --file release.yml \
+    --allow-publish \
+    --yes
+  sleep 2
+done
+```
+
+Verify the relationships:
+
+```bash
+for pkg in tokens core router components react; do
+  npm trust list "@lumbre-ui/$pkg"
+done
+```
+
+A new trusted publisher must complete its first successful publish within two
+days or it expires. Do not configure it long before a release.
+
+## Publish from GitHub Actions
+
+1. Open **Actions → Release → Run workflow** on `main`.
+2. Enter the version that matches every `package.json`.
+3. Keep the `latest` dist-tag unless publishing a pre-release.
+4. Optionally run with `dry_run` first; it builds, tests and packs without
+   uploading.
+
+The workflow:
+
+- verifies it runs from `main` and that all versions match;
+- runs typecheck, unit tests, build and the size budget;
+- packs in dependency order with `bun pm pack`;
+- publishes each tarball with `npm publish --provenance` using OIDC;
+- checks that `latest` (or the chosen tag) points at the released version.
+
+## Verify
+
+The workflow verifies the registry at the end. To check manually:
+
+```bash
+for pkg in tokens core router components react; do
+  npm view "@lumbre-ui/$pkg" version
 done
 ```
 
@@ -55,22 +85,15 @@ bun add \
 
 ## Tag
 
-Create the annotated tag on the released commit and push it:
+After the workflow is green, create the annotated tag on the released commit:
 
 ```bash
 git tag -a vX.Y.Z -m "Lumbre UI X.Y.Z"
 git push origin vX.Y.Z
 ```
 
-## After the release
+## Legacy manual flow
 
-- Confirm `latest` points at the new version for every package.
-- Keep `vX.Y.Z` linked from the release notes.
-- Update `PLAN.md` and `README.md` when the supported version or status changes.
-
-## Trusted publishing
-
-The first public release (`0.1.0`) was uploaded with the scoped npm token while
-the repository was private. Once trusted publishing is configured on npm for
-`@lumbre-ui/*`, release from GitHub Actions with OIDC and provenance, and remove
-the long-lived token from the local publishing shell.
+`0.1.0` was published manually with the scoped npm token while the repository
+was private. That path is retired: do not add the token to CI, and do not use it
+for new releases once trusted publishing is validated.
