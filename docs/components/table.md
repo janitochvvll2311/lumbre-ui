@@ -78,16 +78,16 @@ table.columns = [
 
 ### Parts
 
-| Part          | Description                 |
-| ------------- | --------------------------- |
-| `scroll`      | Horizontal scroll container |
-| `table`       | The table element           |
-| `head`        | The header row              |
-| `body`        | The body                    |
-| `row`         | A body row                  |
-| `cell`        | A body cell                 |
-| `header-cell` | A header cell               |
-| `empty`       | The empty state cell        |
+| Part          | Description                            |
+| ------------- | -------------------------------------- |
+| `scroll`      | Themed scroll container (lm-scrollbar) |
+| `table`       | The table element                      |
+| `head`        | The header row                         |
+| `body`        | The body                               |
+| `row`         | A body row                             |
+| `cell`        | A body cell                            |
+| `header-cell` | A header cell                          |
+| `empty`       | The empty state cell                   |
 
 ### Events
 

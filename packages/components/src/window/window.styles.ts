@@ -105,7 +105,14 @@ export const windowStyles = css`
   .body {
     flex: 1;
     min-block-size: 0;
-    overflow: auto;
+
+    --lm-scrollbar-size: 0.5rem;
+    --lm-scrollbar-track: transparent;
+    --lm-scrollbar-thumb: var(--lm-color-border-strong, #c9cfda);
+    --lm-scrollbar-thumb-hover: var(--lm-color-text-muted, #5b6472);
+  }
+
+  .body::part(viewport) {
     padding: var(--lm-space-3, 0.75rem);
   }
 

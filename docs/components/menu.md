@@ -88,6 +88,7 @@ another floating surface.
 | -------------- | ------------------- | ------------------ |
 | `lm-menu`      | `surface`           | Floating surface   |
 | `lm-menu`      | `menu`              | Menu container     |
+| `lm-menu`      | `scroll`            | Themed scroller    |
 | `lm-menu`      | `sheet`             | Sheet panel        |
 | `lm-menu`      | `backdrop`          | Sheet backdrop     |
 | `lm-menu`      | `navigation`        | Inline nested view |

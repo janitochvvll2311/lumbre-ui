@@ -714,6 +714,10 @@ export const floatingStyles = css`
     --lm-floating-surface-color: var(--lm-color-text, #16181d);
     --lm-floating-surface-radius: var(--lm-radius-md, 0.5rem);
     --lm-floating-surface-shadow: 0 10px 30px rgb(0 0 0 / 0.16), 0 2px 8px rgb(0 0 0 / 0.08);
+    --lm-floating-scroll-size: 0.5rem;
+    --lm-floating-scroll-track: transparent;
+    --lm-floating-scroll-thumb: var(--lm-color-border-strong, #c9cfda);
+    --lm-floating-scroll-thumb-hover: var(--lm-color-text-muted, #5b6472);
   }
 
   .backdrop {
@@ -743,6 +747,39 @@ export const floatingStyles = css`
     box-shadow: var(--lm-floating-surface-shadow);
     color: var(--lm-floating-surface-color);
     outline: none;
+    scrollbar-gutter: stable;
+  }
+
+  @supports (-moz-appearance: none) {
+    .surface {
+      scrollbar-width: thin;
+      scrollbar-color: var(--lm-floating-scroll-thumb) var(--lm-floating-scroll-track);
+    }
+  }
+
+  .surface::-webkit-scrollbar {
+    width: var(--lm-floating-scroll-size);
+    height: var(--lm-floating-scroll-size);
+  }
+
+  .surface::-webkit-scrollbar-track {
+    background: var(--lm-floating-scroll-track);
+  }
+
+  .surface::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: var(--lm-radius-full, 999px);
+    background: var(--lm-floating-scroll-thumb);
+    background-clip: content-box;
+  }
+
+  .surface::-webkit-scrollbar-thumb:hover {
+    background: var(--lm-floating-scroll-thumb-hover);
+    background-clip: content-box;
+  }
+
+  .surface::-webkit-scrollbar-corner {
+    background: transparent;
   }
 
   :host([data-presentation='sheet']) .surface {

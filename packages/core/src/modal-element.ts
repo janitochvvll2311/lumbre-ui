@@ -111,6 +111,36 @@ export const modalStyles = css`
     min-block-size: 0;
     overflow: auto;
     padding: 0 var(--lm-modal-padding) var(--lm-space-2, 0.5rem);
+    scrollbar-gutter: stable;
+  }
+
+  @supports (-moz-appearance: none) {
+    .body {
+      scrollbar-width: thin;
+      scrollbar-color: var(--lm-scrollbar-thumb, var(--lm-color-border-strong, #c9cfda))
+        var(--lm-scrollbar-track, transparent);
+    }
+  }
+
+  .body::-webkit-scrollbar {
+    width: var(--lm-scrollbar-size, 0.5rem);
+    height: var(--lm-scrollbar-size, 0.5rem);
+  }
+
+  .body::-webkit-scrollbar-track {
+    background: var(--lm-scrollbar-track, transparent);
+  }
+
+  .body::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: var(--lm-radius-full, 999px);
+    background: var(--lm-scrollbar-thumb, var(--lm-color-border-strong, #c9cfda));
+    background-clip: content-box;
+  }
+
+  .body::-webkit-scrollbar-thumb:hover {
+    background: var(--lm-scrollbar-thumb-hover, var(--lm-color-text-muted, #5b6472));
+    background-clip: content-box;
   }
 
   .footer {

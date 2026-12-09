@@ -1,6 +1,7 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { defineElement, LumbreElement, ViewportController } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
+import '../scrollbar/scrollbar.js';
 import { windowStyles } from './window.styles.js';
 
 export type WindowResizeDirection = 'n' | 's' | 'e' | 'w' | 'ne' | 'nw' | 'se' | 'sw';
@@ -91,7 +92,7 @@ if (typeof window !== 'undefined') window.addEventListener('resize', scheduleWin
  * @part title - The default title.
  * @part actions - Header actions wrapper.
  * @part close - The close button.
- * @part body - The body content wrapper.
+ * @part body - The themed scroll container for body content.
  * @part drag-region - The top drag region used without a header.
  * @part control - Header window controls.
  * @part minimize - Minimize control.
@@ -537,7 +538,7 @@ export class LmWindow extends LumbreElement {
                 }
               </header>`
         }
-        <div part="body" class="body"><slot></slot></div>
+        <lm-scrollbar part="body" class="body" .focusable=${false}><slot></slot></lm-scrollbar>
         ${this.resizable ? this.renderResizeHandles() : nothing}
       </div>
     `;

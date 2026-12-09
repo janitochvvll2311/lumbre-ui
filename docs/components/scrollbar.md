@@ -4,7 +4,9 @@ Status: **experimental**.
 
 `<lm-scrollbar>` is a themed scroll container for overflowing content. It keeps
 native scrolling and keyboard behavior, and styles the native scrollbar where
-the platform allows it.
+the platform allows it. It is the shared scroller for list, menu, table, tabs,
+panel zone, window and time list; overlay surfaces and modal bodies reuse the
+same `--lm-scrollbar-*` tokens where a component cannot be nested.
 
 ## Installation
 

@@ -266,6 +266,10 @@
   <source>Done</source>
   <target state="translated">Hecho</target>
 </trans-unit>
+<trans-unit id="table.label">
+  <source>Table</source>
+  <target state="translated">Tabla</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

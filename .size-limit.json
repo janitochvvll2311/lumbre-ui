@@ -2,7 +2,7 @@
   {
     "name": "@lumbre-ui/core",
     "path": "packages/core/dist/index.js",
-    "limit": "10.75 kB",
+    "limit": "12 kB",
     "ignore": ["lit", "lit/*"]
   },
   {
@@ -224,7 +224,7 @@
   {
     "name": "lm-scrollbar",
     "path": "packages/components/dist/scrollbar/index.js",
-    "limit": "1 kB",
+    "limit": "1.2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

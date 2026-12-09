@@ -146,7 +146,7 @@ reordering. Docking and detaching remain host-composed behaviors.
 | `maximize`    | Maximize control                                           |
 | `restore`     | Restore control                                            |
 | `close`       | Close button                                               |
-| `body`        | Body content wrapper                                       |
+| `body`        | Themed scroll container for body content                   |
 | `drag-region` | Top drag region used without header                        |
 | `resize-n`    | Resize handles: `n`, `s`, `e`, `w`, `ne`, `nw`, `se`, `sw` |
 

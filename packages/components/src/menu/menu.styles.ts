@@ -11,19 +11,27 @@ export const menuStyles = css`
     --lm-menu-max-block: 20rem;
   }
 
+  .scroll {
+    box-sizing: border-box;
+    max-block-size: var(--lm-menu-max-block);
+    border: 1px solid var(--lm-color-border, #dfe3ea);
+    border-radius: var(--lm-menu-radius);
+    background: var(--lm-menu-bg);
+    box-shadow: var(--lm-shadow-md, 0 8px 24px rgb(16 24 40 / 0.08));
+
+    --lm-scrollbar-size: 0.5rem;
+    --lm-scrollbar-track: transparent;
+    --lm-scrollbar-thumb: var(--lm-color-border-strong, #c9cfda);
+    --lm-scrollbar-thumb-hover: var(--lm-color-text-muted, #5b6472);
+  }
+
   .menu {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     min-inline-size: var(--lm-menu-min-inline);
-    max-block-size: var(--lm-menu-max-block);
     padding: var(--lm-space-1, 0.25rem);
-    overflow: auto;
-    border: 1px solid var(--lm-color-border, #dfe3ea);
-    border-radius: var(--lm-menu-radius);
-    background: var(--lm-menu-bg);
     color: var(--lm-menu-color);
-    box-shadow: var(--lm-shadow-md, 0 8px 24px rgb(16 24 40 / 0.08));
     font-family: var(--lm-font-sans, ui-sans-serif, system-ui, sans-serif);
     font-size: var(--lm-text-base-size, 0.875rem);
   }
@@ -34,13 +42,7 @@ export const menuStyles = css`
 
   .menu--embedded {
     min-inline-size: 0;
-    max-block-size: none;
     padding: 0;
-    overflow: visible;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
   }
 
   .navigation {

@@ -96,9 +96,15 @@ describe('lm-tabs in the browser', () => {
     await tabs.updateComplete;
 
     const tablist = tabs.shadowRoot?.querySelector<HTMLElement>('[part="tablist"]');
-    expect(tablist && getComputedStyle(tablist).overflowX).toBe('auto');
-    expect(tablist && getComputedStyle(tablist).overflowY).toBe('hidden');
-    expect(tablist && getComputedStyle(tablist).flexWrap).toBe('nowrap');
+    const viewport =
+      tablist instanceof HTMLElement && tablist.shadowRoot
+        ? tablist.shadowRoot.querySelector<HTMLElement>('[part="viewport"]')
+        : null;
+    const track = tabs.shadowRoot?.querySelector<HTMLElement>('[part="tablist-track"]');
+    expect(tablist?.localName).toBe('lm-scrollbar');
+    expect(viewport && getComputedStyle(viewport).overflowX).toBe('auto');
+    expect(viewport && getComputedStyle(viewport).overflowY).toBe('hidden');
+    expect(track && getComputedStyle(track).flexWrap).toBe('nowrap');
   });
 
   it('accepts arbitrary content in a tab', async () => {
@@ -193,6 +199,59 @@ describe('lm-tabs in the browser', () => {
     expect((onClose.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ name: 'one' });
   });
 
+  it('auto-scrolls while dragging a tab toward the start', async () => {
+    const main = document.createElement('main');
+    const tabs = document.createElement('lm-tabs') as LmTabs;
+    tabs.reorderable = true;
+    tabs.style.cssText = 'display:block;inline-size:16rem';
+    for (let index = 0; index < 20; index += 1) {
+      const tab = document.createElement('lm-tab');
+      tab.name = `tab-${index}`;
+      tab.textContent = `Tab ${index}`;
+      tabs.append(tab);
+    }
+    main.append(tabs);
+    document.body.append(main);
+    await tabs.updateComplete;
+    await Promise.all(tabs.tabs.map((tab) => tab.updateComplete));
+
+    const scrollbar = tabs.shadowRoot?.querySelector('lm-scrollbar');
+    const viewport = scrollbar?.shadowRoot?.querySelector<HTMLElement>('[part="viewport"]');
+    if (!viewport) throw new Error('Missing tab scroll viewport');
+    viewport.scrollLeft = viewport.scrollWidth;
+
+    const last = tabs.tabs[19]!;
+    const handle = last.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    if (!handle) throw new Error('Missing drag handle');
+    const start = last.getBoundingClientRect();
+    const bounds = viewport.getBoundingClientRect();
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        clientX: start.left + start.width / 2,
+        clientY: start.top + start.height / 2,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: bounds.left + 4,
+        clientY: bounds.top + bounds.height / 2,
+      }),
+    );
+
+    const before = viewport.scrollLeft;
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+
+    expect(viewport.scrollLeft).toBeLessThan(before);
+    expect(tabs.tabs.indexOf(last)).toBeLessThan(19);
+  });
+
   it('reorders tabs with pointer drag and emits lm-reorder', async () => {
     const { tabs, tabItems, panels } = createTabs();
     tabs.reorderable = true;
@@ -227,7 +286,7 @@ describe('lm-tabs in the browser', () => {
       .filter((tab) => tab !== tabItems[0])
       .flatMap((tab) => tab.getAnimations());
     expect(animations.length).toBeGreaterThan(0);
-    expect(tabItems[0]!.getAnimations().length).toBeGreaterThan(0);
+    expect(tabItems[0]!.getAnimations().length).toBe(0);
 
     document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
     await tabs.updateComplete;

@@ -460,7 +460,13 @@ const reorder = new ReorderController(list, {
 - Pointer moves past `threshold` start the drag; the host gets
   `data-reordering`, and `onDragStart`/`onDragEnd` wrap the gesture.
 - `targetAtPoint` and `rectOf` can use stable layout rectangles while items are
-  animating; `animateDragged` includes the dragged item in the FLIP animation.
+  animating; the exported `layoutRect()` helper strips FLIP transforms.
+  `animateDragged` defaults to `false` so the dragged item tracks the pointer
+  while the rest of the list animates.
+- `scrollContainer` enables edge auto-scrolling, defaulting to the nearest
+  scrollable ancestor; `scrollEdge` and `scrollSpeed` tune the trigger distance
+  and maximum speed. When the container scrolls, the drop target is resolved
+  again so the item keeps moving.
 - Items animate with FLIP, respecting `prefers-reduced-motion`.
 - `move(item, target, after)` is public for keyboard reordering.
 - `destroy()` removes the pointer listener. Item selection and keyboard policy

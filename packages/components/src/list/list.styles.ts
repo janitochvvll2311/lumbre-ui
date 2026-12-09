@@ -6,15 +6,23 @@ export const listStyles = css`
     min-inline-size: 0;
   }
 
+  .scroll {
+    max-block-size: inherit;
+    border: 1px solid var(--lm-color-border, #dfe3ea);
+    border-radius: var(--lm-radius-md, 0.625rem);
+    background: var(--lm-color-surface-raised, #ffffff);
+
+    --lm-scrollbar-size: 0.5rem;
+    --lm-scrollbar-track: transparent;
+    --lm-scrollbar-thumb: var(--lm-color-border-strong, #c9cfda);
+    --lm-scrollbar-thumb-hover: var(--lm-color-text-muted, #5b6472);
+  }
+
   .base {
     display: flex;
     flex-direction: column;
     gap: 1px;
     padding: var(--lm-space-1, 0.25rem);
-    border: 1px solid var(--lm-color-border, #dfe3ea);
-    border-radius: var(--lm-radius-md, 0.625rem);
-    background: var(--lm-color-surface-raised, #ffffff);
-    overflow: auto;
   }
 
   ::slotted(lm-option) {

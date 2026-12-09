@@ -73,7 +73,6 @@ export const panelZoneStyles = css`
     min-block-size: var(--lm-panel-zone-tab-height, 2.5rem);
     padding-inline: var(--lm-space-2, 0.5rem);
     border-block-end: 1px solid var(--lm-panel-zone-border, var(--lm-color-border, #dfe3ea));
-    scrollbar-width: thin;
   }
 
   lm-tabs::part(panels) {
@@ -117,10 +116,19 @@ export const panelZoneStyles = css`
     flex-direction: column;
     min-inline-size: 0;
     min-block-size: 0;
-    overflow: auto;
+
+    --lm-scrollbar-size: 0.5rem;
+    --lm-scrollbar-track: transparent;
+    --lm-scrollbar-thumb: var(--lm-color-border-strong, #c9cfda);
+    --lm-scrollbar-thumb-hover: var(--lm-color-text-muted, #5b6472);
   }
 
-  :host([layout='stack']) .panels {
+  .panels::part(viewport) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  :host([layout='stack']) .panels::part(viewport) {
     gap: var(--lm-panel-zone-stack-gap, var(--lm-space-2, 0.5rem));
     padding: var(--lm-panel-zone-stack-padding, var(--lm-space-2, 0.5rem));
   }

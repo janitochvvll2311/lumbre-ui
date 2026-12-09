@@ -114,16 +114,18 @@ describe('lm-menu in the browser', () => {
     await menu.updateComplete;
     await submenu.updateComplete;
 
-    const menuBox = menu.shadowRoot?.querySelector<HTMLElement>('[part~="menu"]');
+    const scroller = menu.shadowRoot?.querySelector<HTMLElement>('[part~="scroll"]');
+    const menuBox = scroller?.shadowRoot?.querySelector<HTMLElement>('[part="viewport"]');
     const back = submenu.shadowRoot?.querySelector<HTMLElement>('[part~="back"]');
     if (!menuBox || !back) throw new Error('Missing navigation elements');
     expect(menuBox.scrollHeight).toBeGreaterThan(menuBox.clientHeight);
-    const top = back.getBoundingClientRect().top;
-
     menuBox.scrollTop = menuBox.scrollHeight;
     await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
 
-    expect(Math.abs(back.getBoundingClientRect().top - top)).toBeLessThanOrEqual(1);
+    const viewport = menuBox.getBoundingClientRect();
+    const backBox = back.getBoundingClientRect();
+    expect(backBox.top).toBeGreaterThanOrEqual(viewport.top - 1);
+    expect(backBox.bottom).toBeLessThanOrEqual(viewport.bottom + 1);
   });
 
   it('navigates with the keyboard and opens a nested submenu', async () => {

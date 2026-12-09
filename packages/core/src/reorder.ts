@@ -36,7 +36,7 @@ export interface ReorderControllerOptions<T extends HTMLElement = HTMLElement> {
    * would follow their transforms.
    */
   targetAtPoint?: (x: number, y: number) => T | null;
-  /** Layout rectangle used for horizontal before/after decisions. */
+  /** Layout rectangle used for before/after decisions. Defaults to `layoutRect`. */
   rectOf?: (item: T) => DOMRectReadOnly;
   /** Animate the dragged item too. Defaults to `false`. */
   animateDragged?: boolean;
@@ -44,6 +44,15 @@ export interface ReorderControllerOptions<T extends HTMLElement = HTMLElement> {
   duration?: number;
   /** Flip animation easing. */
   easing?: string;
+  /**
+   * Scroll container used when the pointer approaches its edges. Defaults to
+   * the nearest scrollable light-DOM ancestor of the dragged item.
+   */
+  scrollContainer?: () => HTMLElement | null;
+  /** Distance from an edge that starts auto-scrolling. Defaults to 48. */
+  scrollEdge?: number;
+  /** Maximum auto-scroll speed in pixels per frame. Defaults to 16. */
+  scrollSpeed?: number;
 }
 
 interface DragState<T extends HTMLElement> {
@@ -51,7 +60,29 @@ interface DragState<T extends HTMLElement> {
   from: number;
   startX: number;
   startY: number;
+  lastX: number;
+  lastY: number;
   moved: boolean;
+}
+
+/**
+ * Returns an element's layout rectangle without FLIP transforms.
+ *
+ * `getBoundingClientRect()` includes in-flight animations, which makes hit
+ * testing follow the animated position instead of the final slot. Subtracting
+ * the current translation gives a stable rectangle while keeping scroll offset.
+ */
+export function layoutRect(element: HTMLElement): DOMRect {
+  const rect = element.getBoundingClientRect();
+  const transform = getComputedStyle(element).transform;
+  if (!transform || transform === 'none') return rect;
+
+  try {
+    const matrix = new DOMMatrixReadOnly(transform);
+    return new DOMRect(rect.left - matrix.m41, rect.top - matrix.m42, rect.width, rect.height);
+  } catch {
+    return rect;
+  }
 }
 
 /**
@@ -67,6 +98,7 @@ export class ReorderController<T extends HTMLElement = HTMLElement> {
   private readonly options: ReorderControllerOptions<T>;
   private drag: DragState<T> | null = null;
   private suppressClick = false;
+  private scrollFrame = 0;
 
   constructor(host: HTMLElement, options: ReorderControllerOptions<T>) {
     this.host = host;
@@ -151,6 +183,8 @@ export class ReorderController<T extends HTMLElement = HTMLElement> {
       from: this.options.items().indexOf(item),
       startX: event.clientX,
       startY: event.clientY,
+      lastX: event.clientX,
+      lastY: event.clientY,
       moved: false,
     };
     this.suppressClick = false;
@@ -163,6 +197,9 @@ export class ReorderController<T extends HTMLElement = HTMLElement> {
     const drag = this.drag;
     if (!drag) return;
 
+    drag.lastX = event.clientX;
+    drag.lastY = event.clientY;
+
     if (!drag.moved) {
       if (
         Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) <
@@ -173,20 +210,109 @@ export class ReorderController<T extends HTMLElement = HTMLElement> {
       drag.moved = true;
       this.host.setAttribute('data-reordering', '');
       this.options.onDragStart?.(drag.item);
+      this.startAutoScroll();
     }
 
     event.preventDefault();
+    this.updateTarget(event.clientX, event.clientY);
+  };
+
+  private updateTarget(x: number, y: number): void {
+    const drag = this.drag;
+    if (!drag) return;
+
     const target =
-      this.options.targetAtPoint?.(event.clientX, event.clientY) ??
-      this.findItem(document.elementFromPoint(event.clientX, event.clientY));
+      this.options.targetAtPoint?.(x, y) ?? this.findItem(document.elementFromPoint(x, y));
     if (!target || target === drag.item || this.options.canDrag?.(target) === false) return;
 
-    const rect = this.options.rectOf?.(target) ?? target.getBoundingClientRect();
+    const rect = this.options.rectOf?.(target) ?? layoutRect(target);
     const after =
-      this.options.axis === 'y'
-        ? event.clientY > rect.top + rect.height / 2
-        : event.clientX > rect.left + rect.width / 2;
+      this.options.axis === 'y' ? y > rect.top + rect.height / 2 : x > rect.left + rect.width / 2;
     this.move(drag.item, target, after, this.options.animateDragged ? undefined : drag.item);
+  }
+
+  private startAutoScroll(): void {
+    if (this.scrollFrame) return;
+    this.scrollFrame = requestAnimationFrame(this.autoScrollTick);
+  }
+
+  private stopAutoScroll(): void {
+    if (!this.scrollFrame) return;
+    cancelAnimationFrame(this.scrollFrame);
+    this.scrollFrame = 0;
+  }
+
+  private nearestScrollable(item: T): HTMLElement | null {
+    let node: Node | null = item.parentNode;
+    while (node) {
+      if (node instanceof HTMLElement) {
+        const style = getComputedStyle(node);
+        const scrollable = /(auto|scroll)/.test(`${style.overflowX} ${style.overflowY}`);
+        if (
+          scrollable &&
+          (node.scrollWidth > node.clientWidth || node.scrollHeight > node.clientHeight)
+        ) {
+          return node;
+        }
+      }
+      const root = node.getRootNode();
+      node = node.parentNode ?? (root instanceof ShadowRoot ? root.host : null);
+    }
+    return null;
+  }
+
+  private edgeScroll(
+    position: number,
+    start: number,
+    end: number,
+    edge: number,
+    speed: number,
+  ): number {
+    if (position < start + edge) {
+      const ratio = Math.min(1, Math.max(0, (start + edge - position) / edge));
+      return -Math.max(1, Math.round(ratio * speed));
+    }
+    if (position > end - edge) {
+      const ratio = Math.min(1, Math.max(0, (position - (end - edge)) / edge));
+      return Math.max(1, Math.round(ratio * speed));
+    }
+    return 0;
+  }
+
+  private readonly autoScrollTick = (): void => {
+    const drag = this.drag;
+    if (!drag?.moved) {
+      this.scrollFrame = 0;
+      return;
+    }
+
+    const container = this.options.scrollContainer?.() ?? this.nearestScrollable(drag.item);
+    let scrolled = false;
+
+    if (container) {
+      const rect = container.getBoundingClientRect();
+      const edge = this.options.scrollEdge ?? 48;
+      const speed = this.options.scrollSpeed ?? 16;
+
+      if ((this.options.axis ?? 'x') === 'y') {
+        const delta = this.edgeScroll(drag.lastY, rect.top, rect.bottom, edge, speed);
+        if (delta !== 0) {
+          const before = container.scrollTop;
+          container.scrollTop += delta;
+          scrolled = container.scrollTop !== before;
+        }
+      } else {
+        const delta = this.edgeScroll(drag.lastX, rect.left, rect.right, edge, speed);
+        if (delta !== 0) {
+          const before = container.scrollLeft;
+          container.scrollLeft += delta;
+          scrolled = container.scrollLeft !== before;
+        }
+      }
+    }
+
+    if (scrolled) this.updateTarget(drag.lastX, drag.lastY);
+    this.scrollFrame = requestAnimationFrame(this.autoScrollTick);
   };
 
   private readonly handlePointerUp = (): void => {
@@ -222,6 +348,7 @@ export class ReorderController<T extends HTMLElement = HTMLElement> {
   private stopDrag(): void {
     const wasDragging = this.drag?.moved === true;
     this.drag = null;
+    this.stopAutoScroll();
     this.host.removeAttribute('data-reordering');
     document.removeEventListener('pointermove', this.handlePointerMove);
     document.removeEventListener('pointerup', this.handlePointerUp);
