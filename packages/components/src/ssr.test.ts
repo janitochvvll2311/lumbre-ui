@@ -6,13 +6,13 @@ import { render } from '@lit-labs/ssr';
 import { collectResultSync } from '@lit-labs/ssr/lib/render-result.js';
 
 import './accordion/accordion.js';
-import './accordion/accordion-item.js';
 import './alert/alert.js';
 import './button/button.js';
 import './badge/badge.js';
 import './breadcrumb/breadcrumb.js';
 import './breadcrumb/breadcrumb-item.js';
 import './card/card.js';
+import './details/details.js';
 import './checkbox/checkbox.js';
 import './row/row.js';
 import './dialog/dialog.js';
@@ -63,10 +63,9 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-badge', html`<lm-badge tone="success">Active</lm-badge>`],
   [
     'lm-accordion',
-    html`<lm-accordion
-      ><lm-accordion-item label="First" open>Body</lm-accordion-item></lm-accordion
-    >`,
+    html`<lm-accordion><lm-details label="First" open>Body</lm-details></lm-accordion>`,
   ],
+  ['lm-details', html`<lm-details label="Details" open>Body</lm-details>`],
   [
     'lm-card',
     html`<lm-card

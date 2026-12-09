@@ -32,6 +32,7 @@ Normative contracts live here. They are written in English because they are part
 - [Card](./components/card.md)
 - [Checkbox](./components/checkbox.md)
 - [Column](./components/column.md)
+- [Details](./components/details.md)
 - [Dialog](./components/dialog.md)
 - [Divider](./components/divider.md)
 - [Drawer](./components/drawer.md)

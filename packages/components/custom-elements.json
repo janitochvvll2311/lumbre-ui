@@ -76,6 +76,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/details/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/dialog/index.js"
           }
         },
@@ -589,204 +597,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/card/card.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A surface that groups related content.\n\nUse the default slot for the body and the optional `media`, `header` and\n`footer` slots for the other regions. Cards do not add heading semantics:\nchoose the right heading level inside the slotted content.",
-          "name": "LmCard",
-          "cssProperties": [
-            {
-              "description": "Surface background.",
-              "name": "--lm-card-bg"
-            },
-            {
-              "description": "Surface border color.",
-              "name": "--lm-card-border"
-            },
-            {
-              "description": "Inner padding.",
-              "name": "--lm-card-padding"
-            },
-            {
-              "description": "Corner radius.",
-              "name": "--lm-card-radius"
-            },
-            {
-              "description": "Surface shadow.",
-              "name": "--lm-card-shadow"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The card surface.",
-              "name": "base"
-            },
-            {
-              "description": "The media region.",
-              "name": "media"
-            },
-            {
-              "description": "The header region.",
-              "name": "header"
-            },
-            {
-              "description": "The body region.",
-              "name": "body"
-            },
-            {
-              "description": "The footer region.",
-              "name": "footer"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The card body.",
-              "name": ""
-            },
-            {
-              "description": "Edge-to-edge media above the body.",
-              "name": "media"
-            },
-            {
-              "description": "Title or summary above the body.",
-              "name": "header"
-            },
-            {
-              "description": "Actions or metadata below the body.",
-              "name": "footer"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "variant",
-              "privacy": "public",
-              "type": {
-                "text": "CardVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'default'",
-              "attribute": "variant",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "hasMedia",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "hasMedia"
-            },
-            {
-              "kind": "field",
-              "name": "hasHeader",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "hasHeader"
-            },
-            {
-              "kind": "field",
-              "name": "hasFooter",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "hasFooter"
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "variant",
-              "type": {
-                "text": "CardVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'default'",
-              "fieldName": "variant"
-            },
-            {
-              "name": "hasMedia",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasMedia"
-            },
-            {
-              "name": "hasHeader",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasHeader"
-            },
-            {
-              "name": "hasFooter",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasFooter"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-card",
-          "customElement": true,
-          "summary": "Content surface with optional media, header and footer regions."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmCard",
-          "declaration": {
-            "name": "LmCard",
-            "module": "packages/components/src/card/card.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/card/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmCard",
-          "declaration": {
-            "name": "LmCard",
-            "module": "./card.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "CardVariant",
-          "declaration": {
-            "name": "CardVariant",
-            "module": "./card.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/popover/index.ts",
       "declarations": [],
       "exports": [
@@ -1166,6 +976,204 @@
           "declaration": {
             "name": "LmPopover",
             "module": "packages/components/src/popover/popover.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/card/card.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A surface that groups related content.\n\nUse the default slot for the body and the optional `media`, `header` and\n`footer` slots for the other regions. Cards do not add heading semantics:\nchoose the right heading level inside the slotted content.",
+          "name": "LmCard",
+          "cssProperties": [
+            {
+              "description": "Surface background.",
+              "name": "--lm-card-bg"
+            },
+            {
+              "description": "Surface border color.",
+              "name": "--lm-card-border"
+            },
+            {
+              "description": "Inner padding.",
+              "name": "--lm-card-padding"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-card-radius"
+            },
+            {
+              "description": "Surface shadow.",
+              "name": "--lm-card-shadow"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The card surface.",
+              "name": "base"
+            },
+            {
+              "description": "The media region.",
+              "name": "media"
+            },
+            {
+              "description": "The header region.",
+              "name": "header"
+            },
+            {
+              "description": "The body region.",
+              "name": "body"
+            },
+            {
+              "description": "The footer region.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The card body.",
+              "name": ""
+            },
+            {
+              "description": "Edge-to-edge media above the body.",
+              "name": "media"
+            },
+            {
+              "description": "Title or summary above the body.",
+              "name": "header"
+            },
+            {
+              "description": "Actions or metadata below the body.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "CardVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'default'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hasMedia",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasMedia"
+            },
+            {
+              "kind": "field",
+              "name": "hasHeader",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasHeader"
+            },
+            {
+              "kind": "field",
+              "name": "hasFooter",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasFooter"
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "CardVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'default'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "hasMedia",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasMedia"
+            },
+            {
+              "name": "hasHeader",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasHeader"
+            },
+            {
+              "name": "hasFooter",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasFooter"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-card",
+          "customElement": true,
+          "summary": "Content surface with optional media, header and footer regions."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCard",
+          "declaration": {
+            "name": "LmCard",
+            "module": "packages/components/src/card/card.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/card/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCard",
+          "declaration": {
+            "name": "LmCard",
+            "module": "./card.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CardVariant",
+          "declaration": {
+            "name": "CardVariant",
+            "module": "./card.js"
           }
         }
       ]
@@ -11344,6 +11352,191 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/badge/badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A compact label for status, counts or categories.\n\nThe default slot holds the badge content. Badges are not interactive; use a\nbutton or link when the label needs an action.",
+          "name": "LmBadge",
+          "cssProperties": [
+            {
+              "description": "Background color.",
+              "name": "--lm-badge-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--lm-badge-color"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-badge-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-badge-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The badge container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The badge content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeTone"
+              },
+              "description": "Semantic color.",
+              "default": "'neutral'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'soft'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "description": "Badge size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pill",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses a fully rounded shape.",
+              "default": "false",
+              "attribute": "pill",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "BadgeTone"
+              },
+              "description": "Semantic color.",
+              "default": "'neutral'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'soft'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "description": "Badge size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "pill",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses a fully rounded shape.",
+              "default": "false",
+              "fieldName": "pill"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-badge",
+          "customElement": true,
+          "summary": "Compact status or category label with tones and variants."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBadge",
+          "declaration": {
+            "name": "LmBadge",
+            "module": "packages/components/src/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/badge/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBadge",
+          "declaration": {
+            "name": "LmBadge",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeSize",
+          "declaration": {
+            "name": "BadgeSize",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeTone",
+          "declaration": {
+            "name": "BadgeTone",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeVariant",
+          "declaration": {
+            "name": "BadgeVariant",
+            "module": "./badge.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/panel/index.ts",
       "declarations": [],
       "exports": [
@@ -11808,191 +12001,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/badge/badge.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A compact label for status, counts or categories.\n\nThe default slot holds the badge content. Badges are not interactive; use a\nbutton or link when the label needs an action.",
-          "name": "LmBadge",
-          "cssProperties": [
-            {
-              "description": "Background color.",
-              "name": "--lm-badge-bg"
-            },
-            {
-              "description": "Text color.",
-              "name": "--lm-badge-color"
-            },
-            {
-              "description": "Border color.",
-              "name": "--lm-badge-border"
-            },
-            {
-              "description": "Corner radius.",
-              "name": "--lm-badge-radius"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The badge container.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The badge content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeTone"
-              },
-              "description": "Semantic color.",
-              "default": "'neutral'",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "variant",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'soft'",
-              "attribute": "variant",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeSize"
-              },
-              "description": "Badge size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "pill",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Uses a fully rounded shape.",
-              "default": "false",
-              "attribute": "pill",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "tone",
-              "type": {
-                "text": "BadgeTone"
-              },
-              "description": "Semantic color.",
-              "default": "'neutral'",
-              "fieldName": "tone"
-            },
-            {
-              "name": "variant",
-              "type": {
-                "text": "BadgeVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'soft'",
-              "fieldName": "variant"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "BadgeSize"
-              },
-              "description": "Badge size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "pill",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Uses a fully rounded shape.",
-              "default": "false",
-              "fieldName": "pill"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-badge",
-          "customElement": true,
-          "summary": "Compact status or category label with tones and variants."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmBadge",
-          "declaration": {
-            "name": "LmBadge",
-            "module": "packages/components/src/badge/badge.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/badge/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmBadge",
-          "declaration": {
-            "name": "LmBadge",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeSize",
-          "declaration": {
-            "name": "BadgeSize",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeTone",
-          "declaration": {
-            "name": "BadgeTone",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeVariant",
-          "declaration": {
-            "name": "BadgeVariant",
-            "module": "./badge.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/layout/shared.ts",
       "declarations": [
         {
@@ -12054,254 +12062,11 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/accordion/accordion-item.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "One collapsible panel inside an `lm-accordion`.\n\nThe header slot holds the trigger content. The default slot is the panel\nbody. Headers are native buttons inside a configurable heading level.",
-          "name": "LmAccordionItem",
-          "cssProperties": [
-            {
-              "description": "Header padding.",
-              "name": "--lm-accordion-header-padding"
-            },
-            {
-              "description": "Panel padding.",
-              "name": "--lm-accordion-panel-padding"
-            },
-            {
-              "description": "Expand and collapse duration.",
-              "name": "--lm-accordion-duration"
-            },
-            {
-              "description": "Expand and collapse easing.",
-              "name": "--lm-accordion-easing"
-            },
-            {
-              "description": "Divider color.",
-              "name": "--lm-accordion-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The item surface.",
-              "name": "item"
-            },
-            {
-              "description": "The heading wrapper.",
-              "name": "heading"
-            },
-            {
-              "description": "The trigger button.",
-              "name": "header"
-            },
-            {
-              "description": "The panel region.",
-              "name": "panel"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Panel body.",
-              "name": ""
-            },
-            {
-              "description": "Header content. Takes precedence over `label`.",
-              "name": "header"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the panel is expanded.",
-              "default": "false",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents toggling.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Header text fallback when no `header` content is slotted.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "headingLevel",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Heading level for the trigger, 1–6.",
-              "default": "3",
-              "attribute": "heading-level"
-            },
-            {
-              "kind": "field",
-              "name": "lazy",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Defers light DOM content until the panel opens for the first time.",
-              "default": "false",
-              "attribute": "lazy",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "lazyContent",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new LazyContentController(this, { active: () => this.lazy && this.open, })"
-            },
-            {
-              "kind": "field",
-              "name": "headerId",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "panelId",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "focusHeader",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Focuses the header trigger."
-            },
-            {
-              "kind": "method",
-              "name": "toggle",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Toggles the panel unless disabled."
-            },
-            {
-              "kind": "field",
-              "name": "level",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the item opens.",
-              "name": "lm-open"
-            },
-            {
-              "description": "Emitted when the item closes.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the panel is expanded.",
-              "default": "false",
-              "fieldName": "open"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents toggling.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Header text fallback when no `header` content is slotted.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "heading-level",
-              "type": {
-                "text": "number"
-              },
-              "description": "Heading level for the trigger, 1–6.",
-              "default": "3",
-              "fieldName": "headingLevel"
-            },
-            {
-              "name": "lazy",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Defers light DOM content until the panel opens for the first time.",
-              "default": "false",
-              "fieldName": "lazy"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-accordion-item",
-          "customElement": true,
-          "summary": "Collapsible accordion item with a heading trigger and panel."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmAccordionItem",
-          "declaration": {
-            "name": "LmAccordionItem",
-            "module": "packages/components/src/accordion/accordion-item.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/accordion/accordion.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A set of collapsible `lm-accordion-item` panels.\n\nSingle mode opens one item at a time; set `multiple` to allow several.\nArrow keys, Home and End move focus between enabled headers.",
+          "description": "A set of collapsible `lm-details` disclosures.\n\nSingle mode opens one detail at a time; set `multiple` to allow several.\nArrow keys, Home and End move focus between enabled summaries.",
           "name": "LmAccordion",
           "cssProperties": [
             {
@@ -12317,7 +12082,7 @@
           ],
           "slots": [
             {
-              "description": "`lm-accordion-item` elements.",
+              "description": "`lm-details` elements.",
               "name": ""
             }
           ],
@@ -12338,14 +12103,24 @@
               "kind": "field",
               "name": "items",
               "type": {
-                "text": "LmAccordionItem[]"
+                "text": "LmDetails[]"
               },
-              "description": "Direct accordion items, in DOM order.",
+              "description": "Direct details children, in DOM order.",
               "readonly": true
             },
             {
+              "kind": "method",
+              "name": "sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
               "kind": "field",
-              "name": "handleItemOpen",
+              "name": "handleToggle",
               "privacy": "private",
               "readonly": true
             },
@@ -12373,7 +12148,7 @@
           },
           "tagName": "lm-accordion",
           "customElement": true,
-          "summary": "Single or multiple accordion with keyboard navigation."
+          "summary": "Single or multiple disclosure group with keyboard navigation."
         }
       ],
       "exports": [
@@ -12398,14 +12173,6 @@
           "declaration": {
             "name": "LmAccordion",
             "module": "./accordion.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmAccordionItem",
-          "declaration": {
-            "name": "LmAccordionItem",
-            "module": "./accordion-item.js"
           }
         }
       ]
@@ -13484,355 +13251,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/field/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmField",
-          "declaration": {
-            "name": "LmField",
-            "module": "./field.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/field/field.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A field wrapper that adds a label, help text and validation message to an\narbitrary slotted control.\n\nUnlike the form controls built on `LumbreFormControl`, `lm-field` does not own\na value or form association. It wires the label and ARIA attributes to the\nfirst slotted control.",
-          "name": "LmField",
-          "cssProperties": [
-            {
-              "description": "Space between label, control and message.",
-              "name": "--lm-field-gap"
-            },
-            {
-              "description": "Label color.",
-              "name": "--lm-field-label-color"
-            },
-            {
-              "description": "Help text color.",
-              "name": "--lm-field-help-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The field wrapper.",
-              "name": "field"
-            },
-            {
-              "description": "The label.",
-              "name": "label"
-            },
-            {
-              "description": "The required marker.",
-              "name": "required"
-            },
-            {
-              "description": "The inline control row.",
-              "name": "control"
-            },
-            {
-              "description": "The help or error message.",
-              "name": "help-text"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The control.",
-              "name": ""
-            },
-            {
-              "description": "Replaces the label text.",
-              "name": "label"
-            },
-            {
-              "description": "Replaces the help text.",
-              "name": "help-text"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "helpText",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text shown below the control.",
-              "default": "''",
-              "attribute": "help-text"
-            },
-            {
-              "kind": "field",
-              "name": "errorMessage",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when invalid.",
-              "default": "''",
-              "attribute": "error-message"
-            },
-            {
-              "kind": "field",
-              "name": "required",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the field as required.",
-              "default": "false",
-              "attribute": "required",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "invalid",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state.",
-              "default": "false",
-              "attribute": "invalid",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "inline",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Places the label beside the control.",
-              "default": "false",
-              "attribute": "inline",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "htmlFor",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Explicit id of the slotted control, used by the label's `for`.",
-              "default": "''",
-              "attribute": "for"
-            },
-            {
-              "kind": "field",
-              "name": "field",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => false, })"
-            },
-            {
-              "kind": "field",
-              "name": "control",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "controlId",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "describedId",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "controlListeners",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new WeakSet<HTMLElement>()"
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "syncControlFromSlot",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "attachControl",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "control",
-                  "type": {
-                    "text": "HTMLElement | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "wireControl",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "removeDescribedBy",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "control",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "id",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            }
-          ],
-          "attributes": [
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "help-text",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text shown below the control.",
-              "default": "''",
-              "fieldName": "helpText"
-            },
-            {
-              "name": "error-message",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when invalid.",
-              "default": "''",
-              "fieldName": "errorMessage"
-            },
-            {
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the field as required.",
-              "default": "false",
-              "fieldName": "required"
-            },
-            {
-              "name": "invalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state.",
-              "default": "false",
-              "fieldName": "invalid"
-            },
-            {
-              "name": "inline",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Places the label beside the control.",
-              "default": "false",
-              "fieldName": "inline"
-            },
-            {
-              "name": "for",
-              "type": {
-                "text": "string"
-              },
-              "description": "Explicit id of the slotted control, used by the label's `for`.",
-              "default": "''",
-              "fieldName": "htmlFor"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-field",
-          "customElement": true,
-          "summary": "Label, help and validation wrapper for native or custom controls."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmField",
-          "declaration": {
-            "name": "LmField",
-            "module": "packages/components/src/field/field.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/radio/radio.ts",
       "declarations": [
         {
@@ -14228,6 +13646,355 @@
           "declaration": {
             "name": "RadioSize",
             "module": "./radio.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/field/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmField",
+          "declaration": {
+            "name": "LmField",
+            "module": "./field.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/field/field.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A field wrapper that adds a label, help text and validation message to an\narbitrary slotted control.\n\nUnlike the form controls built on `LumbreFormControl`, `lm-field` does not own\na value or form association. It wires the label and ARIA attributes to the\nfirst slotted control.",
+          "name": "LmField",
+          "cssProperties": [
+            {
+              "description": "Space between label, control and message.",
+              "name": "--lm-field-gap"
+            },
+            {
+              "description": "Label color.",
+              "name": "--lm-field-label-color"
+            },
+            {
+              "description": "Help text color.",
+              "name": "--lm-field-help-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The field wrapper.",
+              "name": "field"
+            },
+            {
+              "description": "The label.",
+              "name": "label"
+            },
+            {
+              "description": "The required marker.",
+              "name": "required"
+            },
+            {
+              "description": "The inline control row.",
+              "name": "control"
+            },
+            {
+              "description": "The help or error message.",
+              "name": "help-text"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The control.",
+              "name": ""
+            },
+            {
+              "description": "Replaces the label text.",
+              "name": "label"
+            },
+            {
+              "description": "Replaces the help text.",
+              "name": "help-text"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "helpText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "attribute": "help-text"
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when invalid.",
+              "default": "''",
+              "attribute": "error-message"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the field as required.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "invalid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "attribute": "invalid",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "inline",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Places the label beside the control.",
+              "default": "false",
+              "attribute": "inline",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "htmlFor",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit id of the slotted control, used by the label's `for`.",
+              "default": "''",
+              "attribute": "for"
+            },
+            {
+              "kind": "field",
+              "name": "field",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => false, })"
+            },
+            {
+              "kind": "field",
+              "name": "control",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "controlId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "describedId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "controlListeners",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakSet<HTMLElement>()"
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncControlFromSlot",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "attachControl",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "control",
+                  "type": {
+                    "text": "HTMLElement | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "wireControl",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "removeDescribedBy",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "control",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "help-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "fieldName": "helpText"
+            },
+            {
+              "name": "error-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when invalid.",
+              "default": "''",
+              "fieldName": "errorMessage"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the field as required.",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "fieldName": "invalid"
+            },
+            {
+              "name": "inline",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Places the label beside the control.",
+              "default": "false",
+              "fieldName": "inline"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit id of the slotted control, used by the label's `for`.",
+              "default": "''",
+              "fieldName": "htmlFor"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-field",
+          "customElement": true,
+          "summary": "Label, help and validation wrapper for native or custom controls."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmField",
+          "declaration": {
+            "name": "LmField",
+            "module": "packages/components/src/field/field.ts"
           }
         }
       ]
@@ -14705,124 +14472,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/option/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmOption",
-          "declaration": {
-            "name": "LmOption",
-            "module": "./option.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/option/option.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A rich option for `lm-select`, `lm-list` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout. Selection\nstate is managed by the parent component.",
-          "name": "LmOption",
-          "cssProperties": [
-            {
-              "description": "Minimum row height (2.25rem by default).",
-              "name": "--lm-option-min-block"
-            },
-            {
-              "description": "Space between media and content.",
-              "name": "--lm-option-gap"
-            },
-            {
-              "description": "Primary text color.",
-              "name": "--lm-option-label-color"
-            },
-            {
-              "description": "Secondary text color.",
-              "name": "--lm-option-description-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The item row.",
-              "name": "base"
-            },
-            {
-              "description": "The media wrapper.",
-              "name": "media"
-            },
-            {
-              "description": "The label and description wrapper.",
-              "name": "content"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Arbitrary option content.",
-              "name": ""
-            },
-            {
-              "description": "Optional visual content such as an avatar or icon.",
-              "name": "media"
-            },
-            {
-              "description": "Primary text.",
-              "name": "label"
-            },
-            {
-              "description": "Secondary text.",
-              "name": "description"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the option is selected. Managed by the parent listbox.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the option is selected. Managed by the parent listbox.",
-              "default": "false",
-              "fieldName": "selected"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreItemElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-option",
-          "customElement": true,
-          "summary": "Rich selectable option with arbitrary content."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmOption",
-          "declaration": {
-            "name": "LmOption",
-            "module": "packages/components/src/option/option.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/drawer/index.ts",
       "declarations": [],
       "exports": [
@@ -15009,6 +14658,124 @@
           "declaration": {
             "name": "LmDrawer",
             "module": "packages/components/src/drawer/drawer.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/option/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "./option.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/option/option.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A rich option for `lm-select`, `lm-list` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout. Selection\nstate is managed by the parent component.",
+          "name": "LmOption",
+          "cssProperties": [
+            {
+              "description": "Minimum row height (2.25rem by default).",
+              "name": "--lm-option-min-block"
+            },
+            {
+              "description": "Space between media and content.",
+              "name": "--lm-option-gap"
+            },
+            {
+              "description": "Primary text color.",
+              "name": "--lm-option-label-color"
+            },
+            {
+              "description": "Secondary text color.",
+              "name": "--lm-option-description-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The item row.",
+              "name": "base"
+            },
+            {
+              "description": "The media wrapper.",
+              "name": "media"
+            },
+            {
+              "description": "The label and description wrapper.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Arbitrary option content.",
+              "name": ""
+            },
+            {
+              "description": "Optional visual content such as an avatar or icon.",
+              "name": "media"
+            },
+            {
+              "description": "Primary text.",
+              "name": "label"
+            },
+            {
+              "description": "Secondary text.",
+              "name": "description"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the option is selected. Managed by the parent listbox.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the option is selected. Managed by the parent listbox.",
+              "default": "false",
+              "fieldName": "selected"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreItemElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-option",
+          "customElement": true,
+          "summary": "Rich selectable option with arbitrary content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "packages/components/src/option/option.ts"
           }
         }
       ]
@@ -18957,6 +18724,214 @@
           "declaration": {
             "name": "LmColumn",
             "module": "./column.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/details/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDetails",
+          "declaration": {
+            "name": "LmDetails",
+            "module": "./details.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/details/details.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A native disclosure built on `<details>`/`<summary>`.\n\nIt is the disclosure primitive used by `lm-accordion`, but can also be used\nstandalone. The `open` property reflects the native state and `disabled`\nblocks user toggling.",
+          "name": "LmDetails",
+          "cssProperties": [
+            {
+              "description": "Panel and summary padding.",
+              "name": "--lm-details-padding"
+            },
+            {
+              "description": "Divider color.",
+              "name": "--lm-details-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native details element.",
+              "name": "base"
+            },
+            {
+              "description": "The native summary element.",
+              "name": "summary"
+            },
+            {
+              "description": "The disclosure indicator.",
+              "name": "indicator"
+            },
+            {
+              "description": "The content wrapper.",
+              "name": "panel"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Panel content.",
+              "name": ""
+            },
+            {
+              "description": "Summary content. Takes precedence over `label`.",
+              "name": "summary"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the detail is open.",
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Summary text fallback.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents toggling.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "focusSummary",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the native summary trigger."
+            },
+            {
+              "kind": "field",
+              "name": "detailsElement",
+              "type": {
+                "text": "HTMLDetailsElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "summaryElement",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleToggle",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the open state changes. `detail.open` is the new state.",
+              "name": "lm-toggle"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the detail is open.",
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Summary text fallback.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents toggling.",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-details",
+          "customElement": true,
+          "summary": "Native disclosure with optional disabled state."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDetails",
+          "declaration": {
+            "name": "LmDetails",
+            "module": "packages/components/src/details/details.ts"
           }
         }
       ]

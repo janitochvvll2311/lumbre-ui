@@ -24,8 +24,8 @@ export const components: ComponentDoc[] = [
   {
     "tagName": "lm-accordion",
     "name": "LmAccordion",
-    "summary": "Single or multiple accordion with keyboard navigation.",
-    "description": "A set of collapsible `lm-accordion-item` panels.\n\nSingle mode opens one item at a time; set `multiple` to allow several.\nArrow keys, Home and End move focus between enabled headers.",
+    "summary": "Single or multiple disclosure group with keyboard navigation.",
+    "description": "A set of collapsible `lm-details` disclosures.\n\nSingle mode opens one detail at a time; set `multiple` to allow several.\nArrow keys, Home and End move focus between enabled summaries.",
     "attributes": [
       {
         "name": "multiple",
@@ -37,9 +37,9 @@ export const components: ComponentDoc[] = [
     "properties": [
       {
         "name": "items",
-        "type": "LmAccordionItem[]",
+        "type": "LmDetails[]",
         "default": "",
-        "description": "Direct accordion items, in DOM order."
+        "description": "Direct details children, in DOM order."
       },
       {
         "name": "multiple",
@@ -54,7 +54,7 @@ export const components: ComponentDoc[] = [
         "name": "",
         "type": "",
         "default": "",
-        "description": "`lm-accordion-item` elements."
+        "description": "`lm-details` elements."
       }
     ],
     "parts": [
@@ -71,162 +71,6 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Divider color."
-      }
-    ]
-  },
-  {
-    "tagName": "lm-accordion-item",
-    "name": "LmAccordionItem",
-    "summary": "Collapsible accordion item with a heading trigger and panel.",
-    "description": "One collapsible panel inside an `lm-accordion`.\n\nThe header slot holds the trigger content. The default slot is the panel\nbody. Headers are native buttons inside a configurable heading level.",
-    "attributes": [
-      {
-        "name": "disabled",
-        "type": "boolean",
-        "default": "false",
-        "description": "Prevents toggling."
-      },
-      {
-        "name": "heading-level",
-        "type": "number",
-        "default": "3",
-        "description": "Heading level for the trigger, 1–6."
-      },
-      {
-        "name": "label",
-        "type": "string",
-        "default": "''",
-        "description": "Header text fallback when no `header` content is slotted."
-      },
-      {
-        "name": "lazy",
-        "type": "boolean",
-        "default": "false",
-        "description": "Defers light DOM content until the panel opens for the first time."
-      },
-      {
-        "name": "open",
-        "type": "boolean",
-        "default": "false",
-        "description": "Whether the panel is expanded."
-      }
-    ],
-    "properties": [
-      {
-        "name": "disabled",
-        "type": "boolean",
-        "default": "false",
-        "description": "Prevents toggling."
-      },
-      {
-        "name": "headingLevel",
-        "type": "number",
-        "default": "3",
-        "description": "Heading level for the trigger, 1–6."
-      },
-      {
-        "name": "label",
-        "type": "string",
-        "default": "''",
-        "description": "Header text fallback when no `header` content is slotted."
-      },
-      {
-        "name": "lazy",
-        "type": "boolean",
-        "default": "false",
-        "description": "Defers light DOM content until the panel opens for the first time."
-      },
-      {
-        "name": "open",
-        "type": "boolean",
-        "default": "false",
-        "description": "Whether the panel is expanded."
-      }
-    ],
-    "events": [
-      {
-        "name": "lm-close",
-        "type": "",
-        "default": "",
-        "description": "Emitted when the item closes."
-      },
-      {
-        "name": "lm-open",
-        "type": "",
-        "default": "",
-        "description": "Emitted when the item opens."
-      }
-    ],
-    "slots": [
-      {
-        "name": "",
-        "type": "",
-        "default": "",
-        "description": "Panel body."
-      },
-      {
-        "name": "header",
-        "type": "",
-        "default": "",
-        "description": "Header content. Takes precedence over `label`."
-      }
-    ],
-    "parts": [
-      {
-        "name": "header",
-        "type": "",
-        "default": "",
-        "description": "The trigger button."
-      },
-      {
-        "name": "heading",
-        "type": "",
-        "default": "",
-        "description": "The heading wrapper."
-      },
-      {
-        "name": "item",
-        "type": "",
-        "default": "",
-        "description": "The item surface."
-      },
-      {
-        "name": "panel",
-        "type": "",
-        "default": "",
-        "description": "The panel region."
-      }
-    ],
-    "cssProperties": [
-      {
-        "name": "--lm-accordion-border",
-        "type": "",
-        "default": "",
-        "description": "Divider color."
-      },
-      {
-        "name": "--lm-accordion-duration",
-        "type": "",
-        "default": "",
-        "description": "Expand and collapse duration."
-      },
-      {
-        "name": "--lm-accordion-easing",
-        "type": "",
-        "default": "",
-        "description": "Expand and collapse easing."
-      },
-      {
-        "name": "--lm-accordion-header-padding",
-        "type": "",
-        "default": "",
-        "description": "Header padding."
-      },
-      {
-        "name": "--lm-accordion-panel-padding",
-        "type": "",
-        "default": "",
-        "description": "Panel padding."
       }
     ]
   },
@@ -1294,6 +1138,114 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Space between children. Defaults to the `gap` attribute."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-details",
+    "name": "LmDetails",
+    "summary": "Native disclosure with optional disabled state.",
+    "description": "A native disclosure built on `<details>`/`<summary>`.\n\nIt is the disclosure primitive used by `lm-accordion`, but can also be used\nstandalone. The `open` property reflects the native state and `disabled`\nblocks user toggling.",
+    "attributes": [
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents toggling."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Summary text fallback."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the detail is open."
+      }
+    ],
+    "properties": [
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents toggling."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Summary text fallback."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the detail is open."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-toggle",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the open state changes. `detail.open` is the new state."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Panel content."
+      },
+      {
+        "name": "summary",
+        "type": "",
+        "default": "",
+        "description": "Summary content. Takes precedence over `label`."
+      }
+    ],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The native details element."
+      },
+      {
+        "name": "indicator",
+        "type": "",
+        "default": "",
+        "description": "The disclosure indicator."
+      },
+      {
+        "name": "panel",
+        "type": "",
+        "default": "",
+        "description": "The content wrapper."
+      },
+      {
+        "name": "summary",
+        "type": "",
+        "default": "",
+        "description": "The native summary element."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-details-border",
+        "type": "",
+        "default": "",
+        "description": "Divider color."
+      },
+      {
+        "name": "--lm-details-padding",
+        "type": "",
+        "default": "",
+        "description": "Panel and summary padding."
       }
     ]
   },
