@@ -20,10 +20,12 @@ describe('color utils', () => {
   it('parses rgb and hsl syntax', () => {
     expect(parseColor('rgb(255, 128, 0)')).toEqual({ r: 255, g: 128, b: 0, a: 1 });
     expect(parseColor('rgba(10, 20, 30, 0.5)')).toEqual({ r: 10, g: 20, b: 30, a: 0.5 });
+    expect(parseColor('rgb(255 0 0 / 50%)')).toEqual({ r: 255, g: 0, b: 0, a: 0.5 });
     const hsl = parseColor('hsl(120, 100%, 50%)');
     expect(hsl?.r).toBe(0);
     expect(hsl?.g).toBe(255);
     expect(hsl?.b).toBe(0);
+    expect(parseColor('hsla(120, 100%, 50%, 0.25)')?.a).toBe(0.25);
   });
 
   it('normalizes to canonical hex', () => {

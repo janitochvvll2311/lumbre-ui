@@ -22,10 +22,19 @@ export interface HSL {
 export type ColorFormat = 'hex' | 'rgb' | 'hsl';
 
 const HEX = /^#?([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
-const RGB =
-  /^rgba?\(\s*([\d.]+%?)\s*[, ]\s*([\d.]+%?)\s*[, ]\s*([\d.]+%?)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/i;
-const HSL =
-  /^hsla?\(\s*(-?[\d.]+)(?:deg)?\s*[, ]\s*([\d.]+)%\s*[, ]\s*([\d.]+)%(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/i;
+const FUNCTION = /^(rgba?|hsla?)\(([^)]*)\)$/i;
+
+interface FunctionArgs {
+  channels: string[];
+  alpha?: string;
+}
+
+function parseFunctionArgs(body: string): FunctionArgs {
+  const [channelsPart = '', alphaPart] = body.split('/');
+  const channels = channelsPart.split(/[,\s]+/).filter(Boolean);
+  const alpha = alphaPart ?? (channels.length === 4 ? channels.pop() : undefined);
+  return { channels, alpha };
+}
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -71,25 +80,30 @@ export function parseColor(value: string): RGB | null {
     };
   }
 
-  const rgb = RGB.exec(input);
-  if (rgb) {
-    return {
-      r: clamp(parseChannel(rgb[1]!, 255), 0, 255),
-      g: clamp(parseChannel(rgb[2]!, 255), 0, 255),
-      b: clamp(parseChannel(rgb[3]!, 255), 0, 255),
-      a: parseAlpha(rgb[4]),
-    };
-  }
+  const fn = FUNCTION.exec(input);
+  if (fn) {
+    const kind = fn[1]!
+      .toLowerCase()
+      .replace(/^hsla?$/, 'hsl')
+      .replace(/^rgba?$/, 'rgb');
+    const { channels, alpha } = parseFunctionArgs(fn[2]!);
+    if (channels.length !== 3) return null;
 
-  const hsl = HSL.exec(input);
-  if (hsl) {
-    const color = hslToRgb({
-      h: Number.parseFloat(hsl[1]!),
-      s: clamp(Number.parseFloat(hsl[2]!) / 100, 0, 1),
-      l: clamp(Number.parseFloat(hsl[3]!) / 100, 0, 1),
-      a: parseAlpha(hsl[4]),
+    if (kind === 'rgb') {
+      return {
+        r: clamp(parseChannel(channels[0]!, 255), 0, 255),
+        g: clamp(parseChannel(channels[1]!, 255), 0, 255),
+        b: clamp(parseChannel(channels[2]!, 255), 0, 255),
+        a: parseAlpha(alpha),
+      };
+    }
+
+    return hslToRgb({
+      h: Number.parseFloat(channels[0]!),
+      s: clamp(Number.parseFloat(channels[1]!) / 100, 0, 1),
+      l: clamp(Number.parseFloat(channels[2]!) / 100, 0, 1),
+      a: parseAlpha(alpha),
     });
-    return color;
   }
 
   return null;
