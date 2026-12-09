@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **Fases 1–3.5 completadas; Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table` y `lm-tree` ya están implementados; quedan `lm-date-picker` y la validación con apps piloto. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta la fase de publicación del repositorio.
+> Estado: **`0.1.0` publicado; repositorio público; Fases 1–3.5 completadas, Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table` y `lm-tree` ya están implementados; quedan `lm-date-picker` y la validación con apps piloto. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. `main` está protegida; CI, Dependabot, secret scanning y CodeQL están activos. Deuda de Fase 0 cerrada.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -500,9 +500,11 @@ FloatingController → tooltip/dialog/select/menu
 - [x] Vite library mode, entry por componente y `exports` map.
 - [x] ESLint + `eslint-plugin-lit-a11y` + Prettier.
 - [x] CI con lint, typecheck, test, build y `bun pm pack`; `oven-sh/setup-bun`.
-- [ ] Protección de `main` en GitHub — aplazada hasta la fase de publicación del repositorio.
-- [x] Changesets configurado.
+- [x] Protección de `main` en GitHub — PR obligatorio, CI `ci` en verde, conversaciones resueltas, historial lineal y sin force pushes.
+- [x] Repositorio público con secret scanning, push protection, Dependabot, CodeQL y reporte privado de vulnerabilidades.
+- [x] Changesets configurado; sin changesets generados hasta `1.0.0`.
 - [x] `bun publish --recursive --dry-run` validado con el token de `/tools`.
+- [x] Publicación de `0.1.0` en lockstep y tag `v0.1.0`.
 
 **0.3 Tokens y base visual**
 
@@ -762,3 +764,6 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-09 | `lm-list-item` fusionado en `lm-option`                    | Select y list comparten fila, estados y estilos                                                |
 | 2026-12-09 | `lm-accordion-item` sustituido por `lm-details`            | `<details>/<summary>` cubre el disclosure; el acordeón conserva single y teclado               |
 | 2026-12-09 | Breadcrumb automatizado por el padre                       | El padre aplica separador, primer item y `auto-current`; el item sigue siendo el hijo          |
+| 2026-12-09 | `0.1.0` publicado para los cinco paquetes                  | Primer release usable; versionado lockstep y tag `v0.1.0`                                      |
+| 2026-12-09 | Repositorio público y `main` protegida                     | PR, CI obligatoria, historial lineal, Dependabot, CodeQL y secret scanning                     |
+| 2026-12-09 | Changesets antiguos eliminados antes de `1.0.0`            | Evitan bumps accidentales; la versión se gestiona manualmente hasta congelar la API            |

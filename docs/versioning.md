@@ -28,7 +28,7 @@ Changes to these surfaces follow SemVer. Internal DOM, classes, controllers and 
 
 ## 4. Changesets
 
-Current policy: **changesets and release history are deferred until the first complete release (`1.0.0`)**. Before that, PRs do not add `.changeset` entries and no `CHANGELOG` is generated. The version stays at `0.0.0` and the API may change without a migration note.
+Current policy: **changesets and generated changelogs are deferred until `1.0.0`**. Before that, PRs do not add `.changeset` entries; the version is bumped manually in lockstep for each published `0.x` release and the API may change without a migration note. `.changeset` keeps only its configuration until `1.0.0`.
 
 From `1.0.0` onward:
 
@@ -43,14 +43,18 @@ bunx changeset
 
 ## 5. Release flow
 
-1. Merge the PR into `main`.
-2. Changesets opens or updates the release PR.
-3. CI runs lint, typecheck, test, build and `bun pm pack`.
-4. Merge the release PR.
-5. Version with `changeset version && bun update`, then build.
-6. Pack each workspace with `bun pm pack`, which resolves `workspace:*`.
-7. Publish the tarballs with npm CLI 11.5.1+ under GitHub Actions: OIDC authentication, and provenance when the repository is public.
-8. `changeset tag` creates the `vX.Y.Z` tag and docs are deployed from it.
+The current `0.x` flow is documented in [release.md](./release.md):
+
+1. Merge the PR into `main` and wait for green CI.
+2. Bump every workspace in lockstep and align the React peer dependency.
+3. Build and verify with `bun publish --recursive --dry-run`.
+4. Publish with `bun publish --recursive --access public`.
+5. Poll the registry until every version is live and install them in a clean
+   directory.
+6. Create and push the `vX.Y.Z` tag.
+
+From `1.0.0` onward the flow uses Changesets plus GitHub Actions with npm OIDC
+and provenance:
 
 Example scripts:
 

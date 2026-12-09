@@ -1,8 +1,12 @@
 # Lumbre UI
 
+[![CI](https://github.com/janitochvvll2311/lumbre-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/janitochvvll2311/lumbre-ui/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@lumbre-ui/components?label=npm)](https://www.npmjs.com/package/@lumbre-ui/components)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+
 Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 
-**Estado:** Fases 1–3.5 completadas; Fase 4 en curso y Fase 5 parcialmente iniciada. Router con SSR y rutas anidadas, wrappers React, sticky points y snapping reutilizable en core. Pendientes de Fase 4: `lm-date-picker` y la validación con apps piloto. `lm-combobox` se descartó a favor de `lm-select` o de la composición `lm-input` + `lm-popover` + `lm-list`. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta la fase de publicación del repositorio.
+**Estado:** `0.1.0` publicado en npm y repositorio público. Fases 1–3.5 completadas; Fase 4 en curso y Fase 5 parcialmente iniciada. Router con SSR y rutas anidadas, wrappers React, sticky points y snapping reutilizable en core. Pendientes de Fase 4: `lm-date-picker` y la validación con apps piloto. `lm-combobox` se descartó a favor de `lm-select` o de la composición `lm-input` + `lm-popover` + `lm-list`. `main` está protegida y CI, Dependabot, secret scanning y CodeQL están activos.
 
 - Paquetes previstos: `@lumbre-ui/*`
 - Etiquetas: `<lm-*>`
@@ -14,6 +18,21 @@ Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 - Contribución: [CONTRIBUTING.md](./CONTRIBUTING.md)
 - Seguridad: [SECURITY.md](./SECURITY.md)
 
+## Instalación
+
+```bash
+bun add @lumbre-ui/components @lumbre-ui/tokens
+```
+
+```ts
+import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/components/button';
+```
+
+Cada componente tiene su propio entry point (`@lumbre-ui/components/button`,
+`@lumbre-ui/components/dialog`, …) para mantener el bundle pequeño. Los
+paquetes se publican en lockstep bajo `@lumbre-ui/*`.
+
 ## Desarrollo
 
 ```bash
@@ -24,6 +43,8 @@ bun run test         # unit tests
 bun run test:browser # Chromium + Firefox + WebKit + axe
 bun run build
 ```
+
+El proceso de release está en [docs/release.md](./docs/release.md).
 
 The playground is served at `http://0.0.0.0:5179` and through the HTTPS proxy at `https://lumbre.kolibsoftware.com/` (VPN only). The documentation site is served at `http://0.0.0.0:5180`; its API tables are generated from the Custom Elements Manifest.
 
