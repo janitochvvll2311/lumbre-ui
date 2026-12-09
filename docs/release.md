@@ -92,8 +92,12 @@ git tag -a vX.Y.Z -m "Lumbre UI X.Y.Z"
 git push origin vX.Y.Z
 ```
 
-## Legacy manual flow
+## Release history
 
 `0.1.0` was published manually with the scoped npm token while the repository
-was private. That path is retired: do not add the token to CI, and do not use it
-for new releases once trusted publishing is validated.
+was private. `0.1.1` was the first release from the OIDC workflow: all five
+packages were published with provenance and the SLSA attestations were verified
+in the registry.
+
+The manual token path is retired. Do not add the token to CI and do not use it
+for new releases.

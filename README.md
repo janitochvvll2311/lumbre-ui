@@ -6,7 +6,7 @@
 
 Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 
-**Estado:** `0.1.0` publicado en npm y repositorio público. Fases 1–3.5 completadas; Fase 4 en curso y Fase 5 parcialmente iniciada. Router con SSR y rutas anidadas, wrappers React, sticky points y snapping reutilizable en core. Pendientes de Fase 4: `lm-date-picker` y la validación con apps piloto. `lm-combobox` se descartó a favor de `lm-select` o de la composición `lm-input` + `lm-popover` + `lm-list`. `main` está protegida y CI, Dependabot, secret scanning y CodeQL están activos.
+**Estado:** `0.1.1` publicado en npm con OIDC y provenance, y repositorio público. Fases 1–3.5 completadas; Fase 4 en curso y Fase 5 parcialmente iniciada. Router con SSR y rutas anidadas, wrappers React, sticky points y snapping reutilizable en core. Pendientes de Fase 4: `lm-date-picker` y la validación con apps piloto. `lm-combobox` se descartó a favor de `lm-select` o de la composición `lm-input` + `lm-popover` + `lm-list`. `main` está protegida y CI, Dependabot, secret scanning y CodeQL están activos.
 
 - Paquetes previstos: `@lumbre-ui/*`
 - Etiquetas: `<lm-*>`
