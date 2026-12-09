@@ -43,20 +43,18 @@ bunx changeset
 
 ## 5. Release flow
 
-The current `0.x` flow is documented in [release.md](./release.md):
+The flow is documented in [release.md](./release.md):
 
 1. Merge the PR into `main` and wait for green CI.
 2. Bump every workspace in lockstep and align the React peer dependency.
-3. Build and verify with `bun publish --recursive --dry-run`.
-4. Publish with `bun publish --recursive --access public`.
-5. Poll the registry until every version is live and install them in a clean
-   directory.
+3. Run the **Release** workflow from `main`, optionally with `dry_run`.
+4. The workflow builds, tests, packs and publishes with npm OIDC and
+   provenance, then verifies the registry.
+5. Install the published packages in a clean directory.
 6. Create and push the `vX.Y.Z` tag.
 
-From `1.0.0` onward the flow uses Changesets plus GitHub Actions with npm OIDC
-and provenance:
-
-Example scripts:
+From `1.0.0` onward Changesets will also generate the version bump and changelog.
+The equivalent local scripts are:
 
 ```json
 {

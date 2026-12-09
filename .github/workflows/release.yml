@@ -1,0 +1,125 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to publish; must match every package.json
+        required: true
+        type: string
+      tag:
+        description: npm dist-tag
+        required: false
+        default: latest
+        type: string
+      dry_run:
+        description: Build and validate without publishing
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: release-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - name: Use npm with trusted publishing support
+        run: npm install --global npm@^11.15.0
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Verify release version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "Releases must run from main."
+            exit 1
+          fi
+
+          for pkg in tokens core router components react; do
+            actual=$(node -p "require('./packages/$pkg/package.json').version")
+            if [ "$actual" != "$VERSION" ]; then
+              echo "packages/$pkg is $actual, expected $VERSION."
+              exit 1
+            fi
+          done
+
+          peer=$(node -p "require('./packages/react/package.json').peerDependencies['@lumbre-ui/components']")
+          if [ "$peer" != "$VERSION" ]; then
+            echo "React peer dependency is $peer, expected $VERSION."
+            exit 1
+          fi
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Test
+        run: bun run test
+
+      - name: Build
+        run: bun run build
+
+      - name: Check size budget
+        run: bun x size-limit
+
+      - name: Pack
+        run: |
+          rm -rf .pack
+          for pkg in tokens core router components react; do
+            (cd "packages/$pkg" && bun pm pack --destination ../../.pack)
+          done
+
+      - name: Publish with provenance
+        env:
+          VERSION: ${{ inputs.version }}
+          TAG: ${{ inputs.tag }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(--access public --tag "$TAG")
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          else
+            args+=(--provenance)
+          fi
+
+          for pkg in tokens core router components react; do
+            tgz=$(ls .pack/lumbre-ui-"$pkg"-"$VERSION".tgz)
+            npm publish "$tgz" "${args[@]}"
+          done
+
+      - name: Verify published versions
+        if: ${{ !inputs.dry_run }}
+        env:
+          VERSION: ${{ inputs.version }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          for pkg in tokens core router components react; do
+            published=$(npm view "@lumbre-ui/$pkg@$TAG" version)
+            if [ "$published" != "$VERSION" ]; then
+              echo "@lumbre-ui/$pkg@$TAG is $published, expected $VERSION."
+              exit 1
+            fi
+          done

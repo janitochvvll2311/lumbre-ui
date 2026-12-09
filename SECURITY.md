@@ -60,7 +60,7 @@ Consumers are responsible for their own CSP. If SSR requires nonces for styles, 
 - `bun audit` runs in CI on every push and pull request.
 - Dependabot keeps Bun workspaces and GitHub Actions up to date.
 - GitHub Actions are pinned by SHA.
-- Packaging uses `bun pm pack`; publishing uses npm CLI 11.5.1+ with OIDC and provenance when the repository is public. While private, a scoped token is used.
+- Packaging uses `bun pm pack`; publishing uses npm CLI with GitHub Actions OIDC, trusted publishing and provenance. No long-lived npm token is stored in the repository.
 - The npm registry organization requires 2FA.
 
 ## Safe harbor
