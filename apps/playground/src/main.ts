@@ -61,6 +61,8 @@ import '@lumbre-ui/components/tabs';
 import '@lumbre-ui/components/textarea';
 import '@lumbre-ui/components/time-list';
 import '@lumbre-ui/components/time-picker';
+import '@lumbre-ui/components/timezone-list';
+import '@lumbre-ui/components/timezone-picker';
 import '@lumbre-ui/components/toast';
 import '@lumbre-ui/components/tooltip';
 import '@lumbre-ui/components/tree';
@@ -439,6 +441,20 @@ app.innerHTML = `
           max="17:30"
           value="09:30:00"
         ></lm-time-picker>
+        <lm-timezone-picker
+          label="Time zone"
+          name="time-zone"
+          value="Europe/Madrid"
+          offset-at="2026-07-15T12:00:00Z"
+          help-text="Used to schedule meetings across teams."
+        ></lm-timezone-picker>
+        <lm-timezone-picker
+          label="Team zone"
+          name="team-zone"
+          label-format="city"
+          show-offset="false"
+          value="America/New_York"
+        ></lm-timezone-picker>
         <lm-color-picker
           label="Brand color"
           name="brand-color"
@@ -457,6 +473,7 @@ app.innerHTML = `
       <lm-color-swatch color="#4666e0" label="Accent"></lm-color-swatch>
       <lm-calendar label="Availability" value="2026-12-09"></lm-calendar>
       <lm-time-list label="Quiet hours" value="22:00" step="30"></lm-time-list>
+      <lm-timezone-list label="World clocks" value="Europe/Madrid"></lm-timezone-list>
     </section>
 
     <section class="section">

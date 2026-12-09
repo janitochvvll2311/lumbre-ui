@@ -326,6 +326,30 @@
   <source>Done</source>
   <target state="translated">Hecho</target>
 </trans-unit>
+<trans-unit id="timezoneList.label">
+  <source>Time zone</source>
+  <target state="translated">Zona horaria</target>
+</trans-unit>
+<trans-unit id="timezoneList.empty">
+  <source>No time zones</source>
+  <target state="translated">Sin zonas horarias</target>
+</trans-unit>
+<trans-unit id="timezonePicker.dialogLabel">
+  <source>Choose time zone</source>
+  <target state="translated">Elegir zona horaria</target>
+</trans-unit>
+<trans-unit id="timezonePicker.valueMissing">
+  <source>Please choose a time zone.</source>
+  <target state="translated">Elige una zona horaria.</target>
+</trans-unit>
+<trans-unit id="timezonePicker.invalid">
+  <source>Invalid time zone</source>
+  <target state="translated">Zona horaria no válida</target>
+</trans-unit>
+<trans-unit id="timezonePicker.placeholder">
+  <source>Choose a time zone</source>
+  <target state="translated">Elige una zona horaria</target>
+</trans-unit>
 </body>
 </file>
 </xliff>
