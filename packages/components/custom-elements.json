@@ -388,6 +388,22 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/time-list/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/time-picker/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/toast/index.js"
           }
         },
@@ -21382,6 +21398,2125 @@
           "declaration": {
             "name": "LmTextarea",
             "module": "packages/components/src/textarea/textarea.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/time-list/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTimeList",
+          "declaration": {
+            "name": "LmTimeList",
+            "module": "./time-list.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatHourLabel",
+          "declaration": {
+            "name": "formatHourLabel",
+            "module": "./time-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatTime",
+          "declaration": {
+            "name": "formatTime",
+            "module": "./time-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeTime",
+          "declaration": {
+            "name": "normalizeTime",
+            "module": "./time-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "parseTime",
+          "declaration": {
+            "name": "parseTime",
+            "module": "./time-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveHourFormat",
+          "declaration": {
+            "name": "resolveHourFormat",
+            "module": "./time-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HourFormat",
+          "declaration": {
+            "name": "HourFormat",
+            "module": "./time-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TimeParts",
+          "declaration": {
+            "name": "TimeParts",
+            "module": "./time-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TimePrecision",
+          "declaration": {
+            "name": "TimePrecision",
+            "module": "./time-utils.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/time-list/time-list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A presentational time selector built from hour, minute and second columns.\n\nThe list owns the time grid, step filtering, min/max bounds and keyboard\nnavigation. It emits the chosen local time in `HH:mm` or `HH:mm:ss` format but\ndoes not render an input, popover or form state; pair it with\n`lm-time-picker` for that.",
+          "name": "LmTimeList",
+          "cssProperties": [
+            {
+              "description": "Minimum option height.",
+              "name": "--lm-time-list-option-size"
+            },
+            {
+              "description": "Column width.",
+              "name": "--lm-time-list-column-size"
+            },
+            {
+              "description": "Maximum column height before scrolling.",
+              "name": "--lm-time-list-max-block"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The list wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The column container.",
+              "name": "columns"
+            },
+            {
+              "description": "A time column.",
+              "name": "column"
+            },
+            {
+              "description": "A time option.",
+              "name": "option"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected local time (`HH:mm` or `HH:mm:ss`).",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum selectable local time.",
+              "default": "''",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum selectable local time.",
+              "default": "''",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minute increment used to build the minute column.",
+              "default": "15",
+              "attribute": "step"
+            },
+            {
+              "kind": "field",
+              "name": "precision",
+              "privacy": "public",
+              "type": {
+                "text": "TimePrecision"
+              },
+              "description": "Visible columns.",
+              "default": "'minute'",
+              "attribute": "precision",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hourFormat",
+              "privacy": "public",
+              "type": {
+                "text": "HourFormat"
+              },
+              "description": "Preferred hour format. `auto` follows the locale.",
+              "default": "'auto'",
+              "attribute": "hour-format"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the time columns.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "listId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "activeColumn",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLocale",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "resolvedHourFormat",
+              "type": {
+                "text": "'12' | '24'"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "baseParts",
+              "type": {
+                "text": "TimeParts"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "normalizedValue",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "visibleKinds",
+              "type": {
+                "text": "Array<TimeColumn['kind']>"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "minValue",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "maxValue",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "optionId",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "kind",
+                  "type": {
+                    "text": "TimeColumn['kind']"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "columnId",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "candidate",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "kind",
+                  "type": {
+                    "text": "TimeColumn['kind']"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "isDisabled",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "kind",
+                  "type": {
+                    "text": "TimeColumn['kind']"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "buildColumns",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TimeColumn[]"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resolvedValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "The canonical value for the current precision and step.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusColumn",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "scrollActiveIntoView",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "kind",
+                  "type": {
+                    "text": "TimeColumn['kind']"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "columnIndexForKind",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "kind",
+                  "type": {
+                    "text": "TimeColumn['kind']"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "columnElements",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleColumnClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleOptionMouseDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleOptionClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the user chooses a time. `detail.value` is `HH:mm` or `HH:mm:ss`.",
+              "name": "lm-change"
+            },
+            {
+              "description": "Emitted when the user presses Enter on a column.",
+              "name": "lm-confirm"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected local time (`HH:mm` or `HH:mm:ss`).",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum selectable local time.",
+              "default": "''",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum selectable local time.",
+              "default": "''",
+              "fieldName": "max"
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minute increment used to build the minute column.",
+              "default": "15",
+              "fieldName": "step"
+            },
+            {
+              "name": "precision",
+              "type": {
+                "text": "TimePrecision"
+              },
+              "description": "Visible columns.",
+              "default": "'minute'",
+              "fieldName": "precision"
+            },
+            {
+              "name": "hour-format",
+              "type": {
+                "text": "HourFormat"
+              },
+              "description": "Preferred hour format. `auto` follows the locale.",
+              "default": "'auto'",
+              "fieldName": "hourFormat"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "fieldName": "locale"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the time columns.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-time-list",
+          "customElement": true,
+          "summary": "Accessible time columns with localized labels."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTimeList",
+          "declaration": {
+            "name": "LmTimeList",
+            "module": "packages/components/src/time-list/time-list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/time-list/time-utils.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "parseTime",
+          "return": {
+            "type": {
+              "text": "TimeParts | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Parses a strict local time (`HH:mm` or `HH:mm:ss`) into parts, or returns `null`."
+        },
+        {
+          "kind": "function",
+          "name": "formatTime",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "parts",
+              "type": {
+                "text": "TimeParts"
+              }
+            },
+            {
+              "name": "precision",
+              "default": "'minute'",
+              "type": {
+                "text": "TimePrecision"
+              }
+            }
+          ],
+          "description": "Formats time parts using the canonical precision."
+        },
+        {
+          "kind": "function",
+          "name": "timeToSeconds",
+          "return": {
+            "type": {
+              "text": "number | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Total seconds since midnight, used for range comparisons."
+        },
+        {
+          "kind": "function",
+          "name": "compareTime",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "a",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns `-1`, `0` or `1` comparing two local times."
+        },
+        {
+          "kind": "function",
+          "name": "isTimeWithinBounds",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns whether a time is inside inclusive bounds."
+        },
+        {
+          "kind": "function",
+          "name": "normalizeTime",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "precision",
+              "default": "'minute'",
+              "type": {
+                "text": "TimePrecision"
+              }
+            },
+            {
+              "name": "step",
+              "default": "15"
+            }
+          ],
+          "description": "Normalizes an input time to the canonical precision and step grid.\n\nMinutes snap down to the nearest `step`; seconds are preserved only for the\n`second` precision. Invalid values return an empty string."
+        },
+        {
+          "kind": "function",
+          "name": "localeUses12Hours",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Resolves whether a locale displays a 12-hour clock."
+        },
+        {
+          "kind": "function",
+          "name": "resolveHourFormat",
+          "return": {
+            "type": {
+              "text": "'12' | '24'"
+            }
+          },
+          "parameters": [
+            {
+              "name": "format",
+              "type": {
+                "text": "HourFormat"
+              }
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Resolves `auto` to a concrete 12/24-hour format."
+        },
+        {
+          "kind": "function",
+          "name": "formatHourLabel",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "hours",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "'12' | '24'"
+              }
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Formats an hour option label, including the meridiem when using a 12-hour clock."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "parseTime",
+          "declaration": {
+            "name": "parseTime",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatTime",
+          "declaration": {
+            "name": "formatTime",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeToSeconds",
+          "declaration": {
+            "name": "timeToSeconds",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "compareTime",
+          "declaration": {
+            "name": "compareTime",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isTimeWithinBounds",
+          "declaration": {
+            "name": "isTimeWithinBounds",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeTime",
+          "declaration": {
+            "name": "normalizeTime",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "localeUses12Hours",
+          "declaration": {
+            "name": "localeUses12Hours",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveHourFormat",
+          "declaration": {
+            "name": "resolveHourFormat",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatHourLabel",
+          "declaration": {
+            "name": "formatHourLabel",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/time-picker/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTimePicker",
+          "declaration": {
+            "name": "LmTimePicker",
+            "module": "./time-picker.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TimePickerPresentation",
+          "declaration": {
+            "name": "TimePickerPresentation",
+            "module": "./time-picker.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TimePickerSize",
+          "declaration": {
+            "name": "TimePickerSize",
+            "module": "./time-picker.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/time-picker/time-picker.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A form-associated time picker with localized columns and adaptive overlay.\n\nThe trigger shows the selected time as text and opens an `lm-time-list` in an\nanchored popover or a bottom sheet. The submitted value is always a local time\n(`HH:mm` or `HH:mm:ss`); the visible text follows the active locale and hour\nformat.",
+          "name": "LmTimePicker",
+          "cssProperties": [
+            {
+              "description": "Trigger height.",
+              "name": "--lm-time-picker-height"
+            },
+            {
+              "description": "Trigger background.",
+              "name": "--lm-time-picker-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--lm-time-picker-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-time-picker-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The label, trigger and help wrapper.",
+              "name": "field"
+            },
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The required indicator.",
+              "name": "required"
+            },
+            {
+              "description": "The trigger button.",
+              "name": "trigger"
+            },
+            {
+              "description": "The clock icon.",
+              "name": "icon"
+            },
+            {
+              "description": "The selected time or placeholder.",
+              "name": "value"
+            },
+            {
+              "description": "The help or error message.",
+              "name": "help-text"
+            },
+            {
+              "description": "The floating surface.",
+              "name": "surface"
+            },
+            {
+              "description": "The anchored popover panel.",
+              "name": "popover"
+            },
+            {
+              "description": "The sheet backdrop.",
+              "name": "backdrop"
+            },
+            {
+              "description": "The sheet panel.",
+              "name": "sheet"
+            },
+            {
+              "description": "The sheet title and close button row.",
+              "name": "sheet-header"
+            },
+            {
+              "description": "The sheet title.",
+              "name": "sheet-title"
+            },
+            {
+              "description": "The sheet close button.",
+              "name": "close"
+            },
+            {
+              "description": "The nested time list element.",
+              "name": "list"
+            },
+            {
+              "description": "The confirmation row.",
+              "name": "footer"
+            },
+            {
+              "description": "The confirmation button.",
+              "name": "done"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Label content. Takes precedence over the `label` property.",
+              "name": "label"
+            },
+            {
+              "description": "Help content. Takes precedence over the `help-text` property.",
+              "name": "help-text"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "TimePickerSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "presentation",
+              "privacy": "public",
+              "type": {
+                "text": "TimePickerPresentation"
+              },
+              "description": "Presentation request: auto, popover or sheet.",
+              "default": "'auto'",
+              "attribute": "presentation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown when no time is selected.",
+              "default": "''",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the picker is open.",
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum selectable local time.",
+              "default": "''",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum selectable local time.",
+              "default": "''",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minute increment used to build the minute column.",
+              "default": "15",
+              "attribute": "step"
+            },
+            {
+              "kind": "field",
+              "name": "precision",
+              "privacy": "public",
+              "type": {
+                "text": "TimePrecision"
+              },
+              "description": "Visible columns.",
+              "default": "'minute'",
+              "attribute": "precision",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hourFormat",
+              "privacy": "public",
+              "type": {
+                "text": "HourFormat"
+              },
+              "description": "Preferred hour format. `auto` follows the locale.",
+              "default": "'auto'",
+              "attribute": "hour-format"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override for the displayed time and columns.",
+              "default": "''",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "dialogId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "formControlOptions",
+              "type": {
+                "text": "FormControlControllerOptions"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "valueInitialised",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "lastValidationMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "floating",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new FloatingController(this, { presentation: 'auto', placement: 'bottom-start', offset: 6, focusOnOpen: false, restoreFocus: true, onOpen: () => { if (!this.open) this.open = true; this.emit('lm-open', { presentation: this.resolvedPresentation }); void this.updateComplete.then(() => this.timeList?.focus()); }, onClose: () => { if (this.open) this.open = false; this.emit('lm-close', { presentation: this.resolvedPresentation }); }, onPresentationChange: () => { if (this.open) void this.updateComplete.then(() => this.timeList?.focus()); }, })"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated form, when available.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current validity message.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "resolvedPresentation",
+              "type": {
+                "text": "'popover' | 'sheet'"
+              },
+              "description": "Effective presentation for the current viewport.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "resolvedHourFormat",
+              "type": {
+                "text": "'12' | '24'"
+              },
+              "description": "Effective 12 or 24-hour display format.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "triggerId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "timeList",
+              "type": {
+                "text": "LmTimeList | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "dialogLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLocale",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "displayValue",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "minTime",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "maxTime",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "initializeValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "triggerElement",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleTriggerClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleTriggerKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleListChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleListConfirm",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleDone",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleSheetClose",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusOut",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openPicker",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "focusTrigger",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Pushes the current value into the form.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Applies the form validity rules. Override for custom validity mapping.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderList",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderFooter",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderSurfaceContent",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "Subclasses render their native control here.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "''",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "helpText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "attribute": "help-text",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "attribute": "error-message",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "invalid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "attribute": "invalid",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formControl",
+              "type": {
+                "text": "FormControlController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormControlController(this, options)",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "field",
+              "type": {
+                "text": "FormFieldController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "suppressInvalidEvent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Effective disabled state, including a disabled fieldset/form.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isFieldInvalid",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Control-specific invalid state, combined with `invalid` and `touched`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inlineLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Renders the label beside the control instead of above it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markTouched",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Marks the field as touched so validation errors become visible.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selected time changes. `detail.value` is a local time.",
+              "name": "lm-change"
+            },
+            {
+              "description": "Emitted when the picker opens. `detail.presentation` is effective.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Emitted when the picker closes. `detail.presentation` is effective.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "TimePickerSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "presentation",
+              "type": {
+                "text": "TimePickerPresentation"
+              },
+              "description": "Presentation request: auto, popover or sheet.",
+              "default": "'auto'",
+              "fieldName": "presentation"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown when no time is selected.",
+              "default": "''",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the picker is open.",
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum selectable local time.",
+              "default": "''",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum selectable local time.",
+              "default": "''",
+              "fieldName": "max"
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minute increment used to build the minute column.",
+              "default": "15",
+              "fieldName": "step"
+            },
+            {
+              "name": "precision",
+              "type": {
+                "text": "TimePrecision"
+              },
+              "description": "Visible columns.",
+              "default": "'minute'",
+              "fieldName": "precision"
+            },
+            {
+              "name": "hour-format",
+              "type": {
+                "text": "HourFormat"
+              },
+              "description": "Preferred hour format. `auto` follows the locale.",
+              "default": "'auto'",
+              "fieldName": "hourFormat"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override for the displayed time and columns.",
+              "default": "''",
+              "fieldName": "locale"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "fieldName": "ariaLabel"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "''",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "help-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "fieldName": "helpText",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "error-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "fieldName": "errorMessage",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "fieldName": "invalid",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "LumbreFormControl",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-time-picker",
+          "customElement": true,
+          "summary": "Form-associated time picker with popover or sheet columns."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTimePicker",
+          "declaration": {
+            "name": "LmTimePicker",
+            "module": "packages/components/src/time-picker/time-picker.ts"
           }
         }
       ]

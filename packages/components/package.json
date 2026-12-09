@@ -58,6 +58,8 @@
     "./dist/table/index.js",
     "./dist/tabs/index.js",
     "./dist/textarea/index.js",
+    "./dist/time-list/index.js",
+    "./dist/time-picker/index.js",
     "./dist/toast/index.js",
     "./dist/tooltip/index.js",
     "./dist/tree/index.js",
@@ -256,6 +258,14 @@
     "./textarea": {
       "types": "./dist/textarea/index.d.ts",
       "import": "./dist/textarea/index.js"
+    },
+    "./time-list": {
+      "types": "./dist/time-list/index.d.ts",
+      "import": "./dist/time-list/index.js"
+    },
+    "./time-picker": {
+      "types": "./dist/time-picker/index.d.ts",
+      "import": "./dist/time-picker/index.js"
     },
     "./toast": {
       "types": "./dist/toast/index.d.ts",

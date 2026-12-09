@@ -55,6 +55,8 @@ import './panel-group/panel-group.js';
 import './popover/popover.js';
 import './progress/progress.js';
 import './textarea/textarea.js';
+import './time-list/time-list.js';
+import './time-picker/time-picker.js';
 import './toast/toast.js';
 import './tooltip/tooltip.js';
 import './tree/tree.js';
@@ -198,6 +200,11 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
     >`,
   ],
   ['lm-textarea', html`<lm-textarea label="Note" name="note"></lm-textarea>`],
+  ['lm-time-list', html`<lm-time-list value="09:30" locale="en-US"></lm-time-list>`],
+  [
+    'lm-time-picker',
+    html`<lm-time-picker label="Start time" name="start" value="09:30"></lm-time-picker>`,
+  ],
   ['lm-toast', html`<lm-toast label="Notifications"></lm-toast>`],
   ['lm-tooltip', html`<lm-tooltip content="Helpful text"><button>Trigger</button></lm-tooltip>`],
   [
@@ -253,6 +260,24 @@ describe('SSR smoke test', () => {
     expect(output).toContain('aria-expanded="false"');
     expect(output).toContain('2026');
     expect(output).not.toContain('role="grid"');
+  });
+
+  it('renders the time trigger and keeps the columns client-only', () => {
+    const output = collectResultSync(
+      render(
+        html`<lm-time-picker
+          label="Start time"
+          name="start"
+          value="09:30"
+          locale="en-US"
+        ></lm-time-picker>`,
+      ),
+    );
+
+    expect(output).toContain('aria-haspopup="dialog"');
+    expect(output).toContain('aria-expanded="false"');
+    expect(output).toContain('9:30');
+    expect(output).not.toContain('role="listbox"');
   });
 
   it('does not touch browser globals while rendering', () => {

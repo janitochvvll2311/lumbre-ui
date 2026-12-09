@@ -51,6 +51,8 @@ Decision values:
 | `lm-calendar`          | Standalone localized month grid with keyboard support  | Date picker, custom pickers | Keep (experimental) |
 | `lm-date-picker`       | Form-associated date control with popover/sheet        | Calendar, form, popover     | Keep (experimental) |
 | `lm-date-range-picker` | Form-associated period picker with two-click range     | Calendar, form, popover     | Keep (experimental) |
+| `lm-time-list`         | Presentational hour, minute and second columns         | Time picker, schedulers     | Keep (experimental) |
+| `lm-time-picker`       | Form-associated time control with popover/sheet        | Time list, form, popover    | Keep (experimental) |
 | `lm-option`            | Rich option item                                       | Select, menu                | Keep                |
 
 `lm-combobox` was dropped. For short lists use `lm-select`; for inline search
