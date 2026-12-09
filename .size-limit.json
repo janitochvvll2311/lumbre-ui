@@ -72,8 +72,8 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
-    "name": "lm-cluster",
-    "path": "packages/components/dist/cluster/index.js",
+    "name": "lm-row",
+    "path": "packages/components/dist/row/index.js",
     "limit": "1 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
@@ -234,8 +234,8 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
-    "name": "lm-stack",
-    "path": "packages/components/dist/stack/index.js",
+    "name": "lm-column",
+    "path": "packages/components/dist/column/index.js",
     "limit": "950 B",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },

@@ -4,7 +4,7 @@ Status: **beta**.
 
 `<lm-page-grid>` lays out a page in **12 columns on desktop, 8 on tablet and 4 on mobile**. It reads the inherited viewport mode from `data-viewport`, so a panel or iframe pinned to mobile behaves like mobile even on a wide screen.
 
-It is a page-level primitive. Components keep using `lm-stack`, `lm-cluster`, `lm-grid` and container queries for their internal layout.
+It is a page-level primitive. Components keep using `lm-column`, `lm-row`, `lm-grid` and container queries for their internal layout.
 
 ## Installation
 
@@ -123,7 +123,7 @@ Do not use `@media` for internal page layout. The mode is inherited from `data-v
 
 ## Related
 
-- [Stack](./stack.md)
-- [Cluster](./cluster.md)
+- [Column](./column.md)
+- [Row](./row.md)
 - [Grid](./grid.md)
 - [Responsive](../responsive.md)

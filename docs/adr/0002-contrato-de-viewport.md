@@ -15,8 +15,7 @@ Por eso `@media` y `window.innerWidth` no sirven para el layout de las apps embe
 Lumbre adopta el contrato de Anthracite Panel:
 
 ```html
-<html data-viewport="desktop|tablet|mobile"
-      data-viewport-mode="auto|desktop|tablet|mobile">
+<html data-viewport="desktop|tablet|mobile" data-viewport-mode="auto|desktop|tablet|mobile"></html>
 ```
 
 - El atributo vale en `<html>` o en cualquier ancestro; el más cercano gana.
@@ -40,4 +39,4 @@ Lumbre adopta el contrato de Anthracite Panel:
 - Los componentes deben probarse en los tres modos y con contenedores estrechos.
 - El frame de la app necesita `container-type: inline-size`.
 - En SSR, `data-viewport` va en el HTML inicial; para `auto`, un script inline en `<head>` evita el salto de layout.
-- `lm-stack`, `lm-cluster` y `lm-grid` son las primitivas de layout del MVP; `lm-sidebar` llega después.
+- `lm-column`, `lm-row` y `lm-grid` son las primitivas de layout del MVP; `lm-sidebar` llega después.

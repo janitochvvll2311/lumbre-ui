@@ -7,8 +7,7 @@ Status: **normative**. The viewport mode is an inherited context, not `window.in
 The host publishes the mode on `<html>` or on any ancestor:
 
 ```html
-<html data-viewport="desktop|tablet|mobile"
-      data-viewport-mode="auto|desktop|tablet|mobile">
+<html data-viewport="desktop|tablet|mobile" data-viewport-mode="auto|desktop|tablet|mobile"></html>
 ```
 
 - `data-viewport-mode` is the requested mode (`auto` follows the width).
@@ -18,9 +17,9 @@ The host publishes the mode on `<html>` or on any ancestor:
 
 Default breakpoints:
 
-| Constant | Value |
-|---|---|
-| `TABLET_MIN` | 700 px |
+| Constant      | Value   |
+| ------------- | ------- |
+| `TABLET_MIN`  | 700 px  |
 | `DESKTOP_MIN` | 1100 px |
 
 They are exported from `@lumbre-ui/core` and can be overridden by the host.
@@ -31,8 +30,8 @@ They are exported from `@lumbre-ui/core` and can be overridden by the host.
 export const TABLET_MIN = 700;
 export const DESKTOP_MIN = 1100;
 
-export type Viewport = "desktop" | "tablet" | "mobile";
-export type ViewportMode = "auto" | Viewport;
+export type Viewport = 'desktop' | 'tablet' | 'mobile';
+export type ViewportMode = 'auto' | Viewport;
 
 export function resolveViewport(
   mode: ViewportMode,
@@ -57,12 +56,12 @@ export class ViewportController implements ReactiveController {
 Mode tokens change density and measurements only:
 
 ```css
-[data-viewport="tablet"] {
+[data-viewport='tablet'] {
   --lm-page-gutter: 1.25rem;
   --lm-sidebar-width: 15rem;
 }
 
-[data-viewport="mobile"] {
+[data-viewport='mobile'] {
   --lm-control-height-md: 2.75rem;
   --lm-page-gutter: 1rem;
   --lm-content-max: 100%;
@@ -78,10 +77,14 @@ Do not scale typography by viewport. It harms legibility and zoom behavior.
 - Prefer named containers when a component can be nested:
 
 ```css
-lm-card { container: card / inline-size; }
+lm-card {
+  container: card / inline-size;
+}
 
 @container card (min-width: 28rem) {
-  .body { grid-template-columns: 1fr 1fr; }
+  .body {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 ```
 
@@ -105,12 +108,12 @@ If mode and container disagree, mode wins for structure and the container still 
 ## 7. Layout primitives
 
 - `lm-page-grid`: page-level 12/8/4 column grid. Uses the inherited mode, not container queries.
-- `lm-stack`: vertical flow with a gap.
-- `lm-cluster`: wrapping row.
+- `lm-column`: vertical flow with a gap.
+- `lm-row`: wrapping row.
 - `lm-grid`: automatic columns based on container width.
 - `lm-sidebar`: sidebar plus content, collapses to one column. Post-MVP.
 
-`lm-stack`, `lm-cluster` and `lm-grid` do not know about viewport modes; they use container queries. `lm-page-grid` is the exception because page structure is a mode decision.
+`lm-column`, `lm-row` and `lm-grid` do not know about viewport modes; they use container queries. `lm-page-grid` is the exception because page structure is a mode decision.
 
 ## 8. Adaptive presentations
 

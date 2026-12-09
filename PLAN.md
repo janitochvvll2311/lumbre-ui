@@ -251,7 +251,7 @@ packages/components/src/button/
 
 **Prohibido:** `window.innerWidth` y `@media` para layout interno de componentes. El frame de la app también es un contenedor, así que un panel mobile dentro de un navegador ancho se comporta como mobile.
 
-**Primitivas de layout:** `lm-stack`, `lm-cluster` y `lm-grid` en Fase 1; `lm-sidebar` después. No conocen modos: usan container queries.
+**Primitivas de layout:** `lm-column`, `lm-row` y `lm-grid` en Fase 1; `lm-sidebar` después. No conocen modos: usan container queries.
 
 **SSR:** `data-viewport` va en el HTML inicial. Si se usa `auto`, un script inline en `<head>` evita el salto de layout; el controller recalcula después de conectar sin cambiar el markup.
 
@@ -565,7 +565,7 @@ Estado: **completada**.
 - [x] `lm-input`, `lm-textarea`, `lm-checkbox`, `lm-switch`, `lm-radio` y `lm-radio-group`.
 - [x] `lm-select` con `presentation="auto"` (popover ↔ sheet), teclado y validación.
 - [x] `lm-slider` con pasos, rangos, RTL y form participation.
-- [x] Primitivas de apoyo: `lm-stack`, `lm-cluster` y `lm-grid` con container queries.
+- [x] Primitivas de apoyo: `lm-column`, `lm-row` y `lm-grid` con container queries.
 - [x] `lm-page-grid` 12/8/4 para estructura de página con `data-viewport`.
 - [x] `lm-option` con contenido rico y `LumbreItemElement`/`ItemCollectionController` para select y menús.
 - [x] `lm-field` y `lm-form` como composición de etiqueta, ayuda, error y coordinación de formularios nativos.
@@ -645,7 +645,7 @@ Estado: **en curso**.
 9. `lm-card` — hecho.
 10. `lm-toast` — hecho.
 
-`lm-icon`, `lm-spinner`, `lm-overlay-surface` y `lm-scrollbar` son primitivas de apoyo y no cuentan en el total. `lm-stack`, `lm-cluster`, `lm-grid`, `lm-page-grid`, `lm-option` y `lm-slider` también son primitivas de apoyo.
+`lm-icon`, `lm-spinner`, `lm-overlay-surface` y `lm-scrollbar` son primitivas de apoyo y no cuentan en el total. `lm-column`, `lm-row`, `lm-grid`, `lm-page-grid`, `lm-option` y `lm-slider` también son primitivas de apoyo.
 
 Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layout`; `lm-tabs` se adapta con scroll horizontal; `lm-tooltip` cambia el disparador en táctil.
 
@@ -736,23 +736,24 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 
 ## 16. Registro de decisiones
 
-| Fecha      | Decisión                                                   | Motivo                                                                                        |
-| ---------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| 2026-12-03 | Nombre Lumbre, paquetes `@lumbre-ui/*`, etiquetas `<lm-*>` | Disponibilidad en npm y coherencia de prefijo                                                 |
-| 2026-12-03 | Implementación propia con Shoelace como inspiración        | Se busca independencia total del código y del build archivado; se reutilizan ideas, no código |
-| 2026-12-03 | MVP de 10 componentes                                      | Entrega realista frente a la paridad completa                                                 |
-| 2026-12-03 | Repo privado con `main` como rama principal                | Trabajo previo a la publicación                                                               |
-| 2026-12-03 | Fundamentos antes de componentes                           | Evita que el primer componente fije contratos implícitos y difíciles de cambiar               |
-| 2026-12-03 | `lm-icon` y `lm-spinner` como primitivas de Fase 0         | El botón los necesita y marcan el patrón de componentes simples                               |
-| 2026-12-03 | Cierre de las 22 decisiones de diseño y proceso            | Se documentan en la sección 15 para que la Fase 0 no las improvise                            |
-| 2026-12-03 | Contrato de viewport `data-viewport` + container queries   | Un frame mobile se comporta como mobile aunque el navegador sea ancho                         |
-| 2026-12-03 | Overlays con `presentation` y diálogo con `layout`         | Contrato único, presentación adaptativa y sin ramificar la app por viewport                   |
-| 2026-12-03 | Contratos de Fase 0 redactados                             | Guían la implementación y evitan decisiones implícitas                                        |
-| 2026-12-03 | Bun como gestor de workspaces, scripts y tests             | Sustituye a pnpm; `bun.lock` y `bun pm pack` como flujo base                                  |
-| 2026-12-03 | npm CLI solo en el job de publicación                      | Bun aún no soporta OIDC/provenance; se usa npm 11.5.1+ para la cadena de suministro           |
-| 2026-12-03 | Dirección visual neutra técnica                            | System UI, radio 10, densidad 40 y acento frío; las marcas sobrescriben tokens                |
-| 2026-12-03 | Dry-run de publicación validado con token local            | El token anterior solo tenía acceso a `@anth-panel`                                           |
-| 2026-12-03 | Token npm de `@lumbre-ui` configurado                      | La cuenta es owner de `@lumbre-ui`; dry-run con `Access: public`                              |
-| 2026-12-03 | Publicados `@lumbre-ui/{tokens,core,components}@0.0.0`     | Reserva de nombres; `license: MIT` como supuesto de trabajo                                   |
-| 2026-12-03 | Licencia MIT confirmada                                    | Se añade `LICENSE` a la raíz y a cada paquete; DCO para contribuciones                        |
-| 2026-12-09 | `lm-combobox` descartado antes de `1.0`                    | Redundante con `lm-select`; la búsqueda inline se compone con input + popover + list          |
+| Fecha      | Decisión                                                   | Motivo                                                                                         |
+| ---------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Nombre Lumbre, paquetes `@lumbre-ui/*`, etiquetas `<lm-*>` | Disponibilidad en npm y coherencia de prefijo                                                  |
+| 2026-12-03 | Implementación propia con Shoelace como inspiración        | Se busca independencia total del código y del build archivado; se reutilizan ideas, no código  |
+| 2026-12-03 | MVP de 10 componentes                                      | Entrega realista frente a la paridad completa                                                  |
+| 2026-12-03 | Repo privado con `main` como rama principal                | Trabajo previo a la publicación                                                                |
+| 2026-12-03 | Fundamentos antes de componentes                           | Evita que el primer componente fije contratos implícitos y difíciles de cambiar                |
+| 2026-12-03 | `lm-icon` y `lm-spinner` como primitivas de Fase 0         | El botón los necesita y marcan el patrón de componentes simples                                |
+| 2026-12-03 | Cierre de las 22 decisiones de diseño y proceso            | Se documentan en la sección 15 para que la Fase 0 no las improvise                             |
+| 2026-12-03 | Contrato de viewport `data-viewport` + container queries   | Un frame mobile se comporta como mobile aunque el navegador sea ancho                          |
+| 2026-12-03 | Overlays con `presentation` y diálogo con `layout`         | Contrato único, presentación adaptativa y sin ramificar la app por viewport                    |
+| 2026-12-03 | Contratos de Fase 0 redactados                             | Guían la implementación y evitan decisiones implícitas                                         |
+| 2026-12-03 | Bun como gestor de workspaces, scripts y tests             | Sustituye a pnpm; `bun.lock` y `bun pm pack` como flujo base                                   |
+| 2026-12-03 | npm CLI solo en el job de publicación                      | Bun aún no soporta OIDC/provenance; se usa npm 11.5.1+ para la cadena de suministro            |
+| 2026-12-03 | Dirección visual neutra técnica                            | System UI, radio 10, densidad 40 y acento frío; las marcas sobrescriben tokens                 |
+| 2026-12-03 | Dry-run de publicación validado con token local            | El token anterior solo tenía acceso a `@anth-panel`                                            |
+| 2026-12-03 | Token npm de `@lumbre-ui` configurado                      | La cuenta es owner de `@lumbre-ui`; dry-run con `Access: public`                               |
+| 2026-12-03 | Publicados `@lumbre-ui/{tokens,core,components}@0.0.0`     | Reserva de nombres; `license: MIT` como supuesto de trabajo                                    |
+| 2026-12-03 | Licencia MIT confirmada                                    | Se añade `LICENSE` a la raíz y a cada paquete; DCO para contribuciones                         |
+| 2026-12-09 | `lm-combobox` descartado antes de `1.0`                    | Redundante con `lm-select`; la búsqueda inline se compone con input + popover + list           |
+| 2026-12-09 | `lm-stack`/`lm-cluster` renombrados a `lm-column`/`lm-row` | Los nombres describen el eje y el wrap sin ambigüedad; se mantiene la separación de primitivas |

@@ -1222,15 +1222,15 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
-    "tagName": "lm-cluster",
-    "name": "LmCluster",
-    "summary": "Horizontal wrapping layout for groups of inline items.",
-    "description": "Groups its children in a wrapping row.",
+    "tagName": "lm-column",
+    "name": "LmColumn",
+    "summary": "Vertical flow layout with token-based spacing and alignment.",
+    "description": "Lays out its children in a vertical column with a consistent gap.",
     "attributes": [
       {
         "name": "align",
         "type": "LayoutAlign",
-        "default": "'center'",
+        "default": "'stretch'",
         "description": "Cross-axis alignment of the children."
       },
       {
@@ -1256,7 +1256,7 @@ export const components: ComponentDoc[] = [
       {
         "name": "align",
         "type": "LayoutAlign",
-        "default": "'center'",
+        "default": "'stretch'",
         "description": "Cross-axis alignment of the children."
       },
       {
@@ -1284,13 +1284,13 @@ export const components: ComponentDoc[] = [
         "name": "",
         "type": "",
         "default": "",
-        "description": "The grouped content."
+        "description": "The column content."
       }
     ],
     "parts": [],
     "cssProperties": [
       {
-        "name": "--lm-cluster-gap",
+        "name": "--lm-column-gap",
         "type": "",
         "default": "",
         "description": "Space between children. Defaults to the `gap` attribute."
@@ -5323,6 +5323,82 @@ export const components: ComponentDoc[] = [
     "cssProperties": []
   },
   {
+    "tagName": "lm-row",
+    "name": "LmRow",
+    "summary": "Horizontal wrapping layout for groups of inline items.",
+    "description": "Groups its children in a wrapping horizontal row.",
+    "attributes": [
+      {
+        "name": "align",
+        "type": "LayoutAlign",
+        "default": "'center'",
+        "description": "Cross-axis alignment of the children."
+      },
+      {
+        "name": "container",
+        "type": "LayoutContainer",
+        "default": "'inline-size'",
+        "description": "Size-container behavior for descendants."
+      },
+      {
+        "name": "gap",
+        "type": "LayoutGap",
+        "default": "'md'",
+        "description": "Space between children."
+      },
+      {
+        "name": "justify",
+        "type": "LayoutJustify",
+        "default": "'start'",
+        "description": "Main-axis distribution of the children."
+      }
+    ],
+    "properties": [
+      {
+        "name": "align",
+        "type": "LayoutAlign",
+        "default": "'center'",
+        "description": "Cross-axis alignment of the children."
+      },
+      {
+        "name": "container",
+        "type": "LayoutContainer",
+        "default": "'inline-size'",
+        "description": "Size-container behavior for descendants."
+      },
+      {
+        "name": "gap",
+        "type": "LayoutGap",
+        "default": "'md'",
+        "description": "Space between children."
+      },
+      {
+        "name": "justify",
+        "type": "LayoutJustify",
+        "default": "'start'",
+        "description": "Main-axis distribution of the children."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "The row content."
+      }
+    ],
+    "parts": [],
+    "cssProperties": [
+      {
+        "name": "--lm-row-gap",
+        "type": "",
+        "default": "",
+        "description": "Space between children. Defaults to the `gap` attribute."
+      }
+    ]
+  },
+  {
     "tagName": "lm-scrollbar",
     "name": "LmScrollbar",
     "summary": "Themeable native scroll container.",
@@ -6309,82 +6385,6 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Spinner width and height."
-      }
-    ]
-  },
-  {
-    "tagName": "lm-stack",
-    "name": "LmStack",
-    "summary": "Vertical flow layout with token-based spacing and alignment.",
-    "description": "Stacks its children vertically with a consistent gap.",
-    "attributes": [
-      {
-        "name": "align",
-        "type": "LayoutAlign",
-        "default": "'stretch'",
-        "description": "Cross-axis alignment of the children."
-      },
-      {
-        "name": "container",
-        "type": "LayoutContainer",
-        "default": "'inline-size'",
-        "description": "Size-container behavior for descendants."
-      },
-      {
-        "name": "gap",
-        "type": "LayoutGap",
-        "default": "'md'",
-        "description": "Space between children."
-      },
-      {
-        "name": "justify",
-        "type": "LayoutJustify",
-        "default": "'start'",
-        "description": "Main-axis distribution of the children."
-      }
-    ],
-    "properties": [
-      {
-        "name": "align",
-        "type": "LayoutAlign",
-        "default": "'stretch'",
-        "description": "Cross-axis alignment of the children."
-      },
-      {
-        "name": "container",
-        "type": "LayoutContainer",
-        "default": "'inline-size'",
-        "description": "Size-container behavior for descendants."
-      },
-      {
-        "name": "gap",
-        "type": "LayoutGap",
-        "default": "'md'",
-        "description": "Space between children."
-      },
-      {
-        "name": "justify",
-        "type": "LayoutJustify",
-        "default": "'start'",
-        "description": "Main-axis distribution of the children."
-      }
-    ],
-    "events": [],
-    "slots": [
-      {
-        "name": "",
-        "type": "",
-        "default": "",
-        "description": "The stacked content."
-      }
-    ],
-    "parts": [],
-    "cssProperties": [
-      {
-        "name": "--lm-stack-gap",
-        "type": "",
-        "default": "",
-        "description": "Space between children. Defaults to the `gap` attribute."
       }
     ]
   },

@@ -1,8 +1,8 @@
-# Cluster
+# Row
 
 Status: **beta**.
 
-`<lm-cluster>` groups inline items in a wrapping row. Use it for toolbars, tag lists and groups of actions that should flow onto new lines when space runs out.
+`<lm-row>` groups inline items in a wrapping horizontal row. Use it for toolbars, tag lists and groups of actions that should flow onto new lines when space runs out.
 
 It declares `container-type: inline-size`, so descendants can adjust themselves with container queries instead of media queries. Set `container="none"` to opt out when the host is a flex item that must size to its content.
 
@@ -10,27 +10,27 @@ It declares `container-type: inline-size`, so descendants can adjust themselves 
 
 ```ts
 import '@lumbre-ui/tokens/tokens.css';
-import '@lumbre-ui/components/cluster';
+import '@lumbre-ui/components/row';
 ```
 
 ## Examples
 
 ```html
-<lm-cluster gap="sm">
+<lm-row gap="sm">
   <lm-button size="sm">Save</lm-button>
   <lm-button size="sm" variant="outline">Cancel</lm-button>
   <lm-button size="sm" variant="ghost">Reset</lm-button>
-</lm-cluster>
+</lm-row>
 ```
 
 ```html
-<lm-cluster gap="xs" justify="between" align="center">
+<lm-row gap="xs" justify="between" align="center">
   <strong>Filters</strong>
-  <lm-cluster gap="xs">
+  <lm-row gap="xs">
     <lm-checkbox label="Open"></lm-checkbox>
     <lm-checkbox label="Archived"></lm-checkbox>
-  </lm-cluster>
-</lm-cluster>
+  </lm-row>
+</lm-row>
 ```
 
 ## API
@@ -48,15 +48,15 @@ Unknown values fall back to the defaults.
 
 ### Slots
 
-| Slot        | Description          |
-| ----------- | -------------------- |
-| _(default)_ | Items in the cluster |
+| Slot        | Description      |
+| ----------- | ---------------- |
+| _(default)_ | Items in the row |
 
 ### CSS custom properties
 
-| Property           | Description                          |
-| ------------------ | ------------------------------------ |
-| `--lm-cluster-gap` | Space between items. Overrides `gap` |
+| Property       | Description                          |
+| -------------- | ------------------------------------ |
+| `--lm-row-gap` | Space between items. Overrides `gap` |
 
 ## Responsive behavior
 
@@ -68,7 +68,7 @@ Items wrap automatically when the container is too narrow. The host is also a si
 }
 
 @container (max-width: 30rem) {
-  lm-cluster {
+  lm-row {
     justify-content: flex-start;
   }
 }
@@ -84,6 +84,6 @@ Items wrap automatically when the container is too narrow. The host is also a si
 
 ## Related
 
-- [Stack](./stack.md)
+- [Column](./column.md)
 - [Grid](./grid.md)
 - [Responsive](../responsive.md)
