@@ -234,6 +234,50 @@
   <source>Choose a date range</source>
   <target state="translated">Elige un rango de fechas</target>
 </trans-unit>
+<trans-unit id="timeList.label">
+  <source>Time</source>
+  <target state="translated">Hora</target>
+</trans-unit>
+<trans-unit id="timeList.hours">
+  <source>Hours</source>
+  <target state="translated">Horas</target>
+</trans-unit>
+<trans-unit id="timeList.minutes">
+  <source>Minutes</source>
+  <target state="translated">Minutos</target>
+</trans-unit>
+<trans-unit id="timeList.seconds">
+  <source>Seconds</source>
+  <target state="translated">Segundos</target>
+</trans-unit>
+<trans-unit id="timePicker.dialogLabel">
+  <source>Choose time</source>
+  <target state="translated">Elegir hora</target>
+</trans-unit>
+<trans-unit id="timePicker.valueMissing">
+  <source>Please choose a time.</source>
+  <target state="translated">Elige una hora.</target>
+</trans-unit>
+<trans-unit id="timePicker.rangeUnderflow">
+  <source>Choose a time on or after the minimum.</source>
+  <target state="translated">Elige una hora igual o posterior al mínimo.</target>
+</trans-unit>
+<trans-unit id="timePicker.rangeOverflow">
+  <source>Choose a time on or before the maximum.</source>
+  <target state="translated">Elige una hora igual o anterior al máximo.</target>
+</trans-unit>
+<trans-unit id="timePicker.invalid">
+  <source>Invalid time</source>
+  <target state="translated">Hora no válida</target>
+</trans-unit>
+<trans-unit id="timePicker.placeholder">
+  <source>Choose a time</source>
+  <target state="translated">Elige una hora</target>
+</trans-unit>
+<trans-unit id="timePicker.done">
+  <source>Done</source>
+  <target state="translated">Hecho</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

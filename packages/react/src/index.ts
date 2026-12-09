@@ -48,6 +48,8 @@ export { Tab } from './tab.js';
 export { Table } from './table.js';
 export { Tabs } from './tabs.js';
 export { Textarea } from './textarea.js';
+export { TimeList } from './time-list.js';
+export { TimePicker } from './time-picker.js';
 export { Toast } from './toast.js';
 export { Tooltip } from './tooltip.js';
 export { Tree } from './tree.js';

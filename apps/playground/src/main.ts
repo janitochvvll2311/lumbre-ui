@@ -57,6 +57,8 @@ import '@lumbre-ui/components/switch';
 import '@lumbre-ui/components/table';
 import '@lumbre-ui/components/tabs';
 import '@lumbre-ui/components/textarea';
+import '@lumbre-ui/components/time-list';
+import '@lumbre-ui/components/time-picker';
 import '@lumbre-ui/components/toast';
 import '@lumbre-ui/components/tooltip';
 import '@lumbre-ui/components/tree';
@@ -420,8 +422,24 @@ app.innerHTML = `
           end="2026-12-15"
           help-text="Select the first and last day of the period."
         ></lm-date-range-picker>
+        <lm-time-picker
+          label="Start time"
+          name="start-time"
+          value="09:30"
+          help-text="Office hours are 9 to 17."
+        ></lm-time-picker>
+        <lm-time-picker
+          label="Check-in"
+          name="check-in"
+          precision="second"
+          step="5"
+          min="08:00"
+          max="17:30"
+          value="09:30:00"
+        ></lm-time-picker>
       </div>
       <lm-calendar label="Availability" value="2026-12-09"></lm-calendar>
+      <lm-time-list label="Quiet hours" value="22:00" step="30"></lm-time-list>
     </section>
 
     <section class="section">

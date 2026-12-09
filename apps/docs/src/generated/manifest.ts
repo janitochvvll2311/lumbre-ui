@@ -8268,6 +8268,611 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-time-list",
+    "name": "LmTimeList",
+    "summary": "Accessible time columns with localized labels.",
+    "description": "A presentational time selector built from hour, minute and second columns.\n\nThe list owns the time grid, step filtering, min/max bounds and keyboard\nnavigation. It emits the chosen local time in `HH:mm` or `HH:mm:ss` format but\ndoes not render an input, popover or form state; pair it with\n`lm-time-picker` for that.",
+    "attributes": [
+      {
+        "name": "hour-format",
+        "type": "HourFormat",
+        "default": "'auto'",
+        "description": "Preferred hour format. `auto` follows the locale."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the time columns."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "max",
+        "type": "string",
+        "default": "''",
+        "description": "Maximum selectable local time."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "default": "''",
+        "description": "Minimum selectable local time."
+      },
+      {
+        "name": "precision",
+        "type": "TimePrecision",
+        "default": "'minute'",
+        "description": "Visible columns."
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "default": "15",
+        "description": "Minute increment used to build the minute column."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Selected local time (`HH:mm` or `HH:mm:ss`)."
+      }
+    ],
+    "properties": [
+      {
+        "name": "hourFormat",
+        "type": "HourFormat",
+        "default": "'auto'",
+        "description": "Preferred hour format. `auto` follows the locale."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the time columns."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "max",
+        "type": "string",
+        "default": "''",
+        "description": "Maximum selectable local time."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "default": "''",
+        "description": "Minimum selectable local time."
+      },
+      {
+        "name": "precision",
+        "type": "TimePrecision",
+        "default": "'minute'",
+        "description": "Visible columns."
+      },
+      {
+        "name": "resolvedValue",
+        "type": "string",
+        "default": "",
+        "description": "The canonical value for the current precision and step."
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "default": "15",
+        "description": "Minute increment used to build the minute column."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Selected local time (`HH:mm` or `HH:mm:ss`)."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the user chooses a time. `detail.value` is `HH:mm` or `HH:mm:ss`."
+      },
+      {
+        "name": "lm-confirm",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the user presses Enter on a column."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The list wrapper."
+      },
+      {
+        "name": "column",
+        "type": "",
+        "default": "",
+        "description": "A time column."
+      },
+      {
+        "name": "columns",
+        "type": "",
+        "default": "",
+        "description": "The column container."
+      },
+      {
+        "name": "option",
+        "type": "",
+        "default": "",
+        "description": "A time option."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-time-list-column-size",
+        "type": "",
+        "default": "",
+        "description": "Column width."
+      },
+      {
+        "name": "--lm-time-list-max-block",
+        "type": "",
+        "default": "",
+        "description": "Maximum column height before scrolling."
+      },
+      {
+        "name": "--lm-time-list-option-size",
+        "type": "",
+        "default": "",
+        "description": "Minimum option height."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-time-picker",
+    "name": "LmTimePicker",
+    "summary": "Form-associated time picker with popover or sheet columns.",
+    "description": "A form-associated time picker with localized columns and adaptive overlay.\n\nThe trigger shows the selected time as text and opens an `lm-time-list` in an\nanchored popover or a bottom sheet. The submitted value is always a local time\n(`HH:mm` or `HH:mm:ss`); the visible text follows the active locale and hour\nformat.",
+    "attributes": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
+      },
+      {
+        "name": "error-message",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when the control is invalid."
+      },
+      {
+        "name": "help-text",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "hour-format",
+        "type": "HourFormat",
+        "default": "'auto'",
+        "description": "Preferred hour format. `auto` follows the locale."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override for the displayed time and columns."
+      },
+      {
+        "name": "max",
+        "type": "string",
+        "default": "''",
+        "description": "Maximum selectable local time."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "default": "''",
+        "description": "Minimum selectable local time."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the picker is open."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Text shown when no time is selected."
+      },
+      {
+        "name": "precision",
+        "type": "TimePrecision",
+        "default": "'minute'",
+        "description": "Visible columns."
+      },
+      {
+        "name": "presentation",
+        "type": "TimePickerPresentation",
+        "default": "'auto'",
+        "description": "Presentation request: auto, popover or sheet."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "size",
+        "type": "TimePickerSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "default": "15",
+        "description": "Minute increment used to build the minute column."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when the control is invalid."
+      },
+      {
+        "name": "form",
+        "type": "HTMLFormElement | null",
+        "default": "",
+        "description": "The associated form, when available."
+      },
+      {
+        "name": "helpText",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "hourFormat",
+        "type": "HourFormat",
+        "default": "'auto'",
+        "description": "Preferred hour format. `auto` follows the locale."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "default": "",
+        "description": "Effective disabled state, including a disabled fieldset/form."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override for the displayed time and columns."
+      },
+      {
+        "name": "max",
+        "type": "string",
+        "default": "''",
+        "description": "Maximum selectable local time."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "default": "''",
+        "description": "Minimum selectable local time."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the picker is open."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Text shown when no time is selected."
+      },
+      {
+        "name": "precision",
+        "type": "TimePrecision",
+        "default": "'minute'",
+        "description": "Visible columns."
+      },
+      {
+        "name": "presentation",
+        "type": "TimePickerPresentation",
+        "default": "'auto'",
+        "description": "Presentation request: auto, popover or sheet."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "resolvedHourFormat",
+        "type": "'12' | '24'",
+        "default": "",
+        "description": "Effective 12 or 24-hour display format."
+      },
+      {
+        "name": "resolvedPresentation",
+        "type": "'popover' | 'sheet'",
+        "default": "",
+        "description": "Effective presentation for the current viewport."
+      },
+      {
+        "name": "size",
+        "type": "TimePickerSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "default": "15",
+        "description": "Minute increment used to build the minute column."
+      },
+      {
+        "name": "validationMessage",
+        "type": "string",
+        "default": "",
+        "description": "Current validity message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the selected time changes. `detail.value` is a local time."
+      },
+      {
+        "name": "lm-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the picker closes. `detail.presentation` is effective."
+      },
+      {
+        "name": "lm-open",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the picker opens. `detail.presentation` is effective."
+      }
+    ],
+    "slots": [
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "Help content. Takes precedence over the `help-text` property."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Label content. Takes precedence over the `label` property."
+      }
+    ],
+    "parts": [
+      {
+        "name": "backdrop",
+        "type": "",
+        "default": "",
+        "description": "The sheet backdrop."
+      },
+      {
+        "name": "close",
+        "type": "",
+        "default": "",
+        "description": "The sheet close button."
+      },
+      {
+        "name": "done",
+        "type": "",
+        "default": "",
+        "description": "The confirmation button."
+      },
+      {
+        "name": "field",
+        "type": "",
+        "default": "",
+        "description": "The label, trigger and help wrapper."
+      },
+      {
+        "name": "footer",
+        "type": "",
+        "default": "",
+        "description": "The confirmation row."
+      },
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "The help or error message."
+      },
+      {
+        "name": "icon",
+        "type": "",
+        "default": "",
+        "description": "The clock icon."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "The visible label."
+      },
+      {
+        "name": "list",
+        "type": "",
+        "default": "",
+        "description": "The nested time list element."
+      },
+      {
+        "name": "popover",
+        "type": "",
+        "default": "",
+        "description": "The anchored popover panel."
+      },
+      {
+        "name": "required",
+        "type": "",
+        "default": "",
+        "description": "The required indicator."
+      },
+      {
+        "name": "sheet",
+        "type": "",
+        "default": "",
+        "description": "The sheet panel."
+      },
+      {
+        "name": "sheet-header",
+        "type": "",
+        "default": "",
+        "description": "The sheet title and close button row."
+      },
+      {
+        "name": "sheet-title",
+        "type": "",
+        "default": "",
+        "description": "The sheet title."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "The floating surface."
+      },
+      {
+        "name": "trigger",
+        "type": "",
+        "default": "",
+        "description": "The trigger button."
+      },
+      {
+        "name": "value",
+        "type": "",
+        "default": "",
+        "description": "The selected time or placeholder."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-time-picker-bg",
+        "type": "",
+        "default": "",
+        "description": "Trigger background."
+      },
+      {
+        "name": "--lm-time-picker-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-time-picker-fg",
+        "type": "",
+        "default": "",
+        "description": "Text color."
+      },
+      {
+        "name": "--lm-time-picker-height",
+        "type": "",
+        "default": "",
+        "description": "Trigger height."
+      }
+    ]
+  },
+  {
     "tagName": "lm-toast",
     "name": "LmToast",
     "summary": "Accessible toast region with a queue and auto-dismiss.",
