@@ -575,7 +575,7 @@ Estado: **completada**.
 
 Estado: **completada**.
 
-`lm-tooltip`, `lm-dropdown`, `lm-dialog`, `lm-drawer`, `lm-toast`, `lm-popover`, `lm-command-palette`.
+`lm-tooltip`, `lm-dropdown`, `lm-dialog`, `lm-drawer`, `lm-toast`, `lm-popover`.
 
 Incluye `FloatingController`, foco atrapado, scroll lock, Escape y posicionamiento con fallback. `lm-dialog` usa `layout="dialog|task|fullscreen"`; `lm-drawer` cubre también el bottom sheet; `lm-dropdown` usa `presentation`; `lm-tooltip` expone `trigger` para táctil.
 
@@ -603,7 +603,6 @@ Estado: **completada**.
 - [x] `lm-alert` con tones, slots y cierre.
 - [x] `lm-progress` lineal y circular, determinado e indeterminado.
 - [x] `lm-popover` genérico sobre `LumbreOverlayElement`.
-- [x] `lm-command-palette` y `lm-command-item` con búsqueda, teclado y `lm-select` puro.
 
 ### Fase 4 — Componentes complejos
 
@@ -611,7 +610,7 @@ Estado: **en curso**.
 
 - [x] `lm-table` — tabla simple.
 - [x] `lm-tree` / `lm-tree-item` — selección simple/múltiple y lazy con `has-children` + `lm-expand`.
-- `lm-combobox` — **descartado**. Para listas cortas se usa `lm-select`; para búsqueda inline se compone `lm-input` + `lm-popover` + `lm-list`/`lm-option` + `lm-empty-state`; para búsqueda modal, `lm-command-palette`. No se publica como componente propio.
+- `lm-combobox` — **descartado**. Para listas cortas se usa `lm-select`; para búsqueda inline se compone `lm-input` + `lm-popover` + `lm-list`/`lm-option` + `lm-empty-state`. No se publica como componente propio.
 - [ ] `lm-date-picker`.
 - [ ] Validar la fase con las apps piloto antes de cerrarla.
 - [ ] Documentar la receta tabla ↔ tarjetas.

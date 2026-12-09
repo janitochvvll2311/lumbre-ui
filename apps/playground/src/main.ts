@@ -20,7 +20,6 @@ import '@lumbre-ui/components/button';
 import '@lumbre-ui/components/card';
 import '@lumbre-ui/components/checkbox';
 import '@lumbre-ui/components/cluster';
-import '@lumbre-ui/components/command-palette';
 import '@lumbre-ui/components/dialog';
 import '@lumbre-ui/components/divider';
 import '@lumbre-ui/components/drawer';
@@ -228,25 +227,6 @@ app.innerHTML = `
           <lm-button size="sm">Apply</lm-button>
         </div>
       </lm-popover>
-    </section>
-
-    <section class="section">
-      <h2>Command palette</h2>
-      <lm-button id="open-command-palette" variant="outline">Open command palette</lm-button>
-      <lm-command-palette id="demo-command-palette" label="Command palette">
-        <lm-command-item value="home" label="Go home" keywords="start dashboard" shortcut="G H">
-          <span slot="description">Jump to the workspace overview.</span>
-        </lm-command-item>
-        <lm-command-item value="settings" label="Open settings" shortcut="⌘,">
-          <span slot="description">Preferences, account and notifications.</span>
-        </lm-command-item>
-        <lm-command-item value="invite" label="Invite teammate" keywords="member people">
-          <span slot="description">Send an invitation by email.</span>
-        </lm-command-item>
-        <lm-command-item value="delete" label="Delete workspace" disabled>
-          <span slot="description">Only owners can delete a workspace.</span>
-        </lm-command-item>
-      </lm-command-palette>
     </section>
 
     <section class="section">
@@ -1492,7 +1472,6 @@ function wireClose(buttonId: string, targetId: string): void {
 }
 
 wireOpen('#open-dialog', '#demo-dialog');
-wireOpen('#open-command-palette', '#demo-command-palette');
 wireOpen('#open-task', '#task-dialog');
 wireOpen('#open-fullscreen', '#fullscreen-dialog');
 wireOpen('#open-drawer', '#demo-drawer');
@@ -1509,11 +1488,6 @@ wireClose('#apply-drawer', '#demo-drawer');
 wireClose('#close-top-drawer', '#top-drawer');
 
 const toasts = document.querySelector<LmToast>('#toasts');
-
-document.querySelector('#demo-command-palette')?.addEventListener('lm-select', (event) => {
-  const detail = (event as CustomEvent<{ label: string }>).detail;
-  toasts?.show({ message: `Command: ${detail.label}`, tone: 'success' });
-});
 
 document.querySelector('#toast-success')?.addEventListener('click', () => {
   toasts?.show({ message: 'Changes saved.', tone: 'success' });
