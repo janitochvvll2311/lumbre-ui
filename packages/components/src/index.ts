@@ -6,6 +6,8 @@ export * from './button/index.js';
 export * from './calendar/index.js';
 export * from './card/index.js';
 export * from './checkbox/index.js';
+export * from './color-picker/index.js';
+export * from './color-swatch/index.js';
 export * from './column/index.js';
 export * from './date-picker/index.js';
 export * from './date-range-picker/index.js';

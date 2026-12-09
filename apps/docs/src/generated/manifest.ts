@@ -1365,6 +1365,556 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-color-picker",
+    "name": "LmColorPicker",
+    "summary": "Form-associated color picker with popover or sheet controls.",
+    "description": "A form-associated color picker with a saturation/brightness area, hue and\noptional alpha controls, presets and a textual value.\n\nThe submitted value is always a canonical hex string. The visible text can\nfollow `format` (`hex`, `rgb` or `hsl`) and the active locale.",
+    "attributes": [
+      {
+        "name": "alpha",
+        "type": "boolean",
+        "default": "false",
+        "description": "Enables the alpha channel and slider."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
+      },
+      {
+        "name": "error-message",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when the control is invalid."
+      },
+      {
+        "name": "format",
+        "type": "ColorFormat",
+        "default": "'hex'",
+        "description": "Visible and editable textual syntax."
+      },
+      {
+        "name": "help-text",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override for percentage and number formatting."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the picker is open."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Text shown when no color is selected."
+      },
+      {
+        "name": "presentation",
+        "type": "ColorPickerPresentation",
+        "default": "'auto'",
+        "description": "Presentation request: auto, popover or sheet."
+      },
+      {
+        "name": "presets",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Suggested colors shown as swatches."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "size",
+        "type": "ColorPickerSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "properties": [
+      {
+        "name": "alpha",
+        "type": "boolean",
+        "default": "false",
+        "description": "Enables the alpha channel and slider."
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when the control is invalid."
+      },
+      {
+        "name": "form",
+        "type": "HTMLFormElement | null",
+        "default": "",
+        "description": "The associated form, when available."
+      },
+      {
+        "name": "format",
+        "type": "ColorFormat",
+        "default": "'hex'",
+        "description": "Visible and editable textual syntax."
+      },
+      {
+        "name": "helpText",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "default": "",
+        "description": "Effective disabled state, including a disabled fieldset/form."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override for percentage and number formatting."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the picker is open."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Text shown when no color is selected."
+      },
+      {
+        "name": "presentation",
+        "type": "ColorPickerPresentation",
+        "default": "'auto'",
+        "description": "Presentation request: auto, popover or sheet."
+      },
+      {
+        "name": "presets",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Suggested colors shown as swatches."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "resolvedPresentation",
+        "type": "'popover' | 'sheet'",
+        "default": "",
+        "description": "Effective presentation for the current viewport."
+      },
+      {
+        "name": "size",
+        "type": "ColorPickerSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "validationMessage",
+        "type": "string",
+        "default": "",
+        "description": "Current validity message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the selected color changes. `detail.value` is a hex string."
+      },
+      {
+        "name": "lm-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the picker closes. `detail.presentation` is effective."
+      },
+      {
+        "name": "lm-open",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the picker opens. `detail.presentation` is effective."
+      }
+    ],
+    "slots": [
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "Help content. Takes precedence over the `help-text` property."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Label content. Takes precedence over the `label` property."
+      }
+    ],
+    "parts": [
+      {
+        "name": "alpha",
+        "type": "",
+        "default": "",
+        "description": "The alpha slider."
+      },
+      {
+        "name": "area",
+        "type": "",
+        "default": "",
+        "description": "The saturation and brightness area."
+      },
+      {
+        "name": "backdrop",
+        "type": "",
+        "default": "",
+        "description": "The sheet backdrop."
+      },
+      {
+        "name": "body",
+        "type": "",
+        "default": "",
+        "description": "The controls wrapper."
+      },
+      {
+        "name": "close",
+        "type": "",
+        "default": "",
+        "description": "The sheet close button."
+      },
+      {
+        "name": "done",
+        "type": "",
+        "default": "",
+        "description": "The confirmation button."
+      },
+      {
+        "name": "field",
+        "type": "",
+        "default": "",
+        "description": "The label, trigger and help wrapper."
+      },
+      {
+        "name": "footer",
+        "type": "",
+        "default": "",
+        "description": "The confirmation row."
+      },
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "The help or error message."
+      },
+      {
+        "name": "hue",
+        "type": "",
+        "default": "",
+        "description": "The hue slider."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "The visible label."
+      },
+      {
+        "name": "popover",
+        "type": "",
+        "default": "",
+        "description": "The anchored popover panel."
+      },
+      {
+        "name": "preset",
+        "type": "",
+        "default": "",
+        "description": "A preset button."
+      },
+      {
+        "name": "presets",
+        "type": "",
+        "default": "",
+        "description": "The preset list."
+      },
+      {
+        "name": "required",
+        "type": "",
+        "default": "",
+        "description": "The required indicator."
+      },
+      {
+        "name": "sheet",
+        "type": "",
+        "default": "",
+        "description": "The sheet panel."
+      },
+      {
+        "name": "sheet-header",
+        "type": "",
+        "default": "",
+        "description": "The sheet title and close button row."
+      },
+      {
+        "name": "sheet-title",
+        "type": "",
+        "default": "",
+        "description": "The sheet title."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "The floating surface."
+      },
+      {
+        "name": "swatch",
+        "type": "",
+        "default": "",
+        "description": "The trigger color swatch."
+      },
+      {
+        "name": "thumb",
+        "type": "",
+        "default": "",
+        "description": "The area thumb."
+      },
+      {
+        "name": "trigger",
+        "type": "",
+        "default": "",
+        "description": "The trigger button."
+      },
+      {
+        "name": "value",
+        "type": "",
+        "default": "",
+        "description": "The selected color or placeholder."
+      },
+      {
+        "name": "value-input",
+        "type": "",
+        "default": "",
+        "description": "The textual color input."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-colorpicker-area-block",
+        "type": "",
+        "default": "",
+        "description": "Saturation/brightness area height."
+      },
+      {
+        "name": "--lm-colorpicker-bg",
+        "type": "",
+        "default": "",
+        "description": "Trigger background."
+      },
+      {
+        "name": "--lm-colorpicker-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-colorpicker-fg",
+        "type": "",
+        "default": "",
+        "description": "Text color."
+      },
+      {
+        "name": "--lm-colorpicker-height",
+        "type": "",
+        "default": "",
+        "description": "Trigger height."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-color-swatch",
+    "name": "LmColorSwatch",
+    "summary": "Visual color chip with transparency support.",
+    "description": "A presentational color chip with an optional label and selected state.\n\nThe swatch renders a checkerboard behind translucent colors and never owns\ninteraction; wrap it in a button when it needs to be selectable.",
+    "attributes": [
+      {
+        "name": "color",
+        "type": "string",
+        "default": "''",
+        "description": "CSS color shown by the chip."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Dims the chip and marks it unavailable."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible label. When empty the chip is hidden from assistive technology."
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the chip shows a selected indicator."
+      },
+      {
+        "name": "size",
+        "type": "ColorSwatchSize",
+        "default": "'md'",
+        "description": "Chip size."
+      }
+    ],
+    "properties": [
+      {
+        "name": "color",
+        "type": "string",
+        "default": "''",
+        "description": "CSS color shown by the chip."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Dims the chip and marks it unavailable."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible label. When empty the chip is hidden from assistive technology."
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the chip shows a selected indicator."
+      },
+      {
+        "name": "size",
+        "type": "ColorSwatchSize",
+        "default": "'md'",
+        "description": "Chip size."
+      }
+    ],
+    "events": [],
+    "slots": [],
+    "parts": [
+      {
+        "name": "check",
+        "type": "",
+        "default": "",
+        "description": "The selected indicator."
+      },
+      {
+        "name": "swatch",
+        "type": "",
+        "default": "",
+        "description": "The color chip."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-colorswatch-radius",
+        "type": "",
+        "default": "",
+        "description": "Chip radius."
+      },
+      {
+        "name": "--lm-colorswatch-size",
+        "type": "",
+        "default": "",
+        "description": "Chip size."
+      }
+    ]
+  },
+  {
     "tagName": "lm-column",
     "name": "LmColumn",
     "summary": "Vertical flow layout with token-based spacing and alignment.",

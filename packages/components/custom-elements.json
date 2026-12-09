@@ -76,6 +76,22 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/color-picker/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/color-swatch/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/column/index.js"
           }
         },
@@ -552,6 +568,191 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/badge/badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A compact label for status, counts or categories.\n\nThe default slot holds the badge content. Badges are not interactive; use a\nbutton or link when the label needs an action.",
+          "name": "LmBadge",
+          "cssProperties": [
+            {
+              "description": "Background color.",
+              "name": "--lm-badge-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--lm-badge-color"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-badge-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-badge-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The badge container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The badge content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeTone"
+              },
+              "description": "Semantic color.",
+              "default": "'neutral'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'soft'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "description": "Badge size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pill",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses a fully rounded shape.",
+              "default": "false",
+              "attribute": "pill",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "BadgeTone"
+              },
+              "description": "Semantic color.",
+              "default": "'neutral'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'soft'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "description": "Badge size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "pill",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses a fully rounded shape.",
+              "default": "false",
+              "fieldName": "pill"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-badge",
+          "customElement": true,
+          "summary": "Compact status or category label with tones and variants."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBadge",
+          "declaration": {
+            "name": "LmBadge",
+            "module": "packages/components/src/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/badge/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBadge",
+          "declaration": {
+            "name": "LmBadge",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeSize",
+          "declaration": {
+            "name": "BadgeSize",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeTone",
+          "declaration": {
+            "name": "BadgeTone",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeVariant",
+          "declaration": {
+            "name": "BadgeVariant",
+            "module": "./badge.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/alert/alert.ts",
       "declarations": [
         {
@@ -748,191 +949,6 @@
           "declaration": {
             "name": "AlertTone",
             "module": "./alert.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/badge/badge.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A compact label for status, counts or categories.\n\nThe default slot holds the badge content. Badges are not interactive; use a\nbutton or link when the label needs an action.",
-          "name": "LmBadge",
-          "cssProperties": [
-            {
-              "description": "Background color.",
-              "name": "--lm-badge-bg"
-            },
-            {
-              "description": "Text color.",
-              "name": "--lm-badge-color"
-            },
-            {
-              "description": "Border color.",
-              "name": "--lm-badge-border"
-            },
-            {
-              "description": "Corner radius.",
-              "name": "--lm-badge-radius"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The badge container.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The badge content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeTone"
-              },
-              "description": "Semantic color.",
-              "default": "'neutral'",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "variant",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'soft'",
-              "attribute": "variant",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeSize"
-              },
-              "description": "Badge size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "pill",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Uses a fully rounded shape.",
-              "default": "false",
-              "attribute": "pill",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "tone",
-              "type": {
-                "text": "BadgeTone"
-              },
-              "description": "Semantic color.",
-              "default": "'neutral'",
-              "fieldName": "tone"
-            },
-            {
-              "name": "variant",
-              "type": {
-                "text": "BadgeVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'soft'",
-              "fieldName": "variant"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "BadgeSize"
-              },
-              "description": "Badge size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "pill",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Uses a fully rounded shape.",
-              "default": "false",
-              "fieldName": "pill"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-badge",
-          "customElement": true,
-          "summary": "Compact status or category label with tones and variants."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmBadge",
-          "declaration": {
-            "name": "LmBadge",
-            "module": "packages/components/src/badge/badge.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/badge/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmBadge",
-          "declaration": {
-            "name": "LmBadge",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeSize",
-          "declaration": {
-            "name": "BadgeSize",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeTone",
-          "declaration": {
-            "name": "BadgeTone",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeVariant",
-          "declaration": {
-            "name": "BadgeVariant",
-            "module": "./badge.js"
           }
         }
       ]
@@ -3801,6 +3817,1900 @@
           "declaration": {
             "name": "CheckboxSize",
             "module": "./checkbox.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/color-picker/color-picker.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A form-associated color picker with a saturation/brightness area, hue and\noptional alpha controls, presets and a textual value.\n\nThe submitted value is always a canonical hex string. The visible text can\nfollow `format` (`hex`, `rgb` or `hsl`) and the active locale.",
+          "name": "LmColorPicker",
+          "cssProperties": [
+            {
+              "description": "Trigger height.",
+              "name": "--lm-colorpicker-height"
+            },
+            {
+              "description": "Trigger background.",
+              "name": "--lm-colorpicker-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--lm-colorpicker-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-colorpicker-border"
+            },
+            {
+              "description": "Saturation/brightness area height.",
+              "name": "--lm-colorpicker-area-block"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The label, trigger and help wrapper.",
+              "name": "field"
+            },
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The required indicator.",
+              "name": "required"
+            },
+            {
+              "description": "The trigger button.",
+              "name": "trigger"
+            },
+            {
+              "description": "The trigger color swatch.",
+              "name": "swatch"
+            },
+            {
+              "description": "The selected color or placeholder.",
+              "name": "value"
+            },
+            {
+              "description": "The help or error message.",
+              "name": "help-text"
+            },
+            {
+              "description": "The floating surface.",
+              "name": "surface"
+            },
+            {
+              "description": "The anchored popover panel.",
+              "name": "popover"
+            },
+            {
+              "description": "The sheet backdrop.",
+              "name": "backdrop"
+            },
+            {
+              "description": "The sheet panel.",
+              "name": "sheet"
+            },
+            {
+              "description": "The sheet title and close button row.",
+              "name": "sheet-header"
+            },
+            {
+              "description": "The sheet title.",
+              "name": "sheet-title"
+            },
+            {
+              "description": "The sheet close button.",
+              "name": "close"
+            },
+            {
+              "description": "The controls wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "The saturation and brightness area.",
+              "name": "area"
+            },
+            {
+              "description": "The area thumb.",
+              "name": "thumb"
+            },
+            {
+              "description": "The hue slider.",
+              "name": "hue"
+            },
+            {
+              "description": "The alpha slider.",
+              "name": "alpha"
+            },
+            {
+              "description": "The textual color input.",
+              "name": "value-input"
+            },
+            {
+              "description": "The preset list.",
+              "name": "presets"
+            },
+            {
+              "description": "A preset button.",
+              "name": "preset"
+            },
+            {
+              "description": "The confirmation row.",
+              "name": "footer"
+            },
+            {
+              "description": "The confirmation button.",
+              "name": "done"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Label content. Takes precedence over the `label` property.",
+              "name": "label"
+            },
+            {
+              "description": "Help content. Takes precedence over the `help-text` property.",
+              "name": "help-text"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "ColorPickerSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "presentation",
+              "privacy": "public",
+              "type": {
+                "text": "ColorPickerPresentation"
+              },
+              "description": "Presentation request: auto, popover or sheet.",
+              "default": "'auto'",
+              "attribute": "presentation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown when no color is selected.",
+              "default": "''",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the picker is open.",
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "alpha",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables the alpha channel and slider.",
+              "default": "false",
+              "attribute": "alpha",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "ColorFormat"
+              },
+              "description": "Visible and editable textual syntax.",
+              "default": "'hex'",
+              "attribute": "format",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "presets",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Suggested colors shown as swatches.",
+              "default": "[]",
+              "attribute": "presets"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override for percentage and number formatting.",
+              "default": "''",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "dialogId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "formControlOptions",
+              "type": {
+                "text": "FormControlControllerOptions"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "valueInitialised",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "inputInvalid",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "lastValidationMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "supportsEyeDropper",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "floating",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new FloatingController(this, { presentation: 'auto', placement: 'bottom-start', offset: 6, focusOnOpen: false, restoreFocus: true, onOpen: () => { if (!this.open) this.open = true; this.emit('lm-open', { presentation: this.resolvedPresentation }); void this.updateComplete.then(() => { this.renderRoot.querySelector<HTMLElement>('.area')?.focus(); }); }, onClose: () => { if (this.open) this.open = false; this.emit('lm-close', { presentation: this.resolvedPresentation }); }, onPresentationChange: () => { if (this.open) { void this.updateComplete.then(() => { this.renderRoot.querySelector<HTMLElement>('.area')?.focus(); }); } }, })"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated form, when available.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current validity message.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "resolvedPresentation",
+              "type": {
+                "text": "'popover' | 'sheet'"
+              },
+              "description": "Effective presentation for the current viewport.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "triggerId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLocale",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "dialogLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "currentColor",
+              "type": {
+                "text": "RGB"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "currentHsv",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "displayText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "areaValueText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "areaStyle",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "formatPercent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "initializeValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "triggerElement",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "applyColor",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "color",
+                  "type": {
+                    "text": "RGB"
+                  }
+                },
+                {
+                  "name": "emitChange",
+                  "default": "true"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "applyHsv",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "patch",
+                  "type": {
+                    "text": "Partial<{ h: number; s: number; v: number; a: number }>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "commitText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleTriggerClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleTriggerKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleAreaPointerDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleAreaPointerMove",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleAreaPointerUp",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "updateAreaFromPointer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                },
+                {
+                  "name": "area",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleAreaKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleHueInput",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleAlphaInput",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleTextChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleTextKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePresetClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleEyedropper",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleSheetClose",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleDone",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusOut",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openPicker",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "focusTrigger",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Pushes the current value into the form.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Applies the form validity rules. Override for custom validity mapping.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderPresets",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderBody",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderFooter",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderSurfaceContent",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "Subclasses render their native control here.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "''",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "helpText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "attribute": "help-text",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "attribute": "error-message",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "invalid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "attribute": "invalid",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formControl",
+              "type": {
+                "text": "FormControlController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormControlController(this, options)",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "field",
+              "type": {
+                "text": "FormFieldController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "suppressInvalidEvent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Effective disabled state, including a disabled fieldset/form.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isFieldInvalid",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Control-specific invalid state, combined with `invalid` and `touched`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inlineLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Renders the label beside the control instead of above it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markTouched",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Marks the field as touched so validation errors become visible.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selected color changes. `detail.value` is a hex string.",
+              "name": "lm-change"
+            },
+            {
+              "description": "Emitted when the picker opens. `detail.presentation` is effective.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Emitted when the picker closes. `detail.presentation` is effective.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "ColorPickerSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "presentation",
+              "type": {
+                "text": "ColorPickerPresentation"
+              },
+              "description": "Presentation request: auto, popover or sheet.",
+              "default": "'auto'",
+              "fieldName": "presentation"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown when no color is selected.",
+              "default": "''",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the picker is open.",
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "name": "alpha",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables the alpha channel and slider.",
+              "default": "false",
+              "fieldName": "alpha"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "ColorFormat"
+              },
+              "description": "Visible and editable textual syntax.",
+              "default": "'hex'",
+              "fieldName": "format"
+            },
+            {
+              "name": "presets",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Suggested colors shown as swatches.",
+              "default": "[]",
+              "fieldName": "presets"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override for percentage and number formatting.",
+              "default": "''",
+              "fieldName": "locale"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "fieldName": "ariaLabel"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "''",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "help-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "fieldName": "helpText",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "error-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "fieldName": "errorMessage",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "fieldName": "invalid",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "LumbreFormControl",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-color-picker",
+          "customElement": true,
+          "summary": "Form-associated color picker with popover or sheet controls."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmColorPicker",
+          "declaration": {
+            "name": "LmColorPicker",
+            "module": "packages/components/src/color-picker/color-picker.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/color-picker/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmColorPicker",
+          "declaration": {
+            "name": "LmColorPicker",
+            "module": "./color-picker.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ColorPickerPresentation",
+          "declaration": {
+            "name": "ColorPickerPresentation",
+            "module": "./color-picker.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ColorPickerSize",
+          "declaration": {
+            "name": "ColorPickerSize",
+            "module": "./color-picker.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/color-swatch/color-swatch.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A presentational color chip with an optional label and selected state.\n\nThe swatch renders a checkerboard behind translucent colors and never owns\ninteraction; wrap it in a button when it needs to be selectable.",
+          "name": "LmColorSwatch",
+          "cssProperties": [
+            {
+              "description": "Chip size.",
+              "name": "--lm-colorswatch-size"
+            },
+            {
+              "description": "Chip radius.",
+              "name": "--lm-colorswatch-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The color chip.",
+              "name": "swatch"
+            },
+            {
+              "description": "The selected indicator.",
+              "name": "check"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "color",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS color shown by the chip.",
+              "default": "''",
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible label. When empty the chip is hidden from assistive technology.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the chip shows a selected indicator.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dims the chip and marks it unavailable.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "ColorSwatchSize"
+              },
+              "description": "Chip size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS color shown by the chip.",
+              "default": "''",
+              "fieldName": "color"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible label. When empty the chip is hidden from assistive technology.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the chip shows a selected indicator.",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dims the chip and marks it unavailable.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "ColorSwatchSize"
+              },
+              "description": "Chip size.",
+              "default": "'md'",
+              "fieldName": "size"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-color-swatch",
+          "customElement": true,
+          "summary": "Visual color chip with transparency support."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmColorSwatch",
+          "declaration": {
+            "name": "LmColorSwatch",
+            "module": "packages/components/src/color-swatch/color-swatch.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/color-swatch/color-utils.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "parseColor",
+          "return": {
+            "type": {
+              "text": "RGB | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Parses a CSS color string into RGB channels, or returns `null`."
+        },
+        {
+          "kind": "function",
+          "name": "rgbToHsv",
+          "return": {
+            "type": {
+              "text": "HSV"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "RGB"
+              }
+            }
+          ],
+          "description": "Converts RGB to HSV."
+        },
+        {
+          "kind": "function",
+          "name": "hsvToRgb",
+          "return": {
+            "type": {
+              "text": "RGB"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "HSV"
+              }
+            }
+          ],
+          "description": "Converts HSV to RGB."
+        },
+        {
+          "kind": "function",
+          "name": "rgbToHsl",
+          "return": {
+            "type": {
+              "text": "HSL"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "RGB"
+              }
+            }
+          ],
+          "description": "Converts RGB to HSL."
+        },
+        {
+          "kind": "function",
+          "name": "hslToRgb",
+          "return": {
+            "type": {
+              "text": "RGB"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "HSL"
+              }
+            }
+          ],
+          "description": "Converts HSL to RGB."
+        },
+        {
+          "kind": "function",
+          "name": "toHex",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "RGB"
+              }
+            },
+            {
+              "name": "withAlpha",
+              "default": "false"
+            }
+          ],
+          "description": "Formats RGB as a canonical hex string."
+        },
+        {
+          "kind": "function",
+          "name": "normalizeColor",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "withAlpha",
+              "default": "false"
+            }
+          ],
+          "description": "Normalizes any supported color to a canonical hex string."
+        },
+        {
+          "kind": "function",
+          "name": "formatColor",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "RGB"
+              }
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "ColorFormat"
+              }
+            }
+          ],
+          "description": "Formats RGB using the requested textual syntax."
+        },
+        {
+          "kind": "function",
+          "name": "colorsEqual",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "a",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "withAlpha",
+              "default": "false"
+            }
+          ],
+          "description": "Compares two colors by their canonical hex value."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "parseColor",
+          "declaration": {
+            "name": "parseColor",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rgbToHsv",
+          "declaration": {
+            "name": "rgbToHsv",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hsvToRgb",
+          "declaration": {
+            "name": "hsvToRgb",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rgbToHsl",
+          "declaration": {
+            "name": "rgbToHsl",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hslToRgb",
+          "declaration": {
+            "name": "hslToRgb",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toHex",
+          "declaration": {
+            "name": "toHex",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeColor",
+          "declaration": {
+            "name": "normalizeColor",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatColor",
+          "declaration": {
+            "name": "formatColor",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "colorsEqual",
+          "declaration": {
+            "name": "colorsEqual",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/color-swatch/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmColorSwatch",
+          "declaration": {
+            "name": "LmColorSwatch",
+            "module": "./color-swatch.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ColorSwatchSize",
+          "declaration": {
+            "name": "ColorSwatchSize",
+            "module": "./color-swatch.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "colorsEqual",
+          "declaration": {
+            "name": "colorsEqual",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatColor",
+          "declaration": {
+            "name": "formatColor",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hslToRgb",
+          "declaration": {
+            "name": "hslToRgb",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hsvToRgb",
+          "declaration": {
+            "name": "hsvToRgb",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeColor",
+          "declaration": {
+            "name": "normalizeColor",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "parseColor",
+          "declaration": {
+            "name": "parseColor",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rgbToHsl",
+          "declaration": {
+            "name": "rgbToHsl",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rgbToHsv",
+          "declaration": {
+            "name": "rgbToHsv",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toHex",
+          "declaration": {
+            "name": "toHex",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ColorFormat",
+          "declaration": {
+            "name": "ColorFormat",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HSL",
+          "declaration": {
+            "name": "HSL",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HSV",
+          "declaration": {
+            "name": "HSV",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RGB",
+          "declaration": {
+            "name": "RGB",
+            "module": "./color-utils.js"
           }
         }
       ]
@@ -10173,6 +12083,284 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/list/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmList",
+          "declaration": {
+            "name": "LmList",
+            "module": "./list.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ListSelectionMode",
+          "declaration": {
+            "name": "ListSelectionMode",
+            "module": "./list.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/list/list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A vertical list of `lm-option` elements with optional selection and roving\nfocus.",
+          "name": "LmList",
+          "cssParts": [
+            {
+              "description": "The themed scroll container.",
+              "name": "scroll"
+            },
+            {
+              "description": "The list container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-option` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selectionMode",
+              "privacy": "public",
+              "type": {
+                "text": "ListSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "attribute": "selection-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the list.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "collection",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ItemCollectionController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "selectedValues",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "default": "true"
+                },
+                {
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects or deselects an item by value."
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "itemFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmOption | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusItem",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setItemSelected",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "emitChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selection-mode",
+              "type": {
+                "text": "ListSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "fieldName": "selectionMode"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the list.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-list",
+          "customElement": true,
+          "summary": "Selectable list with keyboard navigation."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmList",
+          "declaration": {
+            "name": "LmList",
+            "module": "packages/components/src/list/list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/menu/index.ts",
       "declarations": [],
       "exports": [
@@ -10869,6 +13057,125 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/page-grid/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPageGrid",
+          "declaration": {
+            "name": "LmPageGrid",
+            "module": "./page-grid.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutContainer",
+          "declaration": {
+            "name": "LayoutContainer",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutGap",
+          "declaration": {
+            "name": "LayoutGap",
+            "module": "../layout/shared.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/page-grid/page-grid.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lays out a page in 12 columns on desktop, 8 on tablet and 4 on mobile.\n\nDirect children span the full width by default. Use `data-span` on a child\nto occupy columns; the span is clamped to the current mode.",
+          "name": "LmPageGrid",
+          "cssProperties": [
+            {
+              "description": "Column count override. Defaults to 12/8/4 by mode.",
+              "name": "--lm-page-columns"
+            },
+            {
+              "description": "Space between rows and columns.",
+              "name": "--lm-page-grid-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Page sections.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutGap | undefined"
+              },
+              "description": "Space between rows and columns. Defaults to the mode spacing.",
+              "attribute": "gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "attribute": "container",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "gap",
+              "type": {
+                "text": "LayoutGap | undefined"
+              },
+              "description": "Space between rows and columns. Defaults to the mode spacing.",
+              "fieldName": "gap"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "fieldName": "container"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-page-grid",
+          "customElement": true,
+          "summary": "Twelve-column page grid driven by the inherited viewport mode."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPageGrid",
+          "declaration": {
+            "name": "LmPageGrid",
+            "module": "packages/components/src/page-grid/page-grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/option/index.ts",
       "declarations": [],
       "exports": [
@@ -10987,74 +13294,161 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/list/index.ts",
+      "path": "packages/components/src/pagination/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmList",
+          "name": "LmPagination",
           "declaration": {
-            "name": "LmList",
-            "module": "./list.js"
+            "name": "LmPagination",
+            "module": "./pagination.js"
           }
         },
         {
           "kind": "js",
-          "name": "ListSelectionMode",
+          "name": "PaginationChangeDetail",
           "declaration": {
-            "name": "ListSelectionMode",
-            "module": "./list.js"
+            "name": "PaginationChangeDetail",
+            "module": "./pagination.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaginationItem",
+          "declaration": {
+            "name": "PaginationItem",
+            "module": "./pagination.js"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/list/list.ts",
+      "path": "packages/components/src/pagination/pagination.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A vertical list of `lm-option` elements with optional selection and roving\nfocus.",
-          "name": "LmList",
-          "cssParts": [
+          "description": "Page navigation for lists and tables.\n\nPages are 1-based. The control renders boundary pages, siblings around the\ncurrent page and ellipses for gaps. Buttons are native, so keyboard and\nassistive technology support comes from the platform.",
+          "name": "LmPagination",
+          "cssProperties": [
             {
-              "description": "The themed scroll container.",
-              "name": "scroll"
+              "description": "Space between page controls.",
+              "name": "--lm-pagination-gap"
             },
             {
-              "description": "The list container.",
-              "name": "base"
+              "description": "Minimum control size.",
+              "name": "--lm-pagination-size"
+            },
+            {
+              "description": "Control background.",
+              "name": "--lm-pagination-bg"
+            },
+            {
+              "description": "Control text color.",
+              "name": "--lm-pagination-color"
+            },
+            {
+              "description": "Current page background.",
+              "name": "--lm-pagination-current-bg"
+            },
+            {
+              "description": "Current page text color.",
+              "name": "--lm-pagination-current-color"
             }
           ],
-          "slots": [
+          "cssParts": [
             {
-              "description": "`lm-option` elements.",
-              "name": ""
+              "description": "The navigation landmark.",
+              "name": "nav"
+            },
+            {
+              "description": "The ordered list.",
+              "name": "list"
+            },
+            {
+              "description": "Each list item.",
+              "name": "item"
+            },
+            {
+              "description": "Page buttons.",
+              "name": "button"
+            },
+            {
+              "description": "The current page button.",
+              "name": "current"
+            },
+            {
+              "description": "Previous page button.",
+              "name": "prev"
+            },
+            {
+              "description": "Next page button.",
+              "name": "next"
+            },
+            {
+              "description": "Truncation indicator.",
+              "name": "ellipsis"
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "selectionMode",
+              "name": "page",
               "privacy": "public",
               "type": {
-                "text": "ListSelectionMode"
+                "text": "number"
               },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "attribute": "selection-mode",
+              "description": "Current page, 1-based.",
+              "default": "1",
+              "attribute": "page",
               "reflects": true
             },
             {
               "kind": "field",
-              "name": "value",
+              "name": "total",
               "privacy": "public",
               "type": {
-                "text": "string"
+                "text": "number"
               },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
-              "attribute": "value"
+              "description": "Total number of pages.",
+              "default": "1",
+              "attribute": "total",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "siblings",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown on each side of the current page.",
+              "default": "1",
+              "attribute": "siblings"
+            },
+            {
+              "kind": "field",
+              "name": "boundary",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown at each boundary.",
+              "default": "1",
+              "attribute": "boundary"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every control.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -11063,29 +13457,41 @@
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name for the list.",
+              "description": "Accessible name for the navigation landmark.",
               "default": "''",
               "attribute": "label"
             },
             {
               "kind": "field",
-              "name": "collection",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ItemCollectionController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "selectedValues",
+              "name": "items",
               "type": {
-                "text": "string[]"
+                "text": "PaginationItem[]"
               },
-              "description": "Selected values, in DOM order.",
+              "description": "Pages to render, with `ellipsis` markers for gaps.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "maxPage",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "currentPage",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
               "readonly": true
             },
             {
               "kind": "method",
-              "name": "select",
+              "name": "setPage",
+              "privacy": "private",
               "return": {
                 "type": {
                   "text": "void"
@@ -11093,152 +13499,85 @@
               },
               "parameters": [
                 {
-                  "name": "value",
+                  "name": "page",
                   "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "default": "true"
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects or deselects an item by value."
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "itemFromEvent",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmOption | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
+                    "text": "number"
                   }
                 }
               ]
             },
             {
               "kind": "method",
-              "name": "syncItems",
+              "name": "renderButton",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "focusItem",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
               "parameters": [
                 {
-                  "name": "value",
+                  "name": "item",
                   "type": {
-                    "text": "string"
+                    "text": "PaginationItem"
                   }
                 }
               ]
-            },
-            {
-              "kind": "method",
-              "name": "setItemSelected",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "element",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "emitChange",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
             }
           ],
           "events": [
             {
-              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
+              "description": "Emitted when the page changes. `detail` has `page` and `previousPage`.",
               "name": "lm-change"
             }
           ],
           "attributes": [
             {
-              "name": "selection-mode",
+              "name": "page",
               "type": {
-                "text": "ListSelectionMode"
+                "text": "number"
               },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "fieldName": "selectionMode"
+              "description": "Current page, 1-based.",
+              "default": "1",
+              "fieldName": "page"
             },
             {
-              "name": "value",
+              "name": "total",
               "type": {
-                "text": "string"
+                "text": "number"
               },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
-              "fieldName": "value"
+              "description": "Total number of pages.",
+              "default": "1",
+              "fieldName": "total"
+            },
+            {
+              "name": "siblings",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown on each side of the current page.",
+              "default": "1",
+              "fieldName": "siblings"
+            },
+            {
+              "name": "boundary",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown at each boundary.",
+              "default": "1",
+              "fieldName": "boundary"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every control.",
+              "default": "false",
+              "fieldName": "disabled"
             },
             {
               "name": "label",
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name for the list.",
+              "description": "Accessible name for the navigation landmark.",
               "default": "''",
               "fieldName": "label"
             }
@@ -11247,137 +13586,18 @@
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-list",
+          "tagName": "lm-pagination",
           "customElement": true,
-          "summary": "Selectable list with keyboard navigation."
+          "summary": "Accessible pagination with boundary pages, siblings and ellipses."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmList",
+          "name": "LmPagination",
           "declaration": {
-            "name": "LmList",
-            "module": "packages/components/src/list/list.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/page-grid/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPageGrid",
-          "declaration": {
-            "name": "LmPageGrid",
-            "module": "./page-grid.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutContainer",
-          "declaration": {
-            "name": "LayoutContainer",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutGap",
-          "declaration": {
-            "name": "LayoutGap",
-            "module": "../layout/shared.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/page-grid/page-grid.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Lays out a page in 12 columns on desktop, 8 on tablet and 4 on mobile.\n\nDirect children span the full width by default. Use `data-span` on a child\nto occupy columns; the span is clamped to the current mode.",
-          "name": "LmPageGrid",
-          "cssProperties": [
-            {
-              "description": "Column count override. Defaults to 12/8/4 by mode.",
-              "name": "--lm-page-columns"
-            },
-            {
-              "description": "Space between rows and columns.",
-              "name": "--lm-page-grid-gap"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Page sections.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "gap",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutGap | undefined"
-              },
-              "description": "Space between rows and columns. Defaults to the mode spacing.",
-              "attribute": "gap",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "container",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "attribute": "container",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "gap",
-              "type": {
-                "text": "LayoutGap | undefined"
-              },
-              "description": "Space between rows and columns. Defaults to the mode spacing.",
-              "fieldName": "gap"
-            },
-            {
-              "name": "container",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "fieldName": "container"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-page-grid",
-          "customElement": true,
-          "summary": "Twelve-column page grid driven by the inherited viewport mode."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPageGrid",
-          "declaration": {
-            "name": "LmPageGrid",
-            "module": "packages/components/src/page-grid/page-grid.ts"
+            "name": "LmPagination",
+            "module": "packages/components/src/pagination/pagination.ts"
           }
         }
       ]
@@ -11842,316 +14062,6 @@
           "declaration": {
             "name": "LmPanel",
             "module": "packages/components/src/panel/panel.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/pagination/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPagination",
-          "declaration": {
-            "name": "LmPagination",
-            "module": "./pagination.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaginationChangeDetail",
-          "declaration": {
-            "name": "PaginationChangeDetail",
-            "module": "./pagination.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaginationItem",
-          "declaration": {
-            "name": "PaginationItem",
-            "module": "./pagination.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/pagination/pagination.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Page navigation for lists and tables.\n\nPages are 1-based. The control renders boundary pages, siblings around the\ncurrent page and ellipses for gaps. Buttons are native, so keyboard and\nassistive technology support comes from the platform.",
-          "name": "LmPagination",
-          "cssProperties": [
-            {
-              "description": "Space between page controls.",
-              "name": "--lm-pagination-gap"
-            },
-            {
-              "description": "Minimum control size.",
-              "name": "--lm-pagination-size"
-            },
-            {
-              "description": "Control background.",
-              "name": "--lm-pagination-bg"
-            },
-            {
-              "description": "Control text color.",
-              "name": "--lm-pagination-color"
-            },
-            {
-              "description": "Current page background.",
-              "name": "--lm-pagination-current-bg"
-            },
-            {
-              "description": "Current page text color.",
-              "name": "--lm-pagination-current-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The navigation landmark.",
-              "name": "nav"
-            },
-            {
-              "description": "The ordered list.",
-              "name": "list"
-            },
-            {
-              "description": "Each list item.",
-              "name": "item"
-            },
-            {
-              "description": "Page buttons.",
-              "name": "button"
-            },
-            {
-              "description": "The current page button.",
-              "name": "current"
-            },
-            {
-              "description": "Previous page button.",
-              "name": "prev"
-            },
-            {
-              "description": "Next page button.",
-              "name": "next"
-            },
-            {
-              "description": "Truncation indicator.",
-              "name": "ellipsis"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "page",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Current page, 1-based.",
-              "default": "1",
-              "attribute": "page",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "total",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Total number of pages.",
-              "default": "1",
-              "attribute": "total",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "siblings",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown on each side of the current page.",
-              "default": "1",
-              "attribute": "siblings"
-            },
-            {
-              "kind": "field",
-              "name": "boundary",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown at each boundary.",
-              "default": "1",
-              "attribute": "boundary"
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables every control.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the navigation landmark.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "items",
-              "type": {
-                "text": "PaginationItem[]"
-              },
-              "description": "Pages to render, with `ellipsis` markers for gaps.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "maxPage",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "currentPage",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "setPage",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "page",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "renderButton",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "item",
-                  "type": {
-                    "text": "PaginationItem"
-                  }
-                }
-              ]
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the page changes. `detail` has `page` and `previousPage`.",
-              "name": "lm-change"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "page",
-              "type": {
-                "text": "number"
-              },
-              "description": "Current page, 1-based.",
-              "default": "1",
-              "fieldName": "page"
-            },
-            {
-              "name": "total",
-              "type": {
-                "text": "number"
-              },
-              "description": "Total number of pages.",
-              "default": "1",
-              "fieldName": "total"
-            },
-            {
-              "name": "siblings",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown on each side of the current page.",
-              "default": "1",
-              "fieldName": "siblings"
-            },
-            {
-              "name": "boundary",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown at each boundary.",
-              "default": "1",
-              "fieldName": "boundary"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables every control.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the navigation landmark.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-pagination",
-          "customElement": true,
-          "summary": "Accessible pagination with boundary pages, siblings and ellipses."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPagination",
-          "declaration": {
-            "name": "LmPagination",
-            "module": "packages/components/src/pagination/pagination.ts"
           }
         }
       ]
@@ -13253,6 +15163,391 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/popover/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPopover",
+          "declaration": {
+            "name": "LmPopover",
+            "module": "./popover.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PopoverTrigger",
+          "declaration": {
+            "name": "PopoverTrigger",
+            "module": "./popover.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/popover/popover.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A generic anchored popover with dialog semantics.\n\nThe trigger is supplied through the `trigger` slot and the content through\nthe default slot. The component only owns opening, closing, positioning and\nthe trigger ARIA; the content is entirely composed by the application.",
+          "name": "LmPopover",
+          "cssProperties": [
+            {
+              "description": "Inner padding of the dialog.",
+              "name": "--lm-popover-padding"
+            },
+            {
+              "description": "Minimum dialog width.",
+              "name": "--lm-popover-min-inline"
+            },
+            {
+              "description": "Maximum dialog width.",
+              "name": "--lm-popover-max-inline"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The floating surface.",
+              "name": "surface"
+            },
+            {
+              "description": "The dialog container.",
+              "name": "dialog"
+            },
+            {
+              "description": "The modal backdrop in the sheet presentation.",
+              "name": "backdrop"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The element that opens the popover.",
+              "name": "trigger"
+            },
+            {
+              "description": "The popover content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "trigger",
+              "privacy": "public",
+              "type": {
+                "text": "PopoverTrigger"
+              },
+              "description": "Interaction that opens the popover.",
+              "default": "'click'",
+              "attribute": "trigger",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables opening the popover.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when the trigger text is not enough.",
+              "default": "''",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "dialogId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "triggerElement",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "ariaTarget",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "savedTriggerAria",
+              "type": {
+                "text": "SavedTriggerAria | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "resolvedPresentation",
+              "type": {
+                "text": "'popover' | 'sheet'"
+              },
+              "description": "Effective presentation for the current viewport.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "default": "this.triggerElement",
+                  "type": {
+                    "text": "FloatingAnchor | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "default": "this.triggerElement",
+                  "type": {
+                    "text": "FloatingAnchor | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderSurface",
+              "privacy": "protected"
+            },
+            {
+              "kind": "field",
+              "name": "dialogElement",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "accessibleLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "contentChildren",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "firstFocusable",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "findTriggerElement",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusableTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restoreTriggerAria",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restoreAttribute",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleTriggerSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the popover opens. `detail.presentation` is effective.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Emitted when the popover closes. `detail.presentation` is effective.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "trigger",
+              "type": {
+                "text": "PopoverTrigger"
+              },
+              "description": "Interaction that opens the popover.",
+              "default": "'click'",
+              "fieldName": "trigger"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables opening the popover.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when the trigger text is not enough.",
+              "default": "''",
+              "fieldName": "ariaLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreOverlayElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-popover",
+          "customElement": true,
+          "summary": "Generic anchored popover with dialog semantics."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPopover",
+          "declaration": {
+            "name": "LmPopover",
+            "module": "packages/components/src/popover/popover.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/panel-zone/index.ts",
       "declarations": [],
       "exports": [
@@ -13811,391 +16106,6 @@
           "declaration": {
             "name": "LmPanelZone",
             "module": "packages/components/src/panel-zone/panel-zone.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/popover/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPopover",
-          "declaration": {
-            "name": "LmPopover",
-            "module": "./popover.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PopoverTrigger",
-          "declaration": {
-            "name": "PopoverTrigger",
-            "module": "./popover.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/popover/popover.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A generic anchored popover with dialog semantics.\n\nThe trigger is supplied through the `trigger` slot and the content through\nthe default slot. The component only owns opening, closing, positioning and\nthe trigger ARIA; the content is entirely composed by the application.",
-          "name": "LmPopover",
-          "cssProperties": [
-            {
-              "description": "Inner padding of the dialog.",
-              "name": "--lm-popover-padding"
-            },
-            {
-              "description": "Minimum dialog width.",
-              "name": "--lm-popover-min-inline"
-            },
-            {
-              "description": "Maximum dialog width.",
-              "name": "--lm-popover-max-inline"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The floating surface.",
-              "name": "surface"
-            },
-            {
-              "description": "The dialog container.",
-              "name": "dialog"
-            },
-            {
-              "description": "The modal backdrop in the sheet presentation.",
-              "name": "backdrop"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The element that opens the popover.",
-              "name": "trigger"
-            },
-            {
-              "description": "The popover content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "trigger",
-              "privacy": "public",
-              "type": {
-                "text": "PopoverTrigger"
-              },
-              "description": "Interaction that opens the popover.",
-              "default": "'click'",
-              "attribute": "trigger",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables opening the popover.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "ariaLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when the trigger text is not enough.",
-              "default": "''",
-              "attribute": "aria-label"
-            },
-            {
-              "kind": "field",
-              "name": "dialogId",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "triggerElement",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "ariaTarget",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "savedTriggerAria",
-              "type": {
-                "text": "SavedTriggerAria | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "resolvedPresentation",
-              "type": {
-                "text": "'popover' | 'sheet'"
-              },
-              "description": "Effective presentation for the current viewport.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "show",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "anchor",
-                  "default": "this.triggerElement",
-                  "type": {
-                    "text": "FloatingAnchor | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "toggle",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "anchor",
-                  "default": "this.triggerElement",
-                  "type": {
-                    "text": "FloatingAnchor | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "renderSurface",
-              "privacy": "protected"
-            },
-            {
-              "kind": "field",
-              "name": "dialogElement",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "accessibleLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "contentChildren",
-              "type": {
-                "text": "HTMLElement[]"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "firstFocusable",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "HTMLElement | null"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "findTriggerElement",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "HTMLElement | null"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "focusableTrigger",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "HTMLElement | null"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncTrigger",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "restoreTriggerAria",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "restoreAttribute",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "element",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handleTriggerSlotChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the popover opens. `detail.presentation` is effective.",
-              "name": "lm-open"
-            },
-            {
-              "description": "Emitted when the popover closes. `detail.presentation` is effective.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "trigger",
-              "type": {
-                "text": "PopoverTrigger"
-              },
-              "description": "Interaction that opens the popover.",
-              "default": "'click'",
-              "fieldName": "trigger"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables opening the popover.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "aria-label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when the trigger text is not enough.",
-              "default": "''",
-              "fieldName": "ariaLabel"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreOverlayElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-popover",
-          "customElement": true,
-          "summary": "Generic anchored popover with dialog semantics."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPopover",
-          "declaration": {
-            "name": "LmPopover",
-            "module": "packages/components/src/popover/popover.ts"
           }
         }
       ]

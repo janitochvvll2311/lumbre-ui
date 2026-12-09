@@ -33,6 +33,8 @@ Normative contracts live here. They are written in English because they are part
 - [Calendar](./components/calendar.md)
 - [Card](./components/card.md)
 - [Checkbox](./components/checkbox.md)
+- [Color picker](./components/color-picker.md)
+- [Color swatch](./components/color-swatch.md)
 - [Column](./components/column.md)
 - [Date picker](./components/date-picker.md)
 - [Date range picker](./components/date-range-picker.md)
