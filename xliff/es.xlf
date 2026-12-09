@@ -30,18 +30,6 @@
   <source>No results</source>
   <target state="translated">Sin resultados</target>
 </trans-unit>
-<trans-unit id="combobox.empty">
-  <source>No options</source>
-  <target state="translated">Sin opciones</target>
-</trans-unit>
-<trans-unit id="combobox.placeholder">
-  <source>Select an option</source>
-  <target state="translated">Selecciona una opción</target>
-</trans-unit>
-<trans-unit id="combobox.valueMissing">
-  <source>Please select an option.</source>
-  <target state="translated">Selecciona una opción.</target>
-</trans-unit>
 <trans-unit id="dialog.close">
   <source>Close</source>
   <target state="translated">Cerrar</target>

@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **Fases 1–3.5 completadas; Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table`, `lm-tree` y `lm-combobox` ya están implementados; quedan `lm-date-picker` y la validación con apps piloto. Router y wrappers React están hechos. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta la fase de publicación del repositorio.
+> Estado: **Fases 1–3.5 completadas; Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table` y `lm-tree` ya están implementados; quedan `lm-date-picker` y la validación con apps piloto. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Router y wrappers React están hechos. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta la fase de publicación del repositorio.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -280,18 +280,17 @@ lm-select
 
 **Alcance:**
 
-| Componente       | Fase | Presentación                                     |
-| ---------------- | ---- | ------------------------------------------------ |
-| `lm-select`      | 1    | Popover ↔ sheet                                  |
-| `lm-dropdown`    | 2    | Popover ↔ sheet                                  |
-| `lm-menu`        | 3    | Popover ↔ sheet                                  |
-| `lm-combobox`    | 4    | Popover ↔ sheet a pantalla completa con búsqueda |
-| `lm-date-picker` | 4    | Popover con calendario ↔ sheet                   |
-| `lm-tooltip`     | 2    | Sin modal; `trigger="hover\|focus\|click"`       |
-| `lm-dialog`      | 2    | `layout`, no `presentation`                      |
-| `lm-tabs`        | 3    | Scroll horizontal, sin dropdown                  |
-| `lm-table`       | 4    | Tabla ↔ tarjetas, receta responsive              |
-| `lm-toast`       | 2    | Fijo con safe-area                               |
+| Componente       | Fase | Presentación                               |
+| ---------------- | ---- | ------------------------------------------ |
+| `lm-select`      | 1    | Popover ↔ sheet                            |
+| `lm-dropdown`    | 2    | Popover ↔ sheet                            |
+| `lm-menu`        | 3    | Popover ↔ sheet                            |
+| `lm-date-picker` | 4    | Popover con calendario ↔ sheet             |
+| `lm-tooltip`     | 2    | Sin modal; `trigger="hover\|focus\|click"` |
+| `lm-dialog`      | 2    | `layout`, no `presentation`                |
+| `lm-tabs`        | 3    | Scroll horizontal, sin dropdown            |
+| `lm-table`       | 4    | Tabla ↔ tarjetas, receta responsive        |
+| `lm-toast`       | 2    | Fijo con safe-area                         |
 
 **Diálogo.** Usa `layout="dialog|task|fullscreen"`:
 
@@ -612,7 +611,7 @@ Estado: **en curso**.
 
 - [x] `lm-table` — tabla simple.
 - [x] `lm-tree` / `lm-tree-item` — selección simple/múltiple y lazy con `has-children` + `lm-expand`.
-- [x] `lm-combobox` — búsqueda, filtrado sin acentos y presentación adaptativa.
+- `lm-combobox` — **descartado**. Para listas cortas se usa `lm-select`; para búsqueda inline se compone `lm-input` + `lm-popover` + `lm-list`/`lm-option` + `lm-empty-state`; para búsqueda modal, `lm-command-palette`. No se publica como componente propio.
 - [ ] `lm-date-picker`.
 - [ ] Validar la fase con las apps piloto antes de cerrarla.
 - [ ] Documentar la receta tabla ↔ tarjetas.
@@ -670,7 +669,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 ## 14. Próximos pasos
 
 1. Mantener actualizado el estado en `PLAN.md` y `README.md`.
-2. Cerrar la Fase 4: implementar `lm-combobox` y `lm-date-picker`, validarlos con las apps piloto y documentar la receta tabla ↔ tarjetas.
+2. Cerrar la Fase 4: implementar `lm-date-picker` si las apps piloto lo necesitan, validar la fase y documentar la receta tabla ↔ tarjetas. `lm-combobox` queda descartado.
 3. Completar la hidratación SSR y sus tests de browser.
 4. Avanzar la Fase 5: wrappers Vue, catálogos de locale, set de iconos propio y congelación de API.
 5. Proteger `main` al llegar a la fase de publicación del repositorio y cerrar la política de contribución/DCO.
@@ -757,3 +756,4 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-03 | Token npm de `@lumbre-ui` configurado                      | La cuenta es owner de `@lumbre-ui`; dry-run con `Access: public`                              |
 | 2026-12-03 | Publicados `@lumbre-ui/{tokens,core,components}@0.0.0`     | Reserva de nombres; `license: MIT` como supuesto de trabajo                                   |
 | 2026-12-03 | Licencia MIT confirmada                                    | Se añade `LICENSE` a la raíz y a cada paquete; DCO para contribuciones                        |
+| 2026-12-09 | `lm-combobox` descartado antes de `1.0`                    | Redundante con `lm-select`; la búsqueda inline se compone con input + popover + list          |

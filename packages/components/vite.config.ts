@@ -23,7 +23,6 @@ export default defineConfig({
         'card/index': fileURLToPath(new URL('./src/card/index.ts', import.meta.url)),
         'checkbox/index': fileURLToPath(new URL('./src/checkbox/index.ts', import.meta.url)),
         'cluster/index': fileURLToPath(new URL('./src/cluster/index.ts', import.meta.url)),
-        'combobox/index': fileURLToPath(new URL('./src/combobox/index.ts', import.meta.url)),
         'command-palette/index': fileURLToPath(
           new URL('./src/command-palette/index.ts', import.meta.url),
         ),
