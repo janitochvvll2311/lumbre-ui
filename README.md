@@ -2,7 +2,7 @@
 
 Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 
-**Estado:** Fases 1, 2 y 3 completadas. Router con SSR y rutas anidadas; sticky points y snapping reutilizable en core. Siguiente: validar la Fase 4 con apps piloto o avanzar la Fase 5. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta que el repositorio sea público.
+**Estado:** Fases 1–3.5 completadas; Fase 4 en curso y Fase 5 parcialmente iniciada. Router con SSR y rutas anidadas, wrappers React, sticky points y snapping reutilizable en core. Pendientes de Fase 4: `lm-combobox`, `lm-date-picker` y la validación con apps piloto. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta la fase de publicación del repositorio.
 
 - Paquetes previstos: `@lumbre-ui/*`
 - Etiquetas: `<lm-*>`
@@ -32,7 +32,7 @@ The playground is served at `http://0.0.0.0:5179` and through the HTTPS proxy at
 - `@lumbre-ui/tokens` — tokens DTCG, `tokens.css`, `base.css`, `tokens.js` y `tokens.d.ts`.
 - `@lumbre-ui/core` — `LumbreElement`, `defineElement`, `emit` y `ViewportController`.
 - `@lumbre-ui/router` — `RouterController` sobre `URLPattern`, con polyfill condicional y navegación SPA.
-- `@lumbre-ui/components` — componentes publicados; hoy incluye `lm-accordion`, `lm-badge`, `lm-breadcrumb`, `lm-button`, `lm-card`, `lm-checkbox`, `lm-cluster`, `lm-dialog`, `lm-divider`, `lm-drawer`, `lm-dropdown`, `lm-format-bytes`, `lm-format-date`, `lm-format-number`, `lm-grid`, `lm-icon`, `lm-input`, `lm-menu`, `lm-option`, `lm-page-grid`, `lm-pagination`, `lm-panel`, `lm-panel-zone`, `lm-panel-group`, `lm-radio`, `lm-radio-group`, `lm-relative-time`, `lm-scrollbar`, `lm-select`, `lm-slider`, `lm-spinner`, `lm-stack`, `lm-switch`, `lm-tabs`, `lm-textarea`, `lm-toast`, `lm-tooltip` y `lm-window`.
+- `@lumbre-ui/components` — componentes publicados; hoy incluye `lm-accordion`, `lm-alert`, `lm-badge`, `lm-breadcrumb`, `lm-button`, `lm-card`, `lm-checkbox`, `lm-cluster`, `lm-command-item`, `lm-command-palette`, `lm-dialog`, `lm-divider`, `lm-drawer`, `lm-dropdown`, `lm-empty-state`, `lm-field`, `lm-form`, `lm-format-bytes`, `lm-format-date`, `lm-format-number`, `lm-grid`, `lm-icon`, `lm-input`, `lm-list`, `lm-list-item`, `lm-menu`, `lm-option`, `lm-page-grid`, `lm-pagination`, `lm-panel`, `lm-panel-zone`, `lm-panel-group`, `lm-popover`, `lm-progress`, `lm-radio`, `lm-radio-group`, `lm-relative-time`, `lm-scrollbar`, `lm-select`, `lm-skeleton`, `lm-slider`, `lm-spinner`, `lm-stack`, `lm-switch`, `lm-table`, `lm-tabs`, `lm-textarea`, `lm-toast`, `lm-tooltip`, `lm-tree`, `lm-tree-item` y `lm-window`.
 - `@lumbre-ui/react` — wrappers React generados desde el Custom Elements Manifest, con props tipadas y eventos `onLm*`.
 
 ## Licencia

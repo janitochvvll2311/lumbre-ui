@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **Fases 1, 2 y 3 completadas**. Router con SSR y rutas anidadas, sticky points y snapping reutilizable en core. Siguiente: validar la Fase 4 con apps piloto o avanzar la Fase 5. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta que el repositorio sea público.
+> Estado: **Fases 1–3.5 completadas; Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table` y `lm-tree` ya están implementados; quedan `lm-combobox`, `lm-date-picker` y la validación con apps piloto. Router y wrappers React están hechos. Deuda de Fase 0 cerrada salvo la protección de `main`, aplazada hasta la fase de publicación del repositorio.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -502,7 +502,7 @@ FloatingController → tooltip/dialog/dropdown/select
 - [x] Vite library mode, entry por componente y `exports` map.
 - [x] ESLint + `eslint-plugin-lit-a11y` + Prettier.
 - [x] CI con lint, typecheck, test, build y `bun pm pack`; `oven-sh/setup-bun`.
-- [ ] Protección de `main` en GitHub — aplazada hasta que el repositorio sea público.
+- [ ] Protección de `main` en GitHub — aplazada hasta la fase de publicación del repositorio.
 - [x] Changesets configurado.
 - [x] `bun publish --recursive --dry-run` validado con el token de `/tools`.
 
@@ -569,13 +569,14 @@ Estado: **completada**.
 - [x] Primitivas de apoyo: `lm-stack`, `lm-cluster` y `lm-grid` con container queries.
 - [x] `lm-page-grid` 12/8/4 para estructura de página con `data-viewport`.
 - [x] `lm-option` con contenido rico y `LumbreItemElement`/`ItemCollectionController` para select y menús.
-- [x] Decisión: `lm-field`, `lm-label` y `lm-help-text` no se publican como elementos. La API de extensión para controles propios queda fuera de esta fase y en curso en la feature «API de extensión para formularios».
+- [x] `lm-field` y `lm-form` como composición de etiqueta, ayuda, error y coordinación de formularios nativos.
+- [x] API de extensión para controles propios: `FormFieldController`, `renderFormField` y `LumbreFormControl`.
 
 ### Fase 2 — Overlays
 
 Estado: **completada**.
 
-`lm-tooltip`, `lm-dropdown`, `lm-dialog`, `lm-drawer`, `lm-toast`.
+`lm-tooltip`, `lm-dropdown`, `lm-dialog`, `lm-drawer`, `lm-toast`, `lm-popover`, `lm-command-palette`.
 
 Incluye `FloatingController`, foco atrapado, scroll lock, Escape y posicionamiento con fallback. `lm-dialog` usa `layout="dialog|task|fullscreen"`; `lm-drawer` cubre también el bottom sheet; `lm-dropdown` usa `presentation`; `lm-tooltip` expone `trigger` para táctil.
 
@@ -591,22 +592,47 @@ Estado: **completada**.
 
 **Menús multinivel:** la navegación con puntero usa la regla de lazo geométrico entre el cursor y las cuatro esquinas del área del submenú, no un simple `mouseleave`. Si el cursor sale del trigger y no alcanza el submenú en 50 ms, el submenú se cierra; si entra en el lazo, se mantiene abierto aunque cruce otros ítems. Implementado como `SafeTriangleController` en core.
 
+### Fase 3.5 — Datos, feedback y composición
+
+Estado: **completada**.
+
+- [x] `lm-list` y `lm-list-item` con selección simple/múltiple, roving focus y eventos puros.
+- [x] `lm-table` simple.
+- [x] `lm-tree` y `lm-tree-item` con selección simple/múltiple y carga lazy mediante `has-children` + `lm-expand`.
+- [x] `lm-empty-state`.
+- [x] `lm-skeleton` generalizado (`count`, `direction`, `radius`, `aspect-ratio`, `last-width`, `animation`, `label`).
+- [x] `lm-alert` con tones, slots y cierre.
+- [x] `lm-progress` lineal y circular, determinado e indeterminado.
+- [x] `lm-popover` genérico sobre `LumbreOverlayElement`.
+- [x] `lm-command-palette` y `lm-command-item` con búsqueda, teclado y `lm-select` puro.
+
 ### Fase 4 — Componentes complejos
 
-`lm-combobox`, `lm-date-picker`, `lm-table`, `lm-tree`.
+Estado: **en curso**.
 
-Solo si las apps propias lo necesitan; son los de mayor coste de accesibilidad y mantenimiento. Combobox y date-picker son adaptativos; `lm-table` documenta la receta tabla ↔ tarjetas.
+- [x] `lm-table` — tabla simple.
+- [x] `lm-tree` / `lm-tree-item` — selección simple/múltiple y lazy con `has-children` + `lm-expand`.
+- [ ] `lm-combobox`.
+- [ ] `lm-date-picker`.
+- [ ] Validar la fase con las apps piloto antes de cerrarla.
+- [ ] Documentar la receta tabla ↔ tarjetas.
+
+Solo se implementa lo que las apps propias necesiten; son los componentes de mayor coste de accesibilidad y mantenimiento. Combobox y date-picker son adaptativos.
 
 `lm-window` (ventana flotante con drag, resize y header opcional) se adelantó como primitiva experimental reutilizando el lenguaje de overlays.
 
 ### Fase 5 — Ecosistema y v1.0
 
-- Router propio `@lumbre-ui/router` con `URLPattern` nativo y polyfill condicional (ADR 0005): hecho, con SSR, rutas anidadas y resolución síncrona inicial.
-- Wrappers React `@lumbre-ui/react` generados desde el CEM: hecho. Wrappers Vue pendientes.
-- SSR completo e hidratación.
-- Catálogos de locale completos y traducciones adicionales.
-- Documentación pública.
-- Congelación de API y release `1.0.0`.
+Estado: **en curso**.
+
+- [x] Router propio `@lumbre-ui/router` con `URLPattern` nativo y polyfill condicional (ADR 0005): SSR, rutas anidadas y resolución síncrona inicial.
+- [x] Wrappers React `@lumbre-ui/react` generados desde el CEM.
+- [ ] Wrappers Vue.
+- [ ] SSR completo e hidratación con tests de browser.
+- [ ] Catálogos de locale completos y traducciones adicionales.
+- [ ] Documentación pública.
+- [ ] Set de iconos propio.
+- [ ] Congelación de API y release `1.0.0`.
 
 ## 12. MVP: 8–10 componentes públicos
 
@@ -644,10 +670,10 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 ## 14. Próximos pasos
 
 1. Mantener actualizado el estado en `PLAN.md` y `README.md`.
-2. Validar la Fase 4 (`lm-table`, `lm-tree`, `lm-combobox`, `lm-date-picker`) con las apps piloto antes de implementarla.
+2. Cerrar la Fase 4: implementar `lm-combobox` y `lm-date-picker`, validarlos con las apps piloto y documentar la receta tabla ↔ tarjetas.
 3. Completar la hidratación SSR y sus tests de browser.
-4. Avanzar la Fase 5: wrappers, catálogos de locale, set de iconos propio y congelación de API.
-5. Proteger `main` cuando el repositorio sea público y cerrar la política de contribución/DCO.
+4. Avanzar la Fase 5: wrappers Vue, catálogos de locale, set de iconos propio y congelación de API.
+5. Proteger `main` al llegar a la fase de publicación del repositorio y cerrar la política de contribución/DCO.
 
 ## 15. Decisiones de diseño y proceso
 
