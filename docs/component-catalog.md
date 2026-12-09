@@ -52,24 +52,22 @@ Decision values:
 
 `lm-combobox` was dropped. For short lists use `lm-select`; for inline search
 compose `lm-input` + `lm-popover` + `lm-list`/`lm-option` + `lm-empty-state`;
-for modal search use `lm-command-palette`.
+for modal search compose `lm-dialog` + `lm-input` + `lm-list`.
 
 ## Overlays and feedback
 
-| Tag                  | Use                                            | Composes with           | Decision            |
-| -------------------- | ---------------------------------------------- | ----------------------- | ------------------- |
-| `lm-tooltip`         | Short, non-interactive description             | Any trigger             | Keep                |
-| `lm-popover`         | Generic anchored surface with dialog semantics | Forms, lists, menus     | Keep                |
-| `lm-dialog`          | Centered modal decision surface                | Forms, tables, details  | Keep                |
-| `lm-drawer`          | Side or bottom modal panel                     | Forms, filters, details | Keep                |
-| `lm-dropdown`        | Anchored single-select of rich options         | Options, buttons        | Review              |
-| `lm-toast`           | Transient global notification                  | App shell               | Keep                |
-| `lm-alert`           | Inline semantic message                        | Forms, cards, pages     | Keep                |
-| `lm-progress`        | Determinate or indeterminate progress          | Tables, uploads         | Keep                |
-| `lm-skeleton`        | Loading placeholder shapes                     | Lists, tables, cards    | Keep                |
-| `lm-empty-state`     | Empty or zero-results message                  | Tables, lists, search   | Keep                |
-| `lm-command-palette` | Modal searchable command list                  | Command item            | Keep (experimental) |
-| `lm-command-item`    | Command with keywords and shortcut             | Command palette         | Keep (experimental) |
+| Tag              | Use                                            | Composes with           | Decision |
+| ---------------- | ---------------------------------------------- | ----------------------- | -------- |
+| `lm-tooltip`     | Short, non-interactive description             | Any trigger             | Keep     |
+| `lm-popover`     | Generic anchored surface with dialog semantics | Forms, lists, menus     | Keep     |
+| `lm-dialog`      | Centered modal decision surface                | Forms, tables, details  | Keep     |
+| `lm-drawer`      | Side or bottom modal panel                     | Forms, filters, details | Keep     |
+| `lm-dropdown`    | Anchored single-select of rich options         | Options, buttons        | Review   |
+| `lm-toast`       | Transient global notification                  | App shell               | Keep     |
+| `lm-alert`       | Inline semantic message                        | Forms, cards, pages     | Keep     |
+| `lm-progress`    | Determinate or indeterminate progress          | Tables, uploads         | Keep     |
+| `lm-skeleton`    | Loading placeholder shapes                     | Lists, tables, cards    | Keep     |
+| `lm-empty-state` | Empty or zero-results message                  | Tables, lists, search   | Keep     |
 
 `lm-dropdown` overlaps with `lm-select` (rich single selection) and `lm-menu`
 (actions). Keep it only if apps need a non-form rich picker; otherwise prefer
@@ -105,9 +103,42 @@ select or menu and drop it before `1.0`.
 
 ## Dropped
 
-| Tag           | Reason                                                                                       |
-| ------------- | -------------------------------------------------------------------------------------------- |
-| `lm-combobox` | Redundant with `lm-select` and composable from input + popover + list; removed before `1.0`. |
+| Tag                  | Reason                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| `lm-combobox`        | Redundant with `lm-select` and composable from input + popover + list; removed before `1.0`.  |
+| `lm-command-palette` | Composable from dialog + input + list; removed to avoid a second modal search implementation. |
+| `lm-command-item`    | Only existed for the command palette.                                                         |
+
+## Pair review
+
+### `lm-stack` / `lm-cluster`
+
+Keep both. They share `gapAlignmentStyles` and only differ in axis and wrapping:
+`stack` is a vertical flow, `cluster` is a wrapping inline row. Merging them
+into one `lm-flow` would save one tag but add `direction`/`wrap` configuration
+to every template. The pair costs about 1 kB each and keeps intent explicit.
+
+### `*-item` pairs
+
+| Pair                                   | Decision | Reason                                                                                                                            |
+| -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `lm-accordion` + `lm-accordion-item`   | Keep     | The item owns the heading, native button, panel and `aria-expanded`/`aria-controls`.                                              |
+| `lm-breadcrumb` + `lm-breadcrumb-item` | Keep     | The item owns link/current semantics and the separator; it is the thinnest pair but still avoids `::slotted` CSS and manual ARIA. |
+| `lm-list` + `lm-list-item`             | Keep     | The item owns value, selection, disabled and media/description slots.                                                             |
+| `lm-menu` + `lm-menu-item`             | Keep     | The item owns link/button semantics, submenu trigger and safe-triangle behavior.                                                  |
+| `lm-tree` + `lm-tree-item`             | Keep     | The item owns expansion, lazy children, selection and `treeitem` semantics.                                                       |
+| `lm-option`                            | Keep     | Rich option shared by select and menu; not a pair but the same item contract.                                                     |
+
+Removing an item element would move its slots, state and ARIA into the parent,
+making the parent larger and preventing per-item composition. None of the
+remaining pairs are redundant.
+
+### `lm-dropdown`
+
+Recommendation: **remove**. It is a 544-line non-form rich picker.
+`lm-select` already supports rich options and form integration (omit `name` for
+a non-form picker), and `lm-menu` covers action lists. Keep it only if a pilot
+app needs a persistent-value rich picker that must not look like a form field.
 
 ## Main overlaps to resolve before `1.0`
 
@@ -117,5 +148,3 @@ select or menu and drop it before `1.0`.
    behavior; otherwise document a recipe with `lm-stack` and tokens.
 3. **`lm-scrollbar`**: keep only if custom scrollbars are a real product need.
 4. **`lm-window`**: validate with a pilot app; it overlaps with panel groups.
-5. **`lm-command-palette`**: keep if global keyboard navigation is a product
-   requirement; otherwise compose dialog + input + list.

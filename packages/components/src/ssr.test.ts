@@ -15,8 +15,6 @@ import './breadcrumb/breadcrumb-item.js';
 import './card/card.js';
 import './checkbox/checkbox.js';
 import './cluster/cluster.js';
-import './command-palette/command-palette.js';
-import './command-palette/command-item.js';
 import './dialog/dialog.js';
 import './divider/divider.js';
 import './drawer/drawer.js';
@@ -87,13 +85,6 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
     >`,
   ],
   ['lm-cluster', html`<lm-cluster><span>A</span></lm-cluster>`],
-  [
-    'lm-command-palette',
-    html`<lm-command-palette label="Commands"
-      ><lm-command-item value="home" label="Go home"></lm-command-item
-    ></lm-command-palette>`,
-  ],
-  ['lm-command-item', html`<lm-command-item value="home" label="Go home"></lm-command-item>`],
   ['lm-divider', html`<lm-divider></lm-divider>`],
   [
     'lm-dialog',
