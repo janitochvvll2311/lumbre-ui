@@ -7,6 +7,7 @@ export const calendarStyles = css`
 
     --lm-calendar-day-size: 2.25rem;
     --lm-calendar-gap: 2px;
+    --lm-calendar-row-gap: 4px;
     --lm-calendar-bg: var(--lm-color-surface-raised, #ffffff);
     --lm-calendar-fg: var(--lm-color-text, #16181d);
     --lm-calendar-muted: var(--lm-color-text-muted, #5b6472);
@@ -97,7 +98,7 @@ export const calendarStyles = css`
     display: flex;
     flex-direction: column;
     /* Weeks stay separated vertically; columns inside a week touch. */
-    gap: var(--lm-calendar-gap);
+    gap: var(--lm-calendar-row-gap);
   }
 
   .weekdays,

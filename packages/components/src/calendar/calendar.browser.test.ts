@@ -81,7 +81,7 @@ describe('lm-calendar in the browser', () => {
     expect(middle).not.toBeNull();
     expect(end).not.toBeNull();
     expect(getComputedStyle(week as HTMLElement).columnGap).toBe('0px');
-    expect(parseFloat(getComputedStyle(weeks as HTMLElement).rowGap)).toBeGreaterThan(0);
+    expect(getComputedStyle(weeks as HTMLElement).rowGap).toBe('4px');
     expect(weekRows?.[1]?.getBoundingClientRect().top ?? 0).toBeGreaterThan(
       weekRows?.[0]?.getBoundingClientRect().bottom ?? 0,
     );
