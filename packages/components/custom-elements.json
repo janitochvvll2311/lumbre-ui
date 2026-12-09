@@ -6508,6 +6508,194 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/dialog/dialog.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A modal dialog with a native `<dialog>` surface.\n\n`dialog` is a centered decision surface. `task` grows on desktop and becomes\nfullscreen on mobile or in a container below 40rem. `fullscreen` is an\nexplicit variant. Bottom sheets live in `lm-drawer` with\n`placement=\"bottom\"`.",
+          "name": "LmDialog",
+          "cssProperties": [
+            {
+              "description": "Maximum width for dialog/task layouts.",
+              "name": "--lm-dialog-max-inline"
+            },
+            {
+              "description": "Maximum height.",
+              "name": "--lm-dialog-max-block"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native dialog surface.",
+              "name": "dialog"
+            },
+            {
+              "description": "The header wrapper.",
+              "name": "header"
+            },
+            {
+              "description": "The title element.",
+              "name": "title"
+            },
+            {
+              "description": "The close button.",
+              "name": "close"
+            },
+            {
+              "description": "The body wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "The footer wrapper.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Dialog body.",
+              "name": ""
+            },
+            {
+              "description": "Header content. Takes precedence over `label`.",
+              "name": "header"
+            },
+            {
+              "description": "Footer actions.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "layout",
+              "privacy": "public",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Requested layout.",
+              "default": "'dialog'",
+              "attribute": "layout",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "viewport",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ViewportController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "containerWidth",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLayout",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Effective layout after the mobile/container fallback.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openDetail",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Record<string, unknown>"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the dialog opens. `detail.layout` is effective.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Cancelable before closing. `detail.reason` is the source.",
+              "name": "lm-before-close"
+            },
+            {
+              "description": "Emitted when the dialog closes. `detail.reason` is the source.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "layout",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Requested layout.",
+              "default": "'dialog'",
+              "fieldName": "layout"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreModalElement",
+            "package": "@lumbre-ui/core/modal"
+          },
+          "tagName": "lm-dialog",
+          "customElement": true,
+          "summary": "Adaptive modal dialog with focus trap, scroll lock and Escape."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDialog",
+          "declaration": {
+            "name": "LmDialog",
+            "module": "packages/components/src/dialog/dialog.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/dialog/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDialog",
+          "declaration": {
+            "name": "LmDialog",
+            "module": "./dialog.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DialogLayout",
+          "declaration": {
+            "name": "DialogLayout",
+            "module": "./dialog.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/divider/divider.ts",
       "declarations": [
         {
@@ -6611,6 +6799,158 @@
           "declaration": {
             "name": "LmDivider",
             "module": "./divider.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/empty-state/empty-state.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A centered empty-state message with optional icon and actions.",
+          "name": "LmEmptyState",
+          "cssParts": [
+            {
+              "description": "The centered container.",
+              "name": "base"
+            },
+            {
+              "description": "Icon wrapper.",
+              "name": "icon"
+            },
+            {
+              "description": "Heading.",
+              "name": "heading"
+            },
+            {
+              "description": "Description.",
+              "name": "description"
+            },
+            {
+              "description": "Action wrapper.",
+              "name": "actions"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Additional content.",
+              "name": ""
+            },
+            {
+              "description": "Leading icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Replaces the heading.",
+              "name": "heading"
+            },
+            {
+              "description": "Replaces the description.",
+              "name": "description"
+            },
+            {
+              "description": "Action buttons.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Main message.",
+              "default": "''",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Supporting message.",
+              "default": "''",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "compact",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reduces vertical padding.",
+              "default": "false",
+              "attribute": "compact",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Main message.",
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Supporting message.",
+              "default": "''",
+              "fieldName": "description"
+            },
+            {
+              "name": "compact",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reduces vertical padding.",
+              "default": "false",
+              "fieldName": "compact"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-empty-state",
+          "customElement": true,
+          "summary": "Empty-state placeholder."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmEmptyState",
+          "declaration": {
+            "name": "LmEmptyState",
+            "module": "packages/components/src/empty-state/empty-state.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/empty-state/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmEmptyState",
+          "declaration": {
+            "name": "LmEmptyState",
+            "module": "./empty-state.js"
           }
         }
       ]
@@ -6803,346 +7143,6 @@
           "declaration": {
             "name": "DrawerSize",
             "module": "./drawer.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/dialog/dialog.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A modal dialog with a native `<dialog>` surface.\n\n`dialog` is a centered decision surface. `task` grows on desktop and becomes\nfullscreen on mobile or in a container below 40rem. `fullscreen` is an\nexplicit variant. Bottom sheets live in `lm-drawer` with\n`placement=\"bottom\"`.",
-          "name": "LmDialog",
-          "cssProperties": [
-            {
-              "description": "Maximum width for dialog/task layouts.",
-              "name": "--lm-dialog-max-inline"
-            },
-            {
-              "description": "Maximum height.",
-              "name": "--lm-dialog-max-block"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The native dialog surface.",
-              "name": "dialog"
-            },
-            {
-              "description": "The header wrapper.",
-              "name": "header"
-            },
-            {
-              "description": "The title element.",
-              "name": "title"
-            },
-            {
-              "description": "The close button.",
-              "name": "close"
-            },
-            {
-              "description": "The body wrapper.",
-              "name": "body"
-            },
-            {
-              "description": "The footer wrapper.",
-              "name": "footer"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Dialog body.",
-              "name": ""
-            },
-            {
-              "description": "Header content. Takes precedence over `label`.",
-              "name": "header"
-            },
-            {
-              "description": "Footer actions.",
-              "name": "footer"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "layout",
-              "privacy": "public",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Requested layout.",
-              "default": "'dialog'",
-              "attribute": "layout",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "viewport",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ViewportController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "containerWidth",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "observer",
-              "type": {
-                "text": "ResizeObserver | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "resolvedLayout",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Effective layout after the mobile/container fallback.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "closeLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "protected",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "openDetail",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "Record<string, unknown>"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the dialog opens. `detail.layout` is effective.",
-              "name": "lm-open"
-            },
-            {
-              "description": "Cancelable before closing. `detail.reason` is the source.",
-              "name": "lm-before-close"
-            },
-            {
-              "description": "Emitted when the dialog closes. `detail.reason` is the source.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "layout",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Requested layout.",
-              "default": "'dialog'",
-              "fieldName": "layout"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreModalElement",
-            "package": "@lumbre-ui/core/modal"
-          },
-          "tagName": "lm-dialog",
-          "customElement": true,
-          "summary": "Adaptive modal dialog with focus trap, scroll lock and Escape."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDialog",
-          "declaration": {
-            "name": "LmDialog",
-            "module": "packages/components/src/dialog/dialog.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/dialog/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDialog",
-          "declaration": {
-            "name": "LmDialog",
-            "module": "./dialog.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DialogLayout",
-          "declaration": {
-            "name": "DialogLayout",
-            "module": "./dialog.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/empty-state/empty-state.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A centered empty-state message with optional icon and actions.",
-          "name": "LmEmptyState",
-          "cssParts": [
-            {
-              "description": "The centered container.",
-              "name": "base"
-            },
-            {
-              "description": "Icon wrapper.",
-              "name": "icon"
-            },
-            {
-              "description": "Heading.",
-              "name": "heading"
-            },
-            {
-              "description": "Description.",
-              "name": "description"
-            },
-            {
-              "description": "Action wrapper.",
-              "name": "actions"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Additional content.",
-              "name": ""
-            },
-            {
-              "description": "Leading icon.",
-              "name": "icon"
-            },
-            {
-              "description": "Replaces the heading.",
-              "name": "heading"
-            },
-            {
-              "description": "Replaces the description.",
-              "name": "description"
-            },
-            {
-              "description": "Action buttons.",
-              "name": "actions"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "heading",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Main message.",
-              "default": "''",
-              "attribute": "heading"
-            },
-            {
-              "kind": "field",
-              "name": "description",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Supporting message.",
-              "default": "''",
-              "attribute": "description"
-            },
-            {
-              "kind": "field",
-              "name": "compact",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Reduces vertical padding.",
-              "default": "false",
-              "attribute": "compact",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "heading",
-              "type": {
-                "text": "string"
-              },
-              "description": "Main message.",
-              "default": "''",
-              "fieldName": "heading"
-            },
-            {
-              "name": "description",
-              "type": {
-                "text": "string"
-              },
-              "description": "Supporting message.",
-              "default": "''",
-              "fieldName": "description"
-            },
-            {
-              "name": "compact",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Reduces vertical padding.",
-              "default": "false",
-              "fieldName": "compact"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-empty-state",
-          "customElement": true,
-          "summary": "Empty-state placeholder."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmEmptyState",
-          "declaration": {
-            "name": "LmEmptyState",
-            "module": "packages/components/src/empty-state/empty-state.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/empty-state/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmEmptyState",
-          "declaration": {
-            "name": "LmEmptyState",
-            "module": "./empty-state.js"
           }
         }
       ]
@@ -10451,6 +10451,243 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/option/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "./option.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/option/option.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A rich option for `lm-select`, `lm-list` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout. Selection\nstate is managed by the parent component.",
+          "name": "LmOption",
+          "cssProperties": [
+            {
+              "description": "Minimum row height (2.25rem by default).",
+              "name": "--lm-option-min-block"
+            },
+            {
+              "description": "Space between media and content.",
+              "name": "--lm-option-gap"
+            },
+            {
+              "description": "Primary text color.",
+              "name": "--lm-option-label-color"
+            },
+            {
+              "description": "Secondary text color.",
+              "name": "--lm-option-description-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The item row.",
+              "name": "base"
+            },
+            {
+              "description": "The media wrapper.",
+              "name": "media"
+            },
+            {
+              "description": "The label and description wrapper.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Arbitrary option content.",
+              "name": ""
+            },
+            {
+              "description": "Optional visual content such as an avatar or icon.",
+              "name": "media"
+            },
+            {
+              "description": "Primary text.",
+              "name": "label"
+            },
+            {
+              "description": "Secondary text.",
+              "name": "description"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the option is selected. Managed by the parent listbox.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the option is selected. Managed by the parent listbox.",
+              "default": "false",
+              "fieldName": "selected"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreItemElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-option",
+          "customElement": true,
+          "summary": "Rich selectable option with arbitrary content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "packages/components/src/option/option.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/page-grid/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPageGrid",
+          "declaration": {
+            "name": "LmPageGrid",
+            "module": "./page-grid.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutContainer",
+          "declaration": {
+            "name": "LayoutContainer",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutGap",
+          "declaration": {
+            "name": "LayoutGap",
+            "module": "../layout/shared.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/page-grid/page-grid.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lays out a page in 12 columns on desktop, 8 on tablet and 4 on mobile.\n\nDirect children span the full width by default. Use `data-span` on a child\nto occupy columns; the span is clamped to the current mode.",
+          "name": "LmPageGrid",
+          "cssProperties": [
+            {
+              "description": "Column count override. Defaults to 12/8/4 by mode.",
+              "name": "--lm-page-columns"
+            },
+            {
+              "description": "Space between rows and columns.",
+              "name": "--lm-page-grid-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Page sections.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutGap | undefined"
+              },
+              "description": "Space between rows and columns. Defaults to the mode spacing.",
+              "attribute": "gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "attribute": "container",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "gap",
+              "type": {
+                "text": "LayoutGap | undefined"
+              },
+              "description": "Space between rows and columns. Defaults to the mode spacing.",
+              "fieldName": "gap"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "fieldName": "container"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-page-grid",
+          "customElement": true,
+          "summary": "Twelve-column page grid driven by the inherited viewport mode."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPageGrid",
+          "declaration": {
+            "name": "LmPageGrid",
+            "module": "packages/components/src/page-grid/page-grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/menu/index.ts",
       "declarations": [],
       "exports": [
@@ -11141,243 +11378,6 @@
           "declaration": {
             "name": "LmMenu",
             "module": "packages/components/src/menu/menu.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/option/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmOption",
-          "declaration": {
-            "name": "LmOption",
-            "module": "./option.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/option/option.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A rich option for `lm-select`, `lm-list` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout. Selection\nstate is managed by the parent component.",
-          "name": "LmOption",
-          "cssProperties": [
-            {
-              "description": "Minimum row height (2.25rem by default).",
-              "name": "--lm-option-min-block"
-            },
-            {
-              "description": "Space between media and content.",
-              "name": "--lm-option-gap"
-            },
-            {
-              "description": "Primary text color.",
-              "name": "--lm-option-label-color"
-            },
-            {
-              "description": "Secondary text color.",
-              "name": "--lm-option-description-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The item row.",
-              "name": "base"
-            },
-            {
-              "description": "The media wrapper.",
-              "name": "media"
-            },
-            {
-              "description": "The label and description wrapper.",
-              "name": "content"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Arbitrary option content.",
-              "name": ""
-            },
-            {
-              "description": "Optional visual content such as an avatar or icon.",
-              "name": "media"
-            },
-            {
-              "description": "Primary text.",
-              "name": "label"
-            },
-            {
-              "description": "Secondary text.",
-              "name": "description"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the option is selected. Managed by the parent listbox.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the option is selected. Managed by the parent listbox.",
-              "default": "false",
-              "fieldName": "selected"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreItemElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-option",
-          "customElement": true,
-          "summary": "Rich selectable option with arbitrary content."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmOption",
-          "declaration": {
-            "name": "LmOption",
-            "module": "packages/components/src/option/option.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/page-grid/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPageGrid",
-          "declaration": {
-            "name": "LmPageGrid",
-            "module": "./page-grid.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutContainer",
-          "declaration": {
-            "name": "LayoutContainer",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutGap",
-          "declaration": {
-            "name": "LayoutGap",
-            "module": "../layout/shared.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/page-grid/page-grid.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Lays out a page in 12 columns on desktop, 8 on tablet and 4 on mobile.\n\nDirect children span the full width by default. Use `data-span` on a child\nto occupy columns; the span is clamped to the current mode.",
-          "name": "LmPageGrid",
-          "cssProperties": [
-            {
-              "description": "Column count override. Defaults to 12/8/4 by mode.",
-              "name": "--lm-page-columns"
-            },
-            {
-              "description": "Space between rows and columns.",
-              "name": "--lm-page-grid-gap"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Page sections.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "gap",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutGap | undefined"
-              },
-              "description": "Space between rows and columns. Defaults to the mode spacing.",
-              "attribute": "gap",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "container",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "attribute": "container",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "gap",
-              "type": {
-                "text": "LayoutGap | undefined"
-              },
-              "description": "Space between rows and columns. Defaults to the mode spacing.",
-              "fieldName": "gap"
-            },
-            {
-              "name": "container",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "fieldName": "container"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-page-grid",
-          "customElement": true,
-          "summary": "Twelve-column page grid driven by the inherited viewport mode."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPageGrid",
-          "declaration": {
-            "name": "LmPageGrid",
-            "module": "packages/components/src/page-grid/page-grid.ts"
           }
         }
       ]
@@ -17741,6 +17741,114 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/spinner/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSpinner",
+          "declaration": {
+            "name": "LmSpinner",
+            "module": "./spinner.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SpinnerSize",
+          "declaration": {
+            "name": "SpinnerSize",
+            "module": "./spinner.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/spinner/spinner.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A loading indicator with a status role.",
+          "name": "LmSpinner",
+          "cssProperties": [
+            {
+              "description": "Spinner width and height.",
+              "name": "--lm-spinner-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The spinning element.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "SpinnerSize"
+              },
+              "description": "Spinner size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible loading message.",
+              "default": "''",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "SpinnerSize"
+              },
+              "description": "Spinner size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible loading message.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-spinner",
+          "customElement": true,
+          "summary": "Accessible loading spinner."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSpinner",
+          "declaration": {
+            "name": "LmSpinner",
+            "module": "packages/components/src/spinner/spinner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/slider/index.ts",
       "declarations": [],
       "exports": [
@@ -18730,450 +18838,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/spinner/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSpinner",
-          "declaration": {
-            "name": "LmSpinner",
-            "module": "./spinner.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "SpinnerSize",
-          "declaration": {
-            "name": "SpinnerSize",
-            "module": "./spinner.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/spinner/spinner.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A loading indicator with a status role.",
-          "name": "LmSpinner",
-          "cssProperties": [
-            {
-              "description": "Spinner width and height.",
-              "name": "--lm-spinner-size"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The spinning element.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "SpinnerSize"
-              },
-              "description": "Spinner size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible loading message.",
-              "default": "''",
-              "attribute": "label"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "size",
-              "type": {
-                "text": "SpinnerSize"
-              },
-              "description": "Spinner size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible loading message.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-spinner",
-          "customElement": true,
-          "summary": "Accessible loading spinner."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSpinner",
-          "declaration": {
-            "name": "LmSpinner",
-            "module": "packages/components/src/spinner/spinner.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/table/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTable",
-          "declaration": {
-            "name": "LmTable",
-            "module": "./table.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TableAlign",
-          "declaration": {
-            "name": "TableAlign",
-            "module": "./table.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TableColumn",
-          "declaration": {
-            "name": "TableColumn",
-            "module": "./table.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TableRow",
-          "declaration": {
-            "name": "TableRow",
-            "module": "./table.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TableSortDirection",
-          "declaration": {
-            "name": "TableSortDirection",
-            "module": "./table.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/table/table.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A semantic data table with sortable column headers.\n\nSorting is controlled: clicking a sortable header emits `lm-sort`; the host\nupdates `sort-key` and `sort-direction` and the row order.",
-          "name": "LmTable",
-          "cssParts": [
-            {
-              "description": "The themed scroll container.",
-              "name": "scroll"
-            },
-            {
-              "description": "The table element.",
-              "name": "table"
-            },
-            {
-              "description": "The header row.",
-              "name": "head"
-            },
-            {
-              "description": "The body.",
-              "name": "body"
-            },
-            {
-              "description": "A body row.",
-              "name": "row"
-            },
-            {
-              "description": "A body cell.",
-              "name": "cell"
-            },
-            {
-              "description": "A header cell.",
-              "name": "header-cell"
-            },
-            {
-              "description": "The empty state cell.",
-              "name": "empty"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Content shown when there are no rows.",
-              "name": "empty"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "columns",
-              "privacy": "public",
-              "type": {
-                "text": "TableColumn[]"
-              },
-              "description": "Column definitions.",
-              "default": "[]"
-            },
-            {
-              "kind": "field",
-              "name": "rows",
-              "privacy": "public",
-              "type": {
-                "text": "TableRow[]"
-              },
-              "description": "Row records.",
-              "default": "[]"
-            },
-            {
-              "kind": "field",
-              "name": "caption",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Optional table caption.",
-              "default": "''",
-              "attribute": "caption"
-            },
-            {
-              "kind": "field",
-              "name": "striped",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Alternating row background.",
-              "default": "false",
-              "attribute": "striped",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "dense",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Reduced row padding.",
-              "default": "false",
-              "attribute": "dense",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "stickyHeader",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Keeps the header visible while scrolling.",
-              "default": "false",
-              "attribute": "sticky-header",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "emptyText",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Text shown when there are no rows.",
-              "attribute": "empty-text"
-            },
-            {
-              "kind": "field",
-              "name": "sortKey",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Controlled sort key.",
-              "default": "''",
-              "attribute": "sort-key"
-            },
-            {
-              "kind": "field",
-              "name": "sortDirection",
-              "privacy": "public",
-              "type": {
-                "text": "TableSortDirection"
-              },
-              "description": "Controlled sort direction.",
-              "default": "''",
-              "attribute": "sort-direction"
-            },
-            {
-              "kind": "method",
-              "name": "renderHeader",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "column",
-                  "type": {
-                    "text": "TableColumn"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "renderRow",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "row",
-                  "type": {
-                    "text": "TableRow"
-                  }
-                },
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "sort",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "column",
-                  "type": {
-                    "text": "TableColumn"
-                  }
-                }
-              ]
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when a sortable header is activated. `detail` has `key` and `direction`.",
-              "name": "lm-sort"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "caption",
-              "type": {
-                "text": "string"
-              },
-              "description": "Optional table caption.",
-              "default": "''",
-              "fieldName": "caption"
-            },
-            {
-              "name": "striped",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Alternating row background.",
-              "default": "false",
-              "fieldName": "striped"
-            },
-            {
-              "name": "dense",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Reduced row padding.",
-              "default": "false",
-              "fieldName": "dense"
-            },
-            {
-              "name": "sticky-header",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Keeps the header visible while scrolling.",
-              "default": "false",
-              "fieldName": "stickyHeader"
-            },
-            {
-              "name": "empty-text",
-              "type": {
-                "text": "string"
-              },
-              "description": "Text shown when there are no rows.",
-              "fieldName": "emptyText"
-            },
-            {
-              "name": "sort-key",
-              "type": {
-                "text": "string"
-              },
-              "description": "Controlled sort key.",
-              "default": "''",
-              "fieldName": "sortKey"
-            },
-            {
-              "name": "sort-direction",
-              "type": {
-                "text": "TableSortDirection"
-              },
-              "description": "Controlled sort direction.",
-              "default": "''",
-              "fieldName": "sortDirection"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-table",
-          "customElement": true,
-          "summary": "Semantic data table."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTable",
-          "declaration": {
-            "name": "LmTable",
-            "module": "packages/components/src/table/table.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/switch/index.ts",
       "declarations": [],
       "exports": [
@@ -19948,6 +19612,872 @@
           "declaration": {
             "name": "LmSwitch",
             "module": "packages/components/src/switch/switch.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/table/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTable",
+          "declaration": {
+            "name": "LmTable",
+            "module": "./table.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TableAlign",
+          "declaration": {
+            "name": "TableAlign",
+            "module": "./table.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TableColumn",
+          "declaration": {
+            "name": "TableColumn",
+            "module": "./table.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TableRow",
+          "declaration": {
+            "name": "TableRow",
+            "module": "./table.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TableSortDirection",
+          "declaration": {
+            "name": "TableSortDirection",
+            "module": "./table.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/table/table.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A semantic data table with sortable column headers.\n\nSorting is controlled: clicking a sortable header emits `lm-sort`; the host\nupdates `sort-key` and `sort-direction` and the row order.",
+          "name": "LmTable",
+          "cssParts": [
+            {
+              "description": "The themed scroll container.",
+              "name": "scroll"
+            },
+            {
+              "description": "The table element.",
+              "name": "table"
+            },
+            {
+              "description": "The header row.",
+              "name": "head"
+            },
+            {
+              "description": "The body.",
+              "name": "body"
+            },
+            {
+              "description": "A body row.",
+              "name": "row"
+            },
+            {
+              "description": "A body cell.",
+              "name": "cell"
+            },
+            {
+              "description": "A header cell.",
+              "name": "header-cell"
+            },
+            {
+              "description": "The empty state cell.",
+              "name": "empty"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Content shown when there are no rows.",
+              "name": "empty"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "TableColumn[]"
+              },
+              "description": "Column definitions.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "privacy": "public",
+              "type": {
+                "text": "TableRow[]"
+              },
+              "description": "Row records.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "caption",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional table caption.",
+              "default": "''",
+              "attribute": "caption"
+            },
+            {
+              "kind": "field",
+              "name": "striped",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Alternating row background.",
+              "default": "false",
+              "attribute": "striped",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dense",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reduced row padding.",
+              "default": "false",
+              "attribute": "dense",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "stickyHeader",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the header visible while scrolling.",
+              "default": "false",
+              "attribute": "sticky-header",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "emptyText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown when there are no rows.",
+              "attribute": "empty-text"
+            },
+            {
+              "kind": "field",
+              "name": "sortKey",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Controlled sort key.",
+              "default": "''",
+              "attribute": "sort-key"
+            },
+            {
+              "kind": "field",
+              "name": "sortDirection",
+              "privacy": "public",
+              "type": {
+                "text": "TableSortDirection"
+              },
+              "description": "Controlled sort direction.",
+              "default": "''",
+              "attribute": "sort-direction"
+            },
+            {
+              "kind": "method",
+              "name": "renderHeader",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "TableColumn"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderRow",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "TableRow"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "sort",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "TableColumn"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when a sortable header is activated. `detail` has `key` and `direction`.",
+              "name": "lm-sort"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "caption",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional table caption.",
+              "default": "''",
+              "fieldName": "caption"
+            },
+            {
+              "name": "striped",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Alternating row background.",
+              "default": "false",
+              "fieldName": "striped"
+            },
+            {
+              "name": "dense",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reduced row padding.",
+              "default": "false",
+              "fieldName": "dense"
+            },
+            {
+              "name": "sticky-header",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the header visible while scrolling.",
+              "default": "false",
+              "fieldName": "stickyHeader"
+            },
+            {
+              "name": "empty-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown when there are no rows.",
+              "fieldName": "emptyText"
+            },
+            {
+              "name": "sort-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Controlled sort key.",
+              "default": "''",
+              "fieldName": "sortKey"
+            },
+            {
+              "name": "sort-direction",
+              "type": {
+                "text": "TableSortDirection"
+              },
+              "description": "Controlled sort direction.",
+              "default": "''",
+              "fieldName": "sortDirection"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-table",
+          "customElement": true,
+          "summary": "Semantic data table."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTable",
+          "declaration": {
+            "name": "LmTable",
+            "module": "packages/components/src/table/table.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tabs/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTabs",
+          "declaration": {
+            "name": "LmTabs",
+            "module": "./tabs.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TabsChangeDetail",
+          "declaration": {
+            "name": "TabsChangeDetail",
+            "module": "./tabs.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmTab",
+          "declaration": {
+            "name": "LmTab",
+            "module": "./tab.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmPanel",
+          "declaration": {
+            "name": "LmPanel",
+            "module": "../panel/panel.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PanelMode",
+          "declaration": {
+            "name": "PanelMode",
+            "module": "../panel/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tabs/tab.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A tab trigger inside `lm-tabs`.\n\nThe host is the focusable tab element. `lm-tabs` owns the roving tabindex,\nselection and `aria-controls` wiring; this element only renders the label and\nreflects its state.",
+          "name": "LmTab",
+          "cssProperties": [
+            {
+              "description": "Space between the content and the close affordance.",
+              "name": "--lm-tab-gap"
+            },
+            {
+              "description": "Tab padding.",
+              "name": "--lm-tab-padding"
+            },
+            {
+              "description": "Tab text color.",
+              "name": "--lm-tab-color"
+            },
+            {
+              "description": "Selected tab color.",
+              "name": "--lm-tab-selected-color"
+            },
+            {
+              "description": "Selected indicator color.",
+              "name": "--lm-tab-indicator"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The tab surface.",
+              "name": "base"
+            },
+            {
+              "description": "The reorder handle shown by `lm-tabs[reorderable]`.",
+              "name": "drag-handle"
+            },
+            {
+              "description": "The close affordance when `closable`.",
+              "name": "close"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Arbitrary tab content: text, media, badges or other inline elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier matched with an `lm-panel` name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tab is selected.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selection and focus navigation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a close affordance and enables Delete/Backspace.",
+              "default": "false",
+              "attribute": "closable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dragHandle",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
+              "default": "false",
+              "attribute": "dragHandle"
+            },
+            {
+              "kind": "field",
+              "name": "controls",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlled panel, managed by `lm-tabs`.",
+              "default": "''",
+              "attribute": "controls"
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCloseClick",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when a closable tab is closed. `detail.name` is the tab name.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier matched with an `lm-panel` name.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tab is selected.",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selection and focus navigation.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a close affordance and enables Delete/Backspace.",
+              "default": "false",
+              "fieldName": "closable"
+            },
+            {
+              "name": "dragHandle",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
+              "default": "false",
+              "fieldName": "dragHandle"
+            },
+            {
+              "name": "controls",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlled panel, managed by `lm-tabs`.",
+              "default": "''",
+              "fieldName": "controls"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tab",
+          "customElement": true,
+          "summary": "Tab trigger with label and selected/disabled states."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTab",
+          "declaration": {
+            "name": "LmTab",
+            "module": "packages/components/src/tabs/tab.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tabs/tabs.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A horizontal tab set with roving tabindex and associated panels.\n\nTabs are the default children. Panels use `slot=\"panel\"` and match tabs by\n`name`. Arrow Left/Right, Home and End move focus and select automatically;\nthe tab list scrolls horizontally when it overflows. With `reorderable`,\npointer drag and Alt+Left/Right reorder tabs and their panels.",
+          "name": "LmTabs",
+          "cssProperties": [
+            {
+              "description": "Space between tabs.",
+              "name": "--lm-tabs-gap"
+            },
+            {
+              "description": "Bottom border color.",
+              "name": "--lm-tabs-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The themed horizontal scroller.",
+              "name": "tablist"
+            },
+            {
+              "description": "The focusable tab row.",
+              "name": "tablist-track"
+            },
+            {
+              "description": "The panel wrapper.",
+              "name": "panels"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-tab` elements.",
+              "name": ""
+            },
+            {
+              "description": "`lm-panel` elements.",
+              "name": "panel"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the selected tab.",
+              "default": "''",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the tab list.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "reorderable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables pointer and Alt+Arrow reordering.",
+              "default": "false",
+              "attribute": "reorderable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "reorder",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ReorderController<LmTab>(this, { items: () => this.tabs, enabled: () => this.reorderable, canDrag: (tab) => !tab.disabled, handle: (tab) => tab.shadowRoot?.querySelector('[part~=\"drag-handle\"]') ?? null, companions: (tab) => { const panel = this.panels.find((candidate) => candidate.name === tab.name); return panel ? [panel] : []; }, targetAtPoint: (x, y) => this.tabAtPoint(x, y), rectOf: (tab) => this.layoutRect(tab), animateDragged: true, onReorder: ({ item, from, to }) => this.emit('lm-reorder', { name: item.name, from, to }), })"
+            },
+            {
+              "kind": "field",
+              "name": "tabs",
+              "type": {
+                "text": "LmTab[]"
+              },
+              "description": "Direct tab children, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "panels",
+              "type": {
+                "text": "LmPanel[]"
+              },
+              "description": "Direct panel children, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects a tab by name and emits `lm-change` when it changes."
+            },
+            {
+              "kind": "method",
+              "name": "sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "layoutRect",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "DOMRect"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "tab",
+                  "type": {
+                    "text": "LmTab"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "tabAtPoint",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTab | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "x",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "y",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "tabFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTab | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selected tab changes. `detail` has `name` and `previous`.",
+              "name": "lm-change"
+            },
+            {
+              "description": "Emitted after a reorder. `detail` has `name`, `from` and `to`.",
+              "name": "lm-reorder"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the selected tab.",
+              "default": "''",
+              "fieldName": "selected"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the tab list.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "reorderable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables pointer and Alt+Arrow reordering.",
+              "default": "false",
+              "fieldName": "reorderable"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tabs",
+          "customElement": true,
+          "summary": "Accessible tabs with roving tabindex, keyboard navigation and panels."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTabs",
+          "declaration": {
+            "name": "LmTabs",
+            "module": "packages/components/src/tabs/tabs.ts"
           }
         }
       ]
@@ -20900,536 +21430,6 @@
           "declaration": {
             "name": "LmTextarea",
             "module": "packages/components/src/textarea/textarea.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTabs",
-          "declaration": {
-            "name": "LmTabs",
-            "module": "./tabs.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TabsChangeDetail",
-          "declaration": {
-            "name": "TabsChangeDetail",
-            "module": "./tabs.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmTab",
-          "declaration": {
-            "name": "LmTab",
-            "module": "./tab.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmPanel",
-          "declaration": {
-            "name": "LmPanel",
-            "module": "../panel/panel.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PanelMode",
-          "declaration": {
-            "name": "PanelMode",
-            "module": "../panel/panel.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/tab.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A tab trigger inside `lm-tabs`.\n\nThe host is the focusable tab element. `lm-tabs` owns the roving tabindex,\nselection and `aria-controls` wiring; this element only renders the label and\nreflects its state.",
-          "name": "LmTab",
-          "cssProperties": [
-            {
-              "description": "Space between the content and the close affordance.",
-              "name": "--lm-tab-gap"
-            },
-            {
-              "description": "Tab padding.",
-              "name": "--lm-tab-padding"
-            },
-            {
-              "description": "Tab text color.",
-              "name": "--lm-tab-color"
-            },
-            {
-              "description": "Selected tab color.",
-              "name": "--lm-tab-selected-color"
-            },
-            {
-              "description": "Selected indicator color.",
-              "name": "--lm-tab-indicator"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The tab surface.",
-              "name": "base"
-            },
-            {
-              "description": "The reorder handle shown by `lm-tabs[reorderable]`.",
-              "name": "drag-handle"
-            },
-            {
-              "description": "The close affordance when `closable`.",
-              "name": "close"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Arbitrary tab content: text, media, badges or other inline elements.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched with an `lm-panel` name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the tab is selected.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents selection and focus navigation.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "closable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a close affordance and enables Delete/Backspace.",
-              "default": "false",
-              "attribute": "closable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "dragHandle",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
-              "default": "false",
-              "attribute": "dragHandle"
-            },
-            {
-              "kind": "field",
-              "name": "controls",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the controlled panel, managed by `lm-tabs`.",
-              "default": "''",
-              "attribute": "controls"
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleCloseClick",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when a closable tab is closed. `detail.name` is the tab name.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched with an `lm-panel` name.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the tab is selected.",
-              "default": "false",
-              "fieldName": "selected"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents selection and focus navigation.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "closable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a close affordance and enables Delete/Backspace.",
-              "default": "false",
-              "fieldName": "closable"
-            },
-            {
-              "name": "dragHandle",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
-              "default": "false",
-              "fieldName": "dragHandle"
-            },
-            {
-              "name": "controls",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the controlled panel, managed by `lm-tabs`.",
-              "default": "''",
-              "fieldName": "controls"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tab",
-          "customElement": true,
-          "summary": "Tab trigger with label and selected/disabled states."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTab",
-          "declaration": {
-            "name": "LmTab",
-            "module": "packages/components/src/tabs/tab.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/tabs.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A horizontal tab set with roving tabindex and associated panels.\n\nTabs are the default children. Panels use `slot=\"panel\"` and match tabs by\n`name`. Arrow Left/Right, Home and End move focus and select automatically;\nthe tab list scrolls horizontally when it overflows. With `reorderable`,\npointer drag and Alt+Left/Right reorder tabs and their panels.",
-          "name": "LmTabs",
-          "cssProperties": [
-            {
-              "description": "Space between tabs.",
-              "name": "--lm-tabs-gap"
-            },
-            {
-              "description": "Bottom border color.",
-              "name": "--lm-tabs-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The themed horizontal scroller.",
-              "name": "tablist"
-            },
-            {
-              "description": "The focusable tab row.",
-              "name": "tablist-track"
-            },
-            {
-              "description": "The panel wrapper.",
-              "name": "panels"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-tab` elements.",
-              "name": ""
-            },
-            {
-              "description": "`lm-panel` elements.",
-              "name": "panel"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the selected tab.",
-              "default": "''",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tab list.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "reorderable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables pointer and Alt+Arrow reordering.",
-              "default": "false",
-              "attribute": "reorderable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "reorder",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ReorderController<LmTab>(this, { items: () => this.tabs, enabled: () => this.reorderable, canDrag: (tab) => !tab.disabled, handle: (tab) => tab.shadowRoot?.querySelector('[part~=\"drag-handle\"]') ?? null, companions: (tab) => { const panel = this.panels.find((candidate) => candidate.name === tab.name); return panel ? [panel] : []; }, targetAtPoint: (x, y) => this.tabAtPoint(x, y), rectOf: (tab) => this.layoutRect(tab), animateDragged: true, onReorder: ({ item, from, to }) => this.emit('lm-reorder', { name: item.name, from, to }), })"
-            },
-            {
-              "kind": "field",
-              "name": "tabs",
-              "type": {
-                "text": "LmTab[]"
-              },
-              "description": "Direct tab children, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "panels",
-              "type": {
-                "text": "LmPanel[]"
-              },
-              "description": "Direct panel children, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects a tab by name and emits `lm-change` when it changes."
-            },
-            {
-              "kind": "method",
-              "name": "sync",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "layoutRect",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "DOMRect"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "tab",
-                  "type": {
-                    "text": "LmTab"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "tabAtPoint",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmTab | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "x",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "y",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "tabFromEvent",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmTab | undefined"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the selected tab changes. `detail` has `name` and `previous`.",
-              "name": "lm-change"
-            },
-            {
-              "description": "Emitted after a reorder. `detail` has `name`, `from` and `to`.",
-              "name": "lm-reorder"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selected",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the selected tab.",
-              "default": "''",
-              "fieldName": "selected"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tab list.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "reorderable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables pointer and Alt+Arrow reordering.",
-              "default": "false",
-              "fieldName": "reorderable"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tabs",
-          "customElement": true,
-          "summary": "Accessible tabs with roving tabindex, keyboard navigation and panels."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTabs",
-          "declaration": {
-            "name": "LmTabs",
-            "module": "packages/components/src/tabs/tabs.ts"
           }
         }
       ]

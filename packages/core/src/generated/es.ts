@@ -55,6 +55,7 @@
 'switch.invalid': `Valor no válido`,
 'switch.valueMissing': `Activa este interruptor.`,
 'table.empty': `Sin datos`,
+'table.label': `Tabla`,
 'tabs.label': `Pestañas`,
 'textarea.invalid': `Valor no válido`,
 'timeList.label': `Hora`,
@@ -75,6 +76,5 @@
 'window.maximize': `Maximizar`,
 'window.minimize': `Minimizar`,
 'window.restore': `Restaurar`,
-'table.label': `Table`,
     };
   
