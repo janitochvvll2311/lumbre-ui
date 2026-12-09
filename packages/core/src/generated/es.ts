@@ -41,6 +41,8 @@
 'dateRangePicker.placeholder': `Elige un rango de fechas`,
 'dateRangePicker.valueMissing': `Elige una fecha de inicio y otra de fin.`,
 'dialog.close': `Cerrar`,
+'dropzone.ariaLabel': `Zona de descarte`,
+'dropzone.hint': `Suelta archivos, enlaces o elementos aquí`,
 'form.invalid': `Valor no válido`,
 'form.valueMissing': `Completa este campo.`,
 'input.invalid': `Valor no válido`,

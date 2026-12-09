@@ -472,6 +472,39 @@ const reorder = new ReorderController(list, {
 - `destroy()` removes the pointer listener. Item selection and keyboard policy
   stay in the consumer.
 
+## DropzoneController
+
+`DropzoneController` is a UI-agnostic drag-and-drop controller for files, links,
+text, HTML and custom MIME payloads. It sets `data-drop-active` on the host and
+dispatches `lm-drag-enter`, `lm-drag-leave` and `lm-drop`.
+
+```ts
+import { DropzoneController } from '@lumbre-ui/core';
+
+const dropzone = new DropzoneController(element, {
+  accept: 'image/*,.pdf',
+  multiple: true,
+  maxFiles: 10,
+  maxSize: 5 * 1024 * 1024,
+  paste: true,
+  directories: true,
+  maxDepth: 3,
+  onDrop: ({ accepted, files, rejected, payload }) => {
+    console.log({ accepted, files, rejected, links: payload.links, data: payload.data });
+  },
+});
+```
+
+- `extractDropPayload(transfer)` collects files, links (`text/uri-list`), text,
+  HTML and every readable custom MIME payload without losing data.
+- `accept` uses the native filter syntax or a predicate; `multiple`, `maxFiles`,
+  `minSize` and `maxSize` validate files with reasons.
+- `acceptDrop(payload)` can accept or reject the whole generic payload.
+- `paste` accepts clipboard files; `directories` traverses dropped folders up to
+  `maxDepth` with `webkitGetAsEntry()`.
+- The controller never renders UI. `lm-dropzone` is the visual wrapper.
+- `dragging` exposes the current state and `destroy()` removes all listeners.
+
 ## ResizableController
 
 `ResizableController` tracks a pointer resize between two adjacent children. It

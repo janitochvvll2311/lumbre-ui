@@ -80,6 +80,19 @@ export {
   type ReorderDetail,
 } from './reorder.js';
 export {
+  DropzoneController,
+  extractDropPayload,
+  fileMatchesAccept,
+  filesFromEntries,
+  hasDropData,
+  parseAccept,
+  type DropPayload,
+  type DropRejectReason,
+  type DropRejectedFile,
+  type DropResult,
+  type DropzoneControllerOptions,
+} from './dropzone.js';
+export {
   RelocationController,
   type RelocationCancelReason,
   type RelocationControllerOptions,

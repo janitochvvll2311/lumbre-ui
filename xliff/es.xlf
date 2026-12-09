@@ -350,6 +350,14 @@
   <source>Choose a time zone</source>
   <target state="translated">Elige una zona horaria</target>
 </trans-unit>
+<trans-unit id="dropzone.ariaLabel">
+  <source>Drop zone</source>
+  <target state="translated">Zona de descarte</target>
+</trans-unit>
+<trans-unit id="dropzone.hint">
+  <source>Drop files, links or items here</source>
+  <target state="translated">Suelta archivos, enlaces o elementos aquí</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

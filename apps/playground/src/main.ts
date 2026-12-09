@@ -28,6 +28,7 @@ import '@lumbre-ui/components/row';
 import '@lumbre-ui/components/dialog';
 import '@lumbre-ui/components/divider';
 import '@lumbre-ui/components/drawer';
+import '@lumbre-ui/components/dropzone';
 import '@lumbre-ui/components/empty-state';
 import '@lumbre-ui/components/field';
 import '@lumbre-ui/components/form';
@@ -474,6 +475,21 @@ app.innerHTML = `
       <lm-calendar label="Availability" value="2026-12-09"></lm-calendar>
       <lm-time-list label="Quiet hours" value="22:00" step="30"></lm-time-list>
       <lm-timezone-list label="World clocks" value="Europe/Madrid"></lm-timezone-list>
+    </section>
+
+    <section class="section">
+      <h2>Dropzone</h2>
+      <lm-dropzone
+        label="Uploads"
+        multiple
+        accept="image/*,.pdf"
+        max-files="8"
+        max-size="5242880"
+      >
+        <strong>Drop images or PDFs here</strong>
+        <br />
+        Files, links and custom payloads are accepted.
+      </lm-dropzone>
     </section>
 
     <section class="section">

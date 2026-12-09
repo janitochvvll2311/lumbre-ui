@@ -38,6 +38,7 @@ export default defineConfig({
         'dialog/index': fileURLToPath(new URL('./src/dialog/index.ts', import.meta.url)),
         'divider/index': fileURLToPath(new URL('./src/divider/index.ts', import.meta.url)),
         'drawer/index': fileURLToPath(new URL('./src/drawer/index.ts', import.meta.url)),
+        'dropzone/index': fileURLToPath(new URL('./src/dropzone/index.ts', import.meta.url)),
         'empty-state/index': fileURLToPath(new URL('./src/empty-state/index.ts', import.meta.url)),
         'field/index': fileURLToPath(new URL('./src/field/index.ts', import.meta.url)),
         'form/index': fileURLToPath(new URL('./src/form/index.ts', import.meta.url)),

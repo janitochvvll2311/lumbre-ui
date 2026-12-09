@@ -2,7 +2,7 @@
   {
     "name": "@lumbre-ui/core",
     "path": "packages/core/dist/index.js",
-    "limit": "12 kB",
+    "limit": "13 kB",
     "ignore": ["lit", "lit/*"]
   },
   {
@@ -141,6 +141,12 @@
     "name": "lm-drawer",
     "path": "packages/components/dist/drawer/index.js",
     "limit": "4 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-dropzone",
+    "path": "packages/components/dist/dropzone/index.js",
+    "limit": "2.5 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
