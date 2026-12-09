@@ -11,7 +11,6 @@ export { Column } from './column.js';
 export { Dialog } from './dialog.js';
 export { Divider } from './divider.js';
 export { Drawer } from './drawer.js';
-export { Dropdown } from './dropdown.js';
 export { EmptyState } from './empty-state.js';
 export { Field } from './field.js';
 export { Form } from './form.js';

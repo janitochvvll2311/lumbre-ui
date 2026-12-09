@@ -100,14 +100,6 @@
           "name": "*",
           "declaration": {
             "name": "*",
-            "module": "packages/components/src/dropdown/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
             "module": "packages/components/src/empty-state/index.js"
           }
         },
@@ -10057,275 +10049,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/progress/progress.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A linear or circular progress indicator.",
-          "name": "LmProgress",
-          "cssProperties": [
-            {
-              "description": "Linear bar height.",
-              "name": "--lm-progress-height"
-            },
-            {
-              "description": "Circular indicator size.",
-              "name": "--lm-progress-size"
-            },
-            {
-              "description": "Track color.",
-              "name": "--lm-progress-track"
-            },
-            {
-              "description": "Indicator color.",
-              "name": "--lm-progress-accent"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "type",
-              "privacy": "public",
-              "type": {
-                "text": "ProgressType"
-              },
-              "description": "Linear or circular.",
-              "default": "'linear'",
-              "attribute": "type",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "ProgressTone"
-              },
-              "description": "Semantic tone.",
-              "default": "'primary'",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Current value.",
-              "default": "0",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "max",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum value.",
-              "default": "100",
-              "attribute": "max"
-            },
-            {
-              "kind": "field",
-              "name": "indeterminate",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the specific value and animates continuously.",
-              "default": "false",
-              "attribute": "indeterminate",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "showValue",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the percentage next to a linear bar.",
-              "default": "false",
-              "attribute": "show-value",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "percent",
-              "type": {
-                "text": "number"
-              },
-              "description": "Clamped percentage from 0 to 100.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "current",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "renderLinear",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "renderCircular",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            }
-          ],
-          "attributes": [
-            {
-              "name": "type",
-              "type": {
-                "text": "ProgressType"
-              },
-              "description": "Linear or circular.",
-              "default": "'linear'",
-              "fieldName": "type"
-            },
-            {
-              "name": "tone",
-              "type": {
-                "text": "ProgressTone"
-              },
-              "description": "Semantic tone.",
-              "default": "'primary'",
-              "fieldName": "tone"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "number"
-              },
-              "description": "Current value.",
-              "default": "0",
-              "fieldName": "value"
-            },
-            {
-              "name": "max",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum value.",
-              "default": "100",
-              "fieldName": "max"
-            },
-            {
-              "name": "indeterminate",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the specific value and animates continuously.",
-              "default": "false",
-              "fieldName": "indeterminate"
-            },
-            {
-              "name": "show-value",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the percentage next to a linear bar.",
-              "default": "false",
-              "fieldName": "showValue"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-progress",
-          "customElement": true,
-          "summary": "Determinate and indeterminate progress."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmProgress",
-          "declaration": {
-            "name": "LmProgress",
-            "module": "packages/components/src/progress/progress.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/progress/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmProgress",
-          "declaration": {
-            "name": "LmProgress",
-            "module": "./progress.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ProgressTone",
-          "declaration": {
-            "name": "ProgressTone",
-            "module": "./progress.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ProgressType",
-          "declaration": {
-            "name": "ProgressType",
-            "module": "./progress.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/window/window.ts",
       "declarations": [
         {
@@ -11293,6 +11016,275 @@
           "declaration": {
             "name": "FormatNumberType",
             "module": "./format-number.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/progress/progress.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A linear or circular progress indicator.",
+          "name": "LmProgress",
+          "cssProperties": [
+            {
+              "description": "Linear bar height.",
+              "name": "--lm-progress-height"
+            },
+            {
+              "description": "Circular indicator size.",
+              "name": "--lm-progress-size"
+            },
+            {
+              "description": "Track color.",
+              "name": "--lm-progress-track"
+            },
+            {
+              "description": "Indicator color.",
+              "name": "--lm-progress-accent"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "ProgressType"
+              },
+              "description": "Linear or circular.",
+              "default": "'linear'",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "ProgressTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'primary'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Current value.",
+              "default": "0",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum value.",
+              "default": "100",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "indeterminate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the specific value and animates continuously.",
+              "default": "false",
+              "attribute": "indeterminate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "showValue",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the percentage next to a linear bar.",
+              "default": "false",
+              "attribute": "show-value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "percent",
+              "type": {
+                "text": "number"
+              },
+              "description": "Clamped percentage from 0 to 100.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "renderLinear",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderCircular",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "ProgressType"
+              },
+              "description": "Linear or circular.",
+              "default": "'linear'",
+              "fieldName": "type"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "ProgressTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'primary'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "Current value.",
+              "default": "0",
+              "fieldName": "value"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum value.",
+              "default": "100",
+              "fieldName": "max"
+            },
+            {
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the specific value and animates continuously.",
+              "default": "false",
+              "fieldName": "indeterminate"
+            },
+            {
+              "name": "show-value",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the percentage next to a linear bar.",
+              "default": "false",
+              "fieldName": "showValue"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-progress",
+          "customElement": true,
+          "summary": "Determinate and indeterminate progress."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmProgress",
+          "declaration": {
+            "name": "LmProgress",
+            "module": "packages/components/src/progress/progress.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/progress/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmProgress",
+          "declaration": {
+            "name": "LmProgress",
+            "module": "./progress.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ProgressTone",
+          "declaration": {
+            "name": "ProgressTone",
+            "module": "./progress.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ProgressType",
+          "declaration": {
+            "name": "ProgressType",
+            "module": "./progress.js"
           }
         }
       ]
@@ -13986,631 +13978,6 @@
           "declaration": {
             "name": "RadioSize",
             "module": "./radio.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/dropdown/dropdown.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "An anchored dropdown of selectable rich options.\n\nThe trigger is supplied through the `trigger` slot. Direct children without\na slot are the options (native `<option>` or `lm-option`).",
-          "name": "LmDropdown",
-          "cssProperties": [
-            {
-              "description": "Surface background.",
-              "name": "--lm-dropdown-surface-bg"
-            },
-            {
-              "description": "Surface text color.",
-              "name": "--lm-dropdown-surface-fg"
-            },
-            {
-              "description": "Surface corner radius.",
-              "name": "--lm-dropdown-surface-radius"
-            },
-            {
-              "description": "Maximum panel height.",
-              "name": "--lm-dropdown-max-block"
-            },
-            {
-              "description": "Surface z-index.",
-              "name": "--lm-dropdown-z"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The floating surface.",
-              "name": "surface"
-            },
-            {
-              "description": "The option list.",
-              "name": "listbox"
-            },
-            {
-              "description": "The sheet panel when the effective presentation is sheet.",
-              "name": "sheet"
-            },
-            {
-              "description": "The modal backdrop in the sheet presentation.",
-              "name": "backdrop"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The element that opens the dropdown.",
-              "name": "trigger"
-            },
-            {
-              "description": "The options, using `lm-option` or native `<option>`.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected option value.",
-              "default": "''",
-              "attribute": "value",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables opening and selecting.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "ariaLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when the trigger text is not enough.",
-              "default": "''",
-              "attribute": "aria-label"
-            },
-            {
-              "kind": "field",
-              "name": "collection",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ItemCollectionController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "activeIndex",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "-1"
-            },
-            {
-              "kind": "field",
-              "name": "typeahead",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "typeaheadTimer",
-              "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "seenCollectionVersion",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "trigger",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "ariaTarget",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "savedTriggerAria",
-              "type": {
-                "text": "SavedTriggerAria | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "syncFrame",
-              "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "resolvedPresentation",
-              "type": {
-                "text": "'popover' | 'sheet'"
-              },
-              "description": "Effective presentation for the current viewport.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "options",
-              "type": {
-                "text": "ItemCollectionItem[]"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "triggerElement",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "show",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "toggle",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "renderSurfaceContent",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "renderListbox",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "accessibleLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handlePointerMove",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "handleOpened",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "handleClosed",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "selectActive",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "direction",
-                  "type": {
-                    "text": "'first' | 'selected' | 'last'"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "moveActive",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "delta",
-                  "type": {
-                    "text": "1 | -1"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "firstEnabledIndex",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "number"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "lastEnabledIndex",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "number"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "choose",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleTypeahead",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "character",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "focusActive",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "syncOptions",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncTrigger",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "restoreAriaAttribute",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "'aria-disabled'"
-                  }
-                },
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "restoreTriggerAria",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "restoreAttribute",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "element",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "focusableTrigger",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "HTMLElement | null"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "isFromTrigger",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "indexOfPath",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "number"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "path",
-                  "type": {
-                    "text": "EventTarget[]"
-                  }
-                }
-              ]
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the value changes. `detail.value` contains the value.",
-              "name": "lm-change"
-            },
-            {
-              "description": "Emitted when the dropdown opens. `detail.presentation` is the effective presentation.",
-              "name": "lm-open"
-            },
-            {
-              "description": "Emitted when the dropdown closes. `detail.presentation` is the effective presentation.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected option value.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables opening and selecting.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "aria-label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when the trigger text is not enough.",
-              "default": "''",
-              "fieldName": "ariaLabel"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreOverlayElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-dropdown",
-          "customElement": true,
-          "summary": "Anchored single-select dropdown with rich options."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDropdown",
-          "declaration": {
-            "name": "LmDropdown",
-            "module": "packages/components/src/dropdown/dropdown.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/dropdown/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDropdown",
-          "declaration": {
-            "name": "LmDropdown",
-            "module": "./dropdown.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DropdownPresentation",
-          "declaration": {
-            "name": "DropdownPresentation",
-            "module": "./dropdown.js"
           }
         }
       ]

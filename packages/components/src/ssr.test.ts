@@ -18,7 +18,6 @@ import './row/row.js';
 import './dialog/dialog.js';
 import './divider/divider.js';
 import './drawer/drawer.js';
-import './dropdown/dropdown.js';
 import './empty-state/empty-state.js';
 import './field/field.js';
 import './form/form.js';
@@ -94,12 +93,6 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
     >`,
   ],
   ['lm-drawer', html`<lm-drawer label="Filters" placement="end"><p>Body</p></lm-drawer>`],
-  [
-    'lm-dropdown',
-    html`<lm-dropdown
-      ><button slot="trigger">Actions</button><lm-option value="edit">Edit</lm-option></lm-dropdown
-    >`,
-  ],
   ['lm-empty-state', html`<lm-empty-state heading="Nothing here"></lm-empty-state>`],
   ['lm-field', html`<lm-field label="Name"><input /></lm-field>`],
   ['lm-form', html`<lm-form><input name="name" /></lm-form>`],

@@ -36,19 +36,19 @@ Decision values:
 
 ## Forms
 
-| Tag              | Use                                                    | Composes with          | Decision |
-| ---------------- | ------------------------------------------------------ | ---------------------- | -------- |
-| `lm-field`       | Label, help, error and ARIA wiring for custom controls | Any form control       | Keep     |
-| `lm-form`        | Native form coordination and reset                     | All form controls      | Keep     |
-| `lm-input`       | Single-line text and common input types                | Field, form, popover   | Keep     |
-| `lm-textarea`    | Multi-line text                                        | Field, form            | Keep     |
-| `lm-checkbox`    | Boolean or multi-select                                | Field, form            | Keep     |
-| `lm-switch`      | Immediate boolean setting                              | Field, form            | Keep     |
-| `lm-radio`       | Option inside a radio group                            | Radio group            | Keep     |
-| `lm-radio-group` | Single choice from a short list                        | Field, form            | Keep     |
-| `lm-slider`      | Numeric range with steps                               | Field, form            | Keep     |
-| `lm-select`      | Form-associated closed select with rich options        | Form, dialog, drawer   | Keep     |
-| `lm-option`      | Rich option item                                       | Select, dropdown, menu | Keep     |
+| Tag              | Use                                                    | Composes with        | Decision |
+| ---------------- | ------------------------------------------------------ | -------------------- | -------- |
+| `lm-field`       | Label, help, error and ARIA wiring for custom controls | Any form control     | Keep     |
+| `lm-form`        | Native form coordination and reset                     | All form controls    | Keep     |
+| `lm-input`       | Single-line text and common input types                | Field, form, popover | Keep     |
+| `lm-textarea`    | Multi-line text                                        | Field, form          | Keep     |
+| `lm-checkbox`    | Boolean or multi-select                                | Field, form          | Keep     |
+| `lm-switch`      | Immediate boolean setting                              | Field, form          | Keep     |
+| `lm-radio`       | Option inside a radio group                            | Radio group          | Keep     |
+| `lm-radio-group` | Single choice from a short list                        | Field, form          | Keep     |
+| `lm-slider`      | Numeric range with steps                               | Field, form          | Keep     |
+| `lm-select`      | Form-associated closed select with rich options        | Form, dialog, drawer | Keep     |
+| `lm-option`      | Rich option item                                       | Select, menu         | Keep     |
 
 `lm-combobox` was dropped. For short lists use `lm-select`; for inline search
 compose `lm-input` + `lm-popover` + `lm-list`/`lm-option` + `lm-empty-state`;
@@ -62,16 +62,14 @@ for modal search compose `lm-dialog` + `lm-input` + `lm-list`.
 | `lm-popover`     | Generic anchored surface with dialog semantics | Forms, lists, menus     | Keep     |
 | `lm-dialog`      | Centered modal decision surface                | Forms, tables, details  | Keep     |
 | `lm-drawer`      | Side or bottom modal panel                     | Forms, filters, details | Keep     |
-| `lm-dropdown`    | Anchored single-select of rich options         | Options, buttons        | Review   |
 | `lm-toast`       | Transient global notification                  | App shell               | Keep     |
 | `lm-alert`       | Inline semantic message                        | Forms, cards, pages     | Keep     |
 | `lm-progress`    | Determinate or indeterminate progress          | Tables, uploads         | Keep     |
 | `lm-skeleton`    | Loading placeholder shapes                     | Lists, tables, cards    | Keep     |
 | `lm-empty-state` | Empty or zero-results message                  | Tables, lists, search   | Keep     |
 
-`lm-dropdown` overlaps with `lm-select` (rich single selection) and `lm-menu`
-(actions). Keep it only if apps need a non-form rich picker; otherwise prefer
-select or menu and drop it before `1.0`.
+`lm-dropdown` was dropped. Use `lm-select` for rich single selection and
+`lm-menu` for action lists.
 
 ## Navigation and data
 
@@ -108,6 +106,7 @@ select or menu and drop it before `1.0`.
 | `lm-combobox`        | Redundant with `lm-select` and composable from input + popover + list; removed before `1.0`.  |
 | `lm-command-palette` | Composable from dialog + input + list; removed to avoid a second modal search implementation. |
 | `lm-command-item`    | Only existed for the command palette.                                                         |
+| `lm-dropdown`        | Overlapped with `lm-select` and `lm-menu`; removed before `1.0`.                              |
 
 ## Pair review
 
@@ -133,18 +132,9 @@ Removing an item element would move its slots, state and ARIA into the parent,
 making the parent larger and preventing per-item composition. None of the
 remaining pairs are redundant.
 
-### `lm-dropdown`
-
-Recommendation: **remove**. It is a 544-line non-form rich picker.
-`lm-select` already supports rich options and form integration (omit `name` for
-a non-form picker), and `lm-menu` covers action lists. Keep it only if a pilot
-app needs a persistent-value rich picker that must not look like a form field.
-
 ## Main overlaps to resolve before `1.0`
 
-1. **`lm-dropdown` vs `lm-select` vs `lm-menu`**: choose one rich picker and one
-   action menu; drop the middle layer if no pilot app needs it.
-2. **`lm-card` vs plain layout**: keep only if its slots and states carry real
+1. **`lm-card` vs plain layout**: keep only if its slots and states carry real
    behavior; otherwise document a recipe with `lm-column` and tokens.
-3. **`lm-scrollbar`**: keep only if custom scrollbars are a real product need.
-4. **`lm-window`**: validate with a pilot app; it overlaps with panel groups.
+2. **`lm-scrollbar`**: keep only if custom scrollbars are a real product need.
+3. **`lm-window`**: validate with a pilot app; it overlaps with panel groups.
