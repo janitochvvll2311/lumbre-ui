@@ -103,7 +103,15 @@ export const calendarStyles = css`
   .week {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .weekdays {
     gap: var(--lm-calendar-gap);
+  }
+
+  .week {
+    /* Adjacent range days must touch so the highlight reads as one band. */
+    column-gap: 0;
   }
 
   .weekday {
@@ -167,7 +175,11 @@ export const calendarStyles = css`
   }
 
   .day.in-range:hover {
-    background: var(--lm-calendar-hover);
+    background: color-mix(
+      in srgb,
+      var(--lm-calendar-range-bg, var(--lm-color-accent-soft, #e7ecff)) 88%,
+      var(--lm-color-text, #16181d)
+    );
   }
 
   .day.range-start {
@@ -175,9 +187,19 @@ export const calendarStyles = css`
     border-end-start-radius: var(--lm-calendar-radius);
   }
 
+  .day.range-start:not(.range-end) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
   .day.range-end {
     border-start-end-radius: var(--lm-calendar-radius);
     border-end-end-radius: var(--lm-calendar-radius);
+  }
+
+  .day.range-end:not(.range-start) {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
   }
 
   .day.range-start.range-end {

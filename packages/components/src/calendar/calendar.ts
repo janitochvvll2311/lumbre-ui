@@ -347,8 +347,8 @@ export class LmCalendar extends LumbreElement {
 
   private get rangeBounds(): { start: string; end: string } | null {
     const start = this.rangeStart;
-    const end = this.rangeEnd || this.rangeHover;
-    if (!start || !end) return null;
+    if (!start) return null;
+    const end = this.rangeEnd || this.rangeHover || start;
     return start <= end ? { start, end } : { start: end, end: start };
   }
 

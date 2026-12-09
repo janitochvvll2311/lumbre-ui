@@ -64,6 +64,31 @@ describe('lm-calendar in the browser', () => {
     expect(calendar.value).toBe('2026-12-09');
   });
 
+  it('renders the selected range as a continuous band', async () => {
+    const calendar = createCalendar();
+    calendar.rangeStart = '2026-12-07';
+    calendar.rangeEnd = '2026-12-11';
+    await calendar.updateComplete;
+
+    const start = calendar.shadowRoot?.querySelector<HTMLElement>('[data-date="2026-12-07"]');
+    const middle = calendar.shadowRoot?.querySelector<HTMLElement>('[data-date="2026-12-08"]');
+    const end = calendar.shadowRoot?.querySelector<HTMLElement>('[data-date="2026-12-11"]');
+    const week = calendar.shadowRoot?.querySelector<HTMLElement>('.week');
+
+    expect(start).not.toBeNull();
+    expect(middle).not.toBeNull();
+    expect(end).not.toBeNull();
+    expect(getComputedStyle(week as HTMLElement).columnGap).toBe('0px');
+    expect(start?.getBoundingClientRect().right).toBeCloseTo(
+      middle?.getBoundingClientRect().left ?? 0,
+      0,
+    );
+    expect(getComputedStyle(start as HTMLElement).borderTopRightRadius).toBe('0px');
+    expect(getComputedStyle(end as HTMLElement).borderTopLeftRadius).toBe('0px');
+    expect(getComputedStyle(middle as HTMLElement).borderTopLeftRadius).toBe('0px');
+    expect(getComputedStyle(middle as HTMLElement).borderTopRightRadius).toBe('0px');
+  });
+
   it('fits its smallest supported width without horizontal overflow', async () => {
     const calendar = createCalendar();
     calendar.style.inlineSize = '17rem';
