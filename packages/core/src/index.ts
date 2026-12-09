@@ -73,7 +73,12 @@ export {
   type SnappingMode,
   type SnappingOptions,
 } from './snapping.js';
-export { ReorderController, type ReorderControllerOptions, type ReorderDetail } from './reorder.js';
+export {
+  layoutRect,
+  ReorderController,
+  type ReorderControllerOptions,
+  type ReorderDetail,
+} from './reorder.js';
 export {
   RelocationController,
   type RelocationCancelReason,

@@ -10173,284 +10173,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/list/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmList",
-          "declaration": {
-            "name": "LmList",
-            "module": "./list.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ListSelectionMode",
-          "declaration": {
-            "name": "ListSelectionMode",
-            "module": "./list.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/list/list.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A vertical list of `lm-option` elements with optional selection and roving\nfocus.",
-          "name": "LmList",
-          "cssParts": [
-            {
-              "description": "The themed scroll container.",
-              "name": "scroll"
-            },
-            {
-              "description": "The list container.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-option` elements.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selectionMode",
-              "privacy": "public",
-              "type": {
-                "text": "ListSelectionMode"
-              },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "attribute": "selection-mode",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the list.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "collection",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ItemCollectionController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "selectedValues",
-              "type": {
-                "text": "string[]"
-              },
-              "description": "Selected values, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "default": "true"
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects or deselects an item by value."
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "itemFromEvent",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmOption | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "syncItems",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "focusItem",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "setItemSelected",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "element",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "emitChange",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
-              "name": "lm-change"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selection-mode",
-              "type": {
-                "text": "ListSelectionMode"
-              },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "fieldName": "selectionMode"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the list.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-list",
-          "customElement": true,
-          "summary": "Selectable list with keyboard navigation."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmList",
-          "declaration": {
-            "name": "LmList",
-            "module": "packages/components/src/list/list.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/menu/index.ts",
       "declarations": [],
       "exports": [
@@ -11265,6 +10987,284 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/list/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmList",
+          "declaration": {
+            "name": "LmList",
+            "module": "./list.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ListSelectionMode",
+          "declaration": {
+            "name": "ListSelectionMode",
+            "module": "./list.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/list/list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A vertical list of `lm-option` elements with optional selection and roving\nfocus.",
+          "name": "LmList",
+          "cssParts": [
+            {
+              "description": "The themed scroll container.",
+              "name": "scroll"
+            },
+            {
+              "description": "The list container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-option` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selectionMode",
+              "privacy": "public",
+              "type": {
+                "text": "ListSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "attribute": "selection-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the list.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "collection",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ItemCollectionController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "selectedValues",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "default": "true"
+                },
+                {
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects or deselects an item by value."
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "itemFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmOption | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusItem",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setItemSelected",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "emitChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selection-mode",
+              "type": {
+                "text": "ListSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "fieldName": "selectionMode"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the list.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-list",
+          "customElement": true,
+          "summary": "Selectable list with keyboard navigation."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmList",
+          "declaration": {
+            "name": "LmList",
+            "module": "packages/components/src/list/list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/page-grid/index.ts",
       "declarations": [],
       "exports": [
@@ -11378,6 +11378,470 @@
           "declaration": {
             "name": "LmPageGrid",
             "module": "packages/components/src/page-grid/page-grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/panel/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPanel",
+          "declaration": {
+            "name": "LmPanel",
+            "module": "./panel.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PanelMode",
+          "declaration": {
+            "name": "PanelMode",
+            "module": "./panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/panel/panel.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A neutral content panel with an optional header and composable actions.\n\nThe panel works standalone. Parent coordinators such as `lm-tabs` or a\nfuture panel zone decide its mode, selection and layout. Close, detach and\ncollapse are requests: the panel emits cancelable events and never removes,\nmoves or detaches itself.",
+          "name": "LmPanel",
+          "cssProperties": [
+            {
+              "description": "Panel background.",
+              "name": "--lm-panel-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--lm-panel-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-panel-border"
+            },
+            {
+              "description": "Header background.",
+              "name": "--lm-panel-header-bg"
+            },
+            {
+              "description": "Header minimum height.",
+              "name": "--lm-panel-header-height"
+            },
+            {
+              "description": "Header padding.",
+              "name": "--lm-panel-header-padding"
+            },
+            {
+              "description": "Content padding.",
+              "name": "--lm-panel-padding"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The panel surface.",
+              "name": "base"
+            },
+            {
+              "description": "The panel header.",
+              "name": "header"
+            },
+            {
+              "description": "The relocation drag handle.",
+              "name": "drag-handle"
+            },
+            {
+              "description": "The icon wrapper.",
+              "name": "icon"
+            },
+            {
+              "description": "The default title.",
+              "name": "title"
+            },
+            {
+              "description": "Header actions wrapper.",
+              "name": "actions"
+            },
+            {
+              "description": "Collapse control.",
+              "name": "collapse"
+            },
+            {
+              "description": "Detach control.",
+              "name": "detach"
+            },
+            {
+              "description": "Close control.",
+              "name": "close"
+            },
+            {
+              "description": "The content wrapper.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Panel content.",
+              "name": ""
+            },
+            {
+              "description": "Replaces the default title.",
+              "name": "header"
+            },
+            {
+              "description": "Replaces the default icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Extra header actions.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier used by tabs, zones and persistence.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Default header title.",
+              "default": "''",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Icon name rendered through `lm-icon`.",
+              "default": "''",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "panelMode",
+              "privacy": "public",
+              "type": {
+                "text": "PanelMode"
+              },
+              "description": "Layout mode controlled by the parent coordinator.",
+              "default": "'standalone'",
+              "attribute": "panel-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is selected in tab mode.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "labelledBy",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlling tab or trigger.",
+              "default": "''",
+              "attribute": "labelled-by"
+            },
+            {
+              "kind": "field",
+              "name": "lazy",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Defers content until the panel is first selected.",
+              "default": "false",
+              "attribute": "lazy",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the close request control.",
+              "default": "false",
+              "attribute": "closable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "detachable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the detach request control.",
+              "default": "false",
+              "attribute": "detachable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "relocatable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the relocation drag handle.",
+              "default": "false",
+              "attribute": "relocatable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapsible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the collapse control.",
+              "default": "false",
+              "attribute": "collapsible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Collapses the content locally.",
+              "default": "false",
+              "attribute": "collapsed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "noHeader",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the header entirely.",
+              "default": "false",
+              "attribute": "no-header",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lazyContent",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LazyContentController(this, { active: () => this.lazy && this.selected, })"
+            },
+            {
+              "kind": "method",
+              "name": "hasSlottedHeader",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "requestClose",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "requestDetach",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "requestCollapse",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Pure close notification. `detail` has `name`.",
+              "name": "lm-panel-close"
+            },
+            {
+              "description": "Pure detach notification. `detail` has `name`.",
+              "name": "lm-panel-detach"
+            },
+            {
+              "description": "Cancelable local collapse request. `detail` has `name` and `collapsed`.",
+              "name": "lm-panel-collapse-request"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier used by tabs, zones and persistence.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Default header title.",
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "Icon name rendered through `lm-icon`.",
+              "default": "''",
+              "fieldName": "icon"
+            },
+            {
+              "name": "panel-mode",
+              "type": {
+                "text": "PanelMode"
+              },
+              "description": "Layout mode controlled by the parent coordinator.",
+              "default": "'standalone'",
+              "fieldName": "panelMode"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is selected in tab mode.",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "labelled-by",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlling tab or trigger.",
+              "default": "''",
+              "fieldName": "labelledBy"
+            },
+            {
+              "name": "lazy",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Defers content until the panel is first selected.",
+              "default": "false",
+              "fieldName": "lazy"
+            },
+            {
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the close request control.",
+              "default": "false",
+              "fieldName": "closable"
+            },
+            {
+              "name": "detachable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the detach request control.",
+              "default": "false",
+              "fieldName": "detachable"
+            },
+            {
+              "name": "relocatable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the relocation drag handle.",
+              "default": "false",
+              "fieldName": "relocatable"
+            },
+            {
+              "name": "collapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the collapse control.",
+              "default": "false",
+              "fieldName": "collapsible"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Collapses the content locally.",
+              "default": "false",
+              "fieldName": "collapsed"
+            },
+            {
+              "name": "no-header",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the header entirely.",
+              "default": "false",
+              "fieldName": "noHeader"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-panel",
+          "customElement": true,
+          "summary": "Standalone content panel for tabs, docks and windows."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPanel",
+          "declaration": {
+            "name": "LmPanel",
+            "module": "packages/components/src/panel/panel.ts"
           }
         }
       ]
@@ -12783,470 +13247,6 @@
           "declaration": {
             "name": "LmPanelGroup",
             "module": "packages/components/src/panel-group/panel-group.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/panel/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPanel",
-          "declaration": {
-            "name": "LmPanel",
-            "module": "./panel.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PanelMode",
-          "declaration": {
-            "name": "PanelMode",
-            "module": "./panel.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/panel/panel.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A neutral content panel with an optional header and composable actions.\n\nThe panel works standalone. Parent coordinators such as `lm-tabs` or a\nfuture panel zone decide its mode, selection and layout. Close, detach and\ncollapse are requests: the panel emits cancelable events and never removes,\nmoves or detaches itself.",
-          "name": "LmPanel",
-          "cssProperties": [
-            {
-              "description": "Panel background.",
-              "name": "--lm-panel-bg"
-            },
-            {
-              "description": "Text color.",
-              "name": "--lm-panel-fg"
-            },
-            {
-              "description": "Border color.",
-              "name": "--lm-panel-border"
-            },
-            {
-              "description": "Header background.",
-              "name": "--lm-panel-header-bg"
-            },
-            {
-              "description": "Header minimum height.",
-              "name": "--lm-panel-header-height"
-            },
-            {
-              "description": "Header padding.",
-              "name": "--lm-panel-header-padding"
-            },
-            {
-              "description": "Content padding.",
-              "name": "--lm-panel-padding"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The panel surface.",
-              "name": "base"
-            },
-            {
-              "description": "The panel header.",
-              "name": "header"
-            },
-            {
-              "description": "The relocation drag handle.",
-              "name": "drag-handle"
-            },
-            {
-              "description": "The icon wrapper.",
-              "name": "icon"
-            },
-            {
-              "description": "The default title.",
-              "name": "title"
-            },
-            {
-              "description": "Header actions wrapper.",
-              "name": "actions"
-            },
-            {
-              "description": "Collapse control.",
-              "name": "collapse"
-            },
-            {
-              "description": "Detach control.",
-              "name": "detach"
-            },
-            {
-              "description": "Close control.",
-              "name": "close"
-            },
-            {
-              "description": "The content wrapper.",
-              "name": "content"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Panel content.",
-              "name": ""
-            },
-            {
-              "description": "Replaces the default title.",
-              "name": "header"
-            },
-            {
-              "description": "Replaces the default icon.",
-              "name": "icon"
-            },
-            {
-              "description": "Extra header actions.",
-              "name": "actions"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier used by tabs, zones and persistence.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "heading",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Default header title.",
-              "default": "''",
-              "attribute": "heading"
-            },
-            {
-              "kind": "field",
-              "name": "icon",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Icon name rendered through `lm-icon`.",
-              "default": "''",
-              "attribute": "icon"
-            },
-            {
-              "kind": "field",
-              "name": "panelMode",
-              "privacy": "public",
-              "type": {
-                "text": "PanelMode"
-              },
-              "description": "Layout mode controlled by the parent coordinator.",
-              "default": "'standalone'",
-              "attribute": "panel-mode",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the panel is selected in tab mode.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "labelledBy",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the controlling tab or trigger.",
-              "default": "''",
-              "attribute": "labelled-by"
-            },
-            {
-              "kind": "field",
-              "name": "lazy",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Defers content until the panel is first selected.",
-              "default": "false",
-              "attribute": "lazy",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "closable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the close request control.",
-              "default": "false",
-              "attribute": "closable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "detachable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the detach request control.",
-              "default": "false",
-              "attribute": "detachable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "relocatable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the relocation drag handle.",
-              "default": "false",
-              "attribute": "relocatable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "collapsible",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the collapse control.",
-              "default": "false",
-              "attribute": "collapsible",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "collapsed",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Collapses the content locally.",
-              "default": "false",
-              "attribute": "collapsed",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "noHeader",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the header entirely.",
-              "default": "false",
-              "attribute": "no-header",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "lazyContent",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new LazyContentController(this, { active: () => this.lazy && this.selected, })"
-            },
-            {
-              "kind": "method",
-              "name": "hasSlottedHeader",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "requestClose",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "requestDetach",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "requestCollapse",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Pure close notification. `detail` has `name`.",
-              "name": "lm-panel-close"
-            },
-            {
-              "description": "Pure detach notification. `detail` has `name`.",
-              "name": "lm-panel-detach"
-            },
-            {
-              "description": "Cancelable local collapse request. `detail` has `name` and `collapsed`.",
-              "name": "lm-panel-collapse-request"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier used by tabs, zones and persistence.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "heading",
-              "type": {
-                "text": "string"
-              },
-              "description": "Default header title.",
-              "default": "''",
-              "fieldName": "heading"
-            },
-            {
-              "name": "icon",
-              "type": {
-                "text": "string"
-              },
-              "description": "Icon name rendered through `lm-icon`.",
-              "default": "''",
-              "fieldName": "icon"
-            },
-            {
-              "name": "panel-mode",
-              "type": {
-                "text": "PanelMode"
-              },
-              "description": "Layout mode controlled by the parent coordinator.",
-              "default": "'standalone'",
-              "fieldName": "panelMode"
-            },
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the panel is selected in tab mode.",
-              "default": "false",
-              "fieldName": "selected"
-            },
-            {
-              "name": "labelled-by",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the controlling tab or trigger.",
-              "default": "''",
-              "fieldName": "labelledBy"
-            },
-            {
-              "name": "lazy",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Defers content until the panel is first selected.",
-              "default": "false",
-              "fieldName": "lazy"
-            },
-            {
-              "name": "closable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the close request control.",
-              "default": "false",
-              "fieldName": "closable"
-            },
-            {
-              "name": "detachable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the detach request control.",
-              "default": "false",
-              "fieldName": "detachable"
-            },
-            {
-              "name": "relocatable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the relocation drag handle.",
-              "default": "false",
-              "fieldName": "relocatable"
-            },
-            {
-              "name": "collapsible",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the collapse control.",
-              "default": "false",
-              "fieldName": "collapsible"
-            },
-            {
-              "name": "collapsed",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Collapses the content locally.",
-              "default": "false",
-              "fieldName": "collapsed"
-            },
-            {
-              "name": "no-header",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the header entirely.",
-              "default": "false",
-              "fieldName": "noHeader"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-panel",
-          "customElement": true,
-          "summary": "Standalone content panel for tabs, docks and windows."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPanel",
-          "declaration": {
-            "name": "LmPanel",
-            "module": "packages/components/src/panel/panel.ts"
           }
         }
       ]
@@ -20298,7 +20298,7 @@
               "name": "reorder",
               "privacy": "private",
               "readonly": true,
-              "default": "new ReorderController<LmTab>(this, { items: () => this.tabs, enabled: () => this.reorderable, canDrag: (tab) => !tab.disabled, handle: (tab) => tab.shadowRoot?.querySelector('[part~=\"drag-handle\"]') ?? null, companions: (tab) => { const panel = this.panels.find((candidate) => candidate.name === tab.name); return panel ? [panel] : []; }, targetAtPoint: (x, y) => this.tabAtPoint(x, y), rectOf: (tab) => this.layoutRect(tab), animateDragged: true, onReorder: ({ item, from, to }) => this.emit('lm-reorder', { name: item.name, from, to }), })"
+              "default": "new ReorderController<LmTab>(this, { items: () => this.tabs, enabled: () => this.reorderable, canDrag: (tab) => !tab.disabled, handle: (tab) => tab.shadowRoot?.querySelector('[part~=\"drag-handle\"]') ?? null, companions: (tab) => { const panel = this.panels.find((candidate) => candidate.name === tab.name); return panel ? [panel] : []; }, targetAtPoint: (x, y) => this.tabAtPoint(x, y), scrollContainer: () => this.scrollViewport(), onReorder: ({ item, from, to }) => this.emit('lm-reorder', { name: item.name, from, to }), })"
             },
             {
               "kind": "field",
@@ -20352,21 +20352,13 @@
             },
             {
               "kind": "method",
-              "name": "layoutRect",
+              "name": "scrollViewport",
               "privacy": "private",
               "return": {
                 "type": {
-                  "text": "DOMRect"
+                  "text": "HTMLElement | null"
                 }
-              },
-              "parameters": [
-                {
-                  "name": "tab",
-                  "type": {
-                    "text": "LmTab"
-                  }
-                }
-              ]
+              }
             },
             {
               "kind": "method",

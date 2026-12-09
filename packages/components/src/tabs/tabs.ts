@@ -1,5 +1,11 @@
 import { html, type PropertyValues } from 'lit';
-import { createId, defineElement, LumbreElement, ReorderController } from '@lumbre-ui/core';
+import {
+  createId,
+  defineElement,
+  layoutRect,
+  LumbreElement,
+  ReorderController,
+} from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import '../scrollbar/scrollbar.js';
 import { tabsStyles } from './tabs.styles.js';
@@ -64,8 +70,7 @@ export class LmTabs extends LumbreElement {
       return panel ? [panel] : [];
     },
     targetAtPoint: (x, y) => this.tabAtPoint(x, y),
-    rectOf: (tab) => this.layoutRect(tab),
-    animateDragged: true,
+    scrollContainer: () => this.scrollViewport(),
     onReorder: ({ item, from, to }) => this.emit('lm-reorder', { name: item.name, from, to }),
   });
 
@@ -172,12 +177,9 @@ export class LmTabs extends LumbreElement {
     }
   }
 
-  private layoutRect(tab: LmTab): DOMRect {
-    const parent = tab.offsetParent as HTMLElement | null;
-    const parentRect = parent?.getBoundingClientRect();
-    const left = (parentRect?.left ?? 0) + tab.offsetLeft;
-    const top = (parentRect?.top ?? 0) + tab.offsetTop;
-    return new DOMRect(left, top, tab.offsetWidth, tab.offsetHeight);
+  private scrollViewport(): HTMLElement | null {
+    const scrollbar = this.renderRoot?.querySelector('lm-scrollbar');
+    return scrollbar?.shadowRoot?.querySelector<HTMLElement>('[part="viewport"]') ?? null;
   }
 
   private tabAtPoint(x: number, y: number): LmTab | null {
@@ -185,7 +187,7 @@ export class LmTabs extends LumbreElement {
     let nearestDistance = Number.POSITIVE_INFINITY;
 
     for (const tab of this.tabs) {
-      const rect = this.layoutRect(tab);
+      const rect = layoutRect(tab);
       if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) return tab;
 
       const dx = Math.max(rect.left - x, 0, x - rect.right);
