@@ -1,6 +1,6 @@
 {
   "name": "@lumbre-ui/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "React wrappers for Lumbre UI.",
   "license": "MIT",
   "type": "module",
@@ -27,7 +27,7 @@
     "@lit/react": "^1.0.8"
   },
   "peerDependencies": {
-    "@lumbre-ui/components": "0.0.0",
+    "@lumbre-ui/components": "0.1.0",
     "react": ">=18"
   },
   "publishConfig": {

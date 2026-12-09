@@ -2,4 +2,4 @@
 
 Core primitives for Lumbre UI: `LumbreElement`, `defineElement`, `emit`, and `ViewportController`.
 
-Placeholder `0.0.0` release. The API is unstable until `1.0`.
+Pre-release `0.1.x`. The API is unstable until `1.0`.

@@ -4,10 +4,10 @@
 
 The project is pre-1.0. Only the latest published minor receives security fixes.
 
-| Version | Supported |
-|---|---|
-| Latest `0.x` | Yes |
-| Older `0.x` | No |
+| Version      | Supported |
+| ------------ | --------- |
+| Latest `0.x` | Yes       |
+| Older `0.x`  | No        |
 
 ## Reporting a vulnerability
 
@@ -50,14 +50,15 @@ Out of scope:
 - No `eval`, `new Function` or inline event handlers.
 - CSP-friendly output; components do not inject scripts.
 - Overlays use native top-layer elements.
-- Dependencies are kept to a minimum: Lit, `@lit/*`, `@floating-ui/dom` and a temporary icon set.
+- Dependencies are kept to a minimum: Lit, `@lit/*` and a temporary icon set.
 
 Consumers are responsible for their own CSP. If SSR requires nonces for styles, document it in the integration.
 
 ## Dependencies
 
 - New runtime dependencies require justification and review.
-- `bun audit` runs in CI.
+- `bun audit` runs in CI on every push and pull request.
+- Dependabot keeps Bun workspaces and GitHub Actions up to date.
 - GitHub Actions are pinned by SHA.
 - Packaging uses `bun pm pack`; publishing uses npm CLI 11.5.1+ with OIDC and provenance when the repository is public. While private, a scoped token is used.
 - The npm registry organization requires 2FA.
