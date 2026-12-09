@@ -20,6 +20,8 @@ import '@lumbre-ui/components/button';
 import '@lumbre-ui/components/calendar';
 import '@lumbre-ui/components/card';
 import '@lumbre-ui/components/checkbox';
+import '@lumbre-ui/components/color-picker';
+import '@lumbre-ui/components/color-swatch';
 import '@lumbre-ui/components/date-picker';
 import '@lumbre-ui/components/date-range-picker';
 import '@lumbre-ui/components/row';
@@ -437,7 +439,22 @@ app.innerHTML = `
           max="17:30"
           value="09:30:00"
         ></lm-time-picker>
+        <lm-color-picker
+          label="Brand color"
+          name="brand-color"
+          value="#4666e0"
+          presets='["#16181d", "#4666e0", "#16a34a", "#dc2626"]'
+          help-text="Used for primary actions and links."
+        ></lm-color-picker>
+        <lm-color-picker
+          label="Overlay color"
+          name="overlay-color"
+          alpha
+          value="#16181d80"
+          format="rgb"
+        ></lm-color-picker>
       </div>
+      <lm-color-swatch color="#4666e0" label="Accent"></lm-color-swatch>
       <lm-calendar label="Availability" value="2026-12-09"></lm-calendar>
       <lm-time-list label="Quiet hours" value="22:00" step="30"></lm-time-list>
     </section>

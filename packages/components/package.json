@@ -19,6 +19,8 @@
     "./dist/calendar/index.js",
     "./dist/card/index.js",
     "./dist/checkbox/index.js",
+    "./dist/color-picker/index.js",
+    "./dist/color-swatch/index.js",
     "./dist/column/index.js",
     "./dist/date-picker/index.js",
     "./dist/date-range-picker/index.js",
@@ -102,6 +104,14 @@
     "./checkbox": {
       "types": "./dist/checkbox/index.d.ts",
       "import": "./dist/checkbox/index.js"
+    },
+    "./color-picker": {
+      "types": "./dist/color-picker/index.d.ts",
+      "import": "./dist/color-picker/index.js"
+    },
+    "./color-swatch": {
+      "types": "./dist/color-swatch/index.d.ts",
+      "import": "./dist/color-swatch/index.js"
     },
     "./column": {
       "types": "./dist/column/index.d.ts",

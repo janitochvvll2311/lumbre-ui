@@ -270,6 +270,62 @@
   <source>Table</source>
   <target state="translated">Tabla</target>
 </trans-unit>
+<trans-unit id="colorPicker.dialogLabel">
+  <source>Choose color</source>
+  <target state="translated">Elegir color</target>
+</trans-unit>
+<trans-unit id="colorPicker.valueMissing">
+  <source>Please choose a color.</source>
+  <target state="translated">Elige un color.</target>
+</trans-unit>
+<trans-unit id="colorPicker.invalid">
+  <source>Invalid color</source>
+  <target state="translated">Color no válido</target>
+</trans-unit>
+<trans-unit id="colorPicker.invalidInput">
+  <source>Enter a valid color.</source>
+  <target state="translated">Introduce un color válido.</target>
+</trans-unit>
+<trans-unit id="colorPicker.placeholder">
+  <source>Choose a color</source>
+  <target state="translated">Elige un color</target>
+</trans-unit>
+<trans-unit id="colorPicker.saturation">
+  <source>Saturation</source>
+  <target state="translated">Saturación</target>
+</trans-unit>
+<trans-unit id="colorPicker.brightness">
+  <source>Brightness</source>
+  <target state="translated">Brillo</target>
+</trans-unit>
+<trans-unit id="colorPicker.areaLabel">
+  <source>Saturation and brightness</source>
+  <target state="translated">Saturación y brillo</target>
+</trans-unit>
+<trans-unit id="colorPicker.hue">
+  <source>Hue</source>
+  <target state="translated">Tono</target>
+</trans-unit>
+<trans-unit id="colorPicker.alpha">
+  <source>Alpha</source>
+  <target state="translated">Alfa</target>
+</trans-unit>
+<trans-unit id="colorPicker.valueLabel">
+  <source>Color value</source>
+  <target state="translated">Valor del color</target>
+</trans-unit>
+<trans-unit id="colorPicker.eyedropper">
+  <source>Pick a color from the screen</source>
+  <target state="translated">Elige un color de la pantalla</target>
+</trans-unit>
+<trans-unit id="colorPicker.presets">
+  <source>Presets</source>
+  <target state="translated">Preajustes</target>
+</trans-unit>
+<trans-unit id="colorPicker.done">
+  <source>Done</source>
+  <target state="translated">Hecho</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

@@ -96,6 +96,18 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-color-picker",
+    "path": "packages/components/dist/color-picker/index.js",
+    "limit": "7 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-color-swatch",
+    "path": "packages/components/dist/color-swatch/index.js",
+    "limit": "2.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-row",
     "path": "packages/components/dist/row/index.js",
     "limit": "1 kB",

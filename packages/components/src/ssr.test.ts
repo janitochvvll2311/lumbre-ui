@@ -11,6 +11,8 @@ import './button/button.js';
 import './badge/badge.js';
 import './breadcrumb/breadcrumb.js';
 import './calendar/calendar.js';
+import './color-picker/color-picker.js';
+import './color-swatch/color-swatch.js';
 import './date-picker/date-picker.js';
 import './date-range-picker/date-range-picker.js';
 import './breadcrumb/breadcrumb-item.js';
@@ -87,6 +89,11 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
     >`,
   ],
   ['lm-calendar', html`<lm-calendar value="2026-12-09" locale="en-US"></lm-calendar>`],
+  ['lm-color-swatch', html`<lm-color-swatch color="#112233" label="Brand blue"></lm-color-swatch>`],
+  [
+    'lm-color-picker',
+    html`<lm-color-picker label="Brand color" name="brand" value="#112233"></lm-color-picker>`,
+  ],
   [
     'lm-date-picker',
     html`<lm-date-picker label="Start date" name="start" value="2026-12-09"></lm-date-picker>`,
@@ -278,6 +285,24 @@ describe('SSR smoke test', () => {
     expect(output).toContain('aria-expanded="false"');
     expect(output).toContain('9:30');
     expect(output).not.toContain('role="listbox"');
+  });
+
+  it('renders the color trigger and keeps the controls client-only', () => {
+    const output = collectResultSync(
+      render(
+        html`<lm-color-picker
+          label="Brand color"
+          name="brand"
+          value="#112233"
+          locale="en-US"
+        ></lm-color-picker>`,
+      ),
+    );
+
+    expect(output).toContain('aria-haspopup="dialog"');
+    expect(output).toContain('aria-expanded="false"');
+    expect(output).toContain('#112233');
+    expect(output).not.toContain('role="slider"');
   });
 
   it('does not touch browser globals while rendering', () => {
