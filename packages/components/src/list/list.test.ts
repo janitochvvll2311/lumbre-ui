@@ -1,22 +1,21 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import './list.js';
-import './list-item.js';
 import type { LmList } from './list.js';
-import type { LmListItem } from './list-item.js';
+import type { LmOption } from '../option/option.js';
 
 function createList(mode: 'none' | 'single' | 'multiple' = 'single'): {
   list: LmList;
-  items: LmListItem[];
+  items: LmOption[];
 } {
   const list = document.createElement('lm-list') as LmList;
   list.selectionMode = mode;
   list.innerHTML = `
-    <lm-list-item value="a">Alpha</lm-list-item>
-    <lm-list-item value="b">Beta</lm-list-item>
-    <lm-list-item value="c" disabled>Gamma</lm-list-item>
+    <lm-option value="a">Alpha</lm-option>
+    <lm-option value="b">Beta</lm-option>
+    <lm-option value="c" disabled>Gamma</lm-option>
   `;
   document.body.append(list);
-  return { list, items: [...list.querySelectorAll('lm-list-item')] };
+  return { list, items: [...list.querySelectorAll('lm-option')] };
 }
 
 afterEach(() => {

@@ -28,7 +28,6 @@ import './grid/grid.js';
 import './icon/icon.js';
 import './input/input.js';
 import './list/list.js';
-import './list/list-item.js';
 import './menu/menu.js';
 import './menu/menu-item.js';
 import './option/option.js';
@@ -109,7 +108,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   [
     'lm-list',
     html`<lm-list selection-mode="single"
-      ><lm-list-item value="a">A</lm-list-item><lm-list-item value="b">B</lm-list-item></lm-list
+      ><lm-option value="a">A</lm-option><lm-option value="b">B</lm-option></lm-list
     >`,
   ],
   [

@@ -2918,7 +2918,7 @@ export const components: ComponentDoc[] = [
     "tagName": "lm-list",
     "name": "LmList",
     "summary": "Selectable list with keyboard navigation.",
-    "description": "A vertical list of `lm-list-item` elements with optional selection and roving\nfocus.",
+    "description": "A vertical list of `lm-option` elements with optional selection and roving\nfocus.",
     "attributes": [
       {
         "name": "label",
@@ -2978,7 +2978,7 @@ export const components: ComponentDoc[] = [
         "name": "",
         "type": "",
         "default": "",
-        "description": "`lm-list-item` elements."
+        "description": "`lm-option` elements."
       }
     ],
     "parts": [
@@ -2987,83 +2987,6 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The list container."
-      }
-    ],
-    "cssProperties": [
-      {
-        "name": "--lm-list-item-min-height",
-        "type": "",
-        "default": "",
-        "description": "Minimum item height."
-      }
-    ]
-  },
-  {
-    "tagName": "lm-list-item",
-    "name": "LmListItem",
-    "summary": "List item with selection state.",
-    "description": "An item inside `lm-list`.\n\nIt inherits the shared `value`, `label` and `disabled` contract from\n`LumbreItemElement` plus the `media`, `label`, `description` and default\nslots.",
-    "attributes": [
-      {
-        "name": "selected",
-        "type": "boolean",
-        "default": "false",
-        "description": "Whether the item is selected. Managed by `lm-list`."
-      }
-    ],
-    "properties": [
-      {
-        "name": "selected",
-        "type": "boolean",
-        "default": "false",
-        "description": "Whether the item is selected. Managed by `lm-list`."
-      }
-    ],
-    "events": [],
-    "slots": [
-      {
-        "name": "",
-        "type": "",
-        "default": "",
-        "description": "Item content."
-      },
-      {
-        "name": "description",
-        "type": "",
-        "default": "",
-        "description": "Secondary text."
-      },
-      {
-        "name": "label",
-        "type": "",
-        "default": "",
-        "description": "Item label."
-      },
-      {
-        "name": "media",
-        "type": "",
-        "default": "",
-        "description": "Leading media."
-      }
-    ],
-    "parts": [
-      {
-        "name": "base",
-        "type": "",
-        "default": "",
-        "description": "The item surface."
-      },
-      {
-        "name": "content",
-        "type": "",
-        "default": "",
-        "description": "Text content wrapper."
-      },
-      {
-        "name": "media",
-        "type": "",
-        "default": "",
-        "description": "Leading media wrapper."
       }
     ],
     "cssProperties": []
@@ -3365,9 +3288,23 @@ export const components: ComponentDoc[] = [
     "tagName": "lm-option",
     "name": "LmOption",
     "summary": "Rich selectable option with arbitrary content.",
-    "description": "A rich option for `lm-select` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout.",
-    "attributes": [],
-    "properties": [],
+    "description": "A rich option for `lm-select`, `lm-list` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout. Selection\nstate is managed by the parent component.",
+    "attributes": [
+      {
+        "name": "selected",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the option is selected. Managed by the parent listbox."
+      }
+    ],
+    "properties": [
+      {
+        "name": "selected",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the option is selected. Managed by the parent listbox."
+      }
+    ],
     "events": [],
     "slots": [
       {

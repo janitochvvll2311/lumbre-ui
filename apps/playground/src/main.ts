@@ -146,19 +146,19 @@ app.innerHTML = `
     <section class="section">
       <h2>List</h2>
       <lm-list selection-mode="single" value="inbox" label="Folders">
-        <lm-list-item value="inbox">
+        <lm-option value="inbox">
           <lm-icon slot="media" name="search"></lm-icon>
           <span slot="label">Inbox</span>
           <span slot="description">12 unread</span>
-        </lm-list-item>
-        <lm-list-item value="sent">
+        </lm-option>
+        <lm-option value="sent">
           <lm-icon slot="media" name="info"></lm-icon>
           <span slot="label">Sent</span>
-        </lm-list-item>
-        <lm-list-item value="archive" disabled>
+        </lm-option>
+        <lm-option value="archive" disabled>
           <lm-icon slot="media" name="close"></lm-icon>
           <span slot="label">Archive</span>
-        </lm-list-item>
+        </lm-option>
       </lm-list>
     </section>
 

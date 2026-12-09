@@ -49,6 +49,7 @@ Arbitrary content is also valid:
 | `value`    | `value`    | `string`  | `""`    | Value submitted or identified by the option |
 | `label`    | `label`    | `string`  | `""`    | Accessible name and typeahead text          |
 | `disabled` | `disabled` | `boolean` | `false` | Disables the option                         |
+| `selected` | `selected` | `boolean` | `false` | Selected state, managed by the parent       |
 
 If `label` is empty, the option uses its text content and falls back to `value`.
 

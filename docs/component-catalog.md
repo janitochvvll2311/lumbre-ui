@@ -84,8 +84,7 @@ for modal search compose `lm-dialog` + `lm-input` + `lm-list`.
 | `lm-breadcrumb`      | Hierarchical location                    | Breadcrumb item                   | Keep                |
 | `lm-breadcrumb-item` | Breadcrumb link or current page          | Breadcrumb                        | Keep                |
 | `lm-pagination`      | Page navigation                          | Tables, lists                     | Keep                |
-| `lm-list`            | Selectable vertical list                 | List item                         | Keep                |
-| `lm-list-item`       | Rich list row                            | List                              | Keep                |
+| `lm-list`            | Selectable vertical list                 | Option                            | Keep                |
 | `lm-table`           | Simple semantic table                    | Empty state, skeleton, pagination | Keep                |
 | `lm-tree`            | Hierarchical selection with lazy loading | Tree item, menu                   | Keep (experimental) |
 | `lm-tree-item`       | Tree node                                | Tree                              | Keep (experimental) |
@@ -107,6 +106,7 @@ for modal search compose `lm-dialog` + `lm-input` + `lm-list`.
 | `lm-command-palette` | Composable from dialog + input + list; removed to avoid a second modal search implementation. |
 | `lm-command-item`    | Only existed for the command palette.                                                         |
 | `lm-dropdown`        | Overlapped with `lm-select` and `lm-menu`; removed before `1.0`.                              |
+| `lm-list-item`       | Merged into `lm-option`; the list and select now share the same row item.                     |
 
 ## Pair review
 
@@ -123,7 +123,7 @@ to every template. The pair costs about 1 kB each and keeps intent explicit.
 | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `lm-accordion` + `lm-accordion-item`   | Keep     | The item owns the heading, native button, panel and `aria-expanded`/`aria-controls`.                                              |
 | `lm-breadcrumb` + `lm-breadcrumb-item` | Keep     | The item owns link/current semantics and the separator; it is the thinnest pair but still avoids `::slotted` CSS and manual ARIA. |
-| `lm-list` + `lm-list-item`             | Keep     | The item owns value, selection, disabled and media/description slots.                                                             |
+| `lm-list` + `lm-option`                | Keep     | The shared option owns value, selection, disabled and media/description slots.                                                    |
 | `lm-menu` + `lm-menu-item`             | Keep     | The item owns link/button semantics, submenu trigger and safe-triangle behavior.                                                  |
 | `lm-tree` + `lm-tree-item`             | Keep     | The item owns expansion, lazy children, selection and `treeitem` semantics.                                                       |
 | `lm-option`                            | Keep     | Rich option shared by select and menu; not a pair but the same item contract.                                                     |

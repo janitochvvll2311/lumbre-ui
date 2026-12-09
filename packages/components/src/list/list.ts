@@ -2,24 +2,22 @@ import { html, type PropertyValues } from 'lit';
 import { defineElement, ItemCollectionController, LumbreElement } from '@lumbre-ui/core';
 import { msg } from '@lumbre-ui/core/i18n';
 import { listStyles } from './list.styles.js';
-import type { LmListItem } from './list-item.js';
-import './list-item.js';
+import type { LmOption } from '../option/option.js';
+import '../option/option.js';
 
 export type ListSelectionMode = 'none' | 'single' | 'multiple';
 
 /**
- * A vertical list of `lm-list-item` elements with optional selection and roving
+ * A vertical list of `lm-option` elements with optional selection and roving
  * focus.
  *
  * @summary Selectable list with keyboard navigation.
  *
  * @customElement lm-list
  *
- * @slot - `lm-list-item` elements.
+ * @slot - `lm-option` elements.
  *
  * @part base - The list container.
- *
- * @cssprop --lm-list-item-min-height - Minimum item height.
  *
  * @fires lm-change - Emitted when the selection changes. `detail` has `value` and `values`.
  */
@@ -151,14 +149,14 @@ export class LmList extends LumbreElement {
     }
   };
 
-  private itemFromEvent(event: Event): LmListItem | null {
+  private itemFromEvent(event: Event): LmOption | null {
     return (
       event
         .composedPath()
         .find(
-          (node): node is LmListItem =>
+          (node): node is LmOption =>
             node instanceof HTMLElement &&
-            node.localName === 'lm-list-item' &&
+            node.localName === 'lm-option' &&
             node.parentElement === this,
         ) ?? null
     );
@@ -171,7 +169,7 @@ export class LmList extends LumbreElement {
     if (!active) active = items.find((item) => !item.disabled)?.value;
 
     for (const item of items) {
-      const element = item.element as LmListItem;
+      const element = item.element as LmOption;
       element.setAttribute('role', selectable ? 'option' : 'listitem');
       element.tabIndex = item.value === active ? 0 : -1;
       if (selectable) element.setAttribute('aria-selected', item.selected ? 'true' : 'false');
@@ -187,7 +185,7 @@ export class LmList extends LumbreElement {
   }
 
   private setItemSelected(element: HTMLElement, selected: boolean): void {
-    (element as LmListItem).selected = selected;
+    (element as LmOption).selected = selected;
   }
 
   private emitChange(): void {

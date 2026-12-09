@@ -2,7 +2,7 @@
 
 Status: **experimental**.
 
-`<lm-list>` is a vertical list of `<lm-list-item>` elements with optional single
+`<lm-list>` is a vertical list of `<lm-option>` elements with optional single
 or multiple selection and roving keyboard focus.
 
 ## Installation
@@ -18,8 +18,8 @@ Plain list:
 
 ```html
 <lm-list label="Recent files">
-  <lm-list-item value="a">Report.pdf</lm-list-item>
-  <lm-list-item value="b">Budget.xlsx</lm-list-item>
+  <lm-option value="a">Report.pdf</lm-option>
+  <lm-option value="b">Budget.xlsx</lm-option>
 </lm-list>
 ```
 
@@ -27,9 +27,9 @@ Single selection:
 
 ```html
 <lm-list selection-mode="single" value="inbox" label="Folders">
-  <lm-list-item value="inbox">Inbox</lm-list-item>
-  <lm-list-item value="sent">Sent</lm-list-item>
-  <lm-list-item value="archive" disabled>Archive</lm-list-item>
+  <lm-option value="inbox">Inbox</lm-option>
+  <lm-option value="sent">Sent</lm-option>
+  <lm-option value="archive" disabled>Archive</lm-option>
 </lm-list>
 ```
 
@@ -37,11 +37,11 @@ Multiple selection with media and description:
 
 ```html
 <lm-list selection-mode="multiple">
-  <lm-list-item value="ada">
+  <lm-option value="ada">
     <lm-icon slot="media" name="user"></lm-icon>
     <span slot="label">Ada Lovelace</span>
     <span slot="description">Engineering</span>
-  </lm-list-item>
+  </lm-option>
 </lm-list>
 ```
 
@@ -68,7 +68,10 @@ Events:
 | ----------- | ------------------- | ----------------- |
 | `lm-change` | `{ value, values }` | Selection changed |
 
-### `lm-list-item`
+### `lm-option`
+
+`lm-option` is the shared row item used by `lm-list` and `lm-select`. The
+selection state is managed by the parent.
 
 | Attribute  | Property   | Type      | Default | Description          |
 | ---------- | ---------- | --------- | ------- | -------------------- |
@@ -83,9 +86,12 @@ Parts: `base`, `media`, `content`.
 
 ### CSS custom properties
 
-| Property                    | Description         |
-| --------------------------- | ------------------- |
-| `--lm-list-item-min-height` | Minimum item height |
+| Property                | Description         |
+| ----------------------- | ------------------- |
+| `--lm-option-min-block` | Minimum item height |
+| `--lm-option-gap`       | Media/text gap      |
+| `--lm-item-bg-selected` | Selected background |
+| `--lm-item-bg-hover`    | Hover background    |
 
 ## Accessibility
 
@@ -97,4 +103,5 @@ Parts: `base`, `media`, `content`.
 
 ## Related
 
+- [Option](./option.md)
 - [Menu](./menu.md)

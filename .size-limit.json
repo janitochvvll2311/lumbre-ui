@@ -140,7 +140,7 @@
   {
     "name": "lm-option",
     "path": "packages/components/dist/option/index.js",
-    "limit": "800 B",
+    "limit": "1 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
