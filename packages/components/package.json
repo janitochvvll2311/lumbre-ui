@@ -87,10 +87,6 @@
       "types": "./dist/cluster/index.d.ts",
       "import": "./dist/cluster/index.js"
     },
-    "./combobox": {
-      "types": "./dist/combobox/index.d.ts",
-      "import": "./dist/combobox/index.js"
-    },
     "./command-palette": {
       "types": "./dist/command-palette/index.d.ts",
       "import": "./dist/command-palette/index.js"

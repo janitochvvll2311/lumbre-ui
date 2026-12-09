@@ -16,6 +16,7 @@ Normative contracts live here. They are written in English because they are part
 
 ## Guides
 
+- [Component catalog](./component-catalog.md) — usage, composition and keep/drop review.
 - [Core](./core.md)
 - [Router](./router.md)
 - [React](./react.md)
@@ -31,7 +32,6 @@ Normative contracts live here. They are written in English because they are part
 - [Card](./components/card.md)
 - [Checkbox](./components/checkbox.md)
 - [Cluster](./components/cluster.md)
-- [Combobox](./components/combobox.md)
 - [Command palette](./components/command-palette.md)
 - [Dialog](./components/dialog.md)
 - [Divider](./components/divider.md)
