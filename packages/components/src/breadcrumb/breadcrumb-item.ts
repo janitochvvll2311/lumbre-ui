@@ -29,6 +29,7 @@ export class LmBreadcrumbItem extends LumbreElement {
     href: { type: String },
     current: { type: Boolean, reflect: true },
     separator: { type: String },
+    first: { type: Boolean, reflect: true },
   };
 
   /** Destination for an ancestor step. */
@@ -37,12 +38,15 @@ export class LmBreadcrumbItem extends LumbreElement {
   declare current: boolean;
   /** Separator rendered before the step. */
   declare separator: string;
+  /** Whether this is the first step. Managed by `lm-breadcrumb`. */
+  declare first: boolean;
 
   constructor() {
     super();
     this.href = '';
     this.current = false;
     this.separator = '›';
+    this.first = false;
   }
 
   protected override updated(): void {

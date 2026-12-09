@@ -40,7 +40,8 @@ export const breadcrumbItemStyles = css`
     color: var(--lm-breadcrumb-separator-color, var(--lm-color-text-muted, #5b6472));
   }
 
-  :host(:first-child) .separator {
+  :host(:first-child) .separator,
+  :host([first]) .separator {
     display: none;
   }
 
