@@ -20,6 +20,7 @@ import '@lumbre-ui/components/button';
 import '@lumbre-ui/components/card';
 import '@lumbre-ui/components/checkbox';
 import '@lumbre-ui/components/cluster';
+import '@lumbre-ui/components/combobox';
 import '@lumbre-ui/components/command-palette';
 import '@lumbre-ui/components/dialog';
 import '@lumbre-ui/components/divider';
@@ -247,6 +248,30 @@ app.innerHTML = `
           <span slot="description">Only owners can delete a workspace.</span>
         </lm-command-item>
       </lm-command-palette>
+    </section>
+
+    <section class="section">
+      <h2>Combobox</h2>
+      <div class="fields">
+        <lm-combobox
+          label="Country"
+          name="country"
+          placeholder="Search a country"
+          help-text="Filters as you type."
+        >
+          <option value="es">Spain</option>
+          <option value="fr">France</option>
+          <option value="pt" disabled>Portugal</option>
+        </lm-combobox>
+        <lm-combobox label="Assignee" name="assignee" presentation="sheet" size="sm">
+          <lm-option value="ana" label="Ana Ruiz">
+            <span slot="description">Design</span>
+          </lm-option>
+          <lm-option value="leo" label="Leo Martín">
+            <span slot="description">Engineering</span>
+          </lm-option>
+        </lm-combobox>
+      </div>
     </section>
 
     <section class="section">
