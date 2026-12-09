@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **`0.1.0` publicado; repositorio público; Fases 1–3.5 completadas, Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table` y `lm-tree` ya están implementados; quedan `lm-date-picker` y la validación con apps piloto. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. `main` está protegida; CI, Dependabot, secret scanning y CodeQL están activos. Deuda de Fase 0 cerrada.
+> Estado: **`0.1.1` publicado con OIDC y provenance; repositorio público; Fases 1–3.5 completadas, Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table` y `lm-tree` ya están implementados; quedan `lm-date-picker` y la validación con apps piloto. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. `main` está protegida; CI, Dependabot, secret scanning y CodeQL están activos. Deuda de Fase 0 cerrada.
 > Repositorio privado, rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -374,7 +374,7 @@ Además: `THIRD_PARTY_NOTICES.md` para dependencias reales (Lit, Lucide, `@float
 - Presupuesto de tamaño por entry con `size-limit`.
 - Utilidades de test y fixtures compartidos.
 - CI con lint, typecheck, test, build y `bun pm pack`; protección de `main` aplazada hasta que el repositorio sea público.
-- Changesets, tags y `bun publish`; OIDC/provenance según soporte de Bun.
+- Changesets, tags y release con `bun pm pack` + `npm publish`; OIDC/provenance desde GitHub Actions.
 
 ### 7.5 Docs y DX
 
@@ -460,7 +460,7 @@ FloatingController → tooltip/dialog/select/menu
 - **Versionado lockstep**: todos los `@lumbre-ui/*` comparten versión.
 - **Canales**: `latest` para estable y `next` para pre-releases; releases bajo demanda con Changesets.
 - **Deprecación**: aviso durante al menos un minor y 90 días antes de eliminar.
-- Desarrollo con Bun; release con `bun pm pack` y npm CLI 11.5.1+ solo en el job de publicación para OIDC/provenance. Mientras el repo sea privado no hay provenance; se publica con token y se activa al hacerlo público.
+- Desarrollo con Bun; release con `bun pm pack` y npm CLI 11.5.1+ en el workflow de publicación para OIDC/provenance. Trusted publishing está configurado para `release.yml`; no se usan tokens de larga duración en CI.
 
 ## 10. Testing y CI
 
@@ -505,6 +505,8 @@ FloatingController → tooltip/dialog/select/menu
 - [x] Changesets configurado; sin changesets generados hasta `1.0.0`.
 - [x] `bun publish --recursive --dry-run` validado con el token de `/tools`.
 - [x] Publicación de `0.1.0` en lockstep y tag `v0.1.0`.
+- [x] Trusted publishing OIDC para los cinco paquetes y publicación de `0.1.1` con provenance SLSA.
+- [x] Workflow `Release` con verificación de versión lockstep, build/test/size, pack y reintento de propagación del registro.
 
 **0.3 Tokens y base visual**
 
@@ -727,7 +729,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | Definition of Done | CEM, variantes y estados, teclado/ARIA/axe, tests unitarios, browser y SSR, captura visual, RTL, i18n, docs, historia, presupuesto y cero warnings; changeset desde `1.0.0`. |
 | Umbrales           | Cobertura 90/85 en core y 80/100 en rutas críticas; axe 0; diff visual del 1 %; tamaño medido en Fase 0 con ratchet del 5 %; SSR y consola limpios.                          |
 | Licencia           | MIT, con `LICENSE` en la raíz y en cada paquete. DCO para contribuciones. Al no portar Shoelace no hay licencia heredada.                                                    |
-| Toolchain          | Bun 1.4+ para workspaces, scripts, tests y empaquetado; npm CLI 11.5.1+ solo en el job de publicación para OIDC/provenance, activo cuando el repo sea público.               |
+| Toolchain          | Bun 1.4+ para workspaces, scripts, tests y empaquetado; npm CLI 11.5.1+ solo en el job de publicación con OIDC/provenance.                                                   |
 | Capacidad          | Variable por ahora; sin fecha de MVP y con la calidad como prioridad. Las estimaciones se revisan al cerrar la Fase 0.                                                       |
 
 ### 15.5 Pendientes
@@ -767,3 +769,5 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-09 | `0.1.0` publicado para los cinco paquetes                  | Primer release usable; versionado lockstep y tag `v0.1.0`                                      |
 | 2026-12-09 | Repositorio público y `main` protegida                     | PR, CI obligatoria, historial lineal, Dependabot, CodeQL y secret scanning                     |
 | 2026-12-09 | Changesets antiguos eliminados antes de `1.0.0`            | Evitan bumps accidentales; la versión se gestiona manualmente hasta congelar la API            |
+| 2026-12-09 | Trusted publishing OIDC activo para `@lumbre-ui/*`         | `release.yml` publica con `id-token: write`, sin tokens de larga duración en CI                |
+| 2026-12-09 | `0.1.1` valida la cadena OIDC + provenance                 | Primer release desde GitHub Actions con attestations SLSA verificadas en el registro           |
