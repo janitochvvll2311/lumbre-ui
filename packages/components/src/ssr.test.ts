@@ -59,6 +59,8 @@ import './progress/progress.js';
 import './textarea/textarea.js';
 import './time-list/time-list.js';
 import './time-picker/time-picker.js';
+import './timezone-list/timezone-list.js';
+import './timezone-picker/timezone-picker.js';
 import './toast/toast.js';
 import './tooltip/tooltip.js';
 import './tree/tree.js';
@@ -212,6 +214,18 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
     'lm-time-picker',
     html`<lm-time-picker label="Start time" name="start" value="09:30"></lm-time-picker>`,
   ],
+  [
+    'lm-timezone-list',
+    html`<lm-timezone-list value="Europe/Madrid" locale="en-US"></lm-timezone-list>`,
+  ],
+  [
+    'lm-timezone-picker',
+    html`<lm-timezone-picker
+      label="Time zone"
+      name="zone"
+      value="Europe/Madrid"
+    ></lm-timezone-picker>`,
+  ],
   ['lm-toast', html`<lm-toast label="Notifications"></lm-toast>`],
   ['lm-tooltip', html`<lm-tooltip content="Helpful text"><button>Trigger</button></lm-tooltip>`],
   [
@@ -303,6 +317,25 @@ describe('SSR smoke test', () => {
     expect(output).toContain('aria-expanded="false"');
     expect(output).toContain('#112233');
     expect(output).not.toContain('role="slider"');
+  });
+
+  it('renders the timezone trigger and keeps the list client-only', () => {
+    const output = collectResultSync(
+      render(
+        html`<lm-timezone-picker
+          label="Time zone"
+          name="zone"
+          value="Europe/Madrid"
+          offset-at="2026-07-15T12:00:00Z"
+          locale="en-US"
+        ></lm-timezone-picker>`,
+      ),
+    );
+
+    expect(output).toContain('aria-haspopup="dialog"');
+    expect(output).toContain('aria-expanded="false"');
+    expect(output).toContain('Europe / Madrid');
+    expect(output).not.toContain('role="listbox"');
   });
 
   it('does not touch browser globals while rendering', () => {

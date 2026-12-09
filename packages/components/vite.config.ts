@@ -78,6 +78,12 @@ export default defineConfig({
         'textarea/index': fileURLToPath(new URL('./src/textarea/index.ts', import.meta.url)),
         'time-list/index': fileURLToPath(new URL('./src/time-list/index.ts', import.meta.url)),
         'time-picker/index': fileURLToPath(new URL('./src/time-picker/index.ts', import.meta.url)),
+        'timezone-list/index': fileURLToPath(
+          new URL('./src/timezone-list/index.ts', import.meta.url),
+        ),
+        'timezone-picker/index': fileURLToPath(
+          new URL('./src/timezone-picker/index.ts', import.meta.url),
+        ),
         'toast/index': fileURLToPath(new URL('./src/toast/index.ts', import.meta.url)),
         'tooltip/index': fileURLToPath(new URL('./src/tooltip/index.ts', import.meta.url)),
         'tree/index': fileURLToPath(new URL('./src/tree/index.ts', import.meta.url)),

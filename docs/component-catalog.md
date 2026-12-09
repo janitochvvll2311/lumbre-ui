@@ -36,26 +36,28 @@ Decision values:
 
 ## Forms
 
-| Tag                    | Use                                                    | Composes with               | Decision            |
-| ---------------------- | ------------------------------------------------------ | --------------------------- | ------------------- |
-| `lm-field`             | Label, help, error and ARIA wiring for custom controls | Any form control            | Keep                |
-| `lm-form`              | Native form coordination and reset                     | All form controls           | Keep                |
-| `lm-input`             | Single-line text and common input types                | Field, form, popover        | Keep                |
-| `lm-textarea`          | Multi-line text                                        | Field, form                 | Keep                |
-| `lm-checkbox`          | Boolean or multi-select                                | Field, form                 | Keep                |
-| `lm-color-picker`      | Form-associated color control with presets and alpha   | Color swatch, form, popover | Keep (experimental) |
-| `lm-color-swatch`      | Presentational color chip with transparency support    | Color picker, presets       | Keep (experimental) |
-| `lm-switch`            | Immediate boolean setting                              | Field, form                 | Keep                |
-| `lm-radio`             | Option inside a radio group                            | Radio group                 | Keep                |
-| `lm-radio-group`       | Single choice from a short list                        | Field, form                 | Keep                |
-| `lm-slider`            | Numeric range with steps                               | Field, form                 | Keep                |
-| `lm-select`            | Form-associated closed select with rich options        | Form, dialog, drawer        | Keep                |
-| `lm-calendar`          | Standalone localized month grid with keyboard support  | Date picker, custom pickers | Keep (experimental) |
-| `lm-date-picker`       | Form-associated date control with popover/sheet        | Calendar, form, popover     | Keep (experimental) |
-| `lm-date-range-picker` | Form-associated period picker with two-click range     | Calendar, form, popover     | Keep (experimental) |
-| `lm-time-list`         | Presentational hour, minute and second columns         | Time picker, schedulers     | Keep (experimental) |
-| `lm-time-picker`       | Form-associated time control with popover/sheet        | Time list, form, popover    | Keep (experimental) |
-| `lm-option`            | Rich option item                                       | Select, menu                | Keep                |
+| Tag                    | Use                                                    | Composes with                 | Decision            |
+| ---------------------- | ------------------------------------------------------ | ----------------------------- | ------------------- |
+| `lm-field`             | Label, help, error and ARIA wiring for custom controls | Any form control              | Keep                |
+| `lm-form`              | Native form coordination and reset                     | All form controls             | Keep                |
+| `lm-input`             | Single-line text and common input types                | Field, form, popover          | Keep                |
+| `lm-textarea`          | Multi-line text                                        | Field, form                   | Keep                |
+| `lm-checkbox`          | Boolean or multi-select                                | Field, form                   | Keep                |
+| `lm-color-picker`      | Form-associated color control with presets and alpha   | Color swatch, form, popover   | Keep (experimental) |
+| `lm-color-swatch`      | Presentational color chip with transparency support    | Color picker, presets         | Keep (experimental) |
+| `lm-switch`            | Immediate boolean setting                              | Field, form                   | Keep                |
+| `lm-radio`             | Option inside a radio group                            | Radio group                   | Keep                |
+| `lm-radio-group`       | Single choice from a short list                        | Field, form                   | Keep                |
+| `lm-slider`            | Numeric range with steps                               | Field, form                   | Keep                |
+| `lm-select`            | Form-associated closed select with rich options        | Form, dialog, drawer          | Keep                |
+| `lm-calendar`          | Standalone localized month grid with keyboard support  | Date picker, custom pickers   | Keep (experimental) |
+| `lm-date-picker`       | Form-associated date control with popover/sheet        | Calendar, form, popover       | Keep (experimental) |
+| `lm-date-range-picker` | Form-associated period picker with two-click range     | Calendar, form, popover       | Keep (experimental) |
+| `lm-time-list`         | Presentational vertical strip of time steps            | Time picker, schedulers       | Keep (experimental) |
+| `lm-time-picker`       | Form-associated time control with popover/sheet        | Time list, form, popover      | Keep (experimental) |
+| `lm-timezone-list`     | IANA zone list with keyboard typeahead                 | Time zone picker, schedulers  | Keep (experimental) |
+| `lm-timezone-picker`   | Form-associated IANA zone control with offsets         | Time zone list, form, popover | Keep (experimental) |
+| `lm-option`            | Rich option item                                       | Select, menu                  | Keep                |
 
 `lm-combobox` was dropped. For short lists use `lm-select`; for inline search
 compose `lm-input` + `lm-popover` + `lm-list`/`lm-option` + `lm-empty-state`;

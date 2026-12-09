@@ -9453,6 +9453,569 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-timezone-list",
+    "name": "LmTimeZoneList",
+    "summary": "Accessible IANA time zone list with typeahead.",
+    "description": "A presentational time zone selector with keyboard typeahead.\n\nThe list owns the IANA zone catalog, localized labels, offsets at an instant\nand the roving listbox focus. It emits the chosen zone but does not render an\ninput, overlay or form state; pair it with `lm-timezone-picker` for that.\n\nTyping letters moves the focused option to the first matching city, region,\nidentifier or offset without showing a search field.",
+    "attributes": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the listbox."
+      },
+      {
+        "name": "label-format",
+        "type": "TimeZoneLabelFormat",
+        "default": "'full'",
+        "description": "Zone label format."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "offset-at",
+        "type": "string",
+        "default": "''",
+        "description": "Instant used to calculate offsets and DST."
+      },
+      {
+        "name": "show-offset",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the offset next to each zone."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Selected IANA time zone."
+      },
+      {
+        "name": "zones",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Optional allowlist, kept in the provided order."
+      }
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the listbox."
+      },
+      {
+        "name": "labelFormat",
+        "type": "TimeZoneLabelFormat",
+        "default": "'full'",
+        "description": "Zone label format."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "offsetAt",
+        "type": "string",
+        "default": "''",
+        "description": "Instant used to calculate offsets and DST."
+      },
+      {
+        "name": "showOffset",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the offset next to each zone."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Selected IANA time zone."
+      },
+      {
+        "name": "zones",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Optional allowlist, kept in the provided order."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the user activates a zone. `detail.value` is an IANA identifier."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The list wrapper."
+      },
+      {
+        "name": "empty",
+        "type": "",
+        "default": "",
+        "description": "The empty message."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "The zone label."
+      },
+      {
+        "name": "offset",
+        "type": "",
+        "default": "",
+        "description": "The zone offset."
+      },
+      {
+        "name": "option",
+        "type": "",
+        "default": "",
+        "description": "A time zone option."
+      },
+      {
+        "name": "strip",
+        "type": "",
+        "default": "",
+        "description": "The scroll container."
+      },
+      {
+        "name": "track",
+        "type": "",
+        "default": "",
+        "description": "The focusable option track."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-timezone-list-max-block",
+        "type": "",
+        "default": "",
+        "description": "Maximum list height before scrolling."
+      },
+      {
+        "name": "--lm-timezone-list-option-size",
+        "type": "",
+        "default": "",
+        "description": "Minimum option height."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-timezone-picker",
+    "name": "LmTimeZonePicker",
+    "summary": "Form-associated time zone picker with typeahead list.",
+    "description": "A form-associated IANA time zone picker with keyboard typeahead.\n\nThe trigger shows the localized zone and its offset at `offset-at`. The\npopover or sheet contains `lm-timezone-list`, which searches by typing\nwithout a search field. The submitted value is the IANA identifier\n(`Europe/Madrid`).",
+    "attributes": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
+      },
+      {
+        "name": "error-message",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when the control is invalid."
+      },
+      {
+        "name": "help-text",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "label-format",
+        "type": "TimeZoneLabelFormat",
+        "default": "'full'",
+        "description": "Zone label format."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "offset-at",
+        "type": "string",
+        "default": "''",
+        "description": "Instant used to calculate offsets and DST."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the picker is open."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Text shown when no zone is selected."
+      },
+      {
+        "name": "presentation",
+        "type": "TimeZonePickerPresentation",
+        "default": "'auto'",
+        "description": "Presentation request: auto, popover or sheet."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "show-offset",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the offset in the trigger and options."
+      },
+      {
+        "name": "size",
+        "type": "TimeZonePickerSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      },
+      {
+        "name": "zones",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Optional allowlist, kept in the provided order."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when the control is invalid."
+      },
+      {
+        "name": "form",
+        "type": "HTMLFormElement | null",
+        "default": "",
+        "description": "The associated form, when available."
+      },
+      {
+        "name": "helpText",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "default": "",
+        "description": "Effective disabled state, including a disabled fieldset/form."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "labelFormat",
+        "type": "TimeZoneLabelFormat",
+        "default": "'full'",
+        "description": "Zone label format."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "''",
+        "description": "BCP 47 locale override."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "offsetAt",
+        "type": "string",
+        "default": "''",
+        "description": "Instant used to calculate offsets and DST."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the picker is open."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Text shown when no zone is selected."
+      },
+      {
+        "name": "presentation",
+        "type": "TimeZonePickerPresentation",
+        "default": "'auto'",
+        "description": "Presentation request: auto, popover or sheet."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "resolvedPresentation",
+        "type": "'popover' | 'sheet'",
+        "default": "",
+        "description": "Effective presentation for the current viewport."
+      },
+      {
+        "name": "showOffset",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the offset in the trigger and options."
+      },
+      {
+        "name": "size",
+        "type": "TimeZonePickerSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "validationMessage",
+        "type": "string",
+        "default": "",
+        "description": "Current validity message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      },
+      {
+        "name": "zones",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Optional allowlist, kept in the provided order."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the selected zone changes. `detail.value` is an IANA identifier."
+      },
+      {
+        "name": "lm-close",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the picker closes. `detail.presentation` is effective."
+      },
+      {
+        "name": "lm-open",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the picker opens. `detail.presentation` is effective."
+      }
+    ],
+    "slots": [
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "Help content. Takes precedence over the `help-text` property."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Label content. Takes precedence over the `label` property."
+      }
+    ],
+    "parts": [
+      {
+        "name": "backdrop",
+        "type": "",
+        "default": "",
+        "description": "The sheet backdrop."
+      },
+      {
+        "name": "close",
+        "type": "",
+        "default": "",
+        "description": "The sheet close button."
+      },
+      {
+        "name": "field",
+        "type": "",
+        "default": "",
+        "description": "The label, trigger and help wrapper."
+      },
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "The help or error message."
+      },
+      {
+        "name": "icon",
+        "type": "",
+        "default": "",
+        "description": "The globe icon."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "The visible label."
+      },
+      {
+        "name": "list",
+        "type": "",
+        "default": "",
+        "description": "The nested time zone list."
+      },
+      {
+        "name": "popover",
+        "type": "",
+        "default": "",
+        "description": "The anchored popover panel."
+      },
+      {
+        "name": "required",
+        "type": "",
+        "default": "",
+        "description": "The required indicator."
+      },
+      {
+        "name": "sheet",
+        "type": "",
+        "default": "",
+        "description": "The sheet panel."
+      },
+      {
+        "name": "sheet-header",
+        "type": "",
+        "default": "",
+        "description": "The sheet title and close button row."
+      },
+      {
+        "name": "sheet-title",
+        "type": "",
+        "default": "",
+        "description": "The sheet title."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "The floating surface."
+      },
+      {
+        "name": "trigger",
+        "type": "",
+        "default": "",
+        "description": "The trigger button."
+      },
+      {
+        "name": "value",
+        "type": "",
+        "default": "",
+        "description": "The selected zone or placeholder."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-timezonepicker-bg",
+        "type": "",
+        "default": "",
+        "description": "Trigger background."
+      },
+      {
+        "name": "--lm-timezonepicker-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-timezonepicker-fg",
+        "type": "",
+        "default": "",
+        "description": "Text color."
+      },
+      {
+        "name": "--lm-timezonepicker-height",
+        "type": "",
+        "default": "",
+        "description": "Trigger height."
+      }
+    ]
+  },
+  {
     "tagName": "lm-toast",
     "name": "LmToast",
     "summary": "Accessible toast region with a queue and auto-dismiss.",
