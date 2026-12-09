@@ -182,6 +182,58 @@
   <source>Loading</source>
   <target state="translated">Cargando</target>
 </trans-unit>
+<trans-unit id="calendar.previousMonth">
+  <source>Previous month</source>
+  <target state="translated">Mes anterior</target>
+</trans-unit>
+<trans-unit id="calendar.nextMonth">
+  <source>Next month</source>
+  <target state="translated">Mes siguiente</target>
+</trans-unit>
+<trans-unit id="calendar.label">
+  <source>Calendar</source>
+  <target state="translated">Calendario</target>
+</trans-unit>
+<trans-unit id="datePicker.dialogLabel">
+  <source>Choose date</source>
+  <target state="translated">Elegir fecha</target>
+</trans-unit>
+<trans-unit id="datePicker.valueMissing">
+  <source>Please choose a date.</source>
+  <target state="translated">Elige una fecha.</target>
+</trans-unit>
+<trans-unit id="datePicker.rangeUnderflow">
+  <source>Choose a date on or after the minimum.</source>
+  <target state="translated">Elige una fecha igual o posterior al mínimo.</target>
+</trans-unit>
+<trans-unit id="datePicker.rangeOverflow">
+  <source>Choose a date on or before the maximum.</source>
+  <target state="translated">Elige una fecha igual o anterior al máximo.</target>
+</trans-unit>
+<trans-unit id="datePicker.invalid">
+  <source>Invalid date</source>
+  <target state="translated">Fecha no válida</target>
+</trans-unit>
+<trans-unit id="datePicker.placeholder">
+  <source>Choose a date</source>
+  <target state="translated">Elige una fecha</target>
+</trans-unit>
+<trans-unit id="dateRangePicker.dialogLabel">
+  <source>Choose date range</source>
+  <target state="translated">Elegir rango de fechas</target>
+</trans-unit>
+<trans-unit id="dateRangePicker.valueMissing">
+  <source>Please choose a start and end date.</source>
+  <target state="translated">Elige una fecha de inicio y otra de fin.</target>
+</trans-unit>
+<trans-unit id="dateRangePicker.invalid">
+  <source>Invalid date range</source>
+  <target state="translated">Rango de fechas no válido</target>
+</trans-unit>
+<trans-unit id="dateRangePicker.placeholder">
+  <source>Choose a date range</source>
+  <target state="translated">Elige un rango de fechas</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

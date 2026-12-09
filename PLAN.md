@@ -1,7 +1,7 @@
 # Plan — Lumbre UI
 
-> Estado: **`0.1.1` publicado con OIDC y provenance; repositorio público; Fases 1–3.5 completadas, Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table` y `lm-tree` ya están implementados; quedan `lm-date-picker` y la validación con apps piloto. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. `main` está protegida; CI, Dependabot, secret scanning y CodeQL están activos. Deuda de Fase 0 cerrada.
-> Repositorio privado, rama principal `main`.
+> Estado: **`0.1.1` publicado con OIDC y provenance; repositorio público; Fases 1–3.5 completadas, Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table`, `lm-tree`, `lm-calendar`, `lm-date-picker` y `lm-date-range-picker` ya están implementados; quedan la validación con apps piloto y la receta tabla ↔ tarjetas. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. `main` está protegida; CI, Dependabot, secret scanning y CodeQL están activos. Deuda de Fase 0 cerrada.
+> Rama principal `main`.
 
 ## 1. Decisiones cerradas
 
@@ -616,7 +616,9 @@ Estado: **en curso**.
 - [x] `lm-table` — tabla simple.
 - [x] `lm-tree` / `lm-tree-item` — selección simple/múltiple y lazy con `has-children` + `lm-expand`.
 - `lm-combobox` — **descartado**. Para listas cortas se usa `lm-select`; para búsqueda inline se compone `lm-input` + `lm-popover` + `lm-list`/`lm-option` + `lm-empty-state`. No se publica como componente propio.
-- [ ] `lm-date-picker`.
+- [x] `lm-calendar` — mes localizado, navegación, min/max y teclado propio; usable en solitario o como hijo del picker.
+- [x] `lm-date-picker` — control de formulario asociativo con `lm-calendar` en popover ↔ sheet.
+- [x] `lm-date-range-picker` — periodo con selección de inicio/fin, preview al hover y dos campos de formulario.
 - [ ] Validar la fase con las apps piloto antes de cerrarla.
 - [ ] Documentar la receta tabla ↔ tarjetas.
 
@@ -771,3 +773,6 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-09 | Changesets antiguos eliminados antes de `1.0.0`            | Evitan bumps accidentales; la versión se gestiona manualmente hasta congelar la API            |
 | 2026-12-09 | Trusted publishing OIDC activo para `@lumbre-ui/*`         | `release.yml` publica con `id-token: write`, sin tokens de larga duración en CI                |
 | 2026-12-09 | `0.1.1` valida la cadena OIDC + provenance                 | Primer release desde GitHub Actions con attestations SLSA verificadas en el registro           |
+| 2026-12-09 | `lm-calendar` público y reutilizable en solitario          | El picker compone el calendario; otras vistas pueden usar el grid sin overlay ni formulario    |
+| 2026-12-09 | `lm-date-picker` sobre `lm-calendar`                       | Separa presentación (grid), overlay y semántica de formulario; sigue el patrón padre/hijo      |
+| 2026-12-09 | `lm-date-range-picker` con rango en el mismo grid          | Dos clics inicio/fin, preview al hover y `FormData` con nombres separados por defecto          |

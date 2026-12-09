@@ -10,6 +10,9 @@ import './alert/alert.js';
 import './button/button.js';
 import './badge/badge.js';
 import './breadcrumb/breadcrumb.js';
+import './calendar/calendar.js';
+import './date-picker/date-picker.js';
+import './date-range-picker/date-range-picker.js';
 import './breadcrumb/breadcrumb-item.js';
 import './card/card.js';
 import './details/details.js';
@@ -80,6 +83,20 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
       ><lm-breadcrumb-item href="/">Home</lm-breadcrumb-item
       ><lm-breadcrumb-item current>Data</lm-breadcrumb-item></lm-breadcrumb
     >`,
+  ],
+  ['lm-calendar', html`<lm-calendar value="2026-12-09" locale="en-US"></lm-calendar>`],
+  [
+    'lm-date-picker',
+    html`<lm-date-picker label="Start date" name="start" value="2026-12-09"></lm-date-picker>`,
+  ],
+  [
+    'lm-date-range-picker',
+    html`<lm-date-range-picker
+      label="Period"
+      name="period"
+      start="2026-12-01"
+      end="2026-12-15"
+    ></lm-date-range-picker>`,
   ],
   ['lm-row', html`<lm-row><span>A</span></lm-row>`],
   ['lm-divider', html`<lm-divider></lm-divider>`],
@@ -218,6 +235,24 @@ describe('SSR smoke test', () => {
     expect(text).toMatch(/value-fallback[^>]*>\s*a\s*</);
     expect(output).not.toContain('Select an option');
     expect(output).not.toContain('role="listbox"');
+  });
+
+  it('renders the date trigger and keeps the calendar client-only', () => {
+    const output = collectResultSync(
+      render(
+        html`<lm-date-picker
+          label="Start date"
+          name="start"
+          value="2026-12-09"
+          locale="en-US"
+        ></lm-date-picker>`,
+      ),
+    );
+
+    expect(output).toContain('aria-haspopup="dialog"');
+    expect(output).toContain('aria-expanded="false"');
+    expect(output).toContain('2026');
+    expect(output).not.toContain('role="grid"');
   });
 
   it('does not touch browser globals while rendering', () => {
