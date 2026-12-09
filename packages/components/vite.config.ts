@@ -23,6 +23,7 @@ export default defineConfig({
         'card/index': fileURLToPath(new URL('./src/card/index.ts', import.meta.url)),
         'checkbox/index': fileURLToPath(new URL('./src/checkbox/index.ts', import.meta.url)),
         'column/index': fileURLToPath(new URL('./src/column/index.ts', import.meta.url)),
+        'details/index': fileURLToPath(new URL('./src/details/index.ts', import.meta.url)),
         'dialog/index': fileURLToPath(new URL('./src/dialog/index.ts', import.meta.url)),
         'divider/index': fileURLToPath(new URL('./src/divider/index.ts', import.meta.url)),
         'drawer/index': fileURLToPath(new URL('./src/drawer/index.ts', import.meta.url)),

@@ -6,6 +6,7 @@ export * from './button/index.js';
 export * from './card/index.js';
 export * from './checkbox/index.js';
 export * from './column/index.js';
+export * from './details/index.js';
 export * from './dialog/index.js';
 export * from './divider/index.js';
 export * from './drawer/index.js';

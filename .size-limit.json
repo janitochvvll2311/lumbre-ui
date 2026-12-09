@@ -30,6 +30,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-details",
+    "path": "packages/components/dist/details/index.js",
+    "limit": "2 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-alert",
     "path": "packages/components/dist/alert/index.js",
     "limit": "1.3 kB",

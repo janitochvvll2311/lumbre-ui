@@ -504,20 +504,15 @@ app.innerHTML = `
     <section class="section">
       <h2>Accordion</h2>
       <lm-accordion>
-        <lm-accordion-item label="Shipping" open>
+        <lm-details label="Shipping" open>
           <p>Orders ship in 2–3 business days.</p>
-        </lm-accordion-item>
-        <lm-accordion-item label="Returns">
+        </lm-details>
+        <lm-details label="Returns">
           <p>Return within 30 days.</p>
-        </lm-accordion-item>
-        <lm-accordion-item label="Support" disabled>
+        </lm-details>
+        <lm-details label="Support" disabled>
           <p>Unavailable in this demo.</p>
-        </lm-accordion-item>
-        <lm-accordion-item label="Reports" lazy>
-          <template>
-            <p>Report content is created only when this panel opens.</p>
-          </template>
-        </lm-accordion-item>
+        </lm-details>
       </lm-accordion>
     </section>
 

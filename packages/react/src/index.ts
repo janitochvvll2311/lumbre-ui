@@ -1,5 +1,4 @@
 export { Accordion } from './accordion.js';
-export { AccordionItem } from './accordion-item.js';
 export { Alert } from './alert.js';
 export { Badge } from './badge.js';
 export { Breadcrumb } from './breadcrumb.js';
@@ -8,6 +7,7 @@ export { Button } from './button.js';
 export { Card } from './card.js';
 export { Checkbox } from './checkbox.js';
 export { Column } from './column.js';
+export { Details } from './details.js';
 export { Dialog } from './dialog.js';
 export { Divider } from './divider.js';
 export { Drawer } from './drawer.js';

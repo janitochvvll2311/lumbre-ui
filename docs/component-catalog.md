@@ -75,8 +75,8 @@ for modal search compose `lm-dialog` + `lm-input` + `lm-list`.
 
 | Tag                  | Use                                      | Composes with                     | Decision            |
 | -------------------- | ---------------------------------------- | --------------------------------- | ------------------- |
-| `lm-accordion`       | Expandable sections                      | Accordion item                    | Keep                |
-| `lm-accordion-item`  | Header and panel pair                    | Accordion                         | Keep                |
+| `lm-accordion`       | Expandable sections                      | Details                           | Keep                |
+| `lm-details`         | Native disclosure                        | Accordion, any content            | Keep                |
 | `lm-tabs`            | Horizontal tab navigation                | Tab, panels                       | Keep                |
 | `lm-tab`             | Tab trigger and panel label              | Tabs                              | Keep                |
 | `lm-menu`            | Navigation or action menu with submenus  | Menu item, safe triangle          | Keep                |
@@ -107,6 +107,7 @@ for modal search compose `lm-dialog` + `lm-input` + `lm-list`.
 | `lm-command-item`    | Only existed for the command palette.                                                         |
 | `lm-dropdown`        | Overlapped with `lm-select` and `lm-menu`; removed before `1.0`.                              |
 | `lm-list-item`       | Merged into `lm-option`; the list and select now share the same row item.                     |
+| `lm-accordion-item`  | Replaced by `lm-details`; the accordion now coordinates native disclosures.                   |
 
 ## Pair review
 
@@ -121,7 +122,7 @@ to every template. The pair costs about 1 kB each and keeps intent explicit.
 
 | Pair                                   | Decision | Reason                                                                                                                            |
 | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `lm-accordion` + `lm-accordion-item`   | Keep     | The item owns the heading, native button, panel and `aria-expanded`/`aria-controls`.                                              |
+| `lm-accordion` + `lm-details`          | Keep     | The detail owns the native summary, panel, open state and `lm-toggle`; the accordion coordinates single mode and keyboard focus.  |
 | `lm-breadcrumb` + `lm-breadcrumb-item` | Keep     | The item owns link/current semantics and the separator; it is the thinnest pair but still avoids `::slotted` CSS and manual ARIA. |
 | `lm-list` + `lm-option`                | Keep     | The shared option owns value, selection, disabled and media/description slots.                                                    |
 | `lm-menu` + `lm-menu-item`             | Keep     | The item owns link/button semantics, submenu trigger and safe-triangle behavior.                                                  |

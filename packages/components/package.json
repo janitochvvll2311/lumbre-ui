@@ -18,6 +18,7 @@
     "./dist/card/index.js",
     "./dist/checkbox/index.js",
     "./dist/column/index.js",
+    "./dist/details/index.js",
     "./dist/dialog/index.js",
     "./dist/divider/index.js",
     "./dist/drawer/index.js",
@@ -85,6 +86,10 @@
     "./column": {
       "types": "./dist/column/index.d.ts",
       "import": "./dist/column/index.js"
+    },
+    "./details": {
+      "types": "./dist/details/index.d.ts",
+      "import": "./dist/details/index.js"
     },
     "./dialog": {
       "types": "./dist/dialog/index.d.ts",
