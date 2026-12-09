@@ -13789,6 +13789,275 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/progress/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmProgress",
+          "declaration": {
+            "name": "LmProgress",
+            "module": "./progress.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ProgressTone",
+          "declaration": {
+            "name": "ProgressTone",
+            "module": "./progress.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ProgressType",
+          "declaration": {
+            "name": "ProgressType",
+            "module": "./progress.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/progress/progress.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A linear or circular progress indicator.",
+          "name": "LmProgress",
+          "cssProperties": [
+            {
+              "description": "Linear bar height.",
+              "name": "--lm-progress-height"
+            },
+            {
+              "description": "Circular indicator size.",
+              "name": "--lm-progress-size"
+            },
+            {
+              "description": "Track color.",
+              "name": "--lm-progress-track"
+            },
+            {
+              "description": "Indicator color.",
+              "name": "--lm-progress-accent"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "ProgressType"
+              },
+              "description": "Linear or circular.",
+              "default": "'linear'",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "ProgressTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'primary'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Current value.",
+              "default": "0",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum value.",
+              "default": "100",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "indeterminate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the specific value and animates continuously.",
+              "default": "false",
+              "attribute": "indeterminate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "showValue",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the percentage next to a linear bar.",
+              "default": "false",
+              "attribute": "show-value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "percent",
+              "type": {
+                "text": "number"
+              },
+              "description": "Clamped percentage from 0 to 100.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "renderLinear",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderCircular",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "ProgressType"
+              },
+              "description": "Linear or circular.",
+              "default": "'linear'",
+              "fieldName": "type"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "ProgressTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'primary'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "Current value.",
+              "default": "0",
+              "fieldName": "value"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum value.",
+              "default": "100",
+              "fieldName": "max"
+            },
+            {
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the specific value and animates continuously.",
+              "default": "false",
+              "fieldName": "indeterminate"
+            },
+            {
+              "name": "show-value",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the percentage next to a linear bar.",
+              "default": "false",
+              "fieldName": "showValue"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-progress",
+          "customElement": true,
+          "summary": "Determinate and indeterminate progress."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmProgress",
+          "declaration": {
+            "name": "LmProgress",
+            "module": "packages/components/src/progress/progress.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/popover/index.ts",
       "declarations": [],
       "exports": [
@@ -14168,275 +14437,6 @@
           "declaration": {
             "name": "LmPopover",
             "module": "packages/components/src/popover/popover.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/progress/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmProgress",
-          "declaration": {
-            "name": "LmProgress",
-            "module": "./progress.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ProgressTone",
-          "declaration": {
-            "name": "ProgressTone",
-            "module": "./progress.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ProgressType",
-          "declaration": {
-            "name": "ProgressType",
-            "module": "./progress.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/progress/progress.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A linear or circular progress indicator.",
-          "name": "LmProgress",
-          "cssProperties": [
-            {
-              "description": "Linear bar height.",
-              "name": "--lm-progress-height"
-            },
-            {
-              "description": "Circular indicator size.",
-              "name": "--lm-progress-size"
-            },
-            {
-              "description": "Track color.",
-              "name": "--lm-progress-track"
-            },
-            {
-              "description": "Indicator color.",
-              "name": "--lm-progress-accent"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "type",
-              "privacy": "public",
-              "type": {
-                "text": "ProgressType"
-              },
-              "description": "Linear or circular.",
-              "default": "'linear'",
-              "attribute": "type",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "ProgressTone"
-              },
-              "description": "Semantic tone.",
-              "default": "'primary'",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Current value.",
-              "default": "0",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "max",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum value.",
-              "default": "100",
-              "attribute": "max"
-            },
-            {
-              "kind": "field",
-              "name": "indeterminate",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the specific value and animates continuously.",
-              "default": "false",
-              "attribute": "indeterminate",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "showValue",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the percentage next to a linear bar.",
-              "default": "false",
-              "attribute": "show-value",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "percent",
-              "type": {
-                "text": "number"
-              },
-              "description": "Clamped percentage from 0 to 100.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "current",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "renderLinear",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "renderCircular",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            }
-          ],
-          "attributes": [
-            {
-              "name": "type",
-              "type": {
-                "text": "ProgressType"
-              },
-              "description": "Linear or circular.",
-              "default": "'linear'",
-              "fieldName": "type"
-            },
-            {
-              "name": "tone",
-              "type": {
-                "text": "ProgressTone"
-              },
-              "description": "Semantic tone.",
-              "default": "'primary'",
-              "fieldName": "tone"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "number"
-              },
-              "description": "Current value.",
-              "default": "0",
-              "fieldName": "value"
-            },
-            {
-              "name": "max",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum value.",
-              "default": "100",
-              "fieldName": "max"
-            },
-            {
-              "name": "indeterminate",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the specific value and animates continuously.",
-              "default": "false",
-              "fieldName": "indeterminate"
-            },
-            {
-              "name": "show-value",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the percentage next to a linear bar.",
-              "default": "false",
-              "fieldName": "showValue"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-progress",
-          "customElement": true,
-          "summary": "Determinate and indeterminate progress."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmProgress",
-          "declaration": {
-            "name": "LmProgress",
-            "module": "packages/components/src/progress/progress.ts"
           }
         }
       ]

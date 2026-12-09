@@ -74,11 +74,17 @@ describe('lm-calendar in the browser', () => {
     const middle = calendar.shadowRoot?.querySelector<HTMLElement>('[data-date="2026-12-08"]');
     const end = calendar.shadowRoot?.querySelector<HTMLElement>('[data-date="2026-12-11"]');
     const week = calendar.shadowRoot?.querySelector<HTMLElement>('.week');
+    const weeks = calendar.shadowRoot?.querySelector<HTMLElement>('.weeks');
+    const weekRows = calendar.shadowRoot?.querySelectorAll<HTMLElement>('.week');
 
     expect(start).not.toBeNull();
     expect(middle).not.toBeNull();
     expect(end).not.toBeNull();
     expect(getComputedStyle(week as HTMLElement).columnGap).toBe('0px');
+    expect(parseFloat(getComputedStyle(weeks as HTMLElement).rowGap)).toBeGreaterThan(0);
+    expect(weekRows?.[1]?.getBoundingClientRect().top ?? 0).toBeGreaterThan(
+      weekRows?.[0]?.getBoundingClientRect().bottom ?? 0,
+    );
     expect(start?.getBoundingClientRect().right).toBeCloseTo(
       middle?.getBoundingClientRect().left ?? 0,
       0,

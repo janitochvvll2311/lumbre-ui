@@ -96,6 +96,7 @@ export const calendarStyles = css`
   .weeks {
     display: flex;
     flex-direction: column;
+    /* Weeks stay separated vertically; columns inside a week touch. */
     gap: var(--lm-calendar-gap);
   }
 
@@ -169,9 +170,14 @@ export const calendarStyles = css`
   }
 
   .day.in-range {
+    --lm-calendar-band: var(--lm-calendar-range-bg, var(--lm-color-accent-soft, #e7ecff));
+
     border-radius: 0;
-    background: var(--lm-calendar-range-bg, var(--lm-color-accent-soft, #e7ecff));
+    background: var(--lm-calendar-band);
     color: var(--lm-calendar-range-fg, var(--lm-color-accent-text, #2a3f9e));
+    box-shadow:
+      -0.5px 0 0 var(--lm-calendar-band),
+      0.5px 0 0 var(--lm-calendar-band);
   }
 
   .day.in-range:hover {
@@ -202,8 +208,17 @@ export const calendarStyles = css`
     border-end-start-radius: 0;
   }
 
+  .day.range-start:not(.range-end) {
+    box-shadow: 0.5px 0 0 var(--lm-calendar-band);
+  }
+
+  .day.range-end:not(.range-start) {
+    box-shadow: -0.5px 0 0 var(--lm-calendar-band);
+  }
+
   .day.range-start.range-end {
     border-radius: var(--lm-calendar-radius);
+    box-shadow: none;
   }
 
   .day.disabled {
