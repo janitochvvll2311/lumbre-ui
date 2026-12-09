@@ -9,13 +9,27 @@ export const tabsStyles = css`
   }
 
   .tablist {
-    display: flex;
-    gap: var(--lm-tabs-gap);
+    display: block;
+    border-block-end: 1px solid var(--lm-tabs-border);
+
+    --lm-scrollbar-size: 0.5rem;
+    --lm-scrollbar-track: transparent;
+    --lm-scrollbar-thumb: var(--lm-color-border-strong, #c9cfda);
+    --lm-scrollbar-thumb-hover: var(--lm-color-text-muted, #5b6472);
+  }
+
+  .tablist::part(viewport) {
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-inline: contain;
-    border-block-end: 1px solid var(--lm-tabs-border);
-    scrollbar-width: thin;
+  }
+
+  .tablist-track {
+    display: flex;
+    gap: var(--lm-tabs-gap);
+    flex-wrap: nowrap;
+    inline-size: max-content;
+    min-inline-size: 100%;
   }
 
   .panels {

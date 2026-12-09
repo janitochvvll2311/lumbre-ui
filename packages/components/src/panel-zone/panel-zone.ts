@@ -8,6 +8,7 @@ import {
 } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { panelZoneStyles } from './panel-zone.styles.js';
+import '../scrollbar/scrollbar.js';
 import type { LmPanel } from '../panel/panel.js';
 import '../tabs/tab.js';
 import '../tabs/tabs.js';
@@ -33,7 +34,7 @@ export type PanelZoneLayout = 'tabs' | 'stack';
  * @part tablist - The tab strip.
  * @part tab - The tab trigger.
  * @part tab-close - The tab close control.
- * @part panels - The panel container.
+ * @part panels - The themed panel scroller.
  * @part resize-handle - The divider handle assigned by the group.
  *
  * @cssprop --lm-panel-zone-bg - Zone background.
@@ -165,9 +166,9 @@ export class LmPanelZone extends LumbreElement {
             ></lm-tabs>`
           : nothing
       }
-      <div part="panels" class="panels">
+      <lm-scrollbar part="panels" class="panels" .focusable=${false}>
         <slot @slotchange=${this.handleSlotChange}></slot>
-      </div>
+      </lm-scrollbar>
       <div
         part="resize-handle"
         class="resize-handle"

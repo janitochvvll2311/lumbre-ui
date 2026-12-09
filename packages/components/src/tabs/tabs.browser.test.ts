@@ -96,9 +96,15 @@ describe('lm-tabs in the browser', () => {
     await tabs.updateComplete;
 
     const tablist = tabs.shadowRoot?.querySelector<HTMLElement>('[part="tablist"]');
-    expect(tablist && getComputedStyle(tablist).overflowX).toBe('auto');
-    expect(tablist && getComputedStyle(tablist).overflowY).toBe('hidden');
-    expect(tablist && getComputedStyle(tablist).flexWrap).toBe('nowrap');
+    const viewport =
+      tablist instanceof HTMLElement && tablist.shadowRoot
+        ? tablist.shadowRoot.querySelector<HTMLElement>('[part="viewport"]')
+        : null;
+    const track = tabs.shadowRoot?.querySelector<HTMLElement>('[part="tablist-track"]');
+    expect(tablist?.localName).toBe('lm-scrollbar');
+    expect(viewport && getComputedStyle(viewport).overflowX).toBe('auto');
+    expect(viewport && getComputedStyle(viewport).overflowY).toBe('hidden');
+    expect(track && getComputedStyle(track).flexWrap).toBe('nowrap');
   });
 
   it('accepts arbitrary content in a tab', async () => {

@@ -1,6 +1,7 @@
 import { html, type PropertyValues } from 'lit';
 import { createId, defineElement, LumbreElement, ReorderController } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
+import '../scrollbar/scrollbar.js';
 import { tabsStyles } from './tabs.styles.js';
 import type { LmTab } from './tab.js';
 import type { LmPanel } from '../panel/panel.js';
@@ -27,7 +28,8 @@ export interface TabsChangeDetail {
  * @slot - `lm-tab` elements.
  * @slot panel - `lm-panel` elements.
  *
- * @part tablist - The tab list and horizontal scroller.
+ * @part tablist - The themed horizontal scroller.
+ * @part tablist-track - The focusable tab row.
  * @part panels - The panel wrapper.
  *
  * @cssprop --lm-tabs-gap - Space between tabs.
@@ -123,15 +125,17 @@ export class LmTabs extends LumbreElement {
 
   protected render() {
     return html`
-      <div
-        part="tablist"
-        class="tablist"
-        role="tablist"
-        aria-orientation="horizontal"
-        aria-label=${this.label || msg('Tabs', { id: 'tabs.label' })}
-      >
-        <slot @slotchange=${this.sync}></slot>
-      </div>
+      <lm-scrollbar part="tablist" class="tablist" .focusable=${false}>
+        <div
+          part="tablist-track"
+          class="tablist-track"
+          role="tablist"
+          aria-orientation="horizontal"
+          aria-label=${this.label || msg('Tabs', { id: 'tabs.label' })}
+        >
+          <slot @slotchange=${this.sync}></slot>
+        </div>
+      </lm-scrollbar>
       <div part="panels" class="panels"><slot name="panel" @slotchange=${this.sync}></slot></div>
     `;
   }

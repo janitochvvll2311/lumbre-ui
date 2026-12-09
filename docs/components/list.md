@@ -68,6 +68,8 @@ Events:
 | ----------- | ------------------- | ----------------- |
 | `lm-change` | `{ value, values }` | Selection changed |
 
+Parts: `scroll` (themed scroll container) and `base` (listbox/list wrapper).
+
 ### `lm-option`
 
 `lm-option` is the shared row item used by `lm-list` and `lm-select`. The

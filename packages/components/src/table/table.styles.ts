@@ -11,9 +11,14 @@ export const tableStyles = css`
   }
 
   .scroll {
-    overflow: auto;
     border: 1px solid var(--lm-color-border, #dfe3ea);
     border-radius: var(--lm-radius-md, 0.625rem);
+    background: var(--lm-color-surface-raised, #ffffff);
+
+    --lm-scrollbar-size: 0.5rem;
+    --lm-scrollbar-track: transparent;
+    --lm-scrollbar-thumb: var(--lm-color-border-strong, #c9cfda);
+    --lm-scrollbar-thumb-hover: var(--lm-color-text-muted, #5b6472);
   }
 
   table {

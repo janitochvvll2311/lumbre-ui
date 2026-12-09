@@ -7,6 +7,7 @@ import {
   type FloatingAnchor,
 } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
+import '../scrollbar/scrollbar.js';
 import { menuStyles } from './menu.styles.js';
 import type { LmMenuItem } from './menu-item.js';
 
@@ -28,6 +29,7 @@ import type { LmMenuItem } from './menu-item.js';
  *
  * @part surface - The floating surface.
  * @part menu - The menu container.
+ * @part scroll - The themed scroll container.
  * @part sheet - The sheet panel when the effective presentation is sheet.
  * @part backdrop - The modal backdrop in the sheet presentation.
  * @part navigation - Inline nested view used by sheet navigation.
@@ -232,7 +234,7 @@ export class LmMenu extends LumbreOverlayElement {
     if (embedded && !this.isActiveNavigation()) return nothing;
 
     const className = embedded ? 'menu menu--embedded' : 'menu';
-    const menu = html`
+    const inner = html`
       <div
         part="menu"
         class=${className}
@@ -243,6 +245,11 @@ export class LmMenu extends LumbreOverlayElement {
         <slot @slotchange=${this.syncItems}></slot>
       </div>
     `;
+    const menu = embedded
+      ? inner
+      : html`
+          <lm-scrollbar part="scroll" class="scroll" .focusable=${false}> ${inner} </lm-scrollbar>
+        `;
 
     if (embedded) {
       return html`<div part="navigation" class="navigation">

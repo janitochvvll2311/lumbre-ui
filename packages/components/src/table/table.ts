@@ -1,6 +1,7 @@
 import { html } from 'lit';
 import { defineElement, LumbreElement } from '@lumbre-ui/core';
 import { msg } from '@lumbre-ui/core/i18n';
+import '../scrollbar/scrollbar.js';
 import { tableStyles } from './table.styles.js';
 
 export type TableAlign = 'start' | 'center' | 'end';
@@ -35,7 +36,7 @@ export type TableRow = Record<string, unknown> & { id?: string | number };
  *
  * @slot empty - Content shown when there are no rows.
  *
- * @part scroll - The horizontal scroll container.
+ * @part scroll - The themed scroll container.
  * @part table - The table element.
  * @part head - The header row.
  * @part body - The body.
@@ -96,7 +97,11 @@ export class LmTable extends LumbreElement {
   protected render() {
     const columns = this.columns;
     const rows = this.rows;
-    return html`<div part="scroll" class="scroll">
+    return html`<lm-scrollbar
+      part="scroll"
+      class="scroll"
+      label=${this.caption || msg('Table', { id: 'table.label' })}
+    >
       <table part="table">
         ${
           this.caption
@@ -122,7 +127,7 @@ export class LmTable extends LumbreElement {
           }
         </tbody>
       </table>
-    </div>`;
+    </lm-scrollbar>`;
   }
 
   private renderHeader(column: TableColumn) {

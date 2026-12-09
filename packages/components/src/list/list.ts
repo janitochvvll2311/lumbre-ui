@@ -1,6 +1,7 @@
 import { html, type PropertyValues } from 'lit';
 import { defineElement, ItemCollectionController, LumbreElement } from '@lumbre-ui/core';
 import { msg } from '@lumbre-ui/core/i18n';
+import '../scrollbar/scrollbar.js';
 import { listStyles } from './list.styles.js';
 import type { LmOption } from '../option/option.js';
 import '../option/option.js';
@@ -17,6 +18,7 @@ export type ListSelectionMode = 'none' | 'single' | 'multiple';
  *
  * @slot - `lm-option` elements.
  *
+ * @part scroll - The themed scroll container.
  * @part base - The list container.
  *
  * @fires lm-change - Emitted when the selection changes. `detail` has `value` and `values`.
@@ -85,15 +87,17 @@ export class LmList extends LumbreElement {
 
   protected render() {
     const selectable = this.selectionMode !== 'none';
-    return html`<div
-      part="base"
-      class="base"
-      role=${selectable ? 'listbox' : 'list'}
-      aria-label=${this.label || msg('List', { id: 'list.label' })}
-      aria-multiselectable=${this.selectionMode === 'multiple' ? 'true' : undefined}
-    >
-      <slot @slotchange=${this.handleSlotChange}></slot>
-    </div>`;
+    return html`<lm-scrollbar part="scroll" class="scroll" .focusable=${false}>
+      <div
+        part="base"
+        class="base"
+        role=${selectable ? 'listbox' : 'list'}
+        aria-label=${this.label || msg('List', { id: 'list.label' })}
+        aria-multiselectable=${this.selectionMode === 'multiple' ? 'true' : undefined}
+      >
+        <slot @slotchange=${this.handleSlotChange}></slot>
+      </div>
+    </lm-scrollbar>`;
   }
 
   override connectedCallback(): void {

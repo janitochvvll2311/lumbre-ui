@@ -4066,6 +4066,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The list container."
+      },
+      {
+        "name": "scroll",
+        "type": "",
+        "default": "",
+        "description": "The themed scroll container."
       }
     ],
     "cssProperties": []
@@ -4185,6 +4191,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Parent item title in an inline nested view."
+      },
+      {
+        "name": "scroll",
+        "type": "",
+        "default": "",
+        "description": "The themed scroll container."
       },
       {
         "name": "sheet",
@@ -5331,7 +5343,7 @@ export const components: ComponentDoc[] = [
         "name": "panels",
         "type": "",
         "default": "",
-        "description": "The panel container."
+        "description": "The themed panel scroller."
       },
       {
         "name": "resize-handle",
@@ -7830,7 +7842,7 @@ export const components: ComponentDoc[] = [
         "name": "scroll",
         "type": "",
         "default": "",
-        "description": "The horizontal scroll container."
+        "description": "The themed scroll container."
       },
       {
         "name": "table",
@@ -7937,7 +7949,13 @@ export const components: ComponentDoc[] = [
         "name": "tablist",
         "type": "",
         "default": "",
-        "description": "The tab list and horizontal scroller."
+        "description": "The themed horizontal scroller."
+      },
+      {
+        "name": "tablist-track",
+        "type": "",
+        "default": "",
+        "description": "The focusable tab row."
       }
     ],
     "cssProperties": [
@@ -9600,7 +9618,7 @@ export const components: ComponentDoc[] = [
         "name": "body",
         "type": "",
         "default": "",
-        "description": "The body content wrapper."
+        "description": "The themed scroll container for body content."
       },
       {
         "name": "close",

@@ -81,7 +81,7 @@ Stack:
 | `tablist`       | The internal tab strip               |
 | `tab`           | Forwarded base of the generated tab  |
 | `tab-close`     | Forwarded close control of the tab   |
-| `panels`        | The panel container                  |
+| `panels`        | The themed panel scroller            |
 | `resize-handle` | Divider handle assigned by the group |
 
 ### Events

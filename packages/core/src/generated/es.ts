@@ -75,5 +75,6 @@
 'window.maximize': `Maximizar`,
 'window.minimize': `Minimizar`,
 'window.restore': `Restaurar`,
+'table.label': `Table`,
     };
   

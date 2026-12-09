@@ -146,14 +146,15 @@ When `selected` is empty or invalid, the first enabled tab is selected. The read
 
 ### Parts
 
-| Element    | Part          | Description             |
-| ---------- | ------------- | ----------------------- |
-| `lm-tabs`  | `tablist`     | The horizontal scroller |
-| `lm-tabs`  | `panels`      | The panel wrapper       |
-| `lm-tab`   | `base`        | The tab surface         |
-| `lm-tab`   | `drag-handle` | The reorder drag handle |
-| `lm-tab`   | `close`       | The close affordance    |
-| `lm-panel` | `base`        | The panel surface       |
+| Element    | Part            | Description                                   |
+| ---------- | --------------- | --------------------------------------------- |
+| `lm-tabs`  | `tablist`       | The themed horizontal scroller (lm-scrollbar) |
+| `lm-tabs`  | `tablist-track` | The focusable tab row                         |
+| `lm-tabs`  | `panels`        | The panel wrapper                             |
+| `lm-tab`   | `base`          | The tab surface                               |
+| `lm-tab`   | `drag-handle`   | The reorder drag handle                       |
+| `lm-tab`   | `close`         | The close affordance                          |
+| `lm-panel` | `base`          | The panel surface                             |
 
 ### Events
 
