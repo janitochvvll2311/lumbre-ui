@@ -35,7 +35,6 @@ Normative contracts live here. They are written in English because they are part
 - [Dialog](./components/dialog.md)
 - [Divider](./components/divider.md)
 - [Drawer](./components/drawer.md)
-- [Dropdown](./components/dropdown.md)
 - [Empty state](./components/empty-state.md)
 - [Field](./components/field.md)
 - [Form](./components/form.md)

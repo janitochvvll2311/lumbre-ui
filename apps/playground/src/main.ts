@@ -23,7 +23,6 @@ import '@lumbre-ui/components/row';
 import '@lumbre-ui/components/dialog';
 import '@lumbre-ui/components/divider';
 import '@lumbre-ui/components/drawer';
-import '@lumbre-ui/components/dropdown';
 import '@lumbre-ui/components/empty-state';
 import '@lumbre-ui/components/field';
 import '@lumbre-ui/components/form';
@@ -729,40 +728,6 @@ app.innerHTML = `
     </section>
 
     <section class="section">
-      <h2>Dropdown</h2>
-      <div class="row">
-        <lm-dropdown value="edit">
-          <lm-button slot="trigger" variant="outline">Actions</lm-button>
-          <lm-option value="edit">
-            <span slot="label">Edit</span>
-            <span slot="description">Modify this item</span>
-          </lm-option>
-          <lm-option value="duplicate">Duplicate</lm-option>
-          <lm-option value="archive" disabled>Archive</lm-option>
-          <lm-option value="delete">Delete</lm-option>
-        </lm-dropdown>
-        <span id="dropdown-value" class="muted">edit</span>
-      </div>
-      <div class="row">
-        <lm-dropdown presentation="popover" placement="bottom-end">
-          <lm-button slot="trigger" variant="ghost">Popover</lm-button>
-          <lm-option value="grid">Grid</lm-option>
-          <lm-option value="list">List</lm-option>
-        </lm-dropdown>
-        <lm-dropdown presentation="sheet">
-          <lm-button slot="trigger" variant="ghost">Sheet</lm-button>
-          <lm-option value="small">Small</lm-option>
-          <lm-option value="medium">Medium</lm-option>
-          <lm-option value="large">Large</lm-option>
-        </lm-dropdown>
-        <lm-dropdown disabled>
-          <lm-button slot="trigger" variant="ghost" disabled>Disabled</lm-button>
-          <lm-option value="never">Never</lm-option>
-        </lm-dropdown>
-      </div>
-    </section>
-
-    <section class="section">
       <h2>Format</h2>
       <div class="fields">
         <div class="row">
@@ -1020,13 +985,6 @@ contextZone?.addEventListener('keydown', (event) => {
   event.preventDefault();
   const rect = contextZone.getBoundingClientRect();
   contextMenu?.show({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
-});
-
-const dropdown = document.querySelector<HTMLElement>('lm-dropdown');
-const dropdownValue = document.querySelector<HTMLElement>('#dropdown-value');
-dropdown?.addEventListener('lm-change', (event) => {
-  const detail = (event as CustomEvent<{ value: string }>).detail;
-  if (dropdownValue) dropdownValue.textContent = detail.value;
 });
 
 const pagination = document.querySelector<HTMLElement>('#pagination-demo');

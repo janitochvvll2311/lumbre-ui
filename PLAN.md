@@ -176,7 +176,7 @@ packages/components/src/button/
 ### 6.5 Overlays
 
 - `<dialog>` nativo para modales (`lm-dialog`, `lm-drawer`).
-- Popover API para tooltips, dropdowns y menús.
+- Popover API para tooltips, selects y menús.
 - Posicionamiento con CSS anchor positioning cuando esté disponible; fallback a `@floating-ui/dom`.
 - Gestión de foco, scroll lock, Escape y restauración de foco centralizada en `FloatingController`.
 - La elección entre popover y sheet se describe en 6.11; `lm-dialog` usa `layout` en lugar de `presentation`. Los bottom sheets son `lm-drawer placement="bottom"` (ADR 0004).
@@ -283,7 +283,6 @@ lm-select
 | Componente       | Fase | Presentación                               |
 | ---------------- | ---- | ------------------------------------------ |
 | `lm-select`      | 1    | Popover ↔ sheet                            |
-| `lm-dropdown`    | 2    | Popover ↔ sheet                            |
 | `lm-menu`        | 3    | Popover ↔ sheet                            |
 | `lm-date-picker` | 4    | Popover con calendario ↔ sheet             |
 | `lm-tooltip`     | 2    | Sin modal; `trigger="hover\|focus\|click"` |
@@ -299,7 +298,7 @@ lm-select
 - `fullscreen`: variante explícita.
 - Las acciones se apilan solas en mobile; header y footer quedan fijos y el body scrollea.
 
-**Bottom sheets.** Una sola primitiva pública: `lm-drawer` con `placement="bottom"` (ADR 0004). Crece con su contenido hasta `--lm-drawer-max-block` (85dvh por defecto). `lm-dialog` no acepta `layout="sheet"`; la presentación `sheet` de select, dropdown y menu sigue siendo interna.
+**Bottom sheets.** Una sola primitiva pública: `lm-drawer` con `placement="bottom"` (ADR 0004). Crece con su contenido hasta `--lm-drawer-max-block` (85dvh por defecto). `lm-dialog` no acepta `layout="sheet"`; la presentación `sheet` de select y menu sigue siendo interna.
 
 **Contrato común entre presentaciones:**
 
@@ -393,7 +392,7 @@ Además: `THIRD_PARTY_NOTICES.md` para dependencias reales (Lit, Lucide, `@float
 | `lm-spinner`                                  | Estado de carga consistente                    | button, select, toast                                    |
 | Utilidad `visually-hidden` (CSS, no elemento) | Etiquetas accesibles sin texto visible         | field, checkbox, switch                                  |
 | `FormFieldController` + `renderFormField`     | Base común de los controles de formulario      | input, textarea, select, checkbox, radio, switch, slider |
-| `lm-overlay-surface` (interno)                | Superficie, foco y posicionamiento compartidos | tooltip, dropdown, select, dialog, drawer                |
+| `lm-overlay-surface` (interno)                | Superficie, foco y posicionamiento compartidos | tooltip, select, menu, dialog, drawer                    |
 | `lm-button`                                   | Primer componente **público**, no fundacional  | —                                                        |
 
 ### 7.7 Orden de construcción
@@ -415,7 +414,7 @@ lm-button (vertical slice completo)
    ↓
 FormFieldController/renderFormField → controles de formulario
    ↓
-FloatingController → tooltip/dialog/dropdown/select
+FloatingController → tooltip/dialog/select/menu
 ```
 
 ### 7.8 Qué puede esperar
@@ -575,9 +574,9 @@ Estado: **completada**.
 
 Estado: **completada**.
 
-`lm-tooltip`, `lm-dropdown`, `lm-dialog`, `lm-drawer`, `lm-toast`, `lm-popover`.
+`lm-tooltip`, `lm-dialog`, `lm-drawer`, `lm-toast`, `lm-popover`.
 
-Incluye `FloatingController`, foco atrapado, scroll lock, Escape y posicionamiento con fallback. `lm-dialog` usa `layout="dialog|task|fullscreen"`; `lm-drawer` cubre también el bottom sheet; `lm-dropdown` usa `presentation`; `lm-tooltip` expone `trigger` para táctil.
+Incluye `FloatingController`, foco atrapado, scroll lock, Escape y posicionamiento con fallback. `lm-dialog` usa `layout="dialog|task|fullscreen"`; `lm-drawer` cubre también el bottom sheet; `lm-tooltip` expone `trigger` para táctil.
 
 Base lista: `FloatingController`, `floatingStyles`, `renderFloatingSurface` y `LumbreOverlayElement` en core; `lm-overlay-surface` interno como superficie neutra; `lm-select` ya compone la superficie flotante sin lógica manual de popover/sheet.
 
@@ -757,3 +756,4 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-03 | Licencia MIT confirmada                                    | Se añade `LICENSE` a la raíz y a cada paquete; DCO para contribuciones                         |
 | 2026-12-09 | `lm-combobox` descartado antes de `1.0`                    | Redundante con `lm-select`; la búsqueda inline se compone con input + popover + list           |
 | 2026-12-09 | `lm-stack`/`lm-cluster` renombrados a `lm-column`/`lm-row` | Los nombres describen el eje y el wrap sin ambigüedad; se mantiene la separación de primitivas |
+| 2026-12-09 | `lm-dropdown` eliminado antes de `1.0`                     | Se solapa con `lm-select` y `lm-menu`; sin uso previsto en las apps piloto                     |

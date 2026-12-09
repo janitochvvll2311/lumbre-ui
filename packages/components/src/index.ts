@@ -9,7 +9,6 @@ export * from './column/index.js';
 export * from './dialog/index.js';
 export * from './divider/index.js';
 export * from './drawer/index.js';
-export * from './dropdown/index.js';
 export * from './empty-state/index.js';
 export * from './field/index.js';
 export * from './form/index.js';

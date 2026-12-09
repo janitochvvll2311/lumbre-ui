@@ -21,7 +21,6 @@
     "./dist/dialog/index.js",
     "./dist/divider/index.js",
     "./dist/drawer/index.js",
-    "./dist/dropdown/index.js",
     "./dist/format-bytes/index.js",
     "./dist/format-date/index.js",
     "./dist/format-number/index.js",
@@ -98,10 +97,6 @@
     "./drawer": {
       "types": "./dist/drawer/index.d.ts",
       "import": "./dist/drawer/index.js"
-    },
-    "./dropdown": {
-      "types": "./dist/dropdown/index.d.ts",
-      "import": "./dist/dropdown/index.js"
     },
     "./empty-state": {
       "types": "./dist/empty-state/index.d.ts",

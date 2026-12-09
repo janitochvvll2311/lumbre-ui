@@ -131,6 +131,5 @@ another floating surface.
 
 ## Related
 
-- [Dropdown](./dropdown.md)
 - [Button](./button.md)
 - [Accessibility](../accessibility.md)

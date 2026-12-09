@@ -78,12 +78,6 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
-    "name": "lm-dropdown",
-    "path": "packages/components/dist/dropdown/index.js",
-    "limit": "4 kB",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
-  },
-  {
     "name": "lm-empty-state",
     "path": "packages/components/dist/empty-state/index.js",
     "limit": "1.2 kB",

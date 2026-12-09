@@ -98,4 +98,3 @@ Parts: `base`, `media`, `content`.
 ## Related
 
 - [Menu](./menu.md)
-- [Dropdown](./dropdown.md)
