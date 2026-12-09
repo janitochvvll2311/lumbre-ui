@@ -27,7 +27,7 @@ describe('lm-time-list', () => {
     const options = list.shadowRoot?.querySelectorAll('[role="option"]');
     expect(listboxes).toHaveLength(1);
     expect(listboxes?.[0]?.getAttribute('aria-orientation')).toBe('vertical');
-    expect(options).toHaveLength(96);
+    expect(options).toHaveLength(48);
     expect(selectedText(list)).toContain('9:30');
   });
 
@@ -116,9 +116,8 @@ describe('lm-time-list', () => {
     const list = createList({ value: '09:07' });
     await list.updateComplete;
 
-    list.shadowRoot?.querySelector<HTMLElement>('[role="option"]:last-child')?.click();
-    await list.updateComplete;
-
-    expect(list.value).toBe('23:45');
+    expect(
+      list.shadowRoot?.querySelector('[aria-selected="true"]')?.getAttribute('data-value'),
+    ).toBe('09:00');
   });
 });

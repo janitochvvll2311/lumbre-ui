@@ -143,6 +143,8 @@ export const datePickerStyles = css`
 
   .calendar {
     inline-size: 100%;
+    max-inline-size: 22rem;
+    margin-inline: auto;
   }
 
   .sheet {

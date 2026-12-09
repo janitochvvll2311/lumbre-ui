@@ -53,18 +53,29 @@ export const timeListStyles = css`
   }
 
   .track {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
+    position: relative;
+    display: block;
     inline-size: 100%;
     border-radius: var(--lm-time-list-radius);
     outline: none;
   }
 
   .track:focus-visible {
+    outline: none;
+  }
+
+  .track:focus-visible .window {
     outline: 2px solid var(--lm-color-focus, #4666e0);
     outline-offset: 1px;
+  }
+
+  .window {
+    position: absolute;
+    inset-inline: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-radius: var(--lm-time-list-radius);
   }
 
   .option {

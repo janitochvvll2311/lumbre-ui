@@ -36,6 +36,11 @@ export const menuStyles = css`
     font-size: var(--lm-text-base-size, 0.875rem);
   }
 
+  /* The inner lm-scrollbar owns scrolling; the surface must not add a second bar. */
+  .surface {
+    overflow: hidden;
+  }
+
   :host([data-navigation-active]) ::slotted(lm-menu-item:not([data-navigation-parent])) {
     display: none;
   }

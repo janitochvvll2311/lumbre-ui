@@ -18,12 +18,22 @@ interface TimeZoneOption {
   offset: string;
 }
 
+interface VisibleTimeZone {
+  index: number;
+  option: TimeZoneOption;
+}
+
+const DEFAULT_ROW_HEIGHT = 38;
+const WINDOW_SIZE = 20;
+
 /**
  * A presentational time zone selector with keyboard typeahead.
  *
  * The list owns the IANA zone catalog, localized labels, offsets at an instant
- * and the roving listbox focus. It emits the chosen zone but does not render an
- * input, overlay or form state; pair it with `lm-timezone-picker` for that.
+ * and the roving listbox focus. Only a window of options is rendered; scrolling
+ * and typeahead still work across the full catalog. It emits the chosen zone
+ * but does not render an input, overlay or form state; pair it with
+ * `lm-timezone-picker` for that.
  *
  * Typing letters moves the focused option to the first matching city, region,
  * identifier or offset without showing a search field.
@@ -35,6 +45,7 @@ interface TimeZoneOption {
  * @part base - The list wrapper.
  * @part strip - The scroll container.
  * @part track - The focusable option track.
+ * @part window - The rendered option window.
  * @part option - A time zone option.
  * @part label - The zone label.
  * @part offset - The zone offset.
@@ -77,6 +88,11 @@ export class LmTimeZoneList extends LumbreElement {
   private focusedIndex: number | null = null;
   private searchBuffer = '';
   private searchTimer = 0;
+  private windowStart = 0;
+  private rowHeight = DEFAULT_ROW_HEIGHT;
+  private viewport: HTMLElement | null = null;
+  private catalogCache: string[] | null = null;
+  private catalogKey = '';
 
   constructor() {
     super();
@@ -95,6 +111,9 @@ export class LmTimeZoneList extends LumbreElement {
   }
 
   private get catalog(): string[] {
+    const key = `${this.zones.join('\u0000')}|${this.labelFormat}`;
+    if (this.catalogCache && this.catalogKey === key) return this.catalogCache;
+
     const source =
       this.zones.length > 0
         ? this.zones
@@ -103,36 +122,58 @@ export class LmTimeZoneList extends LumbreElement {
               formatTimeZoneLabel(b, this.labelFormat),
             ),
           );
-    return [...new Set(source.filter(isValidTimeZone))];
+    this.catalogCache = [...new Set(source.filter(isValidTimeZone))];
+    this.catalogKey = key;
+    return this.catalogCache;
   }
 
-  private get options(): TimeZoneOption[] {
-    return this.catalog.map((zone) => ({
-      zone,
-      label: formatTimeZoneLabel(zone, this.labelFormat),
-      offset: formatTimeZoneOffset(zone, this.offsetAt, this.resolvedLocale),
-    }));
+  private get total(): number {
+    return this.catalog.length;
   }
 
   private get selectedIndex(): number {
-    return this.options.findIndex((option) => option.zone === this.value);
+    return this.catalog.indexOf(this.value);
+  }
+
+  private get maxWindowStart(): number {
+    return Math.max(0, this.total - WINDOW_SIZE);
+  }
+
+  private optionAt(index: number): TimeZoneOption | null {
+    const zone = this.catalog[index];
+    if (!zone) return null;
+    return {
+      zone,
+      label: formatTimeZoneLabel(zone, this.labelFormat),
+      offset: formatTimeZoneOffset(zone, this.offsetAt, this.resolvedLocale),
+    };
+  }
+
+  private visibleOptions(): VisibleTimeZone[] {
+    const total = this.total;
+    if (total === 0) return [];
+
+    const start = Math.max(0, Math.min(this.windowStart, this.maxWindowStart));
+    const end = Math.min(total, start + WINDOW_SIZE);
+    const options: VisibleTimeZone[] = [];
+    for (let index = start; index < end; index += 1) {
+      const option = this.optionAt(index);
+      if (option) options.push({ index, option });
+    }
+    return options;
+  }
+
+  private activeIndexFor(total: number): number {
+    if (total === 0) return -1;
+    if (this.focusedIndex !== null && this.focusedIndex >= 0 && this.focusedIndex < total) {
+      return this.focusedIndex;
+    }
+    const selected = this.selectedIndex;
+    return selected >= 0 ? selected : 0;
   }
 
   private get activeIndex(): number {
-    return this.activeIndexFor(this.options);
-  }
-
-  private activeIndexFor(options: TimeZoneOption[]): number {
-    if (options.length === 0) return -1;
-    if (
-      this.focusedIndex !== null &&
-      this.focusedIndex >= 0 &&
-      this.focusedIndex < options.length
-    ) {
-      return this.focusedIndex;
-    }
-    const selected = options.findIndex((option) => option.zone === this.value);
-    return selected >= 0 ? selected : 0;
+    return this.activeIndexFor(this.total);
   }
 
   private optionId(index: number): string {
@@ -143,18 +184,18 @@ export class LmTimeZoneList extends LumbreElement {
     return this.renderRoot?.querySelector<HTMLElement>('.track') ?? null;
   }
 
+  private alignWindow(index: number): void {
+    const start = index - Math.floor(WINDOW_SIZE / 2);
+    this.windowStart = Math.max(0, Math.min(start, this.maxWindowStart));
+  }
+
   override focus(options?: FocusOptions): void {
-    const apply = (): void => {
-      if (this.focusedIndex === null) {
-        const selected = this.selectedIndex;
-        this.focusedIndex = selected >= 0 ? selected : 0;
-        void this.updateComplete.then(() => this.scrollFocusedIntoView());
-      }
+    this.alignWindow(Math.max(0, this.activeIndex));
+    this.requestUpdate();
+    void this.updateComplete.then(() => {
       this.track?.focus(options);
-      this.scrollFocusedIntoView();
-    };
-    if (this.track) apply();
-    else void this.updateComplete.then(apply);
+      this.scrollToIndex(this.activeIndex);
+    });
   }
 
   override blur(): void {
@@ -163,47 +204,87 @@ export class LmTimeZoneList extends LumbreElement {
 
   override disconnectedCallback(): void {
     window.clearTimeout(this.searchTimer);
+    this.viewport?.removeEventListener('scroll', this.handleScroll);
+    this.viewport = null;
     super.disconnectedCallback();
   }
 
-  protected override updated(_changed: PropertyValues<this>): void {
-    super.updated?.(_changed);
-    this.scrollFocusedIntoView();
+  protected override willUpdate(changed: PropertyValues<this>): void {
+    super.willUpdate?.(changed);
+    if (
+      changed.has('value') ||
+      changed.has('zones') ||
+      changed.has('labelFormat') ||
+      changed.has('locale')
+    ) {
+      this.alignWindow(Math.max(0, this.activeIndex));
+    }
   }
 
-  private scrollFocusedIntoView(): void {
-    const index = this.activeIndex;
-    if (index < 0) return;
-    this.renderRoot
-      .querySelector<HTMLElement>(`[data-index="${index}"]`)
-      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  protected override updated(changed: PropertyValues<this>): void {
+    super.updated?.(changed);
+    this.ensureViewport();
+
+    const option = this.renderRoot?.querySelector<HTMLElement>('.option');
+    const measured = option ? Math.round(option.getBoundingClientRect().height) + 2 : 0;
+    if (measured > 0 && measured !== this.rowHeight) {
+      this.rowHeight = measured;
+      this.requestUpdate();
+    }
+
+    if (changed.has('value')) this.scrollToIndex(this.activeIndex);
+  }
+
+  private ensureViewport(): void {
+    const scrollbar = this.renderRoot?.querySelector('lm-scrollbar');
+    const viewport = scrollbar?.shadowRoot?.querySelector<HTMLElement>('[part="viewport"]') ?? null;
+    if (viewport === this.viewport) return;
+
+    this.viewport?.removeEventListener('scroll', this.handleScroll);
+    this.viewport = viewport;
+    this.viewport?.addEventListener('scroll', this.handleScroll, { passive: true });
+  }
+
+  private readonly handleScroll = (): void => {
+    if (!this.viewport) return;
+    const first = Math.floor(this.viewport.scrollTop / this.rowHeight);
+    const start = Math.max(0, Math.min(first - 2, this.maxWindowStart));
+    if (start !== this.windowStart) {
+      this.windowStart = start;
+      this.requestUpdate();
+    }
+  };
+
+  private scrollToIndex(index: number): void {
+    const viewport = this.viewport;
+    if (!viewport || index < 0) return;
+    const top = index * this.rowHeight - viewport.clientHeight / 2 + this.rowHeight / 2;
+    viewport.scrollTop = Math.max(0, top);
   }
 
   private setFocused(index: number): void {
-    const count = this.options.length;
-    if (count === 0) return;
-    this.focusedIndex = Math.max(0, Math.min(index, count - 1));
-    void this.updateComplete.then(() => this.scrollFocusedIntoView());
+    if (this.total === 0) return;
+    this.focusedIndex = Math.max(0, Math.min(index, this.total - 1));
+    this.alignWindow(this.focusedIndex);
+    this.requestUpdate();
+    void this.updateComplete.then(() => this.scrollToIndex(this.focusedIndex ?? 0));
   }
 
   private activate(index: number): void {
-    const option = this.options[index];
+    const option = this.optionAt(index);
     if (!option) return;
     this.focusedIndex = index;
     this.emit('lm-change', { value: option.zone });
   }
 
   private findMatch(query: string, from: number): number {
-    const options = this.options;
-    if (options.length === 0) return -1;
+    const total = this.total;
+    if (total === 0) return -1;
     const locale = this.resolvedLocale;
-    for (let offset = 1; offset <= options.length; offset += 1) {
-      const index = (from + offset) % options.length;
-      const option = options[index];
-      if (
-        option &&
-        matchesTimeZoneQuery(option.zone, query, locale, this.offsetAt, this.labelFormat)
-      ) {
+    for (let offset = 1; offset <= total; offset += 1) {
+      const index = (from + offset) % total;
+      const zone = this.catalog[index];
+      if (zone && matchesTimeZoneQuery(zone, query, locale, this.offsetAt, this.labelFormat)) {
         return index;
       }
     }
@@ -211,10 +292,9 @@ export class LmTimeZoneList extends LumbreElement {
   }
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    const options = this.options;
-    const count = options.length;
-    if (count === 0) return;
-    const current = this.activeIndexFor(options);
+    const total = this.total;
+    if (total === 0) return;
+    const current = this.activeIndexFor(total);
 
     switch (event.key) {
       case 'ArrowDown':
@@ -231,7 +311,7 @@ export class LmTimeZoneList extends LumbreElement {
         break;
       case 'End':
         event.preventDefault();
-        this.setFocused(count - 1);
+        this.setFocused(total - 1);
         break;
       case 'PageDown':
         event.preventDefault();
@@ -269,7 +349,6 @@ export class LmTimeZoneList extends LumbreElement {
   private readonly handleOptionClick = (index: number): void => {
     this.activate(index);
     this.focus();
-    void this.updateComplete.then(() => this.scrollFocusedIntoView());
   };
 
   private readonly handleOptionMouseDown = (event: MouseEvent): void => {
@@ -281,10 +360,13 @@ export class LmTimeZoneList extends LumbreElement {
   }
 
   protected render() {
-    const options = this.options;
-    const activeIndex = this.activeIndexFor(options);
+    const total = this.total;
+    const options = this.visibleOptions();
+    const activeIndex = this.activeIndexFor(total);
     const selected = this.value;
     const label = this.label || msg('Time zone', { id: 'timezoneList.label' });
+    const trackHeight = Math.max(0, total * this.rowHeight);
+    const windowTop = this.windowStart * this.rowHeight;
 
     return html`
       <div part="base" class="base" role="group" aria-label=${label}>
@@ -297,36 +379,43 @@ export class LmTimeZoneList extends LumbreElement {
             aria-orientation="vertical"
             aria-activedescendant=${activeIndex >= 0 ? this.optionId(activeIndex) : nothing}
             tabindex="0"
+            style=${`block-size: ${trackHeight}px`}
             @keydown=${this.handleKeydown}
           >
             ${
-              options.length === 0
+              total === 0
                 ? html`<div part="empty" class="empty">${this.emptyLabel}</div>`
-                : options.map(
-                    (option, index) => html`
-                      <button
-                        part="option"
-                        class="option"
-                        id=${this.optionId(index)}
-                        data-index=${index}
-                        data-zone=${option.zone}
-                        type="button"
-                        role="option"
-                        tabindex="-1"
-                        aria-selected=${option.zone === selected ? 'true' : 'false'}
-                        data-focused=${index === activeIndex ? '' : nothing}
-                        @mousedown=${this.handleOptionMouseDown}
-                        @click=${() => this.handleOptionClick(index)}
-                      >
-                        <span part="label" class="label">${option.label}</span>
-                        ${
-                          this.showOffset && option.offset
-                            ? html`<span part="offset" class="offset">${option.offset}</span>`
-                            : nothing
-                        }
-                      </button>
-                    `,
-                  )
+                : html`<div
+                    part="window"
+                    class="window"
+                    style=${`inset-block-start: ${windowTop}px`}
+                  >
+                    ${options.map(
+                      ({ index, option }) => html`
+                        <button
+                          part="option"
+                          class="option"
+                          id=${this.optionId(index)}
+                          data-index=${index}
+                          data-zone=${option.zone}
+                          type="button"
+                          role="option"
+                          tabindex="-1"
+                          aria-selected=${option.zone === selected ? 'true' : 'false'}
+                          data-focused=${index === activeIndex ? '' : nothing}
+                          @mousedown=${this.handleOptionMouseDown}
+                          @click=${() => this.handleOptionClick(index)}
+                        >
+                          <span part="label" class="label">${option.label}</span>
+                          ${
+                            this.showOffset && option.offset
+                              ? html`<span part="offset" class="offset">${option.offset}</span>`
+                              : nothing
+                          }
+                        </button>
+                      `,
+                    )}
+                  </div>`
             }
           </div>
         </lm-scrollbar>

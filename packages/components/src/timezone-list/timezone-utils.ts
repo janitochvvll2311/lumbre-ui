@@ -169,5 +169,11 @@ export function matchesTimeZoneQuery(
 ): boolean {
   const normalized = normalize(query);
   if (!normalized) return true;
-  return timeZoneSearchText(zone, locale, at, labelFormat).includes(normalized);
+
+  const text = normalize(`${zone} ${formatTimeZoneLabel(zone, labelFormat)}`);
+  if (text.includes(normalized)) return true;
+
+  // Offset search is expensive, so only try it for queries with digits.
+  if (!/\d/.test(normalized)) return false;
+  return normalize(formatTimeZoneOffset(zone, at, locale)).includes(normalized);
 }

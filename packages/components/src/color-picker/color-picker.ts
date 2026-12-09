@@ -184,7 +184,10 @@ export class LmColorPicker extends LumbreFormControl {
   override connectedCallback(): void {
     super.connectedCallback();
     this.supportsEyeDropper =
-      typeof window !== 'undefined' && 'EyeDropper' in (window as unknown as object);
+      typeof window !== 'undefined' &&
+      'EyeDropper' in (window as unknown as object) &&
+      window.isSecureContext &&
+      (window.matchMedia?.('(pointer: fine)').matches ?? false);
     this.initializeValue();
     this.syncFormValue();
     this.addEventListener('focusout', this.handleFocusOut);

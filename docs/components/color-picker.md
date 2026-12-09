@@ -156,6 +156,8 @@ normalized to lowercase hex before being written to the form.
 - The saturation/brightness area is a slider; arrows move saturation and
   brightness, Shift accelerates, Home and End set saturation bounds.
 - Hue and alpha use native range sliders with localized labels.
+- The eyedropper button is only shown when `EyeDropper` exists, the context is
+  secure and the pointer is fine; touch-only devices hide it.
 - Enter in the text input commits a color; invalid text sets `aria-invalid`.
 - Presets are buttons with `aria-pressed`; the trigger swatch is decorative.
 - `presentation="auto"` uses a sheet on mobile and a popover otherwise.
