@@ -14,6 +14,22 @@
   <source>Please check this box.</source>
   <target state="translated">Marca esta casilla.</target>
 </trans-unit>
+<trans-unit id="commandPalette.label">
+  <source>Command palette</source>
+  <target state="translated">Paleta de comandos</target>
+</trans-unit>
+<trans-unit id="commandPalette.placeholder">
+  <source>Type a command…</source>
+  <target state="translated">Escribe un comando…</target>
+</trans-unit>
+<trans-unit id="commandPalette.search">
+  <source>Search commands</source>
+  <target state="translated">Buscar comandos</target>
+</trans-unit>
+<trans-unit id="commandPalette.empty">
+  <source>No results</source>
+  <target state="translated">Sin resultados</target>
+</trans-unit>
 <trans-unit id="dialog.close">
   <source>Close</source>
   <target state="translated">Cerrar</target>
