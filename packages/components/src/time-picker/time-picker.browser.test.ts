@@ -70,7 +70,7 @@ describe('lm-time-picker in the browser', () => {
     const list = picker.shadowRoot?.querySelector('lm-time-list') as LmTimeList;
     expect(list).not.toBeNull();
 
-    await userEvent.keyboard('{ArrowRight}{Enter}');
+    await userEvent.keyboard('{ArrowDown}{Enter}');
     await picker.updateComplete;
 
     expect(picker.value).toBe('09:45');
@@ -86,7 +86,7 @@ describe('lm-time-picker in the browser', () => {
     await picker.updateComplete;
     await new Promise((resolve) => setTimeout(resolve, 0));
 
-    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}');
     await picker.updateComplete;
 
     expect(picker.value).toBe('10:00');

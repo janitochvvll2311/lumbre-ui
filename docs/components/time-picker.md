@@ -176,7 +176,7 @@ written to the form.
   focus to the trigger.
 - The trigger uses `aria-haspopup="dialog"` with `aria-expanded` and
   `aria-controls`.
-- Focus moves into the horizontal step strip on open. Strip navigation is
+- Focus moves into the vertical step strip on open. Strip navigation is
   documented in [Time list](./time-list.md); Enter confirms and closes.
 - A `Done` button confirms the selection without changing it.
 - `presentation="auto"` uses a sheet on mobile and a popover otherwise.

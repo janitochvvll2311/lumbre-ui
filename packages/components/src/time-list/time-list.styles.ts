@@ -6,8 +6,7 @@ export const timeListStyles = css`
     color: var(--lm-time-list-fg, var(--lm-color-text, #16181d));
 
     --lm-time-list-option-size: 2.25rem;
-    --lm-time-list-option-min-inline: 4.5rem;
-    --lm-time-list-max-inline: 100%;
+    --lm-time-list-max-block: 13rem;
     --lm-time-list-fg: var(--lm-color-text, #16181d);
     --lm-time-list-muted: var(--lm-color-text-muted, #5b6472);
     --lm-time-list-selected-bg: var(--lm-color-accent, #4666e0);
@@ -37,7 +36,9 @@ export const timeListStyles = css`
   }
 
   .strip {
-    max-inline-size: var(--lm-time-list-max-inline);
+    display: block;
+    max-block-size: var(--lm-time-list-max-block);
+    inline-size: 100%;
 
     --lm-scrollbar-size: 0.5rem;
     --lm-scrollbar-track: transparent;
@@ -48,15 +49,15 @@ export const timeListStyles = css`
 
   .strip::part(viewport) {
     padding: 2px;
-    scroll-snap-type: x proximity;
+    scroll-snap-type: y proximity;
   }
 
   .track {
     display: flex;
+    flex-direction: column;
     align-items: stretch;
     gap: 2px;
-    inline-size: max-content;
-    min-inline-size: 100%;
+    inline-size: 100%;
     border-radius: var(--lm-time-list-radius);
     outline: none;
   }
@@ -67,11 +68,11 @@ export const timeListStyles = css`
   }
 
   .option {
-    display: inline-flex;
+    display: flex;
     flex: none;
     align-items: center;
     justify-content: center;
-    min-inline-size: var(--lm-time-list-option-min-inline);
+    inline-size: 100%;
     min-block-size: var(--lm-time-list-option-size);
     padding-inline: var(--lm-space-2, 0.5rem);
     border: 1px solid var(--lm-time-list-option-border);
@@ -86,7 +87,7 @@ export const timeListStyles = css`
   }
 
   .option.hour-start:not(:first-child) {
-    margin-inline-start: var(--lm-space-1, 0.25rem);
+    margin-block-start: var(--lm-space-1, 0.25rem);
   }
 
   .option:hover {

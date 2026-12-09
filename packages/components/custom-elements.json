@@ -11376,316 +11376,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/pagination/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPagination",
-          "declaration": {
-            "name": "LmPagination",
-            "module": "./pagination.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaginationChangeDetail",
-          "declaration": {
-            "name": "PaginationChangeDetail",
-            "module": "./pagination.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaginationItem",
-          "declaration": {
-            "name": "PaginationItem",
-            "module": "./pagination.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/pagination/pagination.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Page navigation for lists and tables.\n\nPages are 1-based. The control renders boundary pages, siblings around the\ncurrent page and ellipses for gaps. Buttons are native, so keyboard and\nassistive technology support comes from the platform.",
-          "name": "LmPagination",
-          "cssProperties": [
-            {
-              "description": "Space between page controls.",
-              "name": "--lm-pagination-gap"
-            },
-            {
-              "description": "Minimum control size.",
-              "name": "--lm-pagination-size"
-            },
-            {
-              "description": "Control background.",
-              "name": "--lm-pagination-bg"
-            },
-            {
-              "description": "Control text color.",
-              "name": "--lm-pagination-color"
-            },
-            {
-              "description": "Current page background.",
-              "name": "--lm-pagination-current-bg"
-            },
-            {
-              "description": "Current page text color.",
-              "name": "--lm-pagination-current-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The navigation landmark.",
-              "name": "nav"
-            },
-            {
-              "description": "The ordered list.",
-              "name": "list"
-            },
-            {
-              "description": "Each list item.",
-              "name": "item"
-            },
-            {
-              "description": "Page buttons.",
-              "name": "button"
-            },
-            {
-              "description": "The current page button.",
-              "name": "current"
-            },
-            {
-              "description": "Previous page button.",
-              "name": "prev"
-            },
-            {
-              "description": "Next page button.",
-              "name": "next"
-            },
-            {
-              "description": "Truncation indicator.",
-              "name": "ellipsis"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "page",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Current page, 1-based.",
-              "default": "1",
-              "attribute": "page",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "total",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Total number of pages.",
-              "default": "1",
-              "attribute": "total",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "siblings",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown on each side of the current page.",
-              "default": "1",
-              "attribute": "siblings"
-            },
-            {
-              "kind": "field",
-              "name": "boundary",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown at each boundary.",
-              "default": "1",
-              "attribute": "boundary"
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables every control.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the navigation landmark.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "items",
-              "type": {
-                "text": "PaginationItem[]"
-              },
-              "description": "Pages to render, with `ellipsis` markers for gaps.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "maxPage",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "currentPage",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "setPage",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "page",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "renderButton",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "item",
-                  "type": {
-                    "text": "PaginationItem"
-                  }
-                }
-              ]
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the page changes. `detail` has `page` and `previousPage`.",
-              "name": "lm-change"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "page",
-              "type": {
-                "text": "number"
-              },
-              "description": "Current page, 1-based.",
-              "default": "1",
-              "fieldName": "page"
-            },
-            {
-              "name": "total",
-              "type": {
-                "text": "number"
-              },
-              "description": "Total number of pages.",
-              "default": "1",
-              "fieldName": "total"
-            },
-            {
-              "name": "siblings",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown on each side of the current page.",
-              "default": "1",
-              "fieldName": "siblings"
-            },
-            {
-              "name": "boundary",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown at each boundary.",
-              "default": "1",
-              "fieldName": "boundary"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables every control.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the navigation landmark.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-pagination",
-          "customElement": true,
-          "summary": "Accessible pagination with boundary pages, siblings and ellipses."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPagination",
-          "declaration": {
-            "name": "LmPagination",
-            "module": "packages/components/src/pagination/pagination.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/panel/index.ts",
       "declarations": [],
       "exports": [
@@ -12144,6 +11834,316 @@
           "declaration": {
             "name": "LmPanel",
             "module": "packages/components/src/panel/panel.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/pagination/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPagination",
+          "declaration": {
+            "name": "LmPagination",
+            "module": "./pagination.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaginationChangeDetail",
+          "declaration": {
+            "name": "PaginationChangeDetail",
+            "module": "./pagination.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaginationItem",
+          "declaration": {
+            "name": "PaginationItem",
+            "module": "./pagination.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/pagination/pagination.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Page navigation for lists and tables.\n\nPages are 1-based. The control renders boundary pages, siblings around the\ncurrent page and ellipses for gaps. Buttons are native, so keyboard and\nassistive technology support comes from the platform.",
+          "name": "LmPagination",
+          "cssProperties": [
+            {
+              "description": "Space between page controls.",
+              "name": "--lm-pagination-gap"
+            },
+            {
+              "description": "Minimum control size.",
+              "name": "--lm-pagination-size"
+            },
+            {
+              "description": "Control background.",
+              "name": "--lm-pagination-bg"
+            },
+            {
+              "description": "Control text color.",
+              "name": "--lm-pagination-color"
+            },
+            {
+              "description": "Current page background.",
+              "name": "--lm-pagination-current-bg"
+            },
+            {
+              "description": "Current page text color.",
+              "name": "--lm-pagination-current-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The navigation landmark.",
+              "name": "nav"
+            },
+            {
+              "description": "The ordered list.",
+              "name": "list"
+            },
+            {
+              "description": "Each list item.",
+              "name": "item"
+            },
+            {
+              "description": "Page buttons.",
+              "name": "button"
+            },
+            {
+              "description": "The current page button.",
+              "name": "current"
+            },
+            {
+              "description": "Previous page button.",
+              "name": "prev"
+            },
+            {
+              "description": "Next page button.",
+              "name": "next"
+            },
+            {
+              "description": "Truncation indicator.",
+              "name": "ellipsis"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "page",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Current page, 1-based.",
+              "default": "1",
+              "attribute": "page",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Total number of pages.",
+              "default": "1",
+              "attribute": "total",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "siblings",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown on each side of the current page.",
+              "default": "1",
+              "attribute": "siblings"
+            },
+            {
+              "kind": "field",
+              "name": "boundary",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown at each boundary.",
+              "default": "1",
+              "attribute": "boundary"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every control.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the navigation landmark.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "PaginationItem[]"
+              },
+              "description": "Pages to render, with `ellipsis` markers for gaps.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "maxPage",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "currentPage",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setPage",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderButton",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "PaginationItem"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the page changes. `detail` has `page` and `previousPage`.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "description": "Current page, 1-based.",
+              "default": "1",
+              "fieldName": "page"
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "description": "Total number of pages.",
+              "default": "1",
+              "fieldName": "total"
+            },
+            {
+              "name": "siblings",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown on each side of the current page.",
+              "default": "1",
+              "fieldName": "siblings"
+            },
+            {
+              "name": "boundary",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown at each boundary.",
+              "default": "1",
+              "fieldName": "boundary"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every control.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the navigation landmark.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-pagination",
+          "customElement": true,
+          "summary": "Accessible pagination with boundary pages, siblings and ellipses."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPagination",
+          "declaration": {
+            "name": "LmPagination",
+            "module": "packages/components/src/pagination/pagination.ts"
           }
         }
       ]
@@ -14194,6 +14194,275 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/progress/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmProgress",
+          "declaration": {
+            "name": "LmProgress",
+            "module": "./progress.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ProgressTone",
+          "declaration": {
+            "name": "ProgressTone",
+            "module": "./progress.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ProgressType",
+          "declaration": {
+            "name": "ProgressType",
+            "module": "./progress.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/progress/progress.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A linear or circular progress indicator.",
+          "name": "LmProgress",
+          "cssProperties": [
+            {
+              "description": "Linear bar height.",
+              "name": "--lm-progress-height"
+            },
+            {
+              "description": "Circular indicator size.",
+              "name": "--lm-progress-size"
+            },
+            {
+              "description": "Track color.",
+              "name": "--lm-progress-track"
+            },
+            {
+              "description": "Indicator color.",
+              "name": "--lm-progress-accent"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "ProgressType"
+              },
+              "description": "Linear or circular.",
+              "default": "'linear'",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "ProgressTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'primary'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Current value.",
+              "default": "0",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum value.",
+              "default": "100",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "indeterminate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the specific value and animates continuously.",
+              "default": "false",
+              "attribute": "indeterminate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "showValue",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the percentage next to a linear bar.",
+              "default": "false",
+              "attribute": "show-value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "percent",
+              "type": {
+                "text": "number"
+              },
+              "description": "Clamped percentage from 0 to 100.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "renderLinear",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderCircular",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "ProgressType"
+              },
+              "description": "Linear or circular.",
+              "default": "'linear'",
+              "fieldName": "type"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "ProgressTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'primary'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "Current value.",
+              "default": "0",
+              "fieldName": "value"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum value.",
+              "default": "100",
+              "fieldName": "max"
+            },
+            {
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the specific value and animates continuously.",
+              "default": "false",
+              "fieldName": "indeterminate"
+            },
+            {
+              "name": "show-value",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the percentage next to a linear bar.",
+              "default": "false",
+              "fieldName": "showValue"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-progress",
+          "customElement": true,
+          "summary": "Determinate and indeterminate progress."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmProgress",
+          "declaration": {
+            "name": "LmProgress",
+            "module": "packages/components/src/progress/progress.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/radio/index.ts",
       "declarations": [],
       "exports": [
@@ -14589,275 +14858,6 @@
           "declaration": {
             "name": "LmRadio",
             "module": "packages/components/src/radio/radio.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/progress/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmProgress",
-          "declaration": {
-            "name": "LmProgress",
-            "module": "./progress.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ProgressTone",
-          "declaration": {
-            "name": "ProgressTone",
-            "module": "./progress.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ProgressType",
-          "declaration": {
-            "name": "ProgressType",
-            "module": "./progress.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/progress/progress.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A linear or circular progress indicator.",
-          "name": "LmProgress",
-          "cssProperties": [
-            {
-              "description": "Linear bar height.",
-              "name": "--lm-progress-height"
-            },
-            {
-              "description": "Circular indicator size.",
-              "name": "--lm-progress-size"
-            },
-            {
-              "description": "Track color.",
-              "name": "--lm-progress-track"
-            },
-            {
-              "description": "Indicator color.",
-              "name": "--lm-progress-accent"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "type",
-              "privacy": "public",
-              "type": {
-                "text": "ProgressType"
-              },
-              "description": "Linear or circular.",
-              "default": "'linear'",
-              "attribute": "type",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "ProgressTone"
-              },
-              "description": "Semantic tone.",
-              "default": "'primary'",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Current value.",
-              "default": "0",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "max",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum value.",
-              "default": "100",
-              "attribute": "max"
-            },
-            {
-              "kind": "field",
-              "name": "indeterminate",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the specific value and animates continuously.",
-              "default": "false",
-              "attribute": "indeterminate",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "showValue",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the percentage next to a linear bar.",
-              "default": "false",
-              "attribute": "show-value",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "percent",
-              "type": {
-                "text": "number"
-              },
-              "description": "Clamped percentage from 0 to 100.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "current",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "renderLinear",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "renderCircular",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            }
-          ],
-          "attributes": [
-            {
-              "name": "type",
-              "type": {
-                "text": "ProgressType"
-              },
-              "description": "Linear or circular.",
-              "default": "'linear'",
-              "fieldName": "type"
-            },
-            {
-              "name": "tone",
-              "type": {
-                "text": "ProgressTone"
-              },
-              "description": "Semantic tone.",
-              "default": "'primary'",
-              "fieldName": "tone"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "number"
-              },
-              "description": "Current value.",
-              "default": "0",
-              "fieldName": "value"
-            },
-            {
-              "name": "max",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum value.",
-              "default": "100",
-              "fieldName": "max"
-            },
-            {
-              "name": "indeterminate",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the specific value and animates continuously.",
-              "default": "false",
-              "fieldName": "indeterminate"
-            },
-            {
-              "name": "show-value",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the percentage next to a linear bar.",
-              "default": "false",
-              "fieldName": "showValue"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-progress",
-          "customElement": true,
-          "summary": "Determinate and indeterminate progress."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmProgress",
-          "declaration": {
-            "name": "LmProgress",
-            "module": "packages/components/src/progress/progress.ts"
           }
         }
       ]
@@ -18722,6 +18722,114 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/spinner/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSpinner",
+          "declaration": {
+            "name": "LmSpinner",
+            "module": "./spinner.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SpinnerSize",
+          "declaration": {
+            "name": "SpinnerSize",
+            "module": "./spinner.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/spinner/spinner.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A loading indicator with a status role.",
+          "name": "LmSpinner",
+          "cssProperties": [
+            {
+              "description": "Spinner width and height.",
+              "name": "--lm-spinner-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The spinning element.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "SpinnerSize"
+              },
+              "description": "Spinner size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible loading message.",
+              "default": "''",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "SpinnerSize"
+              },
+              "description": "Spinner size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible loading message.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-spinner",
+          "customElement": true,
+          "summary": "Accessible loading spinner."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSpinner",
+          "declaration": {
+            "name": "LmSpinner",
+            "module": "packages/components/src/spinner/spinner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/switch/index.ts",
       "declarations": [],
       "exports": [
@@ -19496,114 +19604,6 @@
           "declaration": {
             "name": "LmSwitch",
             "module": "packages/components/src/switch/switch.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/spinner/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSpinner",
-          "declaration": {
-            "name": "LmSpinner",
-            "module": "./spinner.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "SpinnerSize",
-          "declaration": {
-            "name": "SpinnerSize",
-            "module": "./spinner.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/spinner/spinner.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A loading indicator with a status role.",
-          "name": "LmSpinner",
-          "cssProperties": [
-            {
-              "description": "Spinner width and height.",
-              "name": "--lm-spinner-size"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The spinning element.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "SpinnerSize"
-              },
-              "description": "Spinner size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible loading message.",
-              "default": "''",
-              "attribute": "label"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "size",
-              "type": {
-                "text": "SpinnerSize"
-              },
-              "description": "Spinner size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible loading message.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-spinner",
-          "customElement": true,
-          "summary": "Accessible loading spinner."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSpinner",
-          "declaration": {
-            "name": "LmSpinner",
-            "module": "packages/components/src/spinner/spinner.ts"
           }
         }
       ]
@@ -21537,7 +21537,7 @@
               "name": "base"
             },
             {
-              "description": "The horizontal scroll container.",
+              "description": "The vertical scroll container.",
               "name": "strip"
             },
             {
@@ -21927,7 +21927,7 @@
           },
           "tagName": "lm-time-list",
           "customElement": true,
-          "summary": "Accessible horizontal strip of time steps."
+          "summary": "Accessible vertical strip of time steps."
         }
       ],
       "exports": [
@@ -24002,6 +24002,411 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/tooltip/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTooltip",
+          "declaration": {
+            "name": "LmTooltip",
+            "module": "./tooltip.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TooltipTrigger",
+          "declaration": {
+            "name": "TooltipTrigger",
+            "module": "./tooltip.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tooltip/tooltip.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A short, non-modal description anchored to its trigger.",
+          "name": "LmTooltip",
+          "cssProperties": [
+            {
+              "description": "Tooltip background.",
+              "name": "--lm-tooltip-bg"
+            },
+            {
+              "description": "Tooltip text color.",
+              "name": "--lm-tooltip-color"
+            },
+            {
+              "description": "Tooltip border color.",
+              "name": "--lm-tooltip-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The tooltip surface.",
+              "name": "tooltip"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The trigger element.",
+              "name": ""
+            },
+            {
+              "description": "Rich tooltip content. Takes precedence over `content`.",
+              "name": "content"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "content",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Plain-text tooltip content.",
+              "default": "''",
+              "attribute": "content"
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "privacy": "public",
+              "type": {
+                "text": "TooltipTrigger"
+              },
+              "description": "Interaction that opens the tooltip.",
+              "default": "'hover'",
+              "attribute": "trigger",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "openDelay",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay before opening, in milliseconds.",
+              "default": "150",
+              "attribute": "open-delay"
+            },
+            {
+              "kind": "field",
+              "name": "closeDelay",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay before closing, in milliseconds.",
+              "default": "100",
+              "attribute": "close-delay"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the tooltip.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tooltipId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "descriptionId",
+              "privacy": "private",
+              "readonly": true,
+              "default": "`${this.tooltipId}-description`"
+            },
+            {
+              "kind": "field",
+              "name": "openTimer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "closeTimer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "describedTarget",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "default": "this.triggerElement"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderSurface",
+              "privacy": "protected"
+            },
+            {
+              "kind": "field",
+              "name": "triggerElement",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "descriptionText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "ensureDescription",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncDescription",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "describe",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "description",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "releaseDescription",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerEnter",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerLeave",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusIn",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusOut",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "scheduleOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "scheduleClose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "clearOpenTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "clearTimers",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "content",
+              "type": {
+                "text": "string"
+              },
+              "description": "Plain-text tooltip content.",
+              "default": "''",
+              "fieldName": "content"
+            },
+            {
+              "name": "trigger",
+              "type": {
+                "text": "TooltipTrigger"
+              },
+              "description": "Interaction that opens the tooltip.",
+              "default": "'hover'",
+              "fieldName": "trigger"
+            },
+            {
+              "name": "open-delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay before opening, in milliseconds.",
+              "default": "150",
+              "fieldName": "openDelay"
+            },
+            {
+              "name": "close-delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay before closing, in milliseconds.",
+              "default": "100",
+              "fieldName": "closeDelay"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the tooltip.",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreOverlayElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tooltip",
+          "customElement": true,
+          "summary": "Accessible tooltip with hover, focus and touch triggers."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTooltip",
+          "declaration": {
+            "name": "LmTooltip",
+            "module": "packages/components/src/tooltip/tooltip.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/tree/index.ts",
       "declarations": [],
       "exports": [
@@ -24524,411 +24929,6 @@
           "declaration": {
             "name": "LmTree",
             "module": "packages/components/src/tree/tree.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tooltip/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTooltip",
-          "declaration": {
-            "name": "LmTooltip",
-            "module": "./tooltip.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TooltipTrigger",
-          "declaration": {
-            "name": "TooltipTrigger",
-            "module": "./tooltip.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tooltip/tooltip.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A short, non-modal description anchored to its trigger.",
-          "name": "LmTooltip",
-          "cssProperties": [
-            {
-              "description": "Tooltip background.",
-              "name": "--lm-tooltip-bg"
-            },
-            {
-              "description": "Tooltip text color.",
-              "name": "--lm-tooltip-color"
-            },
-            {
-              "description": "Tooltip border color.",
-              "name": "--lm-tooltip-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The tooltip surface.",
-              "name": "tooltip"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The trigger element.",
-              "name": ""
-            },
-            {
-              "description": "Rich tooltip content. Takes precedence over `content`.",
-              "name": "content"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "content",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Plain-text tooltip content.",
-              "default": "''",
-              "attribute": "content"
-            },
-            {
-              "kind": "field",
-              "name": "trigger",
-              "privacy": "public",
-              "type": {
-                "text": "TooltipTrigger"
-              },
-              "description": "Interaction that opens the tooltip.",
-              "default": "'hover'",
-              "attribute": "trigger",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "openDelay",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Delay before opening, in milliseconds.",
-              "default": "150",
-              "attribute": "open-delay"
-            },
-            {
-              "kind": "field",
-              "name": "closeDelay",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Delay before closing, in milliseconds.",
-              "default": "100",
-              "attribute": "close-delay"
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables the tooltip.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "tooltipId",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "descriptionId",
-              "privacy": "private",
-              "readonly": true,
-              "default": "`${this.tooltipId}-description`"
-            },
-            {
-              "kind": "field",
-              "name": "openTimer",
-              "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "closeTimer",
-              "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "description",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "describedTarget",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "method",
-              "name": "show",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "anchor",
-                  "default": "this.triggerElement"
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "hide",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "renderSurface",
-              "privacy": "protected"
-            },
-            {
-              "kind": "field",
-              "name": "triggerElement",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "descriptionText",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "ensureDescription",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "HTMLElement | null"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncDescription",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "describe",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "target",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "description",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "releaseDescription",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handlePointerEnter",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handlePointerLeave",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleFocusIn",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleFocusOut",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "scheduleOpen",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "scheduleClose",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "clearOpenTimer",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "clearTimers",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "content",
-              "type": {
-                "text": "string"
-              },
-              "description": "Plain-text tooltip content.",
-              "default": "''",
-              "fieldName": "content"
-            },
-            {
-              "name": "trigger",
-              "type": {
-                "text": "TooltipTrigger"
-              },
-              "description": "Interaction that opens the tooltip.",
-              "default": "'hover'",
-              "fieldName": "trigger"
-            },
-            {
-              "name": "open-delay",
-              "type": {
-                "text": "number"
-              },
-              "description": "Delay before opening, in milliseconds.",
-              "default": "150",
-              "fieldName": "openDelay"
-            },
-            {
-              "name": "close-delay",
-              "type": {
-                "text": "number"
-              },
-              "description": "Delay before closing, in milliseconds.",
-              "default": "100",
-              "fieldName": "closeDelay"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables the tooltip.",
-              "default": "false",
-              "fieldName": "disabled"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreOverlayElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tooltip",
-          "customElement": true,
-          "summary": "Accessible tooltip with hover, focus and touch triggers."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTooltip",
-          "declaration": {
-            "name": "LmTooltip",
-            "module": "packages/components/src/tooltip/tooltip.ts"
           }
         }
       ]

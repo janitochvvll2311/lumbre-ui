@@ -139,7 +139,7 @@ export const timePickerStyles = css`
   }
 
   .popover {
-    inline-size: min(22rem, calc(100vw - 1rem));
+    inline-size: min(18rem, calc(100vw - 1rem));
     max-inline-size: 100%;
     padding: var(--lm-space-1, 0.25rem);
   }

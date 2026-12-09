@@ -8282,7 +8282,7 @@ export const components: ComponentDoc[] = [
   {
     "tagName": "lm-time-list",
     "name": "LmTimeList",
-    "summary": "Accessible horizontal strip of time steps.",
+    "summary": "Accessible vertical strip of time steps.",
     "description": "A presentational time selector rendered as a continuous strip of step slots.\n\nThe list owns the time grid, step filtering, min/max bounds and keyboard\nnavigation. It emits the chosen local time in `HH:mm` or `HH:mm:ss` format but\ndoes not render an input, popover or form state; pair it with\n`lm-time-picker` for that.",
     "attributes": [
       {
@@ -8422,7 +8422,7 @@ export const components: ComponentDoc[] = [
         "name": "strip",
         "type": "",
         "default": "",
-        "description": "The horizontal scroll container."
+        "description": "The vertical scroll container."
       },
       {
         "name": "track",
