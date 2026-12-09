@@ -92,22 +92,26 @@ jobs:
             (cd "packages/$pkg" && bun pm pack --destination ../../.pack)
           done
 
+      - name: Inspect tarballs
+        if: ${{ inputs.dry_run }}
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          for pkg in tokens core router components react; do
+            tgz=$(ls .pack/lumbre-ui-"$pkg"-"$VERSION".tgz)
+            tar -tzf "$tgz" >/dev/null
+            echo "$tgz is readable."
+          done
+
       - name: Publish with provenance
+        if: ${{ !inputs.dry_run }}
         env:
           VERSION: ${{ inputs.version }}
           TAG: ${{ inputs.tag }}
-          DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          args=(--access public --tag "$TAG")
-          if [ "$DRY_RUN" = "true" ]; then
-            args+=(--dry-run)
-          else
-            args+=(--provenance)
-          fi
-
           for pkg in tokens core router components react; do
             tgz=$(ls .pack/lumbre-ui-"$pkg"-"$VERSION".tgz)
-            npm publish "$tgz" "${args[@]}"
+            npm publish "$tgz" --access public --tag "$TAG" --provenance
           done
 
       - name: Verify published versions
