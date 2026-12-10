@@ -8,23 +8,24 @@ export const fileIconStyles = css`
     block-size: var(--lm-file-icon-size);
     vertical-align: middle;
     color-scheme: inherit;
+    container-type: size;
 
     --lm-file-icon-size: 2.5rem;
     --lm-file-icon-color: currentColor;
     --lm-file-icon-badge-bg: light-dark(#ffffff, #0f131b);
     --lm-file-icon-badge-fg: light-dark(#16181d, #e8ebf2);
     --lm-file-icon-badge-radius: var(--lm-radius-sm, 0.375rem);
-    --lm-file-icon-badge-font-size: 0.5rem;
+    --lm-file-icon-badge-font-size: 20cqh;
   }
 
   :host([size='sm']) {
     --lm-file-icon-size: 1.75rem;
-    --lm-file-icon-badge-font-size: 0.375rem;
+    --lm-file-icon-badge-font-size: 21.43cqh;
   }
 
   :host([size='lg']) {
     --lm-file-icon-size: 3.5rem;
-    --lm-file-icon-badge-font-size: 0.625rem;
+    --lm-file-icon-badge-font-size: 17.86cqh;
   }
 
   *,

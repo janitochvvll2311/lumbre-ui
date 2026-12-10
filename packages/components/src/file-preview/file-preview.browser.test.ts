@@ -3,6 +3,7 @@ import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './file-preview.js';
+import type { LmFileIcon } from '../file-icon/file-icon.js';
 import type { LmFilePreview } from './file-preview.js';
 
 const PNG = Uint8Array.from(
@@ -67,9 +68,14 @@ describe('lm-file-preview in the browser', () => {
     preview.style.blockSize = '20rem';
     await preview.updateComplete;
 
-    const icon = preview.shadowRoot?.querySelector<HTMLElement>('lm-file-icon');
+    const icon = preview.shadowRoot?.querySelector<LmFileIcon>('lm-file-icon');
     const rect = icon?.getBoundingClientRect();
     expect(rect?.width).toBeGreaterThan(80);
     expect(Math.abs((rect?.width ?? 0) - (rect?.height ?? 0))).toBeLessThan(2);
+
+    await icon?.updateComplete;
+    const badge = icon?.shadowRoot?.querySelector<HTMLElement>('[part~="extension"]');
+    const badgeFontSize = badge ? parseFloat(getComputedStyle(badge).fontSize) : 0;
+    expect(badgeFontSize).toBeGreaterThan(16);
   });
 });

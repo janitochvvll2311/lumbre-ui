@@ -57,7 +57,9 @@ Sizes and colors:
 
 `color` changes the document shape and `extension-color` changes the badge
 text. They can be different. The badge background remains theme-aware; override
-it with `--lm-file-icon-badge-bg` when a solid colored badge is needed.
+it with `--lm-file-icon-badge-bg` when a solid colored badge is needed. The
+badge scales with the host height, so expanding the icon from a preview or a
+custom layout keeps the extension legible.
 
 Directories and symbolic links use `kind`:
 
@@ -181,13 +183,14 @@ subtype contains dots and an extension qualifier is also needed.
 
 ### CSS custom properties
 
-| Property                      | Description                  |
-| ----------------------------- | ---------------------------- |
-| `--lm-file-icon-size`         | Width and height of the icon |
-| `--lm-file-icon-color`        | Icon color                   |
-| `--lm-file-icon-badge-bg`     | Extension badge background   |
-| `--lm-file-icon-badge-fg`     | Extension badge text color   |
-| `--lm-file-icon-badge-radius` | Extension badge radius       |
+| Property                         | Description                  |
+| -------------------------------- | ---------------------------- |
+| `--lm-file-icon-size`            | Width and height of the icon |
+| `--lm-file-icon-color`           | Icon color                   |
+| `--lm-file-icon-badge-bg`        | Extension badge background   |
+| `--lm-file-icon-badge-fg`        | Extension badge text color   |
+| `--lm-file-icon-badge-radius`    | Extension badge radius       |
+| `--lm-file-icon-badge-font-size` | Extension badge font size    |
 
 `color` and `extension-color` set `--lm-file-icon-color` and
 `--lm-file-icon-badge-fg` respectively. The CSS custom properties can also be

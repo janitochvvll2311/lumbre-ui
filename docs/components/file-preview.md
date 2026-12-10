@@ -162,8 +162,9 @@ custom renderer with an existing id does not replace the built-in; use the
 | `--lm-file-preview-min-size` | Minimum preview height.                   |
 | `--lm-file-preview-padding`  | Padding around text and fallback content. |
 
-The fallback icon scales uniformly to the preview area. Set the host
-`block-size` or `--lm-file-preview-min-size` to change the available surface.
+The fallback icon scales uniformly to the preview area, including its extension
+badge. Set the host `block-size` or `--lm-file-preview-min-size` to change the
+available surface.
 
 ## Accessibility
 
