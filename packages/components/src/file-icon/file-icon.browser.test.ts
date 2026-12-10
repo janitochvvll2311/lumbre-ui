@@ -55,9 +55,15 @@ describe('lm-file-icon in the browser', () => {
 
     const baseRect = base?.getBoundingClientRect();
     const badgeRect = badge?.getBoundingClientRect();
-    expect(baseRect?.width).toBeGreaterThan(0);
-    expect(badgeRect?.right).toBeLessThanOrEqual(baseRect?.right ?? 0);
-    expect(badgeRect?.bottom).toBeLessThanOrEqual(baseRect?.bottom ?? 0);
+    if (!baseRect || !badgeRect) throw new Error('Missing badge geometry');
+
+    expect(baseRect.width).toBeGreaterThan(0);
+    expect(badgeRect.left).toBeGreaterThan(baseRect.left + baseRect.width * 0.4);
+    expect(badgeRect.top).toBeGreaterThan(baseRect.top + baseRect.height * 0.6);
+    expect(badgeRect.left).toBeLessThan(baseRect.right);
+    expect(badgeRect.top).toBeLessThan(baseRect.bottom);
+    expect(badgeRect.right).toBeGreaterThan(baseRect.right);
+    expect(badgeRect.bottom).toBeGreaterThan(baseRect.bottom);
   });
 
   it('colors the icon and the extension badge independently', async () => {

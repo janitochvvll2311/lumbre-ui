@@ -3,8 +3,10 @@
 Status: **experimental**.
 
 `<lm-file-icon>` renders a MIME-aware document icon with the file extension
-drawn as a badge inside the icon. It is presentational: it never reads, opens
-or uploads the file, and it works with a `File` or just a name and MIME type.
+drawn as a badge attached to the bottom-right corner. It is presentational: it
+never reads, opens or uploads the file, and it works with a `File` or just a
+name and MIME type. The badge overhangs the icon bounds slightly and always
+keeps the first five extension characters before adding an ellipsis.
 
 ## Installation
 
@@ -171,11 +173,11 @@ subtype contains dots and an extension qualifier is also needed.
 
 ### Parts
 
-| Part        | Description                                 |
-| ----------- | ------------------------------------------- |
-| `base`      | Icon wrapper, including accessibility state |
-| `icon`      | The SVG document shape                      |
-| `extension` | The extension badge drawn inside the icon   |
+| Part        | Description                                         |
+| ----------- | --------------------------------------------------- |
+| `base`      | Icon wrapper, including accessibility state         |
+| `icon`      | The SVG document shape                              |
+| `extension` | Extension badge overhanging the bottom-right corner |
 
 ### CSS custom properties
 
