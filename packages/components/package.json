@@ -34,6 +34,7 @@
     "./dist/file-icon/index.js",
     "./dist/file-picker/index.js",
     "./dist/file-preview/index.js",
+    "./dist/flag/index.js",
     "./dist/form/index.js",
     "./dist/format-bytes/index.js",
     "./dist/format-date/index.js",
@@ -170,6 +171,10 @@
     "./file-preview": {
       "types": "./dist/file-preview/index.d.ts",
       "import": "./dist/file-preview/index.js"
+    },
+    "./flag": {
+      "types": "./dist/flag/index.d.ts",
+      "import": "./dist/flag/index.js"
     },
     "./form": {
       "types": "./dist/form/index.d.ts",
@@ -327,6 +332,7 @@
   },
   "scripts": {
     "build": "vite build",
+    "build:flags": "node scripts/build-flags.mjs",
     "build:icons": "bun scripts/build-icons.mjs"
   },
   "dependencies": {
@@ -336,6 +342,7 @@
     "lit": "^3.2.0"
   },
   "devDependencies": {
+    "flag-icons": "^7.8.0",
     "lit": "^3.0.0",
     "lucide-static": "^1.88.0"
   },

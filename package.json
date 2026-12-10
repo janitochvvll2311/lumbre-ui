@@ -40,6 +40,8 @@
     "changeset": "changeset",
     "release": "bun run build && changeset publish",
     "build:icons": "cd packages/components && bun run build:icons",
+    "build:flags": "cd packages/components && bun run build:flags",
+    "check:flags": "bun run build:flags && git diff --exit-code -- packages/components/src/flag/flags packages/components/src/flag/flag-codes.generated.ts",
     "check:icons": "bun run build:icons && git diff --exit-code -- packages/components/src/icon/icons.generated.ts"
   },
   "devDependencies": {

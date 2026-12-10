@@ -54,11 +54,12 @@
     },
     "packages/components": {
       "name": "@lumbre-ui/components",
-      "version": "0.0.0",
+      "version": "0.1.1",
       "dependencies": {
         "@lumbre-ui/core": "workspace:*",
       },
       "devDependencies": {
+        "flag-icons": "^7.8.0",
         "lit": "^3.0.0",
         "lucide-static": "^1.88.0",
       },
@@ -68,7 +69,7 @@
     },
     "packages/core": {
       "name": "@lumbre-ui/core",
-      "version": "0.0.0",
+      "version": "0.1.1",
       "dependencies": {
         "@lit/localize": "^0.12.2",
       },
@@ -81,18 +82,18 @@
     },
     "packages/react": {
       "name": "@lumbre-ui/react",
-      "version": "0.0.0",
+      "version": "0.1.1",
       "dependencies": {
         "@lit/react": "^1.0.8",
       },
       "peerDependencies": {
-        "@lumbre-ui/components": "0.0.0",
+        "@lumbre-ui/components": "0.1.1",
         "react": ">=18",
       },
     },
     "packages/router": {
       "name": "@lumbre-ui/router",
-      "version": "0.0.0",
+      "version": "0.1.1",
       "dependencies": {
         "urlpattern-polyfill": "^10.1.0",
       },
@@ -105,7 +106,7 @@
     },
     "packages/tokens": {
       "name": "@lumbre-ui/tokens",
-      "version": "0.0.0",
+      "version": "0.1.1",
     },
   },
   "packages": {
@@ -620,6 +621,8 @@
     "find-replace": ["find-replace@3.0.0", "", { "dependencies": { "array-back": "^3.0.1" } }, "sha512-6Tb2myMioCAgv5kfvP5/PkZZ/ntTpVK39fHY7WkWBgvbeE+VHd/tZuZ4mrC+bxh4cfOZeYKVPaJIZtZXV7GNCQ=="],
 
     "find-up": ["find-up@5.0.0", "", { "dependencies": { "locate-path": "^6.0.0", "path-exists": "^4.0.0" } }, "sha512-78/PXT1wlLLDgTzDs7sjq9hzz0vXD+zn+7wypEe4fXQxCmdmqfGsEPQxmiCSQI3ajFV91bVSsvNtrJRiW6nGng=="],
+
+    "flag-icons": ["flag-icons@7.8.0", "", {}, "sha512-L0rpufvED300v7VkecumqIHAy9/tSKOzOIkg1QLkuhx+lZ2hCvmZwxAzdPO6pug4bXpYp0Eo0sWU/ztEk/CYhw=="],
 
     "flat-cache": ["flat-cache@6.1.23", "", { "dependencies": { "cacheable": "^2.5.0", "flatted": "^3.4.2", "hookified": "^1.15.0" } }, "sha512-f++BY9pTk+983xK1FLzlLpmM0i0z+jHmx3QESGkURMXujQZz1k5wzwX6hjnQ8goaD0B+sYnDK1yZ6MTyZfUaqA=="],
 
