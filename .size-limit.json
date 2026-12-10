@@ -138,6 +138,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-file-preview",
+    "path": "packages/components/dist/file-preview/index.js",
+    "limit": "3 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-form",
     "path": "packages/components/dist/form/index.js",
     "limit": "1 kB",

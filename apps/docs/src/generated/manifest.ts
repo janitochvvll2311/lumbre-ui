@@ -4384,6 +4384,154 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-file-preview",
+    "name": "LmFilePreview",
+    "summary": "Extensible file preview with an icon fallback.",
+    "description": "A presentational preview for a local `File`.\n\nThe host picks a renderer in this order: the explicit `renderer` id, the\ninstance `renderers` array, the global registry sorted by priority, and\nfinally the built-in icon fallback. Image, audio and video renderers receive\nan object URL created on demand and revoked when the file changes; the text\nrenderer reads a bounded prefix that is cached per file. Any renderer error\nfalls back to `lm-file-icon` with a visible \"Preview unavailable\" message.",
+    "attributes": [
+      {
+        "name": "alt",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible description for media previews and the icon fallback."
+      },
+      {
+        "name": "max-text-length",
+        "type": "number",
+        "default": "20000",
+        "description": "Maximum number of bytes read by the text renderer."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Display name override; falls back to `file.name`."
+      },
+      {
+        "name": "renderer",
+        "type": "string",
+        "default": "''",
+        "description": "Explicit renderer id. Skips automatic selection."
+      }
+    ],
+    "properties": [
+      {
+        "name": "alt",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible description for media previews and the icon fallback."
+      },
+      {
+        "name": "file",
+        "type": "File | null",
+        "default": "null",
+        "description": "File to preview. Without a file the icon fallback is shown."
+      },
+      {
+        "name": "maxTextLength",
+        "type": "number",
+        "default": "20000",
+        "description": "Maximum number of bytes read by the text renderer."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Display name override; falls back to `file.name`."
+      },
+      {
+        "name": "renderer",
+        "type": "string",
+        "default": "''",
+        "description": "Explicit renderer id. Skips automatic selection."
+      },
+      {
+        "name": "renderers",
+        "type": "FilePreviewRenderer[]",
+        "default": "[]",
+        "description": "Instance renderers, tried before the global registry."
+      },
+      {
+        "name": "selectedRenderer",
+        "type": "FilePreviewRenderer",
+        "default": "",
+        "description": "Renderer selected for the current file and settings."
+      }
+    ],
+    "events": [],
+    "slots": [],
+    "parts": [
+      {
+        "name": "error",
+        "type": "",
+        "default": "",
+        "description": "The unavailable message."
+      },
+      {
+        "name": "fallback",
+        "type": "",
+        "default": "",
+        "description": "The icon fallback wrapper."
+      },
+      {
+        "name": "image",
+        "type": "",
+        "default": "",
+        "description": "An image preview."
+      },
+      {
+        "name": "media",
+        "type": "",
+        "default": "",
+        "description": "An audio or video preview."
+      },
+      {
+        "name": "preview",
+        "type": "",
+        "default": "",
+        "description": "The preview surface."
+      },
+      {
+        "name": "text",
+        "type": "",
+        "default": "",
+        "description": "A text preview."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-file-preview-bg",
+        "type": "",
+        "default": "",
+        "description": "Preview surface background."
+      },
+      {
+        "name": "--lm-file-preview-fg",
+        "type": "",
+        "default": "",
+        "description": "Preview surface text color."
+      },
+      {
+        "name": "--lm-file-preview-min-size",
+        "type": "",
+        "default": "",
+        "description": "Minimum preview height."
+      },
+      {
+        "name": "--lm-file-preview-padding",
+        "type": "",
+        "default": "",
+        "description": "Padding around text and fallback content."
+      },
+      {
+        "name": "--lm-file-preview-radius",
+        "type": "",
+        "default": "",
+        "description": "Preview surface radius."
+      }
+    ]
+  },
+  {
     "tagName": "lm-form",
     "name": "LmForm",
     "summary": "Native form wrapper with form-associated controls.",

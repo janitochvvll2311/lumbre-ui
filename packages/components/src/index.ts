@@ -20,6 +20,7 @@ export * from './empty-state/index.js';
 export * from './field/index.js';
 export * from './file-icon/index.js';
 export * from './file-picker/index.js';
+export * from './file-preview/index.js';
 export * from './form/index.js';
 export * from './format-bytes/index.js';
 export * from './format-date/index.js';

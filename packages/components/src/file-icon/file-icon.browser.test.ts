@@ -93,6 +93,24 @@ describe('lm-file-icon in the browser', () => {
     expect(rect?.height).toBeGreaterThan(100);
   });
 
+  it('scales the extension badge with an externally expanded host', async () => {
+    const icon = createIcon({
+      file: file('data.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),
+    });
+    await icon.updateComplete;
+
+    const badge = icon.shadowRoot?.querySelector<HTMLElement>('[part~="extension"]');
+    const before = badge ? parseFloat(getComputedStyle(badge).fontSize) : 0;
+
+    icon.style.inlineSize = '8rem';
+    icon.style.blockSize = '8rem';
+    await icon.updateComplete;
+
+    const after = badge ? parseFloat(getComputedStyle(badge).fontSize) : 0;
+    expect(before).toBeGreaterThan(0);
+    expect(after).toBeGreaterThan(before * 2);
+  });
+
   it('applies the size scale', async () => {
     const icon = createIcon({ name: 'photo.png', size: 'sm' });
     await icon.updateComplete;
