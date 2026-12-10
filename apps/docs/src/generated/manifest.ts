@@ -3726,6 +3726,396 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-file-picker",
+    "name": "LmFilePicker",
+    "summary": "Form-associated file picker with drag and drop.",
+    "description": "A form-associated file picker with an optional drop area.\n\nThe picked files are exposed through the `files` property and emitted with\n`lm-change`. The component never uploads anything: it validates type, size\nand count and lets the application decide what to do with the `File` objects.",
+    "attributes": [
+      {
+        "name": "accept",
+        "type": "string",
+        "default": "''",
+        "description": "File filter using the native `accept` syntax."
+      },
+      {
+        "name": "capture",
+        "type": "FilePickerCapture",
+        "default": "''",
+        "description": "Camera hint for mobile browsers."
+      },
+      {
+        "name": "directory",
+        "type": "boolean",
+        "default": "false",
+        "description": "Selects a directory instead of files."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
+      },
+      {
+        "name": "dropzone",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the drag and drop area."
+      },
+      {
+        "name": "error-message",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when the control is invalid."
+      },
+      {
+        "name": "help-text",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "max-files",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Maximum number of accepted files."
+      },
+      {
+        "name": "max-size",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Maximum file size in bytes."
+      },
+      {
+        "name": "max-total-size",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Maximum combined size of all accepted files in bytes."
+      },
+      {
+        "name": "min-size",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Minimum file size in bytes."
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "default": "false",
+        "description": "Allows more than one file."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "properties": [
+      {
+        "name": "accept",
+        "type": "string",
+        "default": "''",
+        "description": "File filter using the native `accept` syntax."
+      },
+      {
+        "name": "capture",
+        "type": "FilePickerCapture",
+        "default": "''",
+        "description": "Camera hint for mobile browsers."
+      },
+      {
+        "name": "directory",
+        "type": "boolean",
+        "default": "false",
+        "description": "Selects a directory instead of files."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
+      },
+      {
+        "name": "dropzone",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the drag and drop area."
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when the control is invalid."
+      },
+      {
+        "name": "files",
+        "type": "File[]",
+        "default": "[]",
+        "description": "Accepted files."
+      },
+      {
+        "name": "form",
+        "type": "HTMLFormElement | null",
+        "default": "",
+        "description": "The associated form, when available."
+      },
+      {
+        "name": "helpText",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "default": "",
+        "description": "Effective disabled state, including a disabled fieldset/form."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "maxFiles",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Maximum number of accepted files."
+      },
+      {
+        "name": "maxSize",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Maximum file size in bytes."
+      },
+      {
+        "name": "maxTotalSize",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Maximum combined size of all accepted files in bytes."
+      },
+      {
+        "name": "minSize",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Minimum file size in bytes."
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "default": "false",
+        "description": "Allows more than one file."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "rejected",
+        "type": "readonly FilePickerRejectedFile[]",
+        "default": "",
+        "description": "Rejected files from the last selection, kept so the UI can explain them."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "validationMessage",
+        "type": "string",
+        "default": "",
+        "description": "Current validity message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the selection changes. `detail.files` is the accepted list."
+      },
+      {
+        "name": "lm-reject",
+        "type": "",
+        "default": "",
+        "description": "Emitted when files are rejected. `detail.rejected` lists the reasons."
+      }
+    ],
+    "slots": [
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "Help content. Takes precedence over the `help-text` property."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Label content. Takes precedence over the `label` property."
+      }
+    ],
+    "parts": [
+      {
+        "name": "browse",
+        "type": "",
+        "default": "",
+        "description": "The native picker trigger."
+      },
+      {
+        "name": "control",
+        "type": "",
+        "default": "",
+        "description": "The drop area, browse button and file list wrapper."
+      },
+      {
+        "name": "dropzone",
+        "type": "",
+        "default": "",
+        "description": "The nested drop area."
+      },
+      {
+        "name": "field",
+        "type": "",
+        "default": "",
+        "description": "The label, control and help wrapper."
+      },
+      {
+        "name": "file",
+        "type": "",
+        "default": "",
+        "description": "A selected file row."
+      },
+      {
+        "name": "file-name",
+        "type": "",
+        "default": "",
+        "description": "The file name."
+      },
+      {
+        "name": "file-size",
+        "type": "",
+        "default": "",
+        "description": "The formatted file size."
+      },
+      {
+        "name": "files",
+        "type": "",
+        "default": "",
+        "description": "The selected file list."
+      },
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "The help or error message."
+      },
+      {
+        "name": "icon",
+        "type": "",
+        "default": "",
+        "description": "The upload icon."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "The visible label."
+      },
+      {
+        "name": "rejected",
+        "type": "",
+        "default": "",
+        "description": "The rejected file list."
+      },
+      {
+        "name": "rejected-file",
+        "type": "",
+        "default": "",
+        "description": "A rejected file row."
+      },
+      {
+        "name": "remove",
+        "type": "",
+        "default": "",
+        "description": "The remove button for a file."
+      },
+      {
+        "name": "required",
+        "type": "",
+        "default": "",
+        "description": "The required indicator."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-file-picker-bg",
+        "type": "",
+        "default": "",
+        "description": "Browse button background."
+      },
+      {
+        "name": "--lm-file-picker-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-file-picker-fg",
+        "type": "",
+        "default": "",
+        "description": "Text color."
+      },
+      {
+        "name": "--lm-file-picker-gap",
+        "type": "",
+        "default": "",
+        "description": "Space between the drop area, button and lists."
+      }
+    ]
+  },
+  {
     "tagName": "lm-form",
     "name": "LmForm",
     "summary": "Native form wrapper with form-associated controls.",

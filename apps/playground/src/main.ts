@@ -31,6 +31,7 @@ import '@lumbre-ui/components/drawer';
 import '@lumbre-ui/components/dropzone';
 import '@lumbre-ui/components/empty-state';
 import '@lumbre-ui/components/field';
+import '@lumbre-ui/components/file-picker';
 import '@lumbre-ui/components/form';
 import '@lumbre-ui/components/format-bytes';
 import '@lumbre-ui/components/format-date';
@@ -490,6 +491,22 @@ app.innerHTML = `
         <br />
         Files, links and custom payloads are accepted.
       </lm-dropzone>
+    </section>
+
+    <section class="section">
+      <h2>File picker</h2>
+      <lm-file-picker
+        label="Attachments"
+        name="attachments"
+        accept="image/*,.pdf"
+        multiple
+        max-files="5"
+        max-size="5242880"
+        max-total-size="10485760"
+        help-text="Images or PDFs, up to 5 MB each."
+      ></lm-file-picker>
+      <lm-file-picker label="Contract" name="contract" accept=".pdf" dropzone="false">
+      </lm-file-picker>
     </section>
 
     <section class="section">

@@ -26,6 +26,7 @@ import './dropzone/dropzone.js';
 import './drawer/drawer.js';
 import './empty-state/empty-state.js';
 import './field/field.js';
+import './file-picker/file-picker.js';
 import './form/form.js';
 import './format-bytes/format-bytes.js';
 import './format-date/format-date.js';
@@ -123,6 +124,15 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   ['lm-drawer', html`<lm-drawer label="Filters" placement="end"><p>Body</p></lm-drawer>`],
   ['lm-empty-state', html`<lm-empty-state heading="Nothing here"></lm-empty-state>`],
   ['lm-field', html`<lm-field label="Name"><input /></lm-field>`],
+  [
+    'lm-file-picker',
+    html`<lm-file-picker
+      label="Attachments"
+      name="attachments"
+      accept="image/*"
+      multiple
+    ></lm-file-picker>`,
+  ],
   ['lm-form', html`<lm-form><input name="name" /></lm-form>`],
   ['lm-format-bytes', html`<lm-format-bytes value="1536" display="long"></lm-format-bytes>`],
   [
