@@ -39,9 +39,7 @@ export const dropzoneStyles = css`
     font-size: var(--lm-dropzone-font-size);
     line-height: var(--lm-dropzone-line-height);
     text-align: center;
-    transition:
-      border-color var(--lm-dropzone-duration) var(--lm-dropzone-easing),
-      background-color var(--lm-dropzone-duration) var(--lm-dropzone-easing);
+    transition: border-color var(--lm-dropzone-duration) var(--lm-dropzone-easing);
   }
 
   :host([data-drop-active]) .base {
