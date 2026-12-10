@@ -470,37 +470,85 @@ describe('lm-panel-group in the browser', () => {
     expect(c.size).toBeCloseTo(sizes[2]!, 5);
   });
 
-  it('shows a slim grip on the thicker divider while resizing', async () => {
+  it('uses a real row gap between stacked panels', async () => {
+    const group = document.createElement('lm-panel-group') as LmPanelGroup;
+    group.orientation = 'vertical';
+    group.style.inlineSize = '500px';
+    group.style.blockSize = '400px';
+    group.innerHTML = `
+      <lm-panel-zone name="top" label="Top">
+        <lm-panel name="one" heading="One"><p>One</p></lm-panel>
+      </lm-panel-zone>
+      <lm-panel-zone name="bottom" label="Bottom">
+        <lm-panel name="two" heading="Two"><p>Two</p></lm-panel>
+      </lm-panel-zone>
+    `;
+    document.body.append(group);
+    await group.updateComplete;
+    const zones = [...group.querySelectorAll('lm-panel-zone')] as [LmPanelZone, LmPanelZone];
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+
+    const [top, bottom] = zones;
+    const handle = top.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
+    const base = group.shadowRoot?.querySelector<HTMLElement>('.base');
+    if (!handle || !base) throw new Error('Missing resize elements');
+
+    const gap = parseFloat(getComputedStyle(base).rowGap);
+    const handleRect = handle.getBoundingClientRect();
+    const topRect = top.getBoundingClientRect();
+    const bottomRect = bottom.getBoundingClientRect();
+
+    expect(gap).toBeGreaterThan(8);
+    expect(handleRect.height).toBeCloseTo(gap, 0);
+    expect(handleRect.top).toBeCloseTo(topRect.bottom, 0);
+    expect(handleRect.bottom).toBeCloseTo(bottomRect.top, 0);
+  });
+
+  it('fills the gap between panels with the divider handle and grip', async () => {
     const { group, zones } = createGroup();
     await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
 
-    const zone = zones[0]!;
-    const handle = zone.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
-    const grip = zone.shadowRoot?.querySelector<HTMLElement>('[part~="resize-grip"]');
-    if (!handle || !grip) throw new Error('Missing resize handle or grip');
+    const [left, right] = zones as [LmPanelZone, LmPanelZone];
+    const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
+    const grip = left.shadowRoot?.querySelector<HTMLElement>('[part~="resize-grip"]');
+    const base = group.shadowRoot?.querySelector<HTMLElement>('.base');
+    const scroller = left.shadowRoot?.querySelector<HTMLElement>('lm-scrollbar');
+    if (!handle || !grip || !base || !scroller) throw new Error('Missing resize elements');
+
+    const gap = parseFloat(getComputedStyle(base).columnGap);
+    const handleRect = handle.getBoundingClientRect();
+    const leftRect = left.getBoundingClientRect();
+    const rightRect = right.getBoundingClientRect();
 
     expect(getComputedStyle(grip).display).toBe('none');
-    expect(parseFloat(getComputedStyle(handle).inlineSize)).toBeGreaterThan(8);
-    expect(parseFloat(getComputedStyle(handle, '::after').inlineSize)).toBeGreaterThan(1);
+    expect(gap).toBeGreaterThan(8);
+    expect(handleRect.width).toBeCloseTo(gap, 0);
+    expect(handleRect.left).toBeCloseTo(leftRect.right, 0);
+    expect(handleRect.right).toBeCloseTo(rightRect.left, 0);
+    expect(getComputedStyle(handle, '::after').content).toBe('none');
+    expect(scroller.getBoundingClientRect().right).toBeLessThanOrEqual(leftRect.right + 0.5);
 
-    const rect = handle.getBoundingClientRect();
+    const dotShadow = getComputedStyle(grip, '::before').boxShadow;
+    expect(dotShadow).toContain('-4px');
+    expect(dotShadow).toContain('4px');
+
     handle.dispatchEvent(
       new PointerEvent('pointerdown', {
         bubbles: true,
         composed: true,
         button: 0,
         isPrimary: true,
-        clientX: rect.left + rect.width / 2,
-        clientY: rect.top + rect.height / 2,
+        clientX: handleRect.left + handleRect.width / 2,
+        clientY: handleRect.top + handleRect.height / 2,
       }),
     );
 
-    expect(zone.hasAttribute('data-resizing')).toBe(true);
+    expect(left.hasAttribute('data-resizing')).toBe(true);
     expect(getComputedStyle(grip).display).toBe('block');
 
     document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
 
-    expect(zone.hasAttribute('data-resizing')).toBe(false);
+    expect(left.hasAttribute('data-resizing')).toBe(false);
     expect(getComputedStyle(grip).display).toBe('none');
   });
 });
