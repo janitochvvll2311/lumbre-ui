@@ -75,6 +75,16 @@ describe('resolveFileIconCategory', () => {
     expect(resolveFileIconCategory({ file: file('photo.txt', 'image/png') })).toBe('image');
   });
 
+  it('resolves from the most specific pattern to the most generic one', () => {
+    expect(resolveFileIconCategory({ file: file('data.csv', 'text/plain') })).toBe('spreadsheet');
+    expect(resolveFileIconCategory({ file: file('notes.txt', 'text/plain') })).toBe('text');
+    expect(resolveFileIconCategory({ file: file('report.pdf', 'application/pdf') })).toBe('pdf');
+    expect(resolveFileIconCategory({ file: file('photo.png', 'image/png') })).toBe('image');
+    expect(resolveFileIconCategory({ file: file('file.bin', 'application/octet-stream') })).toBe(
+      'file',
+    );
+  });
+
   it('does not select a category from the extension alone', () => {
     expect(resolveFileIconCategory({ name: 'data.csv' })).toBe('file');
     expect(resolveFileIconCategory({ file: file('photo.png', '') })).toBe('file');
@@ -173,5 +183,19 @@ describe('lm-file-icon', () => {
 
     expect(icon.getAttribute('size')).toBe('lg');
     expect(icon.shadowRoot?.querySelector('[part~="extension"]')).toBeNull();
+  });
+
+  it('applies independent icon and extension colors', async () => {
+    const icon = createIcon({
+      file: file('report.pdf', 'application/pdf'),
+      color: '#dc2626',
+      extensionColor: '#4666e0',
+    });
+    await icon.updateComplete;
+
+    const base = icon.shadowRoot?.querySelector<HTMLElement>('[part~="base"]');
+    const badge = icon.shadowRoot?.querySelector<HTMLElement>('[part~="extension"]');
+    expect(base?.style.getPropertyValue('--lm-file-icon-color')).toBe('#dc2626');
+    expect(badge?.style.getPropertyValue('--lm-file-icon-badge-fg')).toBe('#4666e0');
   });
 });

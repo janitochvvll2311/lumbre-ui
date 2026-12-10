@@ -60,6 +60,21 @@ describe('lm-file-icon in the browser', () => {
     expect(badgeRect?.bottom).toBeLessThanOrEqual(baseRect?.bottom ?? 0);
   });
 
+  it('colors the icon and the extension badge independently', async () => {
+    const icon = createIcon({
+      name: 'report.pdf',
+      mimeType: 'application/pdf',
+      color: 'rgb(220, 38, 38)',
+      extensionColor: 'rgb(70, 102, 224)',
+    });
+    await icon.updateComplete;
+
+    const documentPart = icon.shadowRoot?.querySelector<HTMLElement>('[part~="icon"]');
+    const badge = icon.shadowRoot?.querySelector<HTMLElement>('[part~="extension"]');
+    expect(documentPart ? getComputedStyle(documentPart).color : '').toBe('rgb(220, 38, 38)');
+    expect(badge ? getComputedStyle(badge).color : '').toBe('rgb(70, 102, 224)');
+  });
+
   it('applies the size scale', async () => {
     const icon = createIcon({ name: 'photo.png', size: 'sm' });
     await icon.updateComplete;

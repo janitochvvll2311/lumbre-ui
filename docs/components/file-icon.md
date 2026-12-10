@@ -40,12 +40,22 @@ Without a file, pass the MIME type and extension explicitly:
 <lm-file-icon mime-type="application/zip" extension="7z" label="Archive"></lm-file-icon>
 ```
 
-Sizes:
+Sizes and colors:
 
 ```html
 <lm-file-icon name="notes.md" mime-type="text/markdown" size="sm"></lm-file-icon>
 <lm-file-icon name="notes.md" mime-type="text/markdown" size="lg"></lm-file-icon>
+<lm-file-icon
+  name="report.pdf"
+  mime-type="application/pdf"
+  color="#dc2626"
+  extension-color="#4666e0"
+></lm-file-icon>
 ```
+
+`color` changes the document shape and `extension-color` changes the badge
+text. They can be different. The badge background remains theme-aware; override
+it with `--lm-file-icon-badge-bg` when a solid colored badge is needed.
 
 Use it decoratively next to the file name, or pass `label` when the icon is the
 only content:
@@ -61,14 +71,16 @@ only content:
 
 ### Attributes and properties
 
-| Attribute   | Property    | Type                   | Default | Description                                             |
-| ----------- | ----------- | ---------------------- | ------- | ------------------------------------------------------- |
-| `file`      | `file`      | `File`                 | none    | Source of name, MIME type and extension (property only) |
-| `name`      | `name`      | `string`               | `""`    | Name used when there is no file or to override it       |
-| `mime-type` | `mimeType`  | `string`               | `""`    | MIME type override when there is no file                |
-| `extension` | `extension` | `string`               | `""`    | Extension override; a leading dot is ignored            |
-| `label`     | `label`     | `string`               | `""`    | Accessible name; without it the icon is decorative      |
-| `size`      | `size`      | `"sm" \| "md" \| "lg"` | `"md"`  | Icon size                                               |
+| Attribute         | Property         | Type                   | Default | Description                                             |
+| ----------------- | ---------------- | ---------------------- | ------- | ------------------------------------------------------- |
+| `file`            | `file`           | `File`                 | none    | Source of name, MIME type and extension (property only) |
+| `name`            | `name`           | `string`               | `""`    | Name used when there is no file or to override it       |
+| `mime-type`       | `mimeType`       | `string`               | `""`    | MIME type override when there is no file                |
+| `extension`       | `extension`      | `string`               | `""`    | Extension override; a leading dot is ignored            |
+| `label`           | `label`          | `string`               | `""`    | Accessible name; without it the icon is decorative      |
+| `size`            | `size`           | `"sm" \| "md" \| "lg"` | `"md"`  | Icon size                                               |
+| `color`           | `color`          | `string`               | `""`    | Document shape color; empty inherits `currentColor`     |
+| `extension-color` | `extensionColor` | `string`               | `""`    | Extension badge text color; empty uses the theme color  |
 
 ### Helpers
 
@@ -119,6 +131,11 @@ The catalog has two MIME levels and a generic fallback:
 2. **Family**: only the first part is defined, such as `image/*` or `font`.
 3. **Fallback**: `*` or an empty pattern uses the generic file icon.
 
+Patterns are always evaluated from the most specific to the most generic:
+single extension, extension set, extension wildcard, subtype set, family
+wildcard and generic fallback. Exact MIME types win over family patterns, and
+the file extension only refines a MIME match.
+
 Catalog patterns support these forms:
 
 | Pattern                       | Example                                      | Meaning                                   |
@@ -155,6 +172,10 @@ subtype contains dots and an extension qualifier is also needed.
 | `--lm-file-icon-badge-bg`     | Extension badge background   |
 | `--lm-file-icon-badge-fg`     | Extension badge text color   |
 | `--lm-file-icon-badge-radius` | Extension badge radius       |
+
+`color` and `extension-color` set `--lm-file-icon-color` and
+`--lm-file-icon-badge-fg` respectively. The CSS custom properties can also be
+set from an ancestor or with `::part()`.
 
 ## Accessibility
 

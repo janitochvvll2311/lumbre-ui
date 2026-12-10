@@ -627,7 +627,7 @@ Estado: **en curso**.
 - [x] `lm-color-picker` — control asociativo con área HSV, alfa opcional, presets, formatos y cuentagotas.
 - [x] `lm-dropzone` + `DropzoneWatcher` — área y controlador genéricos para ficheros, enlaces, texto, HTML y payloads propios; directorios opt-in.
 - [x] `lm-file-picker` — control asociativo con dropzone opcional, selección nativa, validación por tipo/tamaño/cantidad y lista de rechazados.
-- [x] `lm-file-icon` — icono por MIME en dos niveles, extensiones calificadas, extensión integrada y catálogo Lucide de formatos comunes.
+- [x] `lm-file-icon` — icono por MIME en dos niveles, precedencia de lo específico a lo genérico, extensión integrada, color independiente para icono y emblema y catálogo Lucide de formatos comunes.
 - [ ] `lm-file-preview` — vista previa presentacional con renderers extensibles y fallback a `lm-file-icon`.
 - [x] Confirmación común de pickers — `confirmation="auto"`: sheet confirma, popover no; `always`/`never` fuerzan el flujo.
 - [ ] `lm-phone-input` — teléfono internacional con selector de país, prefijo, formato y validación.
@@ -798,4 +798,4 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-10 | `lm-file-picker` sobre dropzone e input nativo             | Validación compartida, lista de rechazados y `FormData` con todos los ficheros bajo el mismo nombre        |
 | 2026-12-10 | Confirmación de pickers implementada en los cinco pickers  | `ConfirmationState` en core: sheet confirma, popover no; `always`/`never` y footer Cancel/Done             |
 | 2026-12-10 | Convención de nombres en core                              | `*Controller` para Lit, `*State` puro, `*Gesture` interacción y `*Watcher` suscripción; Dropzone pendiente |
-| 2026-12-10 | `lm-file-icon` independiente y reutilizable                | Catálogo MIME en dos niveles (tipo exacto y familia), extensiones calificadas, fallback genérico y Lucide  |
+| 2026-12-10 | `lm-file-icon` independiente y reutilizable                | Catálogo MIME de lo específico a lo genérico, color de icono y emblema separados y playground interactivo  |
