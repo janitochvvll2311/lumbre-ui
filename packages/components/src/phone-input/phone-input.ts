@@ -1,0 +1,301 @@
+import { html, nothing, type PropertyValues } from 'lit';
+import { defineElement, formFieldStyles, LumbreFormControl } from '@lumbre-ui/core';
+import { getLocale, msg } from '@lumbre-ui/core/i18n';
+import {
+  formatPhoneNumber,
+  getPhoneCountries,
+  getPhoneCountryCallingCode,
+  getPhoneCountryName,
+  isPhoneCountry,
+  isPhoneNumber,
+  parsePhoneNumber,
+} from '@lumbre-ui/core/phone';
+import '../flag/flag.js';
+import { phoneInputStyles } from './phone-input.styles.js';
+
+export type PhoneInputFormat = 'national' | 'international';
+export type PhoneInputSize = 'sm' | 'md' | 'lg';
+
+/**
+ * A form-associated international phone input with a country selector.
+ *
+ * The form value is canonical E.164. While editing, the input shows the text as
+ * typed; on blur it normalizes and formats the number. The country selector
+ * uses the same phone metadata as `lm-format-phone`.
+ *
+ * @summary Form-associated phone input with country selector and E.164 value.
+ *
+ * @customElement lm-phone-input
+ *
+ * @slot label - Label content. Takes precedence over the `label` property.
+ * @slot help-text - Help content. Takes precedence over the `help-text` property.
+ *
+ * @part field - The label, control and help wrapper.
+ * @part label - The visible label.
+ * @part required - The required indicator.
+ * @part control - The control frame.
+ * @part country - The country selector.
+ * @part flag - The selected country flag.
+ * @part input - The native phone input.
+ * @part help-text - The help or error message.
+ *
+ * @cssprop --lm-phone-input-height - Control height.
+ * @cssprop --lm-phone-input-bg - Control background.
+ * @cssprop --lm-phone-input-fg - Text color.
+ * @cssprop --lm-phone-input-border - Border color.
+ *
+ * @fires lm-input - Emitted on every edit. `detail.text` is the visible text and `detail.value` the E.164 value.
+ * @fires lm-change - Emitted on blur or Enter. `detail.value` is the canonical E.164 value.
+ */
+export class LmPhoneInput extends LumbreFormControl {
+  static styles = [formFieldStyles, phoneInputStyles];
+
+  static properties = {
+    ...LumbreFormControl.properties,
+    country: { type: String, reflect: true },
+    format: { type: String, reflect: true },
+    size: { type: String, reflect: true },
+    placeholder: { type: String },
+    autocomplete: { type: String },
+    readonly: { type: Boolean, reflect: true },
+    ariaLabel: { attribute: 'aria-label', type: String },
+  };
+
+  /** Selected ISO 3166-1 alpha-2 country. */
+  declare country: string;
+  /** Display format after normalization. */
+  declare format: PhoneInputFormat;
+  /** Control size. */
+  declare size: PhoneInputSize;
+  /** Native input placeholder. */
+  declare placeholder: string;
+  /** Native autocomplete hint. */
+  declare autocomplete: string;
+  /** Prevents editing while keeping the value. */
+  declare readonly: boolean;
+  /** Accessible name for the phone input when no visible label is rendered. */
+  declare ariaLabel: string;
+
+  private draft = '';
+  private skipValueSync = false;
+
+  constructor() {
+    super();
+    this.country = '';
+    this.format = 'national';
+    this.size = 'md';
+    this.placeholder = '';
+    this.autocomplete = 'tel';
+    this.readonly = false;
+    this.ariaLabel = '';
+  }
+
+  private get input(): HTMLInputElement | null {
+    return this.renderRoot?.querySelector('input');
+  }
+
+  override focus(options?: FocusOptions): void {
+    this.input?.focus(options);
+  }
+
+  override blur(): void {
+    this.input?.blur();
+  }
+
+  select(): void {
+    this.input?.select();
+  }
+
+  private displayValue(value: string): string {
+    return formatPhoneNumber(value, {
+      defaultCountry: this.country,
+      format: this.format,
+    });
+  }
+
+  private formatDraft(source: string): string {
+    return (
+      formatPhoneNumber(source, {
+        defaultCountry: this.country,
+        format: this.format,
+      }) || source.trim()
+    );
+  }
+
+  protected override willUpdate(changed: PropertyValues<this>): void {
+    super.willUpdate?.(changed);
+
+    if (changed.has('value')) {
+      if (this.skipValueSync) {
+        this.skipValueSync = false;
+      } else {
+        const parsed = parsePhoneNumber(this.value);
+        if (parsed?.country && !this.country) this.country = parsed.country;
+        this.draft = this.displayValue(this.value) || this.value;
+      }
+    }
+
+    if (changed.has('format') || changed.has('country')) {
+      this.draft = this.formatDraft(this.value || this.draft);
+    }
+  }
+
+  protected override updated(changed: PropertyValues<this>): void {
+    super.updated?.(changed);
+    if (!changed.has('country')) return;
+
+    const select = this.renderRoot?.querySelector<HTMLSelectElement>('select');
+    const country = isPhoneCountry(this.country) ? this.country : '';
+    if (select && select.value !== country) select.value = country;
+  }
+
+  protected override validate(): void {
+    const candidate = this.draft.trim() || this.value;
+    if (candidate && !isPhoneNumber(candidate, this.country)) {
+      this.formControl.validate();
+      this.formControl.setValidity(
+        { customError: true },
+        msg('Enter a valid phone number', { id: 'phoneInput.invalid' }),
+      );
+      return;
+    }
+    super.validate();
+  }
+
+  private readonly handleInput = (event: InputEvent): void => {
+    const input = event.target as HTMLInputElement;
+    this.draft = input.value;
+
+    const parsed = parsePhoneNumber(this.draft, this.country);
+    const nextValue = parsed?.isValid() ? parsed.number : '';
+    if (parsed?.country && this.draft.trim().startsWith('+') && parsed.country !== this.country) {
+      this.country = parsed.country;
+    }
+
+    if (nextValue !== this.value) {
+      this.skipValueSync = true;
+      this.value = nextValue;
+    }
+
+    this.syncFormValue();
+    this.validate();
+    this.emit('lm-input', { value: this.value, text: this.draft });
+  };
+
+  private readonly commit = (): void => {
+    const parsed = parsePhoneNumber(this.draft, this.country);
+    if (parsed?.isValid()) {
+      this.value = parsed.number;
+      this.draft = this.displayValue(parsed.number) || this.draft;
+      if (parsed.country && parsed.country !== this.country) this.country = parsed.country;
+    }
+
+    this.markTouched();
+    this.syncFormValue();
+    this.validate();
+    this.emit('lm-change', {
+      value: this.value,
+      valid: isPhoneNumber(this.value, this.country),
+    });
+  };
+
+  private readonly handleBlur = (): void => {
+    this.commit();
+  };
+
+  private readonly handleKeydown = (event: KeyboardEvent): void => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    this.commit();
+    this.input?.blur();
+  };
+
+  private readonly handleCountryChange = (event: Event): void => {
+    const country = (event.target as HTMLSelectElement).value;
+    this.country = country;
+    this.draft = this.formatDraft(this.value || this.draft);
+    this.syncFormValue();
+    this.validate();
+  };
+
+  private renderCountryOptions() {
+    const locale = getLocale();
+    const collator = new Intl.Collator(locale);
+    return getPhoneCountries()
+      .map((country) => ({
+        country,
+        name: getPhoneCountryName(country, locale),
+        callingCode: getPhoneCountryCallingCode(country),
+      }))
+      .sort((a, b) => collator.compare(a.name, b.name))
+      .map(
+        ({ country, name, callingCode }) =>
+          html`<option value=${country} ?selected=${country === this.country}>
+            ${name} (+${callingCode})
+          </option>`,
+      );
+  }
+
+  protected override renderControl() {
+    const country = isPhoneCountry(this.country) ? this.country : '';
+
+    return html`
+      <div
+        part="control"
+        class="control ${this.field.invalid ? 'invalid' : ''} ${this.isDisabled ? 'disabled' : ''}"
+      >
+        ${
+          country
+            ? html`<lm-flag
+                part="flag"
+                class="flag"
+                country=${country}
+                size="sm"
+                shape="circle"
+              ></lm-flag>`
+            : nothing
+        }
+        <select
+          part="country"
+          class="country"
+          aria-label=${msg('Country', { id: 'phoneInput.country' })}
+          .value=${country}
+          ?disabled=${this.isDisabled || this.readonly}
+          @change=${this.handleCountryChange}
+        >
+          <option value="" disabled ?selected=${!country}>
+            ${msg('Country', { id: 'phoneInput.country' })}
+          </option>
+          ${this.renderCountryOptions()}
+        </select>
+        <input
+          part="input"
+          class="input"
+          id=${this.field.id}
+          type="tel"
+          inputmode="tel"
+          .value=${this.draft}
+          placeholder=${this.placeholder || nothing}
+          autocomplete=${this.autocomplete || nothing}
+          aria-label=${this.ariaLabel || nothing}
+          aria-invalid=${this.field.invalid ? 'true' : nothing}
+          aria-describedby=${this.field.describedBy || nothing}
+          ?required=${this.required}
+          ?disabled=${this.isDisabled}
+          ?readonly=${this.readonly}
+          @input=${this.handleInput}
+          @blur=${this.handleBlur}
+          @keydown=${this.handleKeydown}
+        />
+      </div>
+    `;
+  }
+}
+
+defineElement('lm-phone-input', LmPhoneInput);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'lm-phone-input': LmPhoneInput;
+  }
+}

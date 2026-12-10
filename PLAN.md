@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **`0.1.1` publicado con OIDC y provenance; repositorio público; Fases 1–3.5 completadas, Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table`, `lm-tree`, `lm-calendar`, `lm-date-picker`, `lm-date-range-picker`, `lm-time-list`, `lm-time-picker`, `lm-timezone-list`, `lm-timezone-picker`, `lm-color-swatch`, `lm-color-picker`, `lm-dropzone`, `lm-file-picker`, `lm-file-icon`, `lm-file-preview`, `lm-flag` y `lm-format-phone` ya están implementados; quedan la validación con apps piloto y la receta tabla ↔ tarjetas. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. `main` está protegida; CI, Dependabot, secret scanning y CodeQL están activos. Deuda de Fase 0 cerrada.
+> Estado: **`0.1.1` publicado con OIDC y provenance; repositorio público; Fases 1–3.5 completadas, Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table`, `lm-tree`, `lm-calendar`, `lm-date-picker`, `lm-date-range-picker`, `lm-time-list`, `lm-time-picker`, `lm-timezone-list`, `lm-timezone-picker`, `lm-color-swatch`, `lm-color-picker`, `lm-dropzone`, `lm-file-picker`, `lm-file-icon`, `lm-file-preview`, `lm-flag`, `lm-format-phone` y `lm-phone-input` ya están implementados; quedan la validación con apps piloto y la receta tabla ↔ tarjetas. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. `main` está protegida; CI, Dependabot, secret scanning y CodeQL están activos. Deuda de Fase 0 cerrada.
 > Rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -631,7 +631,7 @@ Estado: **en curso**.
 - [x] `lm-file-preview` — vista previa presentacional con renderers extensibles y fallback a `lm-file-icon`.
 - [x] `lm-flag` — bandera offline por ISO 3166-1, forma rectangular o circular, placeholder para códigos desconocidos.
 - [x] Confirmación común de pickers — `confirmation="auto"`: sheet confirma, popover no; `always`/`never` fuerzan el flujo.
-- [ ] `lm-phone-input` — teléfono internacional con selector de país, prefijo, formato y validación.
+- [x] `lm-phone-input` — teléfono internacional con selector de país, prefijo, formato y validación.
 - [ ] `lm-map` — vista de mapas con capas, marcadores y controles de zoom.
 - [ ] `lm-chart` — gráficos accesibles con ejes, series, tooltip y leyenda.
 - [ ] Validar la fase con las apps piloto antes de cerrarla.
@@ -805,3 +805,4 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-10 | `lm-flag` con SVG offline                                  | Banderas por país desde flag-icons, assets individuales sin CDN, formas rect/círculo y placeholder accesible |
 | 2026-12-10 | Utilidad de teléfono y `lm-format-phone`                   | `libphonenumber-js/min` en `@lumbre-ui/core/phone`; formatos nacional, internacional, E.164 y RFC 3966       |
 | 2026-12-10 | Playground con shell, rutas y catálogo agrupado            | Sidebar por categorías, búsqueda, deep links, persistencia de tema/viewport y drawer móvil                   |
+| 2026-12-10 | `lm-phone-input` sobre la utilidad de teléfono             | Valor E.164, selector de país localizado, formato nacional/internacional y validación compartida             |

@@ -46,6 +46,7 @@
     "./dist/list/index.js",
     "./dist/menu/index.js",
     "./dist/option/index.js",
+    "./dist/phone-input/index.js",
     "./dist/page-grid/index.js",
     "./dist/pagination/index.js",
     "./dist/panel/index.js",
@@ -220,6 +221,10 @@
     "./option": {
       "types": "./dist/option/index.d.ts",
       "import": "./dist/option/index.js"
+    },
+    "./phone-input": {
+      "types": "./dist/phone-input/index.d.ts",
+      "import": "./dist/phone-input/index.js"
     },
     "./page-grid": {
       "types": "./dist/page-grid/index.d.ts",

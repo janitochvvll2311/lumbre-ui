@@ -47,6 +47,7 @@ import '@lumbre-ui/components/format-phone';
 import '@lumbre-ui/components/grid';
 import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
+import '@lumbre-ui/components/phone-input';
 import '@lumbre-ui/components/list';
 import '@lumbre-ui/components/menu';
 import '@lumbre-ui/components/option';
@@ -255,6 +256,48 @@ const demos = `
         <lm-input label="Search" name="search" type="search" size="sm">
           <lm-icon slot="prefix" name="search"></lm-icon>
         </lm-input>
+      </div>
+    </section>
+
+    <section class="section" data-page="phone-input">
+      <h2>Phone input</h2>
+      <div class="fields">
+        <lm-phone-input
+          label="Phone"
+          name="phone"
+          country="ES"
+          help-text="National formatting with an E.164 value."
+        ></lm-phone-input>
+        <lm-phone-input
+          label="International phone"
+          name="phone-international"
+          country="US"
+          format="international"
+          value="+1 202 555 0173"
+        ></lm-phone-input>
+        <lm-phone-input label="Required phone" name="phone-required" country="ES" required>
+        </lm-phone-input>
+        <lm-phone-input
+          label="Invalid phone"
+          name="phone-invalid"
+          country="ES"
+          invalid
+          error-message="Use a reachable phone number."
+        ></lm-phone-input>
+        <lm-phone-input
+          label="Readonly phone"
+          name="phone-readonly"
+          country="ES"
+          value="+34600123456"
+          readonly
+        ></lm-phone-input>
+        <lm-phone-input
+          label="Disabled phone"
+          name="phone-disabled"
+          country="ES"
+          value="+34600123456"
+          disabled
+        ></lm-phone-input>
       </div>
     </section>
 

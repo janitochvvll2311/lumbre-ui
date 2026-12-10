@@ -73,6 +73,8 @@
 'panel.expand': `Expandir`,
 'panelGroup.resize': `Redimensionar paneles`,
 'panelZone.label': `Paneles`,
+'phoneInput.country': `País`,
+'phoneInput.invalid': `Introduce un número de teléfono válido`,
 'picker.cancel': `Cancelar`,
 'picker.done': `Hecho`,
 'popover.label': `Diálogo`,

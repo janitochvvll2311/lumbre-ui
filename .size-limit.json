@@ -198,6 +198,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-phone-input",
+    "path": "packages/components/dist/phone-input/index.js",
+    "limit": "4 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-list",
     "path": "packages/components/dist/list/index.js",
     "limit": "1.8 kB",
