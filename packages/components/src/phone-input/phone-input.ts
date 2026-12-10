@@ -1,11 +1,10 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { defineElement, formFieldStyles, LumbreFormControl } from '@lumbre-ui/core';
-import { getLocale, msg } from '@lumbre-ui/core/i18n';
+import { msg } from '@lumbre-ui/core/i18n';
 import {
   formatPhoneNumber,
   getPhoneCountries,
   getPhoneCountryCallingCode,
-  getPhoneCountryName,
   isPhoneCountry,
   isPhoneNumber,
   parsePhoneNumber,
@@ -36,6 +35,7 @@ export type PhoneInputSize = 'sm' | 'md' | 'lg';
  * @part control - The control frame.
  * @part country - The country selector.
  * @part flag - The selected country flag.
+ * @part prefix - The selected calling code.
  * @part input - The native phone input.
  * @part help-text - The help or error message.
  *
@@ -219,55 +219,53 @@ export class LmPhoneInput extends LumbreFormControl {
   };
 
   private renderCountryOptions() {
-    const locale = getLocale();
-    const collator = new Intl.Collator(locale);
-    return getPhoneCountries()
-      .map((country) => ({
-        country,
-        name: getPhoneCountryName(country, locale),
-        callingCode: getPhoneCountryCallingCode(country),
-      }))
-      .sort((a, b) => collator.compare(a.name, b.name))
-      .map(
-        ({ country, name, callingCode }) =>
-          html`<option value=${country} ?selected=${country === this.country}>
-            ${name} (+${callingCode})
-          </option>`,
-      );
+    return getPhoneCountries().map(
+      (country) =>
+        html`<option value=${country} ?selected=${country === this.country}>
+          ${country} (+${getPhoneCountryCallingCode(country)})
+        </option>`,
+    );
   }
 
   protected override renderControl() {
     const country = isPhoneCountry(this.country) ? this.country : '';
+    const callingCode = getPhoneCountryCallingCode(country);
 
     return html`
       <div
         part="control"
         class="control ${this.field.invalid ? 'invalid' : ''} ${this.isDisabled ? 'disabled' : ''}"
       >
-        ${
-          country
-            ? html`<lm-flag
-                part="flag"
-                class="flag"
-                country=${country}
-                size="sm"
-                shape="circle"
-              ></lm-flag>`
-            : nothing
-        }
-        <select
-          part="country"
-          class="country"
-          aria-label=${msg('Country', { id: 'phoneInput.country' })}
-          .value=${country}
-          ?disabled=${this.isDisabled || this.readonly}
-          @change=${this.handleCountryChange}
-        >
-          <option value="" disabled ?selected=${!country}>
-            ${msg('Country', { id: 'phoneInput.country' })}
-          </option>
-          ${this.renderCountryOptions()}
-        </select>
+        <span class="country">
+          <span class="country-display" aria-hidden="true">
+            ${
+              country
+                ? html`<lm-flag
+                    part="flag"
+                    class="flag"
+                    country=${country}
+                    size="sm"
+                    shape="circle"
+                  ></lm-flag>`
+                : nothing
+            }
+            <span part="prefix" class="prefix">${callingCode ? `+${callingCode}` : '+'}</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </span>
+          <select
+            part="country"
+            class="country-select"
+            aria-label=${msg('Country', { id: 'phoneInput.country' })}
+            .value=${country}
+            ?disabled=${this.isDisabled || this.readonly}
+            @change=${this.handleCountryChange}
+          >
+            <option value="" disabled ?selected=${!country}>
+              ${msg('Country', { id: 'phoneInput.country' })}
+            </option>
+            ${this.renderCountryOptions()}
+          </select>
+        </span>
         <input
           part="input"
           class="input"

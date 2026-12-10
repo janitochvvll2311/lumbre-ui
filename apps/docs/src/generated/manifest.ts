@@ -7429,6 +7429,12 @@ export const components: ComponentDoc[] = [
         "description": "The visible label."
       },
       {
+        "name": "prefix",
+        "type": "",
+        "default": "",
+        "description": "The selected calling code."
+      },
+      {
         "name": "required",
         "type": "",
         "default": "",

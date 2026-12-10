@@ -74,6 +74,7 @@ React:
 | `control`   | Control frame.                   |
 | `country`   | Country selector.                |
 | `flag`      | Selected country flag.           |
+| `prefix`    | Selected calling code.           |
 | `input`     | Native phone input.              |
 | `help-text` | Help or error message.           |
 
@@ -96,7 +97,8 @@ React:
   inferred.
 - Invalid or incomplete numbers keep `value` empty and show a localized error
   after the field is touched.
-- The country selector uses localized country names and calling codes.
+- The country selector shows the selected flag and calling code. Its options
+  list ISO country codes with their calling codes, without country names.
 - `formResetCallback` restores the default `value` attribute.
 
 ## Events
@@ -110,7 +112,7 @@ React:
 
 - The phone input uses the field label and the standard help/error wiring.
 - The country selector has its own accessible “Country” label.
-- The flag is decorative and duplicates the selected country name.
+- The flag is decorative and duplicates the country selector's value.
 - Required, invalid and described-by state are exposed on the native input.
 
 ## Related

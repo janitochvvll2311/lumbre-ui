@@ -37,8 +37,11 @@ describe('lm-phone-input', () => {
     const select = phone.shadowRoot?.querySelector('select');
     expect(select?.value).toBe('ES');
     expect(select?.options.length).toBeGreaterThan(200);
-    expect(select?.selectedOptions[0]?.textContent).toContain('Spain');
+    expect(select?.selectedOptions[0]?.textContent).toContain('ES');
     expect(select?.selectedOptions[0]?.textContent).toContain('+34');
+    expect(select?.selectedOptions[0]?.textContent).not.toContain('Spain');
+    expect(phone.shadowRoot?.querySelector('.country-display')?.textContent).toContain('+34');
+    expect(phone.shadowRoot?.querySelector('.country-display')?.textContent).not.toContain('Spain');
     expect(phone.shadowRoot?.querySelector('lm-flag')?.getAttribute('country')).toBe('ES');
   });
 

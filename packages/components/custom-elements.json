@@ -9016,198 +9016,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/drawer/drawer.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A modal drawer anchored to a viewport edge.",
-          "name": "LmDrawer",
-          "cssProperties": [
-            {
-              "description": "Inline size for start/end drawers.",
-              "name": "--lm-drawer-size"
-            },
-            {
-              "description": "Maximum height for top/bottom drawers.",
-              "name": "--lm-drawer-max-block"
-            },
-            {
-              "description": "Radius for top/bottom drawers.",
-              "name": "--lm-drawer-radius"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The native dialog surface.",
-              "name": "dialog"
-            },
-            {
-              "description": "The header wrapper.",
-              "name": "header"
-            },
-            {
-              "description": "The title element.",
-              "name": "title"
-            },
-            {
-              "description": "The close button.",
-              "name": "close"
-            },
-            {
-              "description": "The body wrapper.",
-              "name": "body"
-            },
-            {
-              "description": "The footer wrapper.",
-              "name": "footer"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Drawer body.",
-              "name": ""
-            },
-            {
-              "description": "Header content. Takes precedence over `label`.",
-              "name": "header"
-            },
-            {
-              "description": "Footer actions.",
-              "name": "footer"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "placement",
-              "privacy": "public",
-              "type": {
-                "text": "DrawerPlacement"
-              },
-              "description": "Edge where the drawer is anchored.",
-              "default": "'end'",
-              "attribute": "placement",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "DrawerSize"
-              },
-              "description": "Drawer width for start/end placements.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "closeLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "protected",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "openDetail",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "Record<string, unknown>"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the drawer opens. `detail` includes placement and size.",
-              "name": "lm-open"
-            },
-            {
-              "description": "Cancelable before closing. `detail.reason` is the source.",
-              "name": "lm-before-close"
-            },
-            {
-              "description": "Emitted when the drawer closes. `detail.reason` is the source.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "placement",
-              "type": {
-                "text": "DrawerPlacement"
-              },
-              "description": "Edge where the drawer is anchored.",
-              "default": "'end'",
-              "fieldName": "placement"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "DrawerSize"
-              },
-              "description": "Drawer width for start/end placements.",
-              "default": "'md'",
-              "fieldName": "size"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreModalElement",
-            "package": "@lumbre-ui/core/modal"
-          },
-          "tagName": "lm-drawer",
-          "customElement": true,
-          "summary": "Side or edge modal with native dialog semantics."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDrawer",
-          "declaration": {
-            "name": "LmDrawer",
-            "module": "packages/components/src/drawer/drawer.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/drawer/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDrawer",
-          "declaration": {
-            "name": "LmDrawer",
-            "module": "./drawer.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DrawerPlacement",
-          "declaration": {
-            "name": "DrawerPlacement",
-            "module": "./drawer.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DrawerSize",
-          "declaration": {
-            "name": "DrawerSize",
-            "module": "./drawer.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/dropzone/dropzone.ts",
       "declarations": [
         {
@@ -9555,6 +9363,198 @@
           "declaration": {
             "name": "LmDropzone",
             "module": "./dropzone.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/drawer/drawer.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A modal drawer anchored to a viewport edge.",
+          "name": "LmDrawer",
+          "cssProperties": [
+            {
+              "description": "Inline size for start/end drawers.",
+              "name": "--lm-drawer-size"
+            },
+            {
+              "description": "Maximum height for top/bottom drawers.",
+              "name": "--lm-drawer-max-block"
+            },
+            {
+              "description": "Radius for top/bottom drawers.",
+              "name": "--lm-drawer-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native dialog surface.",
+              "name": "dialog"
+            },
+            {
+              "description": "The header wrapper.",
+              "name": "header"
+            },
+            {
+              "description": "The title element.",
+              "name": "title"
+            },
+            {
+              "description": "The close button.",
+              "name": "close"
+            },
+            {
+              "description": "The body wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "The footer wrapper.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Drawer body.",
+              "name": ""
+            },
+            {
+              "description": "Header content. Takes precedence over `label`.",
+              "name": "header"
+            },
+            {
+              "description": "Footer actions.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "DrawerPlacement"
+              },
+              "description": "Edge where the drawer is anchored.",
+              "default": "'end'",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "DrawerSize"
+              },
+              "description": "Drawer width for start/end placements.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openDetail",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Record<string, unknown>"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the drawer opens. `detail` includes placement and size.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Cancelable before closing. `detail.reason` is the source.",
+              "name": "lm-before-close"
+            },
+            {
+              "description": "Emitted when the drawer closes. `detail.reason` is the source.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "placement",
+              "type": {
+                "text": "DrawerPlacement"
+              },
+              "description": "Edge where the drawer is anchored.",
+              "default": "'end'",
+              "fieldName": "placement"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "DrawerSize"
+              },
+              "description": "Drawer width for start/end placements.",
+              "default": "'md'",
+              "fieldName": "size"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreModalElement",
+            "package": "@lumbre-ui/core/modal"
+          },
+          "tagName": "lm-drawer",
+          "customElement": true,
+          "summary": "Side or edge modal with native dialog semantics."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDrawer",
+          "declaration": {
+            "name": "LmDrawer",
+            "module": "packages/components/src/drawer/drawer.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/drawer/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDrawer",
+          "declaration": {
+            "name": "LmDrawer",
+            "module": "./drawer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DrawerPlacement",
+          "declaration": {
+            "name": "DrawerPlacement",
+            "module": "./drawer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DrawerSize",
+          "declaration": {
+            "name": "DrawerSize",
+            "module": "./drawer.js"
           }
         }
       ]
@@ -12309,6 +12309,54 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/format/format.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "formatStyles",
+          "default": "css` :host { display: inline; } .base { font: inherit; white-space: nowrap; } `",
+          "description": "Shared presentation for text formatting primitives."
+        },
+        {
+          "kind": "function",
+          "name": "formatLocale",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Resolves the component override or the active Lumbre locale."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "formatStyles",
+          "declaration": {
+            "name": "formatStyles",
+            "module": "packages/components/src/format/format.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatLocale",
+          "declaration": {
+            "name": "formatLocale",
+            "module": "packages/components/src/format/format.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/form/form.ts",
       "declarations": [
         {
@@ -12529,54 +12577,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/format/format.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "formatStyles",
-          "default": "css` :host { display: inline; } .base { font: inherit; white-space: nowrap; } `",
-          "description": "Shared presentation for text formatting primitives."
-        },
-        {
-          "kind": "function",
-          "name": "formatLocale",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Resolves the component override or the active Lumbre locale."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "formatStyles",
-          "declaration": {
-            "name": "formatStyles",
-            "module": "packages/components/src/format/format.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatLocale",
-          "declaration": {
-            "name": "formatLocale",
-            "module": "packages/components/src/format/format.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/format-bytes/format-bytes.ts",
       "declarations": [
         {
@@ -12740,6 +12740,249 @@
           "declaration": {
             "name": "FormatBytesUnit",
             "module": "./format-bytes.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/format-number/format-number.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Formats a number with `Intl.NumberFormat`.",
+          "name": "LmFormatNumber",
+          "cssParts": [
+            {
+              "description": "The formatted text.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number to format.",
+              "default": "0",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "FormatNumberType"
+              },
+              "description": "Format style.",
+              "default": "'decimal'",
+              "attribute": "type"
+            },
+            {
+              "kind": "field",
+              "name": "currency",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "ISO 4217 currency code for `type=\"currency\"`.",
+              "default": "''",
+              "attribute": "currency"
+            },
+            {
+              "kind": "field",
+              "name": "currencyDisplay",
+              "privacy": "public",
+              "type": {
+                "text": "FormatNumberCurrencyDisplay"
+              },
+              "description": "How the currency is displayed.",
+              "default": "'symbol'",
+              "attribute": "currency-display"
+            },
+            {
+              "kind": "field",
+              "name": "minimumFractionDigits",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum fraction digits.",
+              "attribute": "minimum-fraction-digits"
+            },
+            {
+              "kind": "field",
+              "name": "maximumFractionDigits",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum fraction digits.",
+              "attribute": "maximum-fraction-digits"
+            },
+            {
+              "kind": "field",
+              "name": "minimumIntegerDigits",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum integer digits.",
+              "attribute": "minimum-integer-digits"
+            },
+            {
+              "kind": "field",
+              "name": "noGrouping",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Removes digit grouping separators.",
+              "default": "false",
+              "attribute": "no-grouping"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "attribute": "locale"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number to format.",
+              "default": "0",
+              "fieldName": "value"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "FormatNumberType"
+              },
+              "description": "Format style.",
+              "default": "'decimal'",
+              "fieldName": "type"
+            },
+            {
+              "name": "currency",
+              "type": {
+                "text": "string"
+              },
+              "description": "ISO 4217 currency code for `type=\"currency\"`.",
+              "default": "''",
+              "fieldName": "currency"
+            },
+            {
+              "name": "currency-display",
+              "type": {
+                "text": "FormatNumberCurrencyDisplay"
+              },
+              "description": "How the currency is displayed.",
+              "default": "'symbol'",
+              "fieldName": "currencyDisplay"
+            },
+            {
+              "name": "minimum-fraction-digits",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum fraction digits.",
+              "fieldName": "minimumFractionDigits"
+            },
+            {
+              "name": "maximum-fraction-digits",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum fraction digits.",
+              "fieldName": "maximumFractionDigits"
+            },
+            {
+              "name": "minimum-integer-digits",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum integer digits.",
+              "fieldName": "minimumIntegerDigits"
+            },
+            {
+              "name": "no-grouping",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Removes digit grouping separators.",
+              "default": "false",
+              "fieldName": "noGrouping"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "fieldName": "locale"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-format-number",
+          "customElement": true,
+          "summary": "Localized decimal, percent and currency formatting."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmFormatNumber",
+          "declaration": {
+            "name": "LmFormatNumber",
+            "module": "packages/components/src/format-number/format-number.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/format-number/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmFormatNumber",
+          "declaration": {
+            "name": "LmFormatNumber",
+            "module": "./format-number.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatNumberCurrencyDisplay",
+          "declaration": {
+            "name": "FormatNumberCurrencyDisplay",
+            "module": "./format-number.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatNumberType",
+          "declaration": {
+            "name": "FormatNumberType",
+            "module": "./format-number.js"
           }
         }
       ]
@@ -13139,249 +13382,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/format-number/format-number.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Formats a number with `Intl.NumberFormat`.",
-          "name": "LmFormatNumber",
-          "cssParts": [
-            {
-              "description": "The formatted text.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Number to format.",
-              "default": "0",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "type",
-              "privacy": "public",
-              "type": {
-                "text": "FormatNumberType"
-              },
-              "description": "Format style.",
-              "default": "'decimal'",
-              "attribute": "type"
-            },
-            {
-              "kind": "field",
-              "name": "currency",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "ISO 4217 currency code for `type=\"currency\"`.",
-              "default": "''",
-              "attribute": "currency"
-            },
-            {
-              "kind": "field",
-              "name": "currencyDisplay",
-              "privacy": "public",
-              "type": {
-                "text": "FormatNumberCurrencyDisplay"
-              },
-              "description": "How the currency is displayed.",
-              "default": "'symbol'",
-              "attribute": "currency-display"
-            },
-            {
-              "kind": "field",
-              "name": "minimumFractionDigits",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Minimum fraction digits.",
-              "attribute": "minimum-fraction-digits"
-            },
-            {
-              "kind": "field",
-              "name": "maximumFractionDigits",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum fraction digits.",
-              "attribute": "maximum-fraction-digits"
-            },
-            {
-              "kind": "field",
-              "name": "minimumIntegerDigits",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Minimum integer digits.",
-              "attribute": "minimum-integer-digits"
-            },
-            {
-              "kind": "field",
-              "name": "noGrouping",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Removes digit grouping separators.",
-              "default": "false",
-              "attribute": "no-grouping"
-            },
-            {
-              "kind": "field",
-              "name": "locale",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "attribute": "locale"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "value",
-              "type": {
-                "text": "number"
-              },
-              "description": "Number to format.",
-              "default": "0",
-              "fieldName": "value"
-            },
-            {
-              "name": "type",
-              "type": {
-                "text": "FormatNumberType"
-              },
-              "description": "Format style.",
-              "default": "'decimal'",
-              "fieldName": "type"
-            },
-            {
-              "name": "currency",
-              "type": {
-                "text": "string"
-              },
-              "description": "ISO 4217 currency code for `type=\"currency\"`.",
-              "default": "''",
-              "fieldName": "currency"
-            },
-            {
-              "name": "currency-display",
-              "type": {
-                "text": "FormatNumberCurrencyDisplay"
-              },
-              "description": "How the currency is displayed.",
-              "default": "'symbol'",
-              "fieldName": "currencyDisplay"
-            },
-            {
-              "name": "minimum-fraction-digits",
-              "type": {
-                "text": "number"
-              },
-              "description": "Minimum fraction digits.",
-              "fieldName": "minimumFractionDigits"
-            },
-            {
-              "name": "maximum-fraction-digits",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum fraction digits.",
-              "fieldName": "maximumFractionDigits"
-            },
-            {
-              "name": "minimum-integer-digits",
-              "type": {
-                "text": "number"
-              },
-              "description": "Minimum integer digits.",
-              "fieldName": "minimumIntegerDigits"
-            },
-            {
-              "name": "no-grouping",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Removes digit grouping separators.",
-              "default": "false",
-              "fieldName": "noGrouping"
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "fieldName": "locale"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-format-number",
-          "customElement": true,
-          "summary": "Localized decimal, percent and currency formatting."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmFormatNumber",
-          "declaration": {
-            "name": "LmFormatNumber",
-            "module": "packages/components/src/format-number/format-number.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/format-number/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmFormatNumber",
-          "declaration": {
-            "name": "LmFormatNumber",
-            "module": "./format-number.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "FormatNumberCurrencyDisplay",
-          "declaration": {
-            "name": "FormatNumberCurrencyDisplay",
-            "module": "./format-number.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "FormatNumberType",
-          "declaration": {
-            "name": "FormatNumberType",
-            "module": "./format-number.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/format-phone/format-phone.ts",
       "declarations": [
         {
@@ -13734,238 +13734,6 @@
           "declaration": {
             "name": "LayoutGap",
             "module": "../layout/shared.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/icon/icon.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Renders an inline SVG from the icon registry.",
-          "name": "LmIcon",
-          "cssProperties": [
-            {
-              "description": "Icon width and height.",
-              "name": "--lm-icon-size"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The icon wrapper.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Registered icon name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "IconSize"
-              },
-              "description": "Icon size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name. When omitted, the icon is decorative.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "flip",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Mirrors the icon horizontally for RTL or directional use.",
-              "default": "false",
-              "attribute": "flip",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Registered icon name.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "IconSize"
-              },
-              "description": "Icon size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name. When omitted, the icon is decorative.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "flip",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Mirrors the icon horizontally for RTL or directional use.",
-              "default": "false",
-              "fieldName": "flip"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-icon",
-          "customElement": true,
-          "summary": "Inline icon with an accessible name or decorative semantics."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmIcon",
-          "declaration": {
-            "name": "LmIcon",
-            "module": "packages/components/src/icon/icon.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "registerIcon",
-          "declaration": {
-            "name": "registerIcon",
-            "module": "packages/components/src/icon/icon.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/icon/icons.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "registerIcon",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "svg",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Registers or replaces an icon by name."
-        },
-        {
-          "kind": "function",
-          "name": "getIcon",
-          "return": {
-            "type": {
-              "text": "string | undefined"
-            }
-          },
-          "parameters": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns the SVG markup for a registered icon, resolving compatibility aliases."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "registerIcon",
-          "declaration": {
-            "name": "registerIcon",
-            "module": "packages/components/src/icon/icons.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "getIcon",
-          "declaration": {
-            "name": "getIcon",
-            "module": "packages/components/src/icon/icons.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/icon/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmIcon",
-          "declaration": {
-            "name": "LmIcon",
-            "module": "./icon.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "registerIcon",
-          "declaration": {
-            "name": "registerIcon",
-            "module": "./icon.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "IconSize",
-          "declaration": {
-            "name": "IconSize",
-            "module": "./icon.js"
           }
         }
       ]
@@ -15038,6 +14806,238 @@
           "declaration": {
             "name": "LmInput",
             "module": "packages/components/src/input/input.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/icon/icon.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Renders an inline SVG from the icon registry.",
+          "name": "LmIcon",
+          "cssProperties": [
+            {
+              "description": "Icon width and height.",
+              "name": "--lm-icon-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The icon wrapper.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Registered icon name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "IconSize"
+              },
+              "description": "Icon size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name. When omitted, the icon is decorative.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "flip",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Mirrors the icon horizontally for RTL or directional use.",
+              "default": "false",
+              "attribute": "flip",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Registered icon name.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "IconSize"
+              },
+              "description": "Icon size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name. When omitted, the icon is decorative.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "flip",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Mirrors the icon horizontally for RTL or directional use.",
+              "default": "false",
+              "fieldName": "flip"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-icon",
+          "customElement": true,
+          "summary": "Inline icon with an accessible name or decorative semantics."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmIcon",
+          "declaration": {
+            "name": "LmIcon",
+            "module": "packages/components/src/icon/icon.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerIcon",
+          "declaration": {
+            "name": "registerIcon",
+            "module": "packages/components/src/icon/icon.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/icon/icons.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "registerIcon",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "svg",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Registers or replaces an icon by name."
+        },
+        {
+          "kind": "function",
+          "name": "getIcon",
+          "return": {
+            "type": {
+              "text": "string | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns the SVG markup for a registered icon, resolving compatibility aliases."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "registerIcon",
+          "declaration": {
+            "name": "registerIcon",
+            "module": "packages/components/src/icon/icons.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getIcon",
+          "declaration": {
+            "name": "getIcon",
+            "module": "packages/components/src/icon/icons.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/icon/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmIcon",
+          "declaration": {
+            "name": "LmIcon",
+            "module": "./icon.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerIcon",
+          "declaration": {
+            "name": "registerIcon",
+            "module": "./icon.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "IconSize",
+          "declaration": {
+            "name": "IconSize",
+            "module": "./icon.js"
           }
         }
       ]
@@ -17090,6 +17090,582 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/panel-zone/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPanelZone",
+          "declaration": {
+            "name": "LmPanelZone",
+            "module": "./panel-zone.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PanelZoneLayout",
+          "declaration": {
+            "name": "PanelZoneLayout",
+            "module": "./panel-zone.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/panel-zone/panel-zone.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A leaf region that arranges its `lm-panel` children as tabs or as a stack.\n\nThe zone owns selection, tab roving focus and close handling for its direct\npanels. It does not move panels between zones; that is the parent\n`lm-panel-group`'s responsibility.",
+          "name": "LmPanelZone",
+          "cssProperties": [
+            {
+              "description": "Zone background.",
+              "name": "--lm-panel-zone-bg"
+            },
+            {
+              "description": "Tab strip and divider border.",
+              "name": "--lm-panel-zone-border"
+            },
+            {
+              "description": "Gap between children and divider hit area.",
+              "name": "--lm-panel-divider-size"
+            },
+            {
+              "description": "Grip border color.",
+              "name": "--lm-panel-divider-color"
+            },
+            {
+              "description": "Space between tabs.",
+              "name": "--lm-panel-zone-tab-gap"
+            },
+            {
+              "description": "Tab strip minimum height.",
+              "name": "--lm-panel-zone-tab-height"
+            },
+            {
+              "description": "Space between stacked panels.",
+              "name": "--lm-panel-zone-stack-gap"
+            },
+            {
+              "description": "Stack padding.",
+              "name": "--lm-panel-zone-stack-padding"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The zone container.",
+              "name": "base"
+            },
+            {
+              "description": "The tab strip.",
+              "name": "tablist"
+            },
+            {
+              "description": "The tab trigger.",
+              "name": "tab"
+            },
+            {
+              "description": "The tab close control.",
+              "name": "tab-close"
+            },
+            {
+              "description": "The themed panel scroller.",
+              "name": "panels"
+            },
+            {
+              "description": "The divider handle assigned by the group.",
+              "name": "resize-handle"
+            },
+            {
+              "description": "The grip shown on hover, focus or while resizing.",
+              "name": "resize-grip"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-panel` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier used by the parent group.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "layout",
+              "privacy": "public",
+              "type": {
+                "text": "PanelZoneLayout"
+              },
+              "description": "Tabbed or stacked arrangement.",
+              "default": "'tabs'",
+              "attribute": "layout",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected panel name in tab layout.",
+              "default": "''",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the tab list.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Percentage size assigned by the parent group.",
+              "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "resizeHandle",
+              "privacy": "public",
+              "type": {
+                "text": "ResizeOrientation | ''"
+              },
+              "description": "Divider orientation assigned by the parent group.",
+              "default": "''",
+              "attribute": "resize-handle",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "relocatable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables relocation handles on panels and tabs.",
+              "default": "false",
+              "attribute": "relocatable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "autoCreated",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Removes the zone automatically when it becomes empty.",
+              "default": "false",
+              "attribute": "auto-created",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "panels",
+              "type": {
+                "text": "LmPanel[]"
+              },
+              "description": "Direct panel children, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "tabStripRect",
+              "type": {
+                "text": "DOMRect | null"
+              },
+              "description": "Bounding rectangle of the tab strip, or null when stacked.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "contentRect",
+              "type": {
+                "text": "DOMRect | null"
+              },
+              "description": "Bounding rectangle of the content area that holds the panels.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "tabRect",
+              "return": {
+                "type": {
+                  "text": "DOMRect | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Bounding rectangle of a tab trigger, by panel name."
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects a panel by name and emits `lm-zone-select`."
+            },
+            {
+              "kind": "method",
+              "name": "syncTabs",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "updateTabContent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "tab",
+                  "type": {
+                    "text": "LmTab"
+                  }
+                },
+                {
+                  "name": "panel",
+                  "type": {
+                    "text": "LmPanel"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "focusPanel",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Focuses the tab trigger for a panel name."
+            },
+            {
+              "kind": "method",
+              "name": "layoutRect",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "DOMRect"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "scheduleAutoRemove",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "tabId",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "panel",
+                  "type": {
+                    "text": "LmPanel"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "labelOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "panel",
+                  "type": {
+                    "text": "LmPanel"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "focusTab",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "removePanel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "wasSelected",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "requestClose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "panel",
+                  "type": {
+                    "text": "LmPanel"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClose",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleTabsChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleTabClose",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selected panel changes. `detail` has `name` and `previous`.",
+              "name": "lm-zone-select"
+            },
+            {
+              "description": "Emitted when a tab close control removes a panel.",
+              "name": "lm-panel-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier used by the parent group.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "layout",
+              "type": {
+                "text": "PanelZoneLayout"
+              },
+              "description": "Tabbed or stacked arrangement.",
+              "default": "'tabs'",
+              "fieldName": "layout"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected panel name in tab layout.",
+              "default": "''",
+              "fieldName": "selected"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the tab list.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Percentage size assigned by the parent group.",
+              "fieldName": "size"
+            },
+            {
+              "name": "resize-handle",
+              "type": {
+                "text": "ResizeOrientation | ''"
+              },
+              "description": "Divider orientation assigned by the parent group.",
+              "default": "''",
+              "fieldName": "resizeHandle"
+            },
+            {
+              "name": "relocatable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables relocation handles on panels and tabs.",
+              "default": "false",
+              "fieldName": "relocatable"
+            },
+            {
+              "name": "auto-created",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Removes the zone automatically when it becomes empty.",
+              "default": "false",
+              "fieldName": "autoCreated"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-panel-zone",
+          "customElement": true,
+          "summary": "Leaf panel zone with tabs or stacked panels."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPanelZone",
+          "declaration": {
+            "name": "LmPanelZone",
+            "module": "packages/components/src/panel-zone/panel-zone.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/panel-group/index.ts",
       "declarations": [],
       "exports": [
@@ -18235,582 +18811,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/panel-zone/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPanelZone",
-          "declaration": {
-            "name": "LmPanelZone",
-            "module": "./panel-zone.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PanelZoneLayout",
-          "declaration": {
-            "name": "PanelZoneLayout",
-            "module": "./panel-zone.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/panel-zone/panel-zone.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A leaf region that arranges its `lm-panel` children as tabs or as a stack.\n\nThe zone owns selection, tab roving focus and close handling for its direct\npanels. It does not move panels between zones; that is the parent\n`lm-panel-group`'s responsibility.",
-          "name": "LmPanelZone",
-          "cssProperties": [
-            {
-              "description": "Zone background.",
-              "name": "--lm-panel-zone-bg"
-            },
-            {
-              "description": "Tab strip and divider border.",
-              "name": "--lm-panel-zone-border"
-            },
-            {
-              "description": "Gap between children and divider hit area.",
-              "name": "--lm-panel-divider-size"
-            },
-            {
-              "description": "Grip border color.",
-              "name": "--lm-panel-divider-color"
-            },
-            {
-              "description": "Space between tabs.",
-              "name": "--lm-panel-zone-tab-gap"
-            },
-            {
-              "description": "Tab strip minimum height.",
-              "name": "--lm-panel-zone-tab-height"
-            },
-            {
-              "description": "Space between stacked panels.",
-              "name": "--lm-panel-zone-stack-gap"
-            },
-            {
-              "description": "Stack padding.",
-              "name": "--lm-panel-zone-stack-padding"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The zone container.",
-              "name": "base"
-            },
-            {
-              "description": "The tab strip.",
-              "name": "tablist"
-            },
-            {
-              "description": "The tab trigger.",
-              "name": "tab"
-            },
-            {
-              "description": "The tab close control.",
-              "name": "tab-close"
-            },
-            {
-              "description": "The themed panel scroller.",
-              "name": "panels"
-            },
-            {
-              "description": "The divider handle assigned by the group.",
-              "name": "resize-handle"
-            },
-            {
-              "description": "The grip shown on hover, focus or while resizing.",
-              "name": "resize-grip"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-panel` elements.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier used by the parent group.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "layout",
-              "privacy": "public",
-              "type": {
-                "text": "PanelZoneLayout"
-              },
-              "description": "Tabbed or stacked arrangement.",
-              "default": "'tabs'",
-              "attribute": "layout",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected panel name in tab layout.",
-              "default": "''",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tab list.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Percentage size assigned by the parent group.",
-              "attribute": "size"
-            },
-            {
-              "kind": "field",
-              "name": "resizeHandle",
-              "privacy": "public",
-              "type": {
-                "text": "ResizeOrientation | ''"
-              },
-              "description": "Divider orientation assigned by the parent group.",
-              "default": "''",
-              "attribute": "resize-handle",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "relocatable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables relocation handles on panels and tabs.",
-              "default": "false",
-              "attribute": "relocatable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "autoCreated",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Removes the zone automatically when it becomes empty.",
-              "default": "false",
-              "attribute": "auto-created",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "panels",
-              "type": {
-                "text": "LmPanel[]"
-              },
-              "description": "Direct panel children, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "tabStripRect",
-              "type": {
-                "text": "DOMRect | null"
-              },
-              "description": "Bounding rectangle of the tab strip, or null when stacked.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "contentRect",
-              "type": {
-                "text": "DOMRect | null"
-              },
-              "description": "Bounding rectangle of the content area that holds the panels.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "tabRect",
-              "return": {
-                "type": {
-                  "text": "DOMRect | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Bounding rectangle of a tab trigger, by panel name."
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects a panel by name and emits `lm-zone-select`."
-            },
-            {
-              "kind": "method",
-              "name": "syncTabs",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "updateTabContent",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "tab",
-                  "type": {
-                    "text": "LmTab"
-                  }
-                },
-                {
-                  "name": "panel",
-                  "type": {
-                    "text": "LmPanel"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "focusPanel",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Focuses the tab trigger for a panel name."
-            },
-            {
-              "kind": "method",
-              "name": "layoutRect",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "DOMRect"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "element",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "scheduleAutoRemove",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "sync",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "tabId",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "panel",
-                  "type": {
-                    "text": "LmPanel"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "labelOf",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "panel",
-                  "type": {
-                    "text": "LmPanel"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "focusTab",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "removePanel",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "wasSelected",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "requestClose",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "panel",
-                  "type": {
-                    "text": "LmPanel"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClose",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleTabsChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleTabClose",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the selected panel changes. `detail` has `name` and `previous`.",
-              "name": "lm-zone-select"
-            },
-            {
-              "description": "Emitted when a tab close control removes a panel.",
-              "name": "lm-panel-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier used by the parent group.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "layout",
-              "type": {
-                "text": "PanelZoneLayout"
-              },
-              "description": "Tabbed or stacked arrangement.",
-              "default": "'tabs'",
-              "fieldName": "layout"
-            },
-            {
-              "name": "selected",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected panel name in tab layout.",
-              "default": "''",
-              "fieldName": "selected"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tab list.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "number"
-              },
-              "description": "Percentage size assigned by the parent group.",
-              "fieldName": "size"
-            },
-            {
-              "name": "resize-handle",
-              "type": {
-                "text": "ResizeOrientation | ''"
-              },
-              "description": "Divider orientation assigned by the parent group.",
-              "default": "''",
-              "fieldName": "resizeHandle"
-            },
-            {
-              "name": "relocatable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables relocation handles on panels and tabs.",
-              "default": "false",
-              "fieldName": "relocatable"
-            },
-            {
-              "name": "auto-created",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Removes the zone automatically when it becomes empty.",
-              "default": "false",
-              "fieldName": "autoCreated"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-panel-zone",
-          "customElement": true,
-          "summary": "Leaf panel zone with tabs or stacked panels."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPanelZone",
-          "declaration": {
-            "name": "LmPanelZone",
-            "module": "packages/components/src/panel-zone/panel-zone.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/phone-input/index.ts",
       "declarations": [],
       "exports": [
@@ -18890,6 +18890,10 @@
             {
               "description": "The selected country flag.",
               "name": "flag"
+            },
+            {
+              "description": "The selected calling code.",
+              "name": "prefix"
             },
             {
               "description": "The native phone input.",
@@ -25532,6 +25536,528 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/tabs/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTabs",
+          "declaration": {
+            "name": "LmTabs",
+            "module": "./tabs.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TabsChangeDetail",
+          "declaration": {
+            "name": "TabsChangeDetail",
+            "module": "./tabs.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmTab",
+          "declaration": {
+            "name": "LmTab",
+            "module": "./tab.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmPanel",
+          "declaration": {
+            "name": "LmPanel",
+            "module": "../panel/panel.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PanelMode",
+          "declaration": {
+            "name": "PanelMode",
+            "module": "../panel/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tabs/tab.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A tab trigger inside `lm-tabs`.\n\nThe host is the focusable tab element. `lm-tabs` owns the roving tabindex,\nselection and `aria-controls` wiring; this element only renders the label and\nreflects its state.",
+          "name": "LmTab",
+          "cssProperties": [
+            {
+              "description": "Space between the content and the close affordance.",
+              "name": "--lm-tab-gap"
+            },
+            {
+              "description": "Tab padding.",
+              "name": "--lm-tab-padding"
+            },
+            {
+              "description": "Tab text color.",
+              "name": "--lm-tab-color"
+            },
+            {
+              "description": "Selected tab color.",
+              "name": "--lm-tab-selected-color"
+            },
+            {
+              "description": "Selected indicator color.",
+              "name": "--lm-tab-indicator"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The tab surface.",
+              "name": "base"
+            },
+            {
+              "description": "The reorder handle shown by `lm-tabs[reorderable]`.",
+              "name": "drag-handle"
+            },
+            {
+              "description": "The close affordance when `closable`.",
+              "name": "close"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Arbitrary tab content: text, media, badges or other inline elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier matched with an `lm-panel` name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tab is selected.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selection and focus navigation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a close affordance and enables Delete/Backspace.",
+              "default": "false",
+              "attribute": "closable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dragHandle",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
+              "default": "false",
+              "attribute": "dragHandle"
+            },
+            {
+              "kind": "field",
+              "name": "controls",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlled panel, managed by `lm-tabs`.",
+              "default": "''",
+              "attribute": "controls"
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCloseClick",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when a closable tab is closed. `detail.name` is the tab name.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier matched with an `lm-panel` name.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tab is selected.",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selection and focus navigation.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a close affordance and enables Delete/Backspace.",
+              "default": "false",
+              "fieldName": "closable"
+            },
+            {
+              "name": "dragHandle",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
+              "default": "false",
+              "fieldName": "dragHandle"
+            },
+            {
+              "name": "controls",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlled panel, managed by `lm-tabs`.",
+              "default": "''",
+              "fieldName": "controls"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tab",
+          "customElement": true,
+          "summary": "Tab trigger with label and selected/disabled states."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTab",
+          "declaration": {
+            "name": "LmTab",
+            "module": "packages/components/src/tabs/tab.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tabs/tabs.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A horizontal tab set with roving tabindex and associated panels.\n\nTabs are the default children. Panels use `slot=\"panel\"` and match tabs by\n`name`. Arrow Left/Right, Home and End move focus and select automatically;\nthe tab list scrolls horizontally when it overflows. With `reorderable`,\npointer drag and Alt+Left/Right reorder tabs and their panels.",
+          "name": "LmTabs",
+          "cssProperties": [
+            {
+              "description": "Space between tabs.",
+              "name": "--lm-tabs-gap"
+            },
+            {
+              "description": "Bottom border color.",
+              "name": "--lm-tabs-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The themed horizontal scroller.",
+              "name": "tablist"
+            },
+            {
+              "description": "The focusable tab row.",
+              "name": "tablist-track"
+            },
+            {
+              "description": "The panel wrapper.",
+              "name": "panels"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-tab` elements.",
+              "name": ""
+            },
+            {
+              "description": "`lm-panel` elements.",
+              "name": "panel"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the selected tab.",
+              "default": "''",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the tab list.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "reorderable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables pointer and Alt+Arrow reordering.",
+              "default": "false",
+              "attribute": "reorderable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "reorder",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ReorderGesture<LmTab>(this, { items: () => this.tabs, enabled: () => this.reorderable, canDrag: (tab) => !tab.disabled, handle: (tab) => tab.shadowRoot?.querySelector('[part~=\"drag-handle\"]') ?? null, companions: (tab) => { const panel = this.panels.find((candidate) => candidate.name === tab.name); return panel ? [panel] : []; }, targetAtPoint: (x, y) => this.tabAtPoint(x, y), scrollContainer: () => this.scrollViewport(), onReorder: ({ item, from, to }) => this.emit('lm-reorder', { name: item.name, from, to }), })"
+            },
+            {
+              "kind": "field",
+              "name": "tabs",
+              "type": {
+                "text": "LmTab[]"
+              },
+              "description": "Direct tab children, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "panels",
+              "type": {
+                "text": "LmPanel[]"
+              },
+              "description": "Direct panel children, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects a tab by name and emits `lm-change` when it changes."
+            },
+            {
+              "kind": "method",
+              "name": "sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "scrollViewport",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "tabAtPoint",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTab | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "x",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "y",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "tabFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTab | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selected tab changes. `detail` has `name` and `previous`.",
+              "name": "lm-change"
+            },
+            {
+              "description": "Emitted after a reorder. `detail` has `name`, `from` and `to`.",
+              "name": "lm-reorder"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the selected tab.",
+              "default": "''",
+              "fieldName": "selected"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the tab list.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "reorderable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables pointer and Alt+Arrow reordering.",
+              "default": "false",
+              "fieldName": "reorderable"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tabs",
+          "customElement": true,
+          "summary": "Accessible tabs with roving tabindex, keyboard navigation and panels."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTabs",
+          "declaration": {
+            "name": "LmTabs",
+            "module": "packages/components/src/tabs/tabs.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/table/index.ts",
       "declarations": [],
       "exports": [
@@ -26820,1470 +27346,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/time-list/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTimeList",
-          "declaration": {
-            "name": "LmTimeList",
-            "module": "./time-list.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatHourLabel",
-          "declaration": {
-            "name": "formatHourLabel",
-            "module": "./time-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatTime",
-          "declaration": {
-            "name": "formatTime",
-            "module": "./time-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatTimeFromSeconds",
-          "declaration": {
-            "name": "formatTimeFromSeconds",
-            "module": "./time-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "normalizeTime",
-          "declaration": {
-            "name": "normalizeTime",
-            "module": "./time-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "parseTime",
-          "declaration": {
-            "name": "parseTime",
-            "module": "./time-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "resolveHourFormat",
-          "declaration": {
-            "name": "resolveHourFormat",
-            "module": "./time-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "HourFormat",
-          "declaration": {
-            "name": "HourFormat",
-            "module": "./time-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TimeParts",
-          "declaration": {
-            "name": "TimeParts",
-            "module": "./time-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TimePrecision",
-          "declaration": {
-            "name": "TimePrecision",
-            "module": "./time-utils.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/time-list/time-list.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A presentational time selector rendered as a virtualized vertical strip.\n\nThe list owns the time grid, step filtering, min/max bounds, keyboard\nnavigation and a window of rendered slots. It emits the chosen local time in\n`HH:mm` or `HH:mm:ss` format but does not render an input, popover or form\nstate; pair it with `lm-time-picker` for that.",
-          "name": "LmTimeList",
-          "cssProperties": [
-            {
-              "description": "Minimum option height.",
-              "name": "--lm-time-list-option-size"
-            },
-            {
-              "description": "Maximum strip height before scroll.",
-              "name": "--lm-time-list-max-block"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The list wrapper.",
-              "name": "base"
-            },
-            {
-              "description": "The vertical scroll container.",
-              "name": "strip"
-            },
-            {
-              "description": "The focusable option track.",
-              "name": "track"
-            },
-            {
-              "description": "The rendered option window.",
-              "name": "window"
-            },
-            {
-              "description": "A time option.",
-              "name": "option"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected local time (`HH:mm` or `HH:mm:ss`).",
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "min",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Minimum selectable local time.",
-              "default": "''",
-              "attribute": "min"
-            },
-            {
-              "kind": "field",
-              "name": "max",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Maximum selectable local time.",
-              "default": "''",
-              "attribute": "max"
-            },
-            {
-              "kind": "field",
-              "name": "step",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Increment between slots, interpreted in minutes (or seconds for second precision).",
-              "default": "15",
-              "attribute": "step"
-            },
-            {
-              "kind": "field",
-              "name": "precision",
-              "privacy": "public",
-              "type": {
-                "text": "TimePrecision"
-              },
-              "description": "Formatting precision of the value and labels.",
-              "default": "'minute'",
-              "attribute": "precision",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "hourFormat",
-              "privacy": "public",
-              "type": {
-                "text": "HourFormat"
-              },
-              "description": "Preferred hour format. `auto` follows the locale.",
-              "default": "'auto'",
-              "attribute": "hour-format"
-            },
-            {
-              "kind": "field",
-              "name": "locale",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "attribute": "locale"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the time strip.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "listId",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "rowHeight",
-              "privacy": "private",
-              "default": "38",
-              "type": {
-                "text": "number"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "window",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new VirtualWindowWatcher({ count: () => this.totalSlots, rowHeight: () => this.rowHeight, windowSize: WINDOW_SIZE, scrollElement: () => this.scrollViewport, onChange: () => this.requestUpdate(), })"
-            },
-            {
-              "kind": "field",
-              "name": "resolvedLocale",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "resolvedHourFormat",
-              "type": {
-                "text": "'12' | '24'"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "baseParts",
-              "type": {
-                "text": "TimeParts"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "normalizedValue",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "selectedSeconds",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "stepSeconds",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "lowerBound",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "upperBound",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "gridStart",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "totalSlots",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "selectedIndex",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "clampIndex",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "number"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "optionId",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "track",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "scrollViewport",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "createFormatter",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "Intl.DateTimeFormat | null"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "slotAt",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "TimeSlot | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "formatter",
-                  "type": {
-                    "text": "Intl.DateTimeFormat | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "visibleSlots",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "VisibleSlot[]"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "resolvedValue",
-              "type": {
-                "text": "string"
-              },
-              "description": "The canonical value for the current precision and step.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "blur",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "selectSeconds",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "seconds",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handleMouseDown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleOptionClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the user chooses a time. `detail.value` is `HH:mm` or `HH:mm:ss`.",
-              "name": "lm-change"
-            },
-            {
-              "description": "Emitted when the user presses Enter on the strip.",
-              "name": "lm-confirm"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected local time (`HH:mm` or `HH:mm:ss`).",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "min",
-              "type": {
-                "text": "string"
-              },
-              "description": "Minimum selectable local time.",
-              "default": "''",
-              "fieldName": "min"
-            },
-            {
-              "name": "max",
-              "type": {
-                "text": "string"
-              },
-              "description": "Maximum selectable local time.",
-              "default": "''",
-              "fieldName": "max"
-            },
-            {
-              "name": "step",
-              "type": {
-                "text": "number"
-              },
-              "description": "Increment between slots, interpreted in minutes (or seconds for second precision).",
-              "default": "15",
-              "fieldName": "step"
-            },
-            {
-              "name": "precision",
-              "type": {
-                "text": "TimePrecision"
-              },
-              "description": "Formatting precision of the value and labels.",
-              "default": "'minute'",
-              "fieldName": "precision"
-            },
-            {
-              "name": "hour-format",
-              "type": {
-                "text": "HourFormat"
-              },
-              "description": "Preferred hour format. `auto` follows the locale.",
-              "default": "'auto'",
-              "fieldName": "hourFormat"
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "fieldName": "locale"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the time strip.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-time-list",
-          "customElement": true,
-          "summary": "Accessible vertical strip of time steps."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTimeList",
-          "declaration": {
-            "name": "LmTimeList",
-            "module": "packages/components/src/time-list/time-list.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/time-list/time-utils.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "parseTime",
-          "return": {
-            "type": {
-              "text": "TimeParts | null"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Parses a strict local time (`HH:mm` or `HH:mm:ss`) into parts, or returns `null`."
-        },
-        {
-          "kind": "function",
-          "name": "formatTime",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "parts",
-              "type": {
-                "text": "TimeParts"
-              }
-            },
-            {
-              "name": "precision",
-              "default": "'minute'",
-              "type": {
-                "text": "TimePrecision"
-              }
-            }
-          ],
-          "description": "Formats time parts using the canonical precision."
-        },
-        {
-          "kind": "function",
-          "name": "formatTimeFromSeconds",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "seconds",
-              "type": {
-                "text": "number"
-              }
-            },
-            {
-              "name": "precision",
-              "default": "'minute'",
-              "type": {
-                "text": "TimePrecision"
-              }
-            }
-          ],
-          "description": "Formats a second offset from midnight using the canonical precision."
-        },
-        {
-          "kind": "function",
-          "name": "timeToSeconds",
-          "return": {
-            "type": {
-              "text": "number | null"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Total seconds since midnight, used for range comparisons."
-        },
-        {
-          "kind": "function",
-          "name": "compareTime",
-          "return": {
-            "type": {
-              "text": "number"
-            }
-          },
-          "parameters": [
-            {
-              "name": "a",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "b",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns `-1`, `0` or `1` comparing two local times."
-        },
-        {
-          "kind": "function",
-          "name": "isTimeWithinBounds",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "min",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "max",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns whether a time is inside inclusive bounds."
-        },
-        {
-          "kind": "function",
-          "name": "normalizeTime",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "precision",
-              "default": "'minute'",
-              "type": {
-                "text": "TimePrecision"
-              }
-            },
-            {
-              "name": "step",
-              "default": "15"
-            }
-          ],
-          "description": "Normalizes an input time to the canonical precision and step grid.\n\nMinutes snap down to the nearest `step`; seconds are preserved only for the\n`second` precision. Invalid values return an empty string."
-        },
-        {
-          "kind": "function",
-          "name": "localeUses12Hours",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Resolves whether a locale displays a 12-hour clock."
-        },
-        {
-          "kind": "function",
-          "name": "resolveHourFormat",
-          "return": {
-            "type": {
-              "text": "'12' | '24'"
-            }
-          },
-          "parameters": [
-            {
-              "name": "format",
-              "type": {
-                "text": "HourFormat"
-              }
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Resolves `auto` to a concrete 12/24-hour format."
-        },
-        {
-          "kind": "function",
-          "name": "formatHourLabel",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "hours",
-              "type": {
-                "text": "number"
-              }
-            },
-            {
-              "name": "format",
-              "type": {
-                "text": "'12' | '24'"
-              }
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Formats an hour option label, including the meridiem when using a 12-hour clock."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "parseTime",
-          "declaration": {
-            "name": "parseTime",
-            "module": "packages/components/src/time-list/time-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatTime",
-          "declaration": {
-            "name": "formatTime",
-            "module": "packages/components/src/time-list/time-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatTimeFromSeconds",
-          "declaration": {
-            "name": "formatTimeFromSeconds",
-            "module": "packages/components/src/time-list/time-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "timeToSeconds",
-          "declaration": {
-            "name": "timeToSeconds",
-            "module": "packages/components/src/time-list/time-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "compareTime",
-          "declaration": {
-            "name": "compareTime",
-            "module": "packages/components/src/time-list/time-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "isTimeWithinBounds",
-          "declaration": {
-            "name": "isTimeWithinBounds",
-            "module": "packages/components/src/time-list/time-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "normalizeTime",
-          "declaration": {
-            "name": "normalizeTime",
-            "module": "packages/components/src/time-list/time-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "localeUses12Hours",
-          "declaration": {
-            "name": "localeUses12Hours",
-            "module": "packages/components/src/time-list/time-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "resolveHourFormat",
-          "declaration": {
-            "name": "resolveHourFormat",
-            "module": "packages/components/src/time-list/time-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatHourLabel",
-          "declaration": {
-            "name": "formatHourLabel",
-            "module": "packages/components/src/time-list/time-utils.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTabs",
-          "declaration": {
-            "name": "LmTabs",
-            "module": "./tabs.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TabsChangeDetail",
-          "declaration": {
-            "name": "TabsChangeDetail",
-            "module": "./tabs.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmTab",
-          "declaration": {
-            "name": "LmTab",
-            "module": "./tab.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmPanel",
-          "declaration": {
-            "name": "LmPanel",
-            "module": "../panel/panel.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PanelMode",
-          "declaration": {
-            "name": "PanelMode",
-            "module": "../panel/panel.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/tab.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A tab trigger inside `lm-tabs`.\n\nThe host is the focusable tab element. `lm-tabs` owns the roving tabindex,\nselection and `aria-controls` wiring; this element only renders the label and\nreflects its state.",
-          "name": "LmTab",
-          "cssProperties": [
-            {
-              "description": "Space between the content and the close affordance.",
-              "name": "--lm-tab-gap"
-            },
-            {
-              "description": "Tab padding.",
-              "name": "--lm-tab-padding"
-            },
-            {
-              "description": "Tab text color.",
-              "name": "--lm-tab-color"
-            },
-            {
-              "description": "Selected tab color.",
-              "name": "--lm-tab-selected-color"
-            },
-            {
-              "description": "Selected indicator color.",
-              "name": "--lm-tab-indicator"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The tab surface.",
-              "name": "base"
-            },
-            {
-              "description": "The reorder handle shown by `lm-tabs[reorderable]`.",
-              "name": "drag-handle"
-            },
-            {
-              "description": "The close affordance when `closable`.",
-              "name": "close"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Arbitrary tab content: text, media, badges or other inline elements.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched with an `lm-panel` name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the tab is selected.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents selection and focus navigation.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "closable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a close affordance and enables Delete/Backspace.",
-              "default": "false",
-              "attribute": "closable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "dragHandle",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
-              "default": "false",
-              "attribute": "dragHandle"
-            },
-            {
-              "kind": "field",
-              "name": "controls",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the controlled panel, managed by `lm-tabs`.",
-              "default": "''",
-              "attribute": "controls"
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleCloseClick",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when a closable tab is closed. `detail.name` is the tab name.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched with an `lm-panel` name.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the tab is selected.",
-              "default": "false",
-              "fieldName": "selected"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents selection and focus navigation.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "closable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a close affordance and enables Delete/Backspace.",
-              "default": "false",
-              "fieldName": "closable"
-            },
-            {
-              "name": "dragHandle",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
-              "default": "false",
-              "fieldName": "dragHandle"
-            },
-            {
-              "name": "controls",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the controlled panel, managed by `lm-tabs`.",
-              "default": "''",
-              "fieldName": "controls"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tab",
-          "customElement": true,
-          "summary": "Tab trigger with label and selected/disabled states."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTab",
-          "declaration": {
-            "name": "LmTab",
-            "module": "packages/components/src/tabs/tab.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/tabs.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A horizontal tab set with roving tabindex and associated panels.\n\nTabs are the default children. Panels use `slot=\"panel\"` and match tabs by\n`name`. Arrow Left/Right, Home and End move focus and select automatically;\nthe tab list scrolls horizontally when it overflows. With `reorderable`,\npointer drag and Alt+Left/Right reorder tabs and their panels.",
-          "name": "LmTabs",
-          "cssProperties": [
-            {
-              "description": "Space between tabs.",
-              "name": "--lm-tabs-gap"
-            },
-            {
-              "description": "Bottom border color.",
-              "name": "--lm-tabs-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The themed horizontal scroller.",
-              "name": "tablist"
-            },
-            {
-              "description": "The focusable tab row.",
-              "name": "tablist-track"
-            },
-            {
-              "description": "The panel wrapper.",
-              "name": "panels"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-tab` elements.",
-              "name": ""
-            },
-            {
-              "description": "`lm-panel` elements.",
-              "name": "panel"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the selected tab.",
-              "default": "''",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tab list.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "reorderable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables pointer and Alt+Arrow reordering.",
-              "default": "false",
-              "attribute": "reorderable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "reorder",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ReorderGesture<LmTab>(this, { items: () => this.tabs, enabled: () => this.reorderable, canDrag: (tab) => !tab.disabled, handle: (tab) => tab.shadowRoot?.querySelector('[part~=\"drag-handle\"]') ?? null, companions: (tab) => { const panel = this.panels.find((candidate) => candidate.name === tab.name); return panel ? [panel] : []; }, targetAtPoint: (x, y) => this.tabAtPoint(x, y), scrollContainer: () => this.scrollViewport(), onReorder: ({ item, from, to }) => this.emit('lm-reorder', { name: item.name, from, to }), })"
-            },
-            {
-              "kind": "field",
-              "name": "tabs",
-              "type": {
-                "text": "LmTab[]"
-              },
-              "description": "Direct tab children, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "panels",
-              "type": {
-                "text": "LmPanel[]"
-              },
-              "description": "Direct panel children, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects a tab by name and emits `lm-change` when it changes."
-            },
-            {
-              "kind": "method",
-              "name": "sync",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "scrollViewport",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "HTMLElement | null"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "tabAtPoint",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmTab | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "x",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "y",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "tabFromEvent",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmTab | undefined"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the selected tab changes. `detail` has `name` and `previous`.",
-              "name": "lm-change"
-            },
-            {
-              "description": "Emitted after a reorder. `detail` has `name`, `from` and `to`.",
-              "name": "lm-reorder"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selected",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the selected tab.",
-              "default": "''",
-              "fieldName": "selected"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tab list.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "reorderable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables pointer and Alt+Arrow reordering.",
-              "default": "false",
-              "fieldName": "reorderable"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tabs",
-          "customElement": true,
-          "summary": "Accessible tabs with roving tabindex, keyboard navigation and panels."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTabs",
-          "declaration": {
-            "name": "LmTabs",
-            "module": "packages/components/src/tabs/tabs.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/time-picker/index.ts",
       "declarations": [],
       "exports": [
@@ -29528,6 +28590,948 @@
           "declaration": {
             "name": "LmTimePicker",
             "module": "packages/components/src/time-picker/time-picker.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/time-list/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTimeList",
+          "declaration": {
+            "name": "LmTimeList",
+            "module": "./time-list.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatHourLabel",
+          "declaration": {
+            "name": "formatHourLabel",
+            "module": "./time-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatTime",
+          "declaration": {
+            "name": "formatTime",
+            "module": "./time-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatTimeFromSeconds",
+          "declaration": {
+            "name": "formatTimeFromSeconds",
+            "module": "./time-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeTime",
+          "declaration": {
+            "name": "normalizeTime",
+            "module": "./time-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "parseTime",
+          "declaration": {
+            "name": "parseTime",
+            "module": "./time-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveHourFormat",
+          "declaration": {
+            "name": "resolveHourFormat",
+            "module": "./time-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HourFormat",
+          "declaration": {
+            "name": "HourFormat",
+            "module": "./time-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TimeParts",
+          "declaration": {
+            "name": "TimeParts",
+            "module": "./time-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TimePrecision",
+          "declaration": {
+            "name": "TimePrecision",
+            "module": "./time-utils.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/time-list/time-list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A presentational time selector rendered as a virtualized vertical strip.\n\nThe list owns the time grid, step filtering, min/max bounds, keyboard\nnavigation and a window of rendered slots. It emits the chosen local time in\n`HH:mm` or `HH:mm:ss` format but does not render an input, popover or form\nstate; pair it with `lm-time-picker` for that.",
+          "name": "LmTimeList",
+          "cssProperties": [
+            {
+              "description": "Minimum option height.",
+              "name": "--lm-time-list-option-size"
+            },
+            {
+              "description": "Maximum strip height before scroll.",
+              "name": "--lm-time-list-max-block"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The list wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The vertical scroll container.",
+              "name": "strip"
+            },
+            {
+              "description": "The focusable option track.",
+              "name": "track"
+            },
+            {
+              "description": "The rendered option window.",
+              "name": "window"
+            },
+            {
+              "description": "A time option.",
+              "name": "option"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected local time (`HH:mm` or `HH:mm:ss`).",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum selectable local time.",
+              "default": "''",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum selectable local time.",
+              "default": "''",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Increment between slots, interpreted in minutes (or seconds for second precision).",
+              "default": "15",
+              "attribute": "step"
+            },
+            {
+              "kind": "field",
+              "name": "precision",
+              "privacy": "public",
+              "type": {
+                "text": "TimePrecision"
+              },
+              "description": "Formatting precision of the value and labels.",
+              "default": "'minute'",
+              "attribute": "precision",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hourFormat",
+              "privacy": "public",
+              "type": {
+                "text": "HourFormat"
+              },
+              "description": "Preferred hour format. `auto` follows the locale.",
+              "default": "'auto'",
+              "attribute": "hour-format"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the time strip.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "listId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "rowHeight",
+              "privacy": "private",
+              "default": "38",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "window",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new VirtualWindowWatcher({ count: () => this.totalSlots, rowHeight: () => this.rowHeight, windowSize: WINDOW_SIZE, scrollElement: () => this.scrollViewport, onChange: () => this.requestUpdate(), })"
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLocale",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "resolvedHourFormat",
+              "type": {
+                "text": "'12' | '24'"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "baseParts",
+              "type": {
+                "text": "TimeParts"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "normalizedValue",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "selectedSeconds",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "stepSeconds",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "lowerBound",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "upperBound",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "gridStart",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "totalSlots",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "selectedIndex",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "clampIndex",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "optionId",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "track",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "scrollViewport",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "createFormatter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Intl.DateTimeFormat | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "slotAt",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TimeSlot | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "formatter",
+                  "type": {
+                    "text": "Intl.DateTimeFormat | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "visibleSlots",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "VisibleSlot[]"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resolvedValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "The canonical value for the current precision and step.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "selectSeconds",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "seconds",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleMouseDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleOptionClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the user chooses a time. `detail.value` is `HH:mm` or `HH:mm:ss`.",
+              "name": "lm-change"
+            },
+            {
+              "description": "Emitted when the user presses Enter on the strip.",
+              "name": "lm-confirm"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected local time (`HH:mm` or `HH:mm:ss`).",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Minimum selectable local time.",
+              "default": "''",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Maximum selectable local time.",
+              "default": "''",
+              "fieldName": "max"
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Increment between slots, interpreted in minutes (or seconds for second precision).",
+              "default": "15",
+              "fieldName": "step"
+            },
+            {
+              "name": "precision",
+              "type": {
+                "text": "TimePrecision"
+              },
+              "description": "Formatting precision of the value and labels.",
+              "default": "'minute'",
+              "fieldName": "precision"
+            },
+            {
+              "name": "hour-format",
+              "type": {
+                "text": "HourFormat"
+              },
+              "description": "Preferred hour format. `auto` follows the locale.",
+              "default": "'auto'",
+              "fieldName": "hourFormat"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "fieldName": "locale"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the time strip.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-time-list",
+          "customElement": true,
+          "summary": "Accessible vertical strip of time steps."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTimeList",
+          "declaration": {
+            "name": "LmTimeList",
+            "module": "packages/components/src/time-list/time-list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/time-list/time-utils.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "parseTime",
+          "return": {
+            "type": {
+              "text": "TimeParts | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Parses a strict local time (`HH:mm` or `HH:mm:ss`) into parts, or returns `null`."
+        },
+        {
+          "kind": "function",
+          "name": "formatTime",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "parts",
+              "type": {
+                "text": "TimeParts"
+              }
+            },
+            {
+              "name": "precision",
+              "default": "'minute'",
+              "type": {
+                "text": "TimePrecision"
+              }
+            }
+          ],
+          "description": "Formats time parts using the canonical precision."
+        },
+        {
+          "kind": "function",
+          "name": "formatTimeFromSeconds",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "seconds",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "precision",
+              "default": "'minute'",
+              "type": {
+                "text": "TimePrecision"
+              }
+            }
+          ],
+          "description": "Formats a second offset from midnight using the canonical precision."
+        },
+        {
+          "kind": "function",
+          "name": "timeToSeconds",
+          "return": {
+            "type": {
+              "text": "number | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Total seconds since midnight, used for range comparisons."
+        },
+        {
+          "kind": "function",
+          "name": "compareTime",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "a",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns `-1`, `0` or `1` comparing two local times."
+        },
+        {
+          "kind": "function",
+          "name": "isTimeWithinBounds",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns whether a time is inside inclusive bounds."
+        },
+        {
+          "kind": "function",
+          "name": "normalizeTime",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "precision",
+              "default": "'minute'",
+              "type": {
+                "text": "TimePrecision"
+              }
+            },
+            {
+              "name": "step",
+              "default": "15"
+            }
+          ],
+          "description": "Normalizes an input time to the canonical precision and step grid.\n\nMinutes snap down to the nearest `step`; seconds are preserved only for the\n`second` precision. Invalid values return an empty string."
+        },
+        {
+          "kind": "function",
+          "name": "localeUses12Hours",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Resolves whether a locale displays a 12-hour clock."
+        },
+        {
+          "kind": "function",
+          "name": "resolveHourFormat",
+          "return": {
+            "type": {
+              "text": "'12' | '24'"
+            }
+          },
+          "parameters": [
+            {
+              "name": "format",
+              "type": {
+                "text": "HourFormat"
+              }
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Resolves `auto` to a concrete 12/24-hour format."
+        },
+        {
+          "kind": "function",
+          "name": "formatHourLabel",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "hours",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "'12' | '24'"
+              }
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Formats an hour option label, including the meridiem when using a 12-hour clock."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "parseTime",
+          "declaration": {
+            "name": "parseTime",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatTime",
+          "declaration": {
+            "name": "formatTime",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatTimeFromSeconds",
+          "declaration": {
+            "name": "formatTimeFromSeconds",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeToSeconds",
+          "declaration": {
+            "name": "timeToSeconds",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "compareTime",
+          "declaration": {
+            "name": "compareTime",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isTimeWithinBounds",
+          "declaration": {
+            "name": "isTimeWithinBounds",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeTime",
+          "declaration": {
+            "name": "normalizeTime",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "localeUses12Hours",
+          "declaration": {
+            "name": "localeUses12Hours",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveHourFormat",
+          "declaration": {
+            "name": "resolveHourFormat",
+            "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatHourLabel",
+          "declaration": {
+            "name": "formatHourLabel",
+            "module": "packages/components/src/time-list/time-utils.ts"
           }
         }
       ]
