@@ -67,12 +67,15 @@ registerIcon(
 
 The package ships a curated **Lucide** subset (ISC) generated into the bundle:
 
-`check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`,
-`circle-check`, `circle-x`, `file`, `file-archive`, `file-audio`, `file-box`,
+`archive`, `binary`, `book-open`, `box`, `braces`, `check`, `chevron-down`,
+`chevron-left`, `chevron-right`, `chevron-up`, `circle-check`, `circle-x`,
+`database`, `file`, `file-archive`, `file-audio`, `file-box`,
 `file-chart-column`, `file-code`, `file-cog`, `file-database`, `file-image`,
 `file-json`, `file-key`, `file-pen`, `file-spreadsheet`, `file-text`,
-`file-type`, `file-video`, `info`, `loader`, `menu`, `minus`, `plus`, `search`,
-`triangle-alert`, `x`.
+`file-type`, `file-video`, `film`, `folder`, `globe`, `image`, `info`, `key-round`, `link`, `loader`,
+`menu`, `minus`, `music`, `palette`, `plus`, `presentation`, `search`,
+`square-code`, `square-terminal`, `table`, `terminal`, `text`, `triangle-alert`, `type`,
+`x`.
 
 Compatibility alias: `alert-triangle` → `triangle-alert`.
 

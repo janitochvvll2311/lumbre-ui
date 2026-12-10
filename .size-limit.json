@@ -128,7 +128,7 @@
   {
     "name": "lm-file-icon",
     "path": "packages/components/dist/file-icon/index.js",
-    "limit": "4.2 kB",
+    "limit": "5 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -170,7 +170,7 @@
   {
     "name": "lm-icon",
     "path": "packages/components/dist/icon/index.js",
-    "limit": "2.2 kB",
+    "limit": "3 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

@@ -64,20 +64,8 @@ body {
   gap: var(--lm-space-3);
 }
 
-.control {
-  display: grid;
-  gap: var(--lm-space-1);
-  color: var(--lm-color-text-muted);
-  font-size: var(--lm-text-sm-size);
-}
-
-.control select {
-  height: var(--lm-control-height-sm);
-  padding-inline: var(--lm-space-2);
-  border: 1px solid var(--lm-color-border);
-  border-radius: var(--lm-radius-sm);
-  background: var(--lm-color-surface);
-  color: var(--lm-color-text);
+.demo-controls lm-select {
+  inline-size: min(100%, 19rem);
 }
 
 .muted {

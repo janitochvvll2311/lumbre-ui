@@ -2,6 +2,7 @@ import { ReorderGesture, resolveViewport, type ViewportMode } from '@lumbre-ui/c
 import type {
   LmFileIcon,
   LmMenu,
+  LmSelect,
   LmTab,
   LmPanel,
   LmPanelGroup,
@@ -514,147 +515,97 @@ app.innerHTML = `
     <section class="section">
       <h2>File icon</h2>
       <div class="demo-controls">
-        <label class="control">
-          Format
-          <select id="file-icon-format">
-            <optgroup label="Image">
-              <option value="image/png|photo.png">photo.png · image/png</option>
-              <option value="image/svg+xml|diagram.svg">diagram.svg · image/svg+xml</option>
-            </optgroup>
-            <optgroup label="Audio">
-              <option value="audio/mpeg|track.mp3">track.mp3 · audio/mpeg</option>
-            </optgroup>
-            <optgroup label="Video">
-              <option value="video/mp4|clip.mp4">clip.mp4 · video/mp4</option>
-            </optgroup>
-            <optgroup label="Text">
-              <option value="text/plain|notes.txt">notes.txt · text/plain</option>
-              <option value="text/plain|README">README · text/plain</option>
-              <option value="text/markdown|readme.md">readme.md · text/markdown</option>
-            </optgroup>
-            <optgroup label="Code">
-              <option value="text/html|page.html">page.html · text/html</option>
-              <option value="text/plain|app.ts">app.ts · text/plain (extensión)</option>
-              <option value="application/javascript|app.js">app.js · application/javascript</option>
-            </optgroup>
-            <optgroup label="Config">
-              <option value="application/json|package.json">package.json · application/json</option>
-              <option value="application/toml|Cargo.toml">Cargo.toml · application/toml</option>
-              <option value="text/plain|config.json">config.json · text/plain (extensión)</option>
-            </optgroup>
-            <optgroup label="Spreadsheet">
-              <option value="text/csv|data.csv">data.csv · text/csv</option>
-              <option value="text/plain|data.tsv">data.tsv · text/plain (extensión)</option>
-              <option
-                value="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet|budget.xlsx"
-              >
-                budget.xlsx · spreadsheet
-              </option>
-            </optgroup>
-            <optgroup label="Presentation">
-              <option
-                value="application/vnd.openxmlformats-officedocument.presentationml.presentation|slides.pptx"
-              >
-                slides.pptx · presentation
-              </option>
-            </optgroup>
-            <optgroup label="Document">
-              <option
-                value="application/vnd.openxmlformats-officedocument.wordprocessingml.document|report.docx"
-              >
-                report.docx · document
-              </option>
-              <option value="application/msword|legacy.doc">legacy.doc · application/msword</option>
-            </optgroup>
-            <optgroup label="PDF">
-              <option value="application/pdf|report.pdf">report.pdf · application/pdf</option>
-            </optgroup>
-            <optgroup label="Archive">
-              <option value="application/zip|bundle.zip">bundle.zip · application/zip</option>
-              <option value="application/vnd.rar|bundle.rar">
-                bundle.rar · application/vnd.rar
-              </option>
-              <option value="application/x-7z-compressed|bundle.7z">
-                bundle.7z · application/x-7z-compressed
-              </option>
-              <option value="application/gzip|archive.tar.gz">
-                archive.tar.gz · application/gzip
-              </option>
-            </optgroup>
-            <optgroup label="Database">
-              <option value="application/x-sqlite3|app.db">app.db · application/x-sqlite3</option>
-              <option value="application/sql|schema.sql">schema.sql · application/sql</option>
-            </optgroup>
-            <optgroup label="Font">
-              <option value="font/woff2|font.woff2">font.woff2 · font/woff2</option>
-              <option value="font/ttf|font.ttf">font.ttf · font/ttf</option>
-            </optgroup>
-            <optgroup label="Design">
-              <option value="application/vnd.adobe.photoshop|mockup.psd">
-                mockup.psd · Photoshop
-              </option>
-              <option value="application/figma|mockup.fig">mockup.fig · Figma</option>
-            </optgroup>
-            <optgroup label="Ebook">
-              <option value="application/epub+zip|book.epub">book.epub · application/epub+zip</option>
-            </optgroup>
-            <optgroup label="CAD">
-              <option value="model/stl|model.stl">model.stl · model/stl</option>
-            </optgroup>
-            <optgroup label="Executable">
-              <option value="application/x-msdownload|setup.exe">
-                setup.exe · application/x-msdownload
-              </option>
-              <option value="application/x-msi|installer.msi">installer.msi · application/x-msi</option>
-            </optgroup>
-            <optgroup label="Certificate">
-              <option value="application/x-pem-file|cert.pem">
-                cert.pem · application/x-pem-file
-              </option>
-            </optgroup>
-            <optgroup label="Fallback">
-              <option value="application/octet-stream|unknown.bin">
-                unknown.bin · application/octet-stream
-              </option>
-              <option value="application/octet-stream|data.csv">
-                data.csv · application/octet-stream
-              </option>
-              <option value="|README">README · sin MIME</option>
-            </optgroup>
-          </select>
-        </label>
-        <label class="control">
-          Size
-          <select id="file-icon-size">
-            <option value="sm">Small</option>
-            <option value="md" selected>Medium</option>
-            <option value="lg">Large</option>
-          </select>
-        </label>
-        <label class="control">
-          Icon color
-          <select id="file-icon-color">
-            <option value="">Default</option>
-            <option value="var(--lm-color-accent)">Accent</option>
-            <option value="var(--lm-color-danger)">Danger</option>
-            <option value="var(--lm-color-success)">Success</option>
-            <option value="var(--lm-color-warning)">Warning</option>
-            <option value="var(--lm-color-text)">Text</option>
-            <option value="var(--lm-color-text-muted)">Muted</option>
-          </select>
-        </label>
-        <label class="control">
-          Extension color
-          <select id="file-icon-extension-color">
-            <option value="">Default</option>
-            <option value="var(--lm-color-accent)">Accent</option>
-            <option value="var(--lm-color-danger-text)">Danger</option>
-            <option value="var(--lm-color-success-text)">Success</option>
-            <option value="var(--lm-color-warning-text)">Warning</option>
-            <option value="var(--lm-color-text)">Text</option>
-            <option value="var(--lm-color-text-muted)">Muted</option>
-          </select>
-        </label>
+        <lm-select id="file-icon-format" label="Format" value="image/png|photo.png">
+          <option value="image/png|photo.png">Image · photo.png</option>
+          <option value="image/svg+xml|diagram.svg">Image · diagram.svg</option>
+          <option value="audio/mpeg|track.mp3">Audio · track.mp3</option>
+          <option value="video/mp4|clip.mp4">Video · clip.mp4</option>
+          <option value="text/plain|notes.txt">Text · notes.txt</option>
+          <option value="text/plain|README">Text · README</option>
+          <option value="text/markdown|readme.md">Text · readme.md</option>
+          <option value="text/html|page.html">Web · page.html</option>
+          <option value="text/css|styles.css">Web · styles.css</option>
+          <option value="text/x-scss|theme.scss">Web · theme.scss</option>
+          <option value="text/plain|app.ts">Code · app.ts (extensión)</option>
+          <option value="application/javascript|app.js">Code · app.js</option>
+          <option value="application/x-sh|deploy.sh">Shell · deploy.sh</option>
+          <option value="text/x-shellscript|build.zsh">Shell · build.zsh</option>
+          <option value="application/json|package.json">Data · package.json</option>
+          <option value="text/xml|feed.xml">Data · feed.xml</option>
+          <option value="text/plain|config.json">Data · config.json (extensión)</option>
+          <option value="application/toml|Cargo.toml">Config · Cargo.toml</option>
+          <option value="text/csv|data.csv">Spreadsheet · data.csv</option>
+          <option value="text/plain|data.tsv">Spreadsheet · data.tsv (extensión)</option>
+          <option
+            value="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet|budget.xlsx"
+          >
+            Spreadsheet · budget.xlsx
+          </option>
+          <option
+            value="application/vnd.openxmlformats-officedocument.presentationml.presentation|slides.pptx"
+          >
+            Presentation · slides.pptx
+          </option>
+          <option
+            value="application/vnd.openxmlformats-officedocument.wordprocessingml.document|report.docx"
+          >
+            Document · report.docx
+          </option>
+          <option value="application/msword|legacy.doc">Document · legacy.doc</option>
+          <option value="application/pdf|report.pdf">PDF · report.pdf</option>
+          <option value="application/zip|bundle.zip">Archive · bundle.zip</option>
+          <option value="application/vnd.rar|bundle.rar">Archive · bundle.rar</option>
+          <option value="application/x-7z-compressed|bundle.7z">Archive · bundle.7z</option>
+          <option value="application/gzip|archive.tar.gz">Archive · archive.tar.gz</option>
+          <option value="application/x-sqlite3|app.db">Database · app.db</option>
+          <option value="application/x-duckdb|warehouse.duckdb">
+            Database · warehouse.duckdb
+          </option>
+          <option value="application/sql|schema.sql">Database · schema.sql</option>
+          <option value="font/woff2|font.woff2">Font · font.woff2</option>
+          <option value="font/ttf|font.ttf">Font · font.ttf</option>
+          <option value="application/vnd.adobe.photoshop|mockup.psd">Design · mockup.psd</option>
+          <option value="application/figma|mockup.fig">Design · mockup.fig</option>
+          <option value="application/epub+zip|book.epub">Ebook · book.epub</option>
+          <option value="model/stl|model.stl">CAD · model.stl</option>
+          <option value="application/x-msdownload|setup.exe">Executable · setup.exe</option>
+          <option value="application/x-msi|installer.msi">Executable · installer.msi</option>
+          <option value="application/wasm|module.wasm">Binary · module.wasm</option>
+          <option value="application/x-pem-file|cert.pem">Certificate · cert.pem</option>
+          <option value="application/octet-stream|unknown.bin">
+            Fallback · unknown.bin
+          </option>
+          <option value="application/octet-stream|data.csv">Fallback · data.csv</option>
+          <option value="|README">Fallback · README sin MIME</option>
+        </lm-select>
+        <lm-select id="file-icon-kind" label="Kind" value="file">
+          <option value="file">File</option>
+          <option value="directory">Directory</option>
+          <option value="link">Link</option>
+        </lm-select>
+        <lm-select id="file-icon-size" label="Size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="file-icon-color" label="Icon color">
+          <option value="">Default</option>
+          <option value="var(--lm-color-accent)">Accent</option>
+          <option value="var(--lm-color-danger)">Danger</option>
+          <option value="var(--lm-color-success)">Success</option>
+          <option value="var(--lm-color-warning)">Warning</option>
+          <option value="var(--lm-color-text)">Text</option>
+          <option value="var(--lm-color-text-muted)">Muted</option>
+        </lm-select>
+        <lm-select id="file-icon-extension-color" label="Extension color">
+          <option value="">Default</option>
+          <option value="var(--lm-color-accent)">Accent</option>
+          <option value="var(--lm-color-danger-text)">Danger</option>
+          <option value="var(--lm-color-success-text)">Success</option>
+          <option value="var(--lm-color-warning-text)">Warning</option>
+          <option value="var(--lm-color-text)">Text</option>
+          <option value="var(--lm-color-text-muted)">Muted</option>
+        </lm-select>
       </div>
       <div class="row" style="margin-block-start: var(--lm-space-4)">
         <lm-file-icon
@@ -1270,29 +1221,36 @@ pagination?.addEventListener('lm-change', (event) => {
 });
 
 const fileIconDemo = document.querySelector<LmFileIcon>('#file-icon-demo');
-const fileIconFormat = document.querySelector<HTMLSelectElement>('#file-icon-format');
-const fileIconSize = document.querySelector<HTMLSelectElement>('#file-icon-size');
-const fileIconColor = document.querySelector<HTMLSelectElement>('#file-icon-color');
-const fileIconExtensionColor = document.querySelector<HTMLSelectElement>(
-  '#file-icon-extension-color',
-);
+const fileIconFormat = document.querySelector<LmSelect>('#file-icon-format');
+const fileIconKind = document.querySelector<LmSelect>('#file-icon-kind');
+const fileIconSize = document.querySelector<LmSelect>('#file-icon-size');
+const fileIconColor = document.querySelector<LmSelect>('#file-icon-color');
+const fileIconExtensionColor = document.querySelector<LmSelect>('#file-icon-extension-color');
 const fileIconStatus = document.querySelector<HTMLElement>('#file-icon-status');
 
 function updateFileIconDemo(): void {
   if (!fileIconDemo || !fileIconFormat) return;
   const [mimeType = '', filename = 'file'] = fileIconFormat.value.split('|');
-  fileIconDemo.mimeType = mimeType;
-  fileIconDemo.name = filename;
+  const kind = (fileIconKind?.value ?? 'file') as LmFileIcon['kind'];
+  fileIconDemo.kind = kind;
+  fileIconDemo.mimeType = kind === 'file' ? mimeType : '';
+  fileIconDemo.name = kind === 'directory' ? 'src' : kind === 'link' ? 'latest' : filename;
   if (fileIconSize) fileIconDemo.size = fileIconSize.value as LmFileIcon['size'];
   fileIconDemo.color = fileIconColor?.value ?? '';
   fileIconDemo.extensionColor = fileIconExtensionColor?.value ?? '';
   if (fileIconStatus) {
-    fileIconStatus.textContent = `${fileIconDemo.category} · ${filename}`;
+    fileIconStatus.textContent = `${fileIconDemo.category} · ${fileIconDemo.name}`;
   }
 }
 
-for (const select of [fileIconFormat, fileIconSize, fileIconColor, fileIconExtensionColor]) {
-  select?.addEventListener('change', updateFileIconDemo);
+for (const select of [
+  fileIconFormat,
+  fileIconKind,
+  fileIconSize,
+  fileIconColor,
+  fileIconExtensionColor,
+]) {
+  select?.addEventListener('lm-change', updateFileIconDemo);
 }
 updateFileIconDemo();
 

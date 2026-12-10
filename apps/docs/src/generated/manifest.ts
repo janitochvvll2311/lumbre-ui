@@ -3825,7 +3825,7 @@ export const components: ComponentDoc[] = [
     "tagName": "lm-file-icon",
     "name": "LmFileIcon",
     "summary": "File icon by MIME type with an integrated extension badge.",
-    "description": "A MIME-aware file icon with the extension drawn over the document shape.\n\nIt is presentational: it never reads or uploads the file. The category is\nresolved from a strict MIME catalog with optional extension qualifiers, and\nthe extension badge is part of the icon. Use `label` when the icon stands\nalone; without it the icon is decorative and the surrounding text should\nname the file.",
+    "description": "A MIME-aware file icon with the extension drawn over the document shape.\n\nIt is presentational: it never reads or uploads the file. The category is\nresolved from a strict MIME catalog with optional extension qualifiers, and\nthe extension badge is part of the icon. Directories and symbolic links can\nbe represented with `kind`. Use `label` when the icon stands alone; without\nit the icon is decorative and the surrounding text should name the file.",
     "attributes": [
       {
         "name": "color",
@@ -3844,6 +3844,12 @@ export const components: ComponentDoc[] = [
         "type": "string",
         "default": "''",
         "description": "Color applied to the extension badge text. Empty inherits the theme color."
+      },
+      {
+        "name": "kind",
+        "type": "FileIconKind",
+        "default": "'file'",
+        "description": "Entry kind. Directories and links override MIME detection."
       },
       {
         "name": "label",
@@ -3900,6 +3906,12 @@ export const components: ComponentDoc[] = [
         "type": "File | undefined",
         "default": "undefined",
         "description": "File supplying the name, MIME type and extension."
+      },
+      {
+        "name": "kind",
+        "type": "FileIconKind",
+        "default": "'file'",
+        "description": "Entry kind. Directories and links override MIME detection."
       },
       {
         "name": "label",
