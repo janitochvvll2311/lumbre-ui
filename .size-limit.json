@@ -242,13 +242,13 @@
   {
     "name": "lm-panel-zone",
     "path": "packages/components/dist/panel-zone/index.js",
-    "limit": "3.4 kB",
+    "limit": "3.8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-panel-group",
     "path": "packages/components/dist/panel-group/index.js",
-    "limit": "5.35 kB",
+    "limit": "5.8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

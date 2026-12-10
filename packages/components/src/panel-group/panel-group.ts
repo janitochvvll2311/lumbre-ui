@@ -32,8 +32,11 @@ export type ResizeModifier = 'alt' | 'ctrl' | 'meta' | 'shift' | 'none';
  *
  * @part base - The layout container.
  * @part resize-handle - The divider handle assigned by the parent group.
+ * @part resize-grip - The grip shown on hover, focus or while resizing.
  *
  * @cssprop --lm-panel-zone-border - Divider color.
+ * @cssprop --lm-panel-divider-size - Divider hit area.
+ * @cssprop --lm-panel-divider-width - Visible divider thickness.
  *
  * @fires lm-panel-resize - Emitted after resizing. `detail` has `orientation` and `sizes`.
  * @fires lm-panel-move - Emitted after moving a panel between zones.
@@ -92,6 +95,7 @@ export class LmPanelGroup extends LumbreElement {
   private lastPointerY = 0;
   private splitTimer: ReturnType<typeof setTimeout> | null = null;
   private splitCandidate: LmPanelZone | null = null;
+  private resizingChild: HTMLElement | null = null;
 
   private readonly resizable = new ResizeGesture(this, {
     orientation: () => this.orientation,
@@ -104,6 +108,7 @@ export class LmPanelGroup extends LumbreElement {
     onEnd: () => {
       this.dragSizes = [];
       this.resizeMode = 'proportional';
+      this.clearResizeVisual();
       this.emitResize();
     },
   });
@@ -166,6 +171,7 @@ export class LmPanelGroup extends LumbreElement {
     this.removeEventListener('pointerdown', this.handlePointerDown);
     this.removeEventListener('keydown', this.handleKeydown);
     this.clearSplitDwell();
+    this.clearResizeVisual();
     this.resizable.destroy();
     this.relocation.destroy();
     super.disconnectedCallback();
@@ -192,7 +198,9 @@ export class LmPanelGroup extends LumbreElement {
         aria-valuemax="100"
         aria-valuenow=${Math.round(Number.isFinite(this.size) ? this.size : 0)}
         aria-label=${msg('Resize panels', { id: 'panelGroup.resize' })}
-      ></div>
+      >
+        <span part="resize-grip" class="resize-grip" aria-hidden="true"></span>
+      </div>
       <div part="drag-ghost" class="drag-ghost" ?hidden=${!this.dragActive} aria-hidden="true">
         ${this.dragLabel}
       </div>`;
@@ -323,6 +331,11 @@ export class LmPanelGroup extends LumbreElement {
     }
   }
 
+  private clearResizeVisual(): void {
+    this.resizingChild?.removeAttribute('data-resizing');
+    this.resizingChild = null;
+  }
+
   private emitResize(): void {
     this.emit('lm-panel-resize', {
       orientation: this.orientation,
@@ -362,6 +375,9 @@ export class LmPanelGroup extends LumbreElement {
     const result = this.childFromHandle(event);
     if (!result) return;
     event.stopPropagation();
+    this.clearResizeVisual();
+    this.resizingChild = result.child;
+    result.child.setAttribute('data-resizing', '');
     this.resizable.start(result.index, event);
   };
 
@@ -812,12 +828,14 @@ export class LmPanelGroup extends LumbreElement {
     const rtl = orientation === 'horizontal' && getComputedStyle(this).direction === 'rtl';
     const direction = (positive ? 1 : -1) * (rtl ? -1 : 1);
     this.dragSizes = this.layoutChildren.map((child) => child.size);
+    result.child.setAttribute('data-resizing', '');
     this.applyDelta(
       result.index,
       direction * step,
       this.modifierPressed(event) ? 'pair' : 'proportional',
     );
     this.dragSizes = [];
+    result.child.removeAttribute('data-resizing');
     this.emitResize();
   };
 

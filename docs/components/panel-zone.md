@@ -75,14 +75,15 @@ Stack:
 
 ### Parts
 
-| Part            | Description                          |
-| --------------- | ------------------------------------ |
-| `base`          | The zone container                   |
-| `tablist`       | The internal tab strip               |
-| `tab`           | Forwarded base of the generated tab  |
-| `tab-close`     | Forwarded close control of the tab   |
-| `panels`        | The themed panel scroller            |
-| `resize-handle` | Divider handle assigned by the group |
+| Part            | Description                                  |
+| --------------- | -------------------------------------------- |
+| `base`          | The zone container                           |
+| `tablist`       | The internal tab strip                       |
+| `tab`           | Forwarded base of the generated tab          |
+| `tab-close`     | Forwarded close control of the tab           |
+| `panels`        | The themed panel scroller                    |
+| `resize-handle` | Divider handle assigned by the group         |
+| `resize-grip`   | Grip shown on hover, focus or while resizing |
 
 ### Events
 
@@ -93,14 +94,16 @@ Stack:
 
 ### CSS custom properties
 
-| Property                        | Description              |
-| ------------------------------- | ------------------------ |
-| `--lm-panel-zone-bg`            | Zone background          |
-| `--lm-panel-zone-border`        | Tab strip border         |
-| `--lm-panel-zone-tab-gap`       | Space between tabs       |
-| `--lm-panel-zone-tab-height`    | Tab strip minimum height |
-| `--lm-panel-zone-stack-gap`     | Space between panels     |
-| `--lm-panel-zone-stack-padding` | Stack padding            |
+| Property                        | Description                  |
+| ------------------------------- | ---------------------------- |
+| `--lm-panel-zone-bg`            | Zone background              |
+| `--lm-panel-zone-border`        | Tab strip and divider border |
+| `--lm-panel-divider-size`       | Divider hit area             |
+| `--lm-panel-divider-width`      | Visible divider thickness    |
+| `--lm-panel-zone-tab-gap`       | Space between tabs           |
+| `--lm-panel-zone-tab-height`    | Tab strip minimum height     |
+| `--lm-panel-zone-stack-gap`     | Space between panels         |
+| `--lm-panel-zone-stack-padding` | Stack padding                |
 
 ## Behavior
 
