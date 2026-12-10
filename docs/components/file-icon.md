@@ -22,12 +22,16 @@ const icon = document.createElement('lm-file-icon');
 icon.file = file;
 ```
 
-Standalone with a name:
+Standalone with a name and MIME type:
 
 ```html
-<lm-file-icon name="report.final.pdf" label="PDF report"></lm-file-icon>
-<lm-file-icon name="photo.png" label="Photo"></lm-file-icon>
-<lm-file-icon name="budget.xlsx" label="Budget spreadsheet"></lm-file-icon>
+<lm-file-icon name="report.final.pdf" mime-type="application/pdf" label="PDF report"></lm-file-icon>
+<lm-file-icon name="photo.png" mime-type="image/png" label="Photo"></lm-file-icon>
+<lm-file-icon
+  name="budget.xlsx"
+  mime-type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  label="Budget spreadsheet"
+></lm-file-icon>
 ```
 
 Without a file, pass the MIME type and extension explicitly:
@@ -39,15 +43,18 @@ Without a file, pass the MIME type and extension explicitly:
 Sizes:
 
 ```html
-<lm-file-icon name="notes.md" size="sm"></lm-file-icon>
-<lm-file-icon name="notes.md" size="lg"></lm-file-icon>
+<lm-file-icon name="notes.md" mime-type="text/markdown" size="sm"></lm-file-icon>
+<lm-file-icon name="notes.md" mime-type="text/markdown" size="lg"></lm-file-icon>
 ```
 
 Use it decoratively next to the file name, or pass `label` when the icon is the
 only content:
 
 ```html
-<span><lm-file-icon name="archive.tar.gz"></lm-file-icon> archive.tar.gz</span>
+<span>
+  <lm-file-icon name="archive.tar.gz" mime-type="application/gzip"></lm-file-icon>
+  archive.tar.gz
+</span>
 ```
 
 ## API
@@ -68,37 +75,68 @@ only content:
 ```ts
 import { resolveFileIconCategory, resolveFileIconExtension } from '@lumbre-ui/components/file-icon';
 
-resolveFileIconCategory({ name: 'data.csv' }); // 'spreadsheet'
+resolveFileIconCategory({ name: 'data.csv', mimeType: 'text/plain' }); // 'spreadsheet'
+resolveFileIconCategory({ name: 'file', mimeType: 'application/octet-stream' }); // 'file'
 resolveFileIconExtension({ name: 'archive.tar.gz' }); // 'gz'
 ```
 
 ### Categories
 
-| Category       | Example extensions                                  | Icon                |
-| -------------- | --------------------------------------------------- | ------------------- |
-| `image`        | `png`, `jpg`, `gif`, `webp`, `avif`, `svg`          | `file-image`        |
-| `audio`        | `mp3`, `wav`, `ogg`, `flac`, `m4a`                  | `file-audio`        |
-| `video`        | `mp4`, `webm`, `mov`, `mkv`, `avi`                  | `file-video`        |
-| `text`         | `txt`, `md`, `log`, `rtf`                           | `file-text`         |
-| `code`         | `js`, `ts`, `tsx`, `py`, `go`, `rs`, `css`, `html`  | `file-code`         |
-| `config`       | `json`, `yaml`, `toml`, `ini`, `.env`, `Dockerfile` | `file-json`         |
-| `spreadsheet`  | `csv`, `tsv`, `xls`, `xlsx`, `ods`, `numbers`       | `file-spreadsheet`  |
-| `presentation` | `ppt`, `pptx`, `odp`, `key`                         | `file-chart-column` |
-| `document`     | `doc`, `docx`, `odt`, `pages`                       | `file-text`         |
-| `pdf`          | `pdf`                                               | `file-text`         |
-| `archive`      | `zip`, `rar`, `7z`, `tar`, `gz`, `xz`, `iso`        | `file-archive`      |
-| `database`     | `db`, `sqlite`, `sqlite3`, `sql`, `mdb`             | `file-database`     |
-| `font`         | `ttf`, `otf`, `woff`, `woff2`                       | `file-type`         |
-| `design`       | `psd`, `ai`, `fig`, `sketch`, `xd`, `indd`          | `file-pen`          |
-| `ebook`        | `epub`, `mobi`, `azw`, `azw3`, `fb2`                | `file-text`         |
-| `cad`          | `dwg`, `dxf`, `stl`, `obj`, `step`                  | `file-box`          |
-| `executable`   | `exe`, `msi`, `app`, `deb`, `rpm`, `apk`            | `file-cog`          |
-| `certificate`  | `pem`, `crt`, `cer`, `key`, `p12`, `pfx`            | `file-key`          |
-| `file`         | anything else                                       | `file`              |
+| Category       | Example extensions                                 | Icon                |
+| -------------- | -------------------------------------------------- | ------------------- |
+| `image`        | `png`, `jpg`, `gif`, `webp`, `avif`, `svg`         | `file-image`        |
+| `audio`        | `mp3`, `wav`, `ogg`, `flac`, `m4a`                 | `file-audio`        |
+| `video`        | `mp4`, `webm`, `mov`, `mkv`, `avi`                 | `file-video`        |
+| `text`         | `txt`, `md`, `log`, `rtf`                          | `file-text`         |
+| `code`         | `js`, `ts`, `tsx`, `py`, `go`, `rs`, `css`, `html` | `file-code`         |
+| `config`       | `json`, `yaml`, `toml`, `ini`, `xml`               | `file-json`         |
+| `spreadsheet`  | `csv`, `tsv`, `xls`, `xlsx`, `ods`, `numbers`      | `file-spreadsheet`  |
+| `presentation` | `ppt`, `pptx`, `odp`, `key`                        | `file-chart-column` |
+| `document`     | `doc`, `docx`, `odt`, `pages`                      | `file-text`         |
+| `pdf`          | `pdf`                                              | `file-text`         |
+| `archive`      | `zip`, `rar`, `7z`, `tar`, `gz`, `xz`, `iso`       | `file-archive`      |
+| `database`     | `db`, `sqlite`, `sqlite3`, `sql`, `mdb`            | `file-database`     |
+| `font`         | `ttf`, `otf`, `woff`, `woff2`                      | `file-type`         |
+| `design`       | `psd`, `ai`, `fig`, `sketch`, `xd`, `indd`         | `file-pen`          |
+| `ebook`        | `epub`, `mobi`, `azw`, `azw3`, `fb2`               | `file-text`         |
+| `cad`          | `dwg`, `dxf`, `stl`, `obj`, `step`                 | `file-box`          |
+| `executable`   | `exe`, `msi`, `app`, `deb`, `rpm`, `apk`           | `file-cog`          |
+| `certificate`  | `pem`, `crt`, `cer`, `key`, `p12`, `pfx`           | `file-key`          |
+| `file`         | anything else                                      | `file`              |
 
-MIME type wins when it identifies a category. Generic MIME values such as
-`text/plain`, `application/octet-stream` or an empty type fall back to the name
-and extension, so a CSV saved as `text/plain` still uses the spreadsheet icon.
+The extension examples are descriptive. Detection uses the MIME type first:
+`text/plain` with a `.csv` name uses the spreadsheet icon because the catalog
+has an explicit `text/plain.{csv,tsv}` rule. Generic MIME values such as
+`application/octet-stream`, an empty type or a missing MIME type fall back to
+the generic `file` icon; the extension is still drawn as a badge.
+
+### MIME matching
+
+The catalog has two MIME levels and a generic fallback:
+
+1. **Precise**: both MIME parts are defined, such as `text/csv` or
+   `application/pdf`. Extension qualifiers can refine the match.
+2. **Family**: only the first part is defined, such as `image/*` or `font`.
+3. **Fallback**: `*` or an empty pattern uses the generic file icon.
+
+Catalog patterns support these forms:
+
+| Pattern                       | Example                                      | Meaning                                   |
+| ----------------------------- | -------------------------------------------- | ----------------------------------------- |
+| `family/subtype.extension`    | `text/plain.json`                            | Exact MIME limited to one extension       |
+| `family/subtype.{ext1, ext2}` | `text/plain.{csv,tsv}`                       | Exact MIME limited to a set of extensions |
+| `family/subtype.*`            | `text/plain.*`                               | Exact MIME with any extension             |
+| `family/subtype`              | `application/pdf`                            | Same as `.*`                              |
+| `family/{sub1, sub2}`         | `application/{zip,x-rar-compressed,vnd.rar}` | Several exact subtypes in the same family |
+| `family/*`                    | `image/*`                                    | Any subtype in the family                 |
+| `family`                      | `font`                                       | Same as `family/*`                        |
+| `*` or empty                  | `*`                                          | Generic fallback                          |
+
+Dots inside a MIME subtype are supported. For a definition such as
+`application/vnd.openxmlformats-officedocument.wordprocessingml.document`, the
+parser keeps both a full-subtype interpretation and a possible extension
+qualifier; the actual file MIME decides which one applies. Use braces when a
+subtype contains dots and an extension qualifier is also needed.
 
 ### Parts
 

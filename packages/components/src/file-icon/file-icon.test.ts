@@ -25,14 +25,14 @@ describe('resolveFileIconCategory', () => {
     ['notes.txt', 'text/plain', 'text'],
     ['app.ts', 'text/plain', 'code'],
     ['data.csv', 'text/plain', 'spreadsheet'],
+    ['data.csv', 'text/csv', 'spreadsheet'],
+    ['config.json', 'text/plain', 'config'],
     ['package.json', 'application/json', 'config'],
     ['report.pdf', 'application/pdf', 'pdf'],
     ['bundle.zip', 'application/zip', 'archive'],
-    ['data.sqlite', 'application/octet-stream', 'database'],
     ['font.woff2', 'font/woff2', 'font'],
-    ['mockup.fig', 'application/octet-stream', 'design'],
     ['book.epub', 'application/epub+zip', 'ebook'],
-    ['model.stl', 'application/octet-stream', 'cad'],
+    ['model.stl', 'model/stl', 'cad'],
     ['setup.exe', 'application/x-msdownload', 'executable'],
     ['cert.pem', 'application/x-pem-file', 'certificate'],
     ['unknown.zzz', 'application/octet-stream', 'file'],
@@ -40,24 +40,69 @@ describe('resolveFileIconCategory', () => {
     expect(resolveFileIconCategory({ file: file(name, type) })).toBe(category);
   });
 
-  it('prefers a specific name extension over a generic text MIME type', () => {
-    expect(resolveFileIconCategory({ file: file('data.csv', 'text/plain') })).toBe('spreadsheet');
+  it('matches exact subtypes before the family pattern', () => {
+    expect(resolveFileIconCategory({ file: file('data.csv', 'text/csv') })).toBe('spreadsheet');
+    expect(resolveFileIconCategory({ file: file('page.html', 'text/html') })).toBe('code');
+    expect(resolveFileIconCategory({ file: file('notes.txt', 'text/plain') })).toBe('text');
   });
 
-  it('prefers a specific MIME type over a misleading extension', () => {
+  it('uses extension qualifiers to refine a generic MIME type', () => {
+    expect(resolveFileIconCategory({ file: file('data.csv', 'text/plain') })).toBe('spreadsheet');
+    expect(resolveFileIconCategory({ file: file('data.tsv', 'text/plain') })).toBe('spreadsheet');
+    expect(resolveFileIconCategory({ file: file('config.json', 'text/plain') })).toBe('config');
+    expect(resolveFileIconCategory({ file: file('index.html', 'text/plain') })).toBe('code');
+  });
+
+  it('supports dotted MIME subtypes without confusing them with extensions', () => {
+    expect(resolveFileIconCategory({ file: file('bundle.rar', 'application/vnd.rar') })).toBe(
+      'archive',
+    );
+    expect(
+      resolveFileIconCategory({
+        file: file(
+          'report.docx',
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        ),
+      }),
+    ).toBe('document');
+  });
+
+  it('supports family shorthand', () => {
+    expect(resolveFileIconCategory({ file: file('icon.woff2', 'font/woff2') })).toBe('font');
+  });
+
+  it('prefers the MIME type over the extension', () => {
     expect(resolveFileIconCategory({ file: file('photo.txt', 'image/png') })).toBe('image');
   });
 
-  it('detects special filenames without an extension', () => {
-    expect(resolveFileIconCategory({ name: 'Dockerfile' })).toBe('config');
-    expect(resolveFileIconCategory({ name: 'Makefile' })).toBe('code');
-    expect(resolveFileIconCategory({ name: '.gitignore' })).toBe('config');
-    expect(resolveFileIconCategory({ name: '.env.local' })).toBe('config');
+  it('does not select a category from the extension alone', () => {
+    expect(resolveFileIconCategory({ name: 'data.csv' })).toBe('file');
+    expect(resolveFileIconCategory({ file: file('photo.png', '') })).toBe('file');
+    expect(resolveFileIconCategory({ file: file('report.pdf', 'application/octet-stream') })).toBe(
+      'file',
+    );
+    expect(resolveFileIconCategory({ name: 'Dockerfile' })).toBe('file');
   });
 
-  it('accepts explicit MIME and extension values', () => {
+  it('falls back to the generic icon for unknown or missing MIME types', () => {
+    expect(resolveFileIconCategory({ file: file('file.zzz', 'application/octet-stream') })).toBe(
+      'file',
+    );
+    expect(resolveFileIconCategory({ name: 'file' })).toBe('file');
+  });
+
+  it('accepts explicit MIME and extension overrides', () => {
     expect(resolveFileIconCategory({ name: 'file', mimeType: 'application/pdf' })).toBe('pdf');
-    expect(resolveFileIconCategory({ name: 'file', extension: '.xlsx' })).toBe('spreadsheet');
+    expect(
+      resolveFileIconCategory({ name: 'data.csv', mimeType: 'text/plain', extension: 'csv' }),
+    ).toBe('spreadsheet');
+    expect(
+      resolveFileIconCategory({
+        name: 'data.unknown',
+        mimeType: 'text/csv',
+        extension: 'csv',
+      }),
+    ).toBe('spreadsheet');
   });
 });
 
@@ -96,16 +141,24 @@ describe('lm-file-icon', () => {
     expect(icon.shadowRoot?.querySelector('[part~="extension"]')?.textContent).toBe('XLS');
   });
 
-  it('works without a file', async () => {
-    const icon = createIcon({ name: 'notes.md' });
+  it('works without a file when the MIME type is provided', async () => {
+    const icon = createIcon({ name: 'notes.md', mimeType: 'text/markdown' });
     await icon.updateComplete;
 
     expect(icon.category).toBe('text');
     expect(icon.shadowRoot?.querySelector('[part~="extension"]')?.textContent).toBe('MD');
   });
 
+  it('falls back to the generic icon without a MIME type', async () => {
+    const icon = createIcon({ name: 'notes.md' });
+    await icon.updateComplete;
+
+    expect(icon.category).toBe('file');
+    expect(icon.shadowRoot?.querySelector('[part~="extension"]')?.textContent).toBe('MD');
+  });
+
   it('exposes an accessible name when label is set', async () => {
-    const icon = createIcon({ name: 'photo.png', label: 'Photo' });
+    const icon = createIcon({ name: 'photo.png', mimeType: 'image/png', label: 'Photo' });
     await icon.updateComplete;
 
     const base = icon.shadowRoot?.querySelector('[part~="base"]');

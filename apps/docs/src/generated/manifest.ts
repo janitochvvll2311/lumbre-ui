@@ -3825,7 +3825,7 @@ export const components: ComponentDoc[] = [
     "tagName": "lm-file-icon",
     "name": "LmFileIcon",
     "summary": "File icon by MIME type with an integrated extension badge.",
-    "description": "A MIME-aware file icon with the extension drawn over the document shape.\n\nIt is presentational: it never reads or uploads the file. The category is\ninferred from the MIME type or extension, and the extension badge is part of\nthe icon. Use `label` when the icon stands alone; without it the icon is\ndecorative and the surrounding text should name the file.",
+    "description": "A MIME-aware file icon with the extension drawn over the document shape.\n\nIt is presentational: it never reads or uploads the file. The category is\nresolved from a strict MIME catalog with optional extension qualifiers, and\nthe extension badge is part of the icon. Use `label` when the icon stands\nalone; without it the icon is decorative and the surrounding text should\nname the file.",
     "attributes": [
       {
         "name": "extension",

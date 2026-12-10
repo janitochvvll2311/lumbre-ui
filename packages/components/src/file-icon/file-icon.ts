@@ -56,263 +56,219 @@ const CATEGORY_ICONS: Record<FileIconCategory, string> = {
   file: 'file',
 };
 
-const MIME_CATEGORIES: Record<string, FileIconCategory> = {
-  'application/epub+zip': 'ebook',
-  'application/figma': 'design',
-  'application/font-woff': 'font',
-  'application/graphql': 'code',
-  'application/gzip': 'archive',
-  'application/illustrator': 'design',
-  'application/java-archive': 'executable',
-  'application/javascript': 'code',
-  'application/json': 'config',
-  'application/ld+json': 'config',
-  'application/msword': 'document',
-  'application/octet-stream': 'file',
-  'application/pdf': 'pdf',
-  'application/pgp-keys': 'certificate',
-  'application/postscript': 'design',
-  'application/rtf': 'document',
-  'application/sketch': 'design',
-  'application/sql': 'database',
-  'application/toml': 'config',
-  'application/typescript': 'code',
-  'application/vnd.adobe.photoshop': 'design',
-  'application/vnd.amazon.ebook': 'ebook',
-  'application/vnd.debian.binary-package': 'executable',
-  'application/vnd.ms-excel': 'spreadsheet',
-  'application/vnd.ms-fontobject': 'font',
-  'application/vnd.ms-powerpoint': 'presentation',
-  'application/vnd.oasis.opendocument.presentation': 'presentation',
-  'application/vnd.oasis.opendocument.spreadsheet': 'spreadsheet',
-  'application/vnd.oasis.opendocument.text': 'document',
-  'application/vnd.openxmlformats-officedocument.presentationml.presentation': 'presentation',
-  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'spreadsheet',
-  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'document',
-  'application/vnd.rar': 'archive',
-  'application/x-7z-compressed': 'archive',
-  'application/x-bzip2': 'archive',
-  'application/x-gzip': 'archive',
-  'application/x-httpd-php': 'code',
-  'application/x-javascript': 'code',
-  'application/x-msdownload': 'executable',
-  'application/x-msi': 'executable',
-  'application/x-pkcs12': 'certificate',
-  'application/x-rar-compressed': 'archive',
-  'application/x-rpm': 'executable',
-  'application/x-sh': 'code',
-  'application/x-sqlite3': 'database',
-  'application/x-tar': 'archive',
-  'application/x-x509-ca-cert': 'certificate',
-  'application/x-xz': 'archive',
-  'application/xml': 'config',
-  'application/yaml': 'config',
-  'application/zip': 'archive',
-  'application/zstd': 'archive',
-  'font/otf': 'font',
-  'font/ttf': 'font',
-  'font/woff': 'font',
-  'font/woff2': 'font',
-  'text/css': 'code',
-  'text/csv': 'spreadsheet',
-  'text/html': 'code',
-  'text/javascript': 'code',
-  'text/markdown': 'text',
-  'text/tab-separated-values': 'spreadsheet',
-  'text/xml': 'config',
-};
+interface FileIconDefinition {
+  category: FileIconCategory;
+  /**
+   * MIME pattern. Supported forms:
+   * `family/subtype.ext`, `family/subtype.{ext1, ext2}`,
+   * `family/subtype.*`, `family/subtype`, `family/{sub1, sub2}`,
+   * `family/*`, `family`, `*` or an empty string.
+   */
+  match: string;
+}
 
-const EXTENSION_CATEGORIES: Record<string, FileIconCategory> = {
-  '7z': 'archive',
-  aac: 'audio',
-  ai: 'design',
-  apk: 'executable',
-  app: 'executable',
-  appimage: 'executable',
-  asc: 'certificate',
-  avi: 'video',
-  avif: 'image',
-  azw: 'ebook',
-  azw3: 'ebook',
-  bash: 'code',
-  bat: 'executable',
-  bmp: 'image',
-  bz2: 'archive',
-  c: 'code',
-  cc: 'code',
-  cer: 'certificate',
-  cfg: 'config',
-  cjs: 'code',
-  clj: 'code',
-  cljs: 'code',
-  cmd: 'executable',
-  conf: 'config',
-  cpp: 'code',
-  crt: 'certificate',
-  cs: 'code',
-  css: 'code',
-  csv: 'spreadsheet',
-  cxx: 'code',
-  dart: 'code',
-  db: 'database',
-  dbf: 'database',
-  deb: 'executable',
-  dmg: 'archive',
-  doc: 'document',
-  docx: 'document',
-  dockerfile: 'config',
-  dwg: 'cad',
-  dxf: 'cad',
-  ejs: 'code',
-  elm: 'code',
-  env: 'config',
-  eps: 'design',
-  epub: 'ebook',
-  erl: 'code',
-  ex: 'code',
-  exe: 'executable',
-  exs: 'code',
-  fb2: 'ebook',
-  fig: 'design',
-  fish: 'code',
-  flac: 'audio',
-  gif: 'image',
-  go: 'code',
-  gpg: 'certificate',
-  gql: 'code',
-  graphql: 'code',
-  gz: 'archive',
-  h: 'code',
-  hbs: 'code',
-  heic: 'image',
-  heif: 'image',
-  hpp: 'code',
-  hs: 'code',
-  htm: 'code',
-  html: 'code',
-  ico: 'image',
-  iges: 'cad',
-  igs: 'cad',
-  indd: 'design',
-  ini: 'config',
-  iso: 'archive',
-  jar: 'executable',
-  java: 'code',
-  jks: 'certificate',
-  jpeg: 'image',
-  jpg: 'image',
-  js: 'code',
-  json: 'config',
-  json5: 'config',
-  jsonc: 'config',
-  jsx: 'code',
-  key: 'certificate',
-  kt: 'code',
-  kts: 'code',
-  less: 'code',
-  lock: 'config',
-  log: 'text',
-  lua: 'code',
-  m4a: 'audio',
-  m4v: 'video',
-  md: 'text',
-  mdb: 'database',
-  mjs: 'code',
-  mkv: 'video',
-  mobi: 'ebook',
-  mov: 'video',
-  mp3: 'audio',
-  mp4: 'video',
-  mpeg: 'video',
-  mpg: 'video',
-  msi: 'executable',
-  numbers: 'spreadsheet',
-  oga: 'audio',
-  ogg: 'audio',
-  ogv: 'video',
-  opus: 'audio',
-  ods: 'spreadsheet',
-  odt: 'document',
-  odp: 'presentation',
-  otf: 'font',
-  pages: 'document',
-  pem: 'certificate',
-  pfx: 'certificate',
-  php: 'code',
-  p12: 'certificate',
-  plist: 'config',
-  png: 'image',
-  ppt: 'presentation',
-  pptx: 'presentation',
-  properties: 'config',
-  ps1: 'code',
-  psd: 'design',
-  py: 'code',
-  rar: 'archive',
-  rb: 'code',
-  rpm: 'executable',
-  rs: 'code',
-  rtf: 'document',
-  sass: 'code',
-  scala: 'code',
-  scss: 'code',
-  sh: 'code',
-  sketch: 'design',
-  sql: 'database',
-  sqlite: 'database',
-  sqlite3: 'database',
-  stl: 'cad',
-  step: 'cad',
-  stp: 'cad',
-  svelte: 'code',
-  swift: 'code',
-  tar: 'archive',
-  tbz2: 'archive',
-  tgz: 'archive',
-  tif: 'image',
-  tiff: 'image',
-  toml: 'config',
-  ts: 'code',
-  tsv: 'spreadsheet',
-  tsx: 'code',
-  ttf: 'font',
-  txt: 'text',
-  vue: 'code',
-  war: 'executable',
-  wav: 'audio',
-  webm: 'video',
-  webp: 'image',
-  wma: 'audio',
-  woff: 'font',
-  woff2: 'font',
-  xd: 'design',
-  xls: 'spreadsheet',
-  xlsx: 'spreadsheet',
-  xml: 'config',
-  xz: 'archive',
-  yaml: 'config',
-  yml: 'config',
-  zip: 'archive',
-  zsh: 'code',
-  zst: 'archive',
-};
+interface FileIconPattern {
+  category: FileIconCategory;
+  family: string;
+  subtypes: readonly string[];
+  extensions: readonly string[];
+  score: readonly [number, number, number];
+  order: number;
+}
 
-const SPECIAL_NAMES: Record<string, FileIconCategory> = {
-  '.babelrc': 'config',
-  '.dockerignore': 'config',
-  '.editorconfig': 'config',
-  '.eslintrc': 'config',
-  '.gitattributes': 'config',
-  '.gitignore': 'config',
-  '.npmrc': 'config',
-  '.prettierrc': 'config',
-  dockerfile: 'config',
-  licence: 'text',
-  license: 'text',
-  makefile: 'code',
-  notice: 'text',
-  readme: 'text',
-};
+/**
+ * Built-in catalog. Precise definitions are declared before family patterns so
+ * equal scores keep the first one; the generic fallback stays last.
+ */
+const FILE_ICON_DEFINITIONS: readonly FileIconDefinition[] = [
+  { category: 'image', match: 'image/*' },
+  { category: 'audio', match: 'audio/*' },
+  { category: 'video', match: 'video/*' },
+  { category: 'font', match: 'font' },
+  { category: 'text', match: 'text/*' },
+  { category: 'cad', match: 'model/*' },
+
+  { category: 'text', match: 'text/plain.*' },
+  { category: 'config', match: 'text/plain.json' },
+  {
+    category: 'config',
+    match: 'text/plain.{yaml,yml,toml,ini,cfg,conf,env,properties}',
+  },
+  {
+    category: 'code',
+    match:
+      'text/plain.{html,htm,css,js,mjs,cjs,ts,tsx,jsx,py,go,rs,rb,php,java,c,h,cpp,cs,swift,kt,sh,bash}',
+  },
+  { category: 'spreadsheet', match: 'text/plain.{csv,tsv}' },
+  { category: 'spreadsheet', match: 'text/csv' },
+  { category: 'spreadsheet', match: 'text/tab-separated-values' },
+  { category: 'code', match: 'text/{html,htm,css,javascript,ecmascript}' },
+  { category: 'config', match: 'text/{xml,yaml}' },
+  { category: 'text', match: 'text/markdown' },
+
+  { category: 'config', match: 'application/{json,ld+json,xml,yaml,x-yaml,toml}' },
+  {
+    category: 'code',
+    match: 'application/{javascript,x-javascript,typescript,x-typescript,x-sh,x-httpd-php,graphql}',
+  },
+  { category: 'database', match: 'application/sql' },
+  { category: 'pdf', match: 'application/pdf' },
+  {
+    category: 'document',
+    match:
+      'application/{msword,rtf,vnd.openxmlformats-officedocument.wordprocessingml.document,vnd.oasis.opendocument.text}',
+  },
+  {
+    category: 'spreadsheet',
+    match:
+      'application/{vnd.ms-excel,vnd.openxmlformats-officedocument.spreadsheetml.sheet,vnd.oasis.opendocument.spreadsheet}',
+  },
+  {
+    category: 'presentation',
+    match:
+      'application/{vnd.ms-powerpoint,vnd.openxmlformats-officedocument.presentationml.presentation,vnd.oasis.opendocument.presentation}',
+  },
+  {
+    category: 'archive',
+    match:
+      'application/{zip,x-rar-compressed,vnd.rar,x-7z-compressed,x-tar,gzip,x-gzip,x-bzip2,x-xz,zstd,x-iso9660-image}',
+  },
+  { category: 'database', match: 'application/{x-sqlite3,vnd.sqlite3}' },
+  { category: 'font', match: 'application/{font-woff,vnd.ms-fontobject}' },
+  {
+    category: 'design',
+    match: 'application/{illustrator,vnd.adobe.photoshop,sketch,figma,postscript}',
+  },
+  {
+    category: 'ebook',
+    match: 'application/{epub+zip,vnd.amazon.ebook,x-mobipocket-ebook}',
+  },
+  {
+    category: 'executable',
+    match:
+      'application/{x-msdownload,x-msi,vnd.debian.binary-package,x-rpm,java-archive,x-appimage}',
+  },
+  {
+    category: 'certificate',
+    match: 'application/{pgp-keys,x-x509-ca-cert,x-x509-user-cert,x-pkcs12,x-pem-file}',
+  },
+  { category: 'file', match: '*' },
+];
+
+function parseList(value: string): string[] {
+  const trimmed = value.trim().toLowerCase();
+  if (!trimmed || trimmed === '*') return ['*'];
+
+  const content = trimmed.startsWith('{') && trimmed.endsWith('}') ? trimmed.slice(1, -1) : trimmed;
+  const items = content
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return items.length ? items : ['*'];
+}
+
+function makePattern(
+  definition: FileIconDefinition,
+  family: string,
+  subtypes: readonly string[],
+  extensions: readonly string[],
+  order: number,
+): FileIconPattern {
+  const familyScore = family === '*' ? 0 : 1;
+  const subtypeScore = subtypes.includes('*') ? 0 : subtypes.length === 1 ? 2 : 1;
+  const extensionScore = extensions.includes('*') ? 0 : extensions.length === 1 ? 2 : 1;
+
+  return {
+    category: definition.category,
+    family,
+    subtypes,
+    extensions,
+    score: [familyScore, subtypeScore, extensionScore],
+    order,
+  };
+}
+
+function parseDefinition(definition: FileIconDefinition, order: number): FileIconPattern[] {
+  const match = definition.match.trim();
+  if (!match || match === '*') {
+    return [makePattern(definition, '*', ['*'], ['*'], order)];
+  }
+
+  const slash = match.indexOf('/');
+  const family = (slash === -1 ? match : match.slice(0, slash)).trim().toLowerCase() || '*';
+  const rest = (slash === -1 ? '*' : match.slice(slash + 1)).trim() || '*';
+
+  if (rest.endsWith('.*')) {
+    return [makePattern(definition, family, parseList(rest.slice(0, -2)), ['*'], order)];
+  }
+
+  const extensionGroup = /^(.*)\.\{([^{}]*)\}$/.exec(rest);
+  if (extensionGroup) {
+    return [
+      makePattern(
+        definition,
+        family,
+        parseList(extensionGroup[1] ?? '*'),
+        parseList(extensionGroup[2] ?? '*'),
+        order,
+      ),
+    ];
+  }
+
+  if (!rest.includes('{')) {
+    const dot = rest.lastIndexOf('.');
+    if (dot > 0) {
+      // A dotted subtype is ambiguous: `text/plain.csv` can mean the exact
+      // MIME `text/plain.csv` or `text/plain` limited to `.csv` files. Keep
+      // both interpretations and let the file decide which one matches.
+      return [
+        makePattern(definition, family, parseList(rest), ['*'], order),
+        makePattern(
+          definition,
+          family,
+          parseList(rest.slice(0, dot)),
+          parseList(rest.slice(dot + 1)),
+          order,
+        ),
+      ];
+    }
+  }
+
+  return [makePattern(definition, family, parseList(rest), ['*'], order)];
+}
+
+const FILE_ICON_PATTERNS = FILE_ICON_DEFINITIONS.flatMap(parseDefinition);
+
+function comparePatterns(a: FileIconPattern, b: FileIconPattern): number {
+  for (let index = 0; index < a.score.length; index += 1) {
+    const difference = (a.score[index] ?? 0) - (b.score[index] ?? 0);
+    if (difference !== 0) return difference;
+  }
+  return b.order - a.order;
+}
+
+function normalizeMime(mimeType: string): { family: string; subtype: string } | null {
+  const type = mimeType.toLowerCase().split(';')[0]?.trim() ?? '';
+  const slash = type.indexOf('/');
+  if (slash <= 0 || slash === type.length - 1) return null;
+
+  const family = type.slice(0, slash).trim();
+  const subtype = type.slice(slash + 1).trim();
+  if (!family || !subtype) return null;
+  return { family, subtype };
+}
+
+function matchesPattern(
+  pattern: FileIconPattern,
+  mime: { family: string; subtype: string } | null,
+  extension: string,
+): boolean {
+  if (pattern.family !== '*' && pattern.family !== mime?.family) return false;
+  if (!pattern.subtypes.includes('*') && !pattern.subtypes.includes(mime?.subtype ?? '')) {
+    return false;
+  }
+  return pattern.extensions.includes('*') || pattern.extensions.includes(extension);
+}
 
 /** Normalizes an extension, stripping a leading dot and rejecting unsafe values. */
 function normalizeExtension(value: string): string {
@@ -328,43 +284,26 @@ function nameExtension(name: string): string {
   return normalizeExtension(base.slice(dot + 1));
 }
 
-function categoryFromMime(mimeType: string): FileIconCategory | null {
-  const type = mimeType.toLowerCase().split(';')[0]?.trim() ?? '';
-  if (!type) return null;
-
-  const exact = MIME_CATEGORIES[type];
-  if (exact) return exact;
-  if (type.startsWith('image/')) return 'image';
-  if (type.startsWith('audio/')) return 'audio';
-  if (type.startsWith('video/')) return 'video';
-  if (type.startsWith('font/')) return 'font';
-  if (type.startsWith('text/')) return 'text';
-  return null;
-}
-
-function categoryFromName(name: string, extension: string): FileIconCategory {
-  const base = name.split(/[\\/]/).pop()?.toLowerCase() ?? '';
-  const special = SPECIAL_NAMES[base];
-  if (special) return special;
-  if (base.startsWith('.env')) return 'config';
-  if (base.endsWith('.dockerfile')) return 'config';
-  if (extension) return EXTENSION_CATEGORIES[extension] ?? 'file';
-  return 'file';
-}
-
-/** Resolves the icon category from the file, explicit MIME or name. */
+/**
+ * Resolves the icon category from a strict MIME catalog.
+ *
+ * It first matches an exact `family/subtype` pattern, including optional
+ * extension qualifiers, then a `family/*` pattern, and finally the generic
+ * `*` fallback. The extension alone never selects a category; it can only
+ * refine a MIME pattern such as `text/plain.csv`.
+ */
 export function resolveFileIconCategory(source: FileIconSource = {}): FileIconCategory {
   const name = source.name || source.file?.name || '';
   const extension = resolveFileIconExtension({ ...source, name });
-  const mimeType = source.mimeType || source.file?.type || '';
-  const fromMime = categoryFromMime(mimeType);
+  const mime = normalizeMime(source.mimeType || source.file?.type || '');
+  let best: FileIconPattern | undefined;
 
-  if (fromMime && fromMime !== 'text' && fromMime !== 'file') return fromMime;
+  for (const pattern of FILE_ICON_PATTERNS) {
+    if (!matchesPattern(pattern, mime, extension)) continue;
+    if (!best || comparePatterns(pattern, best) > 0) best = pattern;
+  }
 
-  const fromName = categoryFromName(name, extension);
-  if (fromName !== 'file') return fromName;
-
-  return fromMime ?? 'file';
+  return best?.category ?? 'file';
 }
 
 /** Resolves the lowercase extension used by the badge. */
@@ -377,9 +316,10 @@ export function resolveFileIconExtension(source: FileIconSource = {}): string {
  * A MIME-aware file icon with the extension drawn over the document shape.
  *
  * It is presentational: it never reads or uploads the file. The category is
- * inferred from the MIME type or extension, and the extension badge is part of
- * the icon. Use `label` when the icon stands alone; without it the icon is
- * decorative and the surrounding text should name the file.
+ * resolved from a strict MIME catalog with optional extension qualifiers, and
+ * the extension badge is part of the icon. Use `label` when the icon stands
+ * alone; without it the icon is decorative and the surrounding text should
+ * name the file.
  *
  * @summary File icon by MIME type with an integrated extension badge.
  *
