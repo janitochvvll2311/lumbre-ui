@@ -66,6 +66,25 @@ describe('lm-phone-input', () => {
     });
   });
 
+  it('keeps the plus sign while typing an international number', async () => {
+    const phone = createPhone({ country: 'ES' });
+    await phone.updateComplete;
+
+    edit(phone, '+', 'insertText');
+    await phone.updateComplete;
+    expect(input(phone).value).toBe('+');
+    expect(input(phone).selectionStart).toBe(1);
+
+    edit(phone, '+3', 'insertText');
+    await phone.updateComplete;
+    expect(input(phone).value).toBe('+3');
+
+    edit(phone, '+34600123456', 'insertText');
+    await phone.updateComplete;
+    expect(input(phone).value).toBe('+34 600 12 34 56');
+    expect(phone.value).toBe('+34600123456');
+  });
+
   it('formats the number while typing', async () => {
     const phone = createPhone({ country: 'ES' });
     await phone.updateComplete;

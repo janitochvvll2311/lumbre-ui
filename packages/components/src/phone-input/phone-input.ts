@@ -30,7 +30,7 @@ function countDigits(text: string, end = text.length): number {
 }
 
 function caretForDigits(text: string, digits: number): number {
-  if (digits <= 0) return 0;
+  if (digits <= 0) return text.length;
   let count = 0;
   for (let index = 0; index < text.length; index += 1) {
     if (!isDigit(text[index])) continue;
