@@ -14,17 +14,17 @@ export const fileIconStyles = css`
     --lm-file-icon-badge-bg: light-dark(#ffffff, #0f131b);
     --lm-file-icon-badge-fg: light-dark(#16181d, #e8ebf2);
     --lm-file-icon-badge-radius: var(--lm-radius-sm, 0.375rem);
-    --lm-file-icon-badge-font-size: 0.5625rem;
+    --lm-file-icon-badge-font-size: 0.5rem;
   }
 
   :host([size='sm']) {
     --lm-file-icon-size: 1.75rem;
-    --lm-file-icon-badge-font-size: 0.4375rem;
+    --lm-file-icon-badge-font-size: 0.375rem;
   }
 
   :host([size='lg']) {
     --lm-file-icon-size: 3.5rem;
-    --lm-file-icon-badge-font-size: 0.6875rem;
+    --lm-file-icon-badge-font-size: 0.625rem;
   }
 
   *,
@@ -56,9 +56,9 @@ export const fileIconStyles = css`
 
   .extension {
     position: absolute;
-    inset-block-end: 0.1rem;
-    inset-inline-end: 0.1rem;
-    padding: 0.08em 0.28em;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    padding: 0.05em 0.3em;
     overflow: visible;
     border-radius: var(--lm-file-icon-badge-radius);
     background: var(--lm-file-icon-badge-bg);
@@ -66,10 +66,11 @@ export const fileIconStyles = css`
     font-family: var(--lm-font-sans, ui-sans-serif, system-ui, sans-serif);
     font-size: var(--lm-file-icon-badge-font-size);
     font-weight: var(--lm-weight-semibold, 600);
-    line-height: 1.25;
+    line-height: 1.2;
     letter-spacing: 0.02em;
     text-transform: uppercase;
     white-space: nowrap;
+    transform: translate(18%, 18%);
   }
 
   @media (forced-colors: active) {
