@@ -81,28 +81,66 @@ export const phoneInputStyles = css`
     --lm-flag-size: 1rem;
   }
 
-  .country {
-    flex: 0 1 auto;
-    max-inline-size: 10rem;
+  .country-popover {
+    display: inline-flex;
+    flex: none;
     min-inline-size: 0;
+    --lm-popover-padding: var(--lm-space-1, 0.25rem);
+    --lm-popover-min-inline: 17rem;
+  }
+
+  .country-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lm-space-1, 0.25rem);
     padding: 0;
     border: 0;
     background: transparent;
     color: inherit;
-    font-family: var(--lm-phone-input-font-family);
-    font-size: var(--lm-phone-input-font-size);
-    line-height: var(--lm-phone-input-line-height);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
     cursor: pointer;
-    outline: none;
   }
 
-  .country:disabled {
+  .country-trigger:disabled {
     cursor: not-allowed;
   }
 
-  .country option {
-    color: var(--lm-color-text, #16181d);
-    background: var(--lm-color-surface, #ffffff);
+  .country-trigger:focus-visible {
+    outline: 2px solid var(--lm-color-focus, #4666e0);
+    outline-offset: 2px;
+    border-radius: var(--lm-radius-sm, 0.375rem);
+  }
+
+  .country-list {
+    display: block;
+    inline-size: 100%;
+    max-block-size: 16rem;
+  }
+
+  .country-option-flag {
+    --lm-flag-size: 1rem;
+  }
+
+  .flag {
+    flex: none;
+    --lm-flag-size: 1rem;
+  }
+
+  .prefix {
+    color: inherit;
+    font-size: var(--lm-phone-input-font-size);
+    line-height: var(--lm-phone-input-line-height);
+  }
+
+  .chevron {
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+    margin-inline-start: 0.1rem;
+    border-inline-end: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    opacity: 0.6;
+    transform: translateY(-0.1em) rotate(45deg);
   }
 
   .input {

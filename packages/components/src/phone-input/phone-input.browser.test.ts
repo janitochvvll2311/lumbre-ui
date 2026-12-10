@@ -3,6 +3,7 @@ import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './phone-input.js';
+import type { LmPopover } from '../popover/popover.js';
 import type { LmPhoneInput } from './phone-input.js';
 
 function createPhone(options: Partial<LmPhoneInput> = {}): LmPhoneInput {
@@ -56,6 +57,54 @@ describe('lm-phone-input in the browser', () => {
     expect(phone.shadowRoot?.querySelector('[part~="help-text"]')?.textContent).toContain(
       'Enter a valid phone number',
     );
+  });
+
+  it('selects a country from the composed list', async () => {
+    const phone = createPhone();
+    await phone.updateComplete;
+
+    const trigger = phone.shadowRoot?.querySelector<HTMLButtonElement>('.country-trigger');
+    const popover = phone.shadowRoot?.querySelector<LmPopover>('lm-popover');
+    if (!trigger || !popover) throw new Error('Missing country popover');
+    trigger.click();
+    await popover.updateComplete;
+    expect(popover.open).toBe(true);
+
+    const unitedStates = phone.shadowRoot?.querySelector<HTMLElement>('lm-option[value="US"]');
+    expect(unitedStates?.textContent).toContain('United States');
+    expect(unitedStates?.querySelector('lm-flag')?.getAttribute('country')).toBe('US');
+
+    unitedStates?.click();
+    await phone.updateComplete;
+
+    expect(phone.country).toBe('US');
+    expect(trigger.textContent).toContain('+1');
+    expect(popover.open).toBe(false);
+  });
+
+  it('jumps to a country by its initial letter', async () => {
+    const phone = createPhone();
+    await phone.updateComplete;
+
+    const trigger = phone.shadowRoot?.querySelector<HTMLButtonElement>('.country-trigger');
+    const popover = phone.shadowRoot?.querySelector<LmPopover>('lm-popover');
+    if (!trigger || !popover) throw new Error('Missing country popover');
+    trigger.click();
+    await popover.updateComplete;
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+
+    const list = phone.shadowRoot?.querySelector('lm-list');
+    const first = list?.querySelector<HTMLElement>('lm-option');
+    if (!first) throw new Error('Missing country options');
+    first.focus();
+    first.dispatchEvent(new KeyboardEvent('keydown', { key: 'u', bubbles: true, composed: true }));
+    await phone.updateComplete;
+
+    const active = phone.shadowRoot?.activeElement;
+    expect(active).not.toBe(first);
+    expect(active?.textContent?.trim()).toMatch(/^U/);
+    expect(phone.country).toBe('ES');
+    expect(popover.open).toBe(true);
   });
 
   it('has no axe violations in light and dark themes', async () => {

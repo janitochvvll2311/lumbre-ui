@@ -66,16 +66,19 @@ React:
 
 ### Parts
 
-| Part        | Description                      |
-| ----------- | -------------------------------- |
-| `field`     | Label, control and help wrapper. |
-| `label`     | Visible label.                   |
-| `required`  | Required indicator.              |
-| `control`   | Control frame.                   |
-| `country`   | Country selector.                |
-| `flag`      | Selected country flag.           |
-| `input`     | Native phone input.              |
-| `help-text` | Help or error message.           |
+| Part              | Description                            |
+| ----------------- | -------------------------------------- |
+| `field`           | Label, control and help wrapper.       |
+| `label`           | Visible label.                         |
+| `required`        | Required indicator.                    |
+| `control`         | Control frame.                         |
+| `country-popover` | Popover that anchors the country list. |
+| `country`         | Country trigger button.                |
+| `country-list`    | Composed `lm-list` of countries.       |
+| `flag`            | Selected country flag.                 |
+| `prefix`          | Selected calling code.                 |
+| `input`           | Native phone input.                    |
+| `help-text`       | Help or error message.                 |
 
 ### CSS custom properties
 
@@ -90,13 +93,20 @@ React:
 
 - `value` is always canonical E.164 when it can be validated.
 - National input such as `600 123 456` uses `country` as the default region.
-- Input is left as typed while editing. On blur or Enter it is normalized and
-  formatted according to `format`.
+- The input formats partial numbers while typing. Backspace over a formatting
+  character also removes the adjacent digit so deletion stays natural.
+- On blur or Enter the number is normalized and formatted according to
+  `format`.
 - Pasting an international number updates the country selector when it can be
   inferred.
 - Invalid or incomplete numbers keep `value` empty and show a localized error
   after the field is touched.
-- The country selector uses localized country names and calling codes.
+- The country picker is composed with `lm-popover`, `lm-list` and
+  `lm-option`. The trigger shows only the flag and calling code. Each list row
+  shows the flag, the localized country name and the calling code.
+- Typing a letter inside the country list jumps to the next country whose name
+  starts with that letter. Additional letters narrow the match; repeating the
+  same letter cycles through countries that share that initial.
 - `formResetCallback` restores the default `value` attribute.
 
 ## Events
@@ -110,7 +120,8 @@ React:
 
 - The phone input uses the field label and the standard help/error wiring.
 - The country selector has its own accessible “Country” label.
-- The flag is decorative and duplicates the selected country name.
+- The flags are decorative. Each country option combines the country name and
+  calling code in its accessible label.
 - Required, invalid and described-by state are exposed on the native input.
 
 ## Related

@@ -101,6 +101,7 @@ export class LmFlag extends LumbreElement {
                 alt=""
                 aria-hidden="true"
                 decoding="async"
+                loading="lazy"
                 @error=${this.handleError}
               />`
             : html`<span part="fallback" class="fallback" aria-hidden="true">${code || '?'}</span>`

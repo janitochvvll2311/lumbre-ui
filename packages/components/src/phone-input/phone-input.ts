@@ -2,6 +2,7 @@ import { html, nothing, type PropertyValues } from 'lit';
 import { defineElement, formFieldStyles, LumbreFormControl } from '@lumbre-ui/core';
 import { getLocale, msg } from '@lumbre-ui/core/i18n';
 import {
+  formatPhoneAsYouType,
   formatPhoneNumber,
   getPhoneCountries,
   getPhoneCountryCallingCode,
@@ -11,10 +12,38 @@ import {
   parsePhoneNumber,
 } from '@lumbre-ui/core/phone';
 import '../flag/flag.js';
+import '../list/list.js';
+import '../option/option.js';
+import '../popover/popover.js';
+import type { LmPopover } from '../popover/popover.js';
 import { phoneInputStyles } from './phone-input.styles.js';
 
 export type PhoneInputFormat = 'national' | 'international';
 export type PhoneInputSize = 'sm' | 'md' | 'lg';
+
+function isDigit(char: string | undefined): boolean {
+  return char !== undefined && char >= '0' && char <= '9';
+}
+
+function countDigits(text: string, end = text.length): number {
+  let count = 0;
+  const limit = Math.min(Math.max(0, end), text.length);
+  for (let index = 0; index < limit; index += 1) {
+    if (isDigit(text[index])) count += 1;
+  }
+  return count;
+}
+
+function caretForDigits(text: string, digits: number): number {
+  if (digits <= 0) return text.length;
+  let count = 0;
+  for (let index = 0; index < text.length; index += 1) {
+    if (!isDigit(text[index])) continue;
+    count += 1;
+    if (count === digits) return index + 1;
+  }
+  return text.length;
+}
 
 /**
  * A form-associated international phone input with a country selector.
@@ -34,8 +63,11 @@ export type PhoneInputSize = 'sm' | 'md' | 'lg';
  * @part label - The visible label.
  * @part required - The required indicator.
  * @part control - The control frame.
- * @part country - The country selector.
+ * @part country-popover - The popover that anchors the country list.
+ * @part country - The country trigger button.
+ * @part country-list - The composed country list.
  * @part flag - The selected country flag.
+ * @part prefix - The selected calling code.
  * @part input - The native phone input.
  * @part help-text - The help or error message.
  *
@@ -78,6 +110,7 @@ export class LmPhoneInput extends LumbreFormControl {
 
   private draft = '';
   private skipValueSync = false;
+  private pendingCaret: number | null = null;
 
   constructor() {
     super();
@@ -92,6 +125,10 @@ export class LmPhoneInput extends LumbreFormControl {
 
   private get input(): HTMLInputElement | null {
     return this.renderRoot?.querySelector('input');
+  }
+
+  private get countryPopover(): LmPopover | null {
+    return this.renderRoot?.querySelector<LmPopover>('lm-popover');
   }
 
   override focus(options?: FocusOptions): void {
@@ -142,11 +179,15 @@ export class LmPhoneInput extends LumbreFormControl {
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated?.(changed);
-    if (!changed.has('country')) return;
 
-    const select = this.renderRoot?.querySelector<HTMLSelectElement>('select');
-    const country = isPhoneCountry(this.country) ? this.country : '';
-    if (select && select.value !== country) select.value = country;
+    if (this.pendingCaret !== null) {
+      const input = this.input;
+      if (input && this.draft) {
+        input.value = this.draft;
+        input.setSelectionRange(this.pendingCaret, this.pendingCaret);
+      }
+      this.pendingCaret = null;
+    }
   }
 
   protected override validate(): void {
@@ -163,12 +204,44 @@ export class LmPhoneInput extends LumbreFormControl {
   }
 
   private readonly handleInput = (event: InputEvent): void => {
-    const input = event.target as HTMLInputElement;
-    this.draft = input.value;
+    const element = event.target as HTMLInputElement;
+    const previous = this.draft;
+    let raw = element.value;
+    const caret = element.selectionStart ?? raw.length;
+    let digitsBefore = countDigits(raw, caret);
+    const inputType = event.inputType;
 
-    const parsed = parsePhoneNumber(this.draft, this.country);
+    if (raw.length < previous.length) {
+      const digitCount = countDigits(raw);
+      if (digitCount === countDigits(previous)) {
+        // The browser removed a formatting character. Remove the adjacent
+        // digit so backspace keeps deleting the number instead of only the
+        // space or dash.
+        if (inputType === 'deleteContentBackward') {
+          let index = caret - 1;
+          while (index >= 0 && !isDigit(raw[index])) index -= 1;
+          if (index >= 0) {
+            raw = raw.slice(0, index) + raw.slice(index + 1);
+            digitsBefore = Math.max(0, digitsBefore - 1);
+          }
+        } else {
+          let index = caret;
+          while (index < raw.length && !isDigit(raw[index])) index += 1;
+          if (index < raw.length) raw = raw.slice(0, index) + raw.slice(index + 1);
+        }
+      }
+    }
+
+    const formatted = formatPhoneAsYouType(raw, this.country);
+    this.draft = formatted;
+    element.value = formatted;
+    const nextCaret = caretForDigits(formatted, digitsBefore);
+    element.setSelectionRange(nextCaret, nextCaret);
+    this.pendingCaret = nextCaret;
+
+    const parsed = parsePhoneNumber(formatted, this.country);
     const nextValue = parsed?.isValid() ? parsed.number : '';
-    if (parsed?.country && this.draft.trim().startsWith('+') && parsed.country !== this.country) {
+    if (parsed?.country && formatted.trim().startsWith('+') && parsed.country !== this.country) {
       this.country = parsed.country;
     }
 
@@ -179,6 +252,7 @@ export class LmPhoneInput extends LumbreFormControl {
 
     this.syncFormValue();
     this.validate();
+    this.requestUpdate();
     this.emit('lm-input', { value: this.value, text: this.draft });
   };
 
@@ -211,63 +285,85 @@ export class LmPhoneInput extends LumbreFormControl {
   };
 
   private readonly handleCountryChange = (event: Event): void => {
-    const country = (event.target as HTMLSelectElement).value;
+    const country = (event as CustomEvent<{ value: string }>).detail.value;
     this.country = country;
     this.draft = this.formatDraft(this.value || this.draft);
     this.syncFormValue();
     this.validate();
+    void this.countryPopover?.hide();
   };
 
   private renderCountryOptions() {
     const locale = getLocale();
-    const collator = new Intl.Collator(locale);
-    return getPhoneCountries()
-      .map((country) => ({
-        country,
-        name: getPhoneCountryName(country, locale),
-        callingCode: getPhoneCountryCallingCode(country),
-      }))
-      .sort((a, b) => collator.compare(a.name, b.name))
-      .map(
-        ({ country, name, callingCode }) =>
-          html`<option value=${country} ?selected=${country === this.country}>
-            ${name} (+${callingCode})
-          </option>`,
-      );
+
+    return getPhoneCountries().map((country) => {
+      const callingCode = getPhoneCountryCallingCode(country);
+      const name = getPhoneCountryName(country, locale) || country;
+
+      return html`
+        <lm-option value=${country} label=${`${name} +${callingCode}`}>
+          <lm-flag
+            slot="media"
+            class="country-option-flag"
+            country=${country}
+            size="sm"
+            shape="circle"
+          ></lm-flag>
+          <span slot="label">${name}</span>
+          <span slot="description">+${callingCode}</span>
+        </lm-option>
+      `;
+    });
   }
 
   protected override renderControl() {
     const country = isPhoneCountry(this.country) ? this.country : '';
+    const callingCode = getPhoneCountryCallingCode(country);
 
     return html`
       <div
         part="control"
         class="control ${this.field.invalid ? 'invalid' : ''} ${this.isDisabled ? 'disabled' : ''}"
       >
-        ${
-          country
-            ? html`<lm-flag
-                part="flag"
-                class="flag"
-                country=${country}
-                size="sm"
-                shape="circle"
-              ></lm-flag>`
-            : nothing
-        }
-        <select
-          part="country"
-          class="country"
-          aria-label=${msg('Country', { id: 'phoneInput.country' })}
-          .value=${country}
+        <lm-popover
+          part="country-popover"
+          class="country-popover"
+          trigger="click"
           ?disabled=${this.isDisabled || this.readonly}
-          @change=${this.handleCountryChange}
         >
-          <option value="" disabled ?selected=${!country}>
-            ${msg('Country', { id: 'phoneInput.country' })}
-          </option>
-          ${this.renderCountryOptions()}
-        </select>
+          <button
+            slot="trigger"
+            part="country"
+            class="country-trigger"
+            type="button"
+            aria-label=${`${msg('Country', { id: 'phoneInput.country' })} ${callingCode ? `+${callingCode}` : '+'}`}
+            ?disabled=${this.isDisabled || this.readonly}
+          >
+            ${
+              country
+                ? html`<lm-flag
+                    part="flag"
+                    class="flag"
+                    country=${country}
+                    size="sm"
+                    shape="circle"
+                  ></lm-flag>`
+                : nothing
+            }
+            <span part="prefix" class="prefix">${callingCode ? `+${callingCode}` : '+'}</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <lm-list
+            part="country-list"
+            class="country-list"
+            selection-mode="single"
+            .value=${country}
+            label=${msg('Country', { id: 'phoneInput.country' })}
+            @lm-change=${this.handleCountryChange}
+          >
+            ${this.renderCountryOptions()}
+          </lm-list>
+        </lm-popover>
         <input
           part="input"
           class="input"

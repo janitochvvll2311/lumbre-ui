@@ -101,6 +101,10 @@ Parts: `base`, `media`, `content`.
 - Plain lists use `role="list"` and `role="listitem"`.
 - The selected or first enabled item owns the tab stop.
 - Arrow keys, Home and End move focus; Enter and Space select.
+- Typing a printable character jumps to the next item whose label starts with
+  that text. Repeating the same character cycles through matching items and
+  the buffer clears after 500 ms. Typeahead moves focus without changing the
+  selection.
 - Disabled items are skipped by keyboard navigation.
 
 ## Related

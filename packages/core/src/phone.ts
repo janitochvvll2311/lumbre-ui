@@ -1,4 +1,5 @@
 import {
+  AsYouType,
   getCountries,
   getCountryCallingCode,
   isSupportedCountry,
@@ -71,6 +72,11 @@ export function formatPhoneNumber(value: string, options: PhoneFormatOptions = {
 export function normalizePhoneNumber(value: string, defaultCountry?: string): string {
   const number = parsePhoneNumber(value, defaultCountry);
   return number?.isValid() ? number.number : '';
+}
+
+/** Formats an incomplete number while the user is typing. */
+export function formatPhoneAsYouType(value: string, defaultCountry?: string): string {
+  return new AsYouType(asCountry(defaultCountry)).input(value);
 }
 
 /** Returns whether the text is a valid phone number. */

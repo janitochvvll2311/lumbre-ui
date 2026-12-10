@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { LmList } from '../list/list.js';
 import type { LmPhoneInput } from './phone-input.js';
 import './phone-input.js';
 
@@ -16,9 +17,14 @@ function input(phone: LmPhoneInput): HTMLInputElement {
 }
 
 function type(phone: LmPhoneInput, value: string): void {
+  edit(phone, value, 'insertText');
+}
+
+function edit(phone: LmPhoneInput, value: string, inputType: string): void {
   const element = input(phone);
   element.value = value;
-  element.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
+  element.setSelectionRange(value.length, value.length);
+  element.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true, inputType }));
 }
 
 function blur(phone: LmPhoneInput): void {
@@ -30,16 +36,26 @@ afterEach(() => {
 });
 
 describe('lm-phone-input', () => {
-  it('renders the country selector with the supported countries', async () => {
+  it('renders flag, name and calling code for every country', async () => {
     const phone = createPhone({ country: 'ES' });
     await phone.updateComplete;
 
-    const select = phone.shadowRoot?.querySelector('select');
-    expect(select?.value).toBe('ES');
-    expect(select?.options.length).toBeGreaterThan(200);
-    expect(select?.selectedOptions[0]?.textContent).toContain('Spain');
-    expect(select?.selectedOptions[0]?.textContent).toContain('+34');
-    expect(phone.shadowRoot?.querySelector('lm-flag')?.getAttribute('country')).toBe('ES');
+    const trigger = phone.shadowRoot?.querySelector('.country-trigger');
+    expect(trigger?.textContent).toContain('+34');
+    expect(trigger?.textContent).not.toContain('Spain');
+
+    const list = phone.shadowRoot?.querySelector<LmList>('lm-list');
+    const options = list?.querySelectorAll('lm-option') ?? [];
+    expect(options.length).toBeGreaterThan(200);
+    const spain = [...options].find((option) => option.getAttribute('value') === 'ES');
+    expect(spain?.textContent).toContain('Spain');
+    expect(spain?.textContent).toContain('+34');
+    expect(spain?.querySelector('lm-flag')?.getAttribute('country')).toBe('ES');
+    expect(spain?.getAttribute('label')).toBe('Spain +34');
+
+    expect(
+      phone.shadowRoot?.querySelector('.country-trigger lm-flag')?.getAttribute('country'),
+    ).toBe('ES');
   });
 
   it('normalizes national input to E.164 and emits input events', async () => {
@@ -54,8 +70,53 @@ describe('lm-phone-input', () => {
     expect(phone.value).toBe('+34600123456');
     expect((onInput.mock.lastCall?.[0] as CustomEvent).detail).toEqual({
       value: '+34600123456',
-      text: '600123456',
+      text: '600 12 34 56',
     });
+  });
+
+  it('keeps the plus sign while typing an international number', async () => {
+    const phone = createPhone({ country: 'ES' });
+    await phone.updateComplete;
+
+    edit(phone, '+', 'insertText');
+    await phone.updateComplete;
+    expect(input(phone).value).toBe('+');
+    expect(input(phone).selectionStart).toBe(1);
+
+    edit(phone, '+3', 'insertText');
+    await phone.updateComplete;
+    expect(input(phone).value).toBe('+3');
+
+    edit(phone, '+34600123456', 'insertText');
+    await phone.updateComplete;
+    expect(input(phone).value).toBe('+34 600 12 34 56');
+    expect(phone.value).toBe('+34600123456');
+  });
+
+  it('formats the number while typing', async () => {
+    const phone = createPhone({ country: 'ES' });
+    await phone.updateComplete;
+
+    type(phone, '60012');
+    await phone.updateComplete;
+    expect(input(phone).value).toBe('600 12');
+
+    type(phone, '600123');
+    await phone.updateComplete;
+    expect(input(phone).value).toBe('600 12 3');
+  });
+
+  it('reformats after deleting a digit', async () => {
+    const phone = createPhone({ country: 'ES' });
+    await phone.updateComplete;
+
+    type(phone, '600123456');
+    await phone.updateComplete;
+    expect(input(phone).value).toBe('600 12 34 56');
+
+    edit(phone, '600 12 34 5', 'deleteContentBackward');
+    await phone.updateComplete;
+    expect(input(phone).value).toBe('600 12 34 5');
   });
 
   it('formats the visible value on blur and emits the change event', async () => {
@@ -106,17 +167,39 @@ describe('lm-phone-input', () => {
     expect(input(phone).value).toBe('123');
   });
 
-  it('updates the flag and country when the selector changes', async () => {
+  it('updates the flag and country when the list selection changes', async () => {
     const phone = createPhone({ country: 'ES' });
     await phone.updateComplete;
 
-    const select = phone.shadowRoot?.querySelector<HTMLSelectElement>('select');
-    if (!select) throw new Error('Missing country selector');
-    select.value = 'US';
-    select.dispatchEvent(new Event('change', { bubbles: true }));
+    const list = phone.shadowRoot?.querySelector<LmList>('lm-list');
+    if (!list) throw new Error('Missing country list');
+    list.select('US');
     await phone.updateComplete;
 
     expect(phone.country).toBe('US');
-    expect(phone.shadowRoot?.querySelector('lm-flag')?.getAttribute('country')).toBe('US');
+    expect(phone.shadowRoot?.querySelector('.country-trigger')?.textContent).toContain('+1');
+    expect(
+      phone.shadowRoot?.querySelector('.country-trigger lm-flag')?.getAttribute('country'),
+    ).toBe('US');
+  });
+
+  it('jumps to a country by its initial letter', async () => {
+    const phone = createPhone({ country: 'ES' });
+    await phone.updateComplete;
+
+    const list = phone.shadowRoot?.querySelector<LmList>('lm-list');
+    const options = [...(list?.querySelectorAll('lm-option') ?? [])];
+    if (!list) throw new Error('Missing country list');
+    const spain = options.find((option) => option.getAttribute('value') === 'ES');
+    if (!spain) throw new Error('Missing Spain option');
+
+    spain.focus();
+    spain.dispatchEvent(new KeyboardEvent('keydown', { key: 'u', bubbles: true, composed: true }));
+    await phone.updateComplete;
+
+    const active = phone.shadowRoot?.activeElement;
+    expect(active).not.toBe(spain);
+    expect(active?.textContent?.trim()).toMatch(/^U/);
+    expect(phone.country).toBe('ES');
   });
 });

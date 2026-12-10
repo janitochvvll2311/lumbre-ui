@@ -8,6 +8,13 @@ import '../option/option.js';
 
 export type ListSelectionMode = 'none' | 'single' | 'multiple';
 
+function searchText(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
 /**
  * A vertical list of `lm-option` elements with optional selection and roving
  * focus.
@@ -40,6 +47,8 @@ export class LmList extends LumbreElement {
   declare label: string;
 
   private readonly collection = new ItemCollectionController(this);
+  private typeahead = '';
+  private typeaheadTimer: number | undefined;
 
   constructor() {
     super();
@@ -109,6 +118,8 @@ export class LmList extends LumbreElement {
   override disconnectedCallback(): void {
     this.removeEventListener('click', this.handleClick);
     this.removeEventListener('keydown', this.handleKeydown);
+    window.clearTimeout(this.typeaheadTimer);
+    this.typeaheadTimer = undefined;
     super.disconnectedCallback();
   }
 
@@ -125,6 +136,12 @@ export class LmList extends LumbreElement {
   private readonly handleKeydown = (event: KeyboardEvent): void => {
     const item = this.itemFromEvent(event);
     if (!item) return;
+
+    if (this.isTypeaheadKey(event)) {
+      event.preventDefault();
+      this.handleTypeahead(event.key, item);
+      return;
+    }
 
     if (event.key === 'Home' || event.key === 'End') {
       const first = this.collection.firstEnabled();
@@ -152,6 +169,42 @@ export class LmList extends LumbreElement {
       this.select(item.value, !item.selected);
     }
   };
+
+  private isTypeaheadKey(event: KeyboardEvent): boolean {
+    return (
+      !event.altKey &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      event.key.length === 1 &&
+      event.key !== ' '
+    );
+  }
+
+  private handleTypeahead(character: string, current: LmOption): void {
+    const value = searchText(character);
+    window.clearTimeout(this.typeaheadTimer);
+    this.typeahead = this.typeahead.endsWith(value) ? value : this.typeahead + value;
+    this.typeaheadTimer = window.setTimeout(() => {
+      this.typeahead = '';
+    }, 500);
+
+    const items = this.collection.items;
+    const currentIndex = items.findIndex((item) => item.element === current);
+    const start = currentIndex >= 0 ? currentIndex + 1 : 0;
+
+    for (let step = 0; step < items.length; step += 1) {
+      const candidate = items[(start + step) % items.length];
+      if (
+        candidate &&
+        !candidate.disabled &&
+        searchText(candidate.label).startsWith(this.typeahead)
+      ) {
+        this.focusItem(candidate.value);
+        (candidate.element as LmOption).scrollIntoView?.({ block: 'nearest' });
+        return;
+      }
+    }
+  }
 
   private itemFromEvent(event: Event): LmOption | null {
     return (
