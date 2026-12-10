@@ -79,6 +79,59 @@ describe('lm-timezone-picker', () => {
     });
   });
 
+  it('keeps a zone draft until Done when confirmation is always required', async () => {
+    const picker = createPicker({ value: 'Europe/Madrid' });
+    picker.confirmation = 'always';
+    await picker.updateComplete;
+
+    const onChange = vi.fn();
+    picker.addEventListener('lm-change', onChange);
+    picker.open = true;
+    await picker.updateComplete;
+
+    expect(picker.requiresConfirmation).toBe(true);
+    expect(picker.shadowRoot?.querySelector('[part="footer"]')).not.toBeNull();
+
+    const list = picker.shadowRoot?.querySelector('lm-timezone-list') as LmTimeZoneList;
+    await list.updateComplete;
+    list.shadowRoot?.querySelectorAll<HTMLElement>('[role="option"]')[1]?.click();
+    await picker.updateComplete;
+
+    expect(picker.value).toBe('Europe/Madrid');
+    expect(onChange).not.toHaveBeenCalled();
+
+    picker.shadowRoot?.querySelector<HTMLButtonElement>('.done')?.click();
+    await picker.updateComplete;
+
+    expect(picker.value).toBe('America/New_York');
+    expect((onChange.mock.lastCall?.[0] as CustomEvent).detail).toEqual({
+      value: 'America/New_York',
+    });
+  });
+
+  it('cancels a zone draft without emitting a change', async () => {
+    const picker = createPicker({ value: 'Europe/Madrid' });
+    picker.confirmation = 'always';
+    await picker.updateComplete;
+
+    const onChange = vi.fn();
+    picker.addEventListener('lm-change', onChange);
+    picker.open = true;
+    await picker.updateComplete;
+
+    const list = picker.shadowRoot?.querySelector('lm-timezone-list') as LmTimeZoneList;
+    await list.updateComplete;
+    list.shadowRoot?.querySelectorAll<HTMLElement>('[role="option"]')[1]?.click();
+    await picker.updateComplete;
+
+    picker.shadowRoot?.querySelector<HTMLButtonElement>('.cancel')?.click();
+    await picker.updateComplete;
+
+    expect(picker.value).toBe('Europe/Madrid');
+    expect(picker.open).toBe(false);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it('opens and closes through the open property', async () => {
     const picker = createPicker({ value: 'Europe/Madrid' });
     await picker.updateComplete;

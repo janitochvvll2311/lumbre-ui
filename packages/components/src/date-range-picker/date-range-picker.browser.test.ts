@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
 import { resetViewport, setViewport } from '@test-utils/viewport';
@@ -66,8 +66,33 @@ describe('lm-date-range-picker in the browser', () => {
     await expectAxeClean();
   });
 
+  it('requires confirmation on mobile sheets by default', async () => {
+    setViewport('mobile');
+    const picker = createPicker();
+    const onChange = vi.fn();
+    picker.addEventListener('lm-change', onChange);
+    await picker.updateComplete;
+
+    picker.click();
+    await picker.updateComplete;
+    expect(picker.resolvedPresentation).toBe('sheet');
+    expect(picker.requiresConfirmation).toBe(true);
+
+    await clickDay(picker, '2026-12-05');
+    await clickDay(picker, '2026-12-12');
+    expect(picker.start).toBe('');
+    expect(onChange).not.toHaveBeenCalled();
+
+    picker.shadowRoot?.querySelector<HTMLButtonElement>('.done')?.click();
+    await picker.updateComplete;
+    expect(picker.start).toBe('2026-12-05');
+    expect(picker.end).toBe('2026-12-12');
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
   it('keeps the overlay open after the first day and commits on the second', async () => {
     const picker = createPicker();
+    picker.confirmation = 'never';
     await picker.updateComplete;
 
     picker.click();
@@ -87,6 +112,7 @@ describe('lm-date-range-picker in the browser', () => {
 
   it('selects a range with the keyboard', async () => {
     const picker = createPicker({ start: '2026-12-01', end: '2026-12-05' });
+    picker.confirmation = 'never';
     await picker.updateComplete;
 
     picker.focus();
@@ -112,6 +138,7 @@ describe('lm-date-range-picker in the browser', () => {
     picker.name = 'period';
     picker.label = 'Reporting period';
     picker.locale = 'en-US';
+    picker.confirmation = 'never';
     form.append(picker);
     document.body.append(form);
     await picker.updateComplete;

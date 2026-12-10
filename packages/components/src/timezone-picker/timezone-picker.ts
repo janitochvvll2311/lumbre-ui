@@ -1,14 +1,18 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import {
+  ConfirmationDraft,
   createId,
   defineElement,
   FloatingController,
   floatingStyles,
   formFieldStyles,
   LumbreFormControl,
+  pickerFooterStyles,
   renderFloatingSurface,
+  renderPickerFooter,
   type FloatingAnchor,
   type FormControlControllerOptions,
+  type PickerConfirmation,
 } from '@lumbre-ui/core';
 import { enableLocaleUpdates, getLocale, msg } from '@lumbre-ui/core/i18n';
 import '../timezone-list/timezone-list.js';
@@ -68,6 +72,9 @@ const GLOBE_ICON = html`<svg
  * @part sheet-title - The sheet title.
  * @part close - The sheet close button.
  * @part list - The nested time zone list.
+ * @part footer - The confirmation row when required.
+ * @part cancel - The cancel button.
+ * @part done - The confirmation button.
  *
  * @cssprop --lm-timezonepicker-height - Trigger height.
  * @cssprop --lm-timezonepicker-bg - Trigger background.
@@ -79,12 +86,13 @@ const GLOBE_ICON = html`<svg
  * @fires lm-close - Emitted when the picker closes. `detail.presentation` is effective.
  */
 export class LmTimeZonePicker extends LumbreFormControl {
-  static styles = [formFieldStyles, floatingStyles, timezonePickerStyles];
+  static styles = [formFieldStyles, floatingStyles, pickerFooterStyles, timezonePickerStyles];
 
   static properties = {
     ...LumbreFormControl.properties,
     size: { type: String, reflect: true },
     presentation: { type: String, reflect: true },
+    confirmation: { type: String, reflect: true },
     placeholder: { type: String },
     open: { type: Boolean, reflect: true },
     zones: { type: Array },
@@ -99,6 +107,8 @@ export class LmTimeZonePicker extends LumbreFormControl {
   declare size: TimeZonePickerSize;
   /** Presentation request: auto, popover or sheet. */
   declare presentation: TimeZonePickerPresentation;
+  /** Confirmation policy: auto, always or never. */
+  declare confirmation: PickerConfirmation;
   /** Text shown when no zone is selected. */
   declare placeholder: string;
   /** Whether the picker is open. */
@@ -128,6 +138,7 @@ export class LmTimeZonePicker extends LumbreFormControl {
     focusOnOpen: false,
     restoreFocus: true,
     onOpen: () => {
+      this.zoneDraft.open();
       if (!this.open) this.open = true;
       this.emit('lm-open', { presentation: this.resolvedPresentation });
       void this.updateComplete.then(async () => {
@@ -136,6 +147,7 @@ export class LmTimeZonePicker extends LumbreFormControl {
       });
     },
     onClose: () => {
+      this.zoneDraft.cancel();
       if (this.open) this.open = false;
       this.emit('lm-close', { presentation: this.resolvedPresentation });
     },
@@ -149,6 +161,20 @@ export class LmTimeZonePicker extends LumbreFormControl {
     },
   });
 
+  private readonly zoneDraft = new ConfirmationDraft<string>({
+    mode: () => this.confirmation,
+    presentation: () => this.resolvedPresentation,
+    read: () => this.value,
+    write: (value, emitChange) => {
+      const changed = value !== this.value;
+      this.value = value;
+      this.syncFormValue();
+      this.validate();
+      if (emitChange && changed) this.emit('lm-change', { value });
+      this.requestUpdate();
+    },
+  });
+
   constructor() {
     const options: FormControlControllerOptions = {};
     super(options);
@@ -156,6 +182,7 @@ export class LmTimeZonePicker extends LumbreFormControl {
 
     this.size = 'md';
     this.presentation = 'auto';
+    this.confirmation = 'auto';
     this.placeholder = '';
     this.open = false;
     this.zones = [];
@@ -193,6 +220,11 @@ export class LmTimeZonePicker extends LumbreFormControl {
   /** Effective presentation for the current viewport. */
   get resolvedPresentation(): 'popover' | 'sheet' {
     return this.floating.resolvedPresentation;
+  }
+
+  /** Whether the open picker requires an explicit confirmation. */
+  get requiresConfirmation(): boolean {
+    return this.zoneDraft.requiresConfirmation;
   }
 
   private get triggerId(): string {
@@ -239,12 +271,14 @@ export class LmTimeZonePicker extends LumbreFormControl {
   }
 
   override formResetCallback(): void {
+    this.zoneDraft.reset();
     super.formResetCallback();
     this.close();
     this.requestUpdate();
   }
 
   override formStateRestoreCallback(state: string | File | FormData | null): void {
+    this.zoneDraft.reset();
     super.formStateRestoreCallback(state);
     this.close();
     this.requestUpdate();
@@ -333,29 +367,47 @@ export class LmTimeZonePicker extends LumbreFormControl {
     const value = event.detail?.value ?? '';
     if (!isValidTimeZone(value)) return;
 
-    const changed = value !== this.value;
-    this.value = value;
-    this.syncFormValue();
-    this.validate();
-    this.close(true);
-
-    if (changed) this.emit('lm-change', { value });
+    const confirming = this.zoneDraft.isActive;
+    this.zoneDraft.update(value);
+    if (!confirming) this.close(true);
     this.requestUpdate();
   };
 
-  private readonly handleSheetClose = (): void => {
+  private readonly handleDone = (): void => {
+    this.zoneDraft.confirm();
     this.close(true);
   };
+
+  private readonly handleCancel = (): void => {
+    this.zoneDraft.cancel();
+    this.close(true);
+  };
+
+  private readonly handleSheetClose = (): void => {
+    this.handleCancel();
+  };
+
+  private isInside(node: EventTarget | null): boolean {
+    if (!(node instanceof Node)) return false;
+    if (this.contains(node) || this.shadowRoot?.contains(node)) return true;
+    const root = node.getRootNode();
+    if (root instanceof ShadowRoot) {
+      const host = root.host;
+      return this === host || this.contains(host) || Boolean(this.shadowRoot?.contains(host));
+    }
+    return false;
+  }
 
   private readonly handleFocusOut = (event: FocusEvent): void => {
     if (!this.open) return;
     const next = event.relatedTarget;
-    if (next instanceof Node && this.contains(next)) return;
+    if (this.isInside(next)) return;
 
     queueMicrotask(() => {
       if (!this.open) return;
       if (this.matches(':focus-within') || document.activeElement === this) return;
-      if (document.activeElement && this.contains(document.activeElement)) return;
+      if (document.activeElement && this.isInside(document.activeElement)) return;
+      if (!next && this.zoneDraft.isActive) return;
       this.floating.hide({ restoreFocus: false });
     });
   };
@@ -401,7 +453,7 @@ export class LmTimeZonePicker extends LumbreFormControl {
       <lm-timezone-list
         part="list"
         class="list"
-        .value=${this.value}
+        .value=${this.zoneDraft.value}
         .zones=${this.zones}
         .locale=${this.locale}
         .offsetAt=${this.offsetAt}
@@ -411,6 +463,12 @@ export class LmTimeZonePicker extends LumbreFormControl {
         @lm-change=${this.handleListChange}
       ></lm-timezone-list>
     `;
+  }
+
+  private renderFooter() {
+    return this.zoneDraft.isActive
+      ? renderPickerFooter(this.handleCancel, this.handleDone)
+      : nothing;
   }
 
   private renderSurfaceContent() {
@@ -436,7 +494,7 @@ export class LmTimeZonePicker extends LumbreFormControl {
               <span aria-hidden="true">×</span>
             </button>
           </div>
-          ${this.renderList()}
+          ${this.renderList()} ${this.renderFooter()}
         </div>
       `;
     }
@@ -449,7 +507,7 @@ export class LmTimeZonePicker extends LumbreFormControl {
         role="dialog"
         aria-label=${this.ariaLabel || this.dialogLabel}
       >
-        ${this.renderList()}
+        ${this.renderList()} ${this.renderFooter()}
       </div>
     `;
   }

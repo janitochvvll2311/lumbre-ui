@@ -148,36 +148,6 @@ export const timePickerStyles = css`
     inline-size: 100%;
   }
 
-  .footer {
-    display: flex;
-    justify-content: flex-end;
-    padding-block-start: var(--lm-space-1, 0.25rem);
-    border-block-start: 1px solid var(--lm-color-border, #dfe3ea);
-    margin-block-start: var(--lm-space-1, 0.25rem);
-  }
-
-  .done {
-    min-block-size: max(var(--lm-touch-target, 0px), 2rem);
-    padding-inline: var(--lm-space-3, 0.75rem);
-    border: 0;
-    border-radius: var(--lm-radius-sm, 0.375rem);
-    background: transparent;
-    color: var(--lm-color-accent-text, #2a3f9e);
-    font-family: var(--lm-time-picker-font-family);
-    font-size: var(--lm-text-sm-size, 0.8125rem);
-    font-weight: var(--lm-weight-semibold, 600);
-    cursor: pointer;
-  }
-
-  .done:hover {
-    background: var(--lm-color-surface-sunken, #eceff4);
-  }
-
-  .done:focus-visible {
-    outline: 2px solid var(--lm-color-focus, #4666e0);
-    outline-offset: 2px;
-  }
-
   .sheet {
     padding: var(--lm-space-2, 0.5rem) var(--lm-space-3, 0.75rem)
       calc(var(--lm-space-3, 0.75rem) + env(safe-area-inset-bottom, 0px));

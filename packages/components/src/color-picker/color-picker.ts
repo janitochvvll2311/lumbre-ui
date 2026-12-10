@@ -1,15 +1,19 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import {
+  ConfirmationDraft,
   createId,
   defineElement,
   FloatingController,
   floatingStyles,
   formFieldStyles,
   LumbreFormControl,
+  pickerFooterStyles,
   renderFloatingSurface,
+  renderPickerFooter,
   type FloatingAnchor,
   type FormControlControllerOptions,
+  type PickerConfirmation,
 } from '@lumbre-ui/core';
 import { enableLocaleUpdates, getLocale, msg } from '@lumbre-ui/core/i18n';
 import '../color-swatch/color-swatch.js';
@@ -85,6 +89,7 @@ function clamp(value: number, min: number, max: number): number {
  * @part presets - The preset list.
  * @part preset - A preset button.
  * @part footer - The confirmation row.
+ * @part cancel - The cancel button.
  * @part done - The confirmation button.
  *
  * @cssprop --lm-colorpicker-height - Trigger height.
@@ -98,12 +103,13 @@ function clamp(value: number, min: number, max: number): number {
  * @fires lm-close - Emitted when the picker closes. `detail.presentation` is effective.
  */
 export class LmColorPicker extends LumbreFormControl {
-  static styles = [formFieldStyles, floatingStyles, colorPickerStyles];
+  static styles = [formFieldStyles, floatingStyles, pickerFooterStyles, colorPickerStyles];
 
   static properties = {
     ...LumbreFormControl.properties,
     size: { type: String, reflect: true },
     presentation: { type: String, reflect: true },
+    confirmation: { type: String, reflect: true },
     placeholder: { type: String },
     open: { type: Boolean, reflect: true },
     alpha: { type: Boolean, reflect: true },
@@ -117,6 +123,8 @@ export class LmColorPicker extends LumbreFormControl {
   declare size: ColorPickerSize;
   /** Presentation request: auto, popover or sheet. */
   declare presentation: ColorPickerPresentation;
+  /** Confirmation policy: auto, always or never. */
+  declare confirmation: PickerConfirmation;
   /** Text shown when no color is selected. */
   declare placeholder: string;
   /** Whether the picker is open. */
@@ -146,6 +154,7 @@ export class LmColorPicker extends LumbreFormControl {
     focusOnOpen: false,
     restoreFocus: true,
     onOpen: () => {
+      this.colorDraft.open();
       if (!this.open) this.open = true;
       this.emit('lm-open', { presentation: this.resolvedPresentation });
       void this.updateComplete.then(() => {
@@ -153,6 +162,7 @@ export class LmColorPicker extends LumbreFormControl {
       });
     },
     onClose: () => {
+      this.colorDraft.cancel();
       if (this.open) this.open = false;
       this.emit('lm-close', { presentation: this.resolvedPresentation });
     },
@@ -165,6 +175,20 @@ export class LmColorPicker extends LumbreFormControl {
     },
   });
 
+  private readonly colorDraft = new ConfirmationDraft<string>({
+    mode: () => this.confirmation,
+    presentation: () => this.resolvedPresentation,
+    read: () => this.value,
+    write: (value, emitChange) => {
+      const changed = value !== this.value;
+      this.value = value;
+      this.syncFormValue();
+      this.validate();
+      if (emitChange && changed) this.emit('lm-change', { value });
+      this.requestUpdate();
+    },
+  });
+
   constructor() {
     const options: FormControlControllerOptions = {};
     super(options);
@@ -172,6 +196,7 @@ export class LmColorPicker extends LumbreFormControl {
 
     this.size = 'md';
     this.presentation = 'auto';
+    this.confirmation = 'auto';
     this.placeholder = '';
     this.open = false;
     this.alpha = false;
@@ -215,6 +240,11 @@ export class LmColorPicker extends LumbreFormControl {
     return this.floating.resolvedPresentation;
   }
 
+  /** Whether the open picker requires an explicit confirmation. */
+  get requiresConfirmation(): boolean {
+    return this.colorDraft.requiresConfirmation;
+  }
+
   private get triggerId(): string {
     return `${this.field.id}-trigger`;
   }
@@ -229,7 +259,7 @@ export class LmColorPicker extends LumbreFormControl {
 
   private get currentColor(): RGB {
     return (
-      parseColor(this.value) ?? {
+      parseColor(this.colorDraft.value) ?? {
         r: 0,
         g: 0,
         b: 0,
@@ -243,7 +273,7 @@ export class LmColorPicker extends LumbreFormControl {
   }
 
   private get displayText(): string {
-    if (!this.value) return '';
+    if (!this.colorDraft.value) return '';
     const color = this.currentColor;
     return this.format === 'hex'
       ? toHex({ ...color, a: this.alpha ? color.a : 1 }, this.alpha)
@@ -297,6 +327,7 @@ export class LmColorPicker extends LumbreFormControl {
   }
 
   override formResetCallback(): void {
+    this.colorDraft.reset();
     super.formResetCallback();
     this.inputInvalid = false;
     this.close();
@@ -304,6 +335,7 @@ export class LmColorPicker extends LumbreFormControl {
   }
 
   override formStateRestoreCallback(state: string | File | FormData | null): void {
+    this.colorDraft.reset();
     super.formStateRestoreCallback(state);
     this.inputInvalid = false;
     this.close();
@@ -373,20 +405,10 @@ export class LmColorPicker extends LumbreFormControl {
     return this.renderRoot.querySelector<HTMLElement>('.trigger');
   }
 
-  private applyColor(color: RGB, emitChange = true): void {
+  private applyColor(color: RGB): void {
     const normalized = toHex({ ...color, a: this.alpha ? color.a : 1 }, this.alpha);
     this.inputInvalid = false;
-
-    if (normalized === this.value) {
-      this.validate();
-      this.requestUpdate();
-      return;
-    }
-
-    this.value = normalized;
-    this.syncFormValue();
-    this.validate();
-    if (emitChange) this.emit('lm-change', { value: normalized });
+    this.colorDraft.update(normalized);
     this.requestUpdate();
   }
 
@@ -509,6 +531,7 @@ export class LmColorPicker extends LumbreFormControl {
     if (event.key !== 'Enter') return;
     event.preventDefault();
     this.commitText((event.target as HTMLInputElement).value);
+    this.handleDone();
   };
 
   private readonly handlePresetClick = (preset: string): void => {
@@ -533,22 +556,40 @@ export class LmColorPicker extends LumbreFormControl {
   };
 
   private readonly handleSheetClose = (): void => {
-    this.close(true);
+    this.handleCancel();
   };
 
   private readonly handleDone = (): void => {
+    this.colorDraft.confirm();
     this.close(true);
   };
+
+  private readonly handleCancel = (): void => {
+    this.colorDraft.cancel();
+    this.close(true);
+  };
+
+  private isInside(node: EventTarget | null): boolean {
+    if (!(node instanceof Node)) return false;
+    if (this.contains(node) || this.shadowRoot?.contains(node)) return true;
+    const root = node.getRootNode();
+    if (root instanceof ShadowRoot) {
+      const host = root.host;
+      return this === host || this.contains(host) || Boolean(this.shadowRoot?.contains(host));
+    }
+    return false;
+  }
 
   private readonly handleFocusOut = (event: FocusEvent): void => {
     if (!this.open) return;
     const next = event.relatedTarget;
-    if (next instanceof Node && this.contains(next)) return;
+    if (this.isInside(next)) return;
 
     queueMicrotask(() => {
       if (!this.open) return;
       if (this.matches(':focus-within') || document.activeElement === this) return;
-      if (document.activeElement && this.contains(document.activeElement)) return;
+      if (document.activeElement && this.isInside(document.activeElement)) return;
+      if (!next && this.colorDraft.isActive) return;
       this.floating.hide({ restoreFocus: false });
     });
   };
@@ -743,13 +784,9 @@ export class LmColorPicker extends LumbreFormControl {
   }
 
   private renderFooter() {
-    return html`
-      <div part="footer" class="footer">
-        <button part="done" class="done" type="button" @click=${this.handleDone}>
-          ${msg('Done', { id: 'colorPicker.done' })}
-        </button>
-      </div>
-    `;
+    return this.colorDraft.isActive
+      ? renderPickerFooter(this.handleCancel, this.handleDone)
+      : nothing;
   }
 
   private renderSurfaceContent() {

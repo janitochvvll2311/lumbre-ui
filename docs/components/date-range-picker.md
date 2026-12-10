@@ -75,6 +75,7 @@ The default form names are `${name}-start` and `${name}-end`.
 | ------------------- | ---------------- | -------------------------- | ------- | ---------------------------------------------------- |
 | `size`              | `size`           | `sm \| md \| lg`           | `md`    | Control size                                         |
 | `presentation`      | `presentation`   | `auto \| popover \| sheet` | `auto`  | Presentation request                                 |
+| `confirmation`      | `confirmation`   | `auto \| always \| never`  | `auto`  | Confirmation policy                                  |
 | `name`              | `name`           | `string`                   | `""`    | Base form field name                                 |
 | `start`             | `start`          | `string`                   | `""`    | Range start as an ISO date                           |
 | `end`               | `end`            | `string`                   | `""`    | Range end as an ISO date                             |
@@ -147,6 +148,13 @@ endpoints are present.
 | `sheet-title`  | Sheet title                     |
 | `close`        | Sheet close button              |
 | `calendar`     | The calendar element            |
+| `footer`       | Cancel/Done row when confirming |
+| `cancel`       | Restores the previous range     |
+| `done`         | Commits the draft range         |
+
+All pickers follow the shared [confirmation rule](../form-controls.md#picker-confirmation).
+`auto` requires Cancel/Done on sheets; `always` forces it and `never` disables it.
+`requiresConfirmation` exposes the effective decision.
 
 ### CSS custom properties
 

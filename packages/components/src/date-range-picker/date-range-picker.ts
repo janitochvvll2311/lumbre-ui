@@ -1,14 +1,18 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import {
+  ConfirmationDraft,
   createId,
   defineElement,
   FloatingController,
   floatingStyles,
   formFieldStyles,
   LumbreFormControl,
+  pickerFooterStyles,
   renderFloatingSurface,
+  renderPickerFooter,
   type FloatingAnchor,
   type FormControlControllerOptions,
+  type PickerConfirmation,
 } from '@lumbre-ui/core';
 import { enableLocaleUpdates, getLocale, msg } from '@lumbre-ui/core/i18n';
 import '../calendar/calendar.js';
@@ -33,6 +37,11 @@ const CALENDAR_ICON = html`<svg
 
 export type DateRangePickerSize = 'sm' | 'md' | 'lg';
 export type DateRangePickerPresentation = 'auto' | 'popover' | 'sheet';
+
+interface DraftRange {
+  start: string;
+  end: string;
+}
 
 /**
  * A form-associated date range picker with a localized two-click calendar.
@@ -63,6 +72,9 @@ export type DateRangePickerPresentation = 'auto' | 'popover' | 'sheet';
  * @part sheet-title - The sheet title.
  * @part close - The sheet close button.
  * @part calendar - The nested calendar element.
+ * @part footer - The confirmation row when required.
+ * @part cancel - The cancel button.
+ * @part done - The confirmation button.
  *
  * @cssprop --lm-date-picker-height - Trigger height.
  * @cssprop --lm-date-picker-bg - Trigger background.
@@ -74,12 +86,13 @@ export type DateRangePickerPresentation = 'auto' | 'popover' | 'sheet';
  * @fires lm-close - Emitted when the calendar closes. `detail.presentation` is effective.
  */
 export class LmDateRangePicker extends LumbreFormControl {
-  static styles = [formFieldStyles, floatingStyles, datePickerStyles];
+  static styles = [formFieldStyles, floatingStyles, pickerFooterStyles, datePickerStyles];
 
   static properties = {
     ...LumbreFormControl.properties,
     size: { type: String, reflect: true },
     presentation: { type: String, reflect: true },
+    confirmation: { type: String, reflect: true },
     placeholder: { type: String },
     open: { type: Boolean, reflect: true },
     min: { type: String },
@@ -97,6 +110,8 @@ export class LmDateRangePicker extends LumbreFormControl {
   declare size: DateRangePickerSize;
   /** Presentation request: auto, popover or sheet. */
   declare presentation: DateRangePickerPresentation;
+  /** Confirmation policy: auto, always or never. */
+  declare confirmation: PickerConfirmation;
   /** Text shown when no range is selected. */
   declare placeholder: string;
   /** Whether the calendar is open. */
@@ -135,13 +150,17 @@ export class LmDateRangePicker extends LumbreFormControl {
     focusOnOpen: false,
     restoreFocus: true,
     onOpen: () => {
+      this.rangeDraft.open();
+      this.draftStart = this.rangeDraft.value.start;
+      this.draftEnd = this.rangeDraft.value.end;
       if (!this.open) this.open = true;
       this.emit('lm-open', { presentation: this.resolvedPresentation });
       void this.updateComplete.then(() => this.calendar?.focus());
     },
     onClose: () => {
-      this.draftStart = this.start;
-      this.draftEnd = this.end;
+      this.rangeDraft.cancel();
+      this.draftStart = this.rangeDraft.value.start;
+      this.draftEnd = this.rangeDraft.value.end;
       if (this.open) this.open = false;
       this.emit('lm-close', { presentation: this.resolvedPresentation });
       this.requestUpdate();
@@ -151,6 +170,23 @@ export class LmDateRangePicker extends LumbreFormControl {
     },
   });
 
+  private readonly rangeDraft = new ConfirmationDraft<DraftRange>({
+    mode: () => this.confirmation,
+    presentation: () => this.resolvedPresentation,
+    read: () => ({ start: this.start, end: this.end }),
+    write: (value, emitChange) => {
+      const changed = value.start !== this.start || value.end !== this.end;
+      this.start = value.start;
+      this.end = value.end;
+      this.value = value.start && value.end ? `${value.start}/${value.end}` : '';
+      this.syncFormValue();
+      this.validate();
+      if (emitChange && changed) this.emit('lm-change', { ...value });
+      this.requestUpdate();
+    },
+    equals: (a, b) => a.start === b.start && a.end === b.end,
+  });
+
   constructor() {
     const options: FormControlControllerOptions = {};
     super(options);
@@ -158,6 +194,7 @@ export class LmDateRangePicker extends LumbreFormControl {
 
     this.size = 'md';
     this.presentation = 'auto';
+    this.confirmation = 'auto';
     this.placeholder = '';
     this.open = false;
     this.min = '';
@@ -197,6 +234,11 @@ export class LmDateRangePicker extends LumbreFormControl {
   /** Effective presentation for the current viewport. */
   get resolvedPresentation(): 'popover' | 'sheet' {
     return this.floating.resolvedPresentation;
+  }
+
+  /** Whether the open picker requires an explicit confirmation. */
+  get requiresConfirmation(): boolean {
+    return this.rangeDraft.requiresConfirmation;
   }
 
   private get triggerId(): string {
@@ -271,6 +313,7 @@ export class LmDateRangePicker extends LumbreFormControl {
   }
 
   override formResetCallback(): void {
+    this.rangeDraft.reset();
     super.formResetCallback();
     this.start = this.defaultStart;
     this.end = this.defaultEnd;
@@ -283,6 +326,7 @@ export class LmDateRangePicker extends LumbreFormControl {
   }
 
   override formStateRestoreCallback(state: string | File | FormData | null): void {
+    this.rangeDraft.reset();
     super.formStateRestoreCallback(state);
     if (typeof state === 'string') {
       const [start, end] = state.split('/');
@@ -309,13 +353,8 @@ export class LmDateRangePicker extends LumbreFormControl {
   protected override willUpdate(changed: PropertyValues<this>): void {
     if (changed.has('presentation')) this.floating.setPresentation(this.presentation);
     if (changed.has('open') && this.open !== this.floating.open) {
-      if (this.open) {
-        this.draftStart = this.start;
-        this.draftEnd = this.end;
-        this.floating.show(this.triggerElement());
-      } else {
-        this.floating.hide();
-      }
+      if (this.open) this.floating.show(this.triggerElement());
+      else this.floating.hide();
     }
   }
 
@@ -409,31 +448,55 @@ export class LmDateRangePicker extends LumbreFormControl {
     const end = this.draftStart <= value ? value : this.draftStart;
     this.draftStart = start;
     this.draftEnd = end;
-    this.start = start;
-    this.end = end;
-    this.syncFormValue();
-    this.validate();
-    this.close(true);
-    this.emit('lm-change', { start, end });
+
+    const confirming = this.rangeDraft.isActive;
+    this.rangeDraft.update({ start, end });
+    if (!confirming) this.close(true);
     this.requestUpdate();
   };
 
-  private readonly handleSheetClose = (): void => {
+  private readonly handleDone = (): void => {
+    this.rangeDraft.confirm();
     this.close(true);
   };
 
+  private readonly handleCancel = (): void => {
+    this.rangeDraft.cancel();
+    this.draftStart = this.rangeDraft.value.start;
+    this.draftEnd = this.rangeDraft.value.end;
+    this.close(true);
+  };
+
+  private readonly handleSheetClose = (): void => {
+    this.handleCancel();
+  };
+
+  private isInside(node: EventTarget | null): boolean {
+    if (!(node instanceof Node)) return false;
+    if (this.contains(node) || this.shadowRoot?.contains(node)) return true;
+    const root = node.getRootNode();
+    if (root instanceof ShadowRoot) {
+      const host = root.host;
+      return this === host || this.contains(host) || Boolean(this.shadowRoot?.contains(host));
+    }
+    return false;
+  }
+
   private readonly handleFocusOut = (event: FocusEvent): void => {
     if (!this.open) return;
-    const next = event.relatedTarget;
-    if (next instanceof Node && this.contains(next)) return;
-    if (!next && (this.shadowRoot?.activeElement || document.activeElement === this)) return;
+    if (this.isInside(event.relatedTarget)) return;
+    if (
+      !event.relatedTarget &&
+      (this.shadowRoot?.activeElement || document.activeElement === this)
+    ) {
+      return;
+    }
+    if (!event.relatedTarget && this.rangeDraft.isActive) return;
     this.floating.hide({ restoreFocus: false });
   };
 
   private openPicker(): void {
     if (this.isDisabled) return;
-    this.draftStart = this.start;
-    this.draftEnd = this.end;
     this.floating.show(this.triggerElement() as FloatingAnchor);
   }
 
@@ -506,6 +569,12 @@ export class LmDateRangePicker extends LumbreFormControl {
     `;
   }
 
+  private renderFooter() {
+    return this.rangeDraft.isActive
+      ? renderPickerFooter(this.handleCancel, this.handleDone)
+      : nothing;
+  }
+
   private renderSurfaceContent() {
     if (this.resolvedPresentation === 'sheet') {
       return html`
@@ -529,7 +598,7 @@ export class LmDateRangePicker extends LumbreFormControl {
               <span aria-hidden="true">×</span>
             </button>
           </div>
-          ${this.renderCalendar()}
+          ${this.renderCalendar()} ${this.renderFooter()}
         </div>
       `;
     }
@@ -542,7 +611,7 @@ export class LmDateRangePicker extends LumbreFormControl {
         role="dialog"
         aria-label=${this.ariaLabel || this.dialogLabel}
       >
-        ${this.renderCalendar()}
+        ${this.renderCalendar()} ${this.renderFooter()}
       </div>
     `;
   }

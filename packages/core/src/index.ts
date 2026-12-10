@@ -14,6 +14,15 @@ export {
 } from './presentation.js';
 export { visuallyHiddenStyles } from './styles.js';
 export {
+  ConfirmationDraft,
+  pickerFooterStyles,
+  renderPickerFooter,
+  requiresConfirmation,
+  type ConfirmationDraftOptions,
+  type PickerConfirmation,
+  type PickerPresentation,
+} from './confirmation.js';
+export {
   FormFieldController,
   formFieldStyles,
   renderFormField,

@@ -63,6 +63,7 @@ describe('lm-color-picker in the browser', () => {
 
   it('changes the color from the area with the keyboard', async () => {
     const picker = createPicker({ value: '#ff0000' });
+    picker.confirmation = 'never';
     await picker.updateComplete;
 
     const onChange = vi.fn();
@@ -84,6 +85,7 @@ describe('lm-color-picker in the browser', () => {
 
   it('sets alpha with the slider', async () => {
     const picker = createPicker({ value: '#ff0000ff', alpha: true });
+    picker.confirmation = 'never';
     await picker.updateComplete;
 
     picker.click();

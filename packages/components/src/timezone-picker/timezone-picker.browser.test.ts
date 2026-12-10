@@ -64,6 +64,7 @@ describe('lm-timezone-picker in the browser', () => {
 
   it('selects a zone with typeahead and the keyboard', async () => {
     const picker = createPicker({ value: 'Europe/Madrid' });
+    picker.confirmation = 'never';
     await picker.updateComplete;
 
     picker.focus();
@@ -85,6 +86,7 @@ describe('lm-timezone-picker in the browser', () => {
 
   it('moves with arrows and confirms', async () => {
     const picker = createPicker({ value: 'Europe/Madrid' });
+    picker.confirmation = 'never';
     await picker.updateComplete;
 
     picker.click();

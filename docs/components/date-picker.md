@@ -68,6 +68,7 @@ Use the calendar without the form control:
 | ------------------- | ---------------- | -------------------------- | ------- | ------------------------------------------------ |
 | `size`              | `size`           | `sm \| md \| lg`           | `md`    | Control size                                     |
 | `presentation`      | `presentation`   | `auto \| popover \| sheet` | `auto`  | Presentation request                             |
+| `confirmation`      | `confirmation`   | `auto \| always \| never`  | `auto`  | Confirmation policy                              |
 | `name`              | `name`           | `string`                   | `""`    | Form field name                                  |
 | `value`             | `value`          | `string`                   | `""`    | Selected ISO date (`YYYY-MM-DD`)                 |
 | `label`             | `label`          | `string`                   | `""`    | Visible label                                    |
@@ -134,6 +135,20 @@ Use the calendar without the form control:
 | `sheet-title`  | Sheet title                     |
 | `close`        | Sheet close button              |
 | `calendar`     | The calendar element            |
+| `footer`       | Cancel/Done row when confirming |
+| `cancel`       | Restores the previous date      |
+| `done`         | Commits the draft date          |
+
+### Read-only state
+
+| Property               | Type      | Description                                    |
+| ---------------------- | --------- | ---------------------------------------------- |
+| `resolvedPresentation` | `string`  | Effective `popover` or `sheet` presentation    |
+| `requiresConfirmation` | `boolean` | Whether the open overlay requires confirmation |
+
+All pickers follow the shared [confirmation rule](../form-controls.md#picker-confirmation):
+`auto` requires Cancel/Done on sheets and commits immediately on popovers,
+`always` forces the footer and `never` disables it.
 
 ### CSS custom properties
 

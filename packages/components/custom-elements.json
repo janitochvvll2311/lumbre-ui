@@ -3977,6 +3977,10 @@
               "name": "footer"
             },
             {
+              "description": "The cancel button.",
+              "name": "cancel"
+            },
+            {
               "description": "The confirmation button.",
               "name": "done"
             }
@@ -4014,6 +4018,18 @@
               "description": "Presentation request: auto, popover or sheet.",
               "default": "'auto'",
               "attribute": "presentation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "confirmation",
+              "privacy": "public",
+              "type": {
+                "text": "PickerConfirmation"
+              },
+              "description": "Confirmation policy: auto, always or never.",
+              "default": "'auto'",
+              "attribute": "confirmation",
               "reflects": true
             },
             {
@@ -4153,7 +4169,14 @@
               "name": "floating",
               "privacy": "private",
               "readonly": true,
-              "default": "new FloatingController(this, { presentation: 'auto', placement: 'bottom-start', offset: 6, focusOnOpen: false, restoreFocus: true, onOpen: () => { if (!this.open) this.open = true; this.emit('lm-open', { presentation: this.resolvedPresentation }); void this.updateComplete.then(() => { this.renderRoot.querySelector<HTMLElement>('.area')?.focus(); }); }, onClose: () => { if (this.open) this.open = false; this.emit('lm-close', { presentation: this.resolvedPresentation }); }, onPresentationChange: () => { if (this.open) { void this.updateComplete.then(() => { this.renderRoot.querySelector<HTMLElement>('.area')?.focus(); }); } }, })"
+              "default": "new FloatingController(this, { presentation: 'auto', placement: 'bottom-start', offset: 6, focusOnOpen: false, restoreFocus: true, onOpen: () => { this.colorDraft.open(); if (!this.open) this.open = true; this.emit('lm-open', { presentation: this.resolvedPresentation }); void this.updateComplete.then(() => { this.renderRoot.querySelector<HTMLElement>('.area')?.focus(); }); }, onClose: () => { this.colorDraft.cancel(); if (this.open) this.open = false; this.emit('lm-close', { presentation: this.resolvedPresentation }); }, onPresentationChange: () => { if (this.open) { void this.updateComplete.then(() => { this.renderRoot.querySelector<HTMLElement>('.area')?.focus(); }); } }, })"
+            },
+            {
+              "kind": "field",
+              "name": "colorDraft",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ConfirmationDraft<string>({ mode: () => this.confirmation, presentation: () => this.resolvedPresentation, read: () => this.value, write: (value, emitChange) => { const changed = value !== this.value; this.value = value; this.syncFormValue(); this.validate(); if (emitChange && changed) this.emit('lm-change', { value }); this.requestUpdate(); }, })"
             },
             {
               "kind": "field",
@@ -4180,6 +4203,15 @@
                 "text": "'popover' | 'sheet'"
               },
               "description": "Effective presentation for the current viewport.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "requiresConfirmation",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the open picker requires an explicit confirmation.",
               "readonly": true
             },
             {
@@ -4416,10 +4448,6 @@
                   "type": {
                     "text": "RGB"
                   }
-                },
-                {
-                  "name": "emitChange",
-                  "default": "true"
                 }
               ]
             },
@@ -4566,6 +4594,30 @@
               "name": "handleDone",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCancel",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "isInside",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "EventTarget | null"
+                  }
+                }
+              ]
             },
             {
               "kind": "field",
@@ -4979,6 +5031,15 @@
               "description": "Presentation request: auto, popover or sheet.",
               "default": "'auto'",
               "fieldName": "presentation"
+            },
+            {
+              "name": "confirmation",
+              "type": {
+                "text": "PickerConfirmation"
+              },
+              "description": "Confirmation policy: auto, always or never.",
+              "default": "'auto'",
+              "fieldName": "confirmation"
             },
             {
               "name": "placeholder",
@@ -5976,6 +6037,18 @@
             {
               "description": "The nested calendar element.",
               "name": "calendar"
+            },
+            {
+              "description": "The confirmation row when required.",
+              "name": "footer"
+            },
+            {
+              "description": "The cancel button.",
+              "name": "cancel"
+            },
+            {
+              "description": "The confirmation button.",
+              "name": "done"
             }
           ],
           "slots": [
@@ -6011,6 +6084,18 @@
               "description": "Presentation request: auto, popover or sheet.",
               "default": "'auto'",
               "attribute": "presentation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "confirmation",
+              "privacy": "public",
+              "type": {
+                "text": "PickerConfirmation"
+              },
+              "description": "Confirmation policy: auto, always or never.",
+              "default": "'auto'",
+              "attribute": "confirmation",
               "reflects": true
             },
             {
@@ -6129,7 +6214,14 @@
               "name": "floating",
               "privacy": "private",
               "readonly": true,
-              "default": "new FloatingController(this, { presentation: 'auto', placement: 'bottom-start', offset: 6, focusOnOpen: false, restoreFocus: true, onOpen: () => { if (!this.open) this.open = true; this.emit('lm-open', { presentation: this.resolvedPresentation }); void this.updateComplete.then(() => this.calendar?.focus()); }, onClose: () => { if (this.open) this.open = false; this.emit('lm-close', { presentation: this.resolvedPresentation }); }, onPresentationChange: () => { if (this.open) void this.updateComplete.then(() => this.calendar?.focus()); }, })"
+              "default": "new FloatingController(this, { presentation: 'auto', placement: 'bottom-start', offset: 6, focusOnOpen: false, restoreFocus: true, onOpen: () => { this.draft.open(); if (!this.open) this.open = true; this.emit('lm-open', { presentation: this.resolvedPresentation }); void this.updateComplete.then(() => this.calendar?.focus()); }, onClose: () => { this.draft.cancel(); if (this.open) this.open = false; this.emit('lm-close', { presentation: this.resolvedPresentation }); }, onPresentationChange: () => { if (this.open) void this.updateComplete.then(() => this.calendar?.focus()); }, })"
+            },
+            {
+              "kind": "field",
+              "name": "draft",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ConfirmationDraft<string>({ mode: () => this.confirmation, presentation: () => this.resolvedPresentation, read: () => this.value, write: (value, emitChange) => { const changed = value !== this.value; this.value = value; this.syncFormValue(); this.validate(); if (emitChange && changed) this.emit('lm-change', { value }); this.requestUpdate(); }, })"
             },
             {
               "kind": "field",
@@ -6156,6 +6248,15 @@
                 "text": "'popover' | 'sheet'"
               },
               "description": "Effective presentation for the current viewport.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "requiresConfirmation",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the open picker requires an explicit confirmation.",
               "readonly": true
             },
             {
@@ -6373,9 +6474,39 @@
             },
             {
               "kind": "field",
+              "name": "handleDone",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCancel",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "handleSheetClose",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "isInside",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "EventTarget | null"
+                  }
+                }
+              ]
             },
             {
               "kind": "field",
@@ -6442,6 +6573,11 @@
             {
               "kind": "method",
               "name": "renderCalendar",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderFooter",
               "privacy": "private"
             },
             {
@@ -6781,6 +6917,15 @@
               "fieldName": "presentation"
             },
             {
+              "name": "confirmation",
+              "type": {
+                "text": "PickerConfirmation"
+              },
+              "description": "Confirmation policy: auto, always or never.",
+              "default": "'auto'",
+              "fieldName": "confirmation"
+            },
+            {
               "name": "placeholder",
               "type": {
                 "text": "string"
@@ -7084,6 +7229,18 @@
             {
               "description": "The nested calendar element.",
               "name": "calendar"
+            },
+            {
+              "description": "The confirmation row when required.",
+              "name": "footer"
+            },
+            {
+              "description": "The cancel button.",
+              "name": "cancel"
+            },
+            {
+              "description": "The confirmation button.",
+              "name": "done"
             }
           ],
           "slots": [
@@ -7119,6 +7276,18 @@
               "description": "Presentation request: auto, popover or sheet.",
               "default": "'auto'",
               "attribute": "presentation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "confirmation",
+              "privacy": "public",
+              "type": {
+                "text": "PickerConfirmation"
+              },
+              "description": "Confirmation policy: auto, always or never.",
+              "default": "'auto'",
+              "attribute": "confirmation",
               "reflects": true
             },
             {
@@ -7317,7 +7486,14 @@
               "name": "floating",
               "privacy": "private",
               "readonly": true,
-              "default": "new FloatingController(this, { presentation: 'auto', placement: 'bottom-start', offset: 6, focusOnOpen: false, restoreFocus: true, onOpen: () => { if (!this.open) this.open = true; this.emit('lm-open', { presentation: this.resolvedPresentation }); void this.updateComplete.then(() => this.calendar?.focus()); }, onClose: () => { this.draftStart = this.start; this.draftEnd = this.end; if (this.open) this.open = false; this.emit('lm-close', { presentation: this.resolvedPresentation }); this.requestUpdate(); }, onPresentationChange: () => { if (this.open) void this.updateComplete.then(() => this.calendar?.focus()); }, })"
+              "default": "new FloatingController(this, { presentation: 'auto', placement: 'bottom-start', offset: 6, focusOnOpen: false, restoreFocus: true, onOpen: () => { this.rangeDraft.open(); this.draftStart = this.rangeDraft.value.start; this.draftEnd = this.rangeDraft.value.end; if (!this.open) this.open = true; this.emit('lm-open', { presentation: this.resolvedPresentation }); void this.updateComplete.then(() => this.calendar?.focus()); }, onClose: () => { this.rangeDraft.cancel(); this.draftStart = this.rangeDraft.value.start; this.draftEnd = this.rangeDraft.value.end; if (this.open) this.open = false; this.emit('lm-close', { presentation: this.resolvedPresentation }); this.requestUpdate(); }, onPresentationChange: () => { if (this.open) void this.updateComplete.then(() => this.calendar?.focus()); }, })"
+            },
+            {
+              "kind": "field",
+              "name": "rangeDraft",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ConfirmationDraft<DraftRange>({ mode: () => this.confirmation, presentation: () => this.resolvedPresentation, read: () => ({ start: this.start, end: this.end }), write: (value, emitChange) => { const changed = value.start !== this.start || value.end !== this.end; this.start = value.start; this.end = value.end; this.value = value.start && value.end ? `${value.start}/${value.end}` : ''; this.syncFormValue(); this.validate(); if (emitChange && changed) this.emit('lm-change', { ...value }); this.requestUpdate(); }, equals: (a, b) => a.start === b.start && a.end === b.end, })"
             },
             {
               "kind": "field",
@@ -7344,6 +7520,15 @@
                 "text": "'popover' | 'sheet'"
               },
               "description": "Effective presentation for the current viewport.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "requiresConfirmation",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the open picker requires an explicit confirmation.",
               "readonly": true
             },
             {
@@ -7579,9 +7764,39 @@
             },
             {
               "kind": "field",
+              "name": "handleDone",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCancel",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "handleSheetClose",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "isInside",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "EventTarget | null"
+                  }
+                }
+              ]
             },
             {
               "kind": "field",
@@ -7648,6 +7863,11 @@
             {
               "kind": "method",
               "name": "renderCalendar",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderFooter",
               "privacy": "private"
             },
             {
@@ -7985,6 +8205,15 @@
               "description": "Presentation request: auto, popover or sheet.",
               "default": "'auto'",
               "fieldName": "presentation"
+            },
+            {
+              "name": "confirmation",
+              "type": {
+                "text": "PickerConfirmation"
+              },
+              "description": "Confirmation policy: auto, always or never.",
+              "default": "'auto'",
+              "fieldName": "confirmation"
             },
             {
               "name": "placeholder",
@@ -15133,6 +15362,1101 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/panel-group/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPanelGroup",
+          "declaration": {
+            "name": "LmPanelGroup",
+            "module": "./panel-group.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ResizeModifier",
+          "declaration": {
+            "name": "ResizeModifier",
+            "module": "./panel-group.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/panel-group/panel-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A recursive layout node for panel zones and nested panel groups.\n\nChildren are direct `lm-panel-zone` or `lm-panel-group` elements. The group\ndistributes percentage sizes, renders a divider on every child except the\nlast and coordinates pointer and keyboard resizing.",
+          "name": "LmPanelGroup",
+          "cssProperties": [
+            {
+              "description": "Divider color.",
+              "name": "--lm-panel-zone-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The layout container.",
+              "name": "base"
+            },
+            {
+              "description": "The divider handle assigned by the parent group.",
+              "name": "resize-handle"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-panel-zone` or nested `lm-panel-group` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "ResizeOrientation"
+              },
+              "description": "Split direction.",
+              "default": "'horizontal'",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Percentage size assigned by the parent group.",
+              "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "resizeHandle",
+              "privacy": "public",
+              "type": {
+                "text": "ResizeOrientation | ''"
+              },
+              "description": "Divider orientation assigned by the parent group.",
+              "default": "''",
+              "attribute": "resize-handle",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "resizeModifier",
+              "privacy": "public",
+              "type": {
+                "text": "ResizeModifier"
+              },
+              "description": "Modifier held during pointer resizing to use the adjacent-pair behavior\ninstead of the default proportional two-side behavior.",
+              "default": "'alt'",
+              "attribute": "resize-modifier",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "relocatable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables moving panels between descendant zones.",
+              "default": "false",
+              "attribute": "relocatable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "autoCreated",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Removes the group automatically when it has no layout children.",
+              "default": "false",
+              "attribute": "auto-created",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dragSizes",
+              "type": {
+                "text": "number[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "resizeMode",
+              "type": {
+                "text": "'proportional' | 'pair'"
+              },
+              "privacy": "private",
+              "default": "'proportional'"
+            },
+            {
+              "kind": "field",
+              "name": "normalizeScheduled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "reconciling",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "relocationPanel",
+              "type": {
+                "text": "LmPanel | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "relocationSource",
+              "type": {
+                "text": "LmPanelZone | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "relocationSourceElement",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "relocationKind",
+              "type": {
+                "text": "'panel' | 'tab'"
+              },
+              "privacy": "private",
+              "default": "'panel'"
+            },
+            {
+              "kind": "field",
+              "name": "relocationFrom",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "previewTarget",
+              "type": {
+                "text": "LmPanelZone | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "splitTarget",
+              "type": {
+                "text": "LmPanelZone | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "splitSide",
+              "type": {
+                "text": "'left' | 'right' | 'top' | 'bottom' | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "dragActive",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "dragLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "dragOriginX",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "dragOriginY",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "tabStartRect",
+              "type": {
+                "text": "DOMRect | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "tabStripRect",
+              "type": {
+                "text": "DOMRect | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "tabVisual",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "lastPointerX",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "lastPointerY",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "splitTimer",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "splitCandidate",
+              "type": {
+                "text": "LmPanelZone | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "resizable",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizableController(this, { orientation: () => this.orientation, origin: () => this, onStart: (_, event) => { this.dragSizes = this.layoutChildren.map((child) => child.size); this.resizeMode = this.modifierPressed(event) ? 'pair' : 'proportional'; }, onResize: (index, delta) => this.applyDelta(index, delta, this.resizeMode), onEnd: () => { this.dragSizes = []; this.resizeMode = 'proportional'; this.emitResize(); }, })"
+            },
+            {
+              "kind": "field",
+              "name": "relocation",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RelocationController<LmPanelZone>(this, { targetAtPoint: (x, y) => this.zoneAtPoint(x, y), onStart: (event) => { this.lastPointerX = event.clientX; this.lastPointerY = event.clientY; this.dragLabel = this.relocationPanel?.querySelector('[slot=\"header\"]')?.textContent?.trim() || this.relocationPanel?.heading || this.relocationPanel?.name || ''; this.updateGhost(event.clientX, event.clientY); if (this.relocationKind === 'panel') { this.activateDragVisual(); return; } this.tabStartRect = this.relocationSource?.tabRect(this.relocationPanel?.name ?? '') ?? null; this.tabStripRect = this.relocationSource?.tabStripRect ?? null; this.tabVisual = false; }, onMove: (target, event) => this.updatePreview(target, event), onDrop: (target, event) => this.finishRelocation(target, event), onCancel: () => this.finishRelocation(null), })"
+            },
+            {
+              "kind": "field",
+              "name": "relocationRoot",
+              "type": {
+                "text": "LmPanelGroup"
+              },
+              "description": "Topmost group that enables relocation for the tree.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "layoutChildren",
+              "type": {
+                "text": "Array<LmPanelZone | LmPanelGroup>"
+              },
+              "description": "Direct zones and nested groups, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "applySizes",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "applyDelta",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "delta",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "mode",
+                  "default": "this.resizeMode",
+                  "type": {
+                    "text": "'proportional' | 'pair'"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "applyPairDelta",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "delta",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "modifierPressed",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "{\n    altKey: boolean;\n    ctrlKey: boolean;\n    metaKey: boolean;\n    shiftKey: boolean;\n  }"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "emitResize",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "childFromHandle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{\n    child: LmPanelZone | LmPanelGroup;\n    index: number;\n  } | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "panelAndZoneFromPath",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ panel: LmPanel; zone: LmPanelZone } | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "path",
+                  "type": {
+                    "text": "EventTarget[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "startRelocation",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "relocationZones",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmPanelZone[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "zoneAtPoint",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmPanelZone | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "x",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "y",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "updateGhost",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "x",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "y",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "updatePreview",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "LmPanelZone | null"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "updateTabPreview",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "LmPanelZone | null"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "isTabOutsideStrip",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "pointInRect",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "x",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "y",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "rect",
+                  "type": {
+                    "text": "DOMRectReadOnly"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "splitSideForContent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "'left' | 'right' | 'top' | 'bottom'"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "zone",
+                  "type": {
+                    "text": "LmPanelZone"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "scheduleSplit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "LmPanelZone"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "clearSplitDwell",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "activateDragVisual",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "deactivateDragVisual",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "finishRelocation",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "LmPanelZone | null"
+                  }
+                },
+                {
+                  "name": "event",
+                  "optional": true,
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "clearDropTarget",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "zone",
+                  "type": {
+                    "text": "LmPanelZone | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "splitSideAt",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "'left' | 'right' | 'top' | 'bottom' | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "zone",
+                  "type": {
+                    "text": "LmPanelZone"
+                  }
+                },
+                {
+                  "name": "x",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "y",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "splitZone",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "LmPanelZone"
+                  }
+                },
+                {
+                  "name": "side",
+                  "type": {
+                    "text": "'left' | 'right' | 'top' | 'bottom'"
+                  }
+                },
+                {
+                  "name": "panel",
+                  "type": {
+                    "text": "LmPanel"
+                  }
+                },
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "LmPanelZone"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "movePanel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "panel",
+                  "type": {
+                    "text": "LmPanel"
+                  }
+                },
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "LmPanelZone"
+                  }
+                },
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "LmPanelZone"
+                  }
+                },
+                {
+                  "name": "focus",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "relocateWithKeyboard",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                },
+                {
+                  "name": "panel",
+                  "type": {
+                    "text": "LmPanel"
+                  }
+                },
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "LmPanelZone"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "scheduleNormalize",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "normalize",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Collapses redundant auto-created groups.\n\nSame-orientation groups are flattened into their parent and single-child\nauto-created groups are replaced by that child. Explicitly authored groups\nare left as nesting boundaries."
+            },
+            {
+              "kind": "method",
+              "name": "flattenGroup",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "group",
+                  "type": {
+                    "text": "LmPanelGroup"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "unwrap",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "child",
+                  "type": {
+                    "text": "LmPanelZone | LmPanelGroup"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "scheduleAutoRemove",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted after resizing. `detail` has `orientation` and `sizes`.",
+              "name": "lm-panel-resize"
+            },
+            {
+              "description": "Emitted after moving a panel between zones.",
+              "name": "lm-panel-move"
+            },
+            {
+              "description": "Emitted after reordering a panel inside a zone.",
+              "name": "lm-panel-reorder"
+            },
+            {
+              "description": "Emitted after creating an automatic split zone.",
+              "name": "lm-panel-split"
+            },
+            {
+              "description": "Emitted when a panel is dropped outside every zone.",
+              "name": "lm-panel-detach"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "ResizeOrientation"
+              },
+              "description": "Split direction.",
+              "default": "'horizontal'",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Percentage size assigned by the parent group.",
+              "fieldName": "size"
+            },
+            {
+              "name": "resize-handle",
+              "type": {
+                "text": "ResizeOrientation | ''"
+              },
+              "description": "Divider orientation assigned by the parent group.",
+              "default": "''",
+              "fieldName": "resizeHandle"
+            },
+            {
+              "name": "resize-modifier",
+              "type": {
+                "text": "ResizeModifier"
+              },
+              "description": "Modifier held during pointer resizing to use the adjacent-pair behavior\ninstead of the default proportional two-side behavior.",
+              "default": "'alt'",
+              "fieldName": "resizeModifier"
+            },
+            {
+              "name": "relocatable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables moving panels between descendant zones.",
+              "default": "false",
+              "fieldName": "relocatable"
+            },
+            {
+              "name": "auto-created",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Removes the group automatically when it has no layout children.",
+              "default": "false",
+              "fieldName": "autoCreated"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-panel-group",
+          "customElement": true,
+          "summary": "Recursive, resizable panel layout."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPanelGroup",
+          "declaration": {
+            "name": "LmPanelGroup",
+            "module": "packages/components/src/panel-group/panel-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/panel/index.ts",
       "declarations": [],
       "exports": [
@@ -16546,1101 +17870,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/panel-group/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPanelGroup",
-          "declaration": {
-            "name": "LmPanelGroup",
-            "module": "./panel-group.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ResizeModifier",
-          "declaration": {
-            "name": "ResizeModifier",
-            "module": "./panel-group.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/panel-group/panel-group.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A recursive layout node for panel zones and nested panel groups.\n\nChildren are direct `lm-panel-zone` or `lm-panel-group` elements. The group\ndistributes percentage sizes, renders a divider on every child except the\nlast and coordinates pointer and keyboard resizing.",
-          "name": "LmPanelGroup",
-          "cssProperties": [
-            {
-              "description": "Divider color.",
-              "name": "--lm-panel-zone-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The layout container.",
-              "name": "base"
-            },
-            {
-              "description": "The divider handle assigned by the parent group.",
-              "name": "resize-handle"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-panel-zone` or nested `lm-panel-group` elements.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "orientation",
-              "privacy": "public",
-              "type": {
-                "text": "ResizeOrientation"
-              },
-              "description": "Split direction.",
-              "default": "'horizontal'",
-              "attribute": "orientation",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Percentage size assigned by the parent group.",
-              "attribute": "size"
-            },
-            {
-              "kind": "field",
-              "name": "resizeHandle",
-              "privacy": "public",
-              "type": {
-                "text": "ResizeOrientation | ''"
-              },
-              "description": "Divider orientation assigned by the parent group.",
-              "default": "''",
-              "attribute": "resize-handle",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "resizeModifier",
-              "privacy": "public",
-              "type": {
-                "text": "ResizeModifier"
-              },
-              "description": "Modifier held during pointer resizing to use the adjacent-pair behavior\ninstead of the default proportional two-side behavior.",
-              "default": "'alt'",
-              "attribute": "resize-modifier",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "relocatable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables moving panels between descendant zones.",
-              "default": "false",
-              "attribute": "relocatable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "autoCreated",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Removes the group automatically when it has no layout children.",
-              "default": "false",
-              "attribute": "auto-created",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "dragSizes",
-              "type": {
-                "text": "number[]"
-              },
-              "privacy": "private",
-              "default": "[]"
-            },
-            {
-              "kind": "field",
-              "name": "resizeMode",
-              "type": {
-                "text": "'proportional' | 'pair'"
-              },
-              "privacy": "private",
-              "default": "'proportional'"
-            },
-            {
-              "kind": "field",
-              "name": "normalizeScheduled",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "reconciling",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "relocationPanel",
-              "type": {
-                "text": "LmPanel | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "relocationSource",
-              "type": {
-                "text": "LmPanelZone | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "relocationSourceElement",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "relocationKind",
-              "type": {
-                "text": "'panel' | 'tab'"
-              },
-              "privacy": "private",
-              "default": "'panel'"
-            },
-            {
-              "kind": "field",
-              "name": "relocationFrom",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "-1"
-            },
-            {
-              "kind": "field",
-              "name": "previewTarget",
-              "type": {
-                "text": "LmPanelZone | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "splitTarget",
-              "type": {
-                "text": "LmPanelZone | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "splitSide",
-              "type": {
-                "text": "'left' | 'right' | 'top' | 'bottom' | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "dragActive",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "dragLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "dragOriginX",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "dragOriginY",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "tabStartRect",
-              "type": {
-                "text": "DOMRect | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "tabStripRect",
-              "type": {
-                "text": "DOMRect | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "tabVisual",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "lastPointerX",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "lastPointerY",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "splitTimer",
-              "type": {
-                "text": "ReturnType<typeof setTimeout> | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "splitCandidate",
-              "type": {
-                "text": "LmPanelZone | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "resizable",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ResizableController(this, { orientation: () => this.orientation, origin: () => this, onStart: (_, event) => { this.dragSizes = this.layoutChildren.map((child) => child.size); this.resizeMode = this.modifierPressed(event) ? 'pair' : 'proportional'; }, onResize: (index, delta) => this.applyDelta(index, delta, this.resizeMode), onEnd: () => { this.dragSizes = []; this.resizeMode = 'proportional'; this.emitResize(); }, })"
-            },
-            {
-              "kind": "field",
-              "name": "relocation",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new RelocationController<LmPanelZone>(this, { targetAtPoint: (x, y) => this.zoneAtPoint(x, y), onStart: (event) => { this.lastPointerX = event.clientX; this.lastPointerY = event.clientY; this.dragLabel = this.relocationPanel?.querySelector('[slot=\"header\"]')?.textContent?.trim() || this.relocationPanel?.heading || this.relocationPanel?.name || ''; this.updateGhost(event.clientX, event.clientY); if (this.relocationKind === 'panel') { this.activateDragVisual(); return; } this.tabStartRect = this.relocationSource?.tabRect(this.relocationPanel?.name ?? '') ?? null; this.tabStripRect = this.relocationSource?.tabStripRect ?? null; this.tabVisual = false; }, onMove: (target, event) => this.updatePreview(target, event), onDrop: (target, event) => this.finishRelocation(target, event), onCancel: () => this.finishRelocation(null), })"
-            },
-            {
-              "kind": "field",
-              "name": "relocationRoot",
-              "type": {
-                "text": "LmPanelGroup"
-              },
-              "description": "Topmost group that enables relocation for the tree.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "layoutChildren",
-              "type": {
-                "text": "Array<LmPanelZone | LmPanelGroup>"
-              },
-              "description": "Direct zones and nested groups, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "sync",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "applySizes",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "applyDelta",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "delta",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "mode",
-                  "default": "this.resizeMode",
-                  "type": {
-                    "text": "'proportional' | 'pair'"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "applyPairDelta",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "delta",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "modifierPressed",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "{\n    altKey: boolean;\n    ctrlKey: boolean;\n    metaKey: boolean;\n    shiftKey: boolean;\n  }"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "emitResize",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "childFromHandle",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "{\n    child: LmPanelZone | LmPanelGroup;\n    index: number;\n  } | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handlePointerDown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "panelAndZoneFromPath",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "{ panel: LmPanel; zone: LmPanelZone } | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "path",
-                  "type": {
-                    "text": "EventTarget[]"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "startRelocation",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "PointerEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "relocationZones",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmPanelZone[]"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "zoneAtPoint",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmPanelZone | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "x",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "y",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "updateGhost",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "x",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "y",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "updatePreview",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "target",
-                  "type": {
-                    "text": "LmPanelZone | null"
-                  }
-                },
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "PointerEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "updateTabPreview",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "target",
-                  "type": {
-                    "text": "LmPanelZone | null"
-                  }
-                },
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "PointerEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "isTabOutsideStrip",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "PointerEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "pointInRect",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "x",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "y",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "rect",
-                  "type": {
-                    "text": "DOMRectReadOnly"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "splitSideForContent",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "'left' | 'right' | 'top' | 'bottom'"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "zone",
-                  "type": {
-                    "text": "LmPanelZone"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "scheduleSplit",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "target",
-                  "type": {
-                    "text": "LmPanelZone"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "clearSplitDwell",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "activateDragVisual",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "deactivateDragVisual",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "finishRelocation",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "target",
-                  "type": {
-                    "text": "LmPanelZone | null"
-                  }
-                },
-                {
-                  "name": "event",
-                  "optional": true,
-                  "type": {
-                    "text": "PointerEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "clearDropTarget",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "zone",
-                  "type": {
-                    "text": "LmPanelZone | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "splitSideAt",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "'left' | 'right' | 'top' | 'bottom' | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "zone",
-                  "type": {
-                    "text": "LmPanelZone"
-                  }
-                },
-                {
-                  "name": "x",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "y",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "splitZone",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "target",
-                  "type": {
-                    "text": "LmPanelZone"
-                  }
-                },
-                {
-                  "name": "side",
-                  "type": {
-                    "text": "'left' | 'right' | 'top' | 'bottom'"
-                  }
-                },
-                {
-                  "name": "panel",
-                  "type": {
-                    "text": "LmPanel"
-                  }
-                },
-                {
-                  "name": "source",
-                  "type": {
-                    "text": "LmPanelZone"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "movePanel",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "panel",
-                  "type": {
-                    "text": "LmPanel"
-                  }
-                },
-                {
-                  "name": "source",
-                  "type": {
-                    "text": "LmPanelZone"
-                  }
-                },
-                {
-                  "name": "target",
-                  "type": {
-                    "text": "LmPanelZone"
-                  }
-                },
-                {
-                  "name": "focus",
-                  "default": "false"
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "relocateWithKeyboard",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                },
-                {
-                  "name": "panel",
-                  "type": {
-                    "text": "LmPanel"
-                  }
-                },
-                {
-                  "name": "source",
-                  "type": {
-                    "text": "LmPanelZone"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "scheduleNormalize",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "normalize",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Collapses redundant auto-created groups.\n\nSame-orientation groups are flattened into their parent and single-child\nauto-created groups are replaced by that child. Explicitly authored groups\nare left as nesting boundaries."
-            },
-            {
-              "kind": "method",
-              "name": "flattenGroup",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "group",
-                  "type": {
-                    "text": "LmPanelGroup"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "unwrap",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "child",
-                  "type": {
-                    "text": "LmPanelZone | LmPanelGroup"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "scheduleAutoRemove",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted after resizing. `detail` has `orientation` and `sizes`.",
-              "name": "lm-panel-resize"
-            },
-            {
-              "description": "Emitted after moving a panel between zones.",
-              "name": "lm-panel-move"
-            },
-            {
-              "description": "Emitted after reordering a panel inside a zone.",
-              "name": "lm-panel-reorder"
-            },
-            {
-              "description": "Emitted after creating an automatic split zone.",
-              "name": "lm-panel-split"
-            },
-            {
-              "description": "Emitted when a panel is dropped outside every zone.",
-              "name": "lm-panel-detach"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "orientation",
-              "type": {
-                "text": "ResizeOrientation"
-              },
-              "description": "Split direction.",
-              "default": "'horizontal'",
-              "fieldName": "orientation"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "number"
-              },
-              "description": "Percentage size assigned by the parent group.",
-              "fieldName": "size"
-            },
-            {
-              "name": "resize-handle",
-              "type": {
-                "text": "ResizeOrientation | ''"
-              },
-              "description": "Divider orientation assigned by the parent group.",
-              "default": "''",
-              "fieldName": "resizeHandle"
-            },
-            {
-              "name": "resize-modifier",
-              "type": {
-                "text": "ResizeModifier"
-              },
-              "description": "Modifier held during pointer resizing to use the adjacent-pair behavior\ninstead of the default proportional two-side behavior.",
-              "default": "'alt'",
-              "fieldName": "resizeModifier"
-            },
-            {
-              "name": "relocatable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables moving panels between descendant zones.",
-              "default": "false",
-              "fieldName": "relocatable"
-            },
-            {
-              "name": "auto-created",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Removes the group automatically when it has no layout children.",
-              "default": "false",
-              "fieldName": "autoCreated"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-panel-group",
-          "customElement": true,
-          "summary": "Recursive, resizable panel layout."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPanelGroup",
-          "declaration": {
-            "name": "LmPanelGroup",
-            "module": "packages/components/src/panel-group/panel-group.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/progress/index.ts",
       "declarations": [],
       "exports": [
@@ -18305,6 +18534,203 @@
           "declaration": {
             "name": "LmRadio",
             "module": "packages/components/src/radio/radio.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/relative-time/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmRelativeTime",
+          "declaration": {
+            "name": "LmRelativeTime",
+            "module": "./relative-time.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RelativeTimeFormat",
+          "declaration": {
+            "name": "RelativeTimeFormat",
+            "module": "./relative-time.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RelativeTimeNumeric",
+          "declaration": {
+            "name": "RelativeTimeNumeric",
+            "module": "./relative-time.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/relative-time/relative-time.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Formats a date relative to now with `Intl.RelativeTimeFormat`.\n\nSet `sync` to refresh the output periodically while the element is\nconnected. Synchronization runs only in the browser.",
+          "name": "LmRelativeTime",
+          "cssParts": [
+            {
+              "description": "The formatted text.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "date",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Date string or timestamp.",
+              "default": "''",
+              "attribute": "date"
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "RelativeTimeFormat"
+              },
+              "description": "Relative time style.",
+              "default": "'long'",
+              "attribute": "format"
+            },
+            {
+              "kind": "field",
+              "name": "numeric",
+              "privacy": "public",
+              "type": {
+                "text": "RelativeTimeNumeric"
+              },
+              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
+              "default": "'auto'",
+              "attribute": "numeric"
+            },
+            {
+              "kind": "field",
+              "name": "sync",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Refreshes the output periodically while connected.",
+              "default": "false",
+              "attribute": "sync"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "timer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "startTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "stopTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "date",
+              "type": {
+                "text": "string"
+              },
+              "description": "Date string or timestamp.",
+              "default": "''",
+              "fieldName": "date"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "RelativeTimeFormat"
+              },
+              "description": "Relative time style.",
+              "default": "'long'",
+              "fieldName": "format"
+            },
+            {
+              "name": "numeric",
+              "type": {
+                "text": "RelativeTimeNumeric"
+              },
+              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
+              "default": "'auto'",
+              "fieldName": "numeric"
+            },
+            {
+              "name": "sync",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Refreshes the output periodically while connected.",
+              "default": "false",
+              "fieldName": "sync"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "fieldName": "locale"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-relative-time",
+          "customElement": true,
+          "summary": "Localized relative time such as \"3 days ago\" or \"in 2 hours\"."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmRelativeTime",
+          "declaration": {
+            "name": "LmRelativeTime",
+            "module": "packages/components/src/relative-time/relative-time.ts"
           }
         }
       ]
@@ -19161,203 +19587,6 @@
           "declaration": {
             "name": "LmRadioGroup",
             "module": "packages/components/src/radio-group/radio-group.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/relative-time/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmRelativeTime",
-          "declaration": {
-            "name": "LmRelativeTime",
-            "module": "./relative-time.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "RelativeTimeFormat",
-          "declaration": {
-            "name": "RelativeTimeFormat",
-            "module": "./relative-time.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "RelativeTimeNumeric",
-          "declaration": {
-            "name": "RelativeTimeNumeric",
-            "module": "./relative-time.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/relative-time/relative-time.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Formats a date relative to now with `Intl.RelativeTimeFormat`.\n\nSet `sync` to refresh the output periodically while the element is\nconnected. Synchronization runs only in the browser.",
-          "name": "LmRelativeTime",
-          "cssParts": [
-            {
-              "description": "The formatted text.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "date",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Date string or timestamp.",
-              "default": "''",
-              "attribute": "date"
-            },
-            {
-              "kind": "field",
-              "name": "format",
-              "privacy": "public",
-              "type": {
-                "text": "RelativeTimeFormat"
-              },
-              "description": "Relative time style.",
-              "default": "'long'",
-              "attribute": "format"
-            },
-            {
-              "kind": "field",
-              "name": "numeric",
-              "privacy": "public",
-              "type": {
-                "text": "RelativeTimeNumeric"
-              },
-              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
-              "default": "'auto'",
-              "attribute": "numeric"
-            },
-            {
-              "kind": "field",
-              "name": "sync",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Refreshes the output periodically while connected.",
-              "default": "false",
-              "attribute": "sync"
-            },
-            {
-              "kind": "field",
-              "name": "locale",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "attribute": "locale"
-            },
-            {
-              "kind": "field",
-              "name": "timer",
-              "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "startTimer",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "stopTimer",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "date",
-              "type": {
-                "text": "string"
-              },
-              "description": "Date string or timestamp.",
-              "default": "''",
-              "fieldName": "date"
-            },
-            {
-              "name": "format",
-              "type": {
-                "text": "RelativeTimeFormat"
-              },
-              "description": "Relative time style.",
-              "default": "'long'",
-              "fieldName": "format"
-            },
-            {
-              "name": "numeric",
-              "type": {
-                "text": "RelativeTimeNumeric"
-              },
-              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
-              "default": "'auto'",
-              "fieldName": "numeric"
-            },
-            {
-              "name": "sync",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Refreshes the output periodically while connected.",
-              "default": "false",
-              "fieldName": "sync"
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "fieldName": "locale"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-relative-time",
-          "customElement": true,
-          "summary": "Localized relative time such as \"3 days ago\" or \"in 2 hours\"."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmRelativeTime",
-          "declaration": {
-            "name": "LmRelativeTime",
-            "module": "packages/components/src/relative-time/relative-time.ts"
           }
         }
       ]
@@ -23915,6 +24144,958 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/textarea/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTextarea",
+          "declaration": {
+            "name": "LmTextarea",
+            "module": "./textarea.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TextareaResize",
+          "declaration": {
+            "name": "TextareaResize",
+            "module": "./textarea.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TextareaSize",
+          "declaration": {
+            "name": "TextareaSize",
+            "module": "./textarea.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/textarea/textarea.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A multi-line text field with a label, help text and native form support.",
+          "name": "LmTextarea",
+          "cssProperties": [
+            {
+              "description": "Minimum control height.",
+              "name": "--lm-textarea-min-height"
+            },
+            {
+              "description": "Control background.",
+              "name": "--lm-textarea-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--lm-textarea-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-textarea-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The label, control and help text wrapper.",
+              "name": "field"
+            },
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The required indicator.",
+              "name": "required"
+            },
+            {
+              "description": "The visual textarea frame.",
+              "name": "control"
+            },
+            {
+              "description": "The native textarea.",
+              "name": "textarea"
+            },
+            {
+              "description": "The help or error message.",
+              "name": "help-text"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Label content. Takes precedence over the `label` property.",
+              "name": "label"
+            },
+            {
+              "description": "Help content. Takes precedence over the `help-text` property.",
+              "name": "help-text"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "TextareaSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "resize",
+              "privacy": "public",
+              "type": {
+                "text": "TextareaResize"
+              },
+              "description": "Resize behavior.",
+              "default": "'vertical'",
+              "attribute": "resize",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Native placeholder.",
+              "default": "''",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Native autocomplete hint.",
+              "default": "''",
+              "attribute": "autocomplete"
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Visible rows.",
+              "default": "3",
+              "attribute": "rows"
+            },
+            {
+              "kind": "field",
+              "name": "minlength",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Minimum length.",
+              "attribute": "minlength"
+            },
+            {
+              "kind": "field",
+              "name": "maxlength",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Maximum length.",
+              "attribute": "maxlength"
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the value.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "formControlOptions",
+              "type": {
+                "text": "FormControlControllerOptions"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "initialised",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "lastValidationMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated form, when available.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current validity message.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "getInitialValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Slot content must not become the field value."
+            },
+            {
+              "kind": "field",
+              "name": "textarea",
+              "type": {
+                "text": "HTMLTextAreaElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isFieldInvalid",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Control-specific invalid state, combined with `invalid` and `touched`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleInput",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleBlur",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncNativeTextarea",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "textarea",
+                  "type": {
+                    "text": "HTMLTextAreaElement"
+                  }
+                }
+              ],
+              "description": "Copies host properties into the native textarea before reading its validity.\n`checkValidity()` may be called before Lit has flushed the pending update."
+            },
+            {
+              "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Applies the form validity rules. Override for custom validity mapping.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "Subclasses render their native control here.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "''",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "helpText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "attribute": "help-text",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "attribute": "error-message",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "invalid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "attribute": "invalid",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formControl",
+              "type": {
+                "text": "FormControlController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormControlController(this, options)",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "field",
+              "type": {
+                "text": "FormFieldController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "suppressInvalidEvent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Effective disabled state, including a disabled fieldset/form.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inlineLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Renders the label beside the control instead of above it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Pushes the current value into the form.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markTouched",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Marks the field as touched so validation errors become visible.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted on every user edit. `detail.value` contains the value.",
+              "name": "lm-input"
+            },
+            {
+              "description": "Emitted when the user commits a value. `detail.value` contains the value.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "TextareaSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "resize",
+              "type": {
+                "text": "TextareaResize"
+              },
+              "description": "Resize behavior.",
+              "default": "'vertical'",
+              "fieldName": "resize"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Native placeholder.",
+              "default": "''",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "description": "Native autocomplete hint.",
+              "default": "''",
+              "fieldName": "autocomplete"
+            },
+            {
+              "name": "rows",
+              "type": {
+                "text": "number"
+              },
+              "description": "Visible rows.",
+              "default": "3",
+              "fieldName": "rows"
+            },
+            {
+              "name": "minlength",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Minimum length.",
+              "fieldName": "minlength"
+            },
+            {
+              "name": "maxlength",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Maximum length.",
+              "fieldName": "maxlength"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the value.",
+              "default": "false",
+              "fieldName": "readonly"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "fieldName": "ariaLabel"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "''",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "help-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "fieldName": "helpText",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "error-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "fieldName": "errorMessage",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "fieldName": "invalid",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "LumbreFormControl",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-textarea",
+          "customElement": true,
+          "summary": "Form-associated textarea with validation and helper content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTextarea",
+          "declaration": {
+            "name": "LmTextarea",
+            "module": "packages/components/src/textarea/textarea.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/time-list/index.ts",
       "declarations": [],
       "exports": [
@@ -24978,6 +26159,10 @@
               "name": "footer"
             },
             {
+              "description": "The cancel button.",
+              "name": "cancel"
+            },
+            {
               "description": "The confirmation button.",
               "name": "done"
             }
@@ -25015,6 +26200,18 @@
               "description": "Presentation request: auto, popover or sheet.",
               "default": "'auto'",
               "attribute": "presentation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "confirmation",
+              "privacy": "public",
+              "type": {
+                "text": "PickerConfirmation"
+              },
+              "description": "Confirmation policy: auto, always or never.",
+              "default": "'auto'",
+              "attribute": "confirmation",
               "reflects": true
             },
             {
@@ -25157,7 +26354,14 @@
               "name": "floating",
               "privacy": "private",
               "readonly": true,
-              "default": "new FloatingController(this, { presentation: 'auto', placement: 'bottom-start', offset: 6, focusOnOpen: false, restoreFocus: true, onOpen: () => { if (!this.open) this.open = true; this.emit('lm-open', { presentation: this.resolvedPresentation }); void this.updateComplete.then(async () => { await this.timeList?.updateComplete; this.timeList?.focus(); }); }, onClose: () => { if (this.open) this.open = false; this.emit('lm-close', { presentation: this.resolvedPresentation }); }, onPresentationChange: () => { if (this.open) { void this.updateComplete.then(async () => { await this.timeList?.updateComplete; this.timeList?.focus(); }); } }, })"
+              "default": "new FloatingController(this, { presentation: 'auto', placement: 'bottom-start', offset: 6, focusOnOpen: false, restoreFocus: true, onOpen: () => { this.timeDraft.open(); if (!this.open) this.open = true; this.emit('lm-open', { presentation: this.resolvedPresentation }); void this.updateComplete.then(async () => { await this.timeList?.updateComplete; this.timeList?.focus(); }); }, onClose: () => { this.timeDraft.cancel(); if (this.open) this.open = false; this.emit('lm-close', { presentation: this.resolvedPresentation }); }, onPresentationChange: () => { if (this.open) { void this.updateComplete.then(async () => { await this.timeList?.updateComplete; this.timeList?.focus(); }); } }, })"
+            },
+            {
+              "kind": "field",
+              "name": "timeDraft",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ConfirmationDraft<string>({ mode: () => this.confirmation, presentation: () => this.resolvedPresentation, read: () => this.value, write: (value, emitChange) => { const changed = value !== this.value; this.value = value; this.syncFormValue(); this.validate(); if (emitChange && changed) this.emit('lm-change', { value }); this.requestUpdate(); }, })"
             },
             {
               "kind": "field",
@@ -25184,6 +26388,15 @@
                 "text": "'popover' | 'sheet'"
               },
               "description": "Effective presentation for the current viewport.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "requiresConfirmation",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the open picker requires an explicit confirmation.",
               "readonly": true
             },
             {
@@ -25422,9 +26635,33 @@
             },
             {
               "kind": "field",
+              "name": "handleCancel",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "handleSheetClose",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "isInside",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "EventTarget | null"
+                  }
+                }
+              ]
             },
             {
               "kind": "field",
@@ -25833,6 +27070,15 @@
               "description": "Presentation request: auto, popover or sheet.",
               "default": "'auto'",
               "fieldName": "presentation"
+            },
+            {
+              "name": "confirmation",
+              "type": {
+                "text": "PickerConfirmation"
+              },
+              "description": "Confirmation policy: auto, always or never.",
+              "default": "'auto'",
+              "fieldName": "confirmation"
             },
             {
               "name": "placeholder",
@@ -26962,958 +28208,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/textarea/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTextarea",
-          "declaration": {
-            "name": "LmTextarea",
-            "module": "./textarea.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TextareaResize",
-          "declaration": {
-            "name": "TextareaResize",
-            "module": "./textarea.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TextareaSize",
-          "declaration": {
-            "name": "TextareaSize",
-            "module": "./textarea.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/textarea/textarea.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A multi-line text field with a label, help text and native form support.",
-          "name": "LmTextarea",
-          "cssProperties": [
-            {
-              "description": "Minimum control height.",
-              "name": "--lm-textarea-min-height"
-            },
-            {
-              "description": "Control background.",
-              "name": "--lm-textarea-bg"
-            },
-            {
-              "description": "Text color.",
-              "name": "--lm-textarea-fg"
-            },
-            {
-              "description": "Border color.",
-              "name": "--lm-textarea-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The label, control and help text wrapper.",
-              "name": "field"
-            },
-            {
-              "description": "The visible label.",
-              "name": "label"
-            },
-            {
-              "description": "The required indicator.",
-              "name": "required"
-            },
-            {
-              "description": "The visual textarea frame.",
-              "name": "control"
-            },
-            {
-              "description": "The native textarea.",
-              "name": "textarea"
-            },
-            {
-              "description": "The help or error message.",
-              "name": "help-text"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Label content. Takes precedence over the `label` property.",
-              "name": "label"
-            },
-            {
-              "description": "Help content. Takes precedence over the `help-text` property.",
-              "name": "help-text"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "TextareaSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "resize",
-              "privacy": "public",
-              "type": {
-                "text": "TextareaResize"
-              },
-              "description": "Resize behavior.",
-              "default": "'vertical'",
-              "attribute": "resize",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "placeholder",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Native placeholder.",
-              "default": "''",
-              "attribute": "placeholder"
-            },
-            {
-              "kind": "field",
-              "name": "autocomplete",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Native autocomplete hint.",
-              "default": "''",
-              "attribute": "autocomplete"
-            },
-            {
-              "kind": "field",
-              "name": "rows",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Visible rows.",
-              "default": "3",
-              "attribute": "rows"
-            },
-            {
-              "kind": "field",
-              "name": "minlength",
-              "privacy": "public",
-              "type": {
-                "text": "number | undefined"
-              },
-              "description": "Minimum length.",
-              "attribute": "minlength"
-            },
-            {
-              "kind": "field",
-              "name": "maxlength",
-              "privacy": "public",
-              "type": {
-                "text": "number | undefined"
-              },
-              "description": "Maximum length.",
-              "attribute": "maxlength"
-            },
-            {
-              "kind": "field",
-              "name": "readonly",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents editing while keeping the value.",
-              "default": "false",
-              "attribute": "readonly",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "ariaLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when no visible label is rendered.",
-              "default": "''",
-              "attribute": "aria-label"
-            },
-            {
-              "kind": "field",
-              "name": "formControlOptions",
-              "type": {
-                "text": "FormControlControllerOptions"
-              },
-              "privacy": "private",
-              "readonly": true,
-              "default": "{}"
-            },
-            {
-              "kind": "field",
-              "name": "initialised",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "lastValidationMessage",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "description": "The associated form, when available.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "type": {
-                "text": "string"
-              },
-              "description": "Current validity message.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "getInitialValue",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "description": "Slot content must not become the field value."
-            },
-            {
-              "kind": "field",
-              "name": "textarea",
-              "type": {
-                "text": "HTMLTextAreaElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "blur",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "isFieldInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "description": "Control-specific invalid state, combined with `invalid` and `touched`.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handleInput",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleBlur",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "syncNativeTextarea",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "textarea",
-                  "type": {
-                    "text": "HTMLTextAreaElement"
-                  }
-                }
-              ],
-              "description": "Copies host properties into the native textarea before reading its validity.\n`checkValidity()` may be called before Lit has flushed the pending update."
-            },
-            {
-              "kind": "method",
-              "name": "validate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Applies the form validity rules. Override for custom validity mapping.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "renderControl",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "unknown"
-                }
-              },
-              "description": "Subclasses render their native control here.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value.",
-              "default": "''",
-              "attribute": "value",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "formAssociated",
-              "type": {
-                "text": "boolean"
-              },
-              "static": true,
-              "default": "true",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form participation.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "required",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the control as required.",
-              "default": "false",
-              "attribute": "required",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "attribute": "label",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "helpText",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text shown below the control.",
-              "default": "''",
-              "attribute": "help-text",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "errorMessage",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the control is invalid.",
-              "default": "''",
-              "attribute": "error-message",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "invalid",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state.",
-              "default": "false",
-              "attribute": "invalid",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "formControl",
-              "type": {
-                "text": "FormControlController"
-              },
-              "privacy": "protected",
-              "readonly": true,
-              "default": "new FormControlController(this, options)",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "field",
-              "type": {
-                "text": "FormFieldController"
-              },
-              "privacy": "protected",
-              "readonly": true,
-              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "customValidityMessage",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "suppressInvalidEvent",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handleInvalid",
-              "privacy": "private",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Effective disabled state, including a disabled fieldset/form.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "inlineLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "description": "Renders the label beside the control instead of above it.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncFormValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Pushes the current value into the form.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "markTouched",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Marks the field as touched so validation errors become visible.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formDisabledCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "disabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted on every user edit. `detail.value` contains the value.",
-              "name": "lm-input"
-            },
-            {
-              "description": "Emitted when the user commits a value. `detail.value` contains the value.",
-              "name": "lm-change"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "size",
-              "type": {
-                "text": "TextareaSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "resize",
-              "type": {
-                "text": "TextareaResize"
-              },
-              "description": "Resize behavior.",
-              "default": "'vertical'",
-              "fieldName": "resize"
-            },
-            {
-              "name": "placeholder",
-              "type": {
-                "text": "string"
-              },
-              "description": "Native placeholder.",
-              "default": "''",
-              "fieldName": "placeholder"
-            },
-            {
-              "name": "autocomplete",
-              "type": {
-                "text": "string"
-              },
-              "description": "Native autocomplete hint.",
-              "default": "''",
-              "fieldName": "autocomplete"
-            },
-            {
-              "name": "rows",
-              "type": {
-                "text": "number"
-              },
-              "description": "Visible rows.",
-              "default": "3",
-              "fieldName": "rows"
-            },
-            {
-              "name": "minlength",
-              "type": {
-                "text": "number | undefined"
-              },
-              "description": "Minimum length.",
-              "fieldName": "minlength"
-            },
-            {
-              "name": "maxlength",
-              "type": {
-                "text": "number | undefined"
-              },
-              "description": "Maximum length.",
-              "fieldName": "maxlength"
-            },
-            {
-              "name": "readonly",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents editing while keeping the value.",
-              "default": "false",
-              "fieldName": "readonly"
-            },
-            {
-              "name": "aria-label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when no visible label is rendered.",
-              "default": "''",
-              "fieldName": "ariaLabel"
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name.",
-              "default": "''",
-              "fieldName": "name",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value.",
-              "default": "''",
-              "fieldName": "value",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form participation.",
-              "default": "false",
-              "fieldName": "disabled",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the control as required.",
-              "default": "false",
-              "fieldName": "required",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "fieldName": "label",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "help-text",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text shown below the control.",
-              "default": "''",
-              "fieldName": "helpText",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "error-message",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the control is invalid.",
-              "default": "''",
-              "fieldName": "errorMessage",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "invalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state.",
-              "default": "false",
-              "fieldName": "invalid",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            }
-          ],
-          "superclass": {
-            "name": "LumbreFormControl",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-textarea",
-          "customElement": true,
-          "summary": "Form-associated textarea with validation and helper content."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTextarea",
-          "declaration": {
-            "name": "LmTextarea",
-            "module": "packages/components/src/textarea/textarea.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/timezone-picker/index.ts",
       "declarations": [],
       "exports": [
@@ -28029,6 +28323,18 @@
             {
               "description": "The nested time zone list.",
               "name": "list"
+            },
+            {
+              "description": "The confirmation row when required.",
+              "name": "footer"
+            },
+            {
+              "description": "The cancel button.",
+              "name": "cancel"
+            },
+            {
+              "description": "The confirmation button.",
+              "name": "done"
             }
           ],
           "slots": [
@@ -28064,6 +28370,18 @@
               "description": "Presentation request: auto, popover or sheet.",
               "default": "'auto'",
               "attribute": "presentation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "confirmation",
+              "privacy": "public",
+              "type": {
+                "text": "PickerConfirmation"
+              },
+              "description": "Confirmation policy: auto, always or never.",
+              "default": "'auto'",
+              "attribute": "confirmation",
               "reflects": true
             },
             {
@@ -28194,7 +28512,14 @@
               "name": "floating",
               "privacy": "private",
               "readonly": true,
-              "default": "new FloatingController(this, { presentation: 'auto', placement: 'bottom-start', offset: 6, focusOnOpen: false, restoreFocus: true, onOpen: () => { if (!this.open) this.open = true; this.emit('lm-open', { presentation: this.resolvedPresentation }); void this.updateComplete.then(async () => { await this.list?.updateComplete; this.list?.focus(); }); }, onClose: () => { if (this.open) this.open = false; this.emit('lm-close', { presentation: this.resolvedPresentation }); }, onPresentationChange: () => { if (this.open) { void this.updateComplete.then(async () => { await this.list?.updateComplete; this.list?.focus(); }); } }, })"
+              "default": "new FloatingController(this, { presentation: 'auto', placement: 'bottom-start', offset: 6, focusOnOpen: false, restoreFocus: true, onOpen: () => { this.zoneDraft.open(); if (!this.open) this.open = true; this.emit('lm-open', { presentation: this.resolvedPresentation }); void this.updateComplete.then(async () => { await this.list?.updateComplete; this.list?.focus(); }); }, onClose: () => { this.zoneDraft.cancel(); if (this.open) this.open = false; this.emit('lm-close', { presentation: this.resolvedPresentation }); }, onPresentationChange: () => { if (this.open) { void this.updateComplete.then(async () => { await this.list?.updateComplete; this.list?.focus(); }); } }, })"
+            },
+            {
+              "kind": "field",
+              "name": "zoneDraft",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ConfirmationDraft<string>({ mode: () => this.confirmation, presentation: () => this.resolvedPresentation, read: () => this.value, write: (value, emitChange) => { const changed = value !== this.value; this.value = value; this.syncFormValue(); this.validate(); if (emitChange && changed) this.emit('lm-change', { value }); this.requestUpdate(); }, })"
             },
             {
               "kind": "field",
@@ -28221,6 +28546,15 @@
                 "text": "'popover' | 'sheet'"
               },
               "description": "Effective presentation for the current viewport.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "requiresConfirmation",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the open picker requires an explicit confirmation.",
               "readonly": true
             },
             {
@@ -28420,9 +28754,39 @@
             },
             {
               "kind": "field",
+              "name": "handleDone",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCancel",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "handleSheetClose",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "isInside",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "EventTarget | null"
+                  }
+                }
+              ]
             },
             {
               "kind": "field",
@@ -28489,6 +28853,11 @@
             {
               "kind": "method",
               "name": "renderList",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderFooter",
               "privacy": "private"
             },
             {
@@ -28826,6 +29195,15 @@
               "description": "Presentation request: auto, popover or sheet.",
               "default": "'auto'",
               "fieldName": "presentation"
+            },
+            {
+              "name": "confirmation",
+              "type": {
+                "text": "PickerConfirmation"
+              },
+              "description": "Confirmation policy: auto, always or never.",
+              "default": "'auto'",
+              "fieldName": "confirmation"
             },
             {
               "name": "placeholder",

@@ -2,7 +2,7 @@
   {
     "name": "@lumbre-ui/core",
     "path": "packages/core/dist/index.js",
-    "limit": "13 kB",
+    "limit": "14 kB",
     "ignore": ["lit", "lit/*"]
   },
   {
@@ -98,7 +98,7 @@
   {
     "name": "lm-color-picker",
     "path": "packages/components/dist/color-picker/index.js",
-    "limit": "7 kB",
+    "limit": "7.5 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

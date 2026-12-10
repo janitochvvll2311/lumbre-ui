@@ -39,8 +39,9 @@ describe('lm-time-picker', () => {
     expect(text).toContain('13:30');
   });
 
-  it('opens the list and emits the selected time', async () => {
+  it('opens the list and commits the draft on Done', async () => {
     const picker = createPicker({ value: '09:30' });
+    picker.confirmation = 'always';
     await picker.updateComplete;
 
     const onOpen = vi.fn();
@@ -55,6 +56,7 @@ describe('lm-time-picker', () => {
     expect((onOpen.mock.lastCall?.[0] as CustomEvent).detail).toEqual({
       presentation: 'popover',
     });
+    expect(picker.shadowRoot?.querySelector('[part="footer"]')).not.toBeNull();
 
     const list = picker.shadowRoot?.querySelector('lm-time-list') as LmTimeList;
     await list.updateComplete;
@@ -62,13 +64,59 @@ describe('lm-time-picker', () => {
     list.shadowRoot?.querySelector<HTMLElement>('[data-value="09:45"]')?.click();
     await picker.updateComplete;
 
-    expect(picker.value).toBe('09:45');
-    expect(picker.open).toBe(true);
-    expect((onChange.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ value: '09:45' });
+    expect(picker.value).toBe('09:30');
+    expect(onChange).not.toHaveBeenCalled();
 
     picker.shadowRoot?.querySelector<HTMLButtonElement>('.done')?.click();
     await picker.updateComplete;
+
+    expect(picker.value).toBe('09:45');
     expect(picker.open).toBe(false);
+    expect((onChange.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ value: '09:45' });
+  });
+
+  it('cancels a time draft without emitting a change', async () => {
+    const picker = createPicker({ value: '09:30' });
+    picker.confirmation = 'always';
+    await picker.updateComplete;
+
+    const onChange = vi.fn();
+    picker.addEventListener('lm-change', onChange);
+    picker.open = true;
+    await picker.updateComplete;
+
+    const list = picker.shadowRoot?.querySelector('lm-time-list') as LmTimeList;
+    await list.updateComplete;
+    list.shadowRoot?.querySelector<HTMLElement>('[data-value="09:45"]')?.click();
+    await picker.updateComplete;
+
+    picker.shadowRoot?.querySelector<HTMLButtonElement>('.cancel')?.click();
+    await picker.updateComplete;
+
+    expect(picker.value).toBe('09:30');
+    expect(picker.open).toBe(false);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('commits time immediately when confirmation is never', async () => {
+    const picker = createPicker({ value: '09:30' });
+    picker.confirmation = 'never';
+    await picker.updateComplete;
+
+    const onChange = vi.fn();
+    picker.addEventListener('lm-change', onChange);
+    picker.open = true;
+    await picker.updateComplete;
+
+    expect(picker.shadowRoot?.querySelector('[part="footer"]')).toBeNull();
+
+    const list = picker.shadowRoot?.querySelector('lm-time-list') as LmTimeList;
+    await list.updateComplete;
+    list.shadowRoot?.querySelector<HTMLElement>('[data-value="09:45"]')?.click();
+    await picker.updateComplete;
+
+    expect(picker.value).toBe('09:45');
+    expect(onChange).toHaveBeenCalled();
   });
 
   it('opens and closes through the open property', async () => {
