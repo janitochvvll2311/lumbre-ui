@@ -57,6 +57,9 @@ export default defineConfig({
         'format-number/index': fileURLToPath(
           new URL('./src/format-number/index.ts', import.meta.url),
         ),
+        'format-phone/index': fileURLToPath(
+          new URL('./src/format-phone/index.ts', import.meta.url),
+        ),
         'grid/index': fileURLToPath(new URL('./src/grid/index.ts', import.meta.url)),
         'icon/index': fileURLToPath(new URL('./src/icon/index.ts', import.meta.url)),
         'input/index': fileURLToPath(new URL('./src/input/index.ts', import.meta.url)),

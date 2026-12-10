@@ -236,6 +236,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/format-phone/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/grid/index.js"
           }
         },
@@ -5834,149 +5842,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/column/column.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Lays out its children in a vertical column with a consistent gap.",
-          "name": "LmColumn",
-          "cssProperties": [
-            {
-              "description": "Space between children. Defaults to the `gap` attribute.",
-              "name": "--lm-column-gap"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The column content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "gap",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "attribute": "gap",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "align",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'stretch'",
-              "attribute": "align",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "justify",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "attribute": "justify",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "container",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "attribute": "container",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "gap",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "fieldName": "gap"
-            },
-            {
-              "name": "align",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'stretch'",
-              "fieldName": "align"
-            },
-            {
-              "name": "justify",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "fieldName": "justify"
-            },
-            {
-              "name": "container",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "fieldName": "container"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-column",
-          "customElement": true,
-          "summary": "Vertical flow layout with token-based spacing and alignment."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmColumn",
-          "declaration": {
-            "name": "LmColumn",
-            "module": "packages/components/src/column/column.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/column/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmColumn",
-          "declaration": {
-            "name": "LmColumn",
-            "module": "./column.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/date-picker/date-picker.ts",
       "declarations": [
         {
@@ -7163,6 +7028,149 @@
           "declaration": {
             "name": "DatePickerSize",
             "module": "./date-picker.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/column/column.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lays out its children in a vertical column with a consistent gap.",
+          "name": "LmColumn",
+          "cssProperties": [
+            {
+              "description": "Space between children. Defaults to the `gap` attribute.",
+              "name": "--lm-column-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The column content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutGap"
+              },
+              "description": "Space between children.",
+              "default": "'md'",
+              "attribute": "gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutAlign"
+              },
+              "description": "Cross-axis alignment of the children.",
+              "default": "'stretch'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "justify",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutJustify"
+              },
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "attribute": "justify",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "attribute": "container",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "gap",
+              "type": {
+                "text": "LayoutGap"
+              },
+              "description": "Space between children.",
+              "default": "'md'",
+              "fieldName": "gap"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "LayoutAlign"
+              },
+              "description": "Cross-axis alignment of the children.",
+              "default": "'stretch'",
+              "fieldName": "align"
+            },
+            {
+              "name": "justify",
+              "type": {
+                "text": "LayoutJustify"
+              },
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "fieldName": "justify"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "fieldName": "container"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-column",
+          "customElement": true,
+          "summary": "Vertical flow layout with token-based spacing and alignment."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmColumn",
+          "declaration": {
+            "name": "LmColumn",
+            "module": "packages/components/src/column/column.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/column/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmColumn",
+          "declaration": {
+            "name": "LmColumn",
+            "module": "./column.js"
           }
         }
       ]
@@ -13360,6 +13368,127 @@
           "declaration": {
             "name": "FormatNumberType",
             "module": "./format-number.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/format-phone/format-phone.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Formats a phone number with international numbering-plan rules.\n\nIt accepts E.164 or national input. National input requires `country` to\nresolve the default region. Unparseable values are rendered as provided.",
+          "name": "LmFormatPhone",
+          "cssParts": [
+            {
+              "description": "The formatted text.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Phone number in international or national form.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "country",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "ISO 3166-1 alpha-2 country used for national input.",
+              "default": "''",
+              "attribute": "country"
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "PhoneNumberFormat"
+              },
+              "description": "Output format.",
+              "default": "'national'",
+              "attribute": "format"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Phone number in international or national form.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "country",
+              "type": {
+                "text": "string"
+              },
+              "description": "ISO 3166-1 alpha-2 country used for national input.",
+              "default": "''",
+              "fieldName": "country"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "PhoneNumberFormat"
+              },
+              "description": "Output format.",
+              "default": "'national'",
+              "fieldName": "format"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-format-phone",
+          "customElement": true,
+          "summary": "Localized phone number formatting."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmFormatPhone",
+          "declaration": {
+            "name": "LmFormatPhone",
+            "module": "packages/components/src/format-phone/format-phone.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/format-phone/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmFormatPhone",
+          "declaration": {
+            "name": "LmFormatPhone",
+            "module": "./format-phone.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PhoneNumberFormat",
+          "declaration": {
+            "name": "PhoneNumberFormat",
+            "package": "@lumbre-ui/core/phone"
           }
         }
       ]

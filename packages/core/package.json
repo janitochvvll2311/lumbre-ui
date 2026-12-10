@@ -20,6 +20,10 @@
       "types": "./dist/modal.d.ts",
       "import": "./dist/modal.js"
     },
+    "./phone": {
+      "types": "./dist/phone.d.ts",
+      "import": "./dist/phone.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -41,6 +45,7 @@
     "directory": "packages/core"
   },
   "dependencies": {
-    "@lit/localize": "^0.12.2"
+    "@lit/localize": "^0.12.2",
+    "libphonenumber-js": "^1.13.18"
   }
 }

@@ -18,6 +18,12 @@
     "ignore": ["lit", "lit/*", "@lit/localize"]
   },
   {
+    "name": "@lumbre-ui/core/phone",
+    "path": "packages/core/dist/phone.js",
+    "limit": "40 kB",
+    "ignore": ["lit", "lit/*", "@lit/localize"]
+  },
+  {
     "name": "@lumbre-ui/router",
     "path": "packages/router/dist/index.js",
     "limit": "4 kB",
@@ -392,6 +398,12 @@
   {
     "name": "lm-format-number",
     "path": "packages/components/dist/format-number/index.js",
+    "limit": "1.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-format-phone",
+    "path": "packages/components/dist/format-phone/index.js",
     "limit": "1.5 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },

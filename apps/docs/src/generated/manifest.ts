@@ -5082,6 +5082,63 @@ export const components: ComponentDoc[] = [
     "cssProperties": []
   },
   {
+    "tagName": "lm-format-phone",
+    "name": "LmFormatPhone",
+    "summary": "Localized phone number formatting.",
+    "description": "Formats a phone number with international numbering-plan rules.\n\nIt accepts E.164 or national input. National input requires `country` to\nresolve the default region. Unparseable values are rendered as provided.",
+    "attributes": [
+      {
+        "name": "country",
+        "type": "string",
+        "default": "''",
+        "description": "ISO 3166-1 alpha-2 country used for national input."
+      },
+      {
+        "name": "format",
+        "type": "PhoneNumberFormat",
+        "default": "'national'",
+        "description": "Output format."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Phone number in international or national form."
+      }
+    ],
+    "properties": [
+      {
+        "name": "country",
+        "type": "string",
+        "default": "''",
+        "description": "ISO 3166-1 alpha-2 country used for national input."
+      },
+      {
+        "name": "format",
+        "type": "PhoneNumberFormat",
+        "default": "'national'",
+        "description": "Output format."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Phone number in international or national form."
+      }
+    ],
+    "events": [],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The formatted text."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
     "tagName": "lm-grid",
     "name": "LmGrid",
     "summary": "Responsive grid that fits as many columns as the container allows.",
