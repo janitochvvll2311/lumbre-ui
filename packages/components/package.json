@@ -28,6 +28,7 @@
     "./dist/dialog/index.js",
     "./dist/divider/index.js",
     "./dist/drawer/index.js",
+    "./dist/dropzone/index.js",
     "./dist/empty-state/index.js",
     "./dist/field/index.js",
     "./dist/form/index.js",
@@ -142,6 +143,10 @@
     "./drawer": {
       "types": "./dist/drawer/index.d.ts",
       "import": "./dist/drawer/index.js"
+    },
+    "./dropzone": {
+      "types": "./dist/dropzone/index.d.ts",
+      "import": "./dist/dropzone/index.js"
     },
     "./empty-state": {
       "types": "./dist/empty-state/index.d.ts",

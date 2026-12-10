@@ -83,6 +83,7 @@ Bounded office hours:
 | `base`   | The list wrapper              |
 | `strip`  | The vertical scroll container |
 | `track`  | The focusable option track    |
+| `window` | The rendered option window    |
 | `option` | A time slot                   |
 
 ### CSS custom properties

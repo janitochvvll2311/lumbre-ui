@@ -1,5 +1,6 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { createId, defineElement, LumbreElement } from '@lumbre-ui/core';
+import { repeat } from 'lit/directives/repeat.js';
+import { createId, defineElement, LumbreElement, VirtualWindowController } from '@lumbre-ui/core';
 import { enableLocaleUpdates, getLocale, msg } from '@lumbre-ui/core/i18n';
 import '../scrollbar/scrollbar.js';
 import { timeListStyles } from './time-list.styles.js';
@@ -20,19 +21,25 @@ interface TimeSlot {
   seconds: number;
   value: string;
   label: string;
-  disabled: boolean;
   hourStart: boolean;
 }
 
+interface VisibleSlot {
+  index: number;
+  slot: TimeSlot;
+}
+
 const DAY_SECONDS = 86400;
+const DEFAULT_ROW_HEIGHT = 38;
+const WINDOW_SIZE = 48;
 
 /**
- * A presentational time selector rendered as a continuous strip of step slots.
+ * A presentational time selector rendered as a virtualized vertical strip.
  *
- * The list owns the time grid, step filtering, min/max bounds and keyboard
- * navigation. It emits the chosen local time in `HH:mm` or `HH:mm:ss` format but
- * does not render an input, popover or form state; pair it with
- * `lm-time-picker` for that.
+ * The list owns the time grid, step filtering, min/max bounds, keyboard
+ * navigation and a window of rendered slots. It emits the chosen local time in
+ * `HH:mm` or `HH:mm:ss` format but does not render an input, popover or form
+ * state; pair it with `lm-time-picker` for that.
  *
  * @summary Accessible vertical strip of time steps.
  *
@@ -41,11 +48,11 @@ const DAY_SECONDS = 86400;
  * @part base - The list wrapper.
  * @part strip - The vertical scroll container.
  * @part track - The focusable option track.
+ * @part window - The rendered option window.
  * @part option - A time option.
  *
  * @cssprop --lm-time-list-option-size - Minimum option height.
- * @cssprop --lm-time-list-option-min-inline - Minimum option width.
- * @cssprop --lm-time-list-max-inline - Maximum strip width before scrolling.
+ * @cssprop --lm-time-list-max-block - Maximum strip height before scroll.
  *
  * @fires lm-change - Emitted when the user chooses a time. `detail.value` is `HH:mm` or `HH:mm:ss`.
  * @fires lm-confirm - Emitted when the user presses Enter on the strip.
@@ -82,6 +89,14 @@ export class LmTimeList extends LumbreElement {
   declare label: string;
 
   private readonly listId = createId('lm-time-list');
+  private rowHeight = DEFAULT_ROW_HEIGHT;
+  private readonly window = new VirtualWindowController({
+    count: () => this.totalSlots,
+    rowHeight: () => this.rowHeight,
+    windowSize: WINDOW_SIZE,
+    scrollElement: () => this.scrollViewport,
+    onChange: () => this.requestUpdate(),
+  });
 
   constructor() {
     super();
@@ -134,58 +149,90 @@ export class LmTimeList extends LumbreElement {
     return timeToSeconds(normalizeTime(this.max, 'second', 1)) ?? DAY_SECONDS - 1;
   }
 
-  private optionId(seconds: number): string {
-    return `${this.listId}-slot-${seconds}`;
+  private get gridStart(): number {
+    return Math.ceil(this.lowerBound / this.stepSeconds) * this.stepSeconds;
+  }
+
+  private get totalSlots(): number {
+    const end = this.upperBound;
+    const start = this.gridStart;
+    if (end < start || start >= DAY_SECONDS) return 0;
+    return Math.floor((end - start) / this.stepSeconds) + 1;
+  }
+
+  private get selectedIndex(): number {
+    const index = Math.round((this.selectedSeconds - this.gridStart) / this.stepSeconds);
+    return this.clampIndex(index);
+  }
+
+  private clampIndex(index: number): number {
+    return Math.max(0, Math.min(index, Math.max(0, this.totalSlots - 1)));
+  }
+
+  private optionId(index: number): string {
+    return `${this.listId}-slot-${index}`;
   }
 
   private get track(): HTMLElement | null {
     return this.renderRoot?.querySelector<HTMLElement>('.track') ?? null;
   }
 
-  private buildSlots(): TimeSlot[] {
-    const step = this.stepSeconds;
-    const lower = this.lowerBound;
-    const upper = this.upperBound;
-    const start = Math.ceil(lower / step) * step;
-    const slots: TimeSlot[] = [];
-    const locale = this.resolvedLocale;
-    const format = this.resolvedHourFormat;
+  private get scrollViewport(): HTMLElement | null {
+    const scrollbar = this.renderRoot?.querySelector('lm-scrollbar');
+    return scrollbar?.shadowRoot?.querySelector<HTMLElement>('[part="viewport"]') ?? null;
+  }
 
-    let formatter: Intl.DateTimeFormat | null = null;
-    if (this.precision !== 'hour') {
-      try {
-        formatter = new Intl.DateTimeFormat(locale, {
-          hour: 'numeric',
-          minute: '2-digit',
-          second: this.precision === 'second' ? '2-digit' : undefined,
-          hour12: format === '12',
-          timeZone: 'UTC',
-        });
-      } catch {
-        formatter = null;
-      }
-    }
-
-    for (let seconds = start; seconds <= upper && seconds < DAY_SECONDS; seconds += step) {
-      let label: string;
-      if (this.precision === 'hour') {
-        label = formatHourLabel(Math.floor(seconds / 3600) % 24, format, locale);
-      } else if (formatter) {
-        const date = new Date(Date.UTC(2000, 0, 1, 0, 0, seconds));
-        label = formatter.format(date);
-      } else {
-        label = formatTimeFromSeconds(seconds, this.precision);
-      }
-
-      slots.push({
-        seconds,
-        value: formatTimeFromSeconds(seconds, this.precision),
-        label,
-        disabled: seconds < lower || seconds > upper,
-        hourStart: seconds % 3600 === 0,
+  private createFormatter(): Intl.DateTimeFormat | null {
+    if (this.precision === 'hour') return null;
+    try {
+      return new Intl.DateTimeFormat(this.resolvedLocale, {
+        hour: 'numeric',
+        minute: '2-digit',
+        second: this.precision === 'second' ? '2-digit' : undefined,
+        hour12: this.resolvedHourFormat === '12',
+        timeZone: 'UTC',
       });
+    } catch {
+      return null;
+    }
+  }
+
+  private slotAt(index: number, formatter: Intl.DateTimeFormat | null): TimeSlot | null {
+    if (index < 0 || index >= this.totalSlots) return null;
+    const seconds = this.gridStart + index * this.stepSeconds;
+    let label: string;
+    if (this.precision === 'hour') {
+      label = formatHourLabel(
+        Math.floor(seconds / 3600) % 24,
+        this.resolvedHourFormat,
+        this.resolvedLocale,
+      );
+    } else if (formatter) {
+      label = formatter.format(new Date(Date.UTC(2000, 0, 1, 0, 0, seconds)));
+    } else {
+      label = formatTimeFromSeconds(seconds, this.precision);
     }
 
+    return {
+      seconds,
+      value: formatTimeFromSeconds(seconds, this.precision),
+      label,
+      hourStart: seconds % 3600 === 0,
+    };
+  }
+
+  private visibleSlots(): VisibleSlot[] {
+    const total = this.totalSlots;
+    if (total === 0) return [];
+
+    const start = this.window.startIndex;
+    const end = this.window.endIndex;
+    const formatter = this.createFormatter();
+    const slots: VisibleSlot[] = [];
+    for (let index = start; index < end; index += 1) {
+      const slot = this.slotAt(index, formatter);
+      if (slot) slots.push({ index, slot });
+    }
     return slots;
   }
 
@@ -195,26 +242,48 @@ export class LmTimeList extends LumbreElement {
   }
 
   override focus(options?: FocusOptions): void {
-    const apply = (): void => {
+    this.window.alignTo(this.selectedIndex);
+    this.requestUpdate();
+    void this.updateComplete.then(() => {
       this.track?.focus(options);
-      this.scrollSelectedIntoView();
-    };
-    if (this.track) apply();
-    else void this.updateComplete.then(apply);
+      this.window.scrollToIndex(this.selectedIndex);
+    });
   }
 
   override blur(): void {
     this.track?.blur();
   }
 
-  protected override updated(_changed: PropertyValues<this>): void {
-    super.updated?.(_changed);
-    this.scrollSelectedIntoView();
+  override disconnectedCallback(): void {
+    this.window.destroy();
+    super.disconnectedCallback();
   }
 
-  private scrollSelectedIntoView(): void {
-    const selected = this.renderRoot?.querySelector<HTMLElement>('[aria-selected="true"]');
-    selected?.scrollIntoView({ block: 'center', inline: 'nearest' });
+  protected override willUpdate(changed: PropertyValues<this>): void {
+    super.willUpdate?.(changed);
+    if (
+      changed.has('value') ||
+      changed.has('step') ||
+      changed.has('precision') ||
+      changed.has('min') ||
+      changed.has('max')
+    ) {
+      this.window.alignTo(this.selectedIndex);
+    }
+  }
+
+  protected override updated(changed: PropertyValues<this>): void {
+    super.updated?.(changed);
+    this.window.refresh();
+
+    const option = this.renderRoot?.querySelector<HTMLElement>('.option');
+    const measured = option ? Math.round(option.getBoundingClientRect().height) + 2 : 0;
+    if (measured > 0 && measured !== this.rowHeight) {
+      this.rowHeight = measured;
+      this.requestUpdate();
+    }
+
+    if (changed.has('value')) this.window.scrollToIndex(this.selectedIndex);
   }
 
   private selectSeconds(seconds: number): void {
@@ -229,30 +298,25 @@ export class LmTimeList extends LumbreElement {
     event.preventDefault();
   };
 
-  private readonly handleOptionClick = (event: MouseEvent, seconds: number): void => {
+  private readonly handleOptionClick = (event: MouseEvent, index: number): void => {
     event.stopPropagation();
-    this.selectSeconds(seconds);
+    const slot = this.slotAt(index, this.createFormatter());
+    if (!slot) return;
+    this.selectSeconds(slot.seconds);
     this.focus();
-    void this.updateComplete.then(() => this.scrollSelectedIntoView());
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    const slots = this.buildSlots();
-    if (!slots.length) return;
+    const total = this.totalSlots;
+    if (total === 0) return;
 
-    const selected = slots.findIndex((slot) => slot.seconds === this.selectedSeconds);
-    let index = selected >= 0 ? selected : 0;
-    const move = (direction: number): void => {
-      let next = index + direction;
-      while (next >= 0 && next < slots.length && slots[next]?.disabled) next += direction;
-      if (next < 0 || next >= slots.length) return;
-      index = next;
-      const slot = slots[index];
-      if (slot) this.selectSeconds(slot.seconds);
-      void this.updateComplete.then(() => {
-        this.focus();
-        this.scrollSelectedIntoView();
-      });
+    const current = this.selectedIndex;
+    const move = (delta: number): void => {
+      const next = this.clampIndex(current + delta);
+      const slot = this.slotAt(next, this.createFormatter());
+      if (!slot) return;
+      this.selectSeconds(slot.seconds);
+      void this.updateComplete.then(() => this.focus());
     };
 
     switch (event.key) {
@@ -276,22 +340,16 @@ export class LmTimeList extends LumbreElement {
         event.stopPropagation();
         move(-Math.max(1, Math.round(3600 / this.stepSeconds)));
         break;
-      case 'Home': {
+      case 'Home':
         event.preventDefault();
         event.stopPropagation();
-        const first = slots.find((slot) => !slot.disabled);
-        if (first) this.selectSeconds(first.seconds);
-        void this.updateComplete.then(() => this.focus());
+        move(-total);
         break;
-      }
-      case 'End': {
+      case 'End':
         event.preventDefault();
         event.stopPropagation();
-        const last = [...slots].reverse().find((slot) => !slot.disabled);
-        if (last) this.selectSeconds(last.seconds);
-        void this.updateComplete.then(() => this.focus());
+        move(total);
         break;
-      }
       case 'Enter':
         event.preventDefault();
         event.stopPropagation();
@@ -303,12 +361,13 @@ export class LmTimeList extends LumbreElement {
   };
 
   protected render() {
-    const slots = this.buildSlots();
-    const selectedSeconds = this.selectedSeconds;
-    const activeSeconds = slots.some((slot) => slot.seconds === selectedSeconds)
-      ? selectedSeconds
-      : slots[0]?.seconds;
+    const slots = this.visibleSlots();
+    const total = this.totalSlots;
+    const selectedIndex = this.selectedIndex;
+    const activeIndex = total > 0 ? selectedIndex : -1;
     const baseLabel = this.label || msg('Time', { id: 'timeList.label' });
+    const trackHeight = this.window.trackSize;
+    const windowTop = this.window.startIndex * this.rowHeight;
 
     return html`
       <div part="base" class="base" role="group" aria-label=${baseLabel}>
@@ -319,30 +378,35 @@ export class LmTimeList extends LumbreElement {
             role="listbox"
             aria-label=${baseLabel}
             aria-orientation="vertical"
-            aria-activedescendant=${activeSeconds !== undefined ? this.optionId(activeSeconds) : nothing}
+            aria-activedescendant=${activeIndex >= 0 ? this.optionId(activeIndex) : nothing}
             tabindex="0"
+            style=${`block-size: ${trackHeight}px`}
             @keydown=${this.handleKeydown}
           >
-            ${slots.map(
-              (slot) => html`
-                <button
-                  part="option"
-                  class="option ${slot.hourStart ? 'hour-start' : ''}"
-                  id=${this.optionId(slot.seconds)}
-                  type="button"
-                  role="option"
-                  tabindex="-1"
-                  aria-selected=${selectedSeconds === slot.seconds ? 'true' : 'false'}
-                  aria-disabled=${slot.disabled ? 'true' : nothing}
-                  data-value=${slot.value}
-                  data-seconds=${slot.seconds}
-                  @mousedown=${this.handleMouseDown}
-                  @click=${(event: MouseEvent) => this.handleOptionClick(event, slot.seconds)}
-                >
-                  ${slot.label}
-                </button>
-              `,
-            )}
+            <div part="window" class="window" style=${`inset-block-start: ${windowTop}px`}>
+              ${repeat(
+                slots,
+                ({ slot }) => slot.value,
+                ({ index, slot }) => html`
+                  <button
+                    part="option"
+                    class="option ${slot.hourStart ? 'hour-start' : ''}"
+                    id=${this.optionId(index)}
+                    data-index=${index}
+                    data-value=${slot.value}
+                    data-seconds=${slot.seconds}
+                    type="button"
+                    role="option"
+                    tabindex="-1"
+                    aria-selected=${selectedIndex === index ? 'true' : 'false'}
+                    @mousedown=${this.handleMouseDown}
+                    @click=${(event: MouseEvent) => this.handleOptionClick(event, index)}
+                  >
+                    ${slot.label}
+                  </button>
+                `,
+              )}
+            </div>
           </div>
         </lm-scrollbar>
       </div>

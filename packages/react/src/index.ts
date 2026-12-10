@@ -16,6 +16,7 @@ export { Details } from './details.js';
 export { Dialog } from './dialog.js';
 export { Divider } from './divider.js';
 export { Drawer } from './drawer.js';
+export { Dropzone } from './dropzone.js';
 export { EmptyState } from './empty-state.js';
 export { Field } from './field.js';
 export { Form } from './form.js';

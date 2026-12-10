@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **`0.1.1` publicado con OIDC y provenance; repositorio público; Fases 1–3.5 completadas, Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table`, `lm-tree`, `lm-calendar`, `lm-date-picker`, `lm-date-range-picker`, `lm-time-list`, `lm-time-picker`, `lm-timezone-list`, `lm-timezone-picker`, `lm-color-swatch` y `lm-color-picker` ya están implementados; quedan la validación con apps piloto y la receta tabla ↔ tarjetas. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. `main` está protegida; CI, Dependabot, secret scanning y CodeQL están activos. Deuda de Fase 0 cerrada.
+> Estado: **`0.1.1` publicado con OIDC y provenance; repositorio público; Fases 1–3.5 completadas, Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table`, `lm-tree`, `lm-calendar`, `lm-date-picker`, `lm-date-range-picker`, `lm-time-list`, `lm-time-picker`, `lm-timezone-list`, `lm-timezone-picker`, `lm-color-swatch`, `lm-color-picker` y `lm-dropzone` ya están implementados; quedan la validación con apps piloto y la receta tabla ↔ tarjetas. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. `main` está protegida; CI, Dependabot, secret scanning y CodeQL están activos. Deuda de Fase 0 cerrada.
 > Rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -625,6 +625,7 @@ Estado: **en curso**.
 - [x] `lm-timezone-picker` — control asociativo con `lm-timezone-list` en popover ↔ sheet.
 - [x] `lm-color-swatch` — chip de color con transparencia y estado seleccionado.
 - [x] `lm-color-picker` — control asociativo con área HSV, alfa opcional, presets, formatos y cuentagotas.
+- [x] `lm-dropzone` + `DropzoneController` — área y controlador genéricos para ficheros, enlaces, texto, HTML y payloads propios; directorios opt-in.
 - [ ] `lm-phone-input` — teléfono internacional con selector de país, prefijo, formato y validación.
 - [ ] `lm-map` — vista de mapas con capas, marcadores y controles de zoom.
 - [ ] `lm-chart` — gráficos accesibles con ejes, series, tooltip y leyenda.
@@ -788,3 +789,5 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-09 | `lm-time-list` + `lm-time-picker` con tira de pasos        | Sin columnas: una tira vertical de intervalos según `step`; precisión horaria y segundos opcionales |
 | 2026-12-09 | `lm-color-swatch` + `lm-color-picker` con alfa opcional    | Hex canónico, presets por propiedad y cuentagotas solo si el navegador lo soporta                   |
 | 2026-12-09 | `lm-timezone-list` + `lm-timezone-picker` sin search box   | Typeahead de teclado, IANA canónico, offset calculado por instante y sin favoritos                  |
+| 2026-12-09 | `lm-dropzone` + `DropzoneController` genéricos             | Payloads de ficheros, enlaces, texto, HTML y MIME propio; directorios opt-in con límites            |
+| 2026-12-10 | Confirmación común de pickers                              | `confirmation="auto"`: sheet confirma, popover no; `always`/`never` permiten forzar el flujo        |

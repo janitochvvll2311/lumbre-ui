@@ -27,6 +27,7 @@ export default defineConfig({
   optimizeDeps: {
     include: [
       'axe-core',
+      'lit/directives/repeat.js',
       'lit/directives/unsafe-svg.js',
       'react',
       'react-dom/client',

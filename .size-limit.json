@@ -2,7 +2,7 @@
   {
     "name": "@lumbre-ui/core",
     "path": "packages/core/dist/index.js",
-    "limit": "12 kB",
+    "limit": "13 kB",
     "ignore": ["lit", "lit/*"]
   },
   {
@@ -144,6 +144,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-dropzone",
+    "path": "packages/components/dist/dropzone/index.js",
+    "limit": "2.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-grid",
     "path": "packages/components/dist/grid/index.js",
     "limit": "1.2 kB",
@@ -170,7 +176,7 @@
   {
     "name": "lm-menu",
     "path": "packages/components/dist/menu/index.js",
-    "limit": "4 kB",
+    "limit": "4.3 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

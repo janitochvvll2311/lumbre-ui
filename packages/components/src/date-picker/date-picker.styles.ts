@@ -142,7 +142,9 @@ export const datePickerStyles = css`
   }
 
   .calendar {
-    inline-size: 100%;
+    inline-size: max-content;
+    max-inline-size: 100%;
+    margin-inline: auto;
   }
 
   .sheet {

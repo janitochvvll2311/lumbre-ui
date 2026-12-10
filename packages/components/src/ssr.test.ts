@@ -22,6 +22,7 @@ import './checkbox/checkbox.js';
 import './row/row.js';
 import './dialog/dialog.js';
 import './divider/divider.js';
+import './dropzone/dropzone.js';
 import './drawer/drawer.js';
 import './empty-state/empty-state.js';
 import './field/field.js';
@@ -111,6 +112,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
   ],
   ['lm-row', html`<lm-row><span>A</span></lm-row>`],
   ['lm-divider', html`<lm-divider></lm-divider>`],
+  ['lm-dropzone', html`<lm-dropzone label="Uploads">Drop here</lm-dropzone>`],
   [
     'lm-dialog',
     html`<lm-dialog label="Confirm"
@@ -336,6 +338,15 @@ describe('SSR smoke test', () => {
     expect(output).toContain('aria-expanded="false"');
     expect(output).toContain('Europe / Madrid');
     expect(output).not.toContain('role="listbox"');
+  });
+
+  it('renders a static dropzone region without drag state', () => {
+    const output = collectResultSync(
+      render(html`<lm-dropzone label="Uploads">Drop here</lm-dropzone>`),
+    );
+
+    expect(output).toContain('role="group"');
+    expect(output).toContain('aria-label="Uploads"');
   });
 
   it('does not touch browser globals while rendering', () => {

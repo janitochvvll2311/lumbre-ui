@@ -15,6 +15,7 @@ export * from './details/index.js';
 export * from './dialog/index.js';
 export * from './divider/index.js';
 export * from './drawer/index.js';
+export * from './dropzone/index.js';
 export * from './empty-state/index.js';
 export * from './field/index.js';
 export * from './form/index.js';

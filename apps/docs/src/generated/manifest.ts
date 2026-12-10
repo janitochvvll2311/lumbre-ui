@@ -3243,6 +3243,210 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-dropzone",
+    "name": "LmDropzone",
+    "summary": "Accessible drop area for files and arbitrary drag payloads.",
+    "description": "A visual drop area for files, links, text, HTML and custom drag payloads.\n\nIt wraps `DropzoneController` and stays payload-agnostic: listen to `lm-drop`\nand inspect `detail.payload` to decide what to do with files, links or\napplication-specific data. The host gets `data-drop-active` while a valid\ndrag is over it.",
+    "attributes": [
+      {
+        "name": "accept",
+        "type": "string",
+        "default": "''",
+        "description": "File filter using the native `accept` syntax."
+      },
+      {
+        "name": "directories",
+        "type": "boolean",
+        "default": "false",
+        "description": "Traverses dropped directories."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Suspends interaction."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the drop area."
+      },
+      {
+        "name": "max-depth",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Maximum directory depth."
+      },
+      {
+        "name": "max-files",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Maximum number of accepted files."
+      },
+      {
+        "name": "max-size",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Maximum file size in bytes."
+      },
+      {
+        "name": "min-size",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Minimum file size in bytes."
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "default": "false",
+        "description": "Allows more than one file."
+      },
+      {
+        "name": "paste",
+        "type": "boolean",
+        "default": "false",
+        "description": "Accepts files pasted from the clipboard."
+      }
+    ],
+    "properties": [
+      {
+        "name": "accept",
+        "type": "string",
+        "default": "''",
+        "description": "File filter using the native `accept` syntax."
+      },
+      {
+        "name": "directories",
+        "type": "boolean",
+        "default": "false",
+        "description": "Traverses dropped directories."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Suspends interaction."
+      },
+      {
+        "name": "dragging",
+        "type": "boolean",
+        "default": "",
+        "description": "Whether a valid drag is currently over the area."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the drop area."
+      },
+      {
+        "name": "maxDepth",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Maximum directory depth."
+      },
+      {
+        "name": "maxFiles",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Maximum number of accepted files."
+      },
+      {
+        "name": "maxSize",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Maximum file size in bytes."
+      },
+      {
+        "name": "minSize",
+        "type": "number | undefined",
+        "default": "undefined",
+        "description": "Minimum file size in bytes."
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "default": "false",
+        "description": "Allows more than one file."
+      },
+      {
+        "name": "paste",
+        "type": "boolean",
+        "default": "false",
+        "description": "Accepts files pasted from the clipboard."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-drag-enter",
+        "type": "",
+        "default": "",
+        "description": "Emitted when a valid drag enters. `detail.active` is `true`."
+      },
+      {
+        "name": "lm-drag-leave",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the drag leaves. `detail.active` is `false`."
+      },
+      {
+        "name": "lm-drop",
+        "type": "",
+        "default": "",
+        "description": "Emitted after a drop or paste. `detail` is a `DropResult`."
+      }
+    ],
+    "slots": [
+      {
+        "name": "",
+        "type": "",
+        "default": "",
+        "description": "Drop area content. A localized hint is shown when empty."
+      }
+    ],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The drop surface."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-dropzone-active-bg",
+        "type": "",
+        "default": "",
+        "description": "Background while dragging."
+      },
+      {
+        "name": "--lm-dropzone-bg",
+        "type": "",
+        "default": "",
+        "description": "Surface background."
+      },
+      {
+        "name": "--lm-dropzone-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-dropzone-padding",
+        "type": "",
+        "default": "",
+        "description": "Inner padding."
+      },
+      {
+        "name": "--lm-dropzone-radius",
+        "type": "",
+        "default": "",
+        "description": "Surface radius."
+      }
+    ]
+  },
+  {
     "tagName": "lm-empty-state",
     "name": "LmEmptyState",
     "summary": "Empty-state placeholder.",
@@ -8851,7 +9055,7 @@ export const components: ComponentDoc[] = [
     "tagName": "lm-time-list",
     "name": "LmTimeList",
     "summary": "Accessible vertical strip of time steps.",
-    "description": "A presentational time selector rendered as a continuous strip of step slots.\n\nThe list owns the time grid, step filtering, min/max bounds and keyboard\nnavigation. It emits the chosen local time in `HH:mm` or `HH:mm:ss` format but\ndoes not render an input, popover or form state; pair it with\n`lm-time-picker` for that.",
+    "description": "A presentational time selector rendered as a virtualized vertical strip.\n\nThe list owns the time grid, step filtering, min/max bounds, keyboard\nnavigation and a window of rendered slots. It emits the chosen local time in\n`HH:mm` or `HH:mm:ss` format but does not render an input, popover or form\nstate; pair it with `lm-time-picker` for that.",
     "attributes": [
       {
         "name": "hour-format",
@@ -8997,20 +9201,20 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The focusable option track."
+      },
+      {
+        "name": "window",
+        "type": "",
+        "default": "",
+        "description": "The rendered option window."
       }
     ],
     "cssProperties": [
       {
-        "name": "--lm-time-list-max-inline",
+        "name": "--lm-time-list-max-block",
         "type": "",
         "default": "",
-        "description": "Maximum strip width before scrolling."
-      },
-      {
-        "name": "--lm-time-list-option-min-inline",
-        "type": "",
-        "default": "",
-        "description": "Minimum option width."
+        "description": "Maximum strip height before scroll."
       },
       {
         "name": "--lm-time-list-option-size",
@@ -9456,7 +9660,7 @@ export const components: ComponentDoc[] = [
     "tagName": "lm-timezone-list",
     "name": "LmTimeZoneList",
     "summary": "Accessible IANA time zone list with typeahead.",
-    "description": "A presentational time zone selector with keyboard typeahead.\n\nThe list owns the IANA zone catalog, localized labels, offsets at an instant\nand the roving listbox focus. It emits the chosen zone but does not render an\ninput, overlay or form state; pair it with `lm-timezone-picker` for that.\n\nTyping letters moves the focused option to the first matching city, region,\nidentifier or offset without showing a search field.",
+    "description": "A presentational time zone selector with keyboard typeahead.\n\nThe list owns the IANA zone catalog, localized labels, offsets at an instant\nand the roving listbox focus. Only a window of options is rendered; scrolling\nand typeahead still work across the full catalog. It emits the chosen zone\nbut does not render an input, overlay or form state; pair it with\n`lm-timezone-picker` for that.\n\nTyping letters moves the focused option to the first matching city, region,\nidentifier or offset without showing a search field.",
     "attributes": [
       {
         "name": "label",
@@ -9596,6 +9800,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The focusable option track."
+      },
+      {
+        "name": "window",
+        "type": "",
+        "default": "",
+        "description": "The rendered option window."
       }
     ],
     "cssProperties": [

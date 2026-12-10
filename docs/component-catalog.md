@@ -43,6 +43,7 @@ Decision values:
 | `lm-input`             | Single-line text and common input types                | Field, form, popover          | Keep                |
 | `lm-textarea`          | Multi-line text                                        | Field, form                   | Keep                |
 | `lm-checkbox`          | Boolean or multi-select                                | Field, form                   | Keep                |
+| `lm-dropzone`          | Generic drop area for files, links and custom payloads | File picker, form             | Keep (experimental) |
 | `lm-color-picker`      | Form-associated color control with presets and alpha   | Color swatch, form, popover   | Keep (experimental) |
 | `lm-color-swatch`      | Presentational color chip with transparency support    | Color picker, presets         | Keep (experimental) |
 | `lm-switch`            | Immediate boolean setting                              | Field, form                   | Keep                |

@@ -139,6 +139,19 @@ describe('lm-date-range-picker in the browser', () => {
     expect(picker.resolvedPresentation).toBe('sheet');
     expect(document.body.style.overflow).toBe('hidden');
 
+    const sheet = picker.shadowRoot?.querySelector<HTMLElement>('[part="sheet"]');
+    const calendar = picker.shadowRoot?.querySelector<LmCalendar>('lm-calendar');
+    const sheetRect = sheet?.getBoundingClientRect();
+    const calendarRect = calendar?.getBoundingClientRect();
+    expect(calendarRect?.width).toBeLessThanOrEqual(352);
+    expect(
+      Math.abs(
+        (calendarRect?.left ?? 0) +
+          (calendarRect?.width ?? 0) / 2 -
+          ((sheetRect?.left ?? 0) + (sheetRect?.width ?? 0) / 2),
+      ),
+    ).toBeLessThanOrEqual(1);
+
     picker.shadowRoot?.querySelector<HTMLButtonElement>('.close')?.click();
     await picker.updateComplete;
 

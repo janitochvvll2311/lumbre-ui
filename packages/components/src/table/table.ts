@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import { repeat } from 'lit/directives/repeat.js';
 import { defineElement, LumbreElement } from '@lumbre-ui/core';
 import { msg } from '@lumbre-ui/core/i18n';
 import '../scrollbar/scrollbar.js';
@@ -112,7 +113,11 @@ export class LmTable extends LumbreElement {
         }
         <thead>
           <tr part="head">
-            ${columns.map((column) => this.renderHeader(column))}
+            ${repeat(
+              columns,
+              (column) => column.key,
+              (column) => this.renderHeader(column),
+            )}
           </tr>
         </thead>
         <tbody part="body">
@@ -123,7 +128,11 @@ export class LmTable extends LumbreElement {
                     <slot name="empty">${this.emptyText}</slot>
                   </td>
                 </tr>`
-              : rows.map((row, index) => this.renderRow(row, index))
+              : repeat(
+                  rows,
+                  (row, index) => row.id ?? index,
+                  (row, index) => this.renderRow(row, index),
+                )
           }
         </tbody>
       </table>

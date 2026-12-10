@@ -80,6 +80,7 @@ Offsets at a fixed instant, with city-only labels:
 | `base`   | The list wrapper     |
 | `strip`  | The scroll container |
 | `track`  | The focusable track  |
+| `window` | The rendered window  |
 | `option` | A time zone option   |
 | `label`  | The zone label       |
 | `offset` | The zone offset      |

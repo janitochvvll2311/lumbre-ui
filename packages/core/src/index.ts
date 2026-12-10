@@ -27,6 +27,7 @@ export {
   type FormControlHost,
 } from './form-control.js';
 export { LumbreElement } from './lumbre-element.js';
+export { VirtualWindowController, type VirtualWindowOptions } from './virtual-window.js';
 export { LumbreFormControl } from './form-control-element.js';
 export { LumbreItemElement } from './item-element.js';
 export {
@@ -79,6 +80,19 @@ export {
   type ReorderControllerOptions,
   type ReorderDetail,
 } from './reorder.js';
+export {
+  DropzoneController,
+  extractDropPayload,
+  fileMatchesAccept,
+  filesFromEntries,
+  hasDropData,
+  parseAccept,
+  type DropPayload,
+  type DropRejectReason,
+  type DropRejectedFile,
+  type DropResult,
+  type DropzoneControllerOptions,
+} from './dropzone.js';
 export {
   RelocationController,
   type RelocationCancelReason,

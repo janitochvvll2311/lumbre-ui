@@ -1,4 +1,5 @@
 import { html, nothing, type PropertyValues } from 'lit';
+import { repeat } from 'lit/directives/repeat.js';
 import {
   defineElement,
   FloatingController,
@@ -538,7 +539,9 @@ export class LmSelect extends LumbreFormControl {
         aria-activedescendant=${this.activeIndex >= 0 ? this.optionId(this.activeIndex) : nothing}
         @keydown=${this.handleTriggerKeydown}
       >
-        ${this.options.map(
+        ${repeat(
+          this.options,
+          (option) => option.value,
           (option, index) => html`
             <div
               part="option"
