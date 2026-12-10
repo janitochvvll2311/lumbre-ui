@@ -91,7 +91,7 @@ export {
   type ReorderDetail,
 } from './reorder.js';
 export {
-  DropzoneController,
+  DropzoneWatcher,
   extractDropPayload,
   fileMatchesAccept,
   filesFromEntries,
@@ -101,7 +101,7 @@ export {
   type DropRejectReason,
   type DropRejectedFile,
   type DropResult,
-  type DropzoneControllerOptions,
+  type DropzoneWatcherOptions,
 } from './dropzone.js';
 export {
   RelocationGesture,

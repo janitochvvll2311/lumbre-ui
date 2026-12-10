@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DropzoneController, type DropResult } from './dropzone.js';
+import { DropzoneWatcher, type DropResult } from './dropzone.js';
 
 function createHost(): HTMLElement {
   const host = document.createElement('div');
@@ -30,11 +30,11 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-describe('DropzoneController in the browser', () => {
+describe('DropzoneWatcher in the browser', () => {
   it('tracks drag state and delivers files, links and text', async () => {
     const host = createHost();
     const onDrop = vi.fn();
-    const controller = new DropzoneController(host, { multiple: true, onDrop });
+    const controller = new DropzoneWatcher(host, { multiple: true, onDrop });
 
     const transfer = transferWithFile();
     transfer.setData('text/plain', 'https://lumbre.dev');
@@ -64,7 +64,7 @@ describe('DropzoneController in the browser', () => {
   it('filters files by accept and multiple', async () => {
     const host = createHost();
     const onDrop = vi.fn();
-    const controller = new DropzoneController(host, {
+    const controller = new DropzoneWatcher(host, {
       accept: 'image/*',
       multiple: false,
       onDrop,
@@ -87,7 +87,7 @@ describe('DropzoneController in the browser', () => {
   it('accepts pasted files when paste is enabled', async () => {
     const host = createHost();
     const onDrop = vi.fn();
-    const controller = new DropzoneController(host, { paste: true, onDrop });
+    const controller = new DropzoneWatcher(host, { paste: true, onDrop });
 
     const paste = new Event('paste', { bubbles: true, cancelable: true });
     Object.defineProperty(paste, 'clipboardData', {
@@ -105,7 +105,7 @@ describe('DropzoneController in the browser', () => {
   it('ignores everything while disabled', async () => {
     const host = createHost();
     const onDrop = vi.fn();
-    const controller = new DropzoneController(host, {
+    const controller = new DropzoneWatcher(host, {
       disabled: () => true,
       onDrop,
     });

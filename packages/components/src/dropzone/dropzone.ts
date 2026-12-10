@@ -1,12 +1,12 @@
 import { html, type PropertyValues } from 'lit';
-import { defineElement, DropzoneController, LumbreElement, type DropResult } from '@lumbre-ui/core';
+import { defineElement, DropzoneWatcher, LumbreElement, type DropResult } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { dropzoneStyles } from './dropzone.styles.js';
 
 /**
  * A visual drop area for files, links, text, HTML and custom drag payloads.
  *
- * It wraps `DropzoneController` and stays payload-agnostic: listen to `lm-drop`
+ * It wraps `DropzoneWatcher` and stays payload-agnostic: listen to `lm-drop`
  * and inspect `detail.payload` to decide what to do with files, links or
  * application-specific data. The host gets `data-drop-active` while a valid
  * drag is over it.
@@ -66,7 +66,7 @@ export class LmDropzone extends LumbreElement {
   /** Accessible name for the drop area. */
   declare label: string;
 
-  private controller: DropzoneController | null = null;
+  private controller: DropzoneWatcher | null = null;
 
   constructor() {
     super();
@@ -89,7 +89,7 @@ export class LmDropzone extends LumbreElement {
   }
 
   /** Validates files without emitting a drop. */
-  validate(files: readonly File[]): ReturnType<DropzoneController['validate']> {
+  validate(files: readonly File[]): ReturnType<DropzoneWatcher['validate']> {
     return (
       this.controller?.validate(files) ?? {
         accepted: [],
@@ -128,7 +128,7 @@ export class LmDropzone extends LumbreElement {
 
   private syncController(): void {
     this.controller?.destroy();
-    this.controller = new DropzoneController(this, {
+    this.controller = new DropzoneWatcher(this, {
       accept: this.accept,
       multiple: this.multiple,
       maxFiles: this.maxFiles,
