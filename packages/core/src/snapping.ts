@@ -128,7 +128,7 @@ export function resolveSnap(candidate: SnapCandidate, options: SnappingOptions):
  * It owns only the options; pointer capture, constraints and rendering remain
  * in the consumer.
  */
-export class SnappingController {
+export class Snapping {
   private optionsValue: SnappingOptions;
 
   constructor(options: SnappingOptions = {}) {

@@ -1,4 +1,4 @@
-import { ReorderController, resolveViewport, type ViewportMode } from '@lumbre-ui/core';
+import { ReorderGesture, resolveViewport, type ViewportMode } from '@lumbre-ui/core';
 import type {
   LmMenu,
   LmTab,
@@ -1208,7 +1208,7 @@ if (reorderList) {
       .join(', ');
   };
 
-  const reorderController = new ReorderController(reorderList, {
+  const reorderController = new ReorderGesture(reorderList, {
     items: listItems,
     handle: (item) => item.querySelector('.reorder-handle'),
     axis: 'y',

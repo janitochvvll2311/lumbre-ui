@@ -2,7 +2,7 @@
 
 Status: **experimental**.
 
-`<lm-menu>` is a navigation menu with an adaptive popover/sheet surface and nested submenus. Hover transitions between an item and its submenu use `SafeTriangleController` with a 50 ms grace.
+`<lm-menu>` is a navigation menu with an adaptive popover/sheet surface and nested submenus. Hover transitions between an item and its submenu use `SafeTriangleGesture` with a 50 ms grace.
 
 ## Installation
 

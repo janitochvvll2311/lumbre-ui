@@ -1,6 +1,6 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import {
-  ConfirmationDraft,
+  ConfirmationState,
   createId,
   defineElement,
   FloatingController,
@@ -144,7 +144,7 @@ export class LmDatePicker extends LumbreFormControl {
     },
   });
 
-  private readonly draft = new ConfirmationDraft<string>({
+  private readonly draft = new ConfirmationState<string>({
     mode: () => this.confirmation,
     presentation: () => this.resolvedPresentation,
     read: () => this.value,

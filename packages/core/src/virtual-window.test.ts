@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { VirtualWindowController } from './virtual-window.js';
+import { VirtualWindowWatcher } from './virtual-window.js';
 
 function createScroll(): HTMLElement {
   const scroll = document.createElement('div');
@@ -12,10 +12,10 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-describe('VirtualWindowController', () => {
+describe('VirtualWindowWatcher', () => {
   it('reports a bounded fixed-size window and track height', () => {
     const scroll = createScroll();
-    const controller = new VirtualWindowController({
+    const controller = new VirtualWindowWatcher({
       count: () => 1000,
       rowHeight: () => 20,
       windowSize: 40,
@@ -39,7 +39,7 @@ describe('VirtualWindowController', () => {
   it('moves the window on scroll and notifies once per change', () => {
     const scroll = createScroll();
     const onChange = vi.fn();
-    const controller = new VirtualWindowController({
+    const controller = new VirtualWindowWatcher({
       count: () => 1000,
       rowHeight: () => 20,
       windowSize: 40,
@@ -65,7 +65,7 @@ describe('VirtualWindowController', () => {
   it('scrolls an index into view and stops listening after destroy', () => {
     const scroll = createScroll();
     const onChange = vi.fn();
-    const controller = new VirtualWindowController({
+    const controller = new VirtualWindowWatcher({
       count: () => 1000,
       rowHeight: () => 20,
       windowSize: 40,

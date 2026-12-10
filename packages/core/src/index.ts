@@ -13,12 +13,13 @@ export {
   type PresentationRequest,
 } from './presentation.js';
 export { visuallyHiddenStyles } from './styles.js';
+export type { Disposable, Gesture, State, Watcher } from './behavior.js';
 export {
-  ConfirmationDraft,
+  ConfirmationState,
   pickerFooterStyles,
   renderPickerFooter,
   requiresConfirmation,
-  type ConfirmationDraftOptions,
+  type ConfirmationStateOptions,
   type PickerConfirmation,
   type PickerPresentation,
 } from './confirmation.js';
@@ -36,7 +37,7 @@ export {
   type FormControlHost,
 } from './form-control.js';
 export { LumbreElement } from './lumbre-element.js';
-export { VirtualWindowController, type VirtualWindowOptions } from './virtual-window.js';
+export { VirtualWindowWatcher, type VirtualWindowOptions } from './virtual-window.js';
 export { LumbreFormControl } from './form-control-element.js';
 export { LumbreItemElement } from './item-element.js';
 export {
@@ -58,7 +59,7 @@ export {
 } from './floating.js';
 export { LumbreOverlayElement } from './overlay-element.js';
 export {
-  SafeTriangleController,
+  SafeTriangleGesture,
   isPointInSafeLoop,
   isPointInRect,
   rectOf,
@@ -75,7 +76,7 @@ export {
   type StickyPointResolution,
 } from './sticky-points.js';
 export {
-  SnappingController,
+  Snapping,
   resolveSnap,
   type SnapCandidate,
   type SnapPoint,
@@ -85,8 +86,8 @@ export {
 } from './snapping.js';
 export {
   layoutRect,
-  ReorderController,
-  type ReorderControllerOptions,
+  ReorderGesture,
+  type ReorderGestureOptions,
   type ReorderDetail,
 } from './reorder.js';
 export {
@@ -103,15 +104,11 @@ export {
   type DropzoneControllerOptions,
 } from './dropzone.js';
 export {
-  RelocationController,
+  RelocationGesture,
   type RelocationCancelReason,
-  type RelocationControllerOptions,
+  type RelocationGestureOptions,
 } from './relocation.js';
-export {
-  ResizableController,
-  type ResizableControllerOptions,
-  type ResizeOrientation,
-} from './resizable.js';
+export { ResizeGesture, type ResizeGestureOptions, type ResizeOrientation } from './resizable.js';
 export {
   DESKTOP_MIN,
   TABLET_MIN,

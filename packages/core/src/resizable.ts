@@ -1,8 +1,8 @@
-import type { ReactiveController, ReactiveControllerHost } from 'lit';
+import type { Gesture } from './behavior.js';
 
 export type ResizeOrientation = 'horizontal' | 'vertical';
 
-export interface ResizableControllerOptions {
+export interface ResizeGestureOptions {
   /** Current orientation of the resizable group. */
   orientation: () => ResizeOrientation;
   /** Element measured for the percentage delta. Defaults to the host. */
@@ -31,15 +31,19 @@ interface ResizeState {
  * The controller owns only the pointer lifecycle and percentage math. The host
  * decides which children are adjacent and how sizes are clamped and stored.
  */
-export class ResizableController implements ReactiveController {
-  private readonly host: ReactiveControllerHost & HTMLElement;
-  private readonly options: ResizableControllerOptions;
+export class ResizeGesture implements Gesture {
+  private readonly host: HTMLElement;
+  private readonly options: ResizeGestureOptions;
   private state: ResizeState | null = null;
 
-  constructor(host: ReactiveControllerHost & HTMLElement, options: ResizableControllerOptions) {
+  constructor(host: HTMLElement, options: ResizeGestureOptions) {
     this.host = host;
     this.options = options;
-    host.addController(this);
+  }
+
+  /** Whether a resize is currently in progress. */
+  get active(): boolean {
+    return this.state?.active === true;
   }
 
   /** Starts a resize for the divider after child `index`. */
@@ -63,10 +67,6 @@ export class ResizableController implements ReactiveController {
     document.addEventListener('pointermove', this.handlePointerMove);
     document.addEventListener('pointerup', this.handlePointerEnd);
     document.addEventListener('pointercancel', this.handlePointerEnd);
-  }
-
-  hostDisconnected(): void {
-    this.destroy();
   }
 
   destroy(): void {

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ReorderController } from './reorder.js';
+import { ReorderGesture } from './reorder.js';
 
 function createList() {
   const host = document.createElement('div');
@@ -18,7 +18,7 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-describe('ReorderController', () => {
+describe('ReorderGesture', () => {
   it('moves items and their companions', () => {
     const { host, items } = createList();
     const companions = new Map<HTMLElement, HTMLElement>();
@@ -30,7 +30,7 @@ describe('ReorderController', () => {
       companions.set(item, companion);
     }
     const onReorder = vi.fn();
-    const controller = new ReorderController(host, {
+    const controller = new ReorderGesture(host, {
       items: () => [...host.querySelectorAll<HTMLElement>('[data-name]')],
       companions: (item) => [companions.get(item)!],
       onReorder,
@@ -55,7 +55,7 @@ describe('ReorderController', () => {
     const { host, items } = createList();
     const handle = document.createElement('span');
     items[0]!.append(handle);
-    const controller = new ReorderController(host, {
+    const controller = new ReorderGesture(host, {
       items: () => items,
       enabled: () => false,
       handle: () => handle,

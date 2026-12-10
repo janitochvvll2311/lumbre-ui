@@ -1,7 +1,7 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import {
-  ConfirmationDraft,
+  ConfirmationState,
   createId,
   defineElement,
   FloatingController,
@@ -175,7 +175,7 @@ export class LmColorPicker extends LumbreFormControl {
     },
   });
 
-  private readonly colorDraft = new ConfirmationDraft<string>({
+  private readonly colorDraft = new ConfirmationState<string>({
     mode: () => this.confirmation,
     presentation: () => this.resolvedPresentation,
     read: () => this.value,

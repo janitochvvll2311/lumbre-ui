@@ -2,7 +2,7 @@ import { html, nothing } from 'lit';
 import {
   defineElement,
   LumbreElement,
-  SafeTriangleController,
+  SafeTriangleGesture,
   type SafeTrianglePoint,
 } from '@lumbre-ui/core';
 import { menuItemStyles } from './menu.styles.js';
@@ -53,7 +53,7 @@ export class LmMenuItem extends LumbreElement {
   /** Whether the item is the active roving-tabindex item. */
   declare active: boolean;
 
-  private readonly safeTriangle = new SafeTriangleController({
+  private readonly safeTriangle = new SafeTriangleGesture({
     submenu: () => this.submenuElement?.surfaceElement ?? null,
     isActive: () => this.submenuElement?.open === true,
     onClose: () => this.closeSubmenu(),
@@ -130,7 +130,7 @@ export class LmMenuItem extends LumbreElement {
     this.removeEventListener('focusin', this.handleFocusIn);
     this.removeEventListener('focusout', this.handleFocusOut);
     this.removeEventListener('lm-close', this.handleSubmenuClose);
-    this.safeTriangle.dispose();
+    this.safeTriangle.destroy();
     this.closeSubmenu();
     super.disconnectedCallback();
   }

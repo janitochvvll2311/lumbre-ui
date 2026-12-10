@@ -1,3 +1,5 @@
+import type { Watcher } from './behavior.js';
+
 export interface VirtualWindowOptions {
   /** Total number of virtual items. */
   count: () => number;
@@ -18,7 +20,7 @@ export interface VirtualWindowOptions {
  * `scrollToIndex()`. It does not render anything: the host renders the range
  * returned by `start`/`end` and sizes its track with `trackSize()`.
  */
-export class VirtualWindowController {
+export class VirtualWindowWatcher implements Watcher {
   private readonly options: VirtualWindowOptions;
   private readonly windowSize: number;
   private scroll: HTMLElement | null = null;

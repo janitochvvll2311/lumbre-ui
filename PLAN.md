@@ -592,7 +592,7 @@ Estado: **completada**.
 
 `lm-tabs` adapta con scroll horizontal, sin convertirse en dropdown; `lm-menu` usa `presentation`.
 
-**Menús multinivel:** la navegación con puntero usa la regla de lazo geométrico entre el cursor y las cuatro esquinas del área del submenú, no un simple `mouseleave`. Si el cursor sale del trigger y no alcanza el submenú en 50 ms, el submenú se cierra; si entra en el lazo, se mantiene abierto aunque cruce otros ítems. Implementado como `SafeTriangleController` en core.
+**Menús multinivel:** la navegación con puntero usa la regla de lazo geométrico entre el cursor y las cuatro esquinas del área del submenú, no un simple `mouseleave`. Si el cursor sale del trigger y no alcanza el submenú en 50 ms, el submenú se cierra; si entra en el lazo, se mantiene abierto aunque cruce otros ítems. Implementado como `SafeTriangleGesture` en core.
 
 ### Fase 3.5 — Datos, feedback y composición
 
@@ -794,4 +794,5 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-09 | `lm-dropzone` + `DropzoneController` genéricos             | Payloads de ficheros, enlaces, texto, HTML y MIME propio; directorios opt-in con límites            |
 | 2026-12-10 | Confirmación común de pickers                              | `confirmation="auto"`: sheet confirma, popover no; `always`/`never` permiten forzar el flujo        |
 | 2026-12-10 | `lm-file-picker` sobre dropzone e input nativo             | Validación compartida, lista de rechazados y `FormData` con todos los ficheros bajo el mismo nombre |
-| 2026-12-10 | Confirmación de pickers implementada en los cinco pickers  | `ConfirmationDraft` en core: sheet confirma, popover no; `always`/`never` y footer Cancel/Done      |
+| 2026-12-10 | Confirmación de pickers implementada en los cinco pickers  | `ConfirmationState` en core: sheet confirma, popover no; `always`/`never` y footer Cancel/Done      |
+| 2026-12-10 | Convención de nombres en core                              | `*Controller` para Lit, `*State` puro, `*Gesture` interacción y `*Watcher` suscripción; Dropzone pendiente |

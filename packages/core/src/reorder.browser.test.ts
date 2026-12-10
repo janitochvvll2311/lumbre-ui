@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ReorderController } from './reorder.js';
+import { ReorderGesture } from './reorder.js';
 
 function createList() {
   const main = document.createElement('main');
@@ -30,11 +30,11 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-describe('ReorderController in the browser', () => {
+describe('ReorderGesture in the browser', () => {
   it('reorders a vertical list from its handle', async () => {
     const { host, items } = createList();
     const onReorder = vi.fn();
-    const controller = new ReorderController(host, {
+    const controller = new ReorderGesture(host, {
       items: () => [...host.querySelectorAll<HTMLElement>('[data-name]')],
       handle: (item) => item.querySelector('[data-handle]'),
       axis: 'y',
@@ -89,7 +89,7 @@ describe('ReorderController in the browser', () => {
     document.body.append(main);
     host.scrollLeft = host.scrollWidth;
 
-    const controller = new ReorderController(host, {
+    const controller = new ReorderGesture(host, {
       items: () => [...host.querySelectorAll<HTMLElement>('[data-name]')],
       axis: 'x',
       scrollContainer: () => host,

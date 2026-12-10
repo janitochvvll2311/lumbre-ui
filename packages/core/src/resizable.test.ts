@@ -1,19 +1,17 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { ReactiveControllerHost } from 'lit';
-import { ResizableController } from './resizable.js';
+import { ResizeGesture } from './resizable.js';
 
-function createHost(): HTMLElement & ReactiveControllerHost {
+function createHost(): HTMLElement {
   const host = document.createElement('div');
-  (host as unknown as { addController: () => void }).addController = () => undefined;
   document.body.append(host);
-  return host as unknown as HTMLElement & ReactiveControllerHost;
+  return host;
 }
 
 afterEach(() => {
   document.body.replaceChildren();
 });
 
-describe('ResizableController', () => {
+describe('ResizeGesture', () => {
   it('reports horizontal percentage deltas and cleanup', () => {
     const host = createHost();
     const origin = document.createElement('div');
@@ -31,7 +29,7 @@ describe('ResizableController', () => {
     const onStart = vi.fn();
     const onResize = vi.fn();
     const onEnd = vi.fn();
-    const controller = new ResizableController(host, {
+    const controller = new ResizeGesture(host, {
       orientation: () => 'horizontal',
       origin: () => origin,
       onStart,
@@ -43,9 +41,11 @@ describe('ResizableController', () => {
       1,
       new PointerEvent('pointerdown', { button: 0, isPrimary: true, clientX: 100, clientY: 50 }),
     );
+    expect(controller.active).toBe(true);
     document.dispatchEvent(new PointerEvent('pointermove', { clientX: 200, clientY: 50 }));
     document.dispatchEvent(new PointerEvent('pointerup'));
 
+    expect(controller.active).toBe(false);
     expect(onStart).toHaveBeenCalledWith(1, expect.any(PointerEvent));
     expect(onResize).toHaveBeenCalledWith(1, 25, expect.any(PointerEvent));
     expect(onEnd).toHaveBeenCalledOnce();
@@ -66,7 +66,7 @@ describe('ResizableController', () => {
         bottom: 200,
       }) as DOMRect;
     const onResize = vi.fn();
-    const controller = new ResizableController(host, {
+    const controller = new ResizeGesture(host, {
       orientation: () => 'vertical',
       origin: () => origin,
       onResize,

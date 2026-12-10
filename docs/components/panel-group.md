@@ -112,7 +112,7 @@ Explicit sizes:
 - Children are direct `lm-panel-zone` or nested `lm-panel-group` elements.
 - Missing sizes are distributed equally or from the remaining percentage.
 - Every child except the last receives a divider handle.
-- Pointer resizing is delegated to `ResizableController` in core.
+- Pointer resizing is delegated to `ResizeGesture` in core.
 - Keyboard resizing: Left/Right on horizontal dividers, Up/Down on vertical
   dividers; Shift increases the step from 2% to 10%.
 - By default, resizing splits the children into two sides at the dragged divider.
