@@ -799,3 +799,4 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-10 | Confirmación de pickers implementada en los cinco pickers  | `ConfirmationState` en core: sheet confirma, popover no; `always`/`never` y footer Cancel/Done             |
 | 2026-12-10 | Convención de nombres en core                              | `*Controller` para Lit, `*State` puro, `*Gesture` interacción y `*Watcher` suscripción; Dropzone pendiente |
 | 2026-12-10 | `lm-file-icon` independiente y reutilizable                | Categorías de anthracite-panel, glifos distintos, emblema legible, colores separados y tamaño externo      |
+| 2026-12-10 | HMR del playground desactivado por defecto                 | Evita recargas al volver del selector de archivos en móvil; `dev:hmr` lo activa en escritorio              |

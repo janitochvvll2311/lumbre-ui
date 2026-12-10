@@ -57,7 +57,9 @@ describe('resolveFileIconCategory', () => {
     expect(resolveFileIconCategory({ file: file('data.csv', 'text/plain') })).toBe('spreadsheet');
     expect(resolveFileIconCategory({ file: file('data.tsv', 'text/plain') })).toBe('spreadsheet');
     expect(resolveFileIconCategory({ file: file('config.json', 'text/plain') })).toBe('data');
-    expect(resolveFileIconCategory({ file: file('index.html', 'text/plain') })).toBe('code');
+    expect(resolveFileIconCategory({ file: file('index.html', 'text/plain') })).toBe('web');
+    expect(resolveFileIconCategory({ file: file('styles.css', 'text/plain') })).toBe('web');
+    expect(resolveFileIconCategory({ file: file('deploy.sh', 'text/plain') })).toBe('shell');
   });
 
   it('supports dotted MIME subtypes without confusing them with extensions', () => {

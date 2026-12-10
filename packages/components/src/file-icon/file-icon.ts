@@ -91,8 +91,8 @@ interface FileIconPattern {
 }
 
 /**
- * Built-in catalog. Precise definitions are declared before family patterns so
- * equal scores keep the first one; the generic fallback stays last.
+ * Built-in catalog. Specificity is scored, so declaration order only breaks
+ * ties; the generic fallback stays last.
  */
 const FILE_ICON_DEFINITIONS: readonly FileIconDefinition[] = [
   { category: 'image', match: 'image/*' },
@@ -108,11 +108,12 @@ const FILE_ICON_DEFINITIONS: readonly FileIconDefinition[] = [
     category: 'config',
     match: 'text/plain.{yaml,yml,toml,ini,cfg,conf,env,properties}',
   },
+  { category: 'web', match: 'text/plain.{html,htm,css,scss,x-scss}' },
   {
     category: 'code',
-    match:
-      'text/plain.{html,htm,css,js,mjs,cjs,ts,tsx,jsx,py,go,rs,rb,php,java,c,h,cpp,cs,swift,kt,sh,bash}',
+    match: 'text/plain.{js,mjs,cjs,ts,tsx,jsx,py,go,rs,rb,php,java,c,h,cpp,cs,swift,kt,lua}',
   },
+  { category: 'shell', match: 'text/plain.{sh,bash,zsh,fish,ps1}' },
   { category: 'spreadsheet', match: 'text/plain.{csv,tsv}' },
   { category: 'spreadsheet', match: 'text/csv' },
   { category: 'spreadsheet', match: 'text/tab-separated-values' },

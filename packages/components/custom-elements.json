@@ -9176,6 +9176,158 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/empty-state/empty-state.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A centered empty-state message with optional icon and actions.",
+          "name": "LmEmptyState",
+          "cssParts": [
+            {
+              "description": "The centered container.",
+              "name": "base"
+            },
+            {
+              "description": "Icon wrapper.",
+              "name": "icon"
+            },
+            {
+              "description": "Heading.",
+              "name": "heading"
+            },
+            {
+              "description": "Description.",
+              "name": "description"
+            },
+            {
+              "description": "Action wrapper.",
+              "name": "actions"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Additional content.",
+              "name": ""
+            },
+            {
+              "description": "Leading icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Replaces the heading.",
+              "name": "heading"
+            },
+            {
+              "description": "Replaces the description.",
+              "name": "description"
+            },
+            {
+              "description": "Action buttons.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Main message.",
+              "default": "''",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Supporting message.",
+              "default": "''",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "compact",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reduces vertical padding.",
+              "default": "false",
+              "attribute": "compact",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Main message.",
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Supporting message.",
+              "default": "''",
+              "fieldName": "description"
+            },
+            {
+              "name": "compact",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reduces vertical padding.",
+              "default": "false",
+              "fieldName": "compact"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-empty-state",
+          "customElement": true,
+          "summary": "Empty-state placeholder."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmEmptyState",
+          "declaration": {
+            "name": "LmEmptyState",
+            "module": "packages/components/src/empty-state/empty-state.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/empty-state/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmEmptyState",
+          "declaration": {
+            "name": "LmEmptyState",
+            "module": "./empty-state.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/dropzone/dropzone.ts",
       "declarations": [
         {
@@ -9523,158 +9675,6 @@
           "declaration": {
             "name": "LmDropzone",
             "module": "./dropzone.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/empty-state/empty-state.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A centered empty-state message with optional icon and actions.",
-          "name": "LmEmptyState",
-          "cssParts": [
-            {
-              "description": "The centered container.",
-              "name": "base"
-            },
-            {
-              "description": "Icon wrapper.",
-              "name": "icon"
-            },
-            {
-              "description": "Heading.",
-              "name": "heading"
-            },
-            {
-              "description": "Description.",
-              "name": "description"
-            },
-            {
-              "description": "Action wrapper.",
-              "name": "actions"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Additional content.",
-              "name": ""
-            },
-            {
-              "description": "Leading icon.",
-              "name": "icon"
-            },
-            {
-              "description": "Replaces the heading.",
-              "name": "heading"
-            },
-            {
-              "description": "Replaces the description.",
-              "name": "description"
-            },
-            {
-              "description": "Action buttons.",
-              "name": "actions"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "heading",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Main message.",
-              "default": "''",
-              "attribute": "heading"
-            },
-            {
-              "kind": "field",
-              "name": "description",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Supporting message.",
-              "default": "''",
-              "attribute": "description"
-            },
-            {
-              "kind": "field",
-              "name": "compact",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Reduces vertical padding.",
-              "default": "false",
-              "attribute": "compact",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "heading",
-              "type": {
-                "text": "string"
-              },
-              "description": "Main message.",
-              "default": "''",
-              "fieldName": "heading"
-            },
-            {
-              "name": "description",
-              "type": {
-                "text": "string"
-              },
-              "description": "Supporting message.",
-              "default": "''",
-              "fieldName": "description"
-            },
-            {
-              "name": "compact",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Reduces vertical padding.",
-              "default": "false",
-              "fieldName": "compact"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-empty-state",
-          "customElement": true,
-          "summary": "Empty-state placeholder."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmEmptyState",
-          "declaration": {
-            "name": "LmEmptyState",
-            "module": "packages/components/src/empty-state/empty-state.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/empty-state/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmEmptyState",
-          "declaration": {
-            "name": "LmEmptyState",
-            "module": "./empty-state.js"
           }
         }
       ]
@@ -10365,6 +10365,14 @@
           "name": "FileIconCategory",
           "declaration": {
             "name": "FileIconCategory",
+            "module": "./file-icon.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FileIconKind",
+          "declaration": {
+            "name": "FileIconKind",
             "module": "./file-icon.js"
           }
         },
@@ -14207,284 +14215,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/list/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmList",
-          "declaration": {
-            "name": "LmList",
-            "module": "./list.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ListSelectionMode",
-          "declaration": {
-            "name": "ListSelectionMode",
-            "module": "./list.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/list/list.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A vertical list of `lm-option` elements with optional selection and roving\nfocus.",
-          "name": "LmList",
-          "cssParts": [
-            {
-              "description": "The themed scroll container.",
-              "name": "scroll"
-            },
-            {
-              "description": "The list container.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-option` elements.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selectionMode",
-              "privacy": "public",
-              "type": {
-                "text": "ListSelectionMode"
-              },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "attribute": "selection-mode",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the list.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "collection",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ItemCollectionController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "selectedValues",
-              "type": {
-                "text": "string[]"
-              },
-              "description": "Selected values, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "default": "true"
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects or deselects an item by value."
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "itemFromEvent",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmOption | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "syncItems",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "focusItem",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "setItemSelected",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "element",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "emitChange",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
-              "name": "lm-change"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selection-mode",
-              "type": {
-                "text": "ListSelectionMode"
-              },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "fieldName": "selectionMode"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the list.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-list",
-          "customElement": true,
-          "summary": "Selectable list with keyboard navigation."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmList",
-          "declaration": {
-            "name": "LmList",
-            "module": "packages/components/src/list/list.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/menu/index.ts",
       "declarations": [],
       "exports": [
@@ -15175,6 +14905,284 @@
           "declaration": {
             "name": "LmMenu",
             "module": "packages/components/src/menu/menu.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/list/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmList",
+          "declaration": {
+            "name": "LmList",
+            "module": "./list.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ListSelectionMode",
+          "declaration": {
+            "name": "ListSelectionMode",
+            "module": "./list.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/list/list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A vertical list of `lm-option` elements with optional selection and roving\nfocus.",
+          "name": "LmList",
+          "cssParts": [
+            {
+              "description": "The themed scroll container.",
+              "name": "scroll"
+            },
+            {
+              "description": "The list container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-option` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selectionMode",
+              "privacy": "public",
+              "type": {
+                "text": "ListSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "attribute": "selection-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the list.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "collection",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ItemCollectionController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "selectedValues",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "default": "true"
+                },
+                {
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects or deselects an item by value."
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "itemFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmOption | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusItem",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setItemSelected",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "emitChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selection-mode",
+              "type": {
+                "text": "ListSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "fieldName": "selectionMode"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the list.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-list",
+          "customElement": true,
+          "summary": "Selectable list with keyboard navigation."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmList",
+          "declaration": {
+            "name": "LmList",
+            "module": "packages/components/src/list/list.ts"
           }
         }
       ]
@@ -30720,6 +30728,534 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/tree/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTree",
+          "declaration": {
+            "name": "LmTree",
+            "module": "./tree.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TreeSelectionMode",
+          "declaration": {
+            "name": "TreeSelectionMode",
+            "module": "./tree.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmTreeItem",
+          "declaration": {
+            "name": "LmTreeItem",
+            "module": "./tree-item.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tree/tree-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A node inside `lm-tree`.\n\nNested `lm-tree-item` elements go in the default slot. Use `has-children` for\nlazy nodes that have no children loaded yet.",
+          "name": "LmTreeItem",
+          "cssParts": [
+            {
+              "description": "The node row.",
+              "name": "row"
+            },
+            {
+              "description": "The expand/collapse control.",
+              "name": "toggle"
+            },
+            {
+              "description": "Leading media wrapper.",
+              "name": "media"
+            },
+            {
+              "description": "Node label.",
+              "name": "label"
+            },
+            {
+              "description": "Nested children group.",
+              "name": "group"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Nested `lm-tree-item` elements.",
+              "name": ""
+            },
+            {
+              "description": "Leading media.",
+              "name": "media"
+            },
+            {
+              "description": "Node label.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "expanded",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the node is expanded.",
+              "default": "false",
+              "attribute": "expanded",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hasChildren",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True when the node has children that may not be loaded yet.",
+              "default": "false",
+              "attribute": "has-children",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the node is selected. Managed by `lm-tree`.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hasNestedItems",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the node shows an expand control.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleToggle",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the node is expanded or collapsed.",
+              "name": "lm-toggle"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the node is expanded.",
+              "default": "false",
+              "fieldName": "expanded"
+            },
+            {
+              "name": "has-children",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True when the node has children that may not be loaded yet.",
+              "default": "false",
+              "fieldName": "hasChildren"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the node is selected. Managed by `lm-tree`.",
+              "default": "false",
+              "fieldName": "selected"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreItemElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tree-item",
+          "customElement": true,
+          "summary": "Tree node with expansion and selection."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTreeItem",
+          "declaration": {
+            "name": "LmTreeItem",
+            "module": "packages/components/src/tree/tree-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tree/tree.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A hierarchical tree of `lm-tree-item` elements with roving focus, selection\nand lazy expansion.\n\nExpanding an item with `has-children` and no loaded children emits\n`lm-expand`; the host can then append child items.",
+          "name": "LmTree",
+          "cssParts": [
+            {
+              "description": "The tree container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-tree-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selectionMode",
+              "privacy": "public",
+              "type": {
+                "text": "TreeSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'single'",
+              "attribute": "selection-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the tree.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "activeValue",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "type": {
+                "text": "MutationObserver | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "selectedValues",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "default": "true"
+                },
+                {
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects or deselects a node by value."
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleToggle",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setExpanded",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "LmTreeItem"
+                  }
+                },
+                {
+                  "name": "expanded",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "hasLoadedChildren",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "LmTreeItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "firstChildItem",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTreeItem | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "LmTreeItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "itemFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTreeItem | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "items",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTreeItem[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "itemByValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTreeItem | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "visibleEntries",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TreeEntry[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusItem",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "emitChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Selection changed. `detail` has `value` and `values`.",
+              "name": "lm-change"
+            },
+            {
+              "description": "A lazy node needs children. `detail` has `item` and `value`.",
+              "name": "lm-expand"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selection-mode",
+              "type": {
+                "text": "TreeSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'single'",
+              "fieldName": "selectionMode"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the tree.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tree",
+          "customElement": true,
+          "summary": "Accessible tree with keyboard navigation."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTree",
+          "declaration": {
+            "name": "LmTree",
+            "module": "packages/components/src/tree/tree.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/window/index.ts",
       "declarations": [],
       "exports": [
@@ -31444,534 +31980,6 @@
           "declaration": {
             "name": "LmWindow",
             "module": "packages/components/src/window/window.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tree/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTree",
-          "declaration": {
-            "name": "LmTree",
-            "module": "./tree.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TreeSelectionMode",
-          "declaration": {
-            "name": "TreeSelectionMode",
-            "module": "./tree.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmTreeItem",
-          "declaration": {
-            "name": "LmTreeItem",
-            "module": "./tree-item.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tree/tree-item.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A node inside `lm-tree`.\n\nNested `lm-tree-item` elements go in the default slot. Use `has-children` for\nlazy nodes that have no children loaded yet.",
-          "name": "LmTreeItem",
-          "cssParts": [
-            {
-              "description": "The node row.",
-              "name": "row"
-            },
-            {
-              "description": "The expand/collapse control.",
-              "name": "toggle"
-            },
-            {
-              "description": "Leading media wrapper.",
-              "name": "media"
-            },
-            {
-              "description": "Node label.",
-              "name": "label"
-            },
-            {
-              "description": "Nested children group.",
-              "name": "group"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Nested `lm-tree-item` elements.",
-              "name": ""
-            },
-            {
-              "description": "Leading media.",
-              "name": "media"
-            },
-            {
-              "description": "Node label.",
-              "name": "label"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "expanded",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the node is expanded.",
-              "default": "false",
-              "attribute": "expanded",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "hasChildren",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "True when the node has children that may not be loaded yet.",
-              "default": "false",
-              "attribute": "has-children",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the node is selected. Managed by `lm-tree`.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "hasNestedItems",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the node shows an expand control.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleToggle",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the node is expanded or collapsed.",
-              "name": "lm-toggle"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "expanded",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the node is expanded.",
-              "default": "false",
-              "fieldName": "expanded"
-            },
-            {
-              "name": "has-children",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "True when the node has children that may not be loaded yet.",
-              "default": "false",
-              "fieldName": "hasChildren"
-            },
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the node is selected. Managed by `lm-tree`.",
-              "default": "false",
-              "fieldName": "selected"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreItemElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tree-item",
-          "customElement": true,
-          "summary": "Tree node with expansion and selection."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTreeItem",
-          "declaration": {
-            "name": "LmTreeItem",
-            "module": "packages/components/src/tree/tree-item.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tree/tree.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A hierarchical tree of `lm-tree-item` elements with roving focus, selection\nand lazy expansion.\n\nExpanding an item with `has-children` and no loaded children emits\n`lm-expand`; the host can then append child items.",
-          "name": "LmTree",
-          "cssParts": [
-            {
-              "description": "The tree container.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-tree-item` elements.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selectionMode",
-              "privacy": "public",
-              "type": {
-                "text": "TreeSelectionMode"
-              },
-              "description": "Selection behavior.",
-              "default": "'single'",
-              "attribute": "selection-mode",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tree.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "activeValue",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "observer",
-              "type": {
-                "text": "MutationObserver | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "selectedValues",
-              "type": {
-                "text": "string[]"
-              },
-              "description": "Selected values, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "default": "true"
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects or deselects a node by value."
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleToggle",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "setExpanded",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "item",
-                  "type": {
-                    "text": "LmTreeItem"
-                  }
-                },
-                {
-                  "name": "expanded",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "hasLoadedChildren",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "item",
-                  "type": {
-                    "text": "LmTreeItem"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "firstChildItem",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmTreeItem | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "item",
-                  "type": {
-                    "text": "LmTreeItem"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "itemFromEvent",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmTreeItem | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "items",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmTreeItem[]"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "itemByValue",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmTreeItem | undefined"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "visibleEntries",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "TreeEntry[]"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncItems",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "focusItem",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "emitChange",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Selection changed. `detail` has `value` and `values`.",
-              "name": "lm-change"
-            },
-            {
-              "description": "A lazy node needs children. `detail` has `item` and `value`.",
-              "name": "lm-expand"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selection-mode",
-              "type": {
-                "text": "TreeSelectionMode"
-              },
-              "description": "Selection behavior.",
-              "default": "'single'",
-              "fieldName": "selectionMode"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tree.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tree",
-          "customElement": true,
-          "summary": "Accessible tree with keyboard navigation."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTree",
-          "declaration": {
-            "name": "LmTree",
-            "module": "packages/components/src/tree/tree.ts"
           }
         }
       ]

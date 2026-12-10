@@ -48,6 +48,8 @@ El proceso de release está en [docs/release.md](./docs/release.md).
 
 The playground is served at `http://0.0.0.0:5179` and through the HTTPS proxy at `https://lumbre.kolibsoftware.com/` (VPN only). The documentation site is served at `http://0.0.0.0:5180`; its API tables are generated from the Custom Elements Manifest.
 
+Playground HMR is disabled by default: mobile browsers suspend the page while the native file picker is open, and reconnecting HMR can reload it when the user returns. Use `bun run --cwd apps/playground dev:hmr` when hot reload is needed on desktop.
+
 ## Paquetes
 
 - `@lumbre-ui/tokens` — tokens DTCG, `tokens.css`, `base.css`, `tokens.js` y `tokens.d.ts`.
