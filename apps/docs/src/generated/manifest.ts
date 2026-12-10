@@ -3822,6 +3822,142 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-file-icon",
+    "name": "LmFileIcon",
+    "summary": "File icon by MIME type with an integrated extension badge.",
+    "description": "A MIME-aware file icon with the extension drawn over the document shape.\n\nIt is presentational: it never reads or uploads the file. The category is\ninferred from the MIME type or extension, and the extension badge is part of\nthe icon. Use `label` when the icon stands alone; without it the icon is\ndecorative and the surrounding text should name the file.",
+    "attributes": [
+      {
+        "name": "extension",
+        "type": "string",
+        "default": "''",
+        "description": "Extension override. A leading dot is ignored."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name. When empty the icon is decorative."
+      },
+      {
+        "name": "mime-type",
+        "type": "string",
+        "default": "''",
+        "description": "MIME type override when there is no file."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Display name used when there is no file or to override its name."
+      },
+      {
+        "name": "size",
+        "type": "FileIconSize",
+        "default": "'md'",
+        "description": "Icon size."
+      }
+    ],
+    "properties": [
+      {
+        "name": "category",
+        "type": "FileIconCategory",
+        "default": "",
+        "description": "Resolved category currently rendered."
+      },
+      {
+        "name": "extension",
+        "type": "string",
+        "default": "''",
+        "description": "Extension override. A leading dot is ignored."
+      },
+      {
+        "name": "file",
+        "type": "File | undefined",
+        "default": "undefined",
+        "description": "File supplying the name, MIME type and extension."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name. When empty the icon is decorative."
+      },
+      {
+        "name": "mimeType",
+        "type": "string",
+        "default": "''",
+        "description": "MIME type override when there is no file."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Display name used when there is no file or to override its name."
+      },
+      {
+        "name": "size",
+        "type": "FileIconSize",
+        "default": "'md'",
+        "description": "Icon size."
+      }
+    ],
+    "events": [],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The icon wrapper."
+      },
+      {
+        "name": "extension",
+        "type": "",
+        "default": "",
+        "description": "The extension badge inside the icon."
+      },
+      {
+        "name": "icon",
+        "type": "",
+        "default": "",
+        "description": "The SVG document shape."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-file-icon-badge-bg",
+        "type": "",
+        "default": "",
+        "description": "Extension badge background."
+      },
+      {
+        "name": "--lm-file-icon-badge-fg",
+        "type": "",
+        "default": "",
+        "description": "Extension badge text color."
+      },
+      {
+        "name": "--lm-file-icon-badge-radius",
+        "type": "",
+        "default": "",
+        "description": "Extension badge radius."
+      },
+      {
+        "name": "--lm-file-icon-color",
+        "type": "",
+        "default": "",
+        "description": "Icon color."
+      },
+      {
+        "name": "--lm-file-icon-size",
+        "type": "",
+        "default": "",
+        "description": "Width and height of the icon."
+      }
+    ]
+  },
+  {
     "tagName": "lm-file-picker",
     "name": "LmFilePicker",
     "summary": "Form-associated file picker with drag and drop.",

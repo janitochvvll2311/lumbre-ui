@@ -627,6 +627,8 @@ Estado: **en curso**.
 - [x] `lm-color-picker` — control asociativo con área HSV, alfa opcional, presets, formatos y cuentagotas.
 - [x] `lm-dropzone` + `DropzoneWatcher` — área y controlador genéricos para ficheros, enlaces, texto, HTML y payloads propios; directorios opt-in.
 - [x] `lm-file-picker` — control asociativo con dropzone opcional, selección nativa, validación por tipo/tamaño/cantidad y lista de rechazados.
+- [x] `lm-file-icon` — icono de archivo por MIME y extensión, con la extensión integrada y catálogo Lucide de formatos comunes.
+- [ ] `lm-file-preview` — vista previa presentacional con renderers extensibles y fallback a `lm-file-icon`.
 - [x] Confirmación común de pickers — `confirmation="auto"`: sheet confirma, popover no; `always`/`never` fuerzan el flujo.
 - [ ] `lm-phone-input` — teléfono internacional con selector de país, prefijo, formato y validación.
 - [ ] `lm-map` — vista de mapas con capas, marcadores y controles de zoom.
@@ -755,44 +757,45 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 
 ## 16. Registro de decisiones
 
-| Fecha      | Decisión                                                   | Motivo                                                                                              |
-| ---------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| 2026-12-03 | Nombre Lumbre, paquetes `@lumbre-ui/*`, etiquetas `<lm-*>` | Disponibilidad en npm y coherencia de prefijo                                                       |
-| 2026-12-03 | Implementación propia con Shoelace como inspiración        | Se busca independencia total del código y del build archivado; se reutilizan ideas, no código       |
-| 2026-12-03 | MVP de 10 componentes                                      | Entrega realista frente a la paridad completa                                                       |
-| 2026-12-03 | Repo privado con `main` como rama principal                | Trabajo previo a la publicación                                                                     |
-| 2026-12-03 | Fundamentos antes de componentes                           | Evita que el primer componente fije contratos implícitos y difíciles de cambiar                     |
-| 2026-12-03 | `lm-icon` y `lm-spinner` como primitivas de Fase 0         | El botón los necesita y marcan el patrón de componentes simples                                     |
-| 2026-12-03 | Cierre de las 22 decisiones de diseño y proceso            | Se documentan en la sección 15 para que la Fase 0 no las improvise                                  |
-| 2026-12-03 | Contrato de viewport `data-viewport` + container queries   | Un frame mobile se comporta como mobile aunque el navegador sea ancho                               |
-| 2026-12-03 | Overlays con `presentation` y diálogo con `layout`         | Contrato único, presentación adaptativa y sin ramificar la app por viewport                         |
-| 2026-12-03 | Contratos de Fase 0 redactados                             | Guían la implementación y evitan decisiones implícitas                                              |
-| 2026-12-03 | Bun como gestor de workspaces, scripts y tests             | Sustituye a pnpm; `bun.lock` y `bun pm pack` como flujo base                                        |
-| 2026-12-03 | npm CLI solo en el job de publicación                      | Bun aún no soporta OIDC/provenance; se usa npm 11.5.1+ para la cadena de suministro                 |
-| 2026-12-03 | Dirección visual neutra técnica                            | System UI, radio 10, densidad 40 y acento frío; las marcas sobrescriben tokens                      |
-| 2026-12-03 | Dry-run de publicación validado con token local            | El token anterior solo tenía acceso a `@anth-panel`                                                 |
-| 2026-12-03 | Token npm de `@lumbre-ui` configurado                      | La cuenta es owner de `@lumbre-ui`; dry-run con `Access: public`                                    |
-| 2026-12-03 | Publicados `@lumbre-ui/{tokens,core,components}@0.0.0`     | Reserva de nombres; `license: MIT` como supuesto de trabajo                                         |
-| 2026-12-03 | Licencia MIT confirmada                                    | Se añade `LICENSE` a la raíz y a cada paquete; DCO para contribuciones                              |
-| 2026-12-09 | `lm-combobox` descartado antes de `1.0`                    | Redundante con `lm-select`; la búsqueda inline se compone con input + popover + list                |
-| 2026-12-09 | `lm-stack`/`lm-cluster` renombrados a `lm-column`/`lm-row` | Los nombres describen el eje y el wrap sin ambigüedad; se mantiene la separación de primitivas      |
-| 2026-12-09 | `lm-dropdown` eliminado antes de `1.0`                     | Se solapa con `lm-select` y `lm-menu`; sin uso previsto en las apps piloto                          |
-| 2026-12-09 | `lm-list-item` fusionado en `lm-option`                    | Select y list comparten fila, estados y estilos                                                     |
-| 2026-12-09 | `lm-accordion-item` sustituido por `lm-details`            | `<details>/<summary>` cubre el disclosure; el acordeón conserva single y teclado                    |
-| 2026-12-09 | Breadcrumb automatizado por el padre                       | El padre aplica separador, primer item y `auto-current`; el item sigue siendo el hijo               |
-| 2026-12-09 | `0.1.0` publicado para los cinco paquetes                  | Primer release usable; versionado lockstep y tag `v0.1.0`                                           |
-| 2026-12-09 | Repositorio público y `main` protegida                     | PR, CI obligatoria, historial lineal, Dependabot, CodeQL y secret scanning                          |
-| 2026-12-09 | Changesets antiguos eliminados antes de `1.0.0`            | Evitan bumps accidentales; la versión se gestiona manualmente hasta congelar la API                 |
-| 2026-12-09 | Trusted publishing OIDC activo para `@lumbre-ui/*`         | `release.yml` publica con `id-token: write`, sin tokens de larga duración en CI                     |
-| 2026-12-09 | `0.1.1` valida la cadena OIDC + provenance                 | Primer release desde GitHub Actions con attestations SLSA verificadas en el registro                |
-| 2026-12-09 | `lm-calendar` público y reutilizable en solitario          | El picker compone el calendario; otras vistas pueden usar el grid sin overlay ni formulario         |
-| 2026-12-09 | `lm-date-picker` sobre `lm-calendar`                       | Separa presentación (grid), overlay y semántica de formulario; sigue el patrón padre/hijo           |
-| 2026-12-09 | `lm-date-range-picker` con rango en el mismo grid          | Dos clics inicio/fin, preview al hover y `FormData` con nombres separados por defecto               |
-| 2026-12-09 | `lm-time-list` + `lm-time-picker` con tira de pasos        | Sin columnas: una tira vertical de intervalos según `step`; precisión horaria y segundos opcionales |
-| 2026-12-09 | `lm-color-swatch` + `lm-color-picker` con alfa opcional    | Hex canónico, presets por propiedad y cuentagotas solo si el navegador lo soporta                   |
-| 2026-12-09 | `lm-timezone-list` + `lm-timezone-picker` sin search box   | Typeahead de teclado, IANA canónico, offset calculado por instante y sin favoritos                  |
-| 2026-12-09 | `lm-dropzone` + `DropzoneWatcher` genéricos             | Payloads de ficheros, enlaces, texto, HTML y MIME propio; directorios opt-in con límites            |
-| 2026-12-10 | Confirmación común de pickers                              | `confirmation="auto"`: sheet confirma, popover no; `always`/`never` permiten forzar el flujo        |
-| 2026-12-10 | `lm-file-picker` sobre dropzone e input nativo             | Validación compartida, lista de rechazados y `FormData` con todos los ficheros bajo el mismo nombre |
-| 2026-12-10 | Confirmación de pickers implementada en los cinco pickers  | `ConfirmationState` en core: sheet confirma, popover no; `always`/`never` y footer Cancel/Done      |
+| Fecha      | Decisión                                                   | Motivo                                                                                                     |
+| ---------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Nombre Lumbre, paquetes `@lumbre-ui/*`, etiquetas `<lm-*>` | Disponibilidad en npm y coherencia de prefijo                                                              |
+| 2026-12-03 | Implementación propia con Shoelace como inspiración        | Se busca independencia total del código y del build archivado; se reutilizan ideas, no código              |
+| 2026-12-03 | MVP de 10 componentes                                      | Entrega realista frente a la paridad completa                                                              |
+| 2026-12-03 | Repo privado con `main` como rama principal                | Trabajo previo a la publicación                                                                            |
+| 2026-12-03 | Fundamentos antes de componentes                           | Evita que el primer componente fije contratos implícitos y difíciles de cambiar                            |
+| 2026-12-03 | `lm-icon` y `lm-spinner` como primitivas de Fase 0         | El botón los necesita y marcan el patrón de componentes simples                                            |
+| 2026-12-03 | Cierre de las 22 decisiones de diseño y proceso            | Se documentan en la sección 15 para que la Fase 0 no las improvise                                         |
+| 2026-12-03 | Contrato de viewport `data-viewport` + container queries   | Un frame mobile se comporta como mobile aunque el navegador sea ancho                                      |
+| 2026-12-03 | Overlays con `presentation` y diálogo con `layout`         | Contrato único, presentación adaptativa y sin ramificar la app por viewport                                |
+| 2026-12-03 | Contratos de Fase 0 redactados                             | Guían la implementación y evitan decisiones implícitas                                                     |
+| 2026-12-03 | Bun como gestor de workspaces, scripts y tests             | Sustituye a pnpm; `bun.lock` y `bun pm pack` como flujo base                                               |
+| 2026-12-03 | npm CLI solo en el job de publicación                      | Bun aún no soporta OIDC/provenance; se usa npm 11.5.1+ para la cadena de suministro                        |
+| 2026-12-03 | Dirección visual neutra técnica                            | System UI, radio 10, densidad 40 y acento frío; las marcas sobrescriben tokens                             |
+| 2026-12-03 | Dry-run de publicación validado con token local            | El token anterior solo tenía acceso a `@anth-panel`                                                        |
+| 2026-12-03 | Token npm de `@lumbre-ui` configurado                      | La cuenta es owner de `@lumbre-ui`; dry-run con `Access: public`                                           |
+| 2026-12-03 | Publicados `@lumbre-ui/{tokens,core,components}@0.0.0`     | Reserva de nombres; `license: MIT` como supuesto de trabajo                                                |
+| 2026-12-03 | Licencia MIT confirmada                                    | Se añade `LICENSE` a la raíz y a cada paquete; DCO para contribuciones                                     |
+| 2026-12-09 | `lm-combobox` descartado antes de `1.0`                    | Redundante con `lm-select`; la búsqueda inline se compone con input + popover + list                       |
+| 2026-12-09 | `lm-stack`/`lm-cluster` renombrados a `lm-column`/`lm-row` | Los nombres describen el eje y el wrap sin ambigüedad; se mantiene la separación de primitivas             |
+| 2026-12-09 | `lm-dropdown` eliminado antes de `1.0`                     | Se solapa con `lm-select` y `lm-menu`; sin uso previsto en las apps piloto                                 |
+| 2026-12-09 | `lm-list-item` fusionado en `lm-option`                    | Select y list comparten fila, estados y estilos                                                            |
+| 2026-12-09 | `lm-accordion-item` sustituido por `lm-details`            | `<details>/<summary>` cubre el disclosure; el acordeón conserva single y teclado                           |
+| 2026-12-09 | Breadcrumb automatizado por el padre                       | El padre aplica separador, primer item y `auto-current`; el item sigue siendo el hijo                      |
+| 2026-12-09 | `0.1.0` publicado para los cinco paquetes                  | Primer release usable; versionado lockstep y tag `v0.1.0`                                                  |
+| 2026-12-09 | Repositorio público y `main` protegida                     | PR, CI obligatoria, historial lineal, Dependabot, CodeQL y secret scanning                                 |
+| 2026-12-09 | Changesets antiguos eliminados antes de `1.0.0`            | Evitan bumps accidentales; la versión se gestiona manualmente hasta congelar la API                        |
+| 2026-12-09 | Trusted publishing OIDC activo para `@lumbre-ui/*`         | `release.yml` publica con `id-token: write`, sin tokens de larga duración en CI                            |
+| 2026-12-09 | `0.1.1` valida la cadena OIDC + provenance                 | Primer release desde GitHub Actions con attestations SLSA verificadas en el registro                       |
+| 2026-12-09 | `lm-calendar` público y reutilizable en solitario          | El picker compone el calendario; otras vistas pueden usar el grid sin overlay ni formulario                |
+| 2026-12-09 | `lm-date-picker` sobre `lm-calendar`                       | Separa presentación (grid), overlay y semántica de formulario; sigue el patrón padre/hijo                  |
+| 2026-12-09 | `lm-date-range-picker` con rango en el mismo grid          | Dos clics inicio/fin, preview al hover y `FormData` con nombres separados por defecto                      |
+| 2026-12-09 | `lm-time-list` + `lm-time-picker` con tira de pasos        | Sin columnas: una tira vertical de intervalos según `step`; precisión horaria y segundos opcionales        |
+| 2026-12-09 | `lm-color-swatch` + `lm-color-picker` con alfa opcional    | Hex canónico, presets por propiedad y cuentagotas solo si el navegador lo soporta                          |
+| 2026-12-09 | `lm-timezone-list` + `lm-timezone-picker` sin search box   | Typeahead de teclado, IANA canónico, offset calculado por instante y sin favoritos                         |
+| 2026-12-09 | `lm-dropzone` + `DropzoneWatcher` genéricos                | Payloads de ficheros, enlaces, texto, HTML y MIME propio; directorios opt-in con límites                   |
+| 2026-12-10 | Confirmación común de pickers                              | `confirmation="auto"`: sheet confirma, popover no; `always`/`never` permiten forzar el flujo               |
+| 2026-12-10 | `lm-file-picker` sobre dropzone e input nativo             | Validación compartida, lista de rechazados y `FormData` con todos los ficheros bajo el mismo nombre        |
+| 2026-12-10 | Confirmación de pickers implementada en los cinco pickers  | `ConfirmationState` en core: sheet confirma, popover no; `always`/`never` y footer Cancel/Done             |
 | 2026-12-10 | Convención de nombres en core                              | `*Controller` para Lit, `*State` puro, `*Gesture` interacción y `*Watcher` suscripción; Dropzone pendiente |
+| 2026-12-10 | `lm-file-icon` independiente y reutilizable                | Categoría por MIME o extensión, extensión dibujada dentro del icono y catálogo Lucide de archivos comunes  |
