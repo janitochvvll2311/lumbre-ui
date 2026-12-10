@@ -4,6 +4,8 @@ export const fileIconStyles = css`
   :host {
     display: inline-flex;
     flex: none;
+    inline-size: var(--lm-file-icon-size);
+    block-size: var(--lm-file-icon-size);
     vertical-align: middle;
     color-scheme: inherit;
 
@@ -36,8 +38,8 @@ export const fileIconStyles = css`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: var(--lm-file-icon-size);
-    block-size: var(--lm-file-icon-size);
+    inline-size: 100%;
+    block-size: 100%;
     color: var(--lm-file-icon-color);
   }
 
@@ -48,13 +50,16 @@ export const fileIconStyles = css`
     block-size: 100%;
   }
 
+  .icon svg {
+    stroke-width: 1.75;
+  }
+
   .extension {
     position: absolute;
     inset-block-end: 0.1rem;
     inset-inline-end: 0.1rem;
-    max-inline-size: 74%;
     padding: 0.08em 0.28em;
-    overflow: hidden;
+    overflow: visible;
     border-radius: var(--lm-file-icon-badge-radius);
     background: var(--lm-file-icon-badge-bg);
     color: var(--lm-file-icon-badge-fg);
@@ -63,7 +68,6 @@ export const fileIconStyles = css`
     font-weight: var(--lm-weight-semibold, 600);
     line-height: 1.25;
     letter-spacing: 0.02em;
-    text-overflow: ellipsis;
     text-transform: uppercase;
     white-space: nowrap;
   }

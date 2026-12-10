@@ -75,6 +75,18 @@ describe('lm-file-icon in the browser', () => {
     expect(badge ? getComputedStyle(badge).color : '').toBe('rgb(70, 102, 224)');
   });
 
+  it('lets the consumer expand the host', async () => {
+    const icon = createIcon({ name: 'photo.png', mimeType: 'image/png' });
+    icon.style.inlineSize = '8rem';
+    icon.style.blockSize = '8rem';
+    await icon.updateComplete;
+
+    const base = icon.shadowRoot?.querySelector<HTMLElement>('[part~="base"]');
+    const rect = base?.getBoundingClientRect();
+    expect(rect?.width).toBeGreaterThan(100);
+    expect(rect?.height).toBeGreaterThan(100);
+  });
+
   it('applies the size scale', async () => {
     const icon = createIcon({ name: 'photo.png', size: 'sm' });
     await icon.updateComplete;

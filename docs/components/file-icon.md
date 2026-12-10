@@ -57,6 +57,13 @@ Sizes and colors:
 text. They can be different. The badge background remains theme-aware; override
 it with `--lm-file-icon-badge-bg` when a solid colored badge is needed.
 
+Directories and symbolic links use `kind`:
+
+```html
+<lm-file-icon kind="directory" name="src" label="Folder"></lm-file-icon>
+<lm-file-icon kind="link" name="latest" label="Symbolic link"></lm-file-icon>
+```
+
 Use it decoratively next to the file name, or pass `label` when the icon is the
 only content:
 
@@ -71,16 +78,17 @@ only content:
 
 ### Attributes and properties
 
-| Attribute         | Property         | Type                   | Default | Description                                             |
-| ----------------- | ---------------- | ---------------------- | ------- | ------------------------------------------------------- |
-| `file`            | `file`           | `File`                 | none    | Source of name, MIME type and extension (property only) |
-| `name`            | `name`           | `string`               | `""`    | Name used when there is no file or to override it       |
-| `mime-type`       | `mimeType`       | `string`               | `""`    | MIME type override when there is no file                |
-| `extension`       | `extension`      | `string`               | `""`    | Extension override; a leading dot is ignored            |
-| `label`           | `label`          | `string`               | `""`    | Accessible name; without it the icon is decorative      |
-| `size`            | `size`           | `"sm" \| "md" \| "lg"` | `"md"`  | Icon size                                               |
-| `color`           | `color`          | `string`               | `""`    | Document shape color; empty inherits `currentColor`     |
-| `extension-color` | `extensionColor` | `string`               | `""`    | Extension badge text color; empty uses the theme color  |
+| Attribute         | Property         | Type                              | Default  | Description                                             |
+| ----------------- | ---------------- | --------------------------------- | -------- | ------------------------------------------------------- |
+| `file`            | `file`           | `File`                            | none     | Source of name, MIME type and extension (property only) |
+| `name`            | `name`           | `string`                          | `""`     | Name used when there is no file or to override it       |
+| `mime-type`       | `mimeType`       | `string`                          | `""`     | MIME type override when there is no file                |
+| `extension`       | `extension`      | `string`                          | `""`     | Extension override; a leading dot is ignored            |
+| `kind`            | `kind`           | `"file" \| "directory" \| "link"` | `"file"` | Directory or link; overrides MIME                       |
+| `label`           | `label`          | `string`                          | `""`     | Accessible name; without it the icon is decorative      |
+| `size`            | `size`           | `"sm" \| "md" \| "lg"`            | `"md"`   | Icon size                                               |
+| `color`           | `color`          | `string`                          | `""`     | Document shape color; empty inherits `currentColor`     |
+| `extension-color` | `extensionColor` | `string`                          | `""`     | Extension badge text color; empty uses the theme color  |
 
 ### Helpers
 
@@ -94,27 +102,33 @@ resolveFileIconExtension({ name: 'archive.tar.gz' }); // 'gz'
 
 ### Categories
 
-| Category       | Example extensions                                 | Icon                |
-| -------------- | -------------------------------------------------- | ------------------- |
-| `image`        | `png`, `jpg`, `gif`, `webp`, `avif`, `svg`         | `file-image`        |
-| `audio`        | `mp3`, `wav`, `ogg`, `flac`, `m4a`                 | `file-audio`        |
-| `video`        | `mp4`, `webm`, `mov`, `mkv`, `avi`                 | `file-video`        |
-| `text`         | `txt`, `md`, `log`, `rtf`                          | `file-text`         |
-| `code`         | `js`, `ts`, `tsx`, `py`, `go`, `rs`, `css`, `html` | `file-code`         |
-| `config`       | `json`, `yaml`, `toml`, `ini`, `xml`               | `file-json`         |
-| `spreadsheet`  | `csv`, `tsv`, `xls`, `xlsx`, `ods`, `numbers`      | `file-spreadsheet`  |
-| `presentation` | `ppt`, `pptx`, `odp`, `key`                        | `file-chart-column` |
-| `document`     | `doc`, `docx`, `odt`, `pages`                      | `file-text`         |
-| `pdf`          | `pdf`                                              | `file-text`         |
-| `archive`      | `zip`, `rar`, `7z`, `tar`, `gz`, `xz`, `iso`       | `file-archive`      |
-| `database`     | `db`, `sqlite`, `sqlite3`, `sql`, `mdb`            | `file-database`     |
-| `font`         | `ttf`, `otf`, `woff`, `woff2`                      | `file-type`         |
-| `design`       | `psd`, `ai`, `fig`, `sketch`, `xd`, `indd`         | `file-pen`          |
-| `ebook`        | `epub`, `mobi`, `azw`, `azw3`, `fb2`               | `file-text`         |
-| `cad`          | `dwg`, `dxf`, `stl`, `obj`, `step`                 | `file-box`          |
-| `executable`   | `exe`, `msi`, `app`, `deb`, `rpm`, `apk`           | `file-cog`          |
-| `certificate`  | `pem`, `crt`, `cer`, `key`, `p12`, `pfx`           | `file-key`          |
-| `file`         | anything else                                      | `file`              |
+| Category       | Example extensions                                 | Icon              |
+| -------------- | -------------------------------------------------- | ----------------- |
+| `image`        | `png`, `jpg`, `gif`, `webp`, `avif`, `svg`         | `image`           |
+| `audio`        | `mp3`, `wav`, `ogg`, `flac`, `m4a`                 | `music`           |
+| `video`        | `mp4`, `webm`, `mov`, `mkv`, `avi`                 | `film`            |
+| `text`         | `txt`, `md`, `log`, `rtf`                          | `text`            |
+| `code`         | `js`, `ts`, `tsx`, `py`, `go`, `rs`, `css`, `html` | `square-code`     |
+| `config`       | `yaml`, `toml`, `ini`, `env`                       | `braces`          |
+| `data`         | `json`, `xml`, `+json`                             | `file-json`       |
+| `web`          | `html`, `css`, `scss`                              | `globe`           |
+| `shell`        | `sh`, `bash`, `zsh`                                | `terminal`        |
+| `binary`       | `wasm`                                             | `binary`          |
+| `spreadsheet`  | `csv`, `tsv`, `xls`, `xlsx`, `ods`, `numbers`      | `table`           |
+| `presentation` | `ppt`, `pptx`, `odp`, `key`                        | `presentation`    |
+| `document`     | `doc`, `docx`, `odt`, `pages`                      | `file-text`       |
+| `pdf`          | `pdf`                                              | `file-text`       |
+| `archive`      | `zip`, `rar`, `7z`, `tar`, `gz`, `xz`, `iso`       | `archive`         |
+| `database`     | `db`, `sqlite`, `sqlite3`, `sql`, `mdb`            | `database`        |
+| `font`         | `ttf`, `otf`, `woff`, `woff2`                      | `type`            |
+| `design`       | `psd`, `ai`, `fig`, `sketch`, `xd`, `indd`         | `palette`         |
+| `ebook`        | `epub`, `mobi`, `azw`, `azw3`, `fb2`               | `book-open`       |
+| `cad`          | `dwg`, `dxf`, `stl`, `obj`, `step`                 | `box`             |
+| `executable`   | `exe`, `msi`, `app`, `deb`, `rpm`, `apk`           | `square-terminal` |
+| `certificate`  | `pem`, `crt`, `cer`, `key`, `p12`, `pfx`           | `key-round`       |
+| `folder`       | directories (`kind="directory"`)                   | `folder`          |
+| `link`         | symbolic links (`kind="link"`)                     | `link`            |
+| `file`         | anything else                                      | `file`            |
 
 The extension examples are descriptive. Detection uses the MIME type first:
 `text/plain` with a `.csv` name uses the spreadsheet icon because the catalog
@@ -176,6 +190,19 @@ subtype contains dots and an extension qualifier is also needed.
 `color` and `extension-color` set `--lm-file-icon-color` and
 `--lm-file-icon-badge-fg` respectively. The CSS custom properties can also be
 set from an ancestor or with `::part()`.
+
+The icon does not impose a fill layout. A consumer such as a preview can size
+the host and the SVG scales uniformly:
+
+```css
+lm-file-icon {
+  inline-size: 100%;
+  block-size: 100%;
+}
+```
+
+`--lm-file-icon-size` is the default size; external `inline-size` and
+`block-size` override it without changing the icon internals.
 
 ## Accessibility
 

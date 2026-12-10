@@ -11,6 +11,9 @@ export type FileIconCategory =
   | 'text'
   | 'code'
   | 'config'
+  | 'data'
+  | 'web'
+  | 'shell'
   | 'spreadsheet'
   | 'presentation'
   | 'document'
@@ -22,9 +25,13 @@ export type FileIconCategory =
   | 'ebook'
   | 'cad'
   | 'executable'
+  | 'binary'
   | 'certificate'
+  | 'folder'
+  | 'link'
   | 'file';
 
+export type FileIconKind = 'file' | 'directory' | 'link';
 export type FileIconSize = 'sm' | 'md' | 'lg';
 
 export interface FileIconSource {
@@ -32,27 +39,34 @@ export interface FileIconSource {
   name?: string;
   mimeType?: string;
   extension?: string;
+  kind?: FileIconKind;
 }
 
 const CATEGORY_ICONS: Record<FileIconCategory, string> = {
-  image: 'file-image',
-  audio: 'file-audio',
-  video: 'file-video',
-  text: 'file-text',
-  code: 'file-code',
-  config: 'file-json',
-  spreadsheet: 'file-spreadsheet',
-  presentation: 'file-chart-column',
+  image: 'image',
+  audio: 'music',
+  video: 'film',
+  text: 'text',
+  code: 'square-code',
+  config: 'braces',
+  data: 'file-json',
+  web: 'globe',
+  shell: 'terminal',
+  spreadsheet: 'table',
+  presentation: 'presentation',
   document: 'file-text',
   pdf: 'file-text',
-  archive: 'file-archive',
-  database: 'file-database',
-  font: 'file-type',
-  design: 'file-pen',
-  ebook: 'file-text',
-  cad: 'file-box',
-  executable: 'file-cog',
-  certificate: 'file-key',
+  archive: 'archive',
+  database: 'database',
+  font: 'type',
+  design: 'palette',
+  ebook: 'book-open',
+  cad: 'box',
+  executable: 'square-terminal',
+  binary: 'binary',
+  certificate: 'key-round',
+  folder: 'folder',
+  link: 'link',
   file: 'file',
 };
 
@@ -89,7 +103,7 @@ const FILE_ICON_DEFINITIONS: readonly FileIconDefinition[] = [
   { category: 'cad', match: 'model/*' },
 
   { category: 'text', match: 'text/plain.*' },
-  { category: 'config', match: 'text/plain.json' },
+  { category: 'data', match: 'text/plain.json' },
   {
     category: 'config',
     match: 'text/plain.{yaml,yml,toml,ini,cfg,conf,env,properties}',
@@ -102,16 +116,28 @@ const FILE_ICON_DEFINITIONS: readonly FileIconDefinition[] = [
   { category: 'spreadsheet', match: 'text/plain.{csv,tsv}' },
   { category: 'spreadsheet', match: 'text/csv' },
   { category: 'spreadsheet', match: 'text/tab-separated-values' },
-  { category: 'code', match: 'text/{html,htm,css,javascript,ecmascript}' },
-  { category: 'config', match: 'text/{xml,yaml}' },
-  { category: 'text', match: 'text/markdown' },
-
-  { category: 'config', match: 'application/{json,ld+json,xml,yaml,x-yaml,toml}' },
+  { category: 'web', match: 'text/{html,htm,css,scss,x-scss}' },
+  { category: 'code', match: 'text/{javascript,ecmascript}' },
   {
     category: 'code',
-    match: 'application/{javascript,x-javascript,typescript,x-typescript,x-sh,x-httpd-php,graphql}',
+    match: 'text/{x-python,x-rust,typescript,x-typescript}',
   },
+  { category: 'shell', match: 'text/{x-shellscript,x-sh}' },
+  { category: 'database', match: 'text/x-sql' },
+  { category: 'data', match: 'text/xml' },
+  { category: 'config', match: 'text/yaml' },
+  { category: 'text', match: 'text/markdown' },
+
+  { category: 'data', match: 'application/{json,ld+json,xml}' },
+  { category: 'config', match: 'application/{yaml,x-yaml,toml}' },
+  {
+    category: 'code',
+    match:
+      'application/{javascript,x-javascript,typescript,x-typescript,x-httpd-php,graphql,x-python,x-rust}',
+  },
+  { category: 'shell', match: 'application/{x-sh,x-shellscript}' },
   { category: 'database', match: 'application/sql' },
+  { category: 'binary', match: 'application/wasm' },
   { category: 'pdf', match: 'application/pdf' },
   {
     category: 'document',
@@ -133,7 +159,10 @@ const FILE_ICON_DEFINITIONS: readonly FileIconDefinition[] = [
     match:
       'application/{zip,x-rar-compressed,vnd.rar,x-7z-compressed,x-tar,gzip,x-gzip,x-bzip2,x-xz,zstd,x-iso9660-image}',
   },
-  { category: 'database', match: 'application/{x-sqlite3,vnd.sqlite3}' },
+  {
+    category: 'database',
+    match: 'application/{x-sqlite3,vnd.sqlite3,x-duckdb,x-msaccess,dbase}',
+  },
   { category: 'font', match: 'application/{font-woff,vnd.ms-fontobject}' },
   {
     category: 'design',
@@ -296,6 +325,9 @@ function nameExtension(name: string): string {
  * refine a MIME pattern such as `text/plain.csv`.
  */
 export function resolveFileIconCategory(source: FileIconSource = {}): FileIconCategory {
+  if (source.kind === 'directory') return 'folder';
+  if (source.kind === 'link') return 'link';
+
   const name = source.name || source.file?.name || '';
   const extension = resolveFileIconExtension({ ...source, name });
   const mime = normalizeMime(source.mimeType || source.file?.type || '');
@@ -318,9 +350,9 @@ export function resolveFileIconExtension(source: FileIconSource = {}): string {
  *
  * It is presentational: it never reads or uploads the file. The category is
  * resolved from a strict MIME catalog with optional extension qualifiers, and
- * the extension badge is part of the icon. Use `label` when the icon stands
- * alone; without it the icon is decorative and the surrounding text should
- * name the file.
+ * the extension badge is part of the icon. Directories and symbolic links can
+ * be represented with `kind`. Use `label` when the icon stands alone; without
+ * it the icon is decorative and the surrounding text should name the file.
  *
  * @summary File icon by MIME type with an integrated extension badge.
  *
@@ -346,6 +378,7 @@ export class LmFileIcon extends LumbreElement {
     extension: { type: String },
     label: { type: String },
     size: { type: String, reflect: true },
+    kind: { type: String, reflect: true },
     color: { type: String },
     extensionColor: { attribute: 'extension-color', type: String },
   };
@@ -362,6 +395,8 @@ export class LmFileIcon extends LumbreElement {
   declare label: string;
   /** Icon size. */
   declare size: FileIconSize;
+  /** Entry kind. Directories and links override MIME detection. */
+  declare kind: FileIconKind;
   /** Color applied to the document shape. Empty inherits `currentColor`. */
   declare color: string;
   /** Color applied to the extension badge text. Empty inherits the theme color. */
@@ -375,6 +410,7 @@ export class LmFileIcon extends LumbreElement {
     this.extension = '';
     this.label = '';
     this.size = 'md';
+    this.kind = 'file';
     this.color = '';
     this.extensionColor = '';
   }
@@ -387,6 +423,7 @@ export class LmFileIcon extends LumbreElement {
   protected render() {
     const category = this.category;
     const extension = resolveFileIconExtension(this).toUpperCase();
+    const badge = extension.length > 5 ? `${extension.slice(0, 5)}…` : extension;
     const svg = getIcon(CATEGORY_ICONS[category]) ?? getIcon('file');
 
     return html`
@@ -400,14 +437,14 @@ export class LmFileIcon extends LumbreElement {
       >
         <span part="icon" class="icon">${svg ? unsafeSVG(svg) : nothing}</span>
         ${
-          extension
+          badge
             ? html`<span
                 part="extension"
                 class="extension"
                 style=${
                   this.extensionColor ? `--lm-file-icon-badge-fg: ${this.extensionColor}` : nothing
                 }
-                >${extension}</span
+                >${badge}</span
               >`
             : nothing
         }

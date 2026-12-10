@@ -26,8 +26,15 @@ describe('resolveFileIconCategory', () => {
     ['app.ts', 'text/plain', 'code'],
     ['data.csv', 'text/plain', 'spreadsheet'],
     ['data.csv', 'text/csv', 'spreadsheet'],
-    ['config.json', 'text/plain', 'config'],
-    ['package.json', 'application/json', 'config'],
+    ['config.json', 'text/plain', 'data'],
+    ['package.json', 'application/json', 'data'],
+    ['feed.xml', 'application/xml', 'data'],
+    ['page.html', 'text/html', 'web'],
+    ['styles.scss', 'text/x-scss', 'web'],
+    ['deploy.sh', 'application/x-sh', 'shell'],
+    ['query.sql', 'text/x-sql', 'database'],
+    ['warehouse.duckdb', 'application/x-duckdb', 'database'],
+    ['module.wasm', 'application/wasm', 'binary'],
     ['report.pdf', 'application/pdf', 'pdf'],
     ['bundle.zip', 'application/zip', 'archive'],
     ['font.woff2', 'font/woff2', 'font'],
@@ -42,14 +49,14 @@ describe('resolveFileIconCategory', () => {
 
   it('matches exact subtypes before the family pattern', () => {
     expect(resolveFileIconCategory({ file: file('data.csv', 'text/csv') })).toBe('spreadsheet');
-    expect(resolveFileIconCategory({ file: file('page.html', 'text/html') })).toBe('code');
+    expect(resolveFileIconCategory({ file: file('page.html', 'text/html') })).toBe('web');
     expect(resolveFileIconCategory({ file: file('notes.txt', 'text/plain') })).toBe('text');
   });
 
   it('uses extension qualifiers to refine a generic MIME type', () => {
     expect(resolveFileIconCategory({ file: file('data.csv', 'text/plain') })).toBe('spreadsheet');
     expect(resolveFileIconCategory({ file: file('data.tsv', 'text/plain') })).toBe('spreadsheet');
-    expect(resolveFileIconCategory({ file: file('config.json', 'text/plain') })).toBe('config');
+    expect(resolveFileIconCategory({ file: file('config.json', 'text/plain') })).toBe('data');
     expect(resolveFileIconCategory({ file: file('index.html', 'text/plain') })).toBe('code');
   });
 
@@ -69,6 +76,11 @@ describe('resolveFileIconCategory', () => {
 
   it('supports family shorthand', () => {
     expect(resolveFileIconCategory({ file: file('icon.woff2', 'font/woff2') })).toBe('font');
+  });
+
+  it('represents directories and links without a MIME type', () => {
+    expect(resolveFileIconCategory({ kind: 'directory', name: 'src' })).toBe('folder');
+    expect(resolveFileIconCategory({ kind: 'link', name: 'latest' })).toBe('link');
   });
 
   it('prefers the MIME type over the extension', () => {
@@ -183,6 +195,48 @@ describe('lm-file-icon', () => {
 
     expect(icon.getAttribute('size')).toBe('lg');
     expect(icon.shadowRoot?.querySelector('[part~="extension"]')).toBeNull();
+  });
+
+  it('keeps the first five extension letters before the ellipsis', async () => {
+    const icon = createIcon({
+      file: file('app.sqlite3', 'application/x-sqlite3'),
+    });
+    await icon.updateComplete;
+
+    expect(icon.shadowRoot?.querySelector('[part~="extension"]')?.textContent).toBe('SQLIT…');
+  });
+
+  it('renders directories and links from kind', async () => {
+    const icon = createIcon({ kind: 'directory', name: 'src' });
+    await icon.updateComplete;
+    expect(icon.category).toBe('folder');
+
+    icon.kind = 'link';
+    icon.name = 'latest';
+    await icon.updateComplete;
+    expect(icon.category).toBe('link');
+  });
+
+  it('renders a distinct glyph for different categories', async () => {
+    const samples: Partial<LmFileIcon>[] = [
+      { file: file('photo.png', 'image/png') },
+      { file: file('track.mp3', 'audio/mpeg') },
+      { file: file('clip.mp4', 'video/mp4') },
+      { file: file('page.html', 'text/html') },
+      { file: file('bundle.zip', 'application/zip') },
+      { file: file('module.wasm', 'application/wasm') },
+      { kind: 'directory', name: 'src' },
+      { kind: 'link', name: 'latest' },
+    ];
+    const glyphs = new Set<string | undefined>();
+
+    for (const sample of samples) {
+      const icon = createIcon(sample);
+      await icon.updateComplete;
+      glyphs.add(icon.shadowRoot?.querySelector('[part~="icon"]')?.innerHTML);
+    }
+
+    expect(glyphs.size).toBe(samples.length);
   });
 
   it('applies independent icon and extension colors', async () => {
