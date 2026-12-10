@@ -1,6 +1,6 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
-import { createId, defineElement, LumbreElement, VirtualWindowController } from '@lumbre-ui/core';
+import { createId, defineElement, LumbreElement, VirtualWindowWatcher } from '@lumbre-ui/core';
 import { enableLocaleUpdates, getLocale, msg } from '@lumbre-ui/core/i18n';
 import '../scrollbar/scrollbar.js';
 import { timeListStyles } from './time-list.styles.js';
@@ -90,7 +90,7 @@ export class LmTimeList extends LumbreElement {
 
   private readonly listId = createId('lm-time-list');
   private rowHeight = DEFAULT_ROW_HEIGHT;
-  private readonly window = new VirtualWindowController({
+  private readonly window = new VirtualWindowWatcher({
     count: () => this.totalSlots,
     rowHeight: () => this.rowHeight,
     windowSize: WINDOW_SIZE,

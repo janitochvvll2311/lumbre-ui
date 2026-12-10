@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ConfirmationDraft, requiresConfirmation } from './confirmation.js';
+import { ConfirmationState, requiresConfirmation } from './confirmation.js';
 
 describe('requiresConfirmation', () => {
   it('resolves auto by presentation and honors explicit overrides', () => {
@@ -10,10 +10,10 @@ describe('requiresConfirmation', () => {
   });
 });
 
-describe('ConfirmationDraft', () => {
+describe('ConfirmationState', () => {
   it('writes through when no confirmation is required', () => {
     const write = vi.fn();
-    const draft = new ConfirmationDraft<string>({
+    const draft = new ConfirmationState<string>({
       mode: () => 'auto',
       presentation: () => 'popover',
       read: () => 'a',
@@ -31,7 +31,7 @@ describe('ConfirmationDraft', () => {
     const write = vi.fn((next: string) => {
       value = next;
     });
-    const draft = new ConfirmationDraft<string>({
+    const draft = new ConfirmationState<string>({
       mode: () => 'always',
       presentation: () => 'popover',
       read: () => value,
@@ -56,7 +56,7 @@ describe('ConfirmationDraft', () => {
 
   it('does not emit when the confirmed draft equals the snapshot', () => {
     const write = vi.fn();
-    const draft = new ConfirmationDraft<string>({
+    const draft = new ConfirmationState<string>({
       mode: () => 'always',
       presentation: () => 'sheet',
       read: () => 'a',
@@ -75,7 +75,7 @@ describe('ConfirmationDraft', () => {
     const write = vi.fn((next: { start: string; end: string }) => {
       value = next;
     });
-    const draft = new ConfirmationDraft({
+    const draft = new ConfirmationState({
       mode: () => 'always',
       presentation: () => 'sheet',
       read: () => value,

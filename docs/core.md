@@ -4,6 +4,25 @@ Status: **normative** for components and apps.
 
 `@lumbre-ui/core` contains the base element, controllers and shared utilities. It has no visual components.
 
+## Object naming
+
+The suffix tells which lifecycle contract an object follows:
+
+| Suffix        | Contract                                   | Lifecycle                                                                                                                       |
+| ------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `*Controller` | Implements Lit's `ReactiveController`      | Registers with `host.addController(this)`, receives host hooks and may call `host.requestUpdate()`                              |
+| `*State`      | Pure state machine                         | No DOM, listeners or timers; transitions through explicit methods; implements `State<T>`                                        |
+| `*Gesture`    | Transient user interaction                 | Implements `Gesture` with `active` and `destroy()`; adds document listeners on start and removes them on end, cancel or destroy |
+| `*Watcher`    | Passive subscription to an external source | Implements `Watcher` with `destroy()` and optional `refresh()`; no start/end lifecycle                                          |
+
+Stateless calculations keep their domain noun without a suffix (`Snapping`, `resolveSnap`).
+
+```ts
+import type { Gesture, State, Watcher } from '@lumbre-ui/core';
+```
+
+`DropzoneController` is the remaining exception: it is a watcher-like binding for external drag and paste events, and its final suffix is still under review.
+
 ## Base element
 
 ```ts
@@ -341,14 +360,14 @@ import { LumbreModalElement, modalStyles } from '@lumbre-ui/core/modal';
 - Subclasses provide the panel structure; `modalStyles` contains the shared
   header/body/footer defaults.
 
-## SafeTriangleController
+## SafeTriangleGesture
 
 Keeps a multi-level submenu open while the pointer travels from its trigger to
 the submenu area. It implements the geometric loop rule: the safe region is the
 convex hull of the pointer's exit point and the four corners of the submenu.
 
 ```ts
-const safe = new SafeTriangleController({
+const safe = new SafeTriangleGesture({
   submenu: () => this.submenuSurface,
   isActive: () => this.submenuElement?.open === true,
   onClose: () => this.closeSubmenu(),
@@ -369,9 +388,10 @@ trigger.addEventListener('pointerenter', () => safe.cancel());
 - If the pointer reaches the loop or the submenu, the submenu stays open.
 - If the pointer leaves the loop without reaching the submenu, `onClose` runs.
 - `contains(point)` tells sibling items whether a pointer is inside the submenu or the loop.
-- `enter()` and `cancel()` stop tracking; `dispose()` releases listeners.
-- The consumer owns opening and closing the submenu; the controller only
-  decides whether the pointer is heading to it.
+- `enter()` and `cancel()` stop tracking.
+- `active` reports whether tracking is in progress; `destroy()` releases listeners.
+- The consumer owns opening and closing the submenu; the gesture only decides
+  whether the pointer is heading to it.
 
 ## Sticky points
 
@@ -402,14 +422,14 @@ const { value, point, snapped } = resolveStickyPoint(236, {
 
 ## Snapping
 
-`resolveSnap()` and `SnappingController` extend sticky points to two
+`resolveSnap()` and `Snapping` extend sticky points to two
 dimensions for panels, resize handles and drag surfaces. They support point
 snapping, per-axis guides, or both.
 
 ```ts
-import { SnappingController } from '@lumbre-ui/core';
+import { Snapping } from '@lumbre-ui/core';
 
-const snapping = new SnappingController({
+const snapping = new Snapping({
   points: [{ x: 240, y: 120, threshold: 8, id: 'top-left' }],
   x: [
     { value: 0, threshold: 4 },
@@ -435,16 +455,16 @@ const result = snapping.snap({ x: 236, y: 118 });
 - `setOptions()` replaces the controller configuration; the consumer still owns
   pointer capture, constraints and visual guides.
 
-## ReorderController
+## ReorderGesture
 
-`ReorderController` provides pointer reordering, optional drag handles,
+`ReorderGesture` provides pointer reordering, optional drag handles,
 companion moves and FLIP animation for a flat list of elements. Tabs use it for
 `reorderable`; future lists and panels can reuse it.
 
 ```ts
-import { ReorderController } from '@lumbre-ui/core';
+import { ReorderGesture } from '@lumbre-ui/core';
 
-const reorder = new ReorderController(list, {
+const reorder = new ReorderGesture(list, {
   items: () => [...list.querySelectorAll('[data-item]')],
   handle: (item) => item.querySelector('[data-drag-handle]'),
   companions: (item) => [item.querySelector('[data-panel]')!],
@@ -454,6 +474,9 @@ const reorder = new ReorderController(list, {
 
 - `items()` returns the current DOM order. Drags only start from `handle()` when
   it is provided; return `null` to disable dragging for an item.
+- `active` reports whether a drag session exists; `dragging` reports whether it
+  has passed the movement threshold.
+- `destroy()` removes the host listener and stops the active drag.
 - `canDrag()` excludes disabled items; `enabled()` suspends the controller.
 - `axis` is `'x'` for tabs and horizontal lists, `'y'` for vertical lists.
 - `companions()` moves related elements with the item, such as a tab panel.
@@ -505,16 +528,16 @@ const dropzone = new DropzoneController(element, {
 - The controller never renders UI. `lm-dropzone` is the visual wrapper.
 - `dragging` exposes the current state and `destroy()` removes all listeners.
 
-## ConfirmationDraft
+## ConfirmationState
 
-`ConfirmationDraft<T>` keeps an uncommitted draft while a picker overlay is
+`ConfirmationState<T>` keeps an uncommitted draft while a picker overlay is
 open. It resolves `auto | always | never` against the effective presentation and
 exposes `value` for rendering. `update()` writes through immediately when no
 confirmation is required; otherwise `confirm()` commits and `cancel()` restores
 the snapshot without emitting `lm-change`.
 
 ```ts
-const draft = new ConfirmationDraft<string>({
+const draft = new ConfirmationState<string>({
   mode: () => this.confirmation,
   presentation: () => this.resolvedPresentation,
   read: () => this.value,
@@ -533,14 +556,14 @@ Use `renderPickerFooter(onCancel, onConfirm)` and `pickerFooterStyles` for the
 localized Cancel/Done row. All five pickers share this contract, documented in
 [Form controls](./form-controls.md#picker-confirmation).
 
-## VirtualWindowController
+## VirtualWindowWatcher
 
-`VirtualWindowController` windows fixed-height lists. It owns the rendered range,
+`VirtualWindowWatcher` windows fixed-height lists. It owns the rendered range,
 the scroll listener and `scrollToIndex()`; the host renders only `startIndex` to
 `endIndex` and sizes its track with `trackSize`.
 
 ```ts
-const window = new VirtualWindowController({
+const window = new VirtualWindowWatcher({
   count: () => items.length,
   rowHeight: () => 38,
   windowSize: 20,
@@ -558,16 +581,16 @@ window.scrollToIndex(selectedIndex);
 - `destroy()` detaches the scroll listener.
 - Time list, timezone list and future long data views reuse it.
 
-## ResizableController
+## ResizeGesture
 
-`ResizableController` tracks a pointer resize between two adjacent children. It
+`ResizeGesture` tracks a pointer resize between two adjacent children. It
 owns the pointer lifecycle and percentage math; the host decides which children
 are adjacent, how sizes are clamped and how they are stored.
 
 ```ts
-import { ResizableController } from '@lumbre-ui/core';
+import { ResizeGesture } from '@lumbre-ui/core';
 
-const resizable = new ResizableController(group, {
+const resizable = new ResizeGesture(group, {
   orientation: () => group.orientation,
   origin: () => group,
   onResize: (index, delta) => resizePair(index, delta),
@@ -580,20 +603,21 @@ const resizable = new ResizableController(group, {
   the measured container.
 - RTL is handled for horizontal deltas using the origin's computed direction.
 - `onStart`, `onResize` and `onEnd` receive the child index and pointer event.
-- `hostDisconnected()` and `destroy()` remove document listeners.
+- `active` reports whether a resize is in progress.
+- `destroy()` removes document listeners; the host must call it on disconnect.
 - Keyboard resizing, minimum sizes and layout policy stay in the consumer.
 - `lm-panel-group` uses it for its dividers.
 
-## RelocationController
+## RelocationGesture
 
-`RelocationController` tracks a drag-to-relocate gesture and resolves the drop
+`RelocationGesture` tracks a drag-to-relocate gesture and resolves the drop
 target at viewport coordinates. The host decides what is moving, which zones are
 valid and how the DOM changes.
 
 ```ts
-import { RelocationController } from '@lumbre-ui/core';
+import { RelocationGesture } from '@lumbre-ui/core';
 
-const relocation = new RelocationController(group, {
+const relocation = new RelocationGesture({
   targetAtPoint: (x, y) => zoneAtPoint(x, y),
   threshold: 4,
   onStart: () => beginGhost(),
@@ -608,7 +632,8 @@ const relocation = new RelocationController(group, {
 - `onStart`, `onTargetChange`, `onMove`, `onDrop` and `onCancel` carry the gesture state.
 - `onMove` runs on every pointer move, so hosts can update edge-preview effects even when the target zone does not change.
 - Escape and `pointercancel` cancel and clear the current target.
-- `hostDisconnected()` and `destroy()` remove document listeners.
+- `active` reports whether a gesture is in progress.
+- `destroy()` removes document listeners; the host must call it on disconnect.
 - Target discovery, visual feedback, keyboard moves and state live in the host.
 - `lm-panel-group` uses it for panel relocation between zones.
 
@@ -633,7 +658,7 @@ static styles = [baseStyles, visuallyHiddenStyles];
 
 `animateFlip(elements, mutate, options)` measures the elements, runs `mutate()`
 synchronously and animates each element from its previous rectangle to the new
-one. It is the shared reorder animation behind `ReorderController` and the tab
+one. It is the shared reorder animation behind `ReorderGesture` and the tab
 strip in `lm-panel-zone`. `prefers-reduced-motion` skips the transforms.
 
 ## SSR

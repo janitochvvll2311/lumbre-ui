@@ -1,8 +1,8 @@
-import type { ReactiveController, ReactiveControllerHost } from 'lit';
+import type { Gesture } from './behavior.js';
 
 export type RelocationCancelReason = 'escape' | 'pointercancel';
 
-export interface RelocationControllerOptions<T extends HTMLElement> {
+export interface RelocationGestureOptions<T extends HTMLElement> {
   /** Returns the drop target at viewport coordinates. */
   targetAtPoint: (x: number, y: number) => T | null;
   /** Pixels before a relocation starts. Defaults to 4. */
@@ -25,24 +25,28 @@ export interface RelocationControllerOptions<T extends HTMLElement> {
  * The controller owns pointer and Escape handling. The host decides what is
  * being moved, which elements are valid targets, and what happens on drop.
  */
-export class RelocationController<T extends HTMLElement> implements ReactiveController {
-  private readonly options: RelocationControllerOptions<T>;
-  private active = false;
+export class RelocationGesture<T extends HTMLElement> implements Gesture {
+  private readonly options: RelocationGestureOptions<T>;
+  private activeState = false;
   private started = false;
   private startX = 0;
   private startY = 0;
   private target: T | null = null;
 
-  constructor(host: ReactiveControllerHost & HTMLElement, options: RelocationControllerOptions<T>) {
+  constructor(options: RelocationGestureOptions<T>) {
     this.options = options;
-    host.addController(this);
+  }
+
+  /** Whether a relocation gesture is currently in progress. */
+  get active(): boolean {
+    return this.activeState;
   }
 
   /** Starts a relocation gesture. */
   start(event: PointerEvent): void {
-    if (event.button !== 0 || !event.isPrimary || this.active) return;
+    if (event.button !== 0 || !event.isPrimary || this.activeState) return;
     event.preventDefault();
-    this.active = true;
+    this.activeState = true;
     this.started = false;
     this.startX = event.clientX;
     this.startY = event.clientY;
@@ -53,19 +57,15 @@ export class RelocationController<T extends HTMLElement> implements ReactiveCont
     document.addEventListener('keydown', this.handleKeydown, true);
   }
 
-  hostDisconnected(): void {
-    this.destroy();
-  }
-
   destroy(): void {
-    this.active = false;
+    this.activeState = false;
     this.started = false;
     this.target = null;
     this.removeListeners();
   }
 
   private readonly handlePointerMove = (event: PointerEvent): void => {
-    if (!this.active) return;
+    if (!this.activeState) return;
     if (!this.started) {
       const distance = Math.hypot(event.clientX - this.startX, event.clientY - this.startY);
       if (distance < (this.options.threshold ?? 4)) return;
@@ -81,10 +81,10 @@ export class RelocationController<T extends HTMLElement> implements ReactiveCont
   };
 
   private readonly handlePointerUp = (event: PointerEvent): void => {
-    if (!this.active) return;
+    if (!this.activeState) return;
     const target = this.target;
     const started = this.started;
-    this.active = false;
+    this.activeState = false;
     this.started = false;
     this.removeListeners();
     this.target = null;
@@ -92,9 +92,9 @@ export class RelocationController<T extends HTMLElement> implements ReactiveCont
   };
 
   private readonly handlePointerCancel = (event: PointerEvent): void => {
-    if (!this.active) return;
+    if (!this.activeState) return;
     const started = this.started;
-    this.active = false;
+    this.activeState = false;
     this.started = false;
     this.removeListeners();
     const target = this.target;
@@ -105,11 +105,11 @@ export class RelocationController<T extends HTMLElement> implements ReactiveCont
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (!this.active || event.key !== 'Escape') return;
+    if (!this.activeState || event.key !== 'Escape') return;
     event.preventDefault();
     event.stopPropagation();
     const started = this.started;
-    this.active = false;
+    this.activeState = false;
     this.started = false;
     this.removeListeners();
     const target = this.target;

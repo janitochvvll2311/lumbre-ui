@@ -1,4 +1,5 @@
 import { animateFlip } from './flip.js';
+import type { Gesture } from './behavior.js';
 
 export interface ReorderDetail<T extends HTMLElement = HTMLElement> {
   item: T;
@@ -6,7 +7,7 @@ export interface ReorderDetail<T extends HTMLElement = HTMLElement> {
   to: number;
 }
 
-export interface ReorderControllerOptions<T extends HTMLElement = HTMLElement> {
+export interface ReorderGestureOptions<T extends HTMLElement = HTMLElement> {
   /** Items in their current DOM order. */
   items: () => readonly T[];
   /** Whether the controller should start new drags. Defaults to always. */
@@ -93,17 +94,22 @@ export function layoutRect(element: HTMLElement): DOMRect {
  * interaction. `move()` is public so keyboard reordering can reuse the same
  * DOM and animation path.
  */
-export class ReorderController<T extends HTMLElement = HTMLElement> {
+export class ReorderGesture<T extends HTMLElement = HTMLElement> implements Gesture {
   private readonly host: HTMLElement;
-  private readonly options: ReorderControllerOptions<T>;
+  private readonly options: ReorderGestureOptions<T>;
   private drag: DragState<T> | null = null;
   private suppressClick = false;
   private scrollFrame = 0;
 
-  constructor(host: HTMLElement, options: ReorderControllerOptions<T>) {
+  constructor(host: HTMLElement, options: ReorderGestureOptions<T>) {
     this.host = host;
     this.options = options;
     host.addEventListener('pointerdown', this.handlePointerDown);
+  }
+
+  /** Whether a drag session is in progress. */
+  get active(): boolean {
+    return this.drag !== null;
   }
 
   /** Whether a pointer drag is active. */

@@ -1,4 +1,5 @@
 import { css, html, type TemplateResult } from 'lit';
+import type { State } from './behavior.js';
 import { msg } from './i18n.js';
 
 /** Confirmation policy shared by all pickers. */
@@ -21,7 +22,7 @@ export function requiresConfirmation(
   return presentation === 'sheet';
 }
 
-export interface ConfirmationDraftOptions<T> {
+export interface ConfirmationStateOptions<T> {
   /** Current confirmation policy. */
   mode: () => PickerConfirmation;
   /** Effective overlay presentation. */
@@ -38,12 +39,12 @@ export interface ConfirmationDraftOptions<T> {
  * Keeps an uncommitted draft while a picker overlay is open. When confirmation
  * is not required, every update is written through immediately.
  */
-export class ConfirmationDraft<T> {
+export class ConfirmationState<T> implements State<T> {
   private snapshot!: T;
   private draft!: T;
   private active = false;
 
-  constructor(private readonly options: ConfirmationDraftOptions<T>) {}
+  constructor(private readonly options: ConfirmationStateOptions<T>) {}
 
   /** Whether the open picker needs a confirmation step. */
   get requiresConfirmation(): boolean {

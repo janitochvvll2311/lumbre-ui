@@ -1,3 +1,5 @@
+import type { Gesture } from './behavior.js';
+
 export interface SafeTrianglePoint {
   /** Horizontal viewport coordinate in pixels. */
   x: number;
@@ -126,7 +128,7 @@ export function isPointInSafeLoop(
  * The consumer owns opening and closing the submenu; `onClose` only tells it
  * that the pointer did not reach the submenu in time.
  */
-export class SafeTriangleController {
+export class SafeTriangleGesture implements Gesture {
   private readonly options: SafeTriangleOptions;
   private origin: SafeTrianglePoint | null = null;
   private lastPoint: SafeTrianglePoint | null = null;
@@ -203,7 +205,7 @@ export class SafeTriangleController {
     this.stop();
   }
 
-  dispose(): void {
+  destroy(): void {
     this.stop();
   }
 

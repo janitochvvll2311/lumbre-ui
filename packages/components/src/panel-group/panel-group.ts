@@ -3,8 +3,8 @@ import {
   createId,
   defineElement,
   LumbreElement,
-  RelocationController,
-  ResizableController,
+  RelocationGesture,
+  ResizeGesture,
   type ResizeOrientation,
 } from '@lumbre-ui/core';
 import { msg } from '@lumbre-ui/core/i18n';
@@ -93,7 +93,7 @@ export class LmPanelGroup extends LumbreElement {
   private splitTimer: ReturnType<typeof setTimeout> | null = null;
   private splitCandidate: LmPanelZone | null = null;
 
-  private readonly resizable = new ResizableController(this, {
+  private readonly resizable = new ResizeGesture(this, {
     orientation: () => this.orientation,
     origin: () => this,
     onStart: (_, event) => {
@@ -108,7 +108,7 @@ export class LmPanelGroup extends LumbreElement {
     },
   });
 
-  private readonly relocation = new RelocationController<LmPanelZone>(this, {
+  private readonly relocation = new RelocationGesture<LmPanelZone>({
     targetAtPoint: (x, y) => this.zoneAtPoint(x, y),
     onStart: (event) => {
       this.lastPointerX = event.clientX;
@@ -167,6 +167,7 @@ export class LmPanelGroup extends LumbreElement {
     this.removeEventListener('keydown', this.handleKeydown);
     this.clearSplitDwell();
     this.resizable.destroy();
+    this.relocation.destroy();
     super.disconnectedCallback();
   }
 

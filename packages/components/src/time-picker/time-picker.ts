@@ -1,6 +1,6 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import {
-  ConfirmationDraft,
+  ConfirmationState,
   createId,
   defineElement,
   FloatingController,
@@ -163,7 +163,7 @@ export class LmTimePicker extends LumbreFormControl {
     },
   });
 
-  private readonly timeDraft = new ConfirmationDraft<string>({
+  private readonly timeDraft = new ConfirmationState<string>({
     mode: () => this.confirmation,
     presentation: () => this.resolvedPresentation,
     read: () => this.value,

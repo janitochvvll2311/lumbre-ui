@@ -4,7 +4,7 @@ import {
   defineElement,
   layoutRect,
   LumbreElement,
-  ReorderController,
+  ReorderGesture,
 } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import '../scrollbar/scrollbar.js';
@@ -60,7 +60,7 @@ export class LmTabs extends LumbreElement {
   /** Enables pointer and Alt+Arrow reordering. */
   declare reorderable: boolean;
 
-  private readonly reorder = new ReorderController<LmTab>(this, {
+  private readonly reorder = new ReorderGesture<LmTab>(this, {
     items: () => this.tabs,
     enabled: () => this.reorderable,
     canDrag: (tab) => !tab.disabled,

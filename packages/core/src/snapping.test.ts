@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SnappingController, resolveSnap } from './snapping.js';
+import { Snapping, resolveSnap } from './snapping.js';
 
 describe('resolveSnap', () => {
   it('snaps to the nearest point inside its radius', () => {
@@ -142,9 +142,9 @@ describe('resolveSnap', () => {
   });
 });
 
-describe('SnappingController', () => {
+describe('Snapping', () => {
   it('uses and replaces its options', () => {
-    const snapping = new SnappingController({
+    const snapping = new Snapping({
       x: [{ value: 100, threshold: 4 }],
       mode: 'axes',
     });

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  SafeTriangleController,
+  SafeTriangleGesture,
   isPointInRect,
   isPointInSafeLoop,
   type SafeTriangleRect,
@@ -50,11 +50,11 @@ describe('safe loop geometry', () => {
   });
 });
 
-describe('SafeTriangleController', () => {
+describe('SafeTriangleGesture', () => {
   it('closes after the grace period when the pointer does not move', () => {
     const submenu = createSubmenu();
     const onClose = vi.fn();
-    const controller = new SafeTriangleController({ submenu: () => submenu, onClose });
+    const controller = new SafeTriangleGesture({ submenu: () => submenu, onClose });
 
     controller.leave({ x: 0, y: 50 });
     vi.advanceTimersByTime(50);
@@ -66,7 +66,7 @@ describe('SafeTriangleController', () => {
   it('stays open while the pointer moves through the loop', () => {
     const submenu = createSubmenu();
     const onClose = vi.fn();
-    const controller = new SafeTriangleController({ submenu: () => submenu, onClose });
+    const controller = new SafeTriangleGesture({ submenu: () => submenu, onClose });
 
     controller.leave({ x: 0, y: 50 });
     pointerMove(60, 50);
@@ -84,7 +84,7 @@ describe('SafeTriangleController', () => {
     const submenu = createSubmenu();
     const onClose = vi.fn();
     const onEnter = vi.fn();
-    const controller = new SafeTriangleController({
+    const controller = new SafeTriangleGesture({
       submenu: () => submenu,
       onClose,
       onEnter,
@@ -103,7 +103,7 @@ describe('SafeTriangleController', () => {
   it('can be cancelled when the pointer returns to the trigger', () => {
     const submenu = createSubmenu();
     const onClose = vi.fn();
-    const controller = new SafeTriangleController({ submenu: () => submenu, onClose });
+    const controller = new SafeTriangleGesture({ submenu: () => submenu, onClose });
 
     controller.leave({ x: 0, y: 50 });
     controller.cancel();
@@ -116,7 +116,7 @@ describe('SafeTriangleController', () => {
     let submenu: HTMLElement | null = null;
     const onClose = vi.fn();
     const onEnter = vi.fn();
-    const controller = new SafeTriangleController({
+    const controller = new SafeTriangleGesture({
       submenu: () => submenu,
       isActive: () => true,
       onClose,
@@ -137,7 +137,7 @@ describe('SafeTriangleController', () => {
   it('treats contains() observations as pointer movement', () => {
     const submenu = createSubmenu();
     const onClose = vi.fn();
-    const controller = new SafeTriangleController({ submenu: () => submenu, onClose });
+    const controller = new SafeTriangleGesture({ submenu: () => submenu, onClose });
 
     controller.leave({ x: 0, y: 50 });
     expect(controller.contains({ x: 60, y: 50 })).toBe(true);
@@ -149,7 +149,7 @@ describe('SafeTriangleController', () => {
 
   it('reports whether a point is inside the safe loop while tracking', () => {
     const submenu = createSubmenu();
-    const controller = new SafeTriangleController({ submenu: () => submenu, onClose: vi.fn() });
+    const controller = new SafeTriangleGesture({ submenu: () => submenu, onClose: vi.fn() });
 
     expect(controller.contains({ x: 60, y: 50 })).toBe(false);
 
@@ -166,7 +166,7 @@ describe('SafeTriangleController', () => {
   it('notifies entry even when the submenu was opened without tracking', () => {
     const submenu = createSubmenu();
     const onEnter = vi.fn();
-    const controller = new SafeTriangleController({
+    const controller = new SafeTriangleGesture({
       submenu: () => submenu,
       onClose: vi.fn(),
       onEnter,

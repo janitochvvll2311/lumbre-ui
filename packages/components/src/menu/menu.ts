@@ -16,7 +16,7 @@ import type { LmMenuItem } from './menu-item.js';
  *
  * The trigger is supplied through the `trigger` slot. Items are `lm-menu-item`
  * children. A nested `lm-menu` in an item's `submenu` slot creates a multilevel
- * menu; hover transitions use `SafeTriangleController` and a 50 ms grace. In the
+ * menu; hover transitions use `SafeTriangleGesture` and a 50 ms grace. In the
  * sheet presentation, nested levels replace the sheet content and expose a back
  * action instead of opening further popovers.
  *
