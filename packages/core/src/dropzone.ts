@@ -1,3 +1,5 @@
+import type { Watcher } from './behavior.js';
+
 export type DropRejectReason = 'type' | 'size' | 'count' | 'multiple' | 'rejected';
 
 export interface DropRejectedFile {
@@ -34,7 +36,7 @@ export interface DropResult {
   accepted: boolean;
 }
 
-export interface DropzoneControllerOptions {
+export interface DropzoneWatcherOptions {
   /** File filter using the native `accept` syntax or a predicate. */
   accept?: string | ((file: File) => boolean);
   /** Allows more than one file. Defaults to `false`. */
@@ -248,14 +250,14 @@ function hasNonFilePayload(payload: DropPayload): boolean {
  * events are dispatched on the host. Consumers decide how to render or use the
  * payload. `lm-dropzone` is the visual wrapper.
  */
-export class DropzoneController {
+export class DropzoneWatcher implements Watcher {
   private readonly host: HTMLElement;
-  private readonly options: DropzoneControllerOptions;
+  private readonly options: DropzoneWatcherOptions;
   private depth = 0;
   private active = false;
   private destroyed = false;
 
-  constructor(host: HTMLElement, options: DropzoneControllerOptions = {}) {
+  constructor(host: HTMLElement, options: DropzoneWatcherOptions = {}) {
     this.host = host;
     this.options = options;
     host.addEventListener('dragenter', this.handleDragEnter);

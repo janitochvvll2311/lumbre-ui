@@ -17,11 +17,8 @@ The suffix tells which lifecycle contract an object follows:
 
 Stateless calculations keep their domain noun without a suffix (`Snapping`, `resolveSnap`).
 
-```ts
-import type { Gesture, State, Watcher } from '@lumbre-ui/core';
-```
-
-`DropzoneController` is the remaining exception: it is a watcher-like binding for external drag and paste events, and its final suffix is still under review.
+`DropzoneWatcher` follows the same contract even though it normalizes and
+validates the external drag and paste payloads it observes.
 
 ## Base element
 
@@ -495,16 +492,16 @@ const reorder = new ReorderGesture(list, {
 - `destroy()` removes the pointer listener. Item selection and keyboard policy
   stay in the consumer.
 
-## DropzoneController
+## DropzoneWatcher
 
-`DropzoneController` is a UI-agnostic drag-and-drop controller for files, links,
+`DropzoneWatcher` is a UI-agnostic drag-and-drop watcher for files, links,
 text, HTML and custom MIME payloads. It sets `data-drop-active` on the host and
 dispatches `lm-drag-enter`, `lm-drag-leave` and `lm-drop`.
 
 ```ts
-import { DropzoneController } from '@lumbre-ui/core';
+import { DropzoneWatcher } from '@lumbre-ui/core';
 
-const dropzone = new DropzoneController(element, {
+const dropzone = new DropzoneWatcher(element, {
   accept: 'image/*,.pdf',
   multiple: true,
   maxFiles: 10,
@@ -525,8 +522,9 @@ const dropzone = new DropzoneController(element, {
 - `acceptDrop(payload)` can accept or reject the whole generic payload.
 - `paste` accepts clipboard files; `directories` traverses dropped folders up to
   `maxDepth` with `webkitGetAsEntry()`.
-- The controller never renders UI. `lm-dropzone` is the visual wrapper.
-- `dragging` exposes the current state and `destroy()` removes all listeners.
+- The watcher never renders UI. `lm-dropzone` is the visual wrapper.
+- It implements `Watcher`; `destroy()` removes all listeners.
+- `dragging` exposes whether a valid drag is over the host.
 
 ## ConfirmationState
 

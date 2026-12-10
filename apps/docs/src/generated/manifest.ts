@@ -3342,7 +3342,7 @@ export const components: ComponentDoc[] = [
     "tagName": "lm-dropzone",
     "name": "LmDropzone",
     "summary": "Accessible drop area for files and arbitrary drag payloads.",
-    "description": "A visual drop area for files, links, text, HTML and custom drag payloads.\n\nIt wraps `DropzoneController` and stays payload-agnostic: listen to `lm-drop`\nand inspect `detail.payload` to decide what to do with files, links or\napplication-specific data. The host gets `data-drop-active` while a valid\ndrag is over it.",
+    "description": "A visual drop area for files, links, text, HTML and custom drag payloads.\n\nIt wraps `DropzoneWatcher` and stays payload-agnostic: listen to `lm-drop`\nand inspect `detail.payload` to decide what to do with files, links or\napplication-specific data. The host gets `data-drop-active` while a valid\ndrag is over it.",
     "attributes": [
       {
         "name": "accept",

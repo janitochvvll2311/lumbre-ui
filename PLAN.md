@@ -625,7 +625,7 @@ Estado: **en curso**.
 - [x] `lm-timezone-picker` — control asociativo con `lm-timezone-list` en popover ↔ sheet.
 - [x] `lm-color-swatch` — chip de color con transparencia y estado seleccionado.
 - [x] `lm-color-picker` — control asociativo con área HSV, alfa opcional, presets, formatos y cuentagotas.
-- [x] `lm-dropzone` + `DropzoneController` — área y controlador genéricos para ficheros, enlaces, texto, HTML y payloads propios; directorios opt-in.
+- [x] `lm-dropzone` + `DropzoneWatcher` — área y controlador genéricos para ficheros, enlaces, texto, HTML y payloads propios; directorios opt-in.
 - [x] `lm-file-picker` — control asociativo con dropzone opcional, selección nativa, validación por tipo/tamaño/cantidad y lista de rechazados.
 - [x] Confirmación común de pickers — `confirmation="auto"`: sheet confirma, popover no; `always`/`never` fuerzan el flujo.
 - [ ] `lm-phone-input` — teléfono internacional con selector de país, prefijo, formato y validación.
@@ -791,7 +791,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-09 | `lm-time-list` + `lm-time-picker` con tira de pasos        | Sin columnas: una tira vertical de intervalos según `step`; precisión horaria y segundos opcionales |
 | 2026-12-09 | `lm-color-swatch` + `lm-color-picker` con alfa opcional    | Hex canónico, presets por propiedad y cuentagotas solo si el navegador lo soporta                   |
 | 2026-12-09 | `lm-timezone-list` + `lm-timezone-picker` sin search box   | Typeahead de teclado, IANA canónico, offset calculado por instante y sin favoritos                  |
-| 2026-12-09 | `lm-dropzone` + `DropzoneController` genéricos             | Payloads de ficheros, enlaces, texto, HTML y MIME propio; directorios opt-in con límites            |
+| 2026-12-09 | `lm-dropzone` + `DropzoneWatcher` genéricos             | Payloads de ficheros, enlaces, texto, HTML y MIME propio; directorios opt-in con límites            |
 | 2026-12-10 | Confirmación común de pickers                              | `confirmation="auto"`: sheet confirma, popover no; `always`/`never` permiten forzar el flujo        |
 | 2026-12-10 | `lm-file-picker` sobre dropzone e input nativo             | Validación compartida, lista de rechazados y `FormData` con todos los ficheros bajo el mismo nombre |
 | 2026-12-10 | Confirmación de pickers implementada en los cinco pickers  | `ConfirmationState` en core: sheet confirma, popover no; `always`/`never` y footer Cancel/Done      |

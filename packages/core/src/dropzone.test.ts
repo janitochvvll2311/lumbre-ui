@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  DropzoneController,
+  DropzoneWatcher,
   extractDropPayload,
   fileMatchesAccept,
   filesFromEntries,
@@ -83,7 +83,7 @@ describe('dropzone helpers', () => {
 
   it('validates accept, size and multiple limits', () => {
     const host = document.createElement('div');
-    const controller = new DropzoneController(host, {
+    const controller = new DropzoneWatcher(host, {
       accept: 'image/*',
       multiple: false,
       maxSize: 10,
@@ -106,7 +106,7 @@ describe('dropzone helpers', () => {
 
   it('honors maxFiles', () => {
     const host = document.createElement('div');
-    const controller = new DropzoneController(host, { multiple: true, maxFiles: 2 });
+    const controller = new DropzoneWatcher(host, { multiple: true, maxFiles: 2 });
     const result = controller.validate([file('a.txt'), file('b.txt'), file('c.txt')]);
     expect(result.accepted.map((item) => item.name)).toEqual(['a.txt', 'b.txt']);
     expect(result.rejected[0]?.reason).toBe('count');
@@ -114,13 +114,13 @@ describe('dropzone helpers', () => {
   });
 });
 
-describe('DropzoneController', () => {
+describe('DropzoneWatcher', () => {
   it('tracks the drag state and emits a generic drop', async () => {
     const host = document.createElement('div');
     document.body.append(host);
     const onDrop = vi.fn();
     const onDrag = vi.fn();
-    const controller = new DropzoneController(host, {
+    const controller = new DropzoneWatcher(host, {
       multiple: true,
       onDrop,
       onDragStateChange: onDrag,
@@ -162,7 +162,7 @@ describe('DropzoneController', () => {
     const host = document.createElement('div');
     document.body.append(host);
     const onDrop = vi.fn();
-    const controller = new DropzoneController(host, {
+    const controller = new DropzoneWatcher(host, {
       acceptDrop: () => false,
       onDrop,
     });
@@ -178,7 +178,7 @@ describe('DropzoneController', () => {
     const host = document.createElement('div');
     document.body.append(host);
     const onDrop = vi.fn();
-    const controller = new DropzoneController(host, { paste: true, onDrop });
+    const controller = new DropzoneWatcher(host, { paste: true, onDrop });
 
     const paste = new Event('paste', { bubbles: true, cancelable: true });
     Object.defineProperty(paste, 'clipboardData', {

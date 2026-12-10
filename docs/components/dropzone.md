@@ -3,7 +3,7 @@
 Status: **experimental**.
 
 `<lm-dropzone>` is a visual drop area for files, links, text, HTML and custom
-drag payloads. It wraps the core `DropzoneController` and stays payload-agnostic:
+drag payloads. It wraps the core `DropzoneWatcher` and stays payload-agnostic:
 listen to `lm-drop`.
 
 ## Installation
