@@ -469,4 +469,38 @@ describe('lm-panel-group in the browser', () => {
     expect(b.size).toBeLessThan(sizes[1]!);
     expect(c.size).toBeCloseTo(sizes[2]!, 5);
   });
+
+  it('shows a slim grip on the thicker divider while resizing', async () => {
+    const { group, zones } = createGroup();
+    await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+
+    const zone = zones[0]!;
+    const handle = zone.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
+    const grip = zone.shadowRoot?.querySelector<HTMLElement>('[part~="resize-grip"]');
+    if (!handle || !grip) throw new Error('Missing resize handle or grip');
+
+    expect(getComputedStyle(grip).display).toBe('none');
+    expect(parseFloat(getComputedStyle(handle).inlineSize)).toBeGreaterThan(8);
+    expect(parseFloat(getComputedStyle(handle, '::after').inlineSize)).toBeGreaterThan(1);
+
+    const rect = handle.getBoundingClientRect();
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        clientX: rect.left + rect.width / 2,
+        clientY: rect.top + rect.height / 2,
+      }),
+    );
+
+    expect(zone.hasAttribute('data-resizing')).toBe(true);
+    expect(getComputedStyle(grip).display).toBe('block');
+
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+
+    expect(zone.hasAttribute('data-resizing')).toBe(false);
+    expect(getComputedStyle(grip).display).toBe('none');
+  });
 });

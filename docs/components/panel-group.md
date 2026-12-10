@@ -86,10 +86,11 @@ Explicit sizes:
 
 ### Parts
 
-| Part            | Description          |
-| --------------- | -------------------- |
-| `base`          | The layout container |
-| `resize-handle` | The divider handle   |
+| Part            | Description                                  |
+| --------------- | -------------------------------------------- |
+| `base`          | The layout container                         |
+| `resize-handle` | The divider handle                           |
+| `resize-grip`   | Grip shown on hover, focus or while resizing |
 
 ### Events
 
@@ -103,15 +104,18 @@ Explicit sizes:
 
 ### CSS custom properties
 
-| Property                 | Description   |
-| ------------------------ | ------------- |
-| `--lm-panel-zone-border` | Divider color |
+| Property                   | Description               |
+| -------------------------- | ------------------------- |
+| `--lm-panel-zone-border`   | Divider color             |
+| `--lm-panel-divider-size`  | Divider hit area          |
+| `--lm-panel-divider-width` | Visible divider thickness |
 
 ## Behavior
 
 - Children are direct `lm-panel-zone` or nested `lm-panel-group` elements.
 - Missing sizes are distributed equally or from the remaining percentage.
-- Every child except the last receives a divider handle.
+- Every child except the last receives a divider handle with a slim grip that
+  appears on hover, keyboard focus or while a resize gesture is active.
 - Pointer resizing is delegated to `ResizeGesture` in core.
 - Keyboard resizing: Left/Right on horizontal dividers, Up/Down on vertical
   dividers; Shift increases the step from 2% to 10%.

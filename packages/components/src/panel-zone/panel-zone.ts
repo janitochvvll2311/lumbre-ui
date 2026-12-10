@@ -36,9 +36,12 @@ export type PanelZoneLayout = 'tabs' | 'stack';
  * @part tab-close - The tab close control.
  * @part panels - The themed panel scroller.
  * @part resize-handle - The divider handle assigned by the group.
+ * @part resize-grip - The grip shown on hover, focus or while resizing.
  *
  * @cssprop --lm-panel-zone-bg - Zone background.
- * @cssprop --lm-panel-zone-border - Tab strip border.
+ * @cssprop --lm-panel-zone-border - Tab strip and divider border.
+ * @cssprop --lm-panel-divider-size - Divider hit area.
+ * @cssprop --lm-panel-divider-width - Visible divider thickness.
  * @cssprop --lm-panel-zone-tab-gap - Space between tabs.
  * @cssprop --lm-panel-zone-tab-height - Tab strip minimum height.
  * @cssprop --lm-panel-zone-stack-gap - Space between stacked panels.
@@ -179,7 +182,9 @@ export class LmPanelZone extends LumbreElement {
         aria-valuemax="100"
         aria-valuenow=${Math.round(Number.isFinite(this.size) ? this.size : 0)}
         aria-label=${msg('Resize panels', { id: 'panelGroup.resize' })}
-      ></div>
+      >
+        <span part="resize-grip" class="resize-grip" aria-hidden="true"></span>
+      </div>
     </div>`;
   }
 

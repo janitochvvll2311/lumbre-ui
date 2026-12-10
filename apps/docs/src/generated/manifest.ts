@@ -6889,6 +6889,12 @@ export const components: ComponentDoc[] = [
         "description": "The layout container."
       },
       {
+        "name": "resize-grip",
+        "type": "",
+        "default": "",
+        "description": "The grip shown on hover, focus or while resizing."
+      },
+      {
         "name": "resize-handle",
         "type": "",
         "default": "",
@@ -6896,6 +6902,18 @@ export const components: ComponentDoc[] = [
       }
     ],
     "cssProperties": [
+      {
+        "name": "--lm-panel-divider-size",
+        "type": "",
+        "default": "",
+        "description": "Divider hit area."
+      },
+      {
+        "name": "--lm-panel-divider-width",
+        "type": "",
+        "default": "",
+        "description": "Visible divider thickness."
+      },
       {
         "name": "--lm-panel-zone-border",
         "type": "",
@@ -7063,6 +7081,12 @@ export const components: ComponentDoc[] = [
         "description": "The themed panel scroller."
       },
       {
+        "name": "resize-grip",
+        "type": "",
+        "default": "",
+        "description": "The grip shown on hover, focus or while resizing."
+      },
+      {
         "name": "resize-handle",
         "type": "",
         "default": "",
@@ -7089,6 +7113,18 @@ export const components: ComponentDoc[] = [
     ],
     "cssProperties": [
       {
+        "name": "--lm-panel-divider-size",
+        "type": "",
+        "default": "",
+        "description": "Divider hit area."
+      },
+      {
+        "name": "--lm-panel-divider-width",
+        "type": "",
+        "default": "",
+        "description": "Visible divider thickness."
+      },
+      {
         "name": "--lm-panel-zone-bg",
         "type": "",
         "default": "",
@@ -7098,7 +7134,7 @@ export const components: ComponentDoc[] = [
         "name": "--lm-panel-zone-border",
         "type": "",
         "default": "",
-        "description": "Tab strip border."
+        "description": "Tab strip and divider border."
       },
       {
         "name": "--lm-panel-zone-stack-gap",
