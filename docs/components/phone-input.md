@@ -91,8 +91,10 @@ React:
 
 - `value` is always canonical E.164 when it can be validated.
 - National input such as `600 123 456` uses `country` as the default region.
-- Input is left as typed while editing. On blur or Enter it is normalized and
-  formatted according to `format`.
+- The input formats partial numbers while typing. Backspace over a formatting
+  character also removes the adjacent digit so deletion stays natural.
+- On blur or Enter the number is normalized and formatted according to
+  `format`.
 - Pasting an international number updates the country selector when it can be
   inferred.
 - Invalid or incomplete numbers keep `value` empty and show a localized error

@@ -16,9 +16,14 @@ function input(phone: LmPhoneInput): HTMLInputElement {
 }
 
 function type(phone: LmPhoneInput, value: string): void {
+  edit(phone, value, 'insertText');
+}
+
+function edit(phone: LmPhoneInput, value: string, inputType: string): void {
   const element = input(phone);
   element.value = value;
-  element.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
+  element.setSelectionRange(value.length, value.length);
+  element.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true, inputType }));
 }
 
 function blur(phone: LmPhoneInput): void {
@@ -57,8 +62,34 @@ describe('lm-phone-input', () => {
     expect(phone.value).toBe('+34600123456');
     expect((onInput.mock.lastCall?.[0] as CustomEvent).detail).toEqual({
       value: '+34600123456',
-      text: '600123456',
+      text: '600 12 34 56',
     });
+  });
+
+  it('formats the number while typing', async () => {
+    const phone = createPhone({ country: 'ES' });
+    await phone.updateComplete;
+
+    type(phone, '60012');
+    await phone.updateComplete;
+    expect(input(phone).value).toBe('600 12');
+
+    type(phone, '600123');
+    await phone.updateComplete;
+    expect(input(phone).value).toBe('600 12 3');
+  });
+
+  it('reformats after deleting a digit', async () => {
+    const phone = createPhone({ country: 'ES' });
+    await phone.updateComplete;
+
+    type(phone, '600123456');
+    await phone.updateComplete;
+    expect(input(phone).value).toBe('600 12 34 56');
+
+    edit(phone, '600 12 34 5', 'deleteContentBackward');
+    await phone.updateComplete;
+    expect(input(phone).value).toBe('600 12 34 5');
   });
 
   it('formats the visible value on blur and emits the change event', async () => {

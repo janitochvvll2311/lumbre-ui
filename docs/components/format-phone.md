@@ -58,6 +58,7 @@ The same logic is available without the component:
 
 ```ts
 import {
+  formatPhoneAsYouType,
   formatPhoneNumber,
   getPhoneCountries,
   getPhoneCountryCallingCode,
@@ -67,6 +68,7 @@ import {
 } from '@lumbre-ui/core/phone';
 
 formatPhoneNumber('600 123 456', { defaultCountry: 'ES', format: 'e164' });
+formatPhoneAsYouType('60012', 'ES');
 normalizePhoneNumber('+34 600 123 456');
 isPhoneNumber('+34 600 123 456');
 ```

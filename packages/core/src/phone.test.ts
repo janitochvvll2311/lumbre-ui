@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  formatPhoneAsYouType,
   formatPhoneNumber,
   getPhoneCountries,
   getPhoneCountryCallingCode,
@@ -27,6 +28,13 @@ describe('phone formatting', () => {
     );
     expect(parsePhoneNumber('600 123 456', 'ES')?.country).toBe('ES');
     expect(parsePhoneNumber('600 123 456')).toBeUndefined();
+  });
+
+  it('formats incomplete numbers while typing', () => {
+    expect(formatPhoneAsYouType('6', 'ES')).toBe('6');
+    expect(formatPhoneAsYouType('60012', 'ES')).toBe('600 12');
+    expect(formatPhoneAsYouType('600123456', 'ES')).toBe('600 12 34 56');
+    expect(formatPhoneAsYouType('+34600', 'ES')).toBe('+34 600');
   });
 
   it('returns an empty string when the text cannot be parsed', () => {

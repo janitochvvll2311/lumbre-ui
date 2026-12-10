@@ -2,6 +2,7 @@ import { html, nothing, type PropertyValues } from 'lit';
 import { defineElement, formFieldStyles, LumbreFormControl } from '@lumbre-ui/core';
 import { msg } from '@lumbre-ui/core/i18n';
 import {
+  formatPhoneAsYouType,
   formatPhoneNumber,
   getPhoneCountries,
   getPhoneCountryCallingCode,
@@ -14,6 +15,30 @@ import { phoneInputStyles } from './phone-input.styles.js';
 
 export type PhoneInputFormat = 'national' | 'international';
 export type PhoneInputSize = 'sm' | 'md' | 'lg';
+
+function isDigit(char: string | undefined): boolean {
+  return char !== undefined && char >= '0' && char <= '9';
+}
+
+function countDigits(text: string, end = text.length): number {
+  let count = 0;
+  const limit = Math.min(Math.max(0, end), text.length);
+  for (let index = 0; index < limit; index += 1) {
+    if (isDigit(text[index])) count += 1;
+  }
+  return count;
+}
+
+function caretForDigits(text: string, digits: number): number {
+  if (digits <= 0) return 0;
+  let count = 0;
+  for (let index = 0; index < text.length; index += 1) {
+    if (!isDigit(text[index])) continue;
+    count += 1;
+    if (count === digits) return index + 1;
+  }
+  return text.length;
+}
 
 /**
  * A form-associated international phone input with a country selector.
@@ -78,6 +103,7 @@ export class LmPhoneInput extends LumbreFormControl {
 
   private draft = '';
   private skipValueSync = false;
+  private pendingCaret: number | null = null;
 
   constructor() {
     super();
@@ -142,6 +168,16 @@ export class LmPhoneInput extends LumbreFormControl {
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated?.(changed);
+
+    if (this.pendingCaret !== null) {
+      const input = this.input;
+      if (input && this.draft) {
+        input.value = this.draft;
+        input.setSelectionRange(this.pendingCaret, this.pendingCaret);
+      }
+      this.pendingCaret = null;
+    }
+
     if (!changed.has('country')) return;
 
     const select = this.renderRoot?.querySelector<HTMLSelectElement>('select');
@@ -163,12 +199,44 @@ export class LmPhoneInput extends LumbreFormControl {
   }
 
   private readonly handleInput = (event: InputEvent): void => {
-    const input = event.target as HTMLInputElement;
-    this.draft = input.value;
+    const element = event.target as HTMLInputElement;
+    const previous = this.draft;
+    let raw = element.value;
+    const caret = element.selectionStart ?? raw.length;
+    let digitsBefore = countDigits(raw, caret);
+    const inputType = event.inputType;
 
-    const parsed = parsePhoneNumber(this.draft, this.country);
+    if (raw.length < previous.length) {
+      const digitCount = countDigits(raw);
+      if (digitCount === countDigits(previous)) {
+        // The browser removed a formatting character. Remove the adjacent
+        // digit so backspace keeps deleting the number instead of only the
+        // space or dash.
+        if (inputType === 'deleteContentBackward') {
+          let index = caret - 1;
+          while (index >= 0 && !isDigit(raw[index])) index -= 1;
+          if (index >= 0) {
+            raw = raw.slice(0, index) + raw.slice(index + 1);
+            digitsBefore = Math.max(0, digitsBefore - 1);
+          }
+        } else {
+          let index = caret;
+          while (index < raw.length && !isDigit(raw[index])) index += 1;
+          if (index < raw.length) raw = raw.slice(0, index) + raw.slice(index + 1);
+        }
+      }
+    }
+
+    const formatted = formatPhoneAsYouType(raw, this.country);
+    this.draft = formatted;
+    element.value = formatted;
+    const nextCaret = caretForDigits(formatted, digitsBefore);
+    element.setSelectionRange(nextCaret, nextCaret);
+    this.pendingCaret = nextCaret;
+
+    const parsed = parsePhoneNumber(formatted, this.country);
     const nextValue = parsed?.isValid() ? parsed.number : '';
-    if (parsed?.country && this.draft.trim().startsWith('+') && parsed.country !== this.country) {
+    if (parsed?.country && formatted.trim().startsWith('+') && parsed.country !== this.country) {
       this.country = parsed.country;
     }
 
@@ -179,6 +247,7 @@ export class LmPhoneInput extends LumbreFormControl {
 
     this.syncFormValue();
     this.validate();
+    this.requestUpdate();
     this.emit('lm-input', { value: this.value, text: this.draft });
   };
 
