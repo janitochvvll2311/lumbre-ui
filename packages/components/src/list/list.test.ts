@@ -76,6 +76,23 @@ describe('lm-list', () => {
     expect(document.activeElement).toBe(items[0]);
   });
 
+  it('jumps to an item by its initial letter without changing selection', async () => {
+    const { list, items } = createList();
+    await list.updateComplete;
+    const onChange = vi.fn();
+    list.addEventListener('lm-change', onChange);
+    items[0]?.focus();
+
+    items[0]?.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'b', bubbles: true, composed: true }),
+    );
+    await list.updateComplete;
+
+    expect(document.activeElement).toBe(items[1]);
+    expect(list.value).toBe('');
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it('uses list semantics without selection', async () => {
     const { list, items } = createList('none');
     await list.updateComplete;

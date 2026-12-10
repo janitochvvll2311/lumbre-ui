@@ -1,11 +1,12 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { defineElement, formFieldStyles, LumbreFormControl } from '@lumbre-ui/core';
-import { msg } from '@lumbre-ui/core/i18n';
+import { getLocale, msg } from '@lumbre-ui/core/i18n';
 import {
   formatPhoneAsYouType,
   formatPhoneNumber,
   getPhoneCountries,
   getPhoneCountryCallingCode,
+  getPhoneCountryName,
   isPhoneCountry,
   isPhoneNumber,
   parsePhoneNumber,
@@ -293,14 +294,26 @@ export class LmPhoneInput extends LumbreFormControl {
   };
 
   private renderCountryOptions() {
-    return getPhoneCountries().map(
-      (country) => html`
-        <lm-option value=${country} label=${`${country} +${getPhoneCountryCallingCode(country)}`}>
-          <span slot="label">${country}</span>
-          <span slot="description">+${getPhoneCountryCallingCode(country)}</span>
+    const locale = getLocale();
+
+    return getPhoneCountries().map((country) => {
+      const callingCode = getPhoneCountryCallingCode(country);
+      const name = getPhoneCountryName(country, locale) || country;
+
+      return html`
+        <lm-option value=${country} label=${`${name} +${callingCode}`}>
+          <lm-flag
+            slot="media"
+            class="country-option-flag"
+            country=${country}
+            size="sm"
+            shape="circle"
+          ></lm-flag>
+          <span slot="label">${name}</span>
+          <span slot="description">+${callingCode}</span>
         </lm-option>
-      `,
-    );
+      `;
+    });
   }
 
   protected override renderControl() {

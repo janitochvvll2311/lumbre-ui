@@ -102,8 +102,11 @@ React:
 - Invalid or incomplete numbers keep `value` empty and show a localized error
   after the field is touched.
 - The country picker is composed with `lm-popover`, `lm-list` and
-  `lm-option`. The trigger shows only the flag and calling code; the list shows
-  ISO country codes with their calling codes, without country names.
+  `lm-option`. The trigger shows only the flag and calling code. Each list row
+  shows the flag, the localized country name and the calling code.
+- Typing a letter inside the country list jumps to the next country whose name
+  starts with that letter. Additional letters narrow the match; repeating the
+  same letter cycles through countries that share that initial.
 - `formResetCallback` restores the default `value` attribute.
 
 ## Events
@@ -117,7 +120,8 @@ React:
 
 - The phone input uses the field label and the standard help/error wiring.
 - The country selector has its own accessible “Country” label.
-- The flag is decorative and duplicates the country selector's value.
+- The flags are decorative. Each country option combines the country name and
+  calling code in its accessible label.
 - Required, invalid and described-by state are exposed on the native input.
 
 ## Related

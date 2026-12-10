@@ -36,7 +36,7 @@ afterEach(() => {
 });
 
 describe('lm-phone-input', () => {
-  it('renders the country selector with the supported countries', async () => {
+  it('renders flag, name and calling code for every country', async () => {
     const phone = createPhone({ country: 'ES' });
     await phone.updateComplete;
 
@@ -48,10 +48,14 @@ describe('lm-phone-input', () => {
     const options = list?.querySelectorAll('lm-option') ?? [];
     expect(options.length).toBeGreaterThan(200);
     const spain = [...options].find((option) => option.getAttribute('value') === 'ES');
-    expect(spain?.textContent).toContain('ES');
+    expect(spain?.textContent).toContain('Spain');
     expect(spain?.textContent).toContain('+34');
+    expect(spain?.querySelector('lm-flag')?.getAttribute('country')).toBe('ES');
+    expect(spain?.getAttribute('label')).toBe('Spain +34');
 
-    expect(phone.shadowRoot?.querySelector('lm-flag')?.getAttribute('country')).toBe('ES');
+    expect(
+      phone.shadowRoot?.querySelector('.country-trigger lm-flag')?.getAttribute('country'),
+    ).toBe('ES');
   });
 
   it('normalizes national input to E.164 and emits input events', async () => {
@@ -174,6 +178,28 @@ describe('lm-phone-input', () => {
 
     expect(phone.country).toBe('US');
     expect(phone.shadowRoot?.querySelector('.country-trigger')?.textContent).toContain('+1');
-    expect(phone.shadowRoot?.querySelector('lm-flag')?.getAttribute('country')).toBe('US');
+    expect(
+      phone.shadowRoot?.querySelector('.country-trigger lm-flag')?.getAttribute('country'),
+    ).toBe('US');
+  });
+
+  it('jumps to a country by its initial letter', async () => {
+    const phone = createPhone({ country: 'ES' });
+    await phone.updateComplete;
+
+    const list = phone.shadowRoot?.querySelector<LmList>('lm-list');
+    const options = [...(list?.querySelectorAll('lm-option') ?? [])];
+    if (!list) throw new Error('Missing country list');
+    const spain = options.find((option) => option.getAttribute('value') === 'ES');
+    if (!spain) throw new Error('Missing Spain option');
+
+    spain.focus();
+    spain.dispatchEvent(new KeyboardEvent('keydown', { key: 'u', bubbles: true, composed: true }));
+    await phone.updateComplete;
+
+    const active = phone.shadowRoot?.activeElement;
+    expect(active).not.toBe(spain);
+    expect(active?.textContent?.trim()).toMatch(/^U/);
+    expect(phone.country).toBe('ES');
   });
 });

@@ -77,7 +77,8 @@ the center.
 
 Flags are generated from [flag-icons](https://github.com/lipis/flag-icons) and
 shipped as individual offline SVG assets. Each rendered flag only loads its own
-file; there is no shared sprite or remote CDN request.
+file; there is no shared sprite or remote CDN request. Images use native lazy
+loading so long lists of flags only fetch the rows near the viewport.
 
 ## Related
 

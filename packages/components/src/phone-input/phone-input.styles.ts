@@ -86,7 +86,7 @@ export const phoneInputStyles = css`
     flex: none;
     min-inline-size: 0;
     --lm-popover-padding: var(--lm-space-1, 0.25rem);
-    --lm-popover-min-inline: 12rem;
+    --lm-popover-min-inline: 17rem;
   }
 
   .country-trigger {
@@ -116,6 +116,10 @@ export const phoneInputStyles = css`
     display: block;
     inline-size: 100%;
     max-block-size: 16rem;
+  }
+
+  .country-option-flag {
+    --lm-flag-size: 1rem;
   }
 
   .flag {

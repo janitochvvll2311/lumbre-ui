@@ -640,191 +640,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/badge/badge.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A compact label for status, counts or categories.\n\nThe default slot holds the badge content. Badges are not interactive; use a\nbutton or link when the label needs an action.",
-          "name": "LmBadge",
-          "cssProperties": [
-            {
-              "description": "Background color.",
-              "name": "--lm-badge-bg"
-            },
-            {
-              "description": "Text color.",
-              "name": "--lm-badge-color"
-            },
-            {
-              "description": "Border color.",
-              "name": "--lm-badge-border"
-            },
-            {
-              "description": "Corner radius.",
-              "name": "--lm-badge-radius"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The badge container.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The badge content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeTone"
-              },
-              "description": "Semantic color.",
-              "default": "'neutral'",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "variant",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'soft'",
-              "attribute": "variant",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeSize"
-              },
-              "description": "Badge size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "pill",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Uses a fully rounded shape.",
-              "default": "false",
-              "attribute": "pill",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "tone",
-              "type": {
-                "text": "BadgeTone"
-              },
-              "description": "Semantic color.",
-              "default": "'neutral'",
-              "fieldName": "tone"
-            },
-            {
-              "name": "variant",
-              "type": {
-                "text": "BadgeVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'soft'",
-              "fieldName": "variant"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "BadgeSize"
-              },
-              "description": "Badge size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "pill",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Uses a fully rounded shape.",
-              "default": "false",
-              "fieldName": "pill"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-badge",
-          "customElement": true,
-          "summary": "Compact status or category label with tones and variants."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmBadge",
-          "declaration": {
-            "name": "LmBadge",
-            "module": "packages/components/src/badge/badge.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/badge/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmBadge",
-          "declaration": {
-            "name": "LmBadge",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeSize",
-          "declaration": {
-            "name": "BadgeSize",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeTone",
-          "declaration": {
-            "name": "BadgeTone",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeVariant",
-          "declaration": {
-            "name": "BadgeVariant",
-            "module": "./badge.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/alert/alert.ts",
       "declarations": [
         {
@@ -1021,6 +836,191 @@
           "declaration": {
             "name": "AlertTone",
             "module": "./alert.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/badge/badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A compact label for status, counts or categories.\n\nThe default slot holds the badge content. Badges are not interactive; use a\nbutton or link when the label needs an action.",
+          "name": "LmBadge",
+          "cssProperties": [
+            {
+              "description": "Background color.",
+              "name": "--lm-badge-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--lm-badge-color"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-badge-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-badge-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The badge container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The badge content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeTone"
+              },
+              "description": "Semantic color.",
+              "default": "'neutral'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'soft'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "description": "Badge size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pill",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses a fully rounded shape.",
+              "default": "false",
+              "attribute": "pill",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "BadgeTone"
+              },
+              "description": "Semantic color.",
+              "default": "'neutral'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'soft'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "description": "Badge size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "pill",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses a fully rounded shape.",
+              "default": "false",
+              "fieldName": "pill"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-badge",
+          "customElement": true,
+          "summary": "Compact status or category label with tones and variants."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBadge",
+          "declaration": {
+            "name": "LmBadge",
+            "module": "packages/components/src/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/badge/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBadge",
+          "declaration": {
+            "name": "LmBadge",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeSize",
+          "declaration": {
+            "name": "BadgeSize",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeTone",
+          "declaration": {
+            "name": "BadgeTone",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeVariant",
+          "declaration": {
+            "name": "BadgeVariant",
+            "module": "./badge.js"
           }
         }
       ]
@@ -3895,554 +3895,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/color-swatch/color-swatch.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A presentational color chip with an optional label and selected state.\n\nThe swatch renders a checkerboard behind translucent colors and never owns\ninteraction; wrap it in a button when it needs to be selectable.",
-          "name": "LmColorSwatch",
-          "cssProperties": [
-            {
-              "description": "Chip size.",
-              "name": "--lm-colorswatch-size"
-            },
-            {
-              "description": "Chip radius.",
-              "name": "--lm-colorswatch-radius"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The color chip.",
-              "name": "swatch"
-            },
-            {
-              "description": "The selected indicator.",
-              "name": "check"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "color",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "CSS color shown by the chip.",
-              "default": "''",
-              "attribute": "color"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible label. When empty the chip is hidden from assistive technology.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the chip shows a selected indicator.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Dims the chip and marks it unavailable.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "ColorSwatchSize"
-              },
-              "description": "Chip size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "color",
-              "type": {
-                "text": "string"
-              },
-              "description": "CSS color shown by the chip.",
-              "default": "''",
-              "fieldName": "color"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible label. When empty the chip is hidden from assistive technology.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the chip shows a selected indicator.",
-              "default": "false",
-              "fieldName": "selected"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Dims the chip and marks it unavailable.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "ColorSwatchSize"
-              },
-              "description": "Chip size.",
-              "default": "'md'",
-              "fieldName": "size"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-color-swatch",
-          "customElement": true,
-          "summary": "Visual color chip with transparency support."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmColorSwatch",
-          "declaration": {
-            "name": "LmColorSwatch",
-            "module": "packages/components/src/color-swatch/color-swatch.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/color-swatch/color-utils.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "parseColor",
-          "return": {
-            "type": {
-              "text": "RGB | null"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Parses a CSS color string into RGB channels, or returns `null`."
-        },
-        {
-          "kind": "function",
-          "name": "rgbToHsv",
-          "return": {
-            "type": {
-              "text": "HSV"
-            }
-          },
-          "parameters": [
-            {
-              "name": "color",
-              "type": {
-                "text": "RGB"
-              }
-            }
-          ],
-          "description": "Converts RGB to HSV."
-        },
-        {
-          "kind": "function",
-          "name": "hsvToRgb",
-          "return": {
-            "type": {
-              "text": "RGB"
-            }
-          },
-          "parameters": [
-            {
-              "name": "color",
-              "type": {
-                "text": "HSV"
-              }
-            }
-          ],
-          "description": "Converts HSV to RGB."
-        },
-        {
-          "kind": "function",
-          "name": "rgbToHsl",
-          "return": {
-            "type": {
-              "text": "HSL"
-            }
-          },
-          "parameters": [
-            {
-              "name": "color",
-              "type": {
-                "text": "RGB"
-              }
-            }
-          ],
-          "description": "Converts RGB to HSL."
-        },
-        {
-          "kind": "function",
-          "name": "hslToRgb",
-          "return": {
-            "type": {
-              "text": "RGB"
-            }
-          },
-          "parameters": [
-            {
-              "name": "color",
-              "type": {
-                "text": "HSL"
-              }
-            }
-          ],
-          "description": "Converts HSL to RGB."
-        },
-        {
-          "kind": "function",
-          "name": "toHex",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "color",
-              "type": {
-                "text": "RGB"
-              }
-            },
-            {
-              "name": "withAlpha",
-              "default": "false"
-            }
-          ],
-          "description": "Formats RGB as a canonical hex string."
-        },
-        {
-          "kind": "function",
-          "name": "normalizeColor",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "withAlpha",
-              "default": "false"
-            }
-          ],
-          "description": "Normalizes any supported color to a canonical hex string."
-        },
-        {
-          "kind": "function",
-          "name": "formatColor",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "color",
-              "type": {
-                "text": "RGB"
-              }
-            },
-            {
-              "name": "format",
-              "type": {
-                "text": "ColorFormat"
-              }
-            }
-          ],
-          "description": "Formats RGB using the requested textual syntax."
-        },
-        {
-          "kind": "function",
-          "name": "colorsEqual",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "a",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "b",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "withAlpha",
-              "default": "false"
-            }
-          ],
-          "description": "Compares two colors by their canonical hex value."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "parseColor",
-          "declaration": {
-            "name": "parseColor",
-            "module": "packages/components/src/color-swatch/color-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "rgbToHsv",
-          "declaration": {
-            "name": "rgbToHsv",
-            "module": "packages/components/src/color-swatch/color-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "hsvToRgb",
-          "declaration": {
-            "name": "hsvToRgb",
-            "module": "packages/components/src/color-swatch/color-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "rgbToHsl",
-          "declaration": {
-            "name": "rgbToHsl",
-            "module": "packages/components/src/color-swatch/color-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "hslToRgb",
-          "declaration": {
-            "name": "hslToRgb",
-            "module": "packages/components/src/color-swatch/color-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "toHex",
-          "declaration": {
-            "name": "toHex",
-            "module": "packages/components/src/color-swatch/color-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "normalizeColor",
-          "declaration": {
-            "name": "normalizeColor",
-            "module": "packages/components/src/color-swatch/color-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatColor",
-          "declaration": {
-            "name": "formatColor",
-            "module": "packages/components/src/color-swatch/color-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "colorsEqual",
-          "declaration": {
-            "name": "colorsEqual",
-            "module": "packages/components/src/color-swatch/color-utils.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/color-swatch/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmColorSwatch",
-          "declaration": {
-            "name": "LmColorSwatch",
-            "module": "./color-swatch.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ColorSwatchSize",
-          "declaration": {
-            "name": "ColorSwatchSize",
-            "module": "./color-swatch.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "colorsEqual",
-          "declaration": {
-            "name": "colorsEqual",
-            "module": "./color-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatColor",
-          "declaration": {
-            "name": "formatColor",
-            "module": "./color-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "hslToRgb",
-          "declaration": {
-            "name": "hslToRgb",
-            "module": "./color-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "hsvToRgb",
-          "declaration": {
-            "name": "hsvToRgb",
-            "module": "./color-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "normalizeColor",
-          "declaration": {
-            "name": "normalizeColor",
-            "module": "./color-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "parseColor",
-          "declaration": {
-            "name": "parseColor",
-            "module": "./color-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "rgbToHsl",
-          "declaration": {
-            "name": "rgbToHsl",
-            "module": "./color-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "rgbToHsv",
-          "declaration": {
-            "name": "rgbToHsv",
-            "module": "./color-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "toHex",
-          "declaration": {
-            "name": "toHex",
-            "module": "./color-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ColorFormat",
-          "declaration": {
-            "name": "ColorFormat",
-            "module": "./color-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "HSL",
-          "declaration": {
-            "name": "HSL",
-            "module": "./color-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "HSV",
-          "declaration": {
-            "name": "HSV",
-            "module": "./color-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "RGB",
-          "declaration": {
-            "name": "RGB",
-            "module": "./color-utils.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/color-picker/color-picker.ts",
       "declarations": [
         {
@@ -5844,6 +5296,554 @@
           "declaration": {
             "name": "ColorPickerSize",
             "module": "./color-picker.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/color-swatch/color-swatch.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A presentational color chip with an optional label and selected state.\n\nThe swatch renders a checkerboard behind translucent colors and never owns\ninteraction; wrap it in a button when it needs to be selectable.",
+          "name": "LmColorSwatch",
+          "cssProperties": [
+            {
+              "description": "Chip size.",
+              "name": "--lm-colorswatch-size"
+            },
+            {
+              "description": "Chip radius.",
+              "name": "--lm-colorswatch-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The color chip.",
+              "name": "swatch"
+            },
+            {
+              "description": "The selected indicator.",
+              "name": "check"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "color",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS color shown by the chip.",
+              "default": "''",
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible label. When empty the chip is hidden from assistive technology.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the chip shows a selected indicator.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dims the chip and marks it unavailable.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "ColorSwatchSize"
+              },
+              "description": "Chip size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS color shown by the chip.",
+              "default": "''",
+              "fieldName": "color"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible label. When empty the chip is hidden from assistive technology.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the chip shows a selected indicator.",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dims the chip and marks it unavailable.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "ColorSwatchSize"
+              },
+              "description": "Chip size.",
+              "default": "'md'",
+              "fieldName": "size"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-color-swatch",
+          "customElement": true,
+          "summary": "Visual color chip with transparency support."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmColorSwatch",
+          "declaration": {
+            "name": "LmColorSwatch",
+            "module": "packages/components/src/color-swatch/color-swatch.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/color-swatch/color-utils.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "parseColor",
+          "return": {
+            "type": {
+              "text": "RGB | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Parses a CSS color string into RGB channels, or returns `null`."
+        },
+        {
+          "kind": "function",
+          "name": "rgbToHsv",
+          "return": {
+            "type": {
+              "text": "HSV"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "RGB"
+              }
+            }
+          ],
+          "description": "Converts RGB to HSV."
+        },
+        {
+          "kind": "function",
+          "name": "hsvToRgb",
+          "return": {
+            "type": {
+              "text": "RGB"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "HSV"
+              }
+            }
+          ],
+          "description": "Converts HSV to RGB."
+        },
+        {
+          "kind": "function",
+          "name": "rgbToHsl",
+          "return": {
+            "type": {
+              "text": "HSL"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "RGB"
+              }
+            }
+          ],
+          "description": "Converts RGB to HSL."
+        },
+        {
+          "kind": "function",
+          "name": "hslToRgb",
+          "return": {
+            "type": {
+              "text": "RGB"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "HSL"
+              }
+            }
+          ],
+          "description": "Converts HSL to RGB."
+        },
+        {
+          "kind": "function",
+          "name": "toHex",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "RGB"
+              }
+            },
+            {
+              "name": "withAlpha",
+              "default": "false"
+            }
+          ],
+          "description": "Formats RGB as a canonical hex string."
+        },
+        {
+          "kind": "function",
+          "name": "normalizeColor",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "withAlpha",
+              "default": "false"
+            }
+          ],
+          "description": "Normalizes any supported color to a canonical hex string."
+        },
+        {
+          "kind": "function",
+          "name": "formatColor",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "RGB"
+              }
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "ColorFormat"
+              }
+            }
+          ],
+          "description": "Formats RGB using the requested textual syntax."
+        },
+        {
+          "kind": "function",
+          "name": "colorsEqual",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "a",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "withAlpha",
+              "default": "false"
+            }
+          ],
+          "description": "Compares two colors by their canonical hex value."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "parseColor",
+          "declaration": {
+            "name": "parseColor",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rgbToHsv",
+          "declaration": {
+            "name": "rgbToHsv",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hsvToRgb",
+          "declaration": {
+            "name": "hsvToRgb",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rgbToHsl",
+          "declaration": {
+            "name": "rgbToHsl",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hslToRgb",
+          "declaration": {
+            "name": "hslToRgb",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toHex",
+          "declaration": {
+            "name": "toHex",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeColor",
+          "declaration": {
+            "name": "normalizeColor",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatColor",
+          "declaration": {
+            "name": "formatColor",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "colorsEqual",
+          "declaration": {
+            "name": "colorsEqual",
+            "module": "packages/components/src/color-swatch/color-utils.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/color-swatch/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmColorSwatch",
+          "declaration": {
+            "name": "LmColorSwatch",
+            "module": "./color-swatch.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ColorSwatchSize",
+          "declaration": {
+            "name": "ColorSwatchSize",
+            "module": "./color-swatch.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "colorsEqual",
+          "declaration": {
+            "name": "colorsEqual",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatColor",
+          "declaration": {
+            "name": "formatColor",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hslToRgb",
+          "declaration": {
+            "name": "hslToRgb",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hsvToRgb",
+          "declaration": {
+            "name": "hsvToRgb",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeColor",
+          "declaration": {
+            "name": "normalizeColor",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "parseColor",
+          "declaration": {
+            "name": "parseColor",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rgbToHsl",
+          "declaration": {
+            "name": "rgbToHsl",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rgbToHsv",
+          "declaration": {
+            "name": "rgbToHsv",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toHex",
+          "declaration": {
+            "name": "toHex",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ColorFormat",
+          "declaration": {
+            "name": "ColorFormat",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HSL",
+          "declaration": {
+            "name": "HSL",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HSV",
+          "declaration": {
+            "name": "HSV",
+            "module": "./color-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RGB",
+          "declaration": {
+            "name": "RGB",
+            "module": "./color-utils.js"
           }
         }
       ]
@@ -12312,54 +12312,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/format/format.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "formatStyles",
-          "default": "css` :host { display: inline; } .base { font: inherit; white-space: nowrap; } `",
-          "description": "Shared presentation for text formatting primitives."
-        },
-        {
-          "kind": "function",
-          "name": "formatLocale",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Resolves the component override or the active Lumbre locale."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "formatStyles",
-          "declaration": {
-            "name": "formatStyles",
-            "module": "packages/components/src/format/format.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatLocale",
-          "declaration": {
-            "name": "formatLocale",
-            "module": "packages/components/src/format/format.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/flag/flag-codes.generated.ts",
       "declarations": [
         {
@@ -12571,6 +12523,54 @@
           "declaration": {
             "name": "FlagSize",
             "module": "./flag.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/format/format.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "formatStyles",
+          "default": "css` :host { display: inline; } .base { font: inherit; white-space: nowrap; } `",
+          "description": "Shared presentation for text formatting primitives."
+        },
+        {
+          "kind": "function",
+          "name": "formatLocale",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Resolves the component override or the active Lumbre locale."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "formatStyles",
+          "declaration": {
+            "name": "formatStyles",
+            "module": "packages/components/src/format/format.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatLocale",
+          "declaration": {
+            "name": "formatLocale",
+            "module": "packages/components/src/format/format.ts"
           }
         }
       ]
@@ -13139,127 +13139,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/format-phone/format-phone.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Formats a phone number with international numbering-plan rules.\n\nIt accepts E.164 or national input. National input requires `country` to\nresolve the default region. Unparseable values are rendered as provided.",
-          "name": "LmFormatPhone",
-          "cssParts": [
-            {
-              "description": "The formatted text.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Phone number in international or national form.",
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "country",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "ISO 3166-1 alpha-2 country used for national input.",
-              "default": "''",
-              "attribute": "country"
-            },
-            {
-              "kind": "field",
-              "name": "format",
-              "privacy": "public",
-              "type": {
-                "text": "PhoneNumberFormat"
-              },
-              "description": "Output format.",
-              "default": "'national'",
-              "attribute": "format"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Phone number in international or national form.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "country",
-              "type": {
-                "text": "string"
-              },
-              "description": "ISO 3166-1 alpha-2 country used for national input.",
-              "default": "''",
-              "fieldName": "country"
-            },
-            {
-              "name": "format",
-              "type": {
-                "text": "PhoneNumberFormat"
-              },
-              "description": "Output format.",
-              "default": "'national'",
-              "fieldName": "format"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-format-phone",
-          "customElement": true,
-          "summary": "Localized phone number formatting."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmFormatPhone",
-          "declaration": {
-            "name": "LmFormatPhone",
-            "module": "packages/components/src/format-phone/format-phone.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/format-phone/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmFormatPhone",
-          "declaration": {
-            "name": "LmFormatPhone",
-            "module": "./format-phone.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PhoneNumberFormat",
-          "declaration": {
-            "name": "PhoneNumberFormat",
-            "package": "@lumbre-ui/core/phone"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/format-number/format-number.ts",
       "declarations": [
         {
@@ -13497,6 +13376,127 @@
           "declaration": {
             "name": "FormatNumberType",
             "module": "./format-number.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/format-phone/format-phone.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Formats a phone number with international numbering-plan rules.\n\nIt accepts E.164 or national input. National input requires `country` to\nresolve the default region. Unparseable values are rendered as provided.",
+          "name": "LmFormatPhone",
+          "cssParts": [
+            {
+              "description": "The formatted text.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Phone number in international or national form.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "country",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "ISO 3166-1 alpha-2 country used for national input.",
+              "default": "''",
+              "attribute": "country"
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "PhoneNumberFormat"
+              },
+              "description": "Output format.",
+              "default": "'national'",
+              "attribute": "format"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Phone number in international or national form.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "country",
+              "type": {
+                "text": "string"
+              },
+              "description": "ISO 3166-1 alpha-2 country used for national input.",
+              "default": "''",
+              "fieldName": "country"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "PhoneNumberFormat"
+              },
+              "description": "Output format.",
+              "default": "'national'",
+              "fieldName": "format"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-format-phone",
+          "customElement": true,
+          "summary": "Localized phone number formatting."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmFormatPhone",
+          "declaration": {
+            "name": "LmFormatPhone",
+            "module": "packages/components/src/format-phone/format-phone.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/format-phone/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmFormatPhone",
+          "declaration": {
+            "name": "LmFormatPhone",
+            "module": "./format-phone.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PhoneNumberFormat",
+          "declaration": {
+            "name": "PhoneNumberFormat",
+            "package": "@lumbre-ui/core/phone"
           }
         }
       ]
@@ -15194,6 +15194,23 @@
             },
             {
               "kind": "field",
+              "name": "typeahead",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "typeaheadTimer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "selectedValues",
               "type": {
                 "text": "string[]"
@@ -15244,6 +15261,48 @@
               "name": "handleKeydown",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "isTypeaheadKey",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "handleTypeahead",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "character",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "current",
+                  "type": {
+                    "text": "LmOption"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",
@@ -16316,316 +16375,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/pagination/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPagination",
-          "declaration": {
-            "name": "LmPagination",
-            "module": "./pagination.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaginationChangeDetail",
-          "declaration": {
-            "name": "PaginationChangeDetail",
-            "module": "./pagination.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaginationItem",
-          "declaration": {
-            "name": "PaginationItem",
-            "module": "./pagination.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/pagination/pagination.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Page navigation for lists and tables.\n\nPages are 1-based. The control renders boundary pages, siblings around the\ncurrent page and ellipses for gaps. Buttons are native, so keyboard and\nassistive technology support comes from the platform.",
-          "name": "LmPagination",
-          "cssProperties": [
-            {
-              "description": "Space between page controls.",
-              "name": "--lm-pagination-gap"
-            },
-            {
-              "description": "Minimum control size.",
-              "name": "--lm-pagination-size"
-            },
-            {
-              "description": "Control background.",
-              "name": "--lm-pagination-bg"
-            },
-            {
-              "description": "Control text color.",
-              "name": "--lm-pagination-color"
-            },
-            {
-              "description": "Current page background.",
-              "name": "--lm-pagination-current-bg"
-            },
-            {
-              "description": "Current page text color.",
-              "name": "--lm-pagination-current-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The navigation landmark.",
-              "name": "nav"
-            },
-            {
-              "description": "The ordered list.",
-              "name": "list"
-            },
-            {
-              "description": "Each list item.",
-              "name": "item"
-            },
-            {
-              "description": "Page buttons.",
-              "name": "button"
-            },
-            {
-              "description": "The current page button.",
-              "name": "current"
-            },
-            {
-              "description": "Previous page button.",
-              "name": "prev"
-            },
-            {
-              "description": "Next page button.",
-              "name": "next"
-            },
-            {
-              "description": "Truncation indicator.",
-              "name": "ellipsis"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "page",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Current page, 1-based.",
-              "default": "1",
-              "attribute": "page",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "total",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Total number of pages.",
-              "default": "1",
-              "attribute": "total",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "siblings",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown on each side of the current page.",
-              "default": "1",
-              "attribute": "siblings"
-            },
-            {
-              "kind": "field",
-              "name": "boundary",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown at each boundary.",
-              "default": "1",
-              "attribute": "boundary"
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables every control.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the navigation landmark.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "items",
-              "type": {
-                "text": "PaginationItem[]"
-              },
-              "description": "Pages to render, with `ellipsis` markers for gaps.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "maxPage",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "currentPage",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "setPage",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "page",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "renderButton",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "item",
-                  "type": {
-                    "text": "PaginationItem"
-                  }
-                }
-              ]
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the page changes. `detail` has `page` and `previousPage`.",
-              "name": "lm-change"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "page",
-              "type": {
-                "text": "number"
-              },
-              "description": "Current page, 1-based.",
-              "default": "1",
-              "fieldName": "page"
-            },
-            {
-              "name": "total",
-              "type": {
-                "text": "number"
-              },
-              "description": "Total number of pages.",
-              "default": "1",
-              "fieldName": "total"
-            },
-            {
-              "name": "siblings",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown on each side of the current page.",
-              "default": "1",
-              "fieldName": "siblings"
-            },
-            {
-              "name": "boundary",
-              "type": {
-                "text": "number"
-              },
-              "description": "Pages shown at each boundary.",
-              "default": "1",
-              "fieldName": "boundary"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables every control.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the navigation landmark.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-pagination",
-          "customElement": true,
-          "summary": "Accessible pagination with boundary pages, siblings and ellipses."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPagination",
-          "declaration": {
-            "name": "LmPagination",
-            "module": "packages/components/src/pagination/pagination.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/panel/index.ts",
       "declarations": [],
       "exports": [
@@ -17084,6 +16833,316 @@
           "declaration": {
             "name": "LmPanel",
             "module": "packages/components/src/panel/panel.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/pagination/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPagination",
+          "declaration": {
+            "name": "LmPagination",
+            "module": "./pagination.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaginationChangeDetail",
+          "declaration": {
+            "name": "PaginationChangeDetail",
+            "module": "./pagination.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaginationItem",
+          "declaration": {
+            "name": "PaginationItem",
+            "module": "./pagination.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/pagination/pagination.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Page navigation for lists and tables.\n\nPages are 1-based. The control renders boundary pages, siblings around the\ncurrent page and ellipses for gaps. Buttons are native, so keyboard and\nassistive technology support comes from the platform.",
+          "name": "LmPagination",
+          "cssProperties": [
+            {
+              "description": "Space between page controls.",
+              "name": "--lm-pagination-gap"
+            },
+            {
+              "description": "Minimum control size.",
+              "name": "--lm-pagination-size"
+            },
+            {
+              "description": "Control background.",
+              "name": "--lm-pagination-bg"
+            },
+            {
+              "description": "Control text color.",
+              "name": "--lm-pagination-color"
+            },
+            {
+              "description": "Current page background.",
+              "name": "--lm-pagination-current-bg"
+            },
+            {
+              "description": "Current page text color.",
+              "name": "--lm-pagination-current-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The navigation landmark.",
+              "name": "nav"
+            },
+            {
+              "description": "The ordered list.",
+              "name": "list"
+            },
+            {
+              "description": "Each list item.",
+              "name": "item"
+            },
+            {
+              "description": "Page buttons.",
+              "name": "button"
+            },
+            {
+              "description": "The current page button.",
+              "name": "current"
+            },
+            {
+              "description": "Previous page button.",
+              "name": "prev"
+            },
+            {
+              "description": "Next page button.",
+              "name": "next"
+            },
+            {
+              "description": "Truncation indicator.",
+              "name": "ellipsis"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "page",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Current page, 1-based.",
+              "default": "1",
+              "attribute": "page",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Total number of pages.",
+              "default": "1",
+              "attribute": "total",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "siblings",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown on each side of the current page.",
+              "default": "1",
+              "attribute": "siblings"
+            },
+            {
+              "kind": "field",
+              "name": "boundary",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown at each boundary.",
+              "default": "1",
+              "attribute": "boundary"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every control.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the navigation landmark.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "PaginationItem[]"
+              },
+              "description": "Pages to render, with `ellipsis` markers for gaps.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "maxPage",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "currentPage",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setPage",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderButton",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "PaginationItem"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the page changes. `detail` has `page` and `previousPage`.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "description": "Current page, 1-based.",
+              "default": "1",
+              "fieldName": "page"
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "description": "Total number of pages.",
+              "default": "1",
+              "fieldName": "total"
+            },
+            {
+              "name": "siblings",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown on each side of the current page.",
+              "default": "1",
+              "fieldName": "siblings"
+            },
+            {
+              "name": "boundary",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown at each boundary.",
+              "default": "1",
+              "fieldName": "boundary"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every control.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the navigation landmark.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-pagination",
+          "customElement": true,
+          "summary": "Accessible pagination with boundary pages, siblings and ellipses."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPagination",
+          "declaration": {
+            "name": "LmPagination",
+            "module": "packages/components/src/pagination/pagination.ts"
           }
         }
       ]
@@ -24782,6 +24841,342 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/table/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTable",
+          "declaration": {
+            "name": "LmTable",
+            "module": "./table.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TableAlign",
+          "declaration": {
+            "name": "TableAlign",
+            "module": "./table.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TableColumn",
+          "declaration": {
+            "name": "TableColumn",
+            "module": "./table.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TableRow",
+          "declaration": {
+            "name": "TableRow",
+            "module": "./table.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TableSortDirection",
+          "declaration": {
+            "name": "TableSortDirection",
+            "module": "./table.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/table/table.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A semantic data table with sortable column headers.\n\nSorting is controlled: clicking a sortable header emits `lm-sort`; the host\nupdates `sort-key` and `sort-direction` and the row order.",
+          "name": "LmTable",
+          "cssParts": [
+            {
+              "description": "The themed scroll container.",
+              "name": "scroll"
+            },
+            {
+              "description": "The table element.",
+              "name": "table"
+            },
+            {
+              "description": "The header row.",
+              "name": "head"
+            },
+            {
+              "description": "The body.",
+              "name": "body"
+            },
+            {
+              "description": "A body row.",
+              "name": "row"
+            },
+            {
+              "description": "A body cell.",
+              "name": "cell"
+            },
+            {
+              "description": "A header cell.",
+              "name": "header-cell"
+            },
+            {
+              "description": "The empty state cell.",
+              "name": "empty"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Content shown when there are no rows.",
+              "name": "empty"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "TableColumn[]"
+              },
+              "description": "Column definitions.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "privacy": "public",
+              "type": {
+                "text": "TableRow[]"
+              },
+              "description": "Row records.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "caption",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional table caption.",
+              "default": "''",
+              "attribute": "caption"
+            },
+            {
+              "kind": "field",
+              "name": "striped",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Alternating row background.",
+              "default": "false",
+              "attribute": "striped",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dense",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reduced row padding.",
+              "default": "false",
+              "attribute": "dense",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "stickyHeader",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the header visible while scrolling.",
+              "default": "false",
+              "attribute": "sticky-header",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "emptyText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown when there are no rows.",
+              "attribute": "empty-text"
+            },
+            {
+              "kind": "field",
+              "name": "sortKey",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Controlled sort key.",
+              "default": "''",
+              "attribute": "sort-key"
+            },
+            {
+              "kind": "field",
+              "name": "sortDirection",
+              "privacy": "public",
+              "type": {
+                "text": "TableSortDirection"
+              },
+              "description": "Controlled sort direction.",
+              "default": "''",
+              "attribute": "sort-direction"
+            },
+            {
+              "kind": "method",
+              "name": "renderHeader",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "TableColumn"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderRow",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "TableRow"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "sort",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "TableColumn"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when a sortable header is activated. `detail` has `key` and `direction`.",
+              "name": "lm-sort"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "caption",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional table caption.",
+              "default": "''",
+              "fieldName": "caption"
+            },
+            {
+              "name": "striped",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Alternating row background.",
+              "default": "false",
+              "fieldName": "striped"
+            },
+            {
+              "name": "dense",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reduced row padding.",
+              "default": "false",
+              "fieldName": "dense"
+            },
+            {
+              "name": "sticky-header",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the header visible while scrolling.",
+              "default": "false",
+              "fieldName": "stickyHeader"
+            },
+            {
+              "name": "empty-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown when there are no rows.",
+              "fieldName": "emptyText"
+            },
+            {
+              "name": "sort-key",
+              "type": {
+                "text": "string"
+              },
+              "description": "Controlled sort key.",
+              "default": "''",
+              "fieldName": "sortKey"
+            },
+            {
+              "name": "sort-direction",
+              "type": {
+                "text": "TableSortDirection"
+              },
+              "description": "Controlled sort direction.",
+              "default": "''",
+              "fieldName": "sortDirection"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-table",
+          "customElement": true,
+          "summary": "Semantic data table."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTable",
+          "declaration": {
+            "name": "LmTable",
+            "module": "packages/components/src/table/table.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/switch/index.ts",
       "declarations": [],
       "exports": [
@@ -25562,225 +25957,430 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/table/index.ts",
+      "path": "packages/components/src/tabs/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmTable",
+          "name": "LmTabs",
           "declaration": {
-            "name": "LmTable",
-            "module": "./table.js"
+            "name": "LmTabs",
+            "module": "./tabs.js"
           }
         },
         {
           "kind": "js",
-          "name": "TableAlign",
+          "name": "TabsChangeDetail",
           "declaration": {
-            "name": "TableAlign",
-            "module": "./table.js"
+            "name": "TabsChangeDetail",
+            "module": "./tabs.js"
           }
         },
         {
           "kind": "js",
-          "name": "TableColumn",
+          "name": "LmTab",
           "declaration": {
-            "name": "TableColumn",
-            "module": "./table.js"
+            "name": "LmTab",
+            "module": "./tab.js"
           }
         },
         {
           "kind": "js",
-          "name": "TableRow",
+          "name": "LmPanel",
           "declaration": {
-            "name": "TableRow",
-            "module": "./table.js"
+            "name": "LmPanel",
+            "module": "../panel/panel.js"
           }
         },
         {
           "kind": "js",
-          "name": "TableSortDirection",
+          "name": "PanelMode",
           "declaration": {
-            "name": "TableSortDirection",
-            "module": "./table.js"
+            "name": "PanelMode",
+            "module": "../panel/panel.js"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/table/table.ts",
+      "path": "packages/components/src/tabs/tab.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A semantic data table with sortable column headers.\n\nSorting is controlled: clicking a sortable header emits `lm-sort`; the host\nupdates `sort-key` and `sort-direction` and the row order.",
-          "name": "LmTable",
+          "description": "A tab trigger inside `lm-tabs`.\n\nThe host is the focusable tab element. `lm-tabs` owns the roving tabindex,\nselection and `aria-controls` wiring; this element only renders the label and\nreflects its state.",
+          "name": "LmTab",
+          "cssProperties": [
+            {
+              "description": "Space between the content and the close affordance.",
+              "name": "--lm-tab-gap"
+            },
+            {
+              "description": "Tab padding.",
+              "name": "--lm-tab-padding"
+            },
+            {
+              "description": "Tab text color.",
+              "name": "--lm-tab-color"
+            },
+            {
+              "description": "Selected tab color.",
+              "name": "--lm-tab-selected-color"
+            },
+            {
+              "description": "Selected indicator color.",
+              "name": "--lm-tab-indicator"
+            }
+          ],
           "cssParts": [
             {
-              "description": "The themed scroll container.",
-              "name": "scroll"
+              "description": "The tab surface.",
+              "name": "base"
             },
             {
-              "description": "The table element.",
-              "name": "table"
+              "description": "The reorder handle shown by `lm-tabs[reorderable]`.",
+              "name": "drag-handle"
             },
             {
-              "description": "The header row.",
-              "name": "head"
-            },
-            {
-              "description": "The body.",
-              "name": "body"
-            },
-            {
-              "description": "A body row.",
-              "name": "row"
-            },
-            {
-              "description": "A body cell.",
-              "name": "cell"
-            },
-            {
-              "description": "A header cell.",
-              "name": "header-cell"
-            },
-            {
-              "description": "The empty state cell.",
-              "name": "empty"
+              "description": "The close affordance when `closable`.",
+              "name": "close"
             }
           ],
           "slots": [
             {
-              "description": "Content shown when there are no rows.",
-              "name": "empty"
+              "description": "Arbitrary tab content: text, media, badges or other inline elements.",
+              "name": ""
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "columns",
-              "privacy": "public",
-              "type": {
-                "text": "TableColumn[]"
-              },
-              "description": "Column definitions.",
-              "default": "[]"
-            },
-            {
-              "kind": "field",
-              "name": "rows",
-              "privacy": "public",
-              "type": {
-                "text": "TableRow[]"
-              },
-              "description": "Row records.",
-              "default": "[]"
-            },
-            {
-              "kind": "field",
-              "name": "caption",
+              "name": "name",
               "privacy": "public",
               "type": {
                 "text": "string"
               },
-              "description": "Optional table caption.",
+              "description": "Identifier matched with an `lm-panel` name.",
               "default": "''",
-              "attribute": "caption"
-            },
-            {
-              "kind": "field",
-              "name": "striped",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Alternating row background.",
-              "default": "false",
-              "attribute": "striped",
+              "attribute": "name",
               "reflects": true
             },
             {
               "kind": "field",
-              "name": "dense",
+              "name": "selected",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
-              "description": "Reduced row padding.",
+              "description": "Whether the tab is selected.",
               "default": "false",
-              "attribute": "dense",
+              "attribute": "selected",
               "reflects": true
             },
             {
               "kind": "field",
-              "name": "stickyHeader",
+              "name": "disabled",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
-              "description": "Keeps the header visible while scrolling.",
+              "description": "Prevents selection and focus navigation.",
               "default": "false",
-              "attribute": "sticky-header",
+              "attribute": "disabled",
               "reflects": true
             },
             {
               "kind": "field",
-              "name": "emptyText",
+              "name": "closable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a close affordance and enables Delete/Backspace.",
+              "default": "false",
+              "attribute": "closable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dragHandle",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
+              "default": "false",
+              "attribute": "dragHandle"
+            },
+            {
+              "kind": "field",
+              "name": "controls",
               "privacy": "public",
               "type": {
                 "text": "string"
               },
-              "description": "Text shown when there are no rows.",
-              "attribute": "empty-text"
+              "description": "ID of the controlled panel, managed by `lm-tabs`.",
+              "default": "''",
+              "attribute": "controls"
             },
             {
               "kind": "field",
-              "name": "sortKey",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCloseClick",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when a closable tab is closed. `detail.name` is the tab name.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier matched with an `lm-panel` name.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tab is selected.",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selection and focus navigation.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a close affordance and enables Delete/Backspace.",
+              "default": "false",
+              "fieldName": "closable"
+            },
+            {
+              "name": "dragHandle",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
+              "default": "false",
+              "fieldName": "dragHandle"
+            },
+            {
+              "name": "controls",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlled panel, managed by `lm-tabs`.",
+              "default": "''",
+              "fieldName": "controls"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tab",
+          "customElement": true,
+          "summary": "Tab trigger with label and selected/disabled states."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTab",
+          "declaration": {
+            "name": "LmTab",
+            "module": "packages/components/src/tabs/tab.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tabs/tabs.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A horizontal tab set with roving tabindex and associated panels.\n\nTabs are the default children. Panels use `slot=\"panel\"` and match tabs by\n`name`. Arrow Left/Right, Home and End move focus and select automatically;\nthe tab list scrolls horizontally when it overflows. With `reorderable`,\npointer drag and Alt+Left/Right reorder tabs and their panels.",
+          "name": "LmTabs",
+          "cssProperties": [
+            {
+              "description": "Space between tabs.",
+              "name": "--lm-tabs-gap"
+            },
+            {
+              "description": "Bottom border color.",
+              "name": "--lm-tabs-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The themed horizontal scroller.",
+              "name": "tablist"
+            },
+            {
+              "description": "The focusable tab row.",
+              "name": "tablist-track"
+            },
+            {
+              "description": "The panel wrapper.",
+              "name": "panels"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-tab` elements.",
+              "name": ""
+            },
+            {
+              "description": "`lm-panel` elements.",
+              "name": "panel"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selected",
               "privacy": "public",
               "type": {
                 "text": "string"
               },
-              "description": "Controlled sort key.",
+              "description": "Name of the selected tab.",
               "default": "''",
-              "attribute": "sort-key"
+              "attribute": "selected",
+              "reflects": true
             },
             {
               "kind": "field",
-              "name": "sortDirection",
+              "name": "label",
               "privacy": "public",
               "type": {
-                "text": "TableSortDirection"
+                "text": "string"
               },
-              "description": "Controlled sort direction.",
+              "description": "Accessible name for the tab list.",
               "default": "''",
-              "attribute": "sort-direction"
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "reorderable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables pointer and Alt+Arrow reordering.",
+              "default": "false",
+              "attribute": "reorderable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "reorder",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ReorderGesture<LmTab>(this, { items: () => this.tabs, enabled: () => this.reorderable, canDrag: (tab) => !tab.disabled, handle: (tab) => tab.shadowRoot?.querySelector('[part~=\"drag-handle\"]') ?? null, companions: (tab) => { const panel = this.panels.find((candidate) => candidate.name === tab.name); return panel ? [panel] : []; }, targetAtPoint: (x, y) => this.tabAtPoint(x, y), scrollContainer: () => this.scrollViewport(), onReorder: ({ item, from, to }) => this.emit('lm-reorder', { name: item.name, from, to }), })"
+            },
+            {
+              "kind": "field",
+              "name": "tabs",
+              "type": {
+                "text": "LmTab[]"
+              },
+              "description": "Direct tab children, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "panels",
+              "type": {
+                "text": "LmPanel[]"
+              },
+              "description": "Direct panel children, in DOM order.",
+              "readonly": true
             },
             {
               "kind": "method",
-              "name": "renderHeader",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "column",
-                  "type": {
-                    "text": "TableColumn"
-                  }
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
                 }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "renderRow",
-              "privacy": "private",
+              },
               "parameters": [
                 {
-                  "name": "row",
+                  "name": "name",
                   "type": {
-                    "text": "TableRow"
+                    "text": "string"
                   }
                 },
                 {
-                  "name": "index",
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects a tab by name and emits `lm-change` when it changes."
+            },
+            {
+              "kind": "method",
+              "name": "sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "scrollViewport",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "tabAtPoint",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTab | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "x",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "y",
                   "type": {
                     "text": "number"
                   }
@@ -25789,109 +26389,90 @@
             },
             {
               "kind": "method",
-              "name": "sort",
+              "name": "tabFromEvent",
               "privacy": "private",
               "return": {
                 "type": {
-                  "text": "void"
+                  "text": "LmTab | undefined"
                 }
               },
               "parameters": [
                 {
-                  "name": "column",
+                  "name": "event",
                   "type": {
-                    "text": "TableColumn"
+                    "text": "Event"
                   }
                 }
               ]
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
             }
           ],
           "events": [
             {
-              "description": "Emitted when a sortable header is activated. `detail` has `key` and `direction`.",
-              "name": "lm-sort"
+              "description": "Emitted when the selected tab changes. `detail` has `name` and `previous`.",
+              "name": "lm-change"
+            },
+            {
+              "description": "Emitted after a reorder. `detail` has `name`, `from` and `to`.",
+              "name": "lm-reorder"
             }
           ],
           "attributes": [
             {
-              "name": "caption",
+              "name": "selected",
               "type": {
                 "text": "string"
               },
-              "description": "Optional table caption.",
+              "description": "Name of the selected tab.",
               "default": "''",
-              "fieldName": "caption"
+              "fieldName": "selected"
             },
             {
-              "name": "striped",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Alternating row background.",
-              "default": "false",
-              "fieldName": "striped"
-            },
-            {
-              "name": "dense",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Reduced row padding.",
-              "default": "false",
-              "fieldName": "dense"
-            },
-            {
-              "name": "sticky-header",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Keeps the header visible while scrolling.",
-              "default": "false",
-              "fieldName": "stickyHeader"
-            },
-            {
-              "name": "empty-text",
+              "name": "label",
               "type": {
                 "text": "string"
               },
-              "description": "Text shown when there are no rows.",
-              "fieldName": "emptyText"
+              "description": "Accessible name for the tab list.",
+              "default": "''",
+              "fieldName": "label"
             },
             {
-              "name": "sort-key",
+              "name": "reorderable",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "description": "Controlled sort key.",
-              "default": "''",
-              "fieldName": "sortKey"
-            },
-            {
-              "name": "sort-direction",
-              "type": {
-                "text": "TableSortDirection"
-              },
-              "description": "Controlled sort direction.",
-              "default": "''",
-              "fieldName": "sortDirection"
+              "description": "Enables pointer and Alt+Arrow reordering.",
+              "default": "false",
+              "fieldName": "reorderable"
             }
           ],
           "superclass": {
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-table",
+          "tagName": "lm-tabs",
           "customElement": true,
-          "summary": "Semantic data table."
+          "summary": "Accessible tabs with roving tabindex, keyboard navigation and panels."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmTable",
+          "name": "LmTabs",
           "declaration": {
-            "name": "LmTable",
-            "module": "packages/components/src/table/table.ts"
+            "name": "LmTabs",
+            "module": "packages/components/src/tabs/tabs.ts"
           }
         }
       ]
@@ -26844,528 +27425,6 @@
           "declaration": {
             "name": "LmTextarea",
             "module": "packages/components/src/textarea/textarea.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTabs",
-          "declaration": {
-            "name": "LmTabs",
-            "module": "./tabs.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TabsChangeDetail",
-          "declaration": {
-            "name": "TabsChangeDetail",
-            "module": "./tabs.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmTab",
-          "declaration": {
-            "name": "LmTab",
-            "module": "./tab.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmPanel",
-          "declaration": {
-            "name": "LmPanel",
-            "module": "../panel/panel.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PanelMode",
-          "declaration": {
-            "name": "PanelMode",
-            "module": "../panel/panel.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/tab.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A tab trigger inside `lm-tabs`.\n\nThe host is the focusable tab element. `lm-tabs` owns the roving tabindex,\nselection and `aria-controls` wiring; this element only renders the label and\nreflects its state.",
-          "name": "LmTab",
-          "cssProperties": [
-            {
-              "description": "Space between the content and the close affordance.",
-              "name": "--lm-tab-gap"
-            },
-            {
-              "description": "Tab padding.",
-              "name": "--lm-tab-padding"
-            },
-            {
-              "description": "Tab text color.",
-              "name": "--lm-tab-color"
-            },
-            {
-              "description": "Selected tab color.",
-              "name": "--lm-tab-selected-color"
-            },
-            {
-              "description": "Selected indicator color.",
-              "name": "--lm-tab-indicator"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The tab surface.",
-              "name": "base"
-            },
-            {
-              "description": "The reorder handle shown by `lm-tabs[reorderable]`.",
-              "name": "drag-handle"
-            },
-            {
-              "description": "The close affordance when `closable`.",
-              "name": "close"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Arbitrary tab content: text, media, badges or other inline elements.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched with an `lm-panel` name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the tab is selected.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents selection and focus navigation.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "closable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a close affordance and enables Delete/Backspace.",
-              "default": "false",
-              "attribute": "closable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "dragHandle",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
-              "default": "false",
-              "attribute": "dragHandle"
-            },
-            {
-              "kind": "field",
-              "name": "controls",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the controlled panel, managed by `lm-tabs`.",
-              "default": "''",
-              "attribute": "controls"
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleCloseClick",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when a closable tab is closed. `detail.name` is the tab name.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched with an `lm-panel` name.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the tab is selected.",
-              "default": "false",
-              "fieldName": "selected"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents selection and focus navigation.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "closable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a close affordance and enables Delete/Backspace.",
-              "default": "false",
-              "fieldName": "closable"
-            },
-            {
-              "name": "dragHandle",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
-              "default": "false",
-              "fieldName": "dragHandle"
-            },
-            {
-              "name": "controls",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the controlled panel, managed by `lm-tabs`.",
-              "default": "''",
-              "fieldName": "controls"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tab",
-          "customElement": true,
-          "summary": "Tab trigger with label and selected/disabled states."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTab",
-          "declaration": {
-            "name": "LmTab",
-            "module": "packages/components/src/tabs/tab.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/tabs.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A horizontal tab set with roving tabindex and associated panels.\n\nTabs are the default children. Panels use `slot=\"panel\"` and match tabs by\n`name`. Arrow Left/Right, Home and End move focus and select automatically;\nthe tab list scrolls horizontally when it overflows. With `reorderable`,\npointer drag and Alt+Left/Right reorder tabs and their panels.",
-          "name": "LmTabs",
-          "cssProperties": [
-            {
-              "description": "Space between tabs.",
-              "name": "--lm-tabs-gap"
-            },
-            {
-              "description": "Bottom border color.",
-              "name": "--lm-tabs-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The themed horizontal scroller.",
-              "name": "tablist"
-            },
-            {
-              "description": "The focusable tab row.",
-              "name": "tablist-track"
-            },
-            {
-              "description": "The panel wrapper.",
-              "name": "panels"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-tab` elements.",
-              "name": ""
-            },
-            {
-              "description": "`lm-panel` elements.",
-              "name": "panel"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the selected tab.",
-              "default": "''",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tab list.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "reorderable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables pointer and Alt+Arrow reordering.",
-              "default": "false",
-              "attribute": "reorderable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "reorder",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ReorderGesture<LmTab>(this, { items: () => this.tabs, enabled: () => this.reorderable, canDrag: (tab) => !tab.disabled, handle: (tab) => tab.shadowRoot?.querySelector('[part~=\"drag-handle\"]') ?? null, companions: (tab) => { const panel = this.panels.find((candidate) => candidate.name === tab.name); return panel ? [panel] : []; }, targetAtPoint: (x, y) => this.tabAtPoint(x, y), scrollContainer: () => this.scrollViewport(), onReorder: ({ item, from, to }) => this.emit('lm-reorder', { name: item.name, from, to }), })"
-            },
-            {
-              "kind": "field",
-              "name": "tabs",
-              "type": {
-                "text": "LmTab[]"
-              },
-              "description": "Direct tab children, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "panels",
-              "type": {
-                "text": "LmPanel[]"
-              },
-              "description": "Direct panel children, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects a tab by name and emits `lm-change` when it changes."
-            },
-            {
-              "kind": "method",
-              "name": "sync",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "scrollViewport",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "HTMLElement | null"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "tabAtPoint",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmTab | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "x",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "y",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "tabFromEvent",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmTab | undefined"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the selected tab changes. `detail` has `name` and `previous`.",
-              "name": "lm-change"
-            },
-            {
-              "description": "Emitted after a reorder. `detail` has `name`, `from` and `to`.",
-              "name": "lm-reorder"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selected",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the selected tab.",
-              "default": "''",
-              "fieldName": "selected"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tab list.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "reorderable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables pointer and Alt+Arrow reordering.",
-              "default": "false",
-              "fieldName": "reorderable"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tabs",
-          "customElement": true,
-          "summary": "Accessible tabs with roving tabindex, keyboard navigation and panels."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTabs",
-          "declaration": {
-            "name": "LmTabs",
-            "module": "packages/components/src/tabs/tabs.ts"
           }
         }
       ]
@@ -28622,935 +28681,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/timezone-list/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTimeZoneList",
-          "declaration": {
-            "name": "LmTimeZoneList",
-            "module": "./timezone-list.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "availableTimeZones",
-          "declaration": {
-            "name": "availableTimeZones",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatTimeZoneLabel",
-          "declaration": {
-            "name": "formatTimeZoneLabel",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatTimeZoneOffset",
-          "declaration": {
-            "name": "formatTimeZoneOffset",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "isValidTimeZone",
-          "declaration": {
-            "name": "isValidTimeZone",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "matchesTimeZoneQuery",
-          "declaration": {
-            "name": "matchesTimeZoneQuery",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "resolveTimeZoneInstant",
-          "declaration": {
-            "name": "resolveTimeZoneInstant",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "timeZoneCity",
-          "declaration": {
-            "name": "timeZoneCity",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "timeZoneRegion",
-          "declaration": {
-            "name": "timeZoneRegion",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "timeZoneSearchText",
-          "declaration": {
-            "name": "timeZoneSearchText",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TimeZoneLabelFormat",
-          "declaration": {
-            "name": "TimeZoneLabelFormat",
-            "module": "./timezone-utils.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/timezone-list/timezone-list.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A presentational time zone selector with keyboard typeahead.\n\nThe list owns the IANA zone catalog, localized labels, offsets at an instant\nand the roving listbox focus. Only a window of options is rendered; scrolling\nand typeahead still work across the full catalog. It emits the chosen zone\nbut does not render an input, overlay or form state; pair it with\n`lm-timezone-picker` for that.\n\nTyping letters moves the focused option to the first matching city, region,\nidentifier or offset without showing a search field.",
-          "name": "LmTimeZoneList",
-          "cssProperties": [
-            {
-              "description": "Maximum list height before scrolling.",
-              "name": "--lm-timezone-list-max-block"
-            },
-            {
-              "description": "Minimum option height.",
-              "name": "--lm-timezone-list-option-size"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The list wrapper.",
-              "name": "base"
-            },
-            {
-              "description": "The scroll container.",
-              "name": "strip"
-            },
-            {
-              "description": "The focusable option track.",
-              "name": "track"
-            },
-            {
-              "description": "The rendered option window.",
-              "name": "window"
-            },
-            {
-              "description": "A time zone option.",
-              "name": "option"
-            },
-            {
-              "description": "The zone label.",
-              "name": "label"
-            },
-            {
-              "description": "The zone offset.",
-              "name": "offset"
-            },
-            {
-              "description": "The empty message.",
-              "name": "empty"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected IANA time zone.",
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "zones",
-              "privacy": "public",
-              "type": {
-                "text": "string[]"
-              },
-              "description": "Optional allowlist, kept in the provided order.",
-              "default": "[]",
-              "attribute": "zones"
-            },
-            {
-              "kind": "field",
-              "name": "locale",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "attribute": "locale"
-            },
-            {
-              "kind": "field",
-              "name": "offsetAt",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Instant used to calculate offsets and DST.",
-              "default": "''",
-              "attribute": "offset-at"
-            },
-            {
-              "kind": "field",
-              "name": "showOffset",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the offset next to each zone.",
-              "default": "true",
-              "attribute": "show-offset"
-            },
-            {
-              "kind": "field",
-              "name": "labelFormat",
-              "privacy": "public",
-              "type": {
-                "text": "TimeZoneLabelFormat"
-              },
-              "description": "Zone label format.",
-              "default": "'full'",
-              "attribute": "label-format"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the listbox.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "listId",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "focusedIndex",
-              "type": {
-                "text": "number | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "searchBuffer",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "searchTimer",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "rowHeight",
-              "privacy": "private",
-              "default": "38",
-              "type": {
-                "text": "number"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "initialized",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "catalogCache",
-              "type": {
-                "text": "string[] | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "catalogKey",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "window",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new VirtualWindowWatcher({ count: () => this.total, rowHeight: () => this.rowHeight, windowSize: WINDOW_SIZE, scrollElement: () => this.scrollViewport, onChange: () => this.requestUpdate(), })"
-            },
-            {
-              "kind": "field",
-              "name": "resolvedLocale",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "catalog",
-              "type": {
-                "text": "string[]"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "total",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "selectedIndex",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "optionAt",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "TimeZoneOption | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "visibleOptions",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "VisibleTimeZone[]"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "activeIndexFor",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "number"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "total",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "activeIndex",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "optionId",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "track",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "scrollViewport",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "blur",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setFocused",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "activate",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "findMatch",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "number"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "query",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "from",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleOptionClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleOptionMouseDown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "emptyLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the user activates a zone. `detail.value` is an IANA identifier.",
-              "name": "lm-change"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected IANA time zone.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "zones",
-              "type": {
-                "text": "string[]"
-              },
-              "description": "Optional allowlist, kept in the provided order.",
-              "default": "[]",
-              "fieldName": "zones"
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "fieldName": "locale"
-            },
-            {
-              "name": "offset-at",
-              "type": {
-                "text": "string"
-              },
-              "description": "Instant used to calculate offsets and DST.",
-              "default": "''",
-              "fieldName": "offsetAt"
-            },
-            {
-              "name": "show-offset",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the offset next to each zone.",
-              "default": "true",
-              "fieldName": "showOffset"
-            },
-            {
-              "name": "label-format",
-              "type": {
-                "text": "TimeZoneLabelFormat"
-              },
-              "description": "Zone label format.",
-              "default": "'full'",
-              "fieldName": "labelFormat"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the listbox.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-timezone-list",
-          "customElement": true,
-          "summary": "Accessible IANA time zone list with typeahead."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTimeZoneList",
-          "declaration": {
-            "name": "LmTimeZoneList",
-            "module": "packages/components/src/timezone-list/timezone-list.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/timezone-list/timezone-utils.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "isValidTimeZone",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns whether a string is a valid IANA time zone."
-        },
-        {
-          "kind": "function",
-          "name": "availableTimeZones",
-          "return": {
-            "type": {
-              "text": "string[]"
-            }
-          },
-          "description": "Returns the available IANA zones, with a curated fallback."
-        },
-        {
-          "kind": "function",
-          "name": "timeZoneCity",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns the city segment of a zone identifier."
-        },
-        {
-          "kind": "function",
-          "name": "timeZoneRegion",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns the region segment of a zone identifier."
-        },
-        {
-          "kind": "function",
-          "name": "formatTimeZoneLabel",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "format",
-              "default": "'full'",
-              "type": {
-                "text": "TimeZoneLabelFormat"
-              }
-            }
-          ],
-          "description": "Formats a zone for display as `Region / City` or only the city."
-        },
-        {
-          "kind": "function",
-          "name": "resolveTimeZoneInstant",
-          "return": {
-            "type": {
-              "text": "Date"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Resolves an instant from an optional ISO string, falling back to now."
-        },
-        {
-          "kind": "function",
-          "name": "formatTimeZoneOffset",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "at",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns the short UTC offset for a zone at an instant, such as `GMT+2`."
-        },
-        {
-          "kind": "function",
-          "name": "timeZoneSearchText",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "at",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "labelFormat",
-              "type": {
-                "text": "TimeZoneLabelFormat"
-              }
-            }
-          ],
-          "description": "Normalizes a query and a zone into comparable searchable text."
-        },
-        {
-          "kind": "function",
-          "name": "matchesTimeZoneQuery",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "query",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "at",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "labelFormat",
-              "type": {
-                "text": "TimeZoneLabelFormat"
-              }
-            }
-          ],
-          "description": "Returns whether a zone matches a normalized typeahead query."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "isValidTimeZone",
-          "declaration": {
-            "name": "isValidTimeZone",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "availableTimeZones",
-          "declaration": {
-            "name": "availableTimeZones",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "timeZoneCity",
-          "declaration": {
-            "name": "timeZoneCity",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "timeZoneRegion",
-          "declaration": {
-            "name": "timeZoneRegion",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatTimeZoneLabel",
-          "declaration": {
-            "name": "formatTimeZoneLabel",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "resolveTimeZoneInstant",
-          "declaration": {
-            "name": "resolveTimeZoneInstant",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatTimeZoneOffset",
-          "declaration": {
-            "name": "formatTimeZoneOffset",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "timeZoneSearchText",
-          "declaration": {
-            "name": "timeZoneSearchText",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "matchesTimeZoneQuery",
-          "declaration": {
-            "name": "matchesTimeZoneQuery",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/time-list/index.ts",
       "declarations": [],
       "exports": [
@@ -30487,6 +29617,935 @@
           "declaration": {
             "name": "formatHourLabel",
             "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/timezone-list/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTimeZoneList",
+          "declaration": {
+            "name": "LmTimeZoneList",
+            "module": "./timezone-list.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "availableTimeZones",
+          "declaration": {
+            "name": "availableTimeZones",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatTimeZoneLabel",
+          "declaration": {
+            "name": "formatTimeZoneLabel",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatTimeZoneOffset",
+          "declaration": {
+            "name": "formatTimeZoneOffset",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isValidTimeZone",
+          "declaration": {
+            "name": "isValidTimeZone",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "matchesTimeZoneQuery",
+          "declaration": {
+            "name": "matchesTimeZoneQuery",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveTimeZoneInstant",
+          "declaration": {
+            "name": "resolveTimeZoneInstant",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeZoneCity",
+          "declaration": {
+            "name": "timeZoneCity",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeZoneRegion",
+          "declaration": {
+            "name": "timeZoneRegion",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeZoneSearchText",
+          "declaration": {
+            "name": "timeZoneSearchText",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TimeZoneLabelFormat",
+          "declaration": {
+            "name": "TimeZoneLabelFormat",
+            "module": "./timezone-utils.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/timezone-list/timezone-list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A presentational time zone selector with keyboard typeahead.\n\nThe list owns the IANA zone catalog, localized labels, offsets at an instant\nand the roving listbox focus. Only a window of options is rendered; scrolling\nand typeahead still work across the full catalog. It emits the chosen zone\nbut does not render an input, overlay or form state; pair it with\n`lm-timezone-picker` for that.\n\nTyping letters moves the focused option to the first matching city, region,\nidentifier or offset without showing a search field.",
+          "name": "LmTimeZoneList",
+          "cssProperties": [
+            {
+              "description": "Maximum list height before scrolling.",
+              "name": "--lm-timezone-list-max-block"
+            },
+            {
+              "description": "Minimum option height.",
+              "name": "--lm-timezone-list-option-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The list wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The scroll container.",
+              "name": "strip"
+            },
+            {
+              "description": "The focusable option track.",
+              "name": "track"
+            },
+            {
+              "description": "The rendered option window.",
+              "name": "window"
+            },
+            {
+              "description": "A time zone option.",
+              "name": "option"
+            },
+            {
+              "description": "The zone label.",
+              "name": "label"
+            },
+            {
+              "description": "The zone offset.",
+              "name": "offset"
+            },
+            {
+              "description": "The empty message.",
+              "name": "empty"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected IANA time zone.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "zones",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Optional allowlist, kept in the provided order.",
+              "default": "[]",
+              "attribute": "zones"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "offsetAt",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Instant used to calculate offsets and DST.",
+              "default": "''",
+              "attribute": "offset-at"
+            },
+            {
+              "kind": "field",
+              "name": "showOffset",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the offset next to each zone.",
+              "default": "true",
+              "attribute": "show-offset"
+            },
+            {
+              "kind": "field",
+              "name": "labelFormat",
+              "privacy": "public",
+              "type": {
+                "text": "TimeZoneLabelFormat"
+              },
+              "description": "Zone label format.",
+              "default": "'full'",
+              "attribute": "label-format"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the listbox.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "listId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "focusedIndex",
+              "type": {
+                "text": "number | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "searchBuffer",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "searchTimer",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "rowHeight",
+              "privacy": "private",
+              "default": "38",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "initialized",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "catalogCache",
+              "type": {
+                "text": "string[] | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "catalogKey",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "window",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new VirtualWindowWatcher({ count: () => this.total, rowHeight: () => this.rowHeight, windowSize: WINDOW_SIZE, scrollElement: () => this.scrollViewport, onChange: () => this.requestUpdate(), })"
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLocale",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "catalog",
+              "type": {
+                "text": "string[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "selectedIndex",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "optionAt",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TimeZoneOption | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "visibleOptions",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "VisibleTimeZone[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "activeIndexFor",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "total",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "activeIndex",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "optionId",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "track",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "scrollViewport",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setFocused",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "activate",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "findMatch",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "query",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleOptionClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleOptionMouseDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "emptyLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the user activates a zone. `detail.value` is an IANA identifier.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected IANA time zone.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "zones",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Optional allowlist, kept in the provided order.",
+              "default": "[]",
+              "fieldName": "zones"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "fieldName": "locale"
+            },
+            {
+              "name": "offset-at",
+              "type": {
+                "text": "string"
+              },
+              "description": "Instant used to calculate offsets and DST.",
+              "default": "''",
+              "fieldName": "offsetAt"
+            },
+            {
+              "name": "show-offset",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the offset next to each zone.",
+              "default": "true",
+              "fieldName": "showOffset"
+            },
+            {
+              "name": "label-format",
+              "type": {
+                "text": "TimeZoneLabelFormat"
+              },
+              "description": "Zone label format.",
+              "default": "'full'",
+              "fieldName": "labelFormat"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the listbox.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-timezone-list",
+          "customElement": true,
+          "summary": "Accessible IANA time zone list with typeahead."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTimeZoneList",
+          "declaration": {
+            "name": "LmTimeZoneList",
+            "module": "packages/components/src/timezone-list/timezone-list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/timezone-list/timezone-utils.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "isValidTimeZone",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns whether a string is a valid IANA time zone."
+        },
+        {
+          "kind": "function",
+          "name": "availableTimeZones",
+          "return": {
+            "type": {
+              "text": "string[]"
+            }
+          },
+          "description": "Returns the available IANA zones, with a curated fallback."
+        },
+        {
+          "kind": "function",
+          "name": "timeZoneCity",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns the city segment of a zone identifier."
+        },
+        {
+          "kind": "function",
+          "name": "timeZoneRegion",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns the region segment of a zone identifier."
+        },
+        {
+          "kind": "function",
+          "name": "formatTimeZoneLabel",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "format",
+              "default": "'full'",
+              "type": {
+                "text": "TimeZoneLabelFormat"
+              }
+            }
+          ],
+          "description": "Formats a zone for display as `Region / City` or only the city."
+        },
+        {
+          "kind": "function",
+          "name": "resolveTimeZoneInstant",
+          "return": {
+            "type": {
+              "text": "Date"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Resolves an instant from an optional ISO string, falling back to now."
+        },
+        {
+          "kind": "function",
+          "name": "formatTimeZoneOffset",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "at",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns the short UTC offset for a zone at an instant, such as `GMT+2`."
+        },
+        {
+          "kind": "function",
+          "name": "timeZoneSearchText",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "at",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "labelFormat",
+              "type": {
+                "text": "TimeZoneLabelFormat"
+              }
+            }
+          ],
+          "description": "Normalizes a query and a zone into comparable searchable text."
+        },
+        {
+          "kind": "function",
+          "name": "matchesTimeZoneQuery",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "query",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "at",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "labelFormat",
+              "type": {
+                "text": "TimeZoneLabelFormat"
+              }
+            }
+          ],
+          "description": "Returns whether a zone matches a normalized typeahead query."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "isValidTimeZone",
+          "declaration": {
+            "name": "isValidTimeZone",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "availableTimeZones",
+          "declaration": {
+            "name": "availableTimeZones",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeZoneCity",
+          "declaration": {
+            "name": "timeZoneCity",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeZoneRegion",
+          "declaration": {
+            "name": "timeZoneRegion",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatTimeZoneLabel",
+          "declaration": {
+            "name": "formatTimeZoneLabel",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveTimeZoneInstant",
+          "declaration": {
+            "name": "resolveTimeZoneInstant",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatTimeZoneOffset",
+          "declaration": {
+            "name": "formatTimeZoneOffset",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeZoneSearchText",
+          "declaration": {
+            "name": "timeZoneSearchText",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "matchesTimeZoneQuery",
+          "declaration": {
+            "name": "matchesTimeZoneQuery",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
           }
         }
       ]
