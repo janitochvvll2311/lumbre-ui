@@ -7127,6 +7127,306 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-phone-input",
+    "name": "LmPhoneInput",
+    "summary": "Form-associated phone input with country selector and E.164 value.",
+    "description": "A form-associated international phone input with a country selector.\n\nThe form value is canonical E.164. While editing, the input shows the text as\ntyped; on blur it normalizes and formats the number. The country selector\nuses the same phone metadata as `lm-format-phone`.",
+    "attributes": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the phone input when no visible label is rendered."
+      },
+      {
+        "name": "autocomplete",
+        "type": "string",
+        "default": "'tel'",
+        "description": "Native autocomplete hint."
+      },
+      {
+        "name": "country",
+        "type": "string",
+        "default": "''",
+        "description": "Selected ISO 3166-1 alpha-2 country."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
+      },
+      {
+        "name": "error-message",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when the control is invalid."
+      },
+      {
+        "name": "format",
+        "type": "PhoneInputFormat",
+        "default": "'national'",
+        "description": "Display format after normalization."
+      },
+      {
+        "name": "help-text",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Native input placeholder."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the value."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "size",
+        "type": "PhoneInputSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "properties": [
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the phone input when no visible label is rendered."
+      },
+      {
+        "name": "autocomplete",
+        "type": "string",
+        "default": "'tel'",
+        "description": "Native autocomplete hint."
+      },
+      {
+        "name": "country",
+        "type": "string",
+        "default": "''",
+        "description": "Selected ISO 3166-1 alpha-2 country."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables interaction and form participation."
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown when the control is invalid."
+      },
+      {
+        "name": "format",
+        "type": "PhoneInputFormat",
+        "default": "'national'",
+        "description": "Display format after normalization."
+      },
+      {
+        "name": "helpText",
+        "type": "string",
+        "default": "''",
+        "description": "Help text shown below the control."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "description": "Forces the invalid state."
+      },
+      {
+        "name": "isDisabled",
+        "type": "boolean",
+        "default": "",
+        "description": "Effective disabled state, including a disabled fieldset/form."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Form field name."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "''",
+        "description": "Native input placeholder."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the value."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the control as required."
+      },
+      {
+        "name": "size",
+        "type": "PhoneInputSize",
+        "default": "'md'",
+        "description": "Control size."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Form field value."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted on blur or Enter. `detail.value` is the canonical E.164 value."
+      },
+      {
+        "name": "lm-input",
+        "type": "",
+        "default": "",
+        "description": "Emitted on every edit. `detail.text` is the visible text and `detail.value` the E.164 value."
+      }
+    ],
+    "slots": [
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "Help content. Takes precedence over the `help-text` property."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Label content. Takes precedence over the `label` property."
+      }
+    ],
+    "parts": [
+      {
+        "name": "control",
+        "type": "",
+        "default": "",
+        "description": "The control frame."
+      },
+      {
+        "name": "country",
+        "type": "",
+        "default": "",
+        "description": "The country selector."
+      },
+      {
+        "name": "field",
+        "type": "",
+        "default": "",
+        "description": "The label, control and help wrapper."
+      },
+      {
+        "name": "flag",
+        "type": "",
+        "default": "",
+        "description": "The selected country flag."
+      },
+      {
+        "name": "help-text",
+        "type": "",
+        "default": "",
+        "description": "The help or error message."
+      },
+      {
+        "name": "input",
+        "type": "",
+        "default": "",
+        "description": "The native phone input."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "The visible label."
+      },
+      {
+        "name": "required",
+        "type": "",
+        "default": "",
+        "description": "The required indicator."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-phone-input-bg",
+        "type": "",
+        "default": "",
+        "description": "Control background."
+      },
+      {
+        "name": "--lm-phone-input-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-phone-input-fg",
+        "type": "",
+        "default": "",
+        "description": "Text color."
+      },
+      {
+        "name": "--lm-phone-input-height",
+        "type": "",
+        "default": "",
+        "description": "Control height."
+      }
+    ]
+  },
+  {
     "tagName": "lm-popover",
     "name": "LmPopover",
     "summary": "Generic anchored popover with dialog semantics.",

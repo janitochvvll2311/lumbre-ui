@@ -42,6 +42,7 @@ import './list/list.js';
 import './menu/menu.js';
 import './menu/menu-item.js';
 import './option/option.js';
+import './phone-input/phone-input.js';
 import './page-grid/page-grid.js';
 import './pagination/pagination.js';
 import './radio/radio.js';
@@ -165,6 +166,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
     >`,
   ],
   ['lm-option', html`<lm-option value="a" label="A"></lm-option>`],
+  ['lm-phone-input', html`<lm-phone-input label="Phone" country="ES"></lm-phone-input>`],
   ['lm-page-grid', html`<lm-page-grid><div>A</div></lm-page-grid>`],
   ['lm-panel', html`<lm-panel heading="Inspector" closable><p>Body</p></lm-panel>`],
   [

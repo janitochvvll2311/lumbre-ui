@@ -40,6 +40,7 @@ export { Pagination } from './pagination.js';
 export { Panel } from './panel.js';
 export { PanelGroup } from './panel-group.js';
 export { PanelZone } from './panel-zone.js';
+export { PhoneInput } from './phone-input.js';
 export { Popover } from './popover.js';
 export { Progress } from './progress.js';
 export { Radio } from './radio.js';

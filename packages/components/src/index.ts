@@ -33,6 +33,7 @@ export * from './input/index.js';
 export * from './list/index.js';
 export * from './menu/index.js';
 export * from './option/index.js';
+export * from './phone-input/index.js';
 export * from './page-grid/index.js';
 export * from './pagination/index.js';
 export * from './panel/index.js';

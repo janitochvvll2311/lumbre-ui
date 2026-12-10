@@ -43,6 +43,11 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
         description: 'Etiquetas, ayuda, errores y coordinación de formularios.',
       },
       { id: 'input', title: 'Input', description: 'Entrada de texto y tipos nativos.' },
+      {
+        id: 'phone-input',
+        title: 'Phone input',
+        description: 'Teléfono internacional con selector de país y valor E.164.',
+      },
       { id: 'textarea', title: 'Textarea', description: 'Entrada de varias líneas.' },
       { id: 'checkbox', title: 'Checkbox', description: 'Selección booleana o múltiple.' },
       { id: 'switch', title: 'Switch', description: 'Ajustes booleanos inmediatos.' },

@@ -1,0 +1,120 @@
+# Phone input
+
+Status: **experimental**.
+
+`<lm-phone-input>` is a form-associated international phone input with a
+country selector. It stores a canonical E.164 value while showing a national or
+international format.
+
+## Installation
+
+```ts
+import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/components/phone-input';
+```
+
+## Examples
+
+```html
+<lm-phone-input label="Phone" name="phone" country="ES"></lm-phone-input>
+
+<lm-phone-input
+  label="Phone"
+  name="phone"
+  country="ES"
+  format="international"
+  help-text="Include the country code if you move."
+></lm-phone-input>
+```
+
+Required with validation:
+
+```html
+<lm-phone-input label="Contact phone" name="phone" country="US" required> </lm-phone-input>
+```
+
+React:
+
+```tsx
+<PhoneInput
+  label="Phone"
+  name="phone"
+  country="ES"
+  onLmChange={(event) => setPhone(event.detail.value)}
+/>
+```
+
+## API
+
+### Attributes and properties
+
+| Attribute       | Property       | Type                        | Default    |
+| --------------- | -------------- | --------------------------- | ---------- |
+| `value`         | `value`        | E.164 string                | `""`       |
+| `country`       | `country`      | ISO 3166-1 alpha-2          | `""`       |
+| `format`        | `format`       | `national \| international` | `national` |
+| `size`          | `size`         | `sm \| md \| lg`            | `md`       |
+| `name`          | `name`         | `string`                    | `""`       |
+| `label`         | `label`        | `string`                    | `""`       |
+| `required`      | `required`     | `boolean`                   | `false`    |
+| `disabled`      | `disabled`     | `boolean`                   | `false`    |
+| `readonly`      | `readonly`     | `boolean`                   | `false`    |
+| `placeholder`   | `placeholder`  | `string`                    | `""`       |
+| `autocomplete`  | `autocomplete` | `string`                    | `tel`      |
+| `invalid`       | `invalid`      | `boolean`                   | `false`    |
+| `error-message` | `errorMessage` | `string`                    | `""`       |
+
+### Parts
+
+| Part        | Description                      |
+| ----------- | -------------------------------- |
+| `field`     | Label, control and help wrapper. |
+| `label`     | Visible label.                   |
+| `required`  | Required indicator.              |
+| `control`   | Control frame.                   |
+| `country`   | Country selector.                |
+| `flag`      | Selected country flag.           |
+| `input`     | Native phone input.              |
+| `help-text` | Help or error message.           |
+
+### CSS custom properties
+
+| Property                  | Description         |
+| ------------------------- | ------------------- |
+| `--lm-phone-input-height` | Control height.     |
+| `--lm-phone-input-bg`     | Control background. |
+| `--lm-phone-input-fg`     | Text color.         |
+| `--lm-phone-input-border` | Border color.       |
+
+## Behavior
+
+- `value` is always canonical E.164 when it can be validated.
+- National input such as `600 123 456` uses `country` as the default region.
+- Input is left as typed while editing. On blur or Enter it is normalized and
+  formatted according to `format`.
+- Pasting an international number updates the country selector when it can be
+  inferred.
+- Invalid or incomplete numbers keep `value` empty and show a localized error
+  after the field is touched.
+- The country selector uses localized country names and calling codes.
+- `formResetCallback` restores the default `value` attribute.
+
+## Events
+
+| Event       | Detail             | When              |
+| ----------- | ------------------ | ----------------- |
+| `lm-input`  | `{ value, text }`  | On every edit.    |
+| `lm-change` | `{ value, valid }` | On blur or Enter. |
+
+## Accessibility
+
+- The phone input uses the field label and the standard help/error wiring.
+- The country selector has its own accessible “Country” label.
+- The flag is decorative and duplicates the selected country name.
+- Required, invalid and described-by state are exposed on the native input.
+
+## Related
+
+- [Format phone](./format-phone.md)
+- [Flag](./flag.md)
+- [Field](./field.md)

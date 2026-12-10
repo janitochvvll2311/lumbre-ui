@@ -422,6 +422,14 @@
   <source>Preview unavailable</source>
   <target state="translated">Vista previa no disponible</target>
 </trans-unit>
+<trans-unit id="phoneInput.invalid">
+  <source>Enter a valid phone number</source>
+  <target state="translated">Introduce un número de teléfono válido</target>
+</trans-unit>
+<trans-unit id="phoneInput.country">
+  <source>Country</source>
+  <target state="translated">País</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

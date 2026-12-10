@@ -45,6 +45,7 @@ Decision values:
 | `lm-field`             | Label, help, error and ARIA wiring for custom controls | Any form control              | Keep                |
 | `lm-form`              | Native form coordination and reset                     | All form controls             | Keep                |
 | `lm-input`             | Single-line text and common input types                | Field, form, popover          | Keep                |
+| `lm-phone-input`       | International phone input with country selector        | Field, form, flag             | Keep (experimental) |
 | `lm-textarea`          | Multi-line text                                        | Field, form                   | Keep                |
 | `lm-checkbox`          | Boolean or multi-select                                | Field, form                   | Keep                |
 | `lm-dropzone`          | Generic drop area for files, links and custom payloads | File picker, form             | Keep (experimental) |
