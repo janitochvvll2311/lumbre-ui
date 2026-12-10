@@ -89,13 +89,11 @@ describe('DropzoneController in the browser', () => {
     const onDrop = vi.fn();
     const controller = new DropzoneController(host, { paste: true, onDrop });
 
-    host.dispatchEvent(
-      new ClipboardEvent('paste', {
-        bubbles: true,
-        cancelable: true,
-        clipboardData: transferWithFile('pasted.txt'),
-      }),
-    );
+    const paste = new Event('paste', { bubbles: true, cancelable: true });
+    Object.defineProperty(paste, 'clipboardData', {
+      value: transferWithFile('pasted.txt'),
+    });
+    host.dispatchEvent(paste);
     await settle();
 
     expect(onDrop).toHaveBeenCalled();
