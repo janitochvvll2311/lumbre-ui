@@ -624,6 +624,191 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/badge/badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A compact label for status, counts or categories.\n\nThe default slot holds the badge content. Badges are not interactive; use a\nbutton or link when the label needs an action.",
+          "name": "LmBadge",
+          "cssProperties": [
+            {
+              "description": "Background color.",
+              "name": "--lm-badge-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--lm-badge-color"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-badge-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-badge-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The badge container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The badge content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeTone"
+              },
+              "description": "Semantic color.",
+              "default": "'neutral'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'soft'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "description": "Badge size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pill",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses a fully rounded shape.",
+              "default": "false",
+              "attribute": "pill",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "BadgeTone"
+              },
+              "description": "Semantic color.",
+              "default": "'neutral'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "description": "Visual treatment.",
+              "default": "'soft'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "description": "Badge size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "pill",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses a fully rounded shape.",
+              "default": "false",
+              "fieldName": "pill"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-badge",
+          "customElement": true,
+          "summary": "Compact status or category label with tones and variants."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBadge",
+          "declaration": {
+            "name": "LmBadge",
+            "module": "packages/components/src/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/badge/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBadge",
+          "declaration": {
+            "name": "LmBadge",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeSize",
+          "declaration": {
+            "name": "BadgeSize",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeTone",
+          "declaration": {
+            "name": "BadgeTone",
+            "module": "./badge.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BadgeVariant",
+          "declaration": {
+            "name": "BadgeVariant",
+            "module": "./badge.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/alert/alert.ts",
       "declarations": [
         {
@@ -820,191 +1005,6 @@
           "declaration": {
             "name": "AlertTone",
             "module": "./alert.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/badge/badge.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A compact label for status, counts or categories.\n\nThe default slot holds the badge content. Badges are not interactive; use a\nbutton or link when the label needs an action.",
-          "name": "LmBadge",
-          "cssProperties": [
-            {
-              "description": "Background color.",
-              "name": "--lm-badge-bg"
-            },
-            {
-              "description": "Text color.",
-              "name": "--lm-badge-color"
-            },
-            {
-              "description": "Border color.",
-              "name": "--lm-badge-border"
-            },
-            {
-              "description": "Corner radius.",
-              "name": "--lm-badge-radius"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The badge container.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The badge content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeTone"
-              },
-              "description": "Semantic color.",
-              "default": "'neutral'",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "variant",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'soft'",
-              "attribute": "variant",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "BadgeSize"
-              },
-              "description": "Badge size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "pill",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Uses a fully rounded shape.",
-              "default": "false",
-              "attribute": "pill",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "tone",
-              "type": {
-                "text": "BadgeTone"
-              },
-              "description": "Semantic color.",
-              "default": "'neutral'",
-              "fieldName": "tone"
-            },
-            {
-              "name": "variant",
-              "type": {
-                "text": "BadgeVariant"
-              },
-              "description": "Visual treatment.",
-              "default": "'soft'",
-              "fieldName": "variant"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "BadgeSize"
-              },
-              "description": "Badge size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "pill",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Uses a fully rounded shape.",
-              "default": "false",
-              "fieldName": "pill"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-badge",
-          "customElement": true,
-          "summary": "Compact status or category label with tones and variants."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmBadge",
-          "declaration": {
-            "name": "LmBadge",
-            "module": "packages/components/src/badge/badge.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/badge/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmBadge",
-          "declaration": {
-            "name": "LmBadge",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeSize",
-          "declaration": {
-            "name": "BadgeSize",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeTone",
-          "declaration": {
-            "name": "BadgeTone",
-            "module": "./badge.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "BadgeVariant",
-          "declaration": {
-            "name": "BadgeVariant",
-            "module": "./badge.js"
           }
         }
       ]
@@ -19667,6 +19667,203 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/relative-time/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmRelativeTime",
+          "declaration": {
+            "name": "LmRelativeTime",
+            "module": "./relative-time.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RelativeTimeFormat",
+          "declaration": {
+            "name": "RelativeTimeFormat",
+            "module": "./relative-time.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RelativeTimeNumeric",
+          "declaration": {
+            "name": "RelativeTimeNumeric",
+            "module": "./relative-time.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/relative-time/relative-time.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Formats a date relative to now with `Intl.RelativeTimeFormat`.\n\nSet `sync` to refresh the output periodically while the element is\nconnected. Synchronization runs only in the browser.",
+          "name": "LmRelativeTime",
+          "cssParts": [
+            {
+              "description": "The formatted text.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "date",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Date string or timestamp.",
+              "default": "''",
+              "attribute": "date"
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "RelativeTimeFormat"
+              },
+              "description": "Relative time style.",
+              "default": "'long'",
+              "attribute": "format"
+            },
+            {
+              "kind": "field",
+              "name": "numeric",
+              "privacy": "public",
+              "type": {
+                "text": "RelativeTimeNumeric"
+              },
+              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
+              "default": "'auto'",
+              "attribute": "numeric"
+            },
+            {
+              "kind": "field",
+              "name": "sync",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Refreshes the output periodically while connected.",
+              "default": "false",
+              "attribute": "sync"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "timer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "startTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "stopTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "date",
+              "type": {
+                "text": "string"
+              },
+              "description": "Date string or timestamp.",
+              "default": "''",
+              "fieldName": "date"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "RelativeTimeFormat"
+              },
+              "description": "Relative time style.",
+              "default": "'long'",
+              "fieldName": "format"
+            },
+            {
+              "name": "numeric",
+              "type": {
+                "text": "RelativeTimeNumeric"
+              },
+              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
+              "default": "'auto'",
+              "fieldName": "numeric"
+            },
+            {
+              "name": "sync",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Refreshes the output periodically while connected.",
+              "default": "false",
+              "fieldName": "sync"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "fieldName": "locale"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-relative-time",
+          "customElement": true,
+          "summary": "Localized relative time such as \"3 days ago\" or \"in 2 hours\"."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmRelativeTime",
+          "declaration": {
+            "name": "LmRelativeTime",
+            "module": "packages/components/src/relative-time/relative-time.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/radio-group/index.ts",
       "declarations": [],
       "exports": [
@@ -20517,203 +20714,6 @@
           "declaration": {
             "name": "LmRadioGroup",
             "module": "packages/components/src/radio-group/radio-group.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/relative-time/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmRelativeTime",
-          "declaration": {
-            "name": "LmRelativeTime",
-            "module": "./relative-time.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "RelativeTimeFormat",
-          "declaration": {
-            "name": "RelativeTimeFormat",
-            "module": "./relative-time.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "RelativeTimeNumeric",
-          "declaration": {
-            "name": "RelativeTimeNumeric",
-            "module": "./relative-time.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/relative-time/relative-time.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Formats a date relative to now with `Intl.RelativeTimeFormat`.\n\nSet `sync` to refresh the output periodically while the element is\nconnected. Synchronization runs only in the browser.",
-          "name": "LmRelativeTime",
-          "cssParts": [
-            {
-              "description": "The formatted text.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "date",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Date string or timestamp.",
-              "default": "''",
-              "attribute": "date"
-            },
-            {
-              "kind": "field",
-              "name": "format",
-              "privacy": "public",
-              "type": {
-                "text": "RelativeTimeFormat"
-              },
-              "description": "Relative time style.",
-              "default": "'long'",
-              "attribute": "format"
-            },
-            {
-              "kind": "field",
-              "name": "numeric",
-              "privacy": "public",
-              "type": {
-                "text": "RelativeTimeNumeric"
-              },
-              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
-              "default": "'auto'",
-              "attribute": "numeric"
-            },
-            {
-              "kind": "field",
-              "name": "sync",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Refreshes the output periodically while connected.",
-              "default": "false",
-              "attribute": "sync"
-            },
-            {
-              "kind": "field",
-              "name": "locale",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "attribute": "locale"
-            },
-            {
-              "kind": "field",
-              "name": "timer",
-              "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "startTimer",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "stopTimer",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "date",
-              "type": {
-                "text": "string"
-              },
-              "description": "Date string or timestamp.",
-              "default": "''",
-              "fieldName": "date"
-            },
-            {
-              "name": "format",
-              "type": {
-                "text": "RelativeTimeFormat"
-              },
-              "description": "Relative time style.",
-              "default": "'long'",
-              "fieldName": "format"
-            },
-            {
-              "name": "numeric",
-              "type": {
-                "text": "RelativeTimeNumeric"
-              },
-              "description": "Always returns a numeric value or allows \"yesterday\"-style output.",
-              "default": "'auto'",
-              "fieldName": "numeric"
-            },
-            {
-              "name": "sync",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Refreshes the output periodically while connected.",
-              "default": "false",
-              "fieldName": "sync"
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "fieldName": "locale"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-relative-time",
-          "customElement": true,
-          "summary": "Localized relative time such as \"3 days ago\" or \"in 2 hours\"."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmRelativeTime",
-          "declaration": {
-            "name": "LmRelativeTime",
-            "module": "packages/components/src/relative-time/relative-time.ts"
           }
         }
       ]
@@ -23525,6 +23525,114 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/spinner/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSpinner",
+          "declaration": {
+            "name": "LmSpinner",
+            "module": "./spinner.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SpinnerSize",
+          "declaration": {
+            "name": "SpinnerSize",
+            "module": "./spinner.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/spinner/spinner.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A loading indicator with a status role.",
+          "name": "LmSpinner",
+          "cssProperties": [
+            {
+              "description": "Spinner width and height.",
+              "name": "--lm-spinner-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The spinning element.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "SpinnerSize"
+              },
+              "description": "Spinner size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible loading message.",
+              "default": "''",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "SpinnerSize"
+              },
+              "description": "Spinner size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible loading message.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-spinner",
+          "customElement": true,
+          "summary": "Accessible loading spinner."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSpinner",
+          "declaration": {
+            "name": "LmSpinner",
+            "module": "packages/components/src/spinner/spinner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/switch/index.ts",
       "declarations": [],
       "exports": [
@@ -24299,114 +24407,6 @@
           "declaration": {
             "name": "LmSwitch",
             "module": "packages/components/src/switch/switch.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/spinner/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSpinner",
-          "declaration": {
-            "name": "LmSpinner",
-            "module": "./spinner.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "SpinnerSize",
-          "declaration": {
-            "name": "SpinnerSize",
-            "module": "./spinner.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/spinner/spinner.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A loading indicator with a status role.",
-          "name": "LmSpinner",
-          "cssProperties": [
-            {
-              "description": "Spinner width and height.",
-              "name": "--lm-spinner-size"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The spinning element.",
-              "name": "base"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "SpinnerSize"
-              },
-              "description": "Spinner size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible loading message.",
-              "default": "''",
-              "attribute": "label"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "size",
-              "type": {
-                "text": "SpinnerSize"
-              },
-              "description": "Spinner size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible loading message.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-spinner",
-          "customElement": true,
-          "summary": "Accessible loading spinner."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmSpinner",
-          "declaration": {
-            "name": "LmSpinner",
-            "module": "packages/components/src/spinner/spinner.ts"
           }
         }
       ]
@@ -28679,6 +28679,15 @@
               "type": {
                 "text": "number"
               }
+            },
+            {
+              "kind": "field",
+              "name": "initialized",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
             },
             {
               "kind": "field",
