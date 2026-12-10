@@ -55,9 +55,10 @@ describe('lm-color-picker', () => {
     expect(picker.value).toBe('#ff000080');
   });
 
-  it('opens the controls and emits preset colors', async () => {
+  it('opens the controls and commits a preset on Done', async () => {
     const picker = createPicker({ value: '#ff0000' });
     picker.presets = ['#00ff00', '#0000ff'];
+    picker.confirmation = 'always';
     await picker.updateComplete;
 
     const onOpen = vi.fn();
@@ -73,16 +74,41 @@ describe('lm-color-picker', () => {
       presentation: 'popover',
     });
     expect(picker.shadowRoot?.querySelector('[part="area"]')).not.toBeNull();
+    expect(picker.shadowRoot?.querySelector('[part="footer"]')).not.toBeNull();
 
     picker.shadowRoot?.querySelectorAll<HTMLButtonElement>('[part="preset"]')[1]?.click();
     await picker.updateComplete;
 
-    expect(picker.value).toBe('#0000ff');
-    expect((onChange.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ value: '#0000ff' });
+    expect(picker.value).toBe('#ff0000');
+    expect(onChange).not.toHaveBeenCalled();
 
     picker.shadowRoot?.querySelector<HTMLButtonElement>('.done')?.click();
     await picker.updateComplete;
+
+    expect(picker.value).toBe('#0000ff');
     expect(picker.open).toBe(false);
+    expect((onChange.mock.lastCall?.[0] as CustomEvent).detail).toEqual({ value: '#0000ff' });
+  });
+
+  it('cancels a color draft without emitting a change', async () => {
+    const picker = createPicker({ value: '#ff0000' });
+    picker.presets = ['#00ff00'];
+    picker.confirmation = 'always';
+    await picker.updateComplete;
+
+    const onChange = vi.fn();
+    picker.addEventListener('lm-change', onChange);
+    picker.open = true;
+    await picker.updateComplete;
+
+    picker.shadowRoot?.querySelectorAll<HTMLButtonElement>('[part="preset"]')[0]?.click();
+    await picker.updateComplete;
+    picker.shadowRoot?.querySelector<HTMLButtonElement>('.cancel')?.click();
+    await picker.updateComplete;
+
+    expect(picker.value).toBe('#ff0000');
+    expect(picker.open).toBe(false);
+    expect(onChange).not.toHaveBeenCalled();
   });
 
   it('commits a valid textual value and rejects an invalid one', async () => {

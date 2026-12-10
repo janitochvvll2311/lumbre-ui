@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
 import { resetViewport, setViewport } from '@test-utils/viewport';
@@ -60,13 +60,13 @@ describe('lm-date-picker in the browser', () => {
 
   it('selects a date with the keyboard and restores focus', async () => {
     const picker = createPicker({ value: '2026-12-09' });
+    picker.confirmation = 'never';
     await picker.updateComplete;
 
     picker.focus();
     await userEvent.keyboard('{Enter}');
     await picker.updateComplete;
     await new Promise((resolve) => setTimeout(resolve, 0));
-
     const calendar = picker.shadowRoot?.querySelector('lm-calendar') as LmCalendar;
     expect(calendar).not.toBeNull();
 
@@ -116,6 +116,33 @@ describe('lm-date-picker in the browser', () => {
 
     expect(picker.open).toBe(false);
     expect(document.body.style.overflow).toBe('');
+  });
+
+  it('requires confirmation on mobile sheets by default', async () => {
+    setViewport('mobile');
+    const picker = createPicker({ value: '2026-12-09' });
+    const onChange = vi.fn();
+    picker.addEventListener('lm-change', onChange);
+    await picker.updateComplete;
+
+    picker.click();
+    await picker.updateComplete;
+    expect(picker.resolvedPresentation).toBe('sheet');
+    expect(picker.requiresConfirmation).toBe(true);
+    expect(picker.shadowRoot?.querySelector('[part="footer"]')).not.toBeNull();
+
+    const calendar = picker.shadowRoot?.querySelector('lm-calendar') as LmCalendar;
+    await calendar.updateComplete;
+    calendar.shadowRoot?.querySelector<HTMLButtonElement>('[data-date="2026-12-15"]')?.click();
+    await picker.updateComplete;
+
+    expect(picker.value).toBe('2026-12-09');
+    expect(onChange).not.toHaveBeenCalled();
+
+    picker.shadowRoot?.querySelector<HTMLButtonElement>('.done')?.click();
+    await picker.updateComplete;
+    expect(picker.value).toBe('2026-12-15');
+    expect(onChange).toHaveBeenCalledTimes(1);
   });
 
   it('reports required and range validity in a form', async () => {

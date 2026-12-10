@@ -53,6 +53,7 @@ Use a swatch without the form control:
 | --------------- | -------------- | -------------------------- | ------- | --------------------------------------------- |
 | `size`          | `size`         | `sm \| md \| lg`           | `md`    | Control size                                  |
 | `presentation`  | `presentation` | `auto \| popover \| sheet` | `auto`  | Presentation request                          |
+| `confirmation`  | `confirmation` | `auto \| always \| never`  | `auto`  | Confirmation policy                           |
 | `name`          | `name`         | `string`                   | `""`    | Form field name                               |
 | `value`         | `value`        | `string`                   | `""`    | Canonical hex color                           |
 | `alpha`         | `alpha`        | `boolean`                  | `false` | Enables alpha and 8-digit hex                 |
@@ -102,32 +103,38 @@ Use a swatch without the form control:
 
 ### Parts
 
-| Part           | Description                     |
-| -------------- | ------------------------------- |
-| `field`        | Label, trigger and help wrapper |
-| `label`        | Visible label                   |
-| `required`     | Required indicator              |
-| `trigger`      | Trigger button                  |
-| `swatch`       | Trigger color swatch            |
-| `value`        | Selected color or placeholder   |
-| `help-text`    | Help or error message           |
-| `surface`      | Floating surface                |
-| `popover`      | Anchored popover panel          |
-| `backdrop`     | Sheet backdrop                  |
-| `sheet`        | Sheet panel                     |
-| `sheet-header` | Sheet title and close row       |
-| `sheet-title`  | Sheet title                     |
-| `close`        | Sheet close button              |
-| `body`         | Controls wrapper                |
-| `area`         | Saturation and brightness area  |
-| `thumb`        | Area thumb                      |
-| `hue`          | Hue slider                      |
-| `alpha`        | Alpha slider                    |
-| `value-input`  | Textual color input             |
-| `presets`      | Preset list                     |
-| `preset`       | A preset button                 |
-| `footer`       | Confirmation row                |
-| `done`         | Confirmation button             |
+| Part           | Description                          |
+| -------------- | ------------------------------------ |
+| `field`        | Label, trigger and help wrapper      |
+| `label`        | Visible label                        |
+| `required`     | Required indicator                   |
+| `trigger`      | Trigger button                       |
+| `swatch`       | Trigger color swatch                 |
+| `value`        | Selected color or placeholder        |
+| `help-text`    | Help or error message                |
+| `surface`      | Floating surface                     |
+| `popover`      | Anchored popover panel               |
+| `backdrop`     | Sheet backdrop                       |
+| `sheet`        | Sheet panel                          |
+| `sheet-header` | Sheet title and close row            |
+| `sheet-title`  | Sheet title                          |
+| `close`        | Sheet close button                   |
+| `body`         | Controls wrapper                     |
+| `area`         | Saturation and brightness area       |
+| `thumb`        | Area thumb                           |
+| `hue`          | Hue slider                           |
+| `alpha`        | Alpha slider                         |
+| `value-input`  | Textual color input                  |
+| `presets`      | Preset list                          |
+| `preset`       | A preset button                      |
+| `footer`       | Confirmation row, only when required |
+| `cancel`       | Restores the previous color          |
+| `done`         | Commits the draft color              |
+
+The footer follows the shared [confirmation rule](../form-controls.md#picker-confirmation):
+`auto` shows Cancel/Done on sheets, `always` shows it everywhere and `never`
+commits immediately with no footer. `requiresConfirmation` exposes the
+effective decision.
 
 ### CSS custom properties
 

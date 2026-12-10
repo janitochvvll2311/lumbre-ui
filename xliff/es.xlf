@@ -262,10 +262,6 @@
   <source>Choose a time</source>
   <target state="translated">Elige una hora</target>
 </trans-unit>
-<trans-unit id="timePicker.done">
-  <source>Done</source>
-  <target state="translated">Hecho</target>
-</trans-unit>
 <trans-unit id="table.label">
   <source>Table</source>
   <target state="translated">Tabla</target>
@@ -321,10 +317,6 @@
 <trans-unit id="colorPicker.presets">
   <source>Presets</source>
   <target state="translated">Preajustes</target>
-</trans-unit>
-<trans-unit id="colorPicker.done">
-  <source>Done</source>
-  <target state="translated">Hecho</target>
 </trans-unit>
 <trans-unit id="timezoneList.label">
   <source>Time zone</source>
@@ -417,6 +409,14 @@
 <trans-unit id="filePicker.invalid">
   <source>Invalid file selection.</source>
   <target state="translated">Selección de archivos no válida.</target>
+</trans-unit>
+<trans-unit id="picker.cancel">
+  <source>Cancel</source>
+  <target state="translated">Cancelar</target>
+</trans-unit>
+<trans-unit id="picker.done">
+  <source>Done</source>
+  <target state="translated">Hecho</target>
 </trans-unit>
 </body>
 </file>

@@ -1383,6 +1383,12 @@ export const components: ComponentDoc[] = [
         "description": "Accessible name when no visible label is rendered."
       },
       {
+        "name": "confirmation",
+        "type": "PickerConfirmation",
+        "default": "'auto'",
+        "description": "Confirmation policy: auto, always or never."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -1487,6 +1493,12 @@ export const components: ComponentDoc[] = [
         "description": "Accessible name when no visible label is rendered."
       },
       {
+        "name": "confirmation",
+        "type": "PickerConfirmation",
+        "default": "'auto'",
+        "description": "Confirmation policy: auto, always or never."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -1577,6 +1589,12 @@ export const components: ComponentDoc[] = [
         "description": "Marks the control as required."
       },
       {
+        "name": "requiresConfirmation",
+        "type": "boolean",
+        "default": "",
+        "description": "Whether the open picker requires an explicit confirmation."
+      },
+      {
         "name": "resolvedPresentation",
         "type": "'popover' | 'sheet'",
         "default": "",
@@ -1659,6 +1677,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The controls wrapper."
+      },
+      {
+        "name": "cancel",
+        "type": "",
+        "default": "",
+        "description": "The cancel button."
       },
       {
         "name": "close",
@@ -2003,6 +2027,12 @@ export const components: ComponentDoc[] = [
         "description": "Accessible name when no visible label is rendered."
       },
       {
+        "name": "confirmation",
+        "type": "PickerConfirmation",
+        "default": "'auto'",
+        "description": "Confirmation policy: auto, always or never."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -2107,6 +2137,12 @@ export const components: ComponentDoc[] = [
         "description": "Accessible name when no visible label is rendered."
       },
       {
+        "name": "confirmation",
+        "type": "PickerConfirmation",
+        "default": "'auto'",
+        "description": "Confirmation policy: auto, always or never."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -2203,6 +2239,12 @@ export const components: ComponentDoc[] = [
         "description": "Marks the control as required."
       },
       {
+        "name": "requiresConfirmation",
+        "type": "boolean",
+        "default": "",
+        "description": "Whether the open picker requires an explicit confirmation."
+      },
+      {
         "name": "resolvedPresentation",
         "type": "'popover' | 'sheet'",
         "default": "",
@@ -2275,16 +2317,34 @@ export const components: ComponentDoc[] = [
         "description": "The nested calendar element."
       },
       {
+        "name": "cancel",
+        "type": "",
+        "default": "",
+        "description": "The cancel button."
+      },
+      {
         "name": "close",
         "type": "",
         "default": "",
         "description": "The sheet close button."
       },
       {
+        "name": "done",
+        "type": "",
+        "default": "",
+        "description": "The confirmation button."
+      },
+      {
         "name": "field",
         "type": "",
         "default": "",
         "description": "The label, trigger and help wrapper."
+      },
+      {
+        "name": "footer",
+        "type": "",
+        "default": "",
+        "description": "The confirmation row when required."
       },
       {
         "name": "help-text",
@@ -2391,6 +2451,12 @@ export const components: ComponentDoc[] = [
         "type": "string",
         "default": "''",
         "description": "Accessible name when no visible label is rendered."
+      },
+      {
+        "name": "confirmation",
+        "type": "PickerConfirmation",
+        "default": "'auto'",
+        "description": "Confirmation policy: auto, always or never."
       },
       {
         "name": "disabled",
@@ -2521,6 +2587,12 @@ export const components: ComponentDoc[] = [
         "description": "Accessible name when no visible label is rendered."
       },
       {
+        "name": "confirmation",
+        "type": "PickerConfirmation",
+        "default": "'auto'",
+        "description": "Confirmation policy: auto, always or never."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -2629,6 +2701,12 @@ export const components: ComponentDoc[] = [
         "description": "Marks the control as required."
       },
       {
+        "name": "requiresConfirmation",
+        "type": "boolean",
+        "default": "",
+        "description": "Whether the open picker requires an explicit confirmation."
+      },
+      {
         "name": "resolvedPresentation",
         "type": "'popover' | 'sheet'",
         "default": "",
@@ -2713,16 +2791,34 @@ export const components: ComponentDoc[] = [
         "description": "The nested calendar element."
       },
       {
+        "name": "cancel",
+        "type": "",
+        "default": "",
+        "description": "The cancel button."
+      },
+      {
         "name": "close",
         "type": "",
         "default": "",
         "description": "The sheet close button."
       },
       {
+        "name": "done",
+        "type": "",
+        "default": "",
+        "description": "The confirmation button."
+      },
+      {
         "name": "field",
         "type": "",
         "default": "",
         "description": "The label, trigger and help wrapper."
+      },
+      {
+        "name": "footer",
+        "type": "",
+        "default": "",
+        "description": "The confirmation row when required."
       },
       {
         "name": "help-text",
@@ -9627,6 +9723,12 @@ export const components: ComponentDoc[] = [
         "description": "Accessible name when no visible label is rendered."
       },
       {
+        "name": "confirmation",
+        "type": "PickerConfirmation",
+        "default": "'auto'",
+        "description": "Confirmation policy: auto, always or never."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -9743,6 +9845,12 @@ export const components: ComponentDoc[] = [
         "description": "Accessible name when no visible label is rendered."
       },
       {
+        "name": "confirmation",
+        "type": "PickerConfirmation",
+        "default": "'auto'",
+        "description": "Confirmation policy: auto, always or never."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -9845,6 +9953,12 @@ export const components: ComponentDoc[] = [
         "description": "Marks the control as required."
       },
       {
+        "name": "requiresConfirmation",
+        "type": "boolean",
+        "default": "",
+        "description": "Whether the open picker requires an explicit confirmation."
+      },
+      {
         "name": "resolvedHourFormat",
         "type": "'12' | '24'",
         "default": "",
@@ -9921,6 +10035,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The sheet backdrop."
+      },
+      {
+        "name": "cancel",
+        "type": "",
+        "default": "",
+        "description": "The cancel button."
       },
       {
         "name": "close",
@@ -10226,6 +10346,12 @@ export const components: ComponentDoc[] = [
         "description": "Accessible name when no visible label is rendered."
       },
       {
+        "name": "confirmation",
+        "type": "PickerConfirmation",
+        "default": "'auto'",
+        "description": "Confirmation policy: auto, always or never."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -10336,6 +10462,12 @@ export const components: ComponentDoc[] = [
         "description": "Accessible name when no visible label is rendered."
       },
       {
+        "name": "confirmation",
+        "type": "PickerConfirmation",
+        "default": "'auto'",
+        "description": "Confirmation policy: auto, always or never."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -10426,6 +10558,12 @@ export const components: ComponentDoc[] = [
         "description": "Marks the control as required."
       },
       {
+        "name": "requiresConfirmation",
+        "type": "boolean",
+        "default": "",
+        "description": "Whether the open picker requires an explicit confirmation."
+      },
+      {
         "name": "resolvedPresentation",
         "type": "'popover' | 'sheet'",
         "default": "",
@@ -10504,16 +10642,34 @@ export const components: ComponentDoc[] = [
         "description": "The sheet backdrop."
       },
       {
+        "name": "cancel",
+        "type": "",
+        "default": "",
+        "description": "The cancel button."
+      },
+      {
         "name": "close",
         "type": "",
         "default": "",
         "description": "The sheet close button."
       },
       {
+        "name": "done",
+        "type": "",
+        "default": "",
+        "description": "The confirmation button."
+      },
+      {
         "name": "field",
         "type": "",
         "default": "",
         "description": "The label, trigger and help wrapper."
+      },
+      {
+        "name": "footer",
+        "type": "",
+        "default": "",
+        "description": "The confirmation row when required."
       },
       {
         "name": "help-text",

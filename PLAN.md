@@ -627,6 +627,7 @@ Estado: **en curso**.
 - [x] `lm-color-picker` — control asociativo con área HSV, alfa opcional, presets, formatos y cuentagotas.
 - [x] `lm-dropzone` + `DropzoneController` — área y controlador genéricos para ficheros, enlaces, texto, HTML y payloads propios; directorios opt-in.
 - [x] `lm-file-picker` — control asociativo con dropzone opcional, selección nativa, validación por tipo/tamaño/cantidad y lista de rechazados.
+- [x] Confirmación común de pickers — `confirmation="auto"`: sheet confirma, popover no; `always`/`never` fuerzan el flujo.
 - [ ] `lm-phone-input` — teléfono internacional con selector de país, prefijo, formato y validación.
 - [ ] `lm-map` — vista de mapas con capas, marcadores y controles de zoom.
 - [ ] `lm-chart` — gráficos accesibles con ejes, series, tooltip y leyenda.
@@ -793,3 +794,4 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-09 | `lm-dropzone` + `DropzoneController` genéricos             | Payloads de ficheros, enlaces, texto, HTML y MIME propio; directorios opt-in con límites            |
 | 2026-12-10 | Confirmación común de pickers                              | `confirmation="auto"`: sheet confirma, popover no; `always`/`never` permiten forzar el flujo        |
 | 2026-12-10 | `lm-file-picker` sobre dropzone e input nativo             | Validación compartida, lista de rechazados y `FormData` con todos los ficheros bajo el mismo nombre |
+| 2026-12-10 | Confirmación de pickers implementada en los cinco pickers  | `ConfirmationDraft` en core: sheet confirma, popover no; `always`/`never` y footer Cancel/Done      |

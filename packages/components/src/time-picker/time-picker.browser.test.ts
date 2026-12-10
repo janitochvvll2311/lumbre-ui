@@ -80,6 +80,7 @@ describe('lm-time-picker in the browser', () => {
 
   it('moves through steps with the arrow keys', async () => {
     const picker = createPicker({ value: '09:30' });
+    picker.confirmation = 'never';
     await picker.updateComplete;
 
     picker.click();

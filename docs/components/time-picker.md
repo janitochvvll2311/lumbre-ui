@@ -74,6 +74,7 @@ Force a presentation:
 | --------------- | -------------- | -------------------------- | -------- | --------------------------------------------- |
 | `size`          | `size`         | `sm \| md \| lg`           | `md`     | Control size                                  |
 | `presentation`  | `presentation` | `auto \| popover \| sheet` | `auto`   | Presentation request                          |
+| `confirmation`  | `confirmation` | `auto \| always \| never`  | `auto`   | Confirmation policy                           |
 | `name`          | `name`         | `string`                   | `""`     | Form field name                               |
 | `value`         | `value`        | `string`                   | `""`     | Selected local time (`HH:mm[:ss]`)            |
 | `label`         | `label`        | `string`                   | `""`     | Visible label                                 |
@@ -126,25 +127,31 @@ Force a presentation:
 
 ### Parts
 
-| Part           | Description                     |
-| -------------- | ------------------------------- |
-| `field`        | Label, trigger and help wrapper |
-| `label`        | Visible label                   |
-| `required`     | Required indicator              |
-| `trigger`      | Trigger button                  |
-| `icon`         | Clock icon                      |
-| `value`        | Selected time or placeholder    |
-| `help-text`    | Help or error message           |
-| `surface`      | Floating surface                |
-| `popover`      | Anchored popover panel          |
-| `backdrop`     | Sheet backdrop                  |
-| `sheet`        | Sheet panel                     |
-| `sheet-header` | Sheet title and close row       |
-| `sheet-title`  | Sheet title                     |
-| `close`        | Sheet close button              |
-| `list`         | The time list element           |
-| `footer`       | Confirmation row                |
-| `done`         | Confirmation button             |
+| Part           | Description                          |
+| -------------- | ------------------------------------ |
+| `field`        | Label, trigger and help wrapper      |
+| `label`        | Visible label                        |
+| `required`     | Required indicator                   |
+| `trigger`      | Trigger button                       |
+| `icon`         | Clock icon                           |
+| `value`        | Selected time or placeholder         |
+| `help-text`    | Help or error message                |
+| `surface`      | Floating surface                     |
+| `popover`      | Anchored popover panel               |
+| `backdrop`     | Sheet backdrop                       |
+| `sheet`        | Sheet panel                          |
+| `sheet-header` | Sheet title and close row            |
+| `sheet-title`  | Sheet title                          |
+| `close`        | Sheet close button                   |
+| `list`         | The time list element                |
+| `footer`       | Confirmation row, only when required |
+| `cancel`       | Restores the previous time           |
+| `done`         | Commits the draft time               |
+
+The footer follows the shared [confirmation rule](../form-controls.md#picker-confirmation):
+`auto` shows Cancel/Done on sheets, `always` shows it everywhere and `never`
+commits immediately with no footer. `requiresConfirmation` exposes the
+effective decision.
 
 ### CSS custom properties
 
@@ -178,7 +185,8 @@ written to the form.
   `aria-controls`.
 - Focus moves into the vertical step strip on open. Strip navigation is
   documented in [Time list](./time-list.md); Enter confirms and closes.
-- A `Done` button confirms the selection without changing it.
+- When confirmation is required, Cancel/Done commits or restores the draft;
+  otherwise arrow keys and Enter commit immediately.
 - `presentation="auto"` uses a sheet on mobile and a popover otherwise.
 - The sheet is a modal dialog: it traps focus, locks document scroll, closes
   with Escape, the backdrop or the close button and restores focus.

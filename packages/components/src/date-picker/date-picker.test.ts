@@ -70,6 +70,82 @@ describe('lm-date-picker', () => {
     });
   });
 
+  it('keeps a draft until Done when confirmation is always required', async () => {
+    const picker = createPicker({ value: '2026-12-09' });
+    picker.confirmation = 'always';
+    await picker.updateComplete;
+
+    const onChange = vi.fn();
+    picker.addEventListener('lm-change', onChange);
+    picker.shadowRoot?.querySelector<HTMLButtonElement>('.trigger')?.click();
+    await picker.updateComplete;
+
+    expect(picker.requiresConfirmation).toBe(true);
+    expect(picker.shadowRoot?.querySelector('[part="footer"]')).not.toBeNull();
+
+    const calendar = picker.shadowRoot?.querySelector('lm-calendar') as LmCalendar;
+    await calendar.updateComplete;
+    calendar.shadowRoot?.querySelector<HTMLButtonElement>('[data-date="2026-12-15"]')?.click();
+    await picker.updateComplete;
+
+    expect(picker.value).toBe('2026-12-09');
+    expect(onChange).not.toHaveBeenCalled();
+
+    picker.shadowRoot?.querySelector<HTMLButtonElement>('.done')?.click();
+    await picker.updateComplete;
+
+    expect(picker.value).toBe('2026-12-15');
+    expect((onChange.mock.lastCall?.[0] as CustomEvent).detail).toEqual({
+      value: '2026-12-15',
+    });
+  });
+
+  it('cancels a draft without emitting a change', async () => {
+    const picker = createPicker({ value: '2026-12-09' });
+    picker.confirmation = 'always';
+    await picker.updateComplete;
+
+    const onChange = vi.fn();
+    picker.addEventListener('lm-change', onChange);
+    picker.shadowRoot?.querySelector<HTMLButtonElement>('.trigger')?.click();
+    await picker.updateComplete;
+
+    const calendar = picker.shadowRoot?.querySelector('lm-calendar') as LmCalendar;
+    await calendar.updateComplete;
+    calendar.shadowRoot?.querySelector<HTMLButtonElement>('[data-date="2026-12-15"]')?.click();
+    await picker.updateComplete;
+
+    picker.shadowRoot?.querySelector<HTMLButtonElement>('.cancel')?.click();
+    await picker.updateComplete;
+
+    expect(picker.value).toBe('2026-12-09');
+    expect(picker.open).toBe(false);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('commits immediately when confirmation is never, even in a sheet', async () => {
+    const picker = createPicker({ value: '2026-12-09' });
+    picker.confirmation = 'never';
+    picker.presentation = 'sheet';
+    await picker.updateComplete;
+
+    const onChange = vi.fn();
+    picker.addEventListener('lm-change', onChange);
+    picker.shadowRoot?.querySelector<HTMLButtonElement>('.trigger')?.click();
+    await picker.updateComplete;
+
+    expect(picker.requiresConfirmation).toBe(false);
+    expect(picker.shadowRoot?.querySelector('[part="footer"]')).toBeNull();
+
+    const calendar = picker.shadowRoot?.querySelector('lm-calendar') as LmCalendar;
+    await calendar.updateComplete;
+    calendar.shadowRoot?.querySelector<HTMLButtonElement>('[data-date="2026-12-15"]')?.click();
+    await picker.updateComplete;
+
+    expect(picker.value).toBe('2026-12-15');
+    expect(onChange).toHaveBeenCalled();
+  });
+
   it('opens and closes through the open property', async () => {
     const picker = createPicker();
     await picker.updateComplete;

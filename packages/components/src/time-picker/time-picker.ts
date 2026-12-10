@@ -1,14 +1,18 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import {
+  ConfirmationDraft,
   createId,
   defineElement,
   FloatingController,
   floatingStyles,
   formFieldStyles,
   LumbreFormControl,
+  pickerFooterStyles,
   renderFloatingSurface,
+  renderPickerFooter,
   type FloatingAnchor,
   type FormControlControllerOptions,
+  type PickerConfirmation,
 } from '@lumbre-ui/core';
 import { enableLocaleUpdates, getLocale, msg } from '@lumbre-ui/core/i18n';
 import '../time-list/time-list.js';
@@ -69,6 +73,7 @@ const CLOCK_ICON = html`<svg
  * @part close - The sheet close button.
  * @part list - The nested time list element.
  * @part footer - The confirmation row.
+ * @part cancel - The cancel button.
  * @part done - The confirmation button.
  *
  * @cssprop --lm-time-picker-height - Trigger height.
@@ -81,12 +86,13 @@ const CLOCK_ICON = html`<svg
  * @fires lm-close - Emitted when the picker closes. `detail.presentation` is effective.
  */
 export class LmTimePicker extends LumbreFormControl {
-  static styles = [formFieldStyles, floatingStyles, timePickerStyles];
+  static styles = [formFieldStyles, floatingStyles, pickerFooterStyles, timePickerStyles];
 
   static properties = {
     ...LumbreFormControl.properties,
     size: { type: String, reflect: true },
     presentation: { type: String, reflect: true },
+    confirmation: { type: String, reflect: true },
     placeholder: { type: String },
     open: { type: Boolean, reflect: true },
     min: { type: String },
@@ -102,6 +108,8 @@ export class LmTimePicker extends LumbreFormControl {
   declare size: TimePickerSize;
   /** Presentation request: auto, popover or sheet. */
   declare presentation: TimePickerPresentation;
+  /** Confirmation policy: auto, always or never. */
+  declare confirmation: PickerConfirmation;
   /** Text shown when no time is selected. */
   declare placeholder: string;
   /** Whether the picker is open. */
@@ -132,6 +140,7 @@ export class LmTimePicker extends LumbreFormControl {
     focusOnOpen: false,
     restoreFocus: true,
     onOpen: () => {
+      this.timeDraft.open();
       if (!this.open) this.open = true;
       this.emit('lm-open', { presentation: this.resolvedPresentation });
       void this.updateComplete.then(async () => {
@@ -140,6 +149,7 @@ export class LmTimePicker extends LumbreFormControl {
       });
     },
     onClose: () => {
+      this.timeDraft.cancel();
       if (this.open) this.open = false;
       this.emit('lm-close', { presentation: this.resolvedPresentation });
     },
@@ -153,6 +163,20 @@ export class LmTimePicker extends LumbreFormControl {
     },
   });
 
+  private readonly timeDraft = new ConfirmationDraft<string>({
+    mode: () => this.confirmation,
+    presentation: () => this.resolvedPresentation,
+    read: () => this.value,
+    write: (value, emitChange) => {
+      const changed = value !== this.value;
+      this.value = value;
+      this.syncFormValue();
+      this.validate();
+      if (emitChange && changed) this.emit('lm-change', { value });
+      this.requestUpdate();
+    },
+  });
+
   constructor() {
     const options: FormControlControllerOptions = {};
     super(options);
@@ -160,6 +184,7 @@ export class LmTimePicker extends LumbreFormControl {
 
     this.size = 'md';
     this.presentation = 'auto';
+    this.confirmation = 'auto';
     this.placeholder = '';
     this.open = false;
     this.min = '';
@@ -198,6 +223,11 @@ export class LmTimePicker extends LumbreFormControl {
   /** Effective presentation for the current viewport. */
   get resolvedPresentation(): 'popover' | 'sheet' {
     return this.floating.resolvedPresentation;
+  }
+
+  /** Whether the open picker requires an explicit confirmation. */
+  get requiresConfirmation(): boolean {
+    return this.timeDraft.requiresConfirmation;
   }
 
   /** Effective 12 or 24-hour display format. */
@@ -267,12 +297,14 @@ export class LmTimePicker extends LumbreFormControl {
   }
 
   override formResetCallback(): void {
+    this.timeDraft.reset();
     super.formResetCallback();
     this.close();
     this.requestUpdate();
   }
 
   override formStateRestoreCallback(state: string | File | FormData | null): void {
+    this.timeDraft.reset();
     super.formStateRestoreCallback(state);
     this.close();
     this.requestUpdate();
@@ -372,36 +404,50 @@ export class LmTimePicker extends LumbreFormControl {
     const normalized = normalizeTime(value, this.precision, this.step);
     if (!normalized) return;
 
-    const changed = normalized !== this.value;
-    this.value = normalized;
-    this.syncFormValue();
-    this.validate();
-
-    if (changed) this.emit('lm-change', { value: normalized });
+    this.timeDraft.update(normalized);
     this.requestUpdate();
   };
 
   private readonly handleListConfirm = (): void => {
+    this.timeDraft.confirm();
     this.close(true);
   };
 
   private readonly handleDone = (): void => {
+    this.timeDraft.confirm();
+    this.close(true);
+  };
+
+  private readonly handleCancel = (): void => {
+    this.timeDraft.cancel();
     this.close(true);
   };
 
   private readonly handleSheetClose = (): void => {
-    this.close(true);
+    this.handleCancel();
   };
+
+  private isInside(node: EventTarget | null): boolean {
+    if (!(node instanceof Node)) return false;
+    if (this.contains(node) || this.shadowRoot?.contains(node)) return true;
+    const root = node.getRootNode();
+    if (root instanceof ShadowRoot) {
+      const host = root.host;
+      return this === host || this.contains(host) || Boolean(this.shadowRoot?.contains(host));
+    }
+    return false;
+  }
 
   private readonly handleFocusOut = (event: FocusEvent): void => {
     if (!this.open) return;
     const next = event.relatedTarget;
-    if (next instanceof Node && this.contains(next)) return;
+    if (this.isInside(next)) return;
 
     queueMicrotask(() => {
       if (!this.open) return;
       if (this.matches(':focus-within') || document.activeElement === this) return;
-      if (document.activeElement && this.contains(document.activeElement)) return;
+      if (document.activeElement && this.isInside(document.activeElement)) return;
+      if (!next && this.timeDraft.isActive) return;
       this.floating.hide({ restoreFocus: false });
     });
   };
@@ -458,7 +504,7 @@ export class LmTimePicker extends LumbreFormControl {
       <lm-time-list
         part="list"
         class="list"
-        .value=${this.value}
+        .value=${this.timeDraft.value}
         .min=${this.minTime}
         .max=${this.maxTime}
         .step=${this.step}
@@ -473,13 +519,9 @@ export class LmTimePicker extends LumbreFormControl {
   }
 
   private renderFooter() {
-    return html`
-      <div part="footer" class="footer">
-        <button part="done" class="done" type="button" @click=${this.handleDone}>
-          ${msg('Done', { id: 'timePicker.done' })}
-        </button>
-      </div>
-    `;
+    return this.timeDraft.isActive
+      ? renderPickerFooter(this.handleCancel, this.handleDone)
+      : nothing;
   }
 
   private renderSurfaceContent() {

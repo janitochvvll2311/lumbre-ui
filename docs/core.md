@@ -505,6 +505,34 @@ const dropzone = new DropzoneController(element, {
 - The controller never renders UI. `lm-dropzone` is the visual wrapper.
 - `dragging` exposes the current state and `destroy()` removes all listeners.
 
+## ConfirmationDraft
+
+`ConfirmationDraft<T>` keeps an uncommitted draft while a picker overlay is
+open. It resolves `auto | always | never` against the effective presentation and
+exposes `value` for rendering. `update()` writes through immediately when no
+confirmation is required; otherwise `confirm()` commits and `cancel()` restores
+the snapshot without emitting `lm-change`.
+
+```ts
+const draft = new ConfirmationDraft<string>({
+  mode: () => this.confirmation,
+  presentation: () => this.resolvedPresentation,
+  read: () => this.value,
+  write: (value, emitChange) => {
+    const changed = value !== this.value;
+    this.value = value;
+    this.syncFormValue();
+    this.validate();
+    if (emitChange && changed) this.emit('lm-change', { value });
+  },
+});
+```
+
+Call `draft.open()` when the overlay opens and `draft.cancel()` when it closes.
+Use `renderPickerFooter(onCancel, onConfirm)` and `pickerFooterStyles` for the
+localized Cancel/Done row. All five pickers share this contract, documented in
+[Form controls](./form-controls.md#picker-confirmation).
+
 ## VirtualWindowController
 
 `VirtualWindowController` windows fixed-height lists. It owns the rendered range,

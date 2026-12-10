@@ -61,6 +61,80 @@ describe('lm-date-range-picker', () => {
     });
   });
 
+  it('keeps a range draft until Done when confirmation is always required', async () => {
+    const picker = createPicker({ start: '2026-12-01', end: '2026-12-15' });
+    picker.confirmation = 'always';
+    await picker.updateComplete;
+
+    const onChange = vi.fn();
+    picker.addEventListener('lm-change', onChange);
+    picker.open = true;
+    await picker.updateComplete;
+
+    expect(picker.requiresConfirmation).toBe(true);
+    expect(picker.shadowRoot?.querySelector('[part="footer"]')).not.toBeNull();
+
+    await clickDay(picker, '2026-12-05');
+    await clickDay(picker, '2026-12-12');
+
+    expect(picker.start).toBe('2026-12-01');
+    expect(picker.end).toBe('2026-12-15');
+    expect(onChange).not.toHaveBeenCalled();
+
+    picker.shadowRoot?.querySelector<HTMLButtonElement>('.done')?.click();
+    await picker.updateComplete;
+
+    expect(picker.start).toBe('2026-12-05');
+    expect(picker.end).toBe('2026-12-12');
+    expect((onChange.mock.lastCall?.[0] as CustomEvent).detail).toEqual({
+      start: '2026-12-05',
+      end: '2026-12-12',
+    });
+  });
+
+  it('cancels a range draft without emitting a change', async () => {
+    const picker = createPicker({ start: '2026-12-01', end: '2026-12-15' });
+    picker.confirmation = 'always';
+    await picker.updateComplete;
+
+    const onChange = vi.fn();
+    picker.addEventListener('lm-change', onChange);
+    picker.open = true;
+    await picker.updateComplete;
+
+    await clickDay(picker, '2026-12-05');
+    await clickDay(picker, '2026-12-12');
+    picker.shadowRoot?.querySelector<HTMLButtonElement>('.cancel')?.click();
+    await picker.updateComplete;
+
+    expect(picker.start).toBe('2026-12-01');
+    expect(picker.end).toBe('2026-12-15');
+    expect(picker.open).toBe(false);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('commits a range immediately when confirmation is never', async () => {
+    const picker = createPicker();
+    picker.confirmation = 'never';
+    picker.presentation = 'sheet';
+    await picker.updateComplete;
+
+    const onChange = vi.fn();
+    picker.addEventListener('lm-change', onChange);
+    picker.open = true;
+    await picker.updateComplete;
+
+    expect(picker.requiresConfirmation).toBe(false);
+    expect(picker.shadowRoot?.querySelector('[part="footer"]')).toBeNull();
+
+    await clickDay(picker, '2026-12-05');
+    await clickDay(picker, '2026-12-12');
+
+    expect(picker.start).toBe('2026-12-05');
+    expect(picker.end).toBe('2026-12-12');
+    expect(onChange).toHaveBeenCalled();
+  });
+
   it('swaps the endpoints when the second day is earlier', async () => {
     const picker = createPicker();
     await picker.updateComplete;

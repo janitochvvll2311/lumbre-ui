@@ -75,6 +75,7 @@ Use the list without the form control:
 | --------------- | -------------- | -------------------------- | ------- | --------------------------------------------- |
 | `size`          | `size`         | `sm \| md \| lg`           | `md`    | Control size                                  |
 | `presentation`  | `presentation` | `auto \| popover \| sheet` | `auto`  | Presentation request                          |
+| `confirmation`  | `confirmation` | `auto \| always \| never`  | `auto`  | Confirmation policy                           |
 | `name`          | `name`         | `string`                   | `""`    | Form field name                               |
 | `value`         | `value`        | `string`                   | `""`    | Selected IANA zone                            |
 | `zones`         | `zones`        | `string[]`                 | all     | Optional allowlist, kept in order             |
@@ -142,6 +143,13 @@ Use the list without the form control:
 | `sheet-title`  | Sheet title                     |
 | `close`        | Sheet close button              |
 | `list`         | The time zone list element      |
+| `footer`       | Cancel/Done row when confirming |
+| `cancel`       | Restores the previous zone      |
+| `done`         | Commits the draft zone          |
+
+All pickers follow the shared [confirmation rule](../form-controls.md#picker-confirmation).
+`auto` requires Cancel/Done on sheets, `always` forces it and `never` commits
+immediately. `requiresConfirmation` exposes the effective decision.
 
 ### CSS custom properties
 
