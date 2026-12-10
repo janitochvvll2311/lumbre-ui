@@ -78,35 +78,14 @@ import '@lumbre-ui/components/tooltip';
 import '@lumbre-ui/components/tree';
 import '@lumbre-ui/components/window';
 import './router-demo.js';
+import { initShell, renderShell } from './playground/shell.js';
 import './styles.css';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 if (!app) throw new Error('Missing #app');
 
-app.innerHTML = `
-  <main class="page">
-    <header class="toolbar">
-      <label>
-        Theme
-        <select id="theme">
-          <option value="auto">Auto</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
-      </label>
-      <label>
-        Viewport
-        <select id="viewport">
-          <option value="auto" selected>Auto</option>
-          <option value="desktop">Desktop</option>
-          <option value="tablet">Tablet</option>
-          <option value="mobile">Mobile</option>
-        </select>
-      </label>
-      <span class="muted">Lumbre UI · Phase 1 forms</span>
-    </header>
-
-    <section class="section">
+const demos = `
+    <section class="section" data-page="button">
       <h2>Variants</h2>
       <div class="row">
         <lm-button>Solid</lm-button>
@@ -116,7 +95,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="button">
       <h2>Tones</h2>
       <div class="row">
         <lm-button tone="neutral">Neutral</lm-button>
@@ -127,7 +106,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="button">
       <h2>Sizes</h2>
       <div class="row">
         <lm-button size="sm">Small</lm-button>
@@ -136,7 +115,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="button">
       <h2>States</h2>
       <div class="row">
         <lm-button disabled>Disabled</lm-button>
@@ -145,7 +124,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="field-form">
       <h2>Field &amp; form</h2>
       <lm-form class="fields">
         <lm-field label="Nickname" help-text="Visible to your team." required>
@@ -162,7 +141,7 @@ app.innerHTML = `
       </lm-form>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="list">
       <h2>List</h2>
       <lm-list selection-mode="single" value="inbox" label="Folders">
         <lm-option value="inbox">
@@ -181,7 +160,7 @@ app.innerHTML = `
       </lm-list>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="tree">
       <h2>Tree</h2>
       <lm-tree label="Project files">
         <lm-tree-item value="src" label="src" expanded>
@@ -196,18 +175,22 @@ app.innerHTML = `
       </lm-tree>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="table">
       <h2>Table</h2>
       <lm-table id="demo-table" caption="Team" striped sticky-header></lm-table>
     </section>
 
-    <section class="section">
-      <h2>Empty state &amp; skeleton</h2>
+    <section class="section" data-page="empty-state">
+      <h2>Empty state</h2>
       <div class="row">
         <lm-empty-state compact heading="No results" description="Try another search.">
           <lm-button slot="actions" variant="outline" size="sm">Clear filters</lm-button>
         </lm-empty-state>
       </div>
+    </section>
+
+    <section class="section" data-page="skeleton">
+      <h2>Skeleton</h2>
       <lm-skeleton animated lines="3"></lm-skeleton>
       <div class="row">
         <lm-skeleton variant="circle" width="2.5rem" height="2.5rem" animation="pulse"></lm-skeleton>
@@ -222,8 +205,8 @@ app.innerHTML = `
       <lm-skeleton label="Loading summary" count="2" last-width="40%"></lm-skeleton>
     </section>
 
-    <section class="section">
-      <h2>Alert &amp; progress</h2>
+    <section class="section" data-page="alert">
+      <h2>Alert</h2>
       <lm-alert tone="success" heading="Changes saved">
         Your profile is up to date.
       </lm-alert>
@@ -231,12 +214,16 @@ app.innerHTML = `
         You have used 90% of your storage.
         <lm-button slot="actions" size="sm" variant="outline">Upgrade</lm-button>
       </lm-alert>
+    </section>
+
+    <section class="section" data-page="progress">
+      <h2>Progress</h2>
       <lm-progress label="Upload" value="40" show-value></lm-progress>
       <lm-progress label="Saving" indeterminate></lm-progress>
       <lm-progress label="Storage" type="circular" value="72"></lm-progress>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="popover">
       <h2>Popover</h2>
       <lm-popover>
         <lm-button slot="trigger" variant="outline">Filters</lm-button>
@@ -247,7 +234,7 @@ app.innerHTML = `
       </lm-popover>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="input">
       <h2>Input</h2>
       <div class="fields">
         <lm-input label="Email" name="email" type="email" placeholder="you@example.com"></lm-input>
@@ -271,7 +258,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="textarea">
       <h2>Textarea</h2>
       <div class="fields">
         <lm-textarea label="Notes" name="notes"></lm-textarea>
@@ -291,7 +278,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="checkbox">
       <h2>Checkbox</h2>
       <div class="fields">
         <lm-checkbox label="Subscribe to updates"></lm-checkbox>
@@ -310,7 +297,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="switch">
       <h2>Switch</h2>
       <div class="fields">
         <lm-switch label="Notifications"></lm-switch>
@@ -328,7 +315,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="radio-group">
       <h2>Radio group</h2>
       <div class="fields">
         <lm-radio-group label="Plan" name="plan">
@@ -361,7 +348,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="select">
       <h2>Select</h2>
       <div class="fields">
         <lm-select label="Plan" name="plan">
@@ -406,7 +393,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="pickers">
       <h2>Pickers</h2>
       <div class="fields">
         <lm-date-picker
@@ -486,7 +473,7 @@ app.innerHTML = `
       <lm-timezone-list label="World clocks" value="Europe/Madrid"></lm-timezone-list>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="dropzone">
       <h2>Dropzone</h2>
       <lm-dropzone
         label="Uploads"
@@ -501,7 +488,7 @@ app.innerHTML = `
       </lm-dropzone>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="file-picker">
       <h2>File picker</h2>
       <lm-file-picker
         label="Attachments"
@@ -517,7 +504,7 @@ app.innerHTML = `
       </lm-file-picker>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="file-icon">
       <h2>File icon</h2>
       <div class="demo-controls">
         <lm-select id="file-icon-format" label="Format" value="image/png|photo.png">
@@ -623,7 +610,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="file-preview">
       <h2>File preview</h2>
       <div class="demo-controls">
         <lm-select id="file-preview-sample" label="Sample" value="diagram">
@@ -657,7 +644,7 @@ app.innerHTML = `
       <p id="file-preview-status" class="muted"></p>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="flag">
       <h2>Flag</h2>
       <div class="demo-controls">
         <lm-select id="flag-country" label="Country" value="es">
@@ -708,7 +695,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="scrollbar">
       <h2>Scrollbar</h2>
       <lm-scrollbar label="Scrollable activity" class="scroll-demo" style="max-block-size: 10rem">
         <p>Entry 1 · Build finished</p>
@@ -726,7 +713,7 @@ app.innerHTML = `
       </lm-scrollbar>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="slider">
       <h2>Slider</h2>
       <div class="fields">
         <lm-slider label="Volume" name="volume" value="40"></lm-slider>
@@ -771,7 +758,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="layout-primitives">
       <h2>Layout primitives</h2>
       <lm-column gap="lg">
         <lm-row gap="sm">
@@ -794,7 +781,7 @@ app.innerHTML = `
       </lm-column>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="page-grid">
       <h2>Page grid</h2>
       <lm-page-grid gap="md" class="demo-page-grid">
         <div class="demo-item" data-span="8">Main · 8/12</div>
@@ -805,7 +792,7 @@ app.innerHTML = `
       </lm-page-grid>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="breadcrumb">
       <h2>Breadcrumb</h2>
       <lm-breadcrumb>
         <lm-breadcrumb-item href="#">Home</lm-breadcrumb-item>
@@ -814,7 +801,7 @@ app.innerHTML = `
       </lm-breadcrumb>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="pagination">
       <h2>Pagination</h2>
       <lm-column gap="sm">
         <lm-pagination id="pagination-demo" total="12" page="6"></lm-pagination>
@@ -822,7 +809,7 @@ app.innerHTML = `
       </lm-column>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="accordion">
       <h2>Accordion</h2>
       <lm-accordion>
         <lm-details label="Shipping" open>
@@ -837,7 +824,7 @@ app.innerHTML = `
       </lm-accordion>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="panels">
       <h2>Panel</h2>
       <lm-panel heading="Inspector" closable detachable collapsible>
         <lm-icon slot="icon" name="search"></lm-icon>
@@ -845,7 +832,7 @@ app.innerHTML = `
       </lm-panel>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="panels">
       <h2>Panel zone</h2>
       <lm-panel-zone name="demo-zone" label="Panel zone" style="block-size: 12rem">
         <lm-panel name="properties" heading="Properties" closable>
@@ -860,7 +847,7 @@ app.innerHTML = `
       </lm-panel-zone>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="panels">
       <h2>Panel group</h2>
       <lm-panel-group relocatable style="block-size: 16rem">
         <lm-panel-group orientation="vertical" auto-created>
@@ -882,7 +869,7 @@ app.innerHTML = `
       </lm-panel-group>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="tabs">
       <h2>Tabs</h2>
       <lm-tabs selected="account">
         <lm-tab name="account">Account</lm-tab>
@@ -906,7 +893,7 @@ app.innerHTML = `
       </lm-tabs>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="tabs">
       <h2>Lazy tabs</h2>
       <lm-tabs selected="summary">
         <lm-tab name="summary">Summary</lm-tab>
@@ -926,7 +913,7 @@ app.innerHTML = `
       </p>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="tabs">
       <h2>Dynamic tabs</h2>
       <div class="row">
         <lm-button id="add-dynamic-tab">Add tab</lm-button>
@@ -945,7 +932,7 @@ app.innerHTML = `
       </p>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="panels">
       <h2>Rich tab content</h2>
       <lm-tabs selected="inbox">
         <lm-tab name="inbox">
@@ -964,7 +951,7 @@ app.innerHTML = `
       </lm-tabs>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="reorderable-list">
       <h2>Reorderable list</h2>
       <p class="muted">
         Drag the handle to reorder. Focus an item and use Alt+Up/Alt+Down for keyboard reordering.
@@ -989,7 +976,7 @@ app.innerHTML = `
       <p class="muted">Order: <span id="reorder-status"></span></p>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="badge">
       <h2>Badge</h2>
       <div class="row">
         <lm-badge>Neutral</lm-badge>
@@ -1006,7 +993,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="divider">
       <h2>Divider</h2>
       <lm-column gap="md">
         <span>Section above</span>
@@ -1022,7 +1009,7 @@ app.innerHTML = `
       </lm-column>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="card">
       <h2>Card</h2>
       <lm-grid min="16rem" gap="md">
         <lm-card>
@@ -1043,8 +1030,8 @@ app.innerHTML = `
       </lm-grid>
     </section>
 
-    <section class="section">
-      <h2>Format</h2>
+    <section class="section" data-page="format-number">
+      <h2>Format number</h2>
       <div class="fields">
         <div class="row">
           <span class="muted">Number</span>
@@ -1054,6 +1041,12 @@ app.innerHTML = `
           <span class="muted">Currency</span>
           <lm-format-number value="12.5" type="currency" currency="EUR"></lm-format-number>
         </div>
+      </div>
+    </section>
+
+    <section class="section" data-page="format-date">
+      <h2>Format date</h2>
+      <div class="fields">
         <div class="row">
           <span class="muted">Date</span>
           <lm-format-date
@@ -1064,10 +1057,22 @@ app.innerHTML = `
             day="numeric"
           ></lm-format-date>
         </div>
+      </div>
+    </section>
+
+    <section class="section" data-page="format-bytes">
+      <h2>Format bytes</h2>
+      <div class="fields">
         <div class="row">
           <span class="muted">Bytes</span>
           <lm-format-bytes value="1536" display="long"></lm-format-bytes>
         </div>
+      </div>
+    </section>
+
+    <section class="section" data-page="format-phone">
+      <h2>Format phone</h2>
+      <div class="fields">
         <div class="row">
           <span class="muted">Phone</span>
           <lm-format-phone value="+34 600 123 456"></lm-format-phone>
@@ -1080,6 +1085,12 @@ app.innerHTML = `
           <span class="muted">Phone E.164</span>
           <lm-format-phone value="600 123 456" country="ES" format="e164"></lm-format-phone>
         </div>
+      </div>
+    </section>
+
+    <section class="section" data-page="format-relative">
+      <h2>Format relative time</h2>
+      <div class="fields">
         <div class="row">
           <span class="muted">Relative</span>
           <lm-relative-time date="2024-01-07T12:00:00Z"></lm-relative-time>
@@ -1087,7 +1098,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="menu">
       <h2>Menu</h2>
       <div class="row">
         <lm-menu>
@@ -1110,7 +1121,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="context-menu">
       <h2>Context menu</h2>
       <p class="muted">Right-click anywhere inside the zone to open the menu at the pointer.</p>
       <div id="context-zone" class="context-zone" tabindex="0">
@@ -1136,7 +1147,7 @@ app.innerHTML = `
       </lm-menu>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="floating-window">
       <h2>Floating window</h2>
       <div class="row">
         <lm-button id="open-window">Open inspector</lm-button>
@@ -1162,7 +1173,7 @@ app.innerHTML = `
       </lm-window>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="dialog">
       <h2>Dialog</h2>
       <div class="row">
         <lm-button id="open-dialog">Open dialog</lm-button>
@@ -1191,7 +1202,7 @@ app.innerHTML = `
       </lm-dialog>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="drawer">
       <h2>Drawer</h2>
       <div class="row">
         <lm-button id="open-drawer">Open drawer</lm-button>
@@ -1215,7 +1226,7 @@ app.innerHTML = `
       </lm-drawer>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="toast">
       <h2>Toast</h2>
       <div class="row">
         <lm-button id="toast-success">Show success</lm-button>
@@ -1226,7 +1237,7 @@ app.innerHTML = `
       <lm-toast id="toasts" position="bottom-end"></lm-toast>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="tooltip">
       <h2>Tooltip</h2>
       <div class="row">
         <lm-tooltip content="Copies the link">
@@ -1245,12 +1256,12 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="router">
       <h2>Router</h2>
       <router-demo></router-demo>
     </section>
 
-    <section class="section">
+    <section class="section" data-page="icon spinner primitives">
       <h2>Primitives</h2>
       <div class="row">
         <lm-icon name="search" label="Search"></lm-icon>
@@ -1264,20 +1275,43 @@ app.innerHTML = `
         </lm-button>
       </div>
     </section>
-  </main>
 `;
+
+app.innerHTML = renderShell(demos);
 
 const theme = document.querySelector<HTMLSelectElement>('#theme');
 const viewport = document.querySelector<HTMLSelectElement>('#viewport');
+const THEME_KEY = 'lm-playground-theme';
+const VIEWPORT_KEY = 'lm-playground-viewport';
 
-theme?.addEventListener('change', () => {
-  const value = theme.value;
-  if (value === 'auto') {
-    delete document.documentElement.dataset.lmTheme;
-  } else {
-    document.documentElement.dataset.lmTheme = value;
+function readStorage(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
   }
-});
+}
+
+function writeStorage(key: string, value: string): void {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // Storage can be unavailable in private browsing; the demo still works.
+  }
+}
+
+function applyTheme(value: string): void {
+  if (value === 'auto') delete document.documentElement.dataset.lmTheme;
+  else document.documentElement.dataset.lmTheme = value;
+  writeStorage(THEME_KEY, value);
+}
+
+const storedTheme = readStorage(THEME_KEY);
+const initialTheme = storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'auto';
+if (theme) theme.value = initialTheme;
+applyTheme(initialTheme);
+
+theme?.addEventListener('change', () => applyTheme(theme.value));
 
 function applyViewport(mode: ViewportMode): void {
   const root = document.documentElement;
@@ -1285,10 +1319,16 @@ function applyViewport(mode: ViewportMode): void {
   root.dataset.viewport = mode === 'auto' ? resolveViewport('auto', window.innerWidth) : mode;
 }
 
-let viewportMode: ViewportMode = 'auto';
+const storedViewport = readStorage(VIEWPORT_KEY);
+let viewportMode: ViewportMode =
+  storedViewport === 'desktop' || storedViewport === 'tablet' || storedViewport === 'mobile'
+    ? storedViewport
+    : 'auto';
+if (viewport) viewport.value = viewportMode;
 
 viewport?.addEventListener('change', () => {
   viewportMode = viewport.value as ViewportMode;
+  writeStorage(VIEWPORT_KEY, viewportMode);
   applyViewport(viewportMode);
 });
 
@@ -1948,3 +1988,5 @@ document.querySelector('#toast-rich')?.addEventListener('click', () => {
   link.textContent = 'View logs';
   toasts?.show({ tone: 'success', content: [strong, ' · ', link], duration: 0 });
 });
+
+initShell(app);
