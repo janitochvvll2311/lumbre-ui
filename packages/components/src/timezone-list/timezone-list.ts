@@ -3,6 +3,7 @@ import { repeat } from 'lit/directives/repeat.js';
 import { createId, defineElement, LumbreElement, VirtualWindowWatcher } from '@lumbre-ui/core';
 import { enableLocaleUpdates, getLocale, msg } from '@lumbre-ui/core/i18n';
 import '../scrollbar/scrollbar.js';
+import type { LmScrollbar } from '../scrollbar/scrollbar.js';
 import { timezoneListStyles } from './timezone-list.styles.js';
 import {
   availableTimeZones,
@@ -90,6 +91,7 @@ export class LmTimeZoneList extends LumbreElement {
   private searchBuffer = '';
   private searchTimer = 0;
   private rowHeight = DEFAULT_ROW_HEIGHT;
+  private initialized = false;
   private catalogCache: string[] | null = null;
   private catalogKey = '';
   private readonly window = new VirtualWindowWatcher({
@@ -213,6 +215,7 @@ export class LmTimeZoneList extends LumbreElement {
   protected override willUpdate(changed: PropertyValues<this>): void {
     super.willUpdate?.(changed);
     if (
+      !this.initialized ||
       changed.has('value') ||
       changed.has('zones') ||
       changed.has('labelFormat') ||
@@ -233,7 +236,37 @@ export class LmTimeZoneList extends LumbreElement {
       this.requestUpdate();
     }
 
-    if (changed.has('value')) this.window.scrollToIndex(this.activeIndex);
+    // The nested scrollbar owns the viewport and may finish its own first
+    // render after this component. Wait for it before the initial scroll,
+    // otherwise the window stays centered on the selected zone while the
+    // viewport remains at the top and the list looks empty.
+    const shouldScroll =
+      !this.initialized ||
+      changed.has('value') ||
+      changed.has('zones') ||
+      changed.has('labelFormat') ||
+      changed.has('locale');
+    if (!shouldScroll) return;
+
+    const scrollToActive = (): void => {
+      if (!this.isConnected) return;
+      this.window.refresh();
+      if (!this.scrollViewport) return;
+      this.window.scrollToIndex(this.activeIndex);
+      this.initialized = true;
+    };
+
+    const scrollbar = this.renderRoot?.querySelector<LmScrollbar>('lm-scrollbar');
+    const startScroll = (): void => {
+      // Run once immediately and again on the next frame. The nested viewport
+      // may not have its final scroll height during the first layout pass, so
+      // an early scroll gets clamped to a much smaller offset.
+      scrollToActive();
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(scrollToActive);
+    };
+
+    if (scrollbar) void scrollbar.updateComplete.then(startScroll);
+    else startScroll();
   }
 
   private setFocused(index: number): void {
