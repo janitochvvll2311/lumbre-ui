@@ -4532,6 +4532,106 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-flag",
+    "name": "LmFlag",
+    "summary": "Offline country flag by ISO 3166-1 alpha-2 code.",
+    "description": "Renders a country flag from an offline SVG set.\n\nThe flag is decorative by default. Pass `label` with the country name when\nthe flag is the only content. Unknown or missing countries render a neutral\nplaceholder with the country code instead of a broken image.",
+    "attributes": [
+      {
+        "name": "country",
+        "type": "string",
+        "default": "''",
+        "description": "ISO 3166-1 alpha-2 country code. Case-insensitive."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible country name. When empty the flag is decorative."
+      },
+      {
+        "name": "shape",
+        "type": "FlagShape",
+        "default": "'rect'",
+        "description": "Rectangular (4:3) or circular flag."
+      },
+      {
+        "name": "size",
+        "type": "FlagSize",
+        "default": "'md'",
+        "description": "Flag size."
+      }
+    ],
+    "properties": [
+      {
+        "name": "country",
+        "type": "string",
+        "default": "''",
+        "description": "ISO 3166-1 alpha-2 country code. Case-insensitive."
+      },
+      {
+        "name": "countryCode",
+        "type": "string",
+        "default": "",
+        "description": "Normalized lowercase country code, or an empty string."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible country name. When empty the flag is decorative."
+      },
+      {
+        "name": "shape",
+        "type": "FlagShape",
+        "default": "'rect'",
+        "description": "Rectangular (4:3) or circular flag."
+      },
+      {
+        "name": "size",
+        "type": "FlagSize",
+        "default": "'md'",
+        "description": "Flag size."
+      }
+    ],
+    "events": [],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The flag wrapper."
+      },
+      {
+        "name": "fallback",
+        "type": "",
+        "default": "",
+        "description": "The placeholder for unknown or unavailable flags."
+      },
+      {
+        "name": "flag",
+        "type": "",
+        "default": "",
+        "description": "The flag image."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-flag-radius",
+        "type": "",
+        "default": "",
+        "description": "Radius for the rectangular shape."
+      },
+      {
+        "name": "--lm-flag-size",
+        "type": "",
+        "default": "",
+        "description": "Flag height."
+      }
+    ]
+  },
+  {
     "tagName": "lm-form",
     "name": "LmForm",
     "summary": "Native form wrapper with form-associated controls.",

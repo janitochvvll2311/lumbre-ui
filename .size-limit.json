@@ -144,6 +144,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-flag",
+    "path": "packages/components/dist/flag/index.js",
+    "limit": "4 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-form",
     "path": "packages/components/dist/form/index.js",
     "limit": "1 kB",

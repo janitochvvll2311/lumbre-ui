@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
 
 export default defineConfig({
+  base: './',
   plugins: [
     dts({
       include: ['src'],
@@ -12,6 +13,7 @@ export default defineConfig({
     }),
   ],
   build: {
+    assetsInlineLimit: 0,
     lib: {
       entry: {
         index: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
@@ -46,6 +48,7 @@ export default defineConfig({
         'file-preview/index': fileURLToPath(
           new URL('./src/file-preview/index.ts', import.meta.url),
         ),
+        'flag/index': fileURLToPath(new URL('./src/flag/index.ts', import.meta.url)),
         'form/index': fileURLToPath(new URL('./src/form/index.ts', import.meta.url)),
         'format-bytes/index': fileURLToPath(
           new URL('./src/format-bytes/index.ts', import.meta.url),

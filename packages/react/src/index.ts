@@ -22,6 +22,7 @@ export { Field } from './field.js';
 export { FileIcon } from './file-icon.js';
 export { FilePicker } from './file-picker.js';
 export { FilePreview } from './file-preview.js';
+export { Flag } from './flag.js';
 export { Form } from './form.js';
 export { FormatBytes } from './format-bytes.js';
 export { FormatDate } from './format-date.js';

@@ -2,6 +2,7 @@ import { ReorderGesture, resolveViewport, type ViewportMode } from '@lumbre-ui/c
 import type {
   LmFileIcon,
   LmFilePreview,
+  LmFlag,
   LmMenu,
   LmSelect,
   LmTab,
@@ -37,6 +38,7 @@ import '@lumbre-ui/components/field';
 import '@lumbre-ui/components/file-icon';
 import '@lumbre-ui/components/file-picker';
 import '@lumbre-ui/components/file-preview';
+import '@lumbre-ui/components/flag';
 import '@lumbre-ui/components/form';
 import '@lumbre-ui/components/format-bytes';
 import '@lumbre-ui/components/format-date';
@@ -652,6 +654,57 @@ app.innerHTML = `
         style="block-size: 14rem; max-inline-size: 26rem; margin-block-start: var(--lm-space-4)"
       ></lm-file-preview>
       <p id="file-preview-status" class="muted"></p>
+    </section>
+
+    <section class="section">
+      <h2>Flag</h2>
+      <div class="demo-controls">
+        <lm-select id="flag-country" label="Country" value="es">
+          <option value="es">Spain</option>
+          <option value="fr">France</option>
+          <option value="de">Germany</option>
+          <option value="it">Italy</option>
+          <option value="pt">Portugal</option>
+          <option value="gb">United Kingdom</option>
+          <option value="us">United States</option>
+          <option value="mx">Mexico</option>
+          <option value="ar">Argentina</option>
+          <option value="br">Brazil</option>
+          <option value="jp">Japan</option>
+          <option value="cn">China</option>
+          <option value="in">India</option>
+          <option value="au">Australia</option>
+          <option value="ca">Canada</option>
+          <option value="eu">European Union</option>
+        </lm-select>
+        <lm-select id="flag-shape" label="Shape" value="rect">
+          <option value="rect">Rect</option>
+          <option value="circle">Circle</option>
+        </lm-select>
+        <lm-select id="flag-size" label="Size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+      </div>
+      <div
+        class="row"
+        style="align-items: center; gap: var(--lm-space-3); margin-block-start: var(--lm-space-4)"
+      >
+        <lm-flag id="flag-demo" country="es" label="Spain"></lm-flag>
+        <span id="flag-status" class="muted">es · rect · md</span>
+      </div>
+      <div
+        class="row"
+        style="align-items: center; gap: var(--lm-space-3); margin-block-start: var(--lm-space-3)"
+      >
+        <span class="muted"><lm-flag country="es" size="sm"></lm-flag> ES</span>
+        <span class="muted"><lm-flag country="fr" size="sm"></lm-flag> FR</span>
+        <span class="muted"><lm-flag country="de" size="sm"></lm-flag> DE</span>
+        <span class="muted"><lm-flag country="jp" size="sm"></lm-flag> JP</span>
+        <span class="muted"><lm-flag country="br" size="sm"></lm-flag> BR</span>
+        <span class="muted"><lm-flag country="us" size="sm"></lm-flag> US</span>
+      </div>
     </section>
 
     <section class="section">
@@ -1366,6 +1419,48 @@ filePreviewPicker?.addEventListener('lm-change', (event) => {
 });
 
 updateFilePreviewDemo();
+
+const FLAG_NAMES: Record<string, string> = {
+  es: 'Spain',
+  fr: 'France',
+  de: 'Germany',
+  it: 'Italy',
+  pt: 'Portugal',
+  gb: 'United Kingdom',
+  us: 'United States',
+  mx: 'Mexico',
+  ar: 'Argentina',
+  br: 'Brazil',
+  jp: 'Japan',
+  cn: 'China',
+  in: 'India',
+  au: 'Australia',
+  ca: 'Canada',
+  eu: 'European Union',
+};
+
+const flagDemo = document.querySelector<LmFlag>('#flag-demo');
+const flagCountry = document.querySelector<LmSelect>('#flag-country');
+const flagShape = document.querySelector<LmSelect>('#flag-shape');
+const flagSize = document.querySelector<LmSelect>('#flag-size');
+const flagStatus = document.querySelector<HTMLElement>('#flag-status');
+
+function updateFlagDemo(): void {
+  if (!flagDemo) return;
+  const country = flagCountry?.value || 'es';
+  flagDemo.country = country;
+  flagDemo.label = FLAG_NAMES[country] ?? country;
+  flagDemo.shape = (flagShape?.value ?? 'rect') as LmFlag['shape'];
+  flagDemo.size = (flagSize?.value ?? 'md') as LmFlag['size'];
+  if (flagStatus) {
+    flagStatus.textContent = `${country} · ${flagDemo.shape} · ${flagDemo.size}`;
+  }
+}
+
+for (const select of [flagCountry, flagShape, flagSize]) {
+  select?.addEventListener('lm-change', updateFlagDemo);
+}
+updateFlagDemo();
 
 const dynamicTabs = document.querySelector<LmTabs>('#dynamic-tabs');
 let dynamicTabCount = 2;

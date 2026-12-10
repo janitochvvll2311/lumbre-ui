@@ -76,6 +76,9 @@ jobs:
       - name: Check icons
         run: bun run check:icons
 
+      - name: Check flags
+        run: bun run check:flags
+
       - name: Size budget
         run: bun x size-limit
 
