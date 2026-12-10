@@ -45,6 +45,7 @@ Normative contracts live here. They are written in English because they are part
 - [Dropzone](./components/dropzone.md)
 - [Empty state](./components/empty-state.md)
 - [Field](./components/field.md)
+- [File picker](./components/file-picker.md)
 - [Form](./components/form.md)
 - [Format bytes](./components/format-bytes.md)
 - [Format date](./components/format-date.md)

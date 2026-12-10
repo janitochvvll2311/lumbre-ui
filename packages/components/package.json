@@ -31,6 +31,7 @@
     "./dist/dropzone/index.js",
     "./dist/empty-state/index.js",
     "./dist/field/index.js",
+    "./dist/file-picker/index.js",
     "./dist/form/index.js",
     "./dist/format-bytes/index.js",
     "./dist/format-date/index.js",
@@ -155,6 +156,10 @@
     "./field": {
       "types": "./dist/field/index.d.ts",
       "import": "./dist/field/index.js"
+    },
+    "./file-picker": {
+      "types": "./dist/file-picker/index.d.ts",
+      "import": "./dist/file-picker/index.js"
     },
     "./form": {
       "types": "./dist/form/index.d.ts",

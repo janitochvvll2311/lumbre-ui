@@ -41,6 +41,7 @@ export default defineConfig({
         'dropzone/index': fileURLToPath(new URL('./src/dropzone/index.ts', import.meta.url)),
         'empty-state/index': fileURLToPath(new URL('./src/empty-state/index.ts', import.meta.url)),
         'field/index': fileURLToPath(new URL('./src/field/index.ts', import.meta.url)),
+        'file-picker/index': fileURLToPath(new URL('./src/file-picker/index.ts', import.meta.url)),
         'form/index': fileURLToPath(new URL('./src/form/index.ts', import.meta.url)),
         'format-bytes/index': fileURLToPath(
           new URL('./src/format-bytes/index.ts', import.meta.url),

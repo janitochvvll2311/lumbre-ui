@@ -44,6 +44,7 @@ Decision values:
 | `lm-textarea`          | Multi-line text                                        | Field, form                   | Keep                |
 | `lm-checkbox`          | Boolean or multi-select                                | Field, form                   | Keep                |
 | `lm-dropzone`          | Generic drop area for files, links and custom payloads | File picker, form             | Keep (experimental) |
+| `lm-file-picker`       | Form-associated file selection with optional drop area | Uploads, forms                | Keep (experimental) |
 | `lm-color-picker`      | Form-associated color control with presets and alpha   | Color swatch, form, popover   | Keep (experimental) |
 | `lm-color-swatch`      | Presentational color chip with transparency support    | Color picker, presets         | Keep (experimental) |
 | `lm-switch`            | Immediate boolean setting                              | Field, form                   | Keep                |

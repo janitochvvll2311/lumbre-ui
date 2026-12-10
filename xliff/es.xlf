@@ -358,6 +358,66 @@
   <source>Drop files, links or items here</source>
   <target state="translated">Suelta archivos, enlaces o elementos aquí</target>
 </trans-unit>
+<trans-unit id="filePicker.ariaLabel">
+  <source>File upload</source>
+  <target state="translated">Carga de archivos</target>
+</trans-unit>
+<trans-unit id="filePicker.browseFile">
+  <source>Browse file</source>
+  <target state="translated">Elegir archivo</target>
+</trans-unit>
+<trans-unit id="filePicker.browseFiles">
+  <source>Browse files</source>
+  <target state="translated">Elegir archivos</target>
+</trans-unit>
+<trans-unit id="filePicker.dropHint">
+  <source>Drop files here or browse</source>
+  <target state="translated">Suelta archivos aquí o elige uno</target>
+</trans-unit>
+<trans-unit id="filePicker.selected">
+  <source>Selected files</source>
+  <target state="translated">Archivos seleccionados</target>
+</trans-unit>
+<trans-unit id="filePicker.remove">
+  <source>Remove</source>
+  <target state="translated">Quitar</target>
+</trans-unit>
+<trans-unit id="filePicker.rejectedLabel">
+  <source>Rejected files</source>
+  <target state="translated">Archivos rechazados</target>
+</trans-unit>
+<trans-unit id="filePicker.rejectType">
+  <source>Unsupported file type</source>
+  <target state="translated">Tipo de archivo no admitido</target>
+</trans-unit>
+<trans-unit id="filePicker.rejectSize">
+  <source>File size is not allowed</source>
+  <target state="translated">Tamaño de archivo no permitido</target>
+</trans-unit>
+<trans-unit id="filePicker.rejectCount">
+  <source>Too many files</source>
+  <target state="translated">Demasiados archivos</target>
+</trans-unit>
+<trans-unit id="filePicker.rejectMultiple">
+  <source>Only one file is allowed</source>
+  <target state="translated">Solo se permite un archivo</target>
+</trans-unit>
+<trans-unit id="filePicker.rejectTotal">
+  <source>Total size is too large</source>
+  <target state="translated">El tamaño total es demasiado grande</target>
+</trans-unit>
+<trans-unit id="filePicker.rejectOther">
+  <source>File not allowed</source>
+  <target state="translated">Archivo no permitido</target>
+</trans-unit>
+<trans-unit id="filePicker.valueMissing">
+  <source>Please choose a file.</source>
+  <target state="translated">Elige un archivo.</target>
+</trans-unit>
+<trans-unit id="filePicker.invalid">
+  <source>Invalid file selection.</source>
+  <target state="translated">Selección de archivos no válida.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

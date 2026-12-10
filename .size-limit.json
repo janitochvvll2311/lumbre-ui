@@ -126,6 +126,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-file-picker",
+    "path": "packages/components/dist/file-picker/index.js",
+    "limit": "7 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-form",
     "path": "packages/components/dist/form/index.js",
     "limit": "1 kB",
