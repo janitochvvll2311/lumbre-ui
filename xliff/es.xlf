@@ -418,6 +418,10 @@
   <source>Done</source>
   <target state="translated">Hecho</target>
 </trans-unit>
+<trans-unit id="filePreview.unavailable">
+  <source>Preview unavailable</source>
+  <target state="translated">Vista previa no disponible</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

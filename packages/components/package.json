@@ -33,6 +33,7 @@
     "./dist/field/index.js",
     "./dist/file-icon/index.js",
     "./dist/file-picker/index.js",
+    "./dist/file-preview/index.js",
     "./dist/form/index.js",
     "./dist/format-bytes/index.js",
     "./dist/format-date/index.js",
@@ -165,6 +166,10 @@
     "./file-picker": {
       "types": "./dist/file-picker/index.d.ts",
       "import": "./dist/file-picker/index.js"
+    },
+    "./file-preview": {
+      "types": "./dist/file-preview/index.d.ts",
+      "import": "./dist/file-preview/index.js"
     },
     "./form": {
       "types": "./dist/form/index.d.ts",

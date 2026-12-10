@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **`0.1.1` publicado con OIDC y provenance; repositorio público; Fases 1–3.5 completadas, Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table`, `lm-tree`, `lm-calendar`, `lm-date-picker`, `lm-date-range-picker`, `lm-time-list`, `lm-time-picker`, `lm-timezone-list`, `lm-timezone-picker`, `lm-color-swatch`, `lm-color-picker`, `lm-dropzone` y `lm-file-picker` ya están implementados; quedan la validación con apps piloto y la receta tabla ↔ tarjetas. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. `main` está protegida; CI, Dependabot, secret scanning y CodeQL están activos. Deuda de Fase 0 cerrada.
+> Estado: **`0.1.1` publicado con OIDC y provenance; repositorio público; Fases 1–3.5 completadas, Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table`, `lm-tree`, `lm-calendar`, `lm-date-picker`, `lm-date-range-picker`, `lm-time-list`, `lm-time-picker`, `lm-timezone-list`, `lm-timezone-picker`, `lm-color-swatch`, `lm-color-picker`, `lm-dropzone`, `lm-file-picker`, `lm-file-icon` y `lm-file-preview` ya están implementados; quedan la validación con apps piloto y la receta tabla ↔ tarjetas. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. `main` está protegida; CI, Dependabot, secret scanning y CodeQL están activos. Deuda de Fase 0 cerrada.
 > Rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -628,7 +628,7 @@ Estado: **en curso**.
 - [x] `lm-dropzone` + `DropzoneWatcher` — área y controlador genéricos para ficheros, enlaces, texto, HTML y payloads propios; directorios opt-in.
 - [x] `lm-file-picker` — control asociativo con dropzone opcional, selección nativa, validación por tipo/tamaño/cantidad y lista de rechazados.
 - [x] `lm-file-icon` — categorías inspiradas en anthracite-panel (datos, web, shell, binario, carpeta y enlace), iconos diferenciados, extensión con 5 letras antes de elipsis, color separado y tamaño ampliable desde el consumidor.
-- [ ] `lm-file-preview` — vista previa presentacional con renderers extensibles y fallback a `lm-file-icon`.
+- [x] `lm-file-preview` — vista previa presentacional con renderers extensibles y fallback a `lm-file-icon`.
 - [x] Confirmación común de pickers — `confirmation="auto"`: sheet confirma, popover no; `always`/`never` fuerzan el flujo.
 - [ ] `lm-phone-input` — teléfono internacional con selector de país, prefijo, formato y validación.
 - [ ] `lm-map` — vista de mapas con capas, marcadores y controles de zoom.
@@ -800,3 +800,4 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-10 | Convención de nombres en core                              | `*Controller` para Lit, `*State` puro, `*Gesture` interacción y `*Watcher` suscripción; Dropzone pendiente |
 | 2026-12-10 | `lm-file-icon` independiente y reutilizable                | Categorías de anthracite-panel, glifos distintos, emblema legible, colores separados y tamaño externo      |
 | 2026-12-10 | HMR del playground desactivado por defecto                 | Evita recargas al volver del selector de archivos en móvil; `dev:hmr` lo activa en escritorio              |
+| 2026-12-10 | `lm-file-preview` con renderers extensibles                | Registro global con prioridad, renderers por instancia, object URL y texto acotado gestionados por el host |

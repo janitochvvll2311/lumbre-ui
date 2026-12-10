@@ -43,6 +43,9 @@ export default defineConfig({
         'field/index': fileURLToPath(new URL('./src/field/index.ts', import.meta.url)),
         'file-icon/index': fileURLToPath(new URL('./src/file-icon/index.ts', import.meta.url)),
         'file-picker/index': fileURLToPath(new URL('./src/file-picker/index.ts', import.meta.url)),
+        'file-preview/index': fileURLToPath(
+          new URL('./src/file-preview/index.ts', import.meta.url),
+        ),
         'form/index': fileURLToPath(new URL('./src/form/index.ts', import.meta.url)),
         'format-bytes/index': fileURLToPath(
           new URL('./src/format-bytes/index.ts', import.meta.url),

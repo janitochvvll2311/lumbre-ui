@@ -57,6 +57,7 @@
 'filePicker.remove': `Quitar`,
 'filePicker.selected': `Archivos seleccionados`,
 'filePicker.valueMissing': `Elige un archivo.`,
+'filePreview.unavailable': `Vista previa no disponible`,
 'form.invalid': `Valor no válido`,
 'form.valueMissing': `Completa este campo.`,
 'input.invalid': `Valor no válido`,

@@ -28,6 +28,7 @@ import './empty-state/empty-state.js';
 import './field/field.js';
 import './file-icon/file-icon.js';
 import './file-picker/file-picker.js';
+import './file-preview/file-preview.js';
 import './form/form.js';
 import './format-bytes/format-bytes.js';
 import './format-date/format-date.js';
@@ -135,6 +136,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
     ></lm-file-picker>`,
   ],
   ['lm-file-icon', html`<lm-file-icon name="photo.png"></lm-file-icon>`],
+  ['lm-file-preview', html`<lm-file-preview name="photo.png"></lm-file-preview>`],
   ['lm-form', html`<lm-form><input name="name" /></lm-form>`],
   ['lm-format-bytes', html`<lm-format-bytes value="1536" display="long"></lm-format-bytes>`],
   [
