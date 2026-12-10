@@ -1,5 +1,6 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { createId, defineElement, LumbreElement } from '@lumbre-ui/core';
+import { repeat } from 'lit/directives/repeat.js';
+import { createId, defineElement, LumbreElement, VirtualWindowController } from '@lumbre-ui/core';
 import { enableLocaleUpdates, getLocale, msg } from '@lumbre-ui/core/i18n';
 import '../scrollbar/scrollbar.js';
 import { timeListStyles } from './time-list.styles.js';
@@ -88,9 +89,14 @@ export class LmTimeList extends LumbreElement {
   declare label: string;
 
   private readonly listId = createId('lm-time-list');
-  private windowStart = 0;
   private rowHeight = DEFAULT_ROW_HEIGHT;
-  private viewport: HTMLElement | null = null;
+  private readonly window = new VirtualWindowController({
+    count: () => this.totalSlots,
+    rowHeight: () => this.rowHeight,
+    windowSize: WINDOW_SIZE,
+    scrollElement: () => this.scrollViewport,
+    onChange: () => this.requestUpdate(),
+  });
 
   constructor() {
     super();
@@ -159,10 +165,6 @@ export class LmTimeList extends LumbreElement {
     return this.clampIndex(index);
   }
 
-  private get maxWindowStart(): number {
-    return Math.max(0, this.totalSlots - WINDOW_SIZE);
-  }
-
   private clampIndex(index: number): number {
     return Math.max(0, Math.min(index, Math.max(0, this.totalSlots - 1)));
   }
@@ -173,6 +175,11 @@ export class LmTimeList extends LumbreElement {
 
   private get track(): HTMLElement | null {
     return this.renderRoot?.querySelector<HTMLElement>('.track') ?? null;
+  }
+
+  private get scrollViewport(): HTMLElement | null {
+    const scrollbar = this.renderRoot?.querySelector('lm-scrollbar');
+    return scrollbar?.shadowRoot?.querySelector<HTMLElement>('[part="viewport"]') ?? null;
   }
 
   private createFormatter(): Intl.DateTimeFormat | null {
@@ -218,8 +225,8 @@ export class LmTimeList extends LumbreElement {
     const total = this.totalSlots;
     if (total === 0) return [];
 
-    const start = Math.max(0, Math.min(this.windowStart, this.maxWindowStart));
-    const end = Math.min(total, start + WINDOW_SIZE);
+    const start = this.window.startIndex;
+    const end = this.window.endIndex;
     const formatter = this.createFormatter();
     const slots: VisibleSlot[] = [];
     for (let index = start; index < end; index += 1) {
@@ -229,27 +236,27 @@ export class LmTimeList extends LumbreElement {
     return slots;
   }
 
-  private alignWindow(index: number): void {
-    const start = index - Math.floor(WINDOW_SIZE / 2);
-    this.windowStart = Math.max(0, Math.min(start, this.maxWindowStart));
-  }
-
   /** The canonical value for the current precision and step. */
   get resolvedValue(): string {
     return this.normalizedValue;
   }
 
   override focus(options?: FocusOptions): void {
-    this.alignWindow(this.selectedIndex);
+    this.window.alignTo(this.selectedIndex);
     this.requestUpdate();
     void this.updateComplete.then(() => {
       this.track?.focus(options);
-      this.scrollToSelected();
+      this.window.scrollToIndex(this.selectedIndex);
     });
   }
 
   override blur(): void {
     this.track?.blur();
+  }
+
+  override disconnectedCallback(): void {
+    this.window.destroy();
+    super.disconnectedCallback();
   }
 
   protected override willUpdate(changed: PropertyValues<this>): void {
@@ -261,13 +268,13 @@ export class LmTimeList extends LumbreElement {
       changed.has('min') ||
       changed.has('max')
     ) {
-      this.alignWindow(this.selectedIndex);
+      this.window.alignTo(this.selectedIndex);
     }
   }
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated?.(changed);
-    this.ensureViewport();
+    this.window.refresh();
 
     const option = this.renderRoot?.querySelector<HTMLElement>('.option');
     const measured = option ? Math.round(option.getBoundingClientRect().height) + 2 : 0;
@@ -276,35 +283,7 @@ export class LmTimeList extends LumbreElement {
       this.requestUpdate();
     }
 
-    if (changed.has('value')) this.scrollToSelected();
-  }
-
-  private ensureViewport(): void {
-    const scrollbar = this.renderRoot?.querySelector('lm-scrollbar');
-    const viewport = scrollbar?.shadowRoot?.querySelector<HTMLElement>('[part="viewport"]') ?? null;
-    if (viewport === this.viewport) return;
-
-    this.viewport?.removeEventListener('scroll', this.handleScroll);
-    this.viewport = viewport;
-    this.viewport?.addEventListener('scroll', this.handleScroll, { passive: true });
-  }
-
-  private readonly handleScroll = (): void => {
-    if (!this.viewport) return;
-    const first = Math.floor(this.viewport.scrollTop / this.rowHeight);
-    const start = Math.max(0, Math.min(first - 4, this.maxWindowStart));
-    if (start !== this.windowStart) {
-      this.windowStart = start;
-      this.requestUpdate();
-    }
-  };
-
-  private scrollToSelected(): void {
-    const viewport = this.viewport;
-    if (!viewport) return;
-    const index = this.selectedIndex;
-    const top = index * this.rowHeight - viewport.clientHeight / 2 + this.rowHeight / 2;
-    viewport.scrollTop = Math.max(0, top);
+    if (changed.has('value')) this.window.scrollToIndex(this.selectedIndex);
   }
 
   private selectSeconds(seconds: number): void {
@@ -387,8 +366,8 @@ export class LmTimeList extends LumbreElement {
     const selectedIndex = this.selectedIndex;
     const activeIndex = total > 0 ? selectedIndex : -1;
     const baseLabel = this.label || msg('Time', { id: 'timeList.label' });
-    const trackHeight = Math.max(0, total * this.rowHeight);
-    const windowTop = this.windowStart * this.rowHeight;
+    const trackHeight = this.window.trackSize;
+    const windowTop = this.window.startIndex * this.rowHeight;
 
     return html`
       <div part="base" class="base" role="group" aria-label=${baseLabel}>
@@ -405,7 +384,9 @@ export class LmTimeList extends LumbreElement {
             @keydown=${this.handleKeydown}
           >
             <div part="window" class="window" style=${`inset-block-start: ${windowTop}px`}>
-              ${slots.map(
+              ${repeat(
+                slots,
+                ({ slot }) => slot.value,
                 ({ index, slot }) => html`
                   <button
                     part="option"

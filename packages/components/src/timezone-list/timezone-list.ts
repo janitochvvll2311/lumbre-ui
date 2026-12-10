@@ -1,5 +1,6 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { createId, defineElement, LumbreElement } from '@lumbre-ui/core';
+import { repeat } from 'lit/directives/repeat.js';
+import { createId, defineElement, LumbreElement, VirtualWindowController } from '@lumbre-ui/core';
 import { enableLocaleUpdates, getLocale, msg } from '@lumbre-ui/core/i18n';
 import '../scrollbar/scrollbar.js';
 import { timezoneListStyles } from './timezone-list.styles.js';
@@ -88,11 +89,16 @@ export class LmTimeZoneList extends LumbreElement {
   private focusedIndex: number | null = null;
   private searchBuffer = '';
   private searchTimer = 0;
-  private windowStart = 0;
   private rowHeight = DEFAULT_ROW_HEIGHT;
-  private viewport: HTMLElement | null = null;
   private catalogCache: string[] | null = null;
   private catalogKey = '';
+  private readonly window = new VirtualWindowController({
+    count: () => this.total,
+    rowHeight: () => this.rowHeight,
+    windowSize: WINDOW_SIZE,
+    scrollElement: () => this.scrollViewport,
+    onChange: () => this.requestUpdate(),
+  });
 
   constructor() {
     super();
@@ -135,10 +141,6 @@ export class LmTimeZoneList extends LumbreElement {
     return this.catalog.indexOf(this.value);
   }
 
-  private get maxWindowStart(): number {
-    return Math.max(0, this.total - WINDOW_SIZE);
-  }
-
   private optionAt(index: number): TimeZoneOption | null {
     const zone = this.catalog[index];
     if (!zone) return null;
@@ -153,8 +155,8 @@ export class LmTimeZoneList extends LumbreElement {
     const total = this.total;
     if (total === 0) return [];
 
-    const start = Math.max(0, Math.min(this.windowStart, this.maxWindowStart));
-    const end = Math.min(total, start + WINDOW_SIZE);
+    const start = this.window.startIndex;
+    const end = this.window.endIndex;
     const options: VisibleTimeZone[] = [];
     for (let index = start; index < end; index += 1) {
       const option = this.optionAt(index);
@@ -184,17 +186,17 @@ export class LmTimeZoneList extends LumbreElement {
     return this.renderRoot?.querySelector<HTMLElement>('.track') ?? null;
   }
 
-  private alignWindow(index: number): void {
-    const start = index - Math.floor(WINDOW_SIZE / 2);
-    this.windowStart = Math.max(0, Math.min(start, this.maxWindowStart));
+  private get scrollViewport(): HTMLElement | null {
+    const scrollbar = this.renderRoot?.querySelector('lm-scrollbar');
+    return scrollbar?.shadowRoot?.querySelector<HTMLElement>('[part="viewport"]') ?? null;
   }
 
   override focus(options?: FocusOptions): void {
-    this.alignWindow(Math.max(0, this.activeIndex));
+    this.window.alignTo(Math.max(0, this.activeIndex));
     this.requestUpdate();
     void this.updateComplete.then(() => {
       this.track?.focus(options);
-      this.scrollToIndex(this.activeIndex);
+      this.window.scrollToIndex(this.activeIndex);
     });
   }
 
@@ -204,8 +206,7 @@ export class LmTimeZoneList extends LumbreElement {
 
   override disconnectedCallback(): void {
     window.clearTimeout(this.searchTimer);
-    this.viewport?.removeEventListener('scroll', this.handleScroll);
-    this.viewport = null;
+    this.window.destroy();
     super.disconnectedCallback();
   }
 
@@ -217,13 +218,13 @@ export class LmTimeZoneList extends LumbreElement {
       changed.has('labelFormat') ||
       changed.has('locale')
     ) {
-      this.alignWindow(Math.max(0, this.activeIndex));
+      this.window.alignTo(Math.max(0, this.activeIndex));
     }
   }
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated?.(changed);
-    this.ensureViewport();
+    this.window.refresh();
 
     const option = this.renderRoot?.querySelector<HTMLElement>('.option');
     const measured = option ? Math.round(option.getBoundingClientRect().height) + 2 : 0;
@@ -232,42 +233,15 @@ export class LmTimeZoneList extends LumbreElement {
       this.requestUpdate();
     }
 
-    if (changed.has('value')) this.scrollToIndex(this.activeIndex);
-  }
-
-  private ensureViewport(): void {
-    const scrollbar = this.renderRoot?.querySelector('lm-scrollbar');
-    const viewport = scrollbar?.shadowRoot?.querySelector<HTMLElement>('[part="viewport"]') ?? null;
-    if (viewport === this.viewport) return;
-
-    this.viewport?.removeEventListener('scroll', this.handleScroll);
-    this.viewport = viewport;
-    this.viewport?.addEventListener('scroll', this.handleScroll, { passive: true });
-  }
-
-  private readonly handleScroll = (): void => {
-    if (!this.viewport) return;
-    const first = Math.floor(this.viewport.scrollTop / this.rowHeight);
-    const start = Math.max(0, Math.min(first - 2, this.maxWindowStart));
-    if (start !== this.windowStart) {
-      this.windowStart = start;
-      this.requestUpdate();
-    }
-  };
-
-  private scrollToIndex(index: number): void {
-    const viewport = this.viewport;
-    if (!viewport || index < 0) return;
-    const top = index * this.rowHeight - viewport.clientHeight / 2 + this.rowHeight / 2;
-    viewport.scrollTop = Math.max(0, top);
+    if (changed.has('value')) this.window.scrollToIndex(this.activeIndex);
   }
 
   private setFocused(index: number): void {
     if (this.total === 0) return;
     this.focusedIndex = Math.max(0, Math.min(index, this.total - 1));
-    this.alignWindow(this.focusedIndex);
+    this.window.alignTo(this.focusedIndex);
     this.requestUpdate();
-    void this.updateComplete.then(() => this.scrollToIndex(this.focusedIndex ?? 0));
+    void this.updateComplete.then(() => this.window.scrollToIndex(this.focusedIndex ?? 0));
   }
 
   private activate(index: number): void {
@@ -365,8 +339,8 @@ export class LmTimeZoneList extends LumbreElement {
     const activeIndex = this.activeIndexFor(total);
     const selected = this.value;
     const label = this.label || msg('Time zone', { id: 'timezoneList.label' });
-    const trackHeight = Math.max(0, total * this.rowHeight);
-    const windowTop = this.windowStart * this.rowHeight;
+    const trackHeight = this.window.trackSize;
+    const windowTop = this.window.startIndex * this.rowHeight;
 
     return html`
       <div part="base" class="base" role="group" aria-label=${label}>
@@ -390,7 +364,9 @@ export class LmTimeZoneList extends LumbreElement {
                     class="window"
                     style=${`inset-block-start: ${windowTop}px`}
                   >
-                    ${options.map(
+                    ${repeat(
+                      options,
+                      ({ option }) => option.zone,
                       ({ index, option }) => html`
                         <button
                           part="option"

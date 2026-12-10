@@ -1,4 +1,5 @@
 import { html, nothing, type PropertyValues } from 'lit';
+import { repeat } from 'lit/directives/repeat.js';
 import {
   createId,
   defineElement,
@@ -605,25 +606,29 @@ export class LmColorPicker extends LumbreFormControl {
         role="group"
         aria-label=${msg('Presets', { id: 'colorPicker.presets' })}
       >
-        ${presets.map((preset) => {
-          const normalized = normalizeColor(preset, this.alpha);
-          return html`
-            <button
-              part="preset"
-              class="preset"
-              type="button"
-              aria-label=${preset}
-              aria-pressed=${normalized === selected ? 'true' : 'false'}
-              @click=${() => this.handlePresetClick(preset)}
-            >
-              <lm-color-swatch
-                .color=${preset}
-                .selected=${normalized === selected}
-                size="sm"
-              ></lm-color-swatch>
-            </button>
-          `;
-        })}
+        ${repeat(
+          presets,
+          (preset) => preset,
+          (preset) => {
+            const normalized = normalizeColor(preset, this.alpha);
+            return html`
+              <button
+                part="preset"
+                class="preset"
+                type="button"
+                aria-label=${preset}
+                aria-pressed=${normalized === selected ? 'true' : 'false'}
+                @click=${() => this.handlePresetClick(preset)}
+              >
+                <lm-color-swatch
+                  .color=${preset}
+                  .selected=${normalized === selected}
+                  size="sm"
+                ></lm-color-swatch>
+              </button>
+            `;
+          },
+        )}
       </div>
     `;
   }

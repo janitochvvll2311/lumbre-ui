@@ -505,6 +505,31 @@ const dropzone = new DropzoneController(element, {
 - The controller never renders UI. `lm-dropzone` is the visual wrapper.
 - `dragging` exposes the current state and `destroy()` removes all listeners.
 
+## VirtualWindowController
+
+`VirtualWindowController` windows fixed-height lists. It owns the rendered range,
+the scroll listener and `scrollToIndex()`; the host renders only `startIndex` to
+`endIndex` and sizes its track with `trackSize`.
+
+```ts
+const window = new VirtualWindowController({
+  count: () => items.length,
+  rowHeight: () => 38,
+  windowSize: 20,
+  scrollElement: () => viewport,
+  onChange: () => this.requestUpdate(),
+});
+
+window.alignTo(selectedIndex);
+window.scrollToIndex(selectedIndex);
+```
+
+- `alignTo(index)` positions the window without notifying.
+- `scrollToIndex(index)` centers the index in the viewport.
+- `refresh()` re-reads the scroll element, which may live in another shadow root.
+- `destroy()` detaches the scroll listener.
+- Time list, timezone list and future long data views reuse it.
+
 ## ResizableController
 
 `ResizableController` tracks a pointer resize between two adjacent children. It
