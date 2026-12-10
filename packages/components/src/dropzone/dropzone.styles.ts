@@ -8,10 +8,10 @@ export const dropzoneStyles = css`
     --lm-dropzone-padding: var(--lm-space-6, 1.5rem);
     --lm-dropzone-radius: var(--lm-radius-md, 0.625rem);
     --lm-dropzone-border: var(--lm-color-border-strong, #c9cfda);
-    --lm-dropzone-bg: Canvas;
-    --lm-dropzone-active-bg: color-mix(in srgb, Canvas 88%, Highlight);
+    --lm-dropzone-bg: light-dark(#ffffff, #141821);
+    --lm-dropzone-active-bg: light-dark(#e7ecff, #223056);
     --lm-dropzone-active-border: var(--lm-color-accent, #4666e0);
-    --lm-dropzone-fg: CanvasText;
+    --lm-dropzone-fg: light-dark(#16181d, #e8ebf2);
     --lm-dropzone-font-family: var(--lm-font-sans, ui-sans-serif, system-ui, sans-serif);
     --lm-dropzone-font-size: var(--lm-text-base-size, 0.875rem);
     --lm-dropzone-line-height: var(--lm-text-base-line, 1.25rem);

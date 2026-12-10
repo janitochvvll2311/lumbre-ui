@@ -790,3 +790,4 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-09 | `lm-color-swatch` + `lm-color-picker` con alfa opcional    | Hex canónico, presets por propiedad y cuentagotas solo si el navegador lo soporta                   |
 | 2026-12-09 | `lm-timezone-list` + `lm-timezone-picker` sin search box   | Typeahead de teclado, IANA canónico, offset calculado por instante y sin favoritos                  |
 | 2026-12-09 | `lm-dropzone` + `DropzoneController` genéricos             | Payloads de ficheros, enlaces, texto, HTML y MIME propio; directorios opt-in con límites            |
+| 2026-12-10 | Confirmación común de pickers                              | `confirmation="auto"`: sheet confirma, popover no; `always`/`never` permiten forzar el flujo        |

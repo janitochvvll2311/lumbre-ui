@@ -103,6 +103,45 @@ Components can style those states in shadow CSS.
 - The controller does not render or manage focus; that belongs to the component.
 - Browser tests are required for real form submission and validation.
 
+## Picker confirmation
+
+All pickers share the same confirmation contract. A picker may require an
+explicit confirmation step or commit changes immediately; the default follows
+the effective presentation.
+
+| Property               | Type                      | Default | Description         |
+| ---------------------- | ------------------------- | ------- | ------------------- |
+| `confirmation`         | `auto \| always \| never` | `auto`  | Confirmation policy |
+| `requiresConfirmation` | `boolean` (read-only)     | derived | Effective decision  |
+
+- `auto` resolves to **confirmation required on `sheet`** (mobile by default)
+  and **no confirmation on `popover`** (desktop by default).
+- `always` forces the confirmation step on every presentation.
+- `never` commits immediately on every presentation, even in a sheet.
+
+When confirmation is required:
+
+- Changes are written to a draft, not to the form value.
+- The overlay footer shows localized Cancel and Done buttons.
+- Done commits the draft, syncs the form value and emits `lm-change`.
+- Cancel, Escape, backdrop or outside click restores the value from before the
+  picker opened and emits no `lm-change`.
+- `formResetCallback()` cancels the draft and restores the default value.
+
+When confirmation is not required:
+
+- Changes commit immediately and sync the form value.
+- Single-value pickers close after choosing a value.
+- Multi-control pickers (time, color) stay open while the user edits and close
+  with Enter, Escape or an outside click.
+- No footer is rendered.
+- `lm-change` is emitted as the value changes.
+
+This rule applies to `lm-date-picker`, `lm-date-range-picker`, `lm-time-picker`,
+`lm-color-picker`, `lm-timezone-picker` and any future picker. `lm-open` and
+`lm-close` keep their current meaning; only `lm-change` timing follows the
+confirmation policy.
+
 ## Building your own control
 
 Extend `LumbreFormControl` and implement `renderControl()`. The base handles
