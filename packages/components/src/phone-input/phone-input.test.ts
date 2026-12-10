@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { LmList } from '../list/list.js';
 import type { LmPhoneInput } from './phone-input.js';
 import './phone-input.js';
 
@@ -39,14 +40,17 @@ describe('lm-phone-input', () => {
     const phone = createPhone({ country: 'ES' });
     await phone.updateComplete;
 
-    const select = phone.shadowRoot?.querySelector('select');
-    expect(select?.value).toBe('ES');
-    expect(select?.options.length).toBeGreaterThan(200);
-    expect(select?.selectedOptions[0]?.textContent).toContain('ES');
-    expect(select?.selectedOptions[0]?.textContent).toContain('+34');
-    expect(select?.selectedOptions[0]?.textContent).not.toContain('Spain');
-    expect(phone.shadowRoot?.querySelector('.country-display')?.textContent).toContain('+34');
-    expect(phone.shadowRoot?.querySelector('.country-display')?.textContent).not.toContain('Spain');
+    const trigger = phone.shadowRoot?.querySelector('.country-trigger');
+    expect(trigger?.textContent).toContain('+34');
+    expect(trigger?.textContent).not.toContain('Spain');
+
+    const list = phone.shadowRoot?.querySelector<LmList>('lm-list');
+    const options = list?.querySelectorAll('lm-option') ?? [];
+    expect(options.length).toBeGreaterThan(200);
+    const spain = [...options].find((option) => option.getAttribute('value') === 'ES');
+    expect(spain?.textContent).toContain('ES');
+    expect(spain?.textContent).toContain('+34');
+
     expect(phone.shadowRoot?.querySelector('lm-flag')?.getAttribute('country')).toBe('ES');
   });
 
@@ -159,17 +163,17 @@ describe('lm-phone-input', () => {
     expect(input(phone).value).toBe('123');
   });
 
-  it('updates the flag and country when the selector changes', async () => {
+  it('updates the flag and country when the list selection changes', async () => {
     const phone = createPhone({ country: 'ES' });
     await phone.updateComplete;
 
-    const select = phone.shadowRoot?.querySelector<HTMLSelectElement>('select');
-    if (!select) throw new Error('Missing country selector');
-    select.value = 'US';
-    select.dispatchEvent(new Event('change', { bubbles: true }));
+    const list = phone.shadowRoot?.querySelector<LmList>('lm-list');
+    if (!list) throw new Error('Missing country list');
+    list.select('US');
     await phone.updateComplete;
 
     expect(phone.country).toBe('US');
+    expect(phone.shadowRoot?.querySelector('.country-trigger')?.textContent).toContain('+1');
     expect(phone.shadowRoot?.querySelector('lm-flag')?.getAttribute('country')).toBe('US');
   });
 });

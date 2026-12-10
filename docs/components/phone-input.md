@@ -66,17 +66,19 @@ React:
 
 ### Parts
 
-| Part        | Description                      |
-| ----------- | -------------------------------- |
-| `field`     | Label, control and help wrapper. |
-| `label`     | Visible label.                   |
-| `required`  | Required indicator.              |
-| `control`   | Control frame.                   |
-| `country`   | Country selector.                |
-| `flag`      | Selected country flag.           |
-| `prefix`    | Selected calling code.           |
-| `input`     | Native phone input.              |
-| `help-text` | Help or error message.           |
+| Part              | Description                            |
+| ----------------- | -------------------------------------- |
+| `field`           | Label, control and help wrapper.       |
+| `label`           | Visible label.                         |
+| `required`        | Required indicator.                    |
+| `control`         | Control frame.                         |
+| `country-popover` | Popover that anchors the country list. |
+| `country`         | Country trigger button.                |
+| `country-list`    | Composed `lm-list` of countries.       |
+| `flag`            | Selected country flag.                 |
+| `prefix`          | Selected calling code.                 |
+| `input`           | Native phone input.                    |
+| `help-text`       | Help or error message.                 |
 
 ### CSS custom properties
 
@@ -99,8 +101,9 @@ React:
   inferred.
 - Invalid or incomplete numbers keep `value` empty and show a localized error
   after the field is touched.
-- The country selector shows the selected flag and calling code. Its options
-  list ISO country codes with their calling codes, without country names.
+- The country picker is composed with `lm-popover`, `lm-list` and
+  `lm-option`. The trigger shows only the flag and calling code; the list shows
+  ISO country codes with their calling codes, without country names.
 - `formResetCallback` restores the default `value` attribute.
 
 ## Events

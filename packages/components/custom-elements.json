@@ -18884,8 +18884,16 @@
               "name": "control"
             },
             {
-              "description": "The country selector.",
+              "description": "The popover that anchors the country list.",
+              "name": "country-popover"
+            },
+            {
+              "description": "The country trigger button.",
               "name": "country"
+            },
+            {
+              "description": "The composed country list.",
+              "name": "country-list"
             },
             {
               "description": "The selected country flag.",
@@ -19028,6 +19036,15 @@
               "name": "input",
               "type": {
                 "text": "HTMLInputElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "countryPopover",
+              "type": {
+                "text": "LmPopover | null"
               },
               "privacy": "private",
               "readonly": true

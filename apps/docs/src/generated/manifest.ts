@@ -7396,7 +7396,19 @@ export const components: ComponentDoc[] = [
         "name": "country",
         "type": "",
         "default": "",
-        "description": "The country selector."
+        "description": "The country trigger button."
+      },
+      {
+        "name": "country-list",
+        "type": "",
+        "default": "",
+        "description": "The composed country list."
+      },
+      {
+        "name": "country-popover",
+        "type": "",
+        "default": "",
+        "description": "The popover that anchors the country list."
       },
       {
         "name": "field",

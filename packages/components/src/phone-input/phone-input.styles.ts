@@ -81,20 +81,41 @@ export const phoneInputStyles = css`
     --lm-flag-size: 1rem;
   }
 
-  .country {
-    position: relative;
+  .country-popover {
     display: inline-flex;
     flex: none;
-    align-items: center;
+    min-inline-size: 0;
+    --lm-popover-padding: var(--lm-space-1, 0.25rem);
+    --lm-popover-min-inline: 12rem;
   }
 
-  .country-display {
+  .country-trigger {
     display: inline-flex;
     align-items: center;
     gap: var(--lm-space-1, 0.25rem);
-    padding-inline-end: 0.125rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
     font-variant-numeric: tabular-nums;
-    pointer-events: none;
+    cursor: pointer;
+  }
+
+  .country-trigger:disabled {
+    cursor: not-allowed;
+  }
+
+  .country-trigger:focus-visible {
+    outline: 2px solid var(--lm-color-focus, #4666e0);
+    outline-offset: 2px;
+    border-radius: var(--lm-radius-sm, 0.375rem);
+  }
+
+  .country-list {
+    display: block;
+    inline-size: 100%;
+    max-block-size: 16rem;
   }
 
   .flag {
@@ -116,20 +137,6 @@ export const phoneInputStyles = css`
     border-block-end: 1.5px solid currentColor;
     opacity: 0.6;
     transform: translateY(-0.1em) rotate(45deg);
-  }
-
-  .country-select {
-    position: absolute;
-    inset: 0;
-    inline-size: 100%;
-    block-size: 100%;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-
-  .country-select:disabled {
-    cursor: not-allowed;
   }
 
   .input {

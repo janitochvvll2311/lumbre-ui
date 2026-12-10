@@ -11,6 +11,10 @@ import {
   parsePhoneNumber,
 } from '@lumbre-ui/core/phone';
 import '../flag/flag.js';
+import '../list/list.js';
+import '../option/option.js';
+import '../popover/popover.js';
+import type { LmPopover } from '../popover/popover.js';
 import { phoneInputStyles } from './phone-input.styles.js';
 
 export type PhoneInputFormat = 'national' | 'international';
@@ -58,7 +62,9 @@ function caretForDigits(text: string, digits: number): number {
  * @part label - The visible label.
  * @part required - The required indicator.
  * @part control - The control frame.
- * @part country - The country selector.
+ * @part country-popover - The popover that anchors the country list.
+ * @part country - The country trigger button.
+ * @part country-list - The composed country list.
  * @part flag - The selected country flag.
  * @part prefix - The selected calling code.
  * @part input - The native phone input.
@@ -120,6 +126,10 @@ export class LmPhoneInput extends LumbreFormControl {
     return this.renderRoot?.querySelector('input');
   }
 
+  private get countryPopover(): LmPopover | null {
+    return this.renderRoot?.querySelector<LmPopover>('lm-popover');
+  }
+
   override focus(options?: FocusOptions): void {
     this.input?.focus(options);
   }
@@ -177,12 +187,6 @@ export class LmPhoneInput extends LumbreFormControl {
       }
       this.pendingCaret = null;
     }
-
-    if (!changed.has('country')) return;
-
-    const select = this.renderRoot?.querySelector<HTMLSelectElement>('select');
-    const country = isPhoneCountry(this.country) ? this.country : '';
-    if (select && select.value !== country) select.value = country;
   }
 
   protected override validate(): void {
@@ -280,19 +284,22 @@ export class LmPhoneInput extends LumbreFormControl {
   };
 
   private readonly handleCountryChange = (event: Event): void => {
-    const country = (event.target as HTMLSelectElement).value;
+    const country = (event as CustomEvent<{ value: string }>).detail.value;
     this.country = country;
     this.draft = this.formatDraft(this.value || this.draft);
     this.syncFormValue();
     this.validate();
+    void this.countryPopover?.hide();
   };
 
   private renderCountryOptions() {
     return getPhoneCountries().map(
-      (country) =>
-        html`<option value=${country} ?selected=${country === this.country}>
-          ${country} (+${getPhoneCountryCallingCode(country)})
-        </option>`,
+      (country) => html`
+        <lm-option value=${country} label=${`${country} +${getPhoneCountryCallingCode(country)}`}>
+          <span slot="label">${country}</span>
+          <span slot="description">+${getPhoneCountryCallingCode(country)}</span>
+        </lm-option>
+      `,
     );
   }
 
@@ -305,8 +312,20 @@ export class LmPhoneInput extends LumbreFormControl {
         part="control"
         class="control ${this.field.invalid ? 'invalid' : ''} ${this.isDisabled ? 'disabled' : ''}"
       >
-        <span class="country">
-          <span class="country-display" aria-hidden="true">
+        <lm-popover
+          part="country-popover"
+          class="country-popover"
+          trigger="click"
+          ?disabled=${this.isDisabled || this.readonly}
+        >
+          <button
+            slot="trigger"
+            part="country"
+            class="country-trigger"
+            type="button"
+            aria-label=${`${msg('Country', { id: 'phoneInput.country' })} ${callingCode ? `+${callingCode}` : '+'}`}
+            ?disabled=${this.isDisabled || this.readonly}
+          >
             ${
               country
                 ? html`<lm-flag
@@ -320,21 +339,18 @@ export class LmPhoneInput extends LumbreFormControl {
             }
             <span part="prefix" class="prefix">${callingCode ? `+${callingCode}` : '+'}</span>
             <span class="chevron" aria-hidden="true"></span>
-          </span>
-          <select
-            part="country"
-            class="country-select"
-            aria-label=${msg('Country', { id: 'phoneInput.country' })}
+          </button>
+          <lm-list
+            part="country-list"
+            class="country-list"
+            selection-mode="single"
             .value=${country}
-            ?disabled=${this.isDisabled || this.readonly}
-            @change=${this.handleCountryChange}
+            label=${msg('Country', { id: 'phoneInput.country' })}
+            @lm-change=${this.handleCountryChange}
           >
-            <option value="" disabled ?selected=${!country}>
-              ${msg('Country', { id: 'phoneInput.country' })}
-            </option>
             ${this.renderCountryOptions()}
-          </select>
-        </span>
+          </lm-list>
+        </lm-popover>
         <input
           part="input"
           class="input"
