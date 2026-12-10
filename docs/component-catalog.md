@@ -12,17 +12,18 @@ Decision values:
 
 ## Foundations
 
-| Tag                | Use                                            | Composes with                 | Decision |
-| ------------------ | ---------------------------------------------- | ----------------------------- | -------- |
-| `lm-icon`          | Icon from the temporary Lucide-backed set      | Buttons, fields, lists, menus | Keep     |
-| `lm-spinner`       | Indeterminate loading indicator                | Buttons, empty states, tables | Keep     |
-| `lm-badge`         | Small status or count label                    | Cards, list items, tabs       | Keep     |
-| `lm-divider`       | Semantic separator                             | Cards, menus, panels          | Keep     |
-| `lm-scrollbar`     | Custom scrollbar styling for scroll containers | Panels, tables, lists         | Review   |
-| `lm-format-bytes`  | Localized byte sizes                           | Tables, file lists            | Keep     |
-| `lm-format-date`   | Localized date/time formatting                 | Tables, cards, details        | Keep     |
-| `lm-format-number` | Localized numbers                              | Tables, metrics               | Keep     |
-| `lm-relative-time` | “3 minutes ago” formatting                     | Activity lists, comments      | Keep     |
+| Tag                | Use                                            | Composes with                 | Decision            |
+| ------------------ | ---------------------------------------------- | ----------------------------- | ------------------- |
+| `lm-icon`          | Icon from the temporary Lucide-backed set      | Buttons, fields, lists, menus | Keep                |
+| `lm-file-icon`     | MIME-aware file icon with extension badge      | File preview, lists, tables   | Keep (experimental) |
+| `lm-spinner`       | Indeterminate loading indicator                | Buttons, empty states, tables | Keep                |
+| `lm-badge`         | Small status or count label                    | Cards, list items, tabs       | Keep                |
+| `lm-divider`       | Semantic separator                             | Cards, menus, panels          | Keep                |
+| `lm-scrollbar`     | Custom scrollbar styling for scroll containers | Panels, tables, lists         | Review              |
+| `lm-format-bytes`  | Localized byte sizes                           | Tables, file lists            | Keep                |
+| `lm-format-date`   | Localized date/time formatting                 | Tables, cards, details        | Keep                |
+| `lm-format-number` | Localized numbers                              | Tables, metrics               | Keep                |
+| `lm-relative-time` | “3 minutes ago” formatting                     | Activity lists, comments      | Keep                |
 
 ## Layout
 

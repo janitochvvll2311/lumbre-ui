@@ -18,6 +18,7 @@ export * from './drawer/index.js';
 export * from './dropzone/index.js';
 export * from './empty-state/index.js';
 export * from './field/index.js';
+export * from './file-icon/index.js';
 export * from './file-picker/index.js';
 export * from './form/index.js';
 export * from './format-bytes/index.js';

@@ -19,6 +19,7 @@ export { Drawer } from './drawer.js';
 export { Dropzone } from './dropzone.js';
 export { EmptyState } from './empty-state.js';
 export { Field } from './field.js';
+export { FileIcon } from './file-icon.js';
 export { FilePicker } from './file-picker.js';
 export { Form } from './form.js';
 export { FormatBytes } from './format-bytes.js';

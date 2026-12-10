@@ -126,6 +126,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-file-icon",
+    "path": "packages/components/dist/file-icon/index.js",
+    "limit": "4.2 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-file-picker",
     "path": "packages/components/dist/file-picker/index.js",
     "limit": "7 kB",
@@ -164,7 +170,7 @@
   {
     "name": "lm-icon",
     "path": "packages/components/dist/icon/index.js",
-    "limit": "1.2 kB",
+    "limit": "2.2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

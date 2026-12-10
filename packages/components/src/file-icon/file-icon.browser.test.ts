@@ -1,0 +1,74 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { expectAxeClean } from '@test-utils/axe';
+import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/tokens/base.css';
+import './file-icon.js';
+import type { LmFileIcon } from './file-icon.js';
+
+function file(name: string, type = ''): File {
+  return new File(['content'], name, { type });
+}
+
+function createIcon(options: Partial<LmFileIcon> = {}): LmFileIcon {
+  const main = document.createElement('main');
+  const icon = document.createElement('lm-file-icon') as LmFileIcon;
+  Object.assign(icon, options);
+  main.append(icon);
+  document.body.append(main);
+  return icon;
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+  document.documentElement.removeAttribute('data-lm-theme');
+});
+
+describe('lm-file-icon in the browser', () => {
+  it('has no axe violations in light and dark themes', async () => {
+    const icon = createIcon({
+      file: file('report.final.pdf', 'application/pdf'),
+      label: 'PDF report',
+    });
+    await icon.updateComplete;
+
+    for (const theme of ['light', 'dark'] as const) {
+      document.documentElement.dataset.lmTheme = theme;
+      await icon.updateComplete;
+      await expectAxeClean();
+    }
+  });
+
+  it('has no axe violations when decorative', async () => {
+    createIcon({ file: file('photo.png', 'image/png') });
+    await expectAxeClean();
+  });
+
+  it('renders the extension badge over the icon', async () => {
+    const icon = createIcon({
+      file: file('data.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),
+    });
+    await icon.updateComplete;
+
+    const base = icon.shadowRoot?.querySelector<HTMLElement>('[part~="base"]');
+    const badge = icon.shadowRoot?.querySelector<HTMLElement>('[part~="extension"]');
+    expect(badge?.textContent).toBe('XLSX');
+
+    const baseRect = base?.getBoundingClientRect();
+    const badgeRect = badge?.getBoundingClientRect();
+    expect(baseRect?.width).toBeGreaterThan(0);
+    expect(badgeRect?.right).toBeLessThanOrEqual(baseRect?.right ?? 0);
+    expect(badgeRect?.bottom).toBeLessThanOrEqual(baseRect?.bottom ?? 0);
+  });
+
+  it('applies the size scale', async () => {
+    const icon = createIcon({ name: 'photo.png', size: 'sm' });
+    await icon.updateComplete;
+    const small = icon.shadowRoot?.querySelector<HTMLElement>('[part~="base"]')?.offsetWidth ?? 0;
+
+    icon.size = 'lg';
+    await icon.updateComplete;
+    const large = icon.shadowRoot?.querySelector<HTMLElement>('[part~="base"]')?.offsetWidth ?? 0;
+
+    expect(large).toBeGreaterThan(small);
+  });
+});
