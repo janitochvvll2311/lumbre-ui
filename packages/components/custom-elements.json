@@ -5270,149 +5270,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/column/column.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Lays out its children in a vertical column with a consistent gap.",
-          "name": "LmColumn",
-          "cssProperties": [
-            {
-              "description": "Space between children. Defaults to the `gap` attribute.",
-              "name": "--lm-column-gap"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The column content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "gap",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "attribute": "gap",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "align",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'stretch'",
-              "attribute": "align",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "justify",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "attribute": "justify",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "container",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "attribute": "container",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "gap",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between children.",
-              "default": "'md'",
-              "fieldName": "gap"
-            },
-            {
-              "name": "align",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the children.",
-              "default": "'stretch'",
-              "fieldName": "align"
-            },
-            {
-              "name": "justify",
-              "type": {
-                "text": "LayoutJustify"
-              },
-              "description": "Main-axis distribution of the children.",
-              "default": "'start'",
-              "fieldName": "justify"
-            },
-            {
-              "name": "container",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "fieldName": "container"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-column",
-          "customElement": true,
-          "summary": "Vertical flow layout with token-based spacing and alignment."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmColumn",
-          "declaration": {
-            "name": "LmColumn",
-            "module": "packages/components/src/column/column.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/column/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmColumn",
-          "declaration": {
-            "name": "LmColumn",
-            "module": "./column.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/color-swatch/color-swatch.ts",
       "declarations": [
         {
@@ -5955,6 +5812,149 @@
           "declaration": {
             "name": "RGB",
             "module": "./color-utils.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/column/column.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lays out its children in a vertical column with a consistent gap.",
+          "name": "LmColumn",
+          "cssProperties": [
+            {
+              "description": "Space between children. Defaults to the `gap` attribute.",
+              "name": "--lm-column-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The column content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutGap"
+              },
+              "description": "Space between children.",
+              "default": "'md'",
+              "attribute": "gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutAlign"
+              },
+              "description": "Cross-axis alignment of the children.",
+              "default": "'stretch'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "justify",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutJustify"
+              },
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "attribute": "justify",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "privacy": "public",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "attribute": "container",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "gap",
+              "type": {
+                "text": "LayoutGap"
+              },
+              "description": "Space between children.",
+              "default": "'md'",
+              "fieldName": "gap"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "LayoutAlign"
+              },
+              "description": "Cross-axis alignment of the children.",
+              "default": "'stretch'",
+              "fieldName": "align"
+            },
+            {
+              "name": "justify",
+              "type": {
+                "text": "LayoutJustify"
+              },
+              "description": "Main-axis distribution of the children.",
+              "default": "'start'",
+              "fieldName": "justify"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "LayoutContainer"
+              },
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "fieldName": "container"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-column",
+          "customElement": true,
+          "summary": "Vertical flow layout with token-based spacing and alignment."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmColumn",
+          "declaration": {
+            "name": "LmColumn",
+            "module": "packages/components/src/column/column.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/column/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmColumn",
+          "declaration": {
+            "name": "LmColumn",
+            "module": "./column.js"
           }
         }
       ]
@@ -10049,7 +10049,7 @@
               }
             }
           ],
-          "description": "Resolves the icon category from the file, explicit MIME or name."
+          "description": "Resolves the icon category from a strict MIME catalog.\n\nIt first matches an exact `family/subtype` pattern, including optional\nextension qualifiers, then a `family/*` pattern, and finally the generic\n`*` fallback. The extension alone never selects a category; it can only\nrefine a MIME pattern such as `text/plain.csv`."
         },
         {
           "kind": "function",
@@ -10072,7 +10072,7 @@
         },
         {
           "kind": "class",
-          "description": "A MIME-aware file icon with the extension drawn over the document shape.\n\nIt is presentational: it never reads or uploads the file. The category is\ninferred from the MIME type or extension, and the extension badge is part of\nthe icon. Use `label` when the icon stands alone; without it the icon is\ndecorative and the surrounding text should name the file.",
+          "description": "A MIME-aware file icon with the extension drawn over the document shape.\n\nIt is presentational: it never reads or uploads the file. The category is\nresolved from a strict MIME catalog with optional extension qualifiers, and\nthe extension badge is part of the icon. Use `label` when the icon stands\nalone; without it the icon is decorative and the surrounding text should\nname the file.",
           "name": "LmFileIcon",
           "cssProperties": [
             {
@@ -11739,6 +11739,175 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/format-bytes/format-bytes.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Formats a byte or bit count with binary (1024) scaling, for example\n`1.5 MB` or `512 bytes`.",
+          "name": "LmFormatBytes",
+          "cssParts": [
+            {
+              "description": "The formatted text.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of bytes or bits.",
+              "default": "0",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "unit",
+              "privacy": "public",
+              "type": {
+                "text": "FormatBytesUnit"
+              },
+              "description": "Base unit.",
+              "default": "'byte'",
+              "attribute": "unit"
+            },
+            {
+              "kind": "field",
+              "name": "display",
+              "privacy": "public",
+              "type": {
+                "text": "FormatBytesDisplay"
+              },
+              "description": "Unit display style.",
+              "default": "'short'",
+              "attribute": "display"
+            },
+            {
+              "kind": "field",
+              "name": "maximumFractionDigits",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum fraction digits.",
+              "default": "1",
+              "attribute": "maximum-fraction-digits"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "attribute": "locale"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of bytes or bits.",
+              "default": "0",
+              "fieldName": "value"
+            },
+            {
+              "name": "unit",
+              "type": {
+                "text": "FormatBytesUnit"
+              },
+              "description": "Base unit.",
+              "default": "'byte'",
+              "fieldName": "unit"
+            },
+            {
+              "name": "display",
+              "type": {
+                "text": "FormatBytesDisplay"
+              },
+              "description": "Unit display style.",
+              "default": "'short'",
+              "fieldName": "display"
+            },
+            {
+              "name": "maximum-fraction-digits",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum fraction digits.",
+              "default": "1",
+              "fieldName": "maximumFractionDigits"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "fieldName": "locale"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-format-bytes",
+          "customElement": true,
+          "summary": "Human-readable byte and bit formatting."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmFormatBytes",
+          "declaration": {
+            "name": "LmFormatBytes",
+            "module": "packages/components/src/format-bytes/format-bytes.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/format-bytes/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmFormatBytes",
+          "declaration": {
+            "name": "LmFormatBytes",
+            "module": "./format-bytes.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatBytesDisplay",
+          "declaration": {
+            "name": "FormatBytesDisplay",
+            "module": "./format-bytes.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FormatBytesUnit",
+          "declaration": {
+            "name": "FormatBytesUnit",
+            "module": "./format-bytes.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/format-date/format-date.ts",
       "declarations": [
         {
@@ -12132,169 +12301,237 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/format-bytes/format-bytes.ts",
+      "path": "packages/components/src/grid/grid.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "Formats a byte or bit count with binary (1024) scaling, for example\n`1.5 MB` or `512 bytes`.",
-          "name": "LmFormatBytes",
-          "cssParts": [
+          "description": "Lays out its children in an auto-fitting or fixed-column grid.",
+          "name": "LmGrid",
+          "cssProperties": [
             {
-              "description": "The formatted text.",
-              "name": "base"
+              "description": "Minimum column width for the auto-fitting grid.",
+              "name": "--lm-grid-min"
+            },
+            {
+              "description": "Fixed column count. Overrides the auto-fitting grid.",
+              "name": "--lm-grid-columns"
+            },
+            {
+              "description": "Space between items. Defaults to the `gap` attribute.",
+              "name": "--lm-grid-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The grid items.",
+              "name": ""
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "value",
+              "name": "gap",
               "privacy": "public",
               "type": {
-                "text": "number"
+                "text": "LayoutGap"
               },
-              "description": "Number of bytes or bits.",
-              "default": "0",
-              "attribute": "value"
+              "description": "Space between items.",
+              "default": "'md'",
+              "attribute": "gap",
+              "reflects": true
             },
             {
               "kind": "field",
-              "name": "unit",
+              "name": "align",
               "privacy": "public",
               "type": {
-                "text": "FormatBytesUnit"
+                "text": "LayoutAlign"
               },
-              "description": "Base unit.",
-              "default": "'byte'",
-              "attribute": "unit"
+              "description": "Cross-axis alignment of the items.",
+              "default": "'stretch'",
+              "attribute": "align",
+              "reflects": true
             },
             {
               "kind": "field",
-              "name": "display",
+              "name": "container",
               "privacy": "public",
               "type": {
-                "text": "FormatBytesDisplay"
+                "text": "LayoutContainer"
               },
-              "description": "Unit display style.",
-              "default": "'short'",
-              "attribute": "display"
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "attribute": "container",
+              "reflects": true
             },
             {
               "kind": "field",
-              "name": "maximumFractionDigits",
+              "name": "columns",
               "privacy": "public",
               "type": {
-                "text": "number"
+                "text": "number | undefined"
               },
-              "description": "Maximum fraction digits.",
-              "default": "1",
-              "attribute": "maximum-fraction-digits"
+              "description": "Fixed number of columns. Omit or set `0` to auto-fit by `min`.",
+              "attribute": "columns",
+              "reflects": true
             },
             {
               "kind": "field",
-              "name": "locale",
+              "name": "min",
               "privacy": "public",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "attribute": "locale"
+              "description": "Minimum column width used by the auto-fitting grid.",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "appliedMin",
+              "type": {
+                "text": "string | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "appliedColumns",
+              "type": {
+                "text": "string | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncCustomProperty",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string | undefined"
+                  }
+                },
+                {
+                  "name": "applied",
+                  "type": {
+                    "text": "string | undefined"
+                  }
+                }
+              ]
             }
           ],
           "attributes": [
             {
-              "name": "value",
+              "name": "gap",
               "type": {
-                "text": "number"
+                "text": "LayoutGap"
               },
-              "description": "Number of bytes or bits.",
-              "default": "0",
-              "fieldName": "value"
+              "description": "Space between items.",
+              "default": "'md'",
+              "fieldName": "gap"
             },
             {
-              "name": "unit",
+              "name": "align",
               "type": {
-                "text": "FormatBytesUnit"
+                "text": "LayoutAlign"
               },
-              "description": "Base unit.",
-              "default": "'byte'",
-              "fieldName": "unit"
+              "description": "Cross-axis alignment of the items.",
+              "default": "'stretch'",
+              "fieldName": "align"
             },
             {
-              "name": "display",
+              "name": "container",
               "type": {
-                "text": "FormatBytesDisplay"
+                "text": "LayoutContainer"
               },
-              "description": "Unit display style.",
-              "default": "'short'",
-              "fieldName": "display"
+              "description": "Size-container behavior for descendants.",
+              "default": "'inline-size'",
+              "fieldName": "container"
             },
             {
-              "name": "maximum-fraction-digits",
+              "name": "columns",
               "type": {
-                "text": "number"
+                "text": "number | undefined"
               },
-              "description": "Maximum fraction digits.",
-              "default": "1",
-              "fieldName": "maximumFractionDigits"
+              "description": "Fixed number of columns. Omit or set `0` to auto-fit by `min`.",
+              "fieldName": "columns"
             },
             {
-              "name": "locale",
+              "name": "min",
               "type": {
-                "text": "string"
+                "text": "string | undefined"
               },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "fieldName": "locale"
+              "description": "Minimum column width used by the auto-fitting grid.",
+              "fieldName": "min"
             }
           ],
           "superclass": {
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           },
-          "tagName": "lm-format-bytes",
+          "tagName": "lm-grid",
           "customElement": true,
-          "summary": "Human-readable byte and bit formatting."
+          "summary": "Responsive grid that fits as many columns as the container allows."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "LmFormatBytes",
+          "name": "LmGrid",
           "declaration": {
-            "name": "LmFormatBytes",
-            "module": "packages/components/src/format-bytes/format-bytes.ts"
+            "name": "LmGrid",
+            "module": "packages/components/src/grid/grid.ts"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/format-bytes/index.ts",
+      "path": "packages/components/src/grid/index.ts",
       "declarations": [],
       "exports": [
         {
           "kind": "js",
-          "name": "LmFormatBytes",
+          "name": "LmGrid",
           "declaration": {
-            "name": "LmFormatBytes",
-            "module": "./format-bytes.js"
+            "name": "LmGrid",
+            "module": "./grid.js"
           }
         },
         {
           "kind": "js",
-          "name": "FormatBytesDisplay",
+          "name": "LayoutAlign",
           "declaration": {
-            "name": "FormatBytesDisplay",
-            "module": "./format-bytes.js"
+            "name": "LayoutAlign",
+            "module": "../layout/shared.js"
           }
         },
         {
           "kind": "js",
-          "name": "FormatBytesUnit",
+          "name": "LayoutContainer",
           "declaration": {
-            "name": "FormatBytesUnit",
-            "module": "./format-bytes.js"
+            "name": "LayoutContainer",
+            "module": "../layout/shared.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LayoutGap",
+          "declaration": {
+            "name": "LayoutGap",
+            "module": "../layout/shared.js"
           }
         }
       ]
@@ -12538,243 +12775,6 @@
           "declaration": {
             "name": "FormatNumberType",
             "module": "./format-number.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/grid/grid.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Lays out its children in an auto-fitting or fixed-column grid.",
-          "name": "LmGrid",
-          "cssProperties": [
-            {
-              "description": "Minimum column width for the auto-fitting grid.",
-              "name": "--lm-grid-min"
-            },
-            {
-              "description": "Fixed column count. Overrides the auto-fitting grid.",
-              "name": "--lm-grid-columns"
-            },
-            {
-              "description": "Space between items. Defaults to the `gap` attribute.",
-              "name": "--lm-grid-gap"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The grid items.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "gap",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between items.",
-              "default": "'md'",
-              "attribute": "gap",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "align",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the items.",
-              "default": "'stretch'",
-              "attribute": "align",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "container",
-              "privacy": "public",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "attribute": "container",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "columns",
-              "privacy": "public",
-              "type": {
-                "text": "number | undefined"
-              },
-              "description": "Fixed number of columns. Omit or set `0` to auto-fit by `min`.",
-              "attribute": "columns",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "min",
-              "privacy": "public",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "Minimum column width used by the auto-fitting grid.",
-              "attribute": "min"
-            },
-            {
-              "kind": "field",
-              "name": "appliedMin",
-              "type": {
-                "text": "string | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "appliedColumns",
-              "type": {
-                "text": "string | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "syncCustomProperty",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "string | undefined"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string | undefined"
-                  }
-                },
-                {
-                  "name": "applied",
-                  "type": {
-                    "text": "string | undefined"
-                  }
-                }
-              ]
-            }
-          ],
-          "attributes": [
-            {
-              "name": "gap",
-              "type": {
-                "text": "LayoutGap"
-              },
-              "description": "Space between items.",
-              "default": "'md'",
-              "fieldName": "gap"
-            },
-            {
-              "name": "align",
-              "type": {
-                "text": "LayoutAlign"
-              },
-              "description": "Cross-axis alignment of the items.",
-              "default": "'stretch'",
-              "fieldName": "align"
-            },
-            {
-              "name": "container",
-              "type": {
-                "text": "LayoutContainer"
-              },
-              "description": "Size-container behavior for descendants.",
-              "default": "'inline-size'",
-              "fieldName": "container"
-            },
-            {
-              "name": "columns",
-              "type": {
-                "text": "number | undefined"
-              },
-              "description": "Fixed number of columns. Omit or set `0` to auto-fit by `min`.",
-              "fieldName": "columns"
-            },
-            {
-              "name": "min",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "Minimum column width used by the auto-fitting grid.",
-              "fieldName": "min"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-grid",
-          "customElement": true,
-          "summary": "Responsive grid that fits as many columns as the container allows."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmGrid",
-          "declaration": {
-            "name": "LmGrid",
-            "module": "packages/components/src/grid/grid.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/grid/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmGrid",
-          "declaration": {
-            "name": "LmGrid",
-            "module": "./grid.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutAlign",
-          "declaration": {
-            "name": "LayoutAlign",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutContainer",
-          "declaration": {
-            "name": "LayoutContainer",
-            "module": "../layout/shared.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LayoutGap",
-          "declaration": {
-            "name": "LayoutGap",
-            "module": "../layout/shared.js"
           }
         }
       ]
@@ -15120,6 +15120,124 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/option/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "./option.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/option/option.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A rich option for `lm-select`, `lm-list` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout. Selection\nstate is managed by the parent component.",
+          "name": "LmOption",
+          "cssProperties": [
+            {
+              "description": "Minimum row height (2.25rem by default).",
+              "name": "--lm-option-min-block"
+            },
+            {
+              "description": "Space between media and content.",
+              "name": "--lm-option-gap"
+            },
+            {
+              "description": "Primary text color.",
+              "name": "--lm-option-label-color"
+            },
+            {
+              "description": "Secondary text color.",
+              "name": "--lm-option-description-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The item row.",
+              "name": "base"
+            },
+            {
+              "description": "The media wrapper.",
+              "name": "media"
+            },
+            {
+              "description": "The label and description wrapper.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Arbitrary option content.",
+              "name": ""
+            },
+            {
+              "description": "Optional visual content such as an avatar or icon.",
+              "name": "media"
+            },
+            {
+              "description": "Primary text.",
+              "name": "label"
+            },
+            {
+              "description": "Secondary text.",
+              "name": "description"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the option is selected. Managed by the parent listbox.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the option is selected. Managed by the parent listbox.",
+              "default": "false",
+              "fieldName": "selected"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreItemElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-option",
+          "customElement": true,
+          "summary": "Rich selectable option with arbitrary content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmOption",
+          "declaration": {
+            "name": "LmOption",
+            "module": "packages/components/src/option/option.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/page-grid/index.ts",
       "declarations": [],
       "exports": [
@@ -15233,124 +15351,6 @@
           "declaration": {
             "name": "LmPageGrid",
             "module": "packages/components/src/page-grid/page-grid.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/option/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmOption",
-          "declaration": {
-            "name": "LmOption",
-            "module": "./option.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/option/option.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A rich option for `lm-select`, `lm-list` and other listbox components.\n\nThe default slot accepts arbitrary content. The named slots are optional\nsemantic hints for the common media + label + description layout. Selection\nstate is managed by the parent component.",
-          "name": "LmOption",
-          "cssProperties": [
-            {
-              "description": "Minimum row height (2.25rem by default).",
-              "name": "--lm-option-min-block"
-            },
-            {
-              "description": "Space between media and content.",
-              "name": "--lm-option-gap"
-            },
-            {
-              "description": "Primary text color.",
-              "name": "--lm-option-label-color"
-            },
-            {
-              "description": "Secondary text color.",
-              "name": "--lm-option-description-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The item row.",
-              "name": "base"
-            },
-            {
-              "description": "The media wrapper.",
-              "name": "media"
-            },
-            {
-              "description": "The label and description wrapper.",
-              "name": "content"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Arbitrary option content.",
-              "name": ""
-            },
-            {
-              "description": "Optional visual content such as an avatar or icon.",
-              "name": "media"
-            },
-            {
-              "description": "Primary text.",
-              "name": "label"
-            },
-            {
-              "description": "Secondary text.",
-              "name": "description"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the option is selected. Managed by the parent listbox.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the option is selected. Managed by the parent listbox.",
-              "default": "false",
-              "fieldName": "selected"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreItemElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-option",
-          "customElement": true,
-          "summary": "Rich selectable option with arbitrary content."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmOption",
-          "declaration": {
-            "name": "LmOption",
-            "module": "packages/components/src/option/option.ts"
           }
         }
       ]
@@ -29709,411 +29709,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/tooltip/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTooltip",
-          "declaration": {
-            "name": "LmTooltip",
-            "module": "./tooltip.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TooltipTrigger",
-          "declaration": {
-            "name": "TooltipTrigger",
-            "module": "./tooltip.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tooltip/tooltip.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A short, non-modal description anchored to its trigger.",
-          "name": "LmTooltip",
-          "cssProperties": [
-            {
-              "description": "Tooltip background.",
-              "name": "--lm-tooltip-bg"
-            },
-            {
-              "description": "Tooltip text color.",
-              "name": "--lm-tooltip-color"
-            },
-            {
-              "description": "Tooltip border color.",
-              "name": "--lm-tooltip-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The tooltip surface.",
-              "name": "tooltip"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The trigger element.",
-              "name": ""
-            },
-            {
-              "description": "Rich tooltip content. Takes precedence over `content`.",
-              "name": "content"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "content",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Plain-text tooltip content.",
-              "default": "''",
-              "attribute": "content"
-            },
-            {
-              "kind": "field",
-              "name": "trigger",
-              "privacy": "public",
-              "type": {
-                "text": "TooltipTrigger"
-              },
-              "description": "Interaction that opens the tooltip.",
-              "default": "'hover'",
-              "attribute": "trigger",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "openDelay",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Delay before opening, in milliseconds.",
-              "default": "150",
-              "attribute": "open-delay"
-            },
-            {
-              "kind": "field",
-              "name": "closeDelay",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Delay before closing, in milliseconds.",
-              "default": "100",
-              "attribute": "close-delay"
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables the tooltip.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "tooltipId",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "descriptionId",
-              "privacy": "private",
-              "readonly": true,
-              "default": "`${this.tooltipId}-description`"
-            },
-            {
-              "kind": "field",
-              "name": "openTimer",
-              "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "closeTimer",
-              "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "description",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "describedTarget",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "method",
-              "name": "show",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "anchor",
-                  "default": "this.triggerElement"
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "hide",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "renderSurface",
-              "privacy": "protected"
-            },
-            {
-              "kind": "field",
-              "name": "triggerElement",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "descriptionText",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "ensureDescription",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "HTMLElement | null"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncDescription",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "describe",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "target",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "description",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "releaseDescription",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handlePointerEnter",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handlePointerLeave",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleFocusIn",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleFocusOut",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "scheduleOpen",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "scheduleClose",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "clearOpenTimer",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "clearTimers",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "content",
-              "type": {
-                "text": "string"
-              },
-              "description": "Plain-text tooltip content.",
-              "default": "''",
-              "fieldName": "content"
-            },
-            {
-              "name": "trigger",
-              "type": {
-                "text": "TooltipTrigger"
-              },
-              "description": "Interaction that opens the tooltip.",
-              "default": "'hover'",
-              "fieldName": "trigger"
-            },
-            {
-              "name": "open-delay",
-              "type": {
-                "text": "number"
-              },
-              "description": "Delay before opening, in milliseconds.",
-              "default": "150",
-              "fieldName": "openDelay"
-            },
-            {
-              "name": "close-delay",
-              "type": {
-                "text": "number"
-              },
-              "description": "Delay before closing, in milliseconds.",
-              "default": "100",
-              "fieldName": "closeDelay"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables the tooltip.",
-              "default": "false",
-              "fieldName": "disabled"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreOverlayElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tooltip",
-          "customElement": true,
-          "summary": "Accessible tooltip with hover, focus and touch triggers."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTooltip",
-          "declaration": {
-            "name": "LmTooltip",
-            "module": "packages/components/src/tooltip/tooltip.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/toast/index.ts",
       "declarations": [],
       "exports": [
@@ -30653,6 +30248,411 @@
           "declaration": {
             "name": "LmToast",
             "module": "packages/components/src/toast/toast.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tooltip/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTooltip",
+          "declaration": {
+            "name": "LmTooltip",
+            "module": "./tooltip.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TooltipTrigger",
+          "declaration": {
+            "name": "TooltipTrigger",
+            "module": "./tooltip.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tooltip/tooltip.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A short, non-modal description anchored to its trigger.",
+          "name": "LmTooltip",
+          "cssProperties": [
+            {
+              "description": "Tooltip background.",
+              "name": "--lm-tooltip-bg"
+            },
+            {
+              "description": "Tooltip text color.",
+              "name": "--lm-tooltip-color"
+            },
+            {
+              "description": "Tooltip border color.",
+              "name": "--lm-tooltip-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The tooltip surface.",
+              "name": "tooltip"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The trigger element.",
+              "name": ""
+            },
+            {
+              "description": "Rich tooltip content. Takes precedence over `content`.",
+              "name": "content"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "content",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Plain-text tooltip content.",
+              "default": "''",
+              "attribute": "content"
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "privacy": "public",
+              "type": {
+                "text": "TooltipTrigger"
+              },
+              "description": "Interaction that opens the tooltip.",
+              "default": "'hover'",
+              "attribute": "trigger",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "openDelay",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay before opening, in milliseconds.",
+              "default": "150",
+              "attribute": "open-delay"
+            },
+            {
+              "kind": "field",
+              "name": "closeDelay",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay before closing, in milliseconds.",
+              "default": "100",
+              "attribute": "close-delay"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the tooltip.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tooltipId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "descriptionId",
+              "privacy": "private",
+              "readonly": true,
+              "default": "`${this.tooltipId}-description`"
+            },
+            {
+              "kind": "field",
+              "name": "openTimer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "closeTimer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "describedTarget",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "default": "this.triggerElement"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderSurface",
+              "privacy": "protected"
+            },
+            {
+              "kind": "field",
+              "name": "triggerElement",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "descriptionText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "ensureDescription",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncDescription",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "describe",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "description",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "releaseDescription",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerEnter",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerLeave",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusIn",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusOut",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "scheduleOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "scheduleClose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "clearOpenTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "clearTimers",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "content",
+              "type": {
+                "text": "string"
+              },
+              "description": "Plain-text tooltip content.",
+              "default": "''",
+              "fieldName": "content"
+            },
+            {
+              "name": "trigger",
+              "type": {
+                "text": "TooltipTrigger"
+              },
+              "description": "Interaction that opens the tooltip.",
+              "default": "'hover'",
+              "fieldName": "trigger"
+            },
+            {
+              "name": "open-delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay before opening, in milliseconds.",
+              "default": "150",
+              "fieldName": "openDelay"
+            },
+            {
+              "name": "close-delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay before closing, in milliseconds.",
+              "default": "100",
+              "fieldName": "closeDelay"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the tooltip.",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreOverlayElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tooltip",
+          "customElement": true,
+          "summary": "Accessible tooltip with hover, focus and touch triggers."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTooltip",
+          "declaration": {
+            "name": "LmTooltip",
+            "module": "packages/components/src/tooltip/tooltip.ts"
           }
         }
       ]
