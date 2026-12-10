@@ -38,6 +38,7 @@ export default defineConfig({
     alias: [
       { find: '@lumbre-ui/core/i18n', replacement: resolve('./packages/core/src/i18n.ts') },
       { find: '@lumbre-ui/core/modal', replacement: resolve('./packages/core/src/modal.ts') },
+      { find: '@lumbre-ui/core/phone', replacement: resolve('./packages/core/src/phone.ts') },
       { find: '@lumbre-ui/core', replacement: resolve('./packages/core/src/index.ts') },
       {
         find: /^@lumbre-ui\/components\/(.+)$/,

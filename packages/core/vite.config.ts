@@ -17,6 +17,7 @@ export default defineConfig({
         index: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
         i18n: fileURLToPath(new URL('./src/i18n.ts', import.meta.url)),
         modal: fileURLToPath(new URL('./src/modal.ts', import.meta.url)),
+        phone: fileURLToPath(new URL('./src/phone.ts', import.meta.url)),
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,

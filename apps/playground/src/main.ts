@@ -43,6 +43,7 @@ import '@lumbre-ui/components/form';
 import '@lumbre-ui/components/format-bytes';
 import '@lumbre-ui/components/format-date';
 import '@lumbre-ui/components/format-number';
+import '@lumbre-ui/components/format-phone';
 import '@lumbre-ui/components/grid';
 import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
@@ -1066,6 +1067,18 @@ app.innerHTML = `
         <div class="row">
           <span class="muted">Bytes</span>
           <lm-format-bytes value="1536" display="long"></lm-format-bytes>
+        </div>
+        <div class="row">
+          <span class="muted">Phone</span>
+          <lm-format-phone value="+34 600 123 456"></lm-format-phone>
+        </div>
+        <div class="row">
+          <span class="muted">Phone international</span>
+          <lm-format-phone value="+34 600 123 456" format="international"></lm-format-phone>
+        </div>
+        <div class="row">
+          <span class="muted">Phone E.164</span>
+          <lm-format-phone value="600 123 456" country="ES" format="e164"></lm-format-phone>
         </div>
         <div class="row">
           <span class="muted">Relative</span>

@@ -39,6 +39,7 @@
     "./dist/format-bytes/index.js",
     "./dist/format-date/index.js",
     "./dist/format-number/index.js",
+    "./dist/format-phone/index.js",
     "./dist/grid/index.js",
     "./dist/icon/index.js",
     "./dist/input/index.js",
@@ -191,6 +192,10 @@
     "./format-number": {
       "types": "./dist/format-number/index.d.ts",
       "import": "./dist/format-number/index.js"
+    },
+    "./format-phone": {
+      "types": "./dist/format-phone/index.d.ts",
+      "import": "./dist/format-phone/index.js"
     },
     "./grid": {
       "types": "./dist/grid/index.d.ts",

@@ -34,6 +34,7 @@ import './form/form.js';
 import './format-bytes/format-bytes.js';
 import './format-date/format-date.js';
 import './format-number/format-number.js';
+import './format-phone/format-phone.js';
 import './grid/grid.js';
 import './icon/icon.js';
 import './input/input.js';
@@ -146,6 +147,7 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
     html`<lm-format-date date="2024-03-05T12:00:00Z" time-zone="UTC"></lm-format-date>`,
   ],
   ['lm-format-number', html`<lm-format-number value="1234.5" locale="en-US"></lm-format-number>`],
+  ['lm-format-phone', html`<lm-format-phone value="+34 600 123 456"></lm-format-phone>`],
   ['lm-alert', html`<lm-alert tone="success" heading="Saved">Changes saved.</lm-alert>`],
   ['lm-grid', html`<lm-grid><span>A</span></lm-grid>`],
   ['lm-icon', html`<lm-icon name="check"></lm-icon>`],

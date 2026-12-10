@@ -27,6 +27,7 @@ export { Form } from './form.js';
 export { FormatBytes } from './format-bytes.js';
 export { FormatDate } from './format-date.js';
 export { FormatNumber } from './format-number.js';
+export { FormatPhone } from './format-phone.js';
 export { Grid } from './grid.js';
 export { Icon } from './icon.js';
 export { Input } from './input.js';

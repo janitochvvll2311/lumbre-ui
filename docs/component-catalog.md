@@ -25,6 +25,7 @@ Decision values:
 | `lm-format-bytes`  | Localized byte sizes                           | Tables, file lists            | Keep                |
 | `lm-format-date`   | Localized date/time formatting                 | Tables, cards, details        | Keep                |
 | `lm-format-number` | Localized numbers                              | Tables, metrics               | Keep                |
+| `lm-format-phone`  | International phone formatting                 | Phone input, tables           | Keep (experimental) |
 | `lm-relative-time` | “3 minutes ago” formatting                     | Activity lists, comments      | Keep                |
 
 ## Layout

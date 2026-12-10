@@ -26,6 +26,7 @@ export * from './form/index.js';
 export * from './format-bytes/index.js';
 export * from './format-date/index.js';
 export * from './format-number/index.js';
+export * from './format-phone/index.js';
 export * from './grid/index.js';
 export * from './icon/index.js';
 export * from './input/index.js';
