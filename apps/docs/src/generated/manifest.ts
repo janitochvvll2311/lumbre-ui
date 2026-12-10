@@ -3828,10 +3828,22 @@ export const components: ComponentDoc[] = [
     "description": "A MIME-aware file icon with the extension drawn over the document shape.\n\nIt is presentational: it never reads or uploads the file. The category is\nresolved from a strict MIME catalog with optional extension qualifiers, and\nthe extension badge is part of the icon. Use `label` when the icon stands\nalone; without it the icon is decorative and the surrounding text should\nname the file.",
     "attributes": [
       {
+        "name": "color",
+        "type": "string",
+        "default": "''",
+        "description": "Color applied to the document shape. Empty inherits `currentColor`."
+      },
+      {
         "name": "extension",
         "type": "string",
         "default": "''",
         "description": "Extension override. A leading dot is ignored."
+      },
+      {
+        "name": "extension-color",
+        "type": "string",
+        "default": "''",
+        "description": "Color applied to the extension badge text. Empty inherits the theme color."
       },
       {
         "name": "label",
@@ -3866,10 +3878,22 @@ export const components: ComponentDoc[] = [
         "description": "Resolved category currently rendered."
       },
       {
+        "name": "color",
+        "type": "string",
+        "default": "''",
+        "description": "Color applied to the document shape. Empty inherits `currentColor`."
+      },
+      {
         "name": "extension",
         "type": "string",
         "default": "''",
         "description": "Extension override. A leading dot is ignored."
+      },
+      {
+        "name": "extensionColor",
+        "type": "string",
+        "default": "''",
+        "description": "Color applied to the extension badge text. Empty inherits the theme color."
       },
       {
         "name": "file",

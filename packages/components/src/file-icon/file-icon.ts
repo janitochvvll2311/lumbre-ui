@@ -237,8 +237,6 @@ function parseDefinition(definition: FileIconDefinition, order: number): FileIco
   return [makePattern(definition, family, parseList(rest), ['*'], order)];
 }
 
-const FILE_ICON_PATTERNS = FILE_ICON_DEFINITIONS.flatMap(parseDefinition);
-
 function comparePatterns(a: FileIconPattern, b: FileIconPattern): number {
   for (let index = 0; index < a.score.length; index += 1) {
     const difference = (a.score[index] ?? 0) - (b.score[index] ?? 0);
@@ -246,6 +244,11 @@ function comparePatterns(a: FileIconPattern, b: FileIconPattern): number {
   }
   return b.order - a.order;
 }
+
+/** Patterns sorted from the most specific to the most generic. */
+const FILE_ICON_PATTERNS = FILE_ICON_DEFINITIONS.flatMap(parseDefinition).sort((a, b) =>
+  comparePatterns(b, a),
+);
 
 function normalizeMime(mimeType: string): { family: string; subtype: string } | null {
   const type = mimeType.toLowerCase().split(';')[0]?.trim() ?? '';
@@ -296,14 +299,12 @@ export function resolveFileIconCategory(source: FileIconSource = {}): FileIconCa
   const name = source.name || source.file?.name || '';
   const extension = resolveFileIconExtension({ ...source, name });
   const mime = normalizeMime(source.mimeType || source.file?.type || '');
-  let best: FileIconPattern | undefined;
 
   for (const pattern of FILE_ICON_PATTERNS) {
-    if (!matchesPattern(pattern, mime, extension)) continue;
-    if (!best || comparePatterns(pattern, best) > 0) best = pattern;
+    if (matchesPattern(pattern, mime, extension)) return pattern.category;
   }
 
-  return best?.category ?? 'file';
+  return 'file';
 }
 
 /** Resolves the lowercase extension used by the badge. */
@@ -345,6 +346,8 @@ export class LmFileIcon extends LumbreElement {
     extension: { type: String },
     label: { type: String },
     size: { type: String, reflect: true },
+    color: { type: String },
+    extensionColor: { attribute: 'extension-color', type: String },
   };
 
   /** File supplying the name, MIME type and extension. */
@@ -359,6 +362,10 @@ export class LmFileIcon extends LumbreElement {
   declare label: string;
   /** Icon size. */
   declare size: FileIconSize;
+  /** Color applied to the document shape. Empty inherits `currentColor`. */
+  declare color: string;
+  /** Color applied to the extension badge text. Empty inherits the theme color. */
+  declare extensionColor: string;
 
   constructor() {
     super();
@@ -368,6 +375,8 @@ export class LmFileIcon extends LumbreElement {
     this.extension = '';
     this.label = '';
     this.size = 'md';
+    this.color = '';
+    this.extensionColor = '';
   }
 
   /** Resolved category currently rendered. */
@@ -387,9 +396,21 @@ export class LmFileIcon extends LumbreElement {
         role=${this.label ? 'img' : nothing}
         aria-label=${this.label || nothing}
         aria-hidden=${this.label ? nothing : 'true'}
+        style=${this.color ? `--lm-file-icon-color: ${this.color}` : nothing}
       >
         <span part="icon" class="icon">${svg ? unsafeSVG(svg) : nothing}</span>
-        ${extension ? html`<span part="extension" class="extension">${extension}</span>` : nothing}
+        ${
+          extension
+            ? html`<span
+                part="extension"
+                class="extension"
+                style=${
+                  this.extensionColor ? `--lm-file-icon-badge-fg: ${this.extensionColor}` : nothing
+                }
+                >${extension}</span
+              >`
+            : nothing
+        }
       </span>
     `;
   }
