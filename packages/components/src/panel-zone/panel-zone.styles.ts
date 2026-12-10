@@ -8,7 +8,7 @@ export const panelZoneStyles = css`
     position: relative;
     min-inline-size: 0;
     min-block-size: 0;
-    overflow: hidden;
+    overflow: visible;
     background: var(--lm-panel-zone-bg, transparent);
     color: var(--lm-color-text, #16181d);
   }
@@ -20,6 +20,7 @@ export const panelZoneStyles = css`
     position: relative;
     min-inline-size: 0;
     min-block-size: 0;
+    overflow: hidden;
   }
 
   :host([data-drop-target]) .base {

@@ -6906,19 +6906,13 @@ export const components: ComponentDoc[] = [
         "name": "--lm-panel-divider-color",
         "type": "",
         "default": "",
-        "description": "Divider and grip border color."
+        "description": "Grip border color."
       },
       {
         "name": "--lm-panel-divider-size",
         "type": "",
         "default": "",
-        "description": "Divider hit area."
-      },
-      {
-        "name": "--lm-panel-divider-width",
-        "type": "",
-        "default": "",
-        "description": "Visible divider thickness."
+        "description": "Gap between children and divider hit area."
       },
       {
         "name": "--lm-panel-zone-border",
@@ -7122,19 +7116,13 @@ export const components: ComponentDoc[] = [
         "name": "--lm-panel-divider-color",
         "type": "",
         "default": "",
-        "description": "Divider and grip border color."
+        "description": "Grip border color."
       },
       {
         "name": "--lm-panel-divider-size",
         "type": "",
         "default": "",
-        "description": "Divider hit area."
-      },
-      {
-        "name": "--lm-panel-divider-width",
-        "type": "",
-        "default": "",
-        "description": "Visible divider thickness."
+        "description": "Gap between children and divider hit area."
       },
       {
         "name": "--lm-panel-zone-bg",

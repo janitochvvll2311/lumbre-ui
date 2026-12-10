@@ -3,14 +3,13 @@ import { css } from 'lit';
 /**
  * Divider styles shared by panel groups and panel zones.
  *
- * The handle is the hit area assigned by the parent group. Its line is the
- * visible divider and the grip appears on hover, keyboard focus or while a
- * resize gesture is active.
+ * The parent group reserves a real gap between children. The handle fills that
+ * gap, so the divider never covers panel content or its scrollbar. The grip
+ * appears on hover, keyboard focus or while a resize gesture is active.
  */
 export const panelResizeStyles = css`
   :host {
     --lm-panel-divider-size: 0.75rem;
-    --lm-panel-divider-width: 3px;
     --lm-panel-divider-color: var(--lm-panel-zone-border, var(--lm-color-border, #dfe3ea));
   }
 
@@ -24,7 +23,7 @@ export const panelResizeStyles = css`
   :host([resize-handle='horizontal']) .resize-handle {
     display: block;
     inset-block: 0;
-    inset-inline-end: 0;
+    inset-inline-end: calc(-1 * var(--lm-panel-divider-size));
     inline-size: var(--lm-panel-divider-size);
     cursor: col-resize;
   }
@@ -32,28 +31,9 @@ export const panelResizeStyles = css`
   :host([resize-handle='vertical']) .resize-handle {
     display: block;
     inset-inline: 0;
-    inset-block-end: 0;
+    inset-block-end: calc(-1 * var(--lm-panel-divider-size));
     block-size: var(--lm-panel-divider-size);
     cursor: row-resize;
-  }
-
-  .resize-handle::after {
-    position: absolute;
-    border-radius: var(--lm-radius-full, 999px);
-    background: var(--lm-panel-divider-color);
-    content: '';
-  }
-
-  :host([resize-handle='horizontal']) .resize-handle::after {
-    inset-block: 0;
-    inset-inline-start: calc(50% - var(--lm-panel-divider-width) / 2);
-    inline-size: var(--lm-panel-divider-width);
-  }
-
-  :host([resize-handle='vertical']) .resize-handle::after {
-    inset-inline: 0;
-    inset-block-start: calc(50% - var(--lm-panel-divider-width) / 2);
-    block-size: var(--lm-panel-divider-width);
   }
 
   .resize-grip {
@@ -118,10 +98,6 @@ export const panelResizeStyles = css`
     }
 
     .resize-grip::before {
-      background: CanvasText;
-    }
-
-    .resize-handle::after {
       background: CanvasText;
     }
   }

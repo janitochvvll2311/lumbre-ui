@@ -35,9 +35,8 @@ export type ResizeModifier = 'alt' | 'ctrl' | 'meta' | 'shift' | 'none';
  * @part resize-grip - The grip shown on hover, focus or while resizing.
  *
  * @cssprop --lm-panel-zone-border - Divider color.
- * @cssprop --lm-panel-divider-size - Divider hit area.
- * @cssprop --lm-panel-divider-width - Visible divider thickness.
- * @cssprop --lm-panel-divider-color - Divider and grip border color.
+ * @cssprop --lm-panel-divider-size - Gap between children and divider hit area.
+ * @cssprop --lm-panel-divider-color - Grip border color.
  *
  * @fires lm-panel-resize - Emitted after resizing. `detail` has `orientation` and `sizes`.
  * @fires lm-panel-move - Emitted after moving a panel between zones.
@@ -74,6 +73,7 @@ export class LmPanelGroup extends LumbreElement {
   declare autoCreated: boolean;
 
   private dragSizes: number[] = [];
+  private resizeScale = 1;
   private resizeMode: 'proportional' | 'pair' = 'proportional';
   private normalizeScheduled = false;
   private reconciling = false;
@@ -103,11 +103,13 @@ export class LmPanelGroup extends LumbreElement {
     origin: () => this,
     onStart: (_, event) => {
       this.dragSizes = this.layoutChildren.map((child) => child.size);
+      this.resizeScale = this.gapResizeScale();
       this.resizeMode = this.modifierPressed(event) ? 'pair' : 'proportional';
     },
     onResize: (index, delta) => this.applyDelta(index, delta, this.resizeMode),
     onEnd: () => {
       this.dragSizes = [];
+      this.resizeScale = 1;
       this.resizeMode = 'proportional';
       this.clearResizeVisual();
       this.emitResize();
@@ -248,11 +250,27 @@ export class LmPanelGroup extends LumbreElement {
     });
   }
 
+  private gapResizeScale(): number {
+    const children = this.layoutChildren;
+    const base = this.shadowRoot?.querySelector<HTMLElement>('.base');
+    if (children.length < 2 || !base) return 1;
+
+    const style = getComputedStyle(base);
+    const gap = parseFloat(this.orientation === 'horizontal' ? style.columnGap : style.rowGap);
+    const rect = this.getBoundingClientRect();
+    const size = this.orientation === 'horizontal' ? rect.width : rect.height;
+    if (!Number.isFinite(gap) || gap <= 0 || size <= 0) return 1;
+
+    const available = size - gap * (children.length - 1);
+    return available > 0 ? size / available : 1;
+  }
+
   private applyDelta(
     index: number,
     delta: number,
     mode: 'proportional' | 'pair' = this.resizeMode,
   ): void {
+    delta *= this.resizeScale;
     if (mode === 'pair') {
       this.applyPairDelta(index, delta);
       return;
@@ -829,6 +847,7 @@ export class LmPanelGroup extends LumbreElement {
     const rtl = orientation === 'horizontal' && getComputedStyle(this).direction === 'rtl';
     const direction = (positive ? 1 : -1) * (rtl ? -1 : 1);
     this.dragSizes = this.layoutChildren.map((child) => child.size);
+    this.resizeScale = this.gapResizeScale();
     result.child.setAttribute('data-resizing', '');
     this.applyDelta(
       result.index,
@@ -836,6 +855,7 @@ export class LmPanelGroup extends LumbreElement {
       this.modifierPressed(event) ? 'pair' : 'proportional',
     );
     this.dragSizes = [];
+    this.resizeScale = 1;
     result.child.removeAttribute('data-resizing');
     this.emitResize();
   };

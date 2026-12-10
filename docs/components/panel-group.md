@@ -104,17 +104,20 @@ Explicit sizes:
 
 ### CSS custom properties
 
-| Property                   | Description                   |
-| -------------------------- | ----------------------------- |
-| `--lm-panel-zone-border`   | Divider color                 |
-| `--lm-panel-divider-size`  | Divider hit area              |
-| `--lm-panel-divider-width` | Visible divider thickness     |
-| `--lm-panel-divider-color` | Divider and grip border color |
+| Property                   | Description                             |
+| -------------------------- | --------------------------------------- |
+| `--lm-panel-zone-border`   | Divider color                           |
+| `--lm-panel-divider-size`  | Gap between children and divider handle |
+| `--lm-panel-divider-color` | Grip border color                       |
 
 ## Behavior
 
 - Children are direct `lm-panel-zone` or nested `lm-panel-group` elements.
 - Missing sizes are distributed equally or from the remaining percentage.
+- Children are separated by a real gap controlled by
+  `--lm-panel-divider-size`. The resize handle fills that gap instead of
+  drawing a line over a panel, so scrollbars and content stay inside their own
+  panel bounds.
 - Every child except the last receives a divider handle with a slim grip that
   appears on hover, keyboard focus or while a resize gesture is active.
 - Pointer resizing is delegated to `ResizeGesture` in core.

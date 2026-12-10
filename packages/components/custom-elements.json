@@ -15105,6 +15105,284 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/list/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmList",
+          "declaration": {
+            "name": "LmList",
+            "module": "./list.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ListSelectionMode",
+          "declaration": {
+            "name": "ListSelectionMode",
+            "module": "./list.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/list/list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A vertical list of `lm-option` elements with optional selection and roving\nfocus.",
+          "name": "LmList",
+          "cssParts": [
+            {
+              "description": "The themed scroll container.",
+              "name": "scroll"
+            },
+            {
+              "description": "The list container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-option` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selectionMode",
+              "privacy": "public",
+              "type": {
+                "text": "ListSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "attribute": "selection-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the list.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "collection",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ItemCollectionController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "selectedValues",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "default": "true"
+                },
+                {
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects or deselects an item by value."
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "itemFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmOption | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusItem",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setItemSelected",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "emitChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selection-mode",
+              "type": {
+                "text": "ListSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "fieldName": "selectionMode"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the list.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-list",
+          "customElement": true,
+          "summary": "Selectable list with keyboard navigation."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmList",
+          "declaration": {
+            "name": "LmList",
+            "module": "packages/components/src/list/list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/menu/index.ts",
       "declarations": [],
       "exports": [
@@ -15795,284 +16073,6 @@
           "declaration": {
             "name": "LmMenu",
             "module": "packages/components/src/menu/menu.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/list/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmList",
-          "declaration": {
-            "name": "LmList",
-            "module": "./list.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ListSelectionMode",
-          "declaration": {
-            "name": "ListSelectionMode",
-            "module": "./list.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/list/list.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A vertical list of `lm-option` elements with optional selection and roving\nfocus.",
-          "name": "LmList",
-          "cssParts": [
-            {
-              "description": "The themed scroll container.",
-              "name": "scroll"
-            },
-            {
-              "description": "The list container.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-option` elements.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selectionMode",
-              "privacy": "public",
-              "type": {
-                "text": "ListSelectionMode"
-              },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "attribute": "selection-mode",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the list.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "collection",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ItemCollectionController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "selectedValues",
-              "type": {
-                "text": "string[]"
-              },
-              "description": "Selected values, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "default": "true"
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects or deselects an item by value."
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "itemFromEvent",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmOption | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "syncItems",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "focusItem",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "setItemSelected",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "element",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "emitChange",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
-              "name": "lm-change"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selection-mode",
-              "type": {
-                "text": "ListSelectionMode"
-              },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "fieldName": "selectionMode"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the list.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-list",
-          "customElement": true,
-          "summary": "Selectable list with keyboard navigation."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmList",
-          "declaration": {
-            "name": "LmList",
-            "module": "packages/components/src/list/list.ts"
           }
         }
       ]
@@ -17125,15 +17125,11 @@
               "name": "--lm-panel-zone-border"
             },
             {
-              "description": "Divider hit area.",
+              "description": "Gap between children and divider hit area.",
               "name": "--lm-panel-divider-size"
             },
             {
-              "description": "Visible divider thickness.",
-              "name": "--lm-panel-divider-width"
-            },
-            {
-              "description": "Divider and grip border color.",
+              "description": "Grip border color.",
               "name": "--lm-panel-divider-color"
             }
           ],
@@ -17236,6 +17232,15 @@
               },
               "privacy": "private",
               "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "resizeScale",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "1"
             },
             {
               "kind": "field",
@@ -17449,7 +17454,7 @@
               "name": "resizable",
               "privacy": "private",
               "readonly": true,
-              "default": "new ResizeGesture(this, { orientation: () => this.orientation, origin: () => this, onStart: (_, event) => { this.dragSizes = this.layoutChildren.map((child) => child.size); this.resizeMode = this.modifierPressed(event) ? 'pair' : 'proportional'; }, onResize: (index, delta) => this.applyDelta(index, delta, this.resizeMode), onEnd: () => { this.dragSizes = []; this.resizeMode = 'proportional'; this.clearResizeVisual(); this.emitResize(); }, })"
+              "default": "new ResizeGesture(this, { orientation: () => this.orientation, origin: () => this, onStart: (_, event) => { this.dragSizes = this.layoutChildren.map((child) => child.size); this.resizeScale = this.gapResizeScale(); this.resizeMode = this.modifierPressed(event) ? 'pair' : 'proportional'; }, onResize: (index, delta) => this.applyDelta(index, delta, this.resizeMode), onEnd: () => { this.dragSizes = []; this.resizeScale = 1; this.resizeMode = 'proportional'; this.clearResizeVisual(); this.emitResize(); }, })"
             },
             {
               "kind": "field",
@@ -17493,6 +17498,16 @@
               "return": {
                 "type": {
                   "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "gapResizeScale",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
                 }
               }
             },
@@ -18259,15 +18274,11 @@
               "name": "--lm-panel-zone-border"
             },
             {
-              "description": "Divider hit area.",
+              "description": "Gap between children and divider hit area.",
               "name": "--lm-panel-divider-size"
             },
             {
-              "description": "Visible divider thickness.",
-              "name": "--lm-panel-divider-width"
-            },
-            {
-              "description": "Divider and grip border color.",
+              "description": "Grip border color.",
               "name": "--lm-panel-divider-color"
             },
             {
@@ -20105,6 +20116,275 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/progress/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmProgress",
+          "declaration": {
+            "name": "LmProgress",
+            "module": "./progress.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ProgressTone",
+          "declaration": {
+            "name": "ProgressTone",
+            "module": "./progress.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ProgressType",
+          "declaration": {
+            "name": "ProgressType",
+            "module": "./progress.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/progress/progress.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A linear or circular progress indicator.",
+          "name": "LmProgress",
+          "cssProperties": [
+            {
+              "description": "Linear bar height.",
+              "name": "--lm-progress-height"
+            },
+            {
+              "description": "Circular indicator size.",
+              "name": "--lm-progress-size"
+            },
+            {
+              "description": "Track color.",
+              "name": "--lm-progress-track"
+            },
+            {
+              "description": "Indicator color.",
+              "name": "--lm-progress-accent"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "ProgressType"
+              },
+              "description": "Linear or circular.",
+              "default": "'linear'",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "ProgressTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'primary'",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Current value.",
+              "default": "0",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum value.",
+              "default": "100",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "indeterminate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the specific value and animates continuously.",
+              "default": "false",
+              "attribute": "indeterminate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "showValue",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the percentage next to a linear bar.",
+              "default": "false",
+              "attribute": "show-value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "percent",
+              "type": {
+                "text": "number"
+              },
+              "description": "Clamped percentage from 0 to 100.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "renderLinear",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderCircular",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "ProgressType"
+              },
+              "description": "Linear or circular.",
+              "default": "'linear'",
+              "fieldName": "type"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "ProgressTone"
+              },
+              "description": "Semantic tone.",
+              "default": "'primary'",
+              "fieldName": "tone"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "Current value.",
+              "default": "0",
+              "fieldName": "value"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum value.",
+              "default": "100",
+              "fieldName": "max"
+            },
+            {
+              "name": "indeterminate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the specific value and animates continuously.",
+              "default": "false",
+              "fieldName": "indeterminate"
+            },
+            {
+              "name": "show-value",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the percentage next to a linear bar.",
+              "default": "false",
+              "fieldName": "showValue"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-progress",
+          "customElement": true,
+          "summary": "Determinate and indeterminate progress."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmProgress",
+          "declaration": {
+            "name": "LmProgress",
+            "module": "packages/components/src/progress/progress.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/radio/index.ts",
       "declarations": [],
       "exports": [
@@ -20500,275 +20780,6 @@
           "declaration": {
             "name": "LmRadio",
             "module": "packages/components/src/radio/radio.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/progress/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmProgress",
-          "declaration": {
-            "name": "LmProgress",
-            "module": "./progress.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ProgressTone",
-          "declaration": {
-            "name": "ProgressTone",
-            "module": "./progress.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ProgressType",
-          "declaration": {
-            "name": "ProgressType",
-            "module": "./progress.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/progress/progress.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A linear or circular progress indicator.",
-          "name": "LmProgress",
-          "cssProperties": [
-            {
-              "description": "Linear bar height.",
-              "name": "--lm-progress-height"
-            },
-            {
-              "description": "Circular indicator size.",
-              "name": "--lm-progress-size"
-            },
-            {
-              "description": "Track color.",
-              "name": "--lm-progress-track"
-            },
-            {
-              "description": "Indicator color.",
-              "name": "--lm-progress-accent"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "type",
-              "privacy": "public",
-              "type": {
-                "text": "ProgressType"
-              },
-              "description": "Linear or circular.",
-              "default": "'linear'",
-              "attribute": "type",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "ProgressTone"
-              },
-              "description": "Semantic tone.",
-              "default": "'primary'",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Current value.",
-              "default": "0",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "max",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum value.",
-              "default": "100",
-              "attribute": "max"
-            },
-            {
-              "kind": "field",
-              "name": "indeterminate",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the specific value and animates continuously.",
-              "default": "false",
-              "attribute": "indeterminate",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "showValue",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the percentage next to a linear bar.",
-              "default": "false",
-              "attribute": "show-value",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "percent",
-              "type": {
-                "text": "number"
-              },
-              "description": "Clamped percentage from 0 to 100.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "current",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "renderLinear",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "renderCircular",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            }
-          ],
-          "attributes": [
-            {
-              "name": "type",
-              "type": {
-                "text": "ProgressType"
-              },
-              "description": "Linear or circular.",
-              "default": "'linear'",
-              "fieldName": "type"
-            },
-            {
-              "name": "tone",
-              "type": {
-                "text": "ProgressTone"
-              },
-              "description": "Semantic tone.",
-              "default": "'primary'",
-              "fieldName": "tone"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "number"
-              },
-              "description": "Current value.",
-              "default": "0",
-              "fieldName": "value"
-            },
-            {
-              "name": "max",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum value.",
-              "default": "100",
-              "fieldName": "max"
-            },
-            {
-              "name": "indeterminate",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the specific value and animates continuously.",
-              "default": "false",
-              "fieldName": "indeterminate"
-            },
-            {
-              "name": "show-value",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the percentage next to a linear bar.",
-              "default": "false",
-              "fieldName": "showValue"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-progress",
-          "customElement": true,
-          "summary": "Determinate and indeterminate progress."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmProgress",
-          "declaration": {
-            "name": "LmProgress",
-            "module": "packages/components/src/progress/progress.ts"
           }
         }
       ]
@@ -25857,528 +25868,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/tabs/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTabs",
-          "declaration": {
-            "name": "LmTabs",
-            "module": "./tabs.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TabsChangeDetail",
-          "declaration": {
-            "name": "TabsChangeDetail",
-            "module": "./tabs.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmTab",
-          "declaration": {
-            "name": "LmTab",
-            "module": "./tab.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LmPanel",
-          "declaration": {
-            "name": "LmPanel",
-            "module": "../panel/panel.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PanelMode",
-          "declaration": {
-            "name": "PanelMode",
-            "module": "../panel/panel.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/tab.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A tab trigger inside `lm-tabs`.\n\nThe host is the focusable tab element. `lm-tabs` owns the roving tabindex,\nselection and `aria-controls` wiring; this element only renders the label and\nreflects its state.",
-          "name": "LmTab",
-          "cssProperties": [
-            {
-              "description": "Space between the content and the close affordance.",
-              "name": "--lm-tab-gap"
-            },
-            {
-              "description": "Tab padding.",
-              "name": "--lm-tab-padding"
-            },
-            {
-              "description": "Tab text color.",
-              "name": "--lm-tab-color"
-            },
-            {
-              "description": "Selected tab color.",
-              "name": "--lm-tab-selected-color"
-            },
-            {
-              "description": "Selected indicator color.",
-              "name": "--lm-tab-indicator"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The tab surface.",
-              "name": "base"
-            },
-            {
-              "description": "The reorder handle shown by `lm-tabs[reorderable]`.",
-              "name": "drag-handle"
-            },
-            {
-              "description": "The close affordance when `closable`.",
-              "name": "close"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Arbitrary tab content: text, media, badges or other inline elements.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched with an `lm-panel` name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the tab is selected.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents selection and focus navigation.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "closable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a close affordance and enables Delete/Backspace.",
-              "default": "false",
-              "attribute": "closable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "dragHandle",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
-              "default": "false",
-              "attribute": "dragHandle"
-            },
-            {
-              "kind": "field",
-              "name": "controls",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the controlled panel, managed by `lm-tabs`.",
-              "default": "''",
-              "attribute": "controls"
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleCloseClick",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when a closable tab is closed. `detail.name` is the tab name.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched with an `lm-panel` name.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the tab is selected.",
-              "default": "false",
-              "fieldName": "selected"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Prevents selection and focus navigation.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "closable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows a close affordance and enables Delete/Backspace.",
-              "default": "false",
-              "fieldName": "closable"
-            },
-            {
-              "name": "dragHandle",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
-              "default": "false",
-              "fieldName": "dragHandle"
-            },
-            {
-              "name": "controls",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the controlled panel, managed by `lm-tabs`.",
-              "default": "''",
-              "fieldName": "controls"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tab",
-          "customElement": true,
-          "summary": "Tab trigger with label and selected/disabled states."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTab",
-          "declaration": {
-            "name": "LmTab",
-            "module": "packages/components/src/tabs/tab.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/tabs/tabs.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A horizontal tab set with roving tabindex and associated panels.\n\nTabs are the default children. Panels use `slot=\"panel\"` and match tabs by\n`name`. Arrow Left/Right, Home and End move focus and select automatically;\nthe tab list scrolls horizontally when it overflows. With `reorderable`,\npointer drag and Alt+Left/Right reorder tabs and their panels.",
-          "name": "LmTabs",
-          "cssProperties": [
-            {
-              "description": "Space between tabs.",
-              "name": "--lm-tabs-gap"
-            },
-            {
-              "description": "Bottom border color.",
-              "name": "--lm-tabs-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The themed horizontal scroller.",
-              "name": "tablist"
-            },
-            {
-              "description": "The focusable tab row.",
-              "name": "tablist-track"
-            },
-            {
-              "description": "The panel wrapper.",
-              "name": "panels"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-tab` elements.",
-              "name": ""
-            },
-            {
-              "description": "`lm-panel` elements.",
-              "name": "panel"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the selected tab.",
-              "default": "''",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tab list.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "reorderable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables pointer and Alt+Arrow reordering.",
-              "default": "false",
-              "attribute": "reorderable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "reorder",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ReorderGesture<LmTab>(this, { items: () => this.tabs, enabled: () => this.reorderable, canDrag: (tab) => !tab.disabled, handle: (tab) => tab.shadowRoot?.querySelector('[part~=\"drag-handle\"]') ?? null, companions: (tab) => { const panel = this.panels.find((candidate) => candidate.name === tab.name); return panel ? [panel] : []; }, targetAtPoint: (x, y) => this.tabAtPoint(x, y), scrollContainer: () => this.scrollViewport(), onReorder: ({ item, from, to }) => this.emit('lm-reorder', { name: item.name, from, to }), })"
-            },
-            {
-              "kind": "field",
-              "name": "tabs",
-              "type": {
-                "text": "LmTab[]"
-              },
-              "description": "Direct tab children, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "panels",
-              "type": {
-                "text": "LmPanel[]"
-              },
-              "description": "Direct panel children, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects a tab by name and emits `lm-change` when it changes."
-            },
-            {
-              "kind": "method",
-              "name": "sync",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "scrollViewport",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "HTMLElement | null"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "tabAtPoint",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmTab | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "x",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "y",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "tabFromEvent",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmTab | undefined"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the selected tab changes. `detail` has `name` and `previous`.",
-              "name": "lm-change"
-            },
-            {
-              "description": "Emitted after a reorder. `detail` has `name`, `from` and `to`.",
-              "name": "lm-reorder"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selected",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the selected tab.",
-              "default": "''",
-              "fieldName": "selected"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the tab list.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "reorderable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enables pointer and Alt+Arrow reordering.",
-              "default": "false",
-              "fieldName": "reorderable"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-tabs",
-          "customElement": true,
-          "summary": "Accessible tabs with roving tabindex, keyboard navigation and panels."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTabs",
-          "declaration": {
-            "name": "LmTabs",
-            "module": "packages/components/src/tabs/tabs.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/textarea/index.ts",
       "declarations": [],
       "exports": [
@@ -28267,6 +27756,528 @@
           "declaration": {
             "name": "formatHourLabel",
             "module": "packages/components/src/time-list/time-utils.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tabs/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTabs",
+          "declaration": {
+            "name": "LmTabs",
+            "module": "./tabs.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TabsChangeDetail",
+          "declaration": {
+            "name": "TabsChangeDetail",
+            "module": "./tabs.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmTab",
+          "declaration": {
+            "name": "LmTab",
+            "module": "./tab.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmPanel",
+          "declaration": {
+            "name": "LmPanel",
+            "module": "../panel/panel.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PanelMode",
+          "declaration": {
+            "name": "PanelMode",
+            "module": "../panel/panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tabs/tab.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A tab trigger inside `lm-tabs`.\n\nThe host is the focusable tab element. `lm-tabs` owns the roving tabindex,\nselection and `aria-controls` wiring; this element only renders the label and\nreflects its state.",
+          "name": "LmTab",
+          "cssProperties": [
+            {
+              "description": "Space between the content and the close affordance.",
+              "name": "--lm-tab-gap"
+            },
+            {
+              "description": "Tab padding.",
+              "name": "--lm-tab-padding"
+            },
+            {
+              "description": "Tab text color.",
+              "name": "--lm-tab-color"
+            },
+            {
+              "description": "Selected tab color.",
+              "name": "--lm-tab-selected-color"
+            },
+            {
+              "description": "Selected indicator color.",
+              "name": "--lm-tab-indicator"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The tab surface.",
+              "name": "base"
+            },
+            {
+              "description": "The reorder handle shown by `lm-tabs[reorderable]`.",
+              "name": "drag-handle"
+            },
+            {
+              "description": "The close affordance when `closable`.",
+              "name": "close"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Arbitrary tab content: text, media, badges or other inline elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier matched with an `lm-panel` name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tab is selected.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selection and focus navigation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a close affordance and enables Delete/Backspace.",
+              "default": "false",
+              "attribute": "closable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dragHandle",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
+              "default": "false",
+              "attribute": "dragHandle"
+            },
+            {
+              "kind": "field",
+              "name": "controls",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlled panel, managed by `lm-tabs`.",
+              "default": "''",
+              "attribute": "controls"
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCloseClick",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when a closable tab is closed. `detail.name` is the tab name.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier matched with an `lm-panel` name.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tab is selected.",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents selection and focus navigation.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a close affordance and enables Delete/Backspace.",
+              "default": "false",
+              "fieldName": "closable"
+            },
+            {
+              "name": "dragHandle",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the drag handle used by `lm-tabs[reorderable]`.",
+              "default": "false",
+              "fieldName": "dragHandle"
+            },
+            {
+              "name": "controls",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlled panel, managed by `lm-tabs`.",
+              "default": "''",
+              "fieldName": "controls"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tab",
+          "customElement": true,
+          "summary": "Tab trigger with label and selected/disabled states."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTab",
+          "declaration": {
+            "name": "LmTab",
+            "module": "packages/components/src/tabs/tab.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/tabs/tabs.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A horizontal tab set with roving tabindex and associated panels.\n\nTabs are the default children. Panels use `slot=\"panel\"` and match tabs by\n`name`. Arrow Left/Right, Home and End move focus and select automatically;\nthe tab list scrolls horizontally when it overflows. With `reorderable`,\npointer drag and Alt+Left/Right reorder tabs and their panels.",
+          "name": "LmTabs",
+          "cssProperties": [
+            {
+              "description": "Space between tabs.",
+              "name": "--lm-tabs-gap"
+            },
+            {
+              "description": "Bottom border color.",
+              "name": "--lm-tabs-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The themed horizontal scroller.",
+              "name": "tablist"
+            },
+            {
+              "description": "The focusable tab row.",
+              "name": "tablist-track"
+            },
+            {
+              "description": "The panel wrapper.",
+              "name": "panels"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-tab` elements.",
+              "name": ""
+            },
+            {
+              "description": "`lm-panel` elements.",
+              "name": "panel"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the selected tab.",
+              "default": "''",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the tab list.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "reorderable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables pointer and Alt+Arrow reordering.",
+              "default": "false",
+              "attribute": "reorderable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "reorder",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ReorderGesture<LmTab>(this, { items: () => this.tabs, enabled: () => this.reorderable, canDrag: (tab) => !tab.disabled, handle: (tab) => tab.shadowRoot?.querySelector('[part~=\"drag-handle\"]') ?? null, companions: (tab) => { const panel = this.panels.find((candidate) => candidate.name === tab.name); return panel ? [panel] : []; }, targetAtPoint: (x, y) => this.tabAtPoint(x, y), scrollContainer: () => this.scrollViewport(), onReorder: ({ item, from, to }) => this.emit('lm-reorder', { name: item.name, from, to }), })"
+            },
+            {
+              "kind": "field",
+              "name": "tabs",
+              "type": {
+                "text": "LmTab[]"
+              },
+              "description": "Direct tab children, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "panels",
+              "type": {
+                "text": "LmPanel[]"
+              },
+              "description": "Direct panel children, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects a tab by name and emits `lm-change` when it changes."
+            },
+            {
+              "kind": "method",
+              "name": "sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "scrollViewport",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "tabAtPoint",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTab | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "x",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "y",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "tabFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTab | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selected tab changes. `detail` has `name` and `previous`.",
+              "name": "lm-change"
+            },
+            {
+              "description": "Emitted after a reorder. `detail` has `name`, `from` and `to`.",
+              "name": "lm-reorder"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the selected tab.",
+              "default": "''",
+              "fieldName": "selected"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the tab list.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "reorderable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables pointer and Alt+Arrow reordering.",
+              "default": "false",
+              "fieldName": "reorderable"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-tabs",
+          "customElement": true,
+          "summary": "Accessible tabs with roving tabindex, keyboard navigation and panels."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTabs",
+          "declaration": {
+            "name": "LmTabs",
+            "module": "packages/components/src/tabs/tabs.ts"
           }
         }
       ]

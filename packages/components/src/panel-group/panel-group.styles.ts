@@ -7,13 +7,14 @@ export const panelGroupStyles = css`
     position: relative;
     min-inline-size: 0;
     min-block-size: 0;
-    overflow: hidden;
+    overflow: visible;
     color: var(--lm-color-text, #16181d);
   }
 
   .base {
     display: flex;
     flex: 1;
+    gap: var(--lm-panel-divider-size);
     min-inline-size: 0;
     min-block-size: 0;
     overflow: hidden;

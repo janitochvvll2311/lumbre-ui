@@ -94,17 +94,16 @@ Stack:
 
 ### CSS custom properties
 
-| Property                        | Description                   |
-| ------------------------------- | ----------------------------- |
-| `--lm-panel-zone-bg`            | Zone background               |
-| `--lm-panel-zone-border`        | Tab strip and divider border  |
-| `--lm-panel-divider-size`       | Divider hit area              |
-| `--lm-panel-divider-width`      | Visible divider thickness     |
-| `--lm-panel-divider-color`      | Divider and grip border color |
-| `--lm-panel-zone-tab-gap`       | Space between tabs            |
-| `--lm-panel-zone-tab-height`    | Tab strip minimum height      |
-| `--lm-panel-zone-stack-gap`     | Space between panels          |
-| `--lm-panel-zone-stack-padding` | Stack padding                 |
+| Property                        | Description                             |
+| ------------------------------- | --------------------------------------- |
+| `--lm-panel-zone-bg`            | Zone background                         |
+| `--lm-panel-zone-border`        | Tab strip and divider border            |
+| `--lm-panel-divider-size`       | Gap between children and divider handle |
+| `--lm-panel-divider-color`      | Grip border color                       |
+| `--lm-panel-zone-tab-gap`       | Space between tabs                      |
+| `--lm-panel-zone-tab-height`    | Tab strip minimum height                |
+| `--lm-panel-zone-stack-gap`     | Space between panels                    |
+| `--lm-panel-zone-stack-padding` | Stack padding                           |
 
 ## Behavior
 
