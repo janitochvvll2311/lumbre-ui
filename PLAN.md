@@ -804,3 +804,4 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-10 | `lm-file-preview` con renderers extensibles                | Registro global con prioridad, renderers por instancia, object URL y texto acotado gestionados por el host   |
 | 2026-12-10 | `lm-flag` con SVG offline                                  | Banderas por país desde flag-icons, assets individuales sin CDN, formas rect/círculo y placeholder accesible |
 | 2026-12-10 | Utilidad de teléfono y `lm-format-phone`                   | `libphonenumber-js/min` en `@lumbre-ui/core/phone`; formatos nacional, internacional, E.164 y RFC 3966       |
+| 2026-12-10 | Playground con shell, rutas y catálogo agrupado            | Sidebar por categorías, búsqueda, deep links, persistencia de tema/viewport y drawer móvil                   |
