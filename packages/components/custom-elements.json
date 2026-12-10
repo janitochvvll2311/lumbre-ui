@@ -8511,194 +8511,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/dialog/dialog.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A modal dialog with a native `<dialog>` surface.\n\n`dialog` is a centered decision surface. `task` grows on desktop and becomes\nfullscreen on mobile or in a container below 40rem. `fullscreen` is an\nexplicit variant. Bottom sheets live in `lm-drawer` with\n`placement=\"bottom\"`.",
-          "name": "LmDialog",
-          "cssProperties": [
-            {
-              "description": "Maximum width for dialog/task layouts.",
-              "name": "--lm-dialog-max-inline"
-            },
-            {
-              "description": "Maximum height.",
-              "name": "--lm-dialog-max-block"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The native dialog surface.",
-              "name": "dialog"
-            },
-            {
-              "description": "The header wrapper.",
-              "name": "header"
-            },
-            {
-              "description": "The title element.",
-              "name": "title"
-            },
-            {
-              "description": "The close button.",
-              "name": "close"
-            },
-            {
-              "description": "The body wrapper.",
-              "name": "body"
-            },
-            {
-              "description": "The footer wrapper.",
-              "name": "footer"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Dialog body.",
-              "name": ""
-            },
-            {
-              "description": "Header content. Takes precedence over `label`.",
-              "name": "header"
-            },
-            {
-              "description": "Footer actions.",
-              "name": "footer"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "layout",
-              "privacy": "public",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Requested layout.",
-              "default": "'dialog'",
-              "attribute": "layout",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "viewport",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ViewportController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "containerWidth",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "observer",
-              "type": {
-                "text": "ResizeObserver | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "resolvedLayout",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Effective layout after the mobile/container fallback.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "closeLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "protected",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "openDetail",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "Record<string, unknown>"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the dialog opens. `detail.layout` is effective.",
-              "name": "lm-open"
-            },
-            {
-              "description": "Cancelable before closing. `detail.reason` is the source.",
-              "name": "lm-before-close"
-            },
-            {
-              "description": "Emitted when the dialog closes. `detail.reason` is the source.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "layout",
-              "type": {
-                "text": "DialogLayout"
-              },
-              "description": "Requested layout.",
-              "default": "'dialog'",
-              "fieldName": "layout"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreModalElement",
-            "package": "@lumbre-ui/core/modal"
-          },
-          "tagName": "lm-dialog",
-          "customElement": true,
-          "summary": "Adaptive modal dialog with focus trap, scroll lock and Escape."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDialog",
-          "declaration": {
-            "name": "LmDialog",
-            "module": "packages/components/src/dialog/dialog.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/dialog/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmDialog",
-          "declaration": {
-            "name": "LmDialog",
-            "module": "./dialog.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "DialogLayout",
-          "declaration": {
-            "name": "DialogLayout",
-            "module": "./dialog.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/details/details.ts",
       "declarations": [
         {
@@ -8901,6 +8713,194 @@
           "declaration": {
             "name": "LmDetails",
             "module": "./details.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/dialog/dialog.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A modal dialog with a native `<dialog>` surface.\n\n`dialog` is a centered decision surface. `task` grows on desktop and becomes\nfullscreen on mobile or in a container below 40rem. `fullscreen` is an\nexplicit variant. Bottom sheets live in `lm-drawer` with\n`placement=\"bottom\"`.",
+          "name": "LmDialog",
+          "cssProperties": [
+            {
+              "description": "Maximum width for dialog/task layouts.",
+              "name": "--lm-dialog-max-inline"
+            },
+            {
+              "description": "Maximum height.",
+              "name": "--lm-dialog-max-block"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native dialog surface.",
+              "name": "dialog"
+            },
+            {
+              "description": "The header wrapper.",
+              "name": "header"
+            },
+            {
+              "description": "The title element.",
+              "name": "title"
+            },
+            {
+              "description": "The close button.",
+              "name": "close"
+            },
+            {
+              "description": "The body wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "The footer wrapper.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Dialog body.",
+              "name": ""
+            },
+            {
+              "description": "Header content. Takes precedence over `label`.",
+              "name": "header"
+            },
+            {
+              "description": "Footer actions.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "layout",
+              "privacy": "public",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Requested layout.",
+              "default": "'dialog'",
+              "attribute": "layout",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "viewport",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ViewportController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "containerWidth",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLayout",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Effective layout after the mobile/container fallback.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openDetail",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Record<string, unknown>"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the dialog opens. `detail.layout` is effective.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Cancelable before closing. `detail.reason` is the source.",
+              "name": "lm-before-close"
+            },
+            {
+              "description": "Emitted when the dialog closes. `detail.reason` is the source.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "layout",
+              "type": {
+                "text": "DialogLayout"
+              },
+              "description": "Requested layout.",
+              "default": "'dialog'",
+              "fieldName": "layout"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreModalElement",
+            "package": "@lumbre-ui/core/modal"
+          },
+          "tagName": "lm-dialog",
+          "customElement": true,
+          "summary": "Adaptive modal dialog with focus trap, scroll lock and Escape."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDialog",
+          "declaration": {
+            "name": "LmDialog",
+            "module": "packages/components/src/dialog/dialog.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/dialog/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmDialog",
+          "declaration": {
+            "name": "LmDialog",
+            "module": "./dialog.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DialogLayout",
+          "declaration": {
+            "name": "DialogLayout",
+            "module": "./dialog.js"
           }
         }
       ]
@@ -12529,6 +12529,54 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/format/format.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "formatStyles",
+          "default": "css` :host { display: inline; } .base { font: inherit; white-space: nowrap; } `",
+          "description": "Shared presentation for text formatting primitives."
+        },
+        {
+          "kind": "function",
+          "name": "formatLocale",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Resolves the component override or the active Lumbre locale."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "formatStyles",
+          "declaration": {
+            "name": "formatStyles",
+            "module": "packages/components/src/format/format.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatLocale",
+          "declaration": {
+            "name": "formatLocale",
+            "module": "packages/components/src/format/format.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/format-bytes/format-bytes.ts",
       "declarations": [
         {
@@ -12692,54 +12740,6 @@
           "declaration": {
             "name": "FormatBytesUnit",
             "module": "./format-bytes.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/format/format.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "formatStyles",
-          "default": "css` :host { display: inline; } .base { font: inherit; white-space: nowrap; } `",
-          "description": "Shared presentation for text formatting primitives."
-        },
-        {
-          "kind": "function",
-          "name": "formatLocale",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Resolves the component override or the active Lumbre locale."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "formatStyles",
-          "declaration": {
-            "name": "formatStyles",
-            "module": "packages/components/src/format/format.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatLocale",
-          "declaration": {
-            "name": "formatLocale",
-            "module": "packages/components/src/format/format.ts"
           }
         }
       ]
@@ -15105,6 +15105,343 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/list/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmList",
+          "declaration": {
+            "name": "LmList",
+            "module": "./list.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ListSelectionMode",
+          "declaration": {
+            "name": "ListSelectionMode",
+            "module": "./list.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/list/list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A vertical list of `lm-option` elements with optional selection and roving\nfocus.",
+          "name": "LmList",
+          "cssParts": [
+            {
+              "description": "The themed scroll container.",
+              "name": "scroll"
+            },
+            {
+              "description": "The list container.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`lm-option` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "selectionMode",
+              "privacy": "public",
+              "type": {
+                "text": "ListSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "attribute": "selection-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the list.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "collection",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ItemCollectionController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "typeahead",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "typeaheadTimer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "selectedValues",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Selected values, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "default": "true"
+                },
+                {
+                  "name": "emit",
+                  "default": "true"
+                }
+              ],
+              "description": "Selects or deselects an item by value."
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "isTypeaheadKey",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "handleTypeahead",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "character",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "current",
+                  "type": {
+                    "text": "LmOption"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "itemFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmOption | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusItem",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setItemSelected",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "emitChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selection-mode",
+              "type": {
+                "text": "ListSelectionMode"
+              },
+              "description": "Selection behavior.",
+              "default": "'none'",
+              "fieldName": "selectionMode"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected value in single-selection mode.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the list.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-list",
+          "customElement": true,
+          "summary": "Selectable list with keyboard navigation."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmList",
+          "declaration": {
+            "name": "LmList",
+            "module": "packages/components/src/list/list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/menu/index.ts",
       "declarations": [],
       "exports": [
@@ -15913,343 +16250,6 @@
           "declaration": {
             "name": "LmOption",
             "module": "packages/components/src/option/option.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/list/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmList",
-          "declaration": {
-            "name": "LmList",
-            "module": "./list.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ListSelectionMode",
-          "declaration": {
-            "name": "ListSelectionMode",
-            "module": "./list.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/list/list.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A vertical list of `lm-option` elements with optional selection and roving\nfocus.",
-          "name": "LmList",
-          "cssParts": [
-            {
-              "description": "The themed scroll container.",
-              "name": "scroll"
-            },
-            {
-              "description": "The list container.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "`lm-option` elements.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "selectionMode",
-              "privacy": "public",
-              "type": {
-                "text": "ListSelectionMode"
-              },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "attribute": "selection-mode",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the list.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "collection",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ItemCollectionController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "typeahead",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "typeaheadTimer",
-              "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "selectedValues",
-              "type": {
-                "text": "string[]"
-              },
-              "description": "Selected values, in DOM order.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "default": "true"
-                },
-                {
-                  "name": "emit",
-                  "default": "true"
-                }
-              ],
-              "description": "Selects or deselects an item by value."
-            },
-            {
-              "kind": "field",
-              "name": "handleSlotChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "isTypeaheadKey",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleTypeahead",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "character",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "current",
-                  "type": {
-                    "text": "LmOption"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "itemFromEvent",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmOption | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "syncItems",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "focusItem",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "setItemSelected",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "element",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "selected",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "emitChange",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the selection changes. `detail` has `value` and `values`.",
-              "name": "lm-change"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "selection-mode",
-              "type": {
-                "text": "ListSelectionMode"
-              },
-              "description": "Selection behavior.",
-              "default": "'none'",
-              "fieldName": "selectionMode"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected value in single-selection mode.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the list.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-list",
-          "customElement": true,
-          "summary": "Selectable list with keyboard navigation."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmList",
-          "declaration": {
-            "name": "LmList",
-            "module": "packages/components/src/list/list.ts"
           }
         }
       ]
@@ -18951,7 +18951,11 @@
               "name": "country"
             },
             {
-              "description": "The composed country list.",
+              "description": "The themed scroller for the country list.",
+              "name": "country-scroll"
+            },
+            {
+              "description": "The virtualized country listbox.",
               "name": "country-list"
             },
             {
@@ -19092,6 +19096,75 @@
             },
             {
               "kind": "field",
+              "name": "countries",
+              "type": {
+                "text": "CountryOption[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "countryLocale",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "countryRowHeight",
+              "privacy": "private",
+              "default": "36",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "activeCountryIndex",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "pendingCountryReveal",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "countryTypeahead",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "countryTypeaheadTimer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "countryWindow",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new VirtualWindowWatcher({ count: () => this.countries.length, rowHeight: () => this.countryRowHeight, windowSize: COUNTRY_WINDOW_SIZE, scrollElement: () => this.countryScrollViewport, onChange: () => this.handleCountryWindowChange(), })"
+            },
+            {
+              "kind": "field",
               "name": "input",
               "type": {
                 "text": "HTMLInputElement | null"
@@ -19104,6 +19177,33 @@
               "name": "countryPopover",
               "type": {
                 "text": "LmPopover | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "countryScrollViewport",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "selectedCountryIndex",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "resolvedActiveCountryIndex",
+              "type": {
+                "text": "number"
               },
               "privacy": "private",
               "readonly": true
@@ -19182,6 +19282,24 @@
             },
             {
               "kind": "method",
+              "name": "buildCountries",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "CountryOption[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "locale",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "validate",
               "privacy": "protected",
               "return": {
@@ -19220,15 +19338,125 @@
               "readonly": true
             },
             {
+              "kind": "method",
+              "name": "selectCountry",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "country",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
               "kind": "field",
-              "name": "handleCountryChange",
+              "name": "handleCountryOpen",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCountryWindowChange",
               "privacy": "private",
               "readonly": true
             },
             {
               "kind": "method",
-              "name": "renderCountryOptions",
-              "privacy": "private"
+              "name": "revealCountry",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleCountryFocus",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "isCountryTypeaheadKey",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "handleCountryTypeahead",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "character",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleCountryKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "renderCountryOption",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "country",
+                  "type": {
+                    "text": "CountryOption"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",
@@ -28373,935 +28601,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/timezone-list/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTimeZoneList",
-          "declaration": {
-            "name": "LmTimeZoneList",
-            "module": "./timezone-list.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "availableTimeZones",
-          "declaration": {
-            "name": "availableTimeZones",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatTimeZoneLabel",
-          "declaration": {
-            "name": "formatTimeZoneLabel",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatTimeZoneOffset",
-          "declaration": {
-            "name": "formatTimeZoneOffset",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "isValidTimeZone",
-          "declaration": {
-            "name": "isValidTimeZone",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "matchesTimeZoneQuery",
-          "declaration": {
-            "name": "matchesTimeZoneQuery",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "resolveTimeZoneInstant",
-          "declaration": {
-            "name": "resolveTimeZoneInstant",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "timeZoneCity",
-          "declaration": {
-            "name": "timeZoneCity",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "timeZoneRegion",
-          "declaration": {
-            "name": "timeZoneRegion",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "timeZoneSearchText",
-          "declaration": {
-            "name": "timeZoneSearchText",
-            "module": "./timezone-utils.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TimeZoneLabelFormat",
-          "declaration": {
-            "name": "TimeZoneLabelFormat",
-            "module": "./timezone-utils.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/timezone-list/timezone-list.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A presentational time zone selector with keyboard typeahead.\n\nThe list owns the IANA zone catalog, localized labels, offsets at an instant\nand the roving listbox focus. Only a window of options is rendered; scrolling\nand typeahead still work across the full catalog. It emits the chosen zone\nbut does not render an input, overlay or form state; pair it with\n`lm-timezone-picker` for that.\n\nTyping letters moves the focused option to the first matching city, region,\nidentifier or offset without showing a search field.",
-          "name": "LmTimeZoneList",
-          "cssProperties": [
-            {
-              "description": "Maximum list height before scrolling.",
-              "name": "--lm-timezone-list-max-block"
-            },
-            {
-              "description": "Minimum option height.",
-              "name": "--lm-timezone-list-option-size"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The list wrapper.",
-              "name": "base"
-            },
-            {
-              "description": "The scroll container.",
-              "name": "strip"
-            },
-            {
-              "description": "The focusable option track.",
-              "name": "track"
-            },
-            {
-              "description": "The rendered option window.",
-              "name": "window"
-            },
-            {
-              "description": "A time zone option.",
-              "name": "option"
-            },
-            {
-              "description": "The zone label.",
-              "name": "label"
-            },
-            {
-              "description": "The zone offset.",
-              "name": "offset"
-            },
-            {
-              "description": "The empty message.",
-              "name": "empty"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected IANA time zone.",
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "zones",
-              "privacy": "public",
-              "type": {
-                "text": "string[]"
-              },
-              "description": "Optional allowlist, kept in the provided order.",
-              "default": "[]",
-              "attribute": "zones"
-            },
-            {
-              "kind": "field",
-              "name": "locale",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "attribute": "locale"
-            },
-            {
-              "kind": "field",
-              "name": "offsetAt",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Instant used to calculate offsets and DST.",
-              "default": "''",
-              "attribute": "offset-at"
-            },
-            {
-              "kind": "field",
-              "name": "showOffset",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the offset next to each zone.",
-              "default": "true",
-              "attribute": "show-offset"
-            },
-            {
-              "kind": "field",
-              "name": "labelFormat",
-              "privacy": "public",
-              "type": {
-                "text": "TimeZoneLabelFormat"
-              },
-              "description": "Zone label format.",
-              "default": "'full'",
-              "attribute": "label-format"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the listbox.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "listId",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "focusedIndex",
-              "type": {
-                "text": "number | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "searchBuffer",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "searchTimer",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "rowHeight",
-              "privacy": "private",
-              "default": "38",
-              "type": {
-                "text": "number"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "initialized",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "catalogCache",
-              "type": {
-                "text": "string[] | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "catalogKey",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "window",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new VirtualWindowWatcher({ count: () => this.total, rowHeight: () => this.rowHeight, windowSize: WINDOW_SIZE, scrollElement: () => this.scrollViewport, onChange: () => this.requestUpdate(), })"
-            },
-            {
-              "kind": "field",
-              "name": "resolvedLocale",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "catalog",
-              "type": {
-                "text": "string[]"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "total",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "selectedIndex",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "optionAt",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "TimeZoneOption | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "visibleOptions",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "VisibleTimeZone[]"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "activeIndexFor",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "number"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "total",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "activeIndex",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "optionId",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "track",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "scrollViewport",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "blur",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setFocused",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "activate",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "findMatch",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "number"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "query",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "from",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleOptionClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleOptionMouseDown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "emptyLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the user activates a zone. `detail.value` is an IANA identifier.",
-              "name": "lm-change"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Selected IANA time zone.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "zones",
-              "type": {
-                "text": "string[]"
-              },
-              "description": "Optional allowlist, kept in the provided order.",
-              "default": "[]",
-              "fieldName": "zones"
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "fieldName": "locale"
-            },
-            {
-              "name": "offset-at",
-              "type": {
-                "text": "string"
-              },
-              "description": "Instant used to calculate offsets and DST.",
-              "default": "''",
-              "fieldName": "offsetAt"
-            },
-            {
-              "name": "show-offset",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the offset next to each zone.",
-              "default": "true",
-              "fieldName": "showOffset"
-            },
-            {
-              "name": "label-format",
-              "type": {
-                "text": "TimeZoneLabelFormat"
-              },
-              "description": "Zone label format.",
-              "default": "'full'",
-              "fieldName": "labelFormat"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the listbox.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-timezone-list",
-          "customElement": true,
-          "summary": "Accessible IANA time zone list with typeahead."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTimeZoneList",
-          "declaration": {
-            "name": "LmTimeZoneList",
-            "module": "packages/components/src/timezone-list/timezone-list.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/timezone-list/timezone-utils.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "isValidTimeZone",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns whether a string is a valid IANA time zone."
-        },
-        {
-          "kind": "function",
-          "name": "availableTimeZones",
-          "return": {
-            "type": {
-              "text": "string[]"
-            }
-          },
-          "description": "Returns the available IANA zones, with a curated fallback."
-        },
-        {
-          "kind": "function",
-          "name": "timeZoneCity",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns the city segment of a zone identifier."
-        },
-        {
-          "kind": "function",
-          "name": "timeZoneRegion",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns the region segment of a zone identifier."
-        },
-        {
-          "kind": "function",
-          "name": "formatTimeZoneLabel",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "format",
-              "default": "'full'",
-              "type": {
-                "text": "TimeZoneLabelFormat"
-              }
-            }
-          ],
-          "description": "Formats a zone for display as `Region / City` or only the city."
-        },
-        {
-          "kind": "function",
-          "name": "resolveTimeZoneInstant",
-          "return": {
-            "type": {
-              "text": "Date"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Resolves an instant from an optional ISO string, falling back to now."
-        },
-        {
-          "kind": "function",
-          "name": "formatTimeZoneOffset",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "at",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns the short UTC offset for a zone at an instant, such as `GMT+2`."
-        },
-        {
-          "kind": "function",
-          "name": "timeZoneSearchText",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "at",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "labelFormat",
-              "type": {
-                "text": "TimeZoneLabelFormat"
-              }
-            }
-          ],
-          "description": "Normalizes a query and a zone into comparable searchable text."
-        },
-        {
-          "kind": "function",
-          "name": "matchesTimeZoneQuery",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "query",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "at",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "labelFormat",
-              "type": {
-                "text": "TimeZoneLabelFormat"
-              }
-            }
-          ],
-          "description": "Returns whether a zone matches a normalized typeahead query."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "isValidTimeZone",
-          "declaration": {
-            "name": "isValidTimeZone",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "availableTimeZones",
-          "declaration": {
-            "name": "availableTimeZones",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "timeZoneCity",
-          "declaration": {
-            "name": "timeZoneCity",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "timeZoneRegion",
-          "declaration": {
-            "name": "timeZoneRegion",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatTimeZoneLabel",
-          "declaration": {
-            "name": "formatTimeZoneLabel",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "resolveTimeZoneInstant",
-          "declaration": {
-            "name": "resolveTimeZoneInstant",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatTimeZoneOffset",
-          "declaration": {
-            "name": "formatTimeZoneOffset",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "timeZoneSearchText",
-          "declaration": {
-            "name": "timeZoneSearchText",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "matchesTimeZoneQuery",
-          "declaration": {
-            "name": "matchesTimeZoneQuery",
-            "module": "packages/components/src/timezone-list/timezone-utils.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/time-picker/index.ts",
       "declarations": [],
       "exports": [
@@ -30546,6 +29845,2131 @@
           "declaration": {
             "name": "LmTimePicker",
             "module": "packages/components/src/time-picker/time-picker.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/timezone-list/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTimeZoneList",
+          "declaration": {
+            "name": "LmTimeZoneList",
+            "module": "./timezone-list.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "availableTimeZones",
+          "declaration": {
+            "name": "availableTimeZones",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatTimeZoneLabel",
+          "declaration": {
+            "name": "formatTimeZoneLabel",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatTimeZoneOffset",
+          "declaration": {
+            "name": "formatTimeZoneOffset",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isValidTimeZone",
+          "declaration": {
+            "name": "isValidTimeZone",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "matchesTimeZoneQuery",
+          "declaration": {
+            "name": "matchesTimeZoneQuery",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveTimeZoneInstant",
+          "declaration": {
+            "name": "resolveTimeZoneInstant",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeZoneCity",
+          "declaration": {
+            "name": "timeZoneCity",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeZoneRegion",
+          "declaration": {
+            "name": "timeZoneRegion",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeZoneSearchText",
+          "declaration": {
+            "name": "timeZoneSearchText",
+            "module": "./timezone-utils.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TimeZoneLabelFormat",
+          "declaration": {
+            "name": "TimeZoneLabelFormat",
+            "module": "./timezone-utils.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/timezone-list/timezone-list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A presentational time zone selector with keyboard typeahead.\n\nThe list owns the IANA zone catalog, localized labels, offsets at an instant\nand the roving listbox focus. Only a window of options is rendered; scrolling\nand typeahead still work across the full catalog. It emits the chosen zone\nbut does not render an input, overlay or form state; pair it with\n`lm-timezone-picker` for that.\n\nTyping letters moves the focused option to the first matching city, region,\nidentifier or offset without showing a search field.",
+          "name": "LmTimeZoneList",
+          "cssProperties": [
+            {
+              "description": "Maximum list height before scrolling.",
+              "name": "--lm-timezone-list-max-block"
+            },
+            {
+              "description": "Minimum option height.",
+              "name": "--lm-timezone-list-option-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The list wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The scroll container.",
+              "name": "strip"
+            },
+            {
+              "description": "The focusable option track.",
+              "name": "track"
+            },
+            {
+              "description": "The rendered option window.",
+              "name": "window"
+            },
+            {
+              "description": "A time zone option.",
+              "name": "option"
+            },
+            {
+              "description": "The zone label.",
+              "name": "label"
+            },
+            {
+              "description": "The zone offset.",
+              "name": "offset"
+            },
+            {
+              "description": "The empty message.",
+              "name": "empty"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected IANA time zone.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "zones",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Optional allowlist, kept in the provided order.",
+              "default": "[]",
+              "attribute": "zones"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "offsetAt",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Instant used to calculate offsets and DST.",
+              "default": "''",
+              "attribute": "offset-at"
+            },
+            {
+              "kind": "field",
+              "name": "showOffset",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the offset next to each zone.",
+              "default": "true",
+              "attribute": "show-offset"
+            },
+            {
+              "kind": "field",
+              "name": "labelFormat",
+              "privacy": "public",
+              "type": {
+                "text": "TimeZoneLabelFormat"
+              },
+              "description": "Zone label format.",
+              "default": "'full'",
+              "attribute": "label-format"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the listbox.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "listId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "focusedIndex",
+              "type": {
+                "text": "number | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "searchBuffer",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "searchTimer",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "rowHeight",
+              "privacy": "private",
+              "default": "38",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "initialized",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "catalogCache",
+              "type": {
+                "text": "string[] | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "catalogKey",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "window",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new VirtualWindowWatcher({ count: () => this.total, rowHeight: () => this.rowHeight, windowSize: WINDOW_SIZE, scrollElement: () => this.scrollViewport, onChange: () => this.requestUpdate(), })"
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLocale",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "catalog",
+              "type": {
+                "text": "string[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "selectedIndex",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "optionAt",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TimeZoneOption | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "visibleOptions",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "VisibleTimeZone[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "activeIndexFor",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "total",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "activeIndex",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "optionId",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "track",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "scrollViewport",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setFocused",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "activate",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "findMatch",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "query",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleOptionClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleOptionMouseDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "emptyLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the user activates a zone. `detail.value` is an IANA identifier.",
+              "name": "lm-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected IANA time zone.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "zones",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Optional allowlist, kept in the provided order.",
+              "default": "[]",
+              "fieldName": "zones"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "fieldName": "locale"
+            },
+            {
+              "name": "offset-at",
+              "type": {
+                "text": "string"
+              },
+              "description": "Instant used to calculate offsets and DST.",
+              "default": "''",
+              "fieldName": "offsetAt"
+            },
+            {
+              "name": "show-offset",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the offset next to each zone.",
+              "default": "true",
+              "fieldName": "showOffset"
+            },
+            {
+              "name": "label-format",
+              "type": {
+                "text": "TimeZoneLabelFormat"
+              },
+              "description": "Zone label format.",
+              "default": "'full'",
+              "fieldName": "labelFormat"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the listbox.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-timezone-list",
+          "customElement": true,
+          "summary": "Accessible IANA time zone list with typeahead."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTimeZoneList",
+          "declaration": {
+            "name": "LmTimeZoneList",
+            "module": "packages/components/src/timezone-list/timezone-list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/timezone-list/timezone-utils.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "isValidTimeZone",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns whether a string is a valid IANA time zone."
+        },
+        {
+          "kind": "function",
+          "name": "availableTimeZones",
+          "return": {
+            "type": {
+              "text": "string[]"
+            }
+          },
+          "description": "Returns the available IANA zones, with a curated fallback."
+        },
+        {
+          "kind": "function",
+          "name": "timeZoneCity",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns the city segment of a zone identifier."
+        },
+        {
+          "kind": "function",
+          "name": "timeZoneRegion",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns the region segment of a zone identifier."
+        },
+        {
+          "kind": "function",
+          "name": "formatTimeZoneLabel",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "format",
+              "default": "'full'",
+              "type": {
+                "text": "TimeZoneLabelFormat"
+              }
+            }
+          ],
+          "description": "Formats a zone for display as `Region / City` or only the city."
+        },
+        {
+          "kind": "function",
+          "name": "resolveTimeZoneInstant",
+          "return": {
+            "type": {
+              "text": "Date"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Resolves an instant from an optional ISO string, falling back to now."
+        },
+        {
+          "kind": "function",
+          "name": "formatTimeZoneOffset",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "at",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns the short UTC offset for a zone at an instant, such as `GMT+2`."
+        },
+        {
+          "kind": "function",
+          "name": "timeZoneSearchText",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "at",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "labelFormat",
+              "type": {
+                "text": "TimeZoneLabelFormat"
+              }
+            }
+          ],
+          "description": "Normalizes a query and a zone into comparable searchable text."
+        },
+        {
+          "kind": "function",
+          "name": "matchesTimeZoneQuery",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "query",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "at",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "labelFormat",
+              "type": {
+                "text": "TimeZoneLabelFormat"
+              }
+            }
+          ],
+          "description": "Returns whether a zone matches a normalized typeahead query."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "isValidTimeZone",
+          "declaration": {
+            "name": "isValidTimeZone",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "availableTimeZones",
+          "declaration": {
+            "name": "availableTimeZones",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeZoneCity",
+          "declaration": {
+            "name": "timeZoneCity",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeZoneRegion",
+          "declaration": {
+            "name": "timeZoneRegion",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatTimeZoneLabel",
+          "declaration": {
+            "name": "formatTimeZoneLabel",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveTimeZoneInstant",
+          "declaration": {
+            "name": "resolveTimeZoneInstant",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatTimeZoneOffset",
+          "declaration": {
+            "name": "formatTimeZoneOffset",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeZoneSearchText",
+          "declaration": {
+            "name": "timeZoneSearchText",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "matchesTimeZoneQuery",
+          "declaration": {
+            "name": "matchesTimeZoneQuery",
+            "module": "packages/components/src/timezone-list/timezone-utils.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/timezone-picker/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTimeZonePicker",
+          "declaration": {
+            "name": "LmTimeZonePicker",
+            "module": "./timezone-picker.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TimeZonePickerPresentation",
+          "declaration": {
+            "name": "TimeZonePickerPresentation",
+            "module": "./timezone-picker.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TimeZonePickerSize",
+          "declaration": {
+            "name": "TimeZonePickerSize",
+            "module": "./timezone-picker.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/timezone-picker/timezone-picker.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A form-associated IANA time zone picker with keyboard typeahead.\n\nThe trigger shows the localized zone and its offset at `offset-at`. The\npopover or sheet contains `lm-timezone-list`, which searches by typing\nwithout a search field. The submitted value is the IANA identifier\n(`Europe/Madrid`).",
+          "name": "LmTimeZonePicker",
+          "cssProperties": [
+            {
+              "description": "Trigger height.",
+              "name": "--lm-timezonepicker-height"
+            },
+            {
+              "description": "Trigger background.",
+              "name": "--lm-timezonepicker-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--lm-timezonepicker-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-timezonepicker-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The label, trigger and help wrapper.",
+              "name": "field"
+            },
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The required indicator.",
+              "name": "required"
+            },
+            {
+              "description": "The trigger button.",
+              "name": "trigger"
+            },
+            {
+              "description": "The globe icon.",
+              "name": "icon"
+            },
+            {
+              "description": "The selected zone or placeholder.",
+              "name": "value"
+            },
+            {
+              "description": "The help or error message.",
+              "name": "help-text"
+            },
+            {
+              "description": "The floating surface.",
+              "name": "surface"
+            },
+            {
+              "description": "The anchored popover panel.",
+              "name": "popover"
+            },
+            {
+              "description": "The sheet backdrop.",
+              "name": "backdrop"
+            },
+            {
+              "description": "The sheet panel.",
+              "name": "sheet"
+            },
+            {
+              "description": "The sheet title and close button row.",
+              "name": "sheet-header"
+            },
+            {
+              "description": "The sheet title.",
+              "name": "sheet-title"
+            },
+            {
+              "description": "The sheet close button.",
+              "name": "close"
+            },
+            {
+              "description": "The nested time zone list.",
+              "name": "list"
+            },
+            {
+              "description": "The confirmation row when required.",
+              "name": "footer"
+            },
+            {
+              "description": "The cancel button.",
+              "name": "cancel"
+            },
+            {
+              "description": "The confirmation button.",
+              "name": "done"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Label content. Takes precedence over the `label` property.",
+              "name": "label"
+            },
+            {
+              "description": "Help content. Takes precedence over the `help-text` property.",
+              "name": "help-text"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "TimeZonePickerSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "presentation",
+              "privacy": "public",
+              "type": {
+                "text": "TimeZonePickerPresentation"
+              },
+              "description": "Presentation request: auto, popover or sheet.",
+              "default": "'auto'",
+              "attribute": "presentation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "confirmation",
+              "privacy": "public",
+              "type": {
+                "text": "PickerConfirmation"
+              },
+              "description": "Confirmation policy: auto, always or never.",
+              "default": "'auto'",
+              "attribute": "confirmation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown when no zone is selected.",
+              "default": "''",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the picker is open.",
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "zones",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Optional allowlist, kept in the provided order.",
+              "default": "[]",
+              "attribute": "zones"
+            },
+            {
+              "kind": "field",
+              "name": "offsetAt",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Instant used to calculate offsets and DST.",
+              "default": "''",
+              "attribute": "offset-at"
+            },
+            {
+              "kind": "field",
+              "name": "showOffset",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the offset in the trigger and options.",
+              "default": "true",
+              "attribute": "show-offset"
+            },
+            {
+              "kind": "field",
+              "name": "labelFormat",
+              "privacy": "public",
+              "type": {
+                "text": "TimeZoneLabelFormat"
+              },
+              "description": "Zone label format.",
+              "default": "'full'",
+              "attribute": "label-format"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "dialogId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "formControlOptions",
+              "type": {
+                "text": "FormControlControllerOptions"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "valueInitialised",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "lastValidationMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "floating",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new FloatingController(this, { presentation: 'auto', placement: 'bottom-start', offset: 6, focusOnOpen: false, restoreFocus: true, onOpen: () => { this.zoneDraft.open(); if (!this.open) this.open = true; this.emit('lm-open', { presentation: this.resolvedPresentation }); void this.updateComplete.then(async () => { await this.list?.updateComplete; this.list?.focus(); }); }, onClose: () => { this.zoneDraft.cancel(); if (this.open) this.open = false; this.emit('lm-close', { presentation: this.resolvedPresentation }); }, onPresentationChange: () => { if (this.open) { void this.updateComplete.then(async () => { await this.list?.updateComplete; this.list?.focus(); }); } }, })"
+            },
+            {
+              "kind": "field",
+              "name": "zoneDraft",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ConfirmationState<string>({ mode: () => this.confirmation, presentation: () => this.resolvedPresentation, read: () => this.value, write: (value, emitChange) => { const changed = value !== this.value; this.value = value; this.syncFormValue(); this.validate(); if (emitChange && changed) this.emit('lm-change', { value }); this.requestUpdate(); }, })"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated form, when available.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current validity message.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "resolvedPresentation",
+              "type": {
+                "text": "'popover' | 'sheet'"
+              },
+              "description": "Effective presentation for the current viewport.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "requiresConfirmation",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the open picker requires an explicit confirmation.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "triggerId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "list",
+              "type": {
+                "text": "LmTimeZoneList | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "dialogLabel",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLocale",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "displayValue",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "initializeValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "triggerElement",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleTriggerClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleTriggerKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleListChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleDone",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCancel",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleSheetClose",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "isInside",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "EventTarget | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusOut",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openPicker",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "focusTrigger",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Pushes the current value into the form.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Applies the form validity rules. Override for custom validity mapping.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderList",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderFooter",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderSurfaceContent",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "Subclasses render their native control here.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "''",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "helpText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "attribute": "help-text",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "attribute": "error-message",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "invalid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "attribute": "invalid",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formControl",
+              "type": {
+                "text": "FormControlController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormControlController(this, options)",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "field",
+              "type": {
+                "text": "FormFieldController"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "suppressInvalidEvent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleInvalid",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Effective disabled state, including a disabled fieldset/form.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isFieldInvalid",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Control-specific invalid state, combined with `invalid` and `touched`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inlineLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Renders the label beside the control instead of above it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markTouched",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Marks the field as touched so validation errors become visible.",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the selected zone changes. `detail.value` is an IANA identifier.",
+              "name": "lm-change"
+            },
+            {
+              "description": "Emitted when the picker opens. `detail.presentation` is effective.",
+              "name": "lm-open"
+            },
+            {
+              "description": "Emitted when the picker closes. `detail.presentation` is effective.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "TimeZonePickerSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "presentation",
+              "type": {
+                "text": "TimeZonePickerPresentation"
+              },
+              "description": "Presentation request: auto, popover or sheet.",
+              "default": "'auto'",
+              "fieldName": "presentation"
+            },
+            {
+              "name": "confirmation",
+              "type": {
+                "text": "PickerConfirmation"
+              },
+              "description": "Confirmation policy: auto, always or never.",
+              "default": "'auto'",
+              "fieldName": "confirmation"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown when no zone is selected.",
+              "default": "''",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the picker is open.",
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "name": "zones",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Optional allowlist, kept in the provided order.",
+              "default": "[]",
+              "fieldName": "zones"
+            },
+            {
+              "name": "offset-at",
+              "type": {
+                "text": "string"
+              },
+              "description": "Instant used to calculate offsets and DST.",
+              "default": "''",
+              "fieldName": "offsetAt"
+            },
+            {
+              "name": "show-offset",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the offset in the trigger and options.",
+              "default": "true",
+              "fieldName": "showOffset"
+            },
+            {
+              "name": "label-format",
+              "type": {
+                "text": "TimeZoneLabelFormat"
+              },
+              "description": "Zone label format.",
+              "default": "'full'",
+              "fieldName": "labelFormat"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "description": "BCP 47 locale override.",
+              "default": "''",
+              "fieldName": "locale"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "fieldName": "ariaLabel"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name.",
+              "default": "''",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field value.",
+              "default": "''",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables interaction and form participation.",
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the control as required.",
+              "default": "false",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "help-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Help text shown below the control.",
+              "default": "''",
+              "fieldName": "helpText",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "error-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the control is invalid.",
+              "default": "''",
+              "fieldName": "errorMessage",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forces the invalid state.",
+              "default": "false",
+              "fieldName": "invalid",
+              "inheritedFrom": {
+                "name": "LumbreFormControl",
+                "module": "packages/core/src/form-control-element.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "LumbreFormControl",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-timezone-picker",
+          "customElement": true,
+          "summary": "Form-associated time zone picker with typeahead list."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTimeZonePicker",
+          "declaration": {
+            "name": "LmTimeZonePicker",
+            "module": "packages/components/src/timezone-picker/timezone-picker.ts"
           }
         }
       ]
@@ -32024,1202 +33448,6 @@
           "declaration": {
             "name": "LmTree",
             "module": "packages/components/src/tree/tree.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/timezone-picker/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTimeZonePicker",
-          "declaration": {
-            "name": "LmTimeZonePicker",
-            "module": "./timezone-picker.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TimeZonePickerPresentation",
-          "declaration": {
-            "name": "TimeZonePickerPresentation",
-            "module": "./timezone-picker.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TimeZonePickerSize",
-          "declaration": {
-            "name": "TimeZonePickerSize",
-            "module": "./timezone-picker.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/timezone-picker/timezone-picker.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A form-associated IANA time zone picker with keyboard typeahead.\n\nThe trigger shows the localized zone and its offset at `offset-at`. The\npopover or sheet contains `lm-timezone-list`, which searches by typing\nwithout a search field. The submitted value is the IANA identifier\n(`Europe/Madrid`).",
-          "name": "LmTimeZonePicker",
-          "cssProperties": [
-            {
-              "description": "Trigger height.",
-              "name": "--lm-timezonepicker-height"
-            },
-            {
-              "description": "Trigger background.",
-              "name": "--lm-timezonepicker-bg"
-            },
-            {
-              "description": "Text color.",
-              "name": "--lm-timezonepicker-fg"
-            },
-            {
-              "description": "Border color.",
-              "name": "--lm-timezonepicker-border"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The label, trigger and help wrapper.",
-              "name": "field"
-            },
-            {
-              "description": "The visible label.",
-              "name": "label"
-            },
-            {
-              "description": "The required indicator.",
-              "name": "required"
-            },
-            {
-              "description": "The trigger button.",
-              "name": "trigger"
-            },
-            {
-              "description": "The globe icon.",
-              "name": "icon"
-            },
-            {
-              "description": "The selected zone or placeholder.",
-              "name": "value"
-            },
-            {
-              "description": "The help or error message.",
-              "name": "help-text"
-            },
-            {
-              "description": "The floating surface.",
-              "name": "surface"
-            },
-            {
-              "description": "The anchored popover panel.",
-              "name": "popover"
-            },
-            {
-              "description": "The sheet backdrop.",
-              "name": "backdrop"
-            },
-            {
-              "description": "The sheet panel.",
-              "name": "sheet"
-            },
-            {
-              "description": "The sheet title and close button row.",
-              "name": "sheet-header"
-            },
-            {
-              "description": "The sheet title.",
-              "name": "sheet-title"
-            },
-            {
-              "description": "The sheet close button.",
-              "name": "close"
-            },
-            {
-              "description": "The nested time zone list.",
-              "name": "list"
-            },
-            {
-              "description": "The confirmation row when required.",
-              "name": "footer"
-            },
-            {
-              "description": "The cancel button.",
-              "name": "cancel"
-            },
-            {
-              "description": "The confirmation button.",
-              "name": "done"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Label content. Takes precedence over the `label` property.",
-              "name": "label"
-            },
-            {
-              "description": "Help content. Takes precedence over the `help-text` property.",
-              "name": "help-text"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "TimeZonePickerSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "presentation",
-              "privacy": "public",
-              "type": {
-                "text": "TimeZonePickerPresentation"
-              },
-              "description": "Presentation request: auto, popover or sheet.",
-              "default": "'auto'",
-              "attribute": "presentation",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "confirmation",
-              "privacy": "public",
-              "type": {
-                "text": "PickerConfirmation"
-              },
-              "description": "Confirmation policy: auto, always or never.",
-              "default": "'auto'",
-              "attribute": "confirmation",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "placeholder",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Text shown when no zone is selected.",
-              "default": "''",
-              "attribute": "placeholder"
-            },
-            {
-              "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the picker is open.",
-              "default": "false",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "zones",
-              "privacy": "public",
-              "type": {
-                "text": "string[]"
-              },
-              "description": "Optional allowlist, kept in the provided order.",
-              "default": "[]",
-              "attribute": "zones"
-            },
-            {
-              "kind": "field",
-              "name": "offsetAt",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Instant used to calculate offsets and DST.",
-              "default": "''",
-              "attribute": "offset-at"
-            },
-            {
-              "kind": "field",
-              "name": "showOffset",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the offset in the trigger and options.",
-              "default": "true",
-              "attribute": "show-offset"
-            },
-            {
-              "kind": "field",
-              "name": "labelFormat",
-              "privacy": "public",
-              "type": {
-                "text": "TimeZoneLabelFormat"
-              },
-              "description": "Zone label format.",
-              "default": "'full'",
-              "attribute": "label-format"
-            },
-            {
-              "kind": "field",
-              "name": "locale",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "attribute": "locale"
-            },
-            {
-              "kind": "field",
-              "name": "ariaLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when no visible label is rendered.",
-              "default": "''",
-              "attribute": "aria-label"
-            },
-            {
-              "kind": "field",
-              "name": "dialogId",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "formControlOptions",
-              "type": {
-                "text": "FormControlControllerOptions"
-              },
-              "privacy": "private",
-              "readonly": true,
-              "default": "{}"
-            },
-            {
-              "kind": "field",
-              "name": "valueInitialised",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "lastValidationMessage",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "floating",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new FloatingController(this, { presentation: 'auto', placement: 'bottom-start', offset: 6, focusOnOpen: false, restoreFocus: true, onOpen: () => { this.zoneDraft.open(); if (!this.open) this.open = true; this.emit('lm-open', { presentation: this.resolvedPresentation }); void this.updateComplete.then(async () => { await this.list?.updateComplete; this.list?.focus(); }); }, onClose: () => { this.zoneDraft.cancel(); if (this.open) this.open = false; this.emit('lm-close', { presentation: this.resolvedPresentation }); }, onPresentationChange: () => { if (this.open) { void this.updateComplete.then(async () => { await this.list?.updateComplete; this.list?.focus(); }); } }, })"
-            },
-            {
-              "kind": "field",
-              "name": "zoneDraft",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ConfirmationState<string>({ mode: () => this.confirmation, presentation: () => this.resolvedPresentation, read: () => this.value, write: (value, emitChange) => { const changed = value !== this.value; this.value = value; this.syncFormValue(); this.validate(); if (emitChange && changed) this.emit('lm-change', { value }); this.requestUpdate(); }, })"
-            },
-            {
-              "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "description": "The associated form, when available.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "type": {
-                "text": "string"
-              },
-              "description": "Current validity message.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "resolvedPresentation",
-              "type": {
-                "text": "'popover' | 'sheet'"
-              },
-              "description": "Effective presentation for the current viewport.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "requiresConfirmation",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the open picker requires an explicit confirmation.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "triggerId",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "list",
-              "type": {
-                "text": "LmTimeZoneList | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "dialogLabel",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "resolvedLocale",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "displayValue",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "blur",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "click",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formDisabledCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "disabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "initializeValue",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "triggerElement",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "HTMLElement | null"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handleTriggerClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleTriggerKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleListChange",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleDone",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleCancel",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleSheetClose",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "isInside",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "node",
-                  "type": {
-                    "text": "EventTarget | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handleFocusOut",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "openPicker",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "close",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "focusTrigger",
-                  "default": "false"
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "syncFormValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Pushes the current value into the form.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "validate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Applies the form validity rules. Override for custom validity mapping.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "renderList",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "renderFooter",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "renderSurfaceContent",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "renderControl",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "unknown"
-                }
-              },
-              "description": "Subclasses render their native control here.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "formAssociated",
-              "type": {
-                "text": "boolean"
-              },
-              "static": true,
-              "default": "true",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value.",
-              "default": "''",
-              "attribute": "value",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form participation.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "required",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the control as required.",
-              "default": "false",
-              "attribute": "required",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "attribute": "label",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "helpText",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text shown below the control.",
-              "default": "''",
-              "attribute": "help-text",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "errorMessage",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the control is invalid.",
-              "default": "''",
-              "attribute": "error-message",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "invalid",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state.",
-              "default": "false",
-              "attribute": "invalid",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "formControl",
-              "type": {
-                "text": "FormControlController"
-              },
-              "privacy": "protected",
-              "readonly": true,
-              "default": "new FormControlController(this, options)",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "field",
-              "type": {
-                "text": "FormFieldController"
-              },
-              "privacy": "protected",
-              "readonly": true,
-              "default": "new FormFieldController(this, { idPrefix: 'lm-field', isInvalid: () => this.isFieldInvalid, validationMessage: () => this.formControl.validationMessage, })",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "customValidityMessage",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "suppressInvalidEvent",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handleInvalid",
-              "privacy": "private",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Effective disabled state, including a disabled fieldset/form.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "isFieldInvalid",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "description": "Control-specific invalid state, combined with `invalid` and `touched`.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "inlineLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "description": "Renders the label beside the control instead of above it.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "markTouched",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Marks the field as touched so validation errors become visible.",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the selected zone changes. `detail.value` is an IANA identifier.",
-              "name": "lm-change"
-            },
-            {
-              "description": "Emitted when the picker opens. `detail.presentation` is effective.",
-              "name": "lm-open"
-            },
-            {
-              "description": "Emitted when the picker closes. `detail.presentation` is effective.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "size",
-              "type": {
-                "text": "TimeZonePickerSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "presentation",
-              "type": {
-                "text": "TimeZonePickerPresentation"
-              },
-              "description": "Presentation request: auto, popover or sheet.",
-              "default": "'auto'",
-              "fieldName": "presentation"
-            },
-            {
-              "name": "confirmation",
-              "type": {
-                "text": "PickerConfirmation"
-              },
-              "description": "Confirmation policy: auto, always or never.",
-              "default": "'auto'",
-              "fieldName": "confirmation"
-            },
-            {
-              "name": "placeholder",
-              "type": {
-                "text": "string"
-              },
-              "description": "Text shown when no zone is selected.",
-              "default": "''",
-              "fieldName": "placeholder"
-            },
-            {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the picker is open.",
-              "default": "false",
-              "fieldName": "open"
-            },
-            {
-              "name": "zones",
-              "type": {
-                "text": "string[]"
-              },
-              "description": "Optional allowlist, kept in the provided order.",
-              "default": "[]",
-              "fieldName": "zones"
-            },
-            {
-              "name": "offset-at",
-              "type": {
-                "text": "string"
-              },
-              "description": "Instant used to calculate offsets and DST.",
-              "default": "''",
-              "fieldName": "offsetAt"
-            },
-            {
-              "name": "show-offset",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the offset in the trigger and options.",
-              "default": "true",
-              "fieldName": "showOffset"
-            },
-            {
-              "name": "label-format",
-              "type": {
-                "text": "TimeZoneLabelFormat"
-              },
-              "description": "Zone label format.",
-              "default": "'full'",
-              "fieldName": "labelFormat"
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              },
-              "description": "BCP 47 locale override.",
-              "default": "''",
-              "fieldName": "locale"
-            },
-            {
-              "name": "aria-label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when no visible label is rendered.",
-              "default": "''",
-              "fieldName": "ariaLabel"
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field name.",
-              "default": "''",
-              "fieldName": "name",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Form field value.",
-              "default": "''",
-              "fieldName": "value",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables interaction and form participation.",
-              "default": "false",
-              "fieldName": "disabled",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the control as required.",
-              "default": "false",
-              "fieldName": "required",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "fieldName": "label",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "help-text",
-              "type": {
-                "text": "string"
-              },
-              "description": "Help text shown below the control.",
-              "default": "''",
-              "fieldName": "helpText",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "error-message",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the control is invalid.",
-              "default": "''",
-              "fieldName": "errorMessage",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            },
-            {
-              "name": "invalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Forces the invalid state.",
-              "default": "false",
-              "fieldName": "invalid",
-              "inheritedFrom": {
-                "name": "LumbreFormControl",
-                "module": "packages/core/src/form-control-element.ts"
-              }
-            }
-          ],
-          "superclass": {
-            "name": "LumbreFormControl",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-timezone-picker",
-          "customElement": true,
-          "summary": "Form-associated time zone picker with typeahead list."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmTimeZonePicker",
-          "declaration": {
-            "name": "LmTimeZonePicker",
-            "module": "packages/components/src/timezone-picker/timezone-picker.ts"
           }
         }
       ]

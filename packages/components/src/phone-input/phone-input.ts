@@ -1,5 +1,11 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { defineElement, formFieldStyles, LumbreFormControl } from '@lumbre-ui/core';
+import { repeat } from 'lit/directives/repeat.js';
+import {
+  defineElement,
+  formFieldStyles,
+  LumbreFormControl,
+  VirtualWindowWatcher,
+} from '@lumbre-ui/core';
 import { getLocale, msg } from '@lumbre-ui/core/i18n';
 import {
   formatPhoneAsYouType,
@@ -10,16 +16,34 @@ import {
   isPhoneCountry,
   isPhoneNumber,
   parsePhoneNumber,
+  type PhoneCountry,
 } from '@lumbre-ui/core/phone';
 import '../flag/flag.js';
-import '../list/list.js';
 import '../option/option.js';
 import '../popover/popover.js';
+import '../scrollbar/scrollbar.js';
 import type { LmPopover } from '../popover/popover.js';
 import { phoneInputStyles } from './phone-input.styles.js';
 
 export type PhoneInputFormat = 'national' | 'international';
 export type PhoneInputSize = 'sm' | 'md' | 'lg';
+
+interface CountryOption {
+  code: PhoneCountry;
+  name: string;
+  callingCode: string;
+}
+
+const COUNTRY_ROW_HEIGHT = 36;
+const COUNTRY_WINDOW_SIZE = 18;
+
+function searchText(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[\s'’.-]/g, '');
+}
 
 function isDigit(char: string | undefined): boolean {
   return char !== undefined && char >= '0' && char <= '9';
@@ -65,7 +89,8 @@ function caretForDigits(text: string, digits: number): number {
  * @part control - The control frame.
  * @part country-popover - The popover that anchors the country list.
  * @part country - The country trigger button.
- * @part country-list - The composed country list.
+ * @part country-scroll - The themed scroller for the country list.
+ * @part country-list - The virtualized country listbox.
  * @part flag - The selected country flag.
  * @part prefix - The selected calling code.
  * @part input - The native phone input.
@@ -112,6 +137,22 @@ export class LmPhoneInput extends LumbreFormControl {
   private skipValueSync = false;
   private pendingCaret: number | null = null;
 
+  private countries: CountryOption[] = [];
+  private countryLocale = '';
+  private countryRowHeight = COUNTRY_ROW_HEIGHT;
+  private activeCountryIndex = -1;
+  private pendingCountryReveal = -1;
+  private countryTypeahead = '';
+  private countryTypeaheadTimer: number | undefined;
+
+  private readonly countryWindow = new VirtualWindowWatcher({
+    count: () => this.countries.length,
+    rowHeight: () => this.countryRowHeight,
+    windowSize: COUNTRY_WINDOW_SIZE,
+    scrollElement: () => this.countryScrollViewport,
+    onChange: () => this.handleCountryWindowChange(),
+  });
+
   constructor() {
     super();
     this.country = '';
@@ -131,6 +172,20 @@ export class LmPhoneInput extends LumbreFormControl {
     return this.renderRoot?.querySelector<LmPopover>('lm-popover');
   }
 
+  private get countryScrollViewport(): HTMLElement | null {
+    const scrollbar = this.renderRoot?.querySelector('lm-scrollbar.country-scroll');
+    return scrollbar?.shadowRoot?.querySelector<HTMLElement>('[part~="viewport"]') ?? null;
+  }
+
+  private get selectedCountryIndex(): number {
+    return this.countries.findIndex((country) => country.code === this.country);
+  }
+
+  private get resolvedActiveCountryIndex(): number {
+    const index = this.activeCountryIndex;
+    return index >= 0 && index < this.countries.length ? index : this.selectedCountryIndex;
+  }
+
   override focus(options?: FocusOptions): void {
     this.input?.focus(options);
   }
@@ -141,6 +196,13 @@ export class LmPhoneInput extends LumbreFormControl {
 
   select(): void {
     this.input?.select();
+  }
+
+  override disconnectedCallback(): void {
+    window.clearTimeout(this.countryTypeaheadTimer);
+    this.countryTypeaheadTimer = undefined;
+    this.countryWindow.destroy();
+    super.disconnectedCallback();
   }
 
   private displayValue(value: string): string {
@@ -159,8 +221,23 @@ export class LmPhoneInput extends LumbreFormControl {
     );
   }
 
+  private buildCountries(locale: string): CountryOption[] {
+    return getPhoneCountries().map((code) => ({
+      code,
+      name: getPhoneCountryName(code, locale) || code,
+      callingCode: getPhoneCountryCallingCode(code),
+    }));
+  }
+
   protected override willUpdate(changed: PropertyValues<this>): void {
     super.willUpdate?.(changed);
+
+    const locale = getLocale();
+    if (locale !== this.countryLocale) {
+      this.countryLocale = locale;
+      this.countries = this.buildCountries(locale);
+      if (this.activeCountryIndex >= this.countries.length) this.activeCountryIndex = -1;
+    }
 
     if (changed.has('value')) {
       if (this.skipValueSync) {
@@ -187,6 +264,24 @@ export class LmPhoneInput extends LumbreFormControl {
         input.setSelectionRange(this.pendingCaret, this.pendingCaret);
       }
       this.pendingCaret = null;
+    }
+
+    this.countryWindow.refresh();
+
+    const option = this.renderRoot?.querySelector<HTMLElement>('.country-option');
+    const measured = option ? Math.round(option.getBoundingClientRect().height) : 0;
+    if (measured > 0 && measured !== this.countryRowHeight) {
+      this.countryRowHeight = measured;
+      this.requestUpdate();
+    }
+
+    if (this.pendingCountryReveal >= 0) {
+      const index = this.pendingCountryReveal;
+      this.pendingCountryReveal = -1;
+      queueMicrotask(() => {
+        this.countryWindow.refresh();
+        this.countryWindow.scrollToIndex(index);
+      });
     }
   }
 
@@ -284,41 +379,170 @@ export class LmPhoneInput extends LumbreFormControl {
     this.input?.blur();
   };
 
-  private readonly handleCountryChange = (event: Event): void => {
-    const country = (event as CustomEvent<{ value: string }>).detail.value;
+  private selectCountry(country: string): void {
     this.country = country;
     this.draft = this.formatDraft(this.value || this.draft);
     this.syncFormValue();
     this.validate();
     void this.countryPopover?.hide();
+  }
+
+  private readonly handleCountryOpen = (): void => {
+    window.clearTimeout(this.countryTypeaheadTimer);
+    this.countryTypeahead = '';
+    this.activeCountryIndex = this.selectedCountryIndex;
+    this.pendingCountryReveal = this.activeCountryIndex;
+    this.countryWindow.alignTo(this.activeCountryIndex);
+    this.requestUpdate();
   };
 
-  private renderCountryOptions() {
-    const locale = getLocale();
+  private readonly handleCountryWindowChange = (): void => {
+    const start = this.countryWindow.startIndex;
+    const end = this.countryWindow.endIndex;
+    if (this.activeCountryIndex < start || this.activeCountryIndex >= end) {
+      this.activeCountryIndex = start;
+    }
+    this.requestUpdate();
+  };
 
-    return getPhoneCountries().map((country) => {
-      const callingCode = getPhoneCountryCallingCode(country);
-      const name = getPhoneCountryName(country, locale) || country;
+  private revealCountry(index: number): void {
+    if (this.countries.length === 0) return;
+    this.activeCountryIndex = Math.max(0, Math.min(index, this.countries.length - 1));
+    this.countryWindow.alignTo(this.activeCountryIndex);
+    this.requestUpdate();
+    this.pendingCountryReveal = this.activeCountryIndex;
+  }
 
-      return html`
-        <lm-option value=${country} label=${`${name} +${callingCode}`}>
-          <lm-flag
-            slot="media"
-            class="country-option-flag"
-            country=${country}
-            size="sm"
-            shape="circle"
-          ></lm-flag>
-          <span slot="label">${name}</span>
-          <span slot="description">+${callingCode}</span>
-        </lm-option>
-      `;
-    });
+  private readonly handleCountryFocus = (): void => {
+    if (this.resolvedActiveCountryIndex >= 0 && this.activeCountryIndex < 0) {
+      this.activeCountryIndex = this.resolvedActiveCountryIndex;
+    }
+    if (this.countryWindow.startIndex > this.resolvedActiveCountryIndex) {
+      this.revealCountry(this.resolvedActiveCountryIndex);
+    }
+  };
+
+  private isCountryTypeaheadKey(event: KeyboardEvent): boolean {
+    return (
+      !event.altKey &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      event.key.length === 1 &&
+      event.key !== ' '
+    );
+  }
+
+  private handleCountryTypeahead(character: string): void {
+    const value = searchText(character);
+    const total = this.countries.length;
+    if (total === 0 || !value) return;
+
+    window.clearTimeout(this.countryTypeaheadTimer);
+    this.countryTypeahead = this.countryTypeahead.endsWith(value)
+      ? value
+      : this.countryTypeahead + value;
+    this.countryTypeaheadTimer = window.setTimeout(() => {
+      this.countryTypeahead = '';
+    }, 500);
+
+    const start = (Math.max(0, this.resolvedActiveCountryIndex) + 1) % total;
+    for (let step = 0; step < total; step += 1) {
+      const index = (start + step) % total;
+      const country = this.countries[index];
+      if (country && searchText(country.name).startsWith(this.countryTypeahead)) {
+        this.revealCountry(index);
+        return;
+      }
+    }
+  }
+
+  private readonly handleCountryKeydown = (event: KeyboardEvent): void => {
+    const total = this.countries.length;
+    if (total === 0) return;
+
+    const current = this.resolvedActiveCountryIndex;
+
+    if (event.key === 'Enter' || (event.key === ' ' && !this.countryTypeahead)) {
+      const country = this.countries[current];
+      if (!country) return;
+      event.preventDefault();
+      event.stopPropagation();
+      this.selectCountry(country.code);
+      return;
+    }
+
+    if (
+      this.isCountryTypeaheadKey(event) ||
+      (event.key === ' ' && this.countryTypeahead.length > 0)
+    ) {
+      event.preventDefault();
+      this.handleCountryTypeahead(event.key);
+      return;
+    }
+
+    let next: number;
+    switch (event.key) {
+      case 'ArrowDown':
+        next = (current + 1) % total;
+        break;
+      case 'ArrowUp':
+        next = (current - 1 + total) % total;
+        break;
+      case 'Home':
+        next = 0;
+        break;
+      case 'End':
+        next = total - 1;
+        break;
+      case 'PageDown':
+        next = Math.min(total - 1, current + COUNTRY_WINDOW_SIZE);
+        break;
+      case 'PageUp':
+        next = Math.max(0, current - COUNTRY_WINDOW_SIZE);
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    this.revealCountry(next);
+  };
+
+  private renderCountryOption(country: CountryOption, index: number, selected: string) {
+    return html`
+      <lm-option
+        id=${`${this.field.id}-country-${country.code}`}
+        class="country-option"
+        role="option"
+        tabindex="-1"
+        value=${country.code}
+        label=${`${country.name} +${country.callingCode}`}
+        .selected=${country.code === selected}
+        aria-selected=${country.code === selected ? 'true' : 'false'}
+        data-index=${index}
+        @click=${() => this.selectCountry(country.code)}
+      >
+        <lm-flag
+          slot="media"
+          class="country-option-flag"
+          country=${country.code}
+          size="sm"
+          shape="circle"
+        ></lm-flag>
+        <span slot="label">${country.name}</span>
+        <span slot="description">+${country.callingCode}</span>
+      </lm-option>
+    `;
   }
 
   protected override renderControl() {
     const country = isPhoneCountry(this.country) ? this.country : '';
     const callingCode = getPhoneCountryCallingCode(country);
+    const start = this.countryWindow.startIndex;
+    const end = this.countryWindow.endIndex;
+    const visibleCountries = this.countries.slice(start, end);
+    const activeIndex = this.resolvedActiveCountryIndex;
+    const activeCountry = this.countries[activeIndex];
 
     return html`
       <div
@@ -330,6 +554,7 @@ export class LmPhoneInput extends LumbreFormControl {
           class="country-popover"
           trigger="click"
           ?disabled=${this.isDisabled || this.readonly}
+          @lm-open=${this.handleCountryOpen}
         >
           <button
             slot="trigger"
@@ -353,16 +578,33 @@ export class LmPhoneInput extends LumbreFormControl {
             <span part="prefix" class="prefix">${callingCode ? `+${callingCode}` : '+'}</span>
             <span class="chevron" aria-hidden="true"></span>
           </button>
-          <lm-list
-            part="country-list"
-            class="country-list"
-            selection-mode="single"
-            .value=${country}
-            label=${msg('Country', { id: 'phoneInput.country' })}
-            @lm-change=${this.handleCountryChange}
-          >
-            ${this.renderCountryOptions()}
-          </lm-list>
+          <lm-scrollbar part="country-scroll" class="country-scroll" .focusable=${false}>
+            <div
+              part="country-list"
+              class="country-list"
+              role="listbox"
+              aria-label=${msg('Country', { id: 'phoneInput.country' })}
+              aria-orientation="vertical"
+              aria-activedescendant=${
+                activeCountry ? `${this.field.id}-country-${activeCountry.code}` : nothing
+              }
+              tabindex="0"
+              style=${`block-size: ${this.countries.length * this.countryRowHeight}px`}
+              @focus=${this.handleCountryFocus}
+              @keydown=${this.handleCountryKeydown}
+            >
+              <div
+                class="country-window"
+                style=${`transform: translateY(${start * this.countryRowHeight}px)`}
+              >
+                ${repeat(
+                  visibleCountries,
+                  (option) => option.code,
+                  (option, index) => this.renderCountryOption(option, start + index, country),
+                )}
+              </div>
+            </div>
+          </lm-scrollbar>
         </lm-popover>
         <input
           part="input"

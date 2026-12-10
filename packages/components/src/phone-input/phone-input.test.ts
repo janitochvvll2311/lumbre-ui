@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { LmList } from '../list/list.js';
 import type { LmPhoneInput } from './phone-input.js';
 import './phone-input.js';
 
@@ -36,7 +35,7 @@ afterEach(() => {
 });
 
 describe('lm-phone-input', () => {
-  it('renders flag, name and calling code for every country', async () => {
+  it('renders a virtualized window of single-line country options', async () => {
     const phone = createPhone({ country: 'ES' });
     await phone.updateComplete;
 
@@ -44,14 +43,20 @@ describe('lm-phone-input', () => {
     expect(trigger?.textContent).toContain('+34');
     expect(trigger?.textContent).not.toContain('Spain');
 
-    const list = phone.shadowRoot?.querySelector<LmList>('lm-list');
-    const options = list?.querySelectorAll('lm-option') ?? [];
-    expect(options.length).toBeGreaterThan(200);
-    const spain = [...options].find((option) => option.getAttribute('value') === 'ES');
-    expect(spain?.textContent).toContain('Spain');
-    expect(spain?.textContent).toContain('+34');
-    expect(spain?.querySelector('lm-flag')?.getAttribute('country')).toBe('ES');
-    expect(spain?.getAttribute('label')).toBe('Spain +34');
+    const list = phone.shadowRoot?.querySelector('[part~="country-list"]');
+    const options = [...(list?.querySelectorAll('lm-option') ?? [])];
+    expect(options.length).toBeGreaterThan(0);
+    expect(options.length).toBeLessThan(30);
+
+    const first = options[0]!;
+    expect(first.textContent).toContain('+');
+    expect(first.getAttribute('label')).toMatch(/ \+[0-9]+$/);
+    expect(first.querySelector('lm-flag')?.getAttribute('country')).toBe(
+      first.getAttribute('value'),
+    );
+    expect(first.querySelector('[slot="label"]')).not.toBeNull();
+    expect(first.querySelector('[slot="description"]')).not.toBeNull();
+    expect(phone.shadowRoot?.querySelector('.country-window')).not.toBeNull();
 
     expect(
       phone.shadowRoot?.querySelector('.country-trigger lm-flag')?.getAttribute('country'),
@@ -167,38 +172,33 @@ describe('lm-phone-input', () => {
     expect(input(phone).value).toBe('123');
   });
 
-  it('updates the flag and country when the list selection changes', async () => {
+  it('updates the flag and country when a virtualized option is selected', async () => {
     const phone = createPhone({ country: 'ES' });
     await phone.updateComplete;
 
-    const list = phone.shadowRoot?.querySelector<LmList>('lm-list');
-    if (!list) throw new Error('Missing country list');
-    list.select('US');
+    const option = phone.shadowRoot?.querySelector<HTMLElement>('lm-option');
+    const code = option?.getAttribute('value');
+    if (!option || !code) throw new Error('Missing country option');
+    option.click();
     await phone.updateComplete;
 
-    expect(phone.country).toBe('US');
-    expect(phone.shadowRoot?.querySelector('.country-trigger')?.textContent).toContain('+1');
+    expect(phone.country).toBe(code);
     expect(
       phone.shadowRoot?.querySelector('.country-trigger lm-flag')?.getAttribute('country'),
-    ).toBe('US');
+    ).toBe(code);
   });
 
   it('jumps to a country by its initial letter', async () => {
     const phone = createPhone({ country: 'ES' });
     await phone.updateComplete;
 
-    const list = phone.shadowRoot?.querySelector<LmList>('lm-list');
-    const options = [...(list?.querySelectorAll('lm-option') ?? [])];
+    const list = phone.shadowRoot?.querySelector<HTMLElement>('[part~="country-list"]');
     if (!list) throw new Error('Missing country list');
-    const spain = options.find((option) => option.getAttribute('value') === 'ES');
-    if (!spain) throw new Error('Missing Spain option');
-
-    spain.focus();
-    spain.dispatchEvent(new KeyboardEvent('keydown', { key: 'u', bubbles: true, composed: true }));
+    list.dispatchEvent(new KeyboardEvent('keydown', { key: 'u', bubbles: true, composed: true }));
     await phone.updateComplete;
 
-    const active = phone.shadowRoot?.activeElement;
-    expect(active).not.toBe(spain);
+    const activeId = list.getAttribute('aria-activedescendant');
+    const active = phone.shadowRoot?.getElementById(activeId ?? '');
     expect(active?.textContent?.trim()).toMatch(/^U/);
     expect(phone.country).toBe('ES');
   });
