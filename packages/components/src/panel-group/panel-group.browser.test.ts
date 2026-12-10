@@ -482,6 +482,9 @@ describe('lm-panel-group in the browser', () => {
     expect(getComputedStyle(grip).display).toBe('none');
     expect(parseFloat(getComputedStyle(handle).inlineSize)).toBeGreaterThan(8);
     expect(parseFloat(getComputedStyle(handle, '::after').inlineSize)).toBeGreaterThan(1);
+    const dotShadow = getComputedStyle(grip, '::before').boxShadow;
+    expect(dotShadow).toContain('-4px');
+    expect(dotShadow).toContain('4px');
 
     const rect = handle.getBoundingClientRect();
     handle.dispatchEvent(

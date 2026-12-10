@@ -11,6 +11,7 @@ export const panelResizeStyles = css`
   :host {
     --lm-panel-divider-size: 0.75rem;
     --lm-panel-divider-width: 3px;
+    --lm-panel-divider-color: var(--lm-panel-zone-border, var(--lm-color-border, #dfe3ea));
   }
 
   .resize-handle {
@@ -38,7 +39,8 @@ export const panelResizeStyles = css`
 
   .resize-handle::after {
     position: absolute;
-    background: var(--lm-panel-zone-border, var(--lm-color-border, #dfe3ea));
+    border-radius: var(--lm-radius-full, 999px);
+    background: var(--lm-panel-divider-color);
     content: '';
   }
 
@@ -60,55 +62,41 @@ export const panelResizeStyles = css`
     z-index: 1;
     inset-block-start: 50%;
     inset-inline-start: 50%;
-    inline-size: 0.625rem;
-    block-size: 1.75rem;
+    inline-size: 0.75rem;
+    block-size: 1.5rem;
     transform: translate(-50%, -50%);
-    border: 1px solid var(--lm-color-border-strong, #c9cfda);
+    border: 1px solid var(--lm-panel-divider-color);
     border-radius: var(--lm-radius-full, 999px);
     background: var(--lm-color-surface-raised, #ffffff);
-    box-shadow: 0 1px 3px rgb(16 24 40 / 0.18);
+    box-shadow: 0 1px 3px rgb(16 24 40 / 0.16);
+    color: var(--lm-color-text-muted, #5b6472);
     pointer-events: none;
   }
 
   :host([resize-handle='vertical']) .resize-grip {
-    inline-size: 1.75rem;
-    block-size: 0.625rem;
+    inline-size: 1.5rem;
+    block-size: 0.75rem;
   }
 
-  .resize-grip::before,
-  .resize-grip::after {
+  .resize-grip::before {
     position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: 2px;
+    block-size: 2px;
+    transform: translate(-50%, -50%);
     border-radius: var(--lm-radius-full, 999px);
-    background: var(--lm-color-text-muted, #5b6472);
+    background: currentColor;
+    box-shadow:
+      0 -4px 0 currentColor,
+      0 4px 0 currentColor;
     content: '';
   }
 
-  :host([resize-handle='horizontal']) .resize-grip::before,
-  :host([resize-handle='horizontal']) .resize-grip::after {
-    inset-inline: 1px;
-    block-size: 1px;
-  }
-
-  :host([resize-handle='horizontal']) .resize-grip::before {
-    inset-block-start: 35%;
-  }
-
-  :host([resize-handle='horizontal']) .resize-grip::after {
-    inset-block-end: 35%;
-  }
-
-  :host([resize-handle='vertical']) .resize-grip::before,
-  :host([resize-handle='vertical']) .resize-grip::after {
-    inset-block: 1px;
-    inline-size: 1px;
-  }
-
   :host([resize-handle='vertical']) .resize-grip::before {
-    inset-inline-start: 35%;
-  }
-
-  :host([resize-handle='vertical']) .resize-grip::after {
-    inset-inline-end: 35%;
+    box-shadow:
+      -4px 0 0 currentColor,
+      4px 0 0 currentColor;
   }
 
   .resize-handle:hover .resize-grip,
@@ -129,8 +117,7 @@ export const panelResizeStyles = css`
       background: Canvas;
     }
 
-    .resize-grip::before,
-    .resize-grip::after {
+    .resize-grip::before {
       background: CanvasText;
     }
 

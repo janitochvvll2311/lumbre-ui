@@ -104,11 +104,12 @@ Explicit sizes:
 
 ### CSS custom properties
 
-| Property                   | Description               |
-| -------------------------- | ------------------------- |
-| `--lm-panel-zone-border`   | Divider color             |
-| `--lm-panel-divider-size`  | Divider hit area          |
-| `--lm-panel-divider-width` | Visible divider thickness |
+| Property                   | Description                   |
+| -------------------------- | ----------------------------- |
+| `--lm-panel-zone-border`   | Divider color                 |
+| `--lm-panel-divider-size`  | Divider hit area              |
+| `--lm-panel-divider-width` | Visible divider thickness     |
+| `--lm-panel-divider-color` | Divider and grip border color |
 
 ## Behavior
 

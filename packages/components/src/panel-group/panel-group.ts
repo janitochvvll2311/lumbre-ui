@@ -37,6 +37,7 @@ export type ResizeModifier = 'alt' | 'ctrl' | 'meta' | 'shift' | 'none';
  * @cssprop --lm-panel-zone-border - Divider color.
  * @cssprop --lm-panel-divider-size - Divider hit area.
  * @cssprop --lm-panel-divider-width - Visible divider thickness.
+ * @cssprop --lm-panel-divider-color - Divider and grip border color.
  *
  * @fires lm-panel-resize - Emitted after resizing. `detail` has `orientation` and `sizes`.
  * @fires lm-panel-move - Emitted after moving a panel between zones.

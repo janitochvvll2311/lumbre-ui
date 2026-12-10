@@ -6903,6 +6903,12 @@ export const components: ComponentDoc[] = [
     ],
     "cssProperties": [
       {
+        "name": "--lm-panel-divider-color",
+        "type": "",
+        "default": "",
+        "description": "Divider and grip border color."
+      },
+      {
         "name": "--lm-panel-divider-size",
         "type": "",
         "default": "",
@@ -7112,6 +7118,12 @@ export const components: ComponentDoc[] = [
       }
     ],
     "cssProperties": [
+      {
+        "name": "--lm-panel-divider-color",
+        "type": "",
+        "default": "",
+        "description": "Divider and grip border color."
+      },
       {
         "name": "--lm-panel-divider-size",
         "type": "",
