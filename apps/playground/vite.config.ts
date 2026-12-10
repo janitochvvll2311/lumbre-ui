@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 
 const allowedHosts = ['lumbre.kolibsoftware.com', '.kolibsoftware.com'];
+const hmrEnabled = process.env.LM_HMR === '1';
 
 /**
  * The environment gateway fails on responses with `Cache-Control: immutable`.
@@ -38,6 +39,10 @@ export default defineConfig({
     port: 5179,
     strictPort: true,
     allowedHosts,
+    // Mobile browsers suspend the page while the native file picker is open.
+    // On resume, the HMR client can trigger a full reload and discard the
+    // selection. Keep HMR off by default; use `bun run dev:hmr` on desktop.
+    hmr: hmrEnabled,
   },
   preview: {
     host: '0.0.0.0',
