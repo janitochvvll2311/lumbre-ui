@@ -120,6 +120,10 @@ Explicit sizes:
   panel bounds.
 - Every child except the last receives a divider handle with a slim grip that
   appears on hover, keyboard focus or while a resize gesture is active.
+- While a resize gesture is active, the gap and grip use the focus color so the
+  active divider is clearly visible in both orientations.
+- Moving or reordering panels keeps the gap and reassigns the remaining divider
+  handles, including nested vertical groups.
 - Pointer resizing is delegated to `ResizeGesture` in core.
 - Keyboard resizing: Left/Right on horizontal dividers, Up/Down on vertical
   dividers; Shift increases the step from 2% to 10%.
