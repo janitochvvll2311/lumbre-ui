@@ -61,7 +61,7 @@ Stack:
 | `resize-handle` | `resizeHandle` | `horizontal \| vertical` | assigned | Divider orientation from the group          |
 | `relocatable`   | `relocatable`  | `boolean`                | `false`  | Shows relocation handles on panels and tabs |
 | `auto-created`  | `autoCreated`  | `boolean`                | `false`  | Removes the zone when it becomes empty      |
-| `multiple`      | `multiple`     | `boolean`                | `false`  | Allows several expanded panels in stack     |
+| `single`        | `single`       | `boolean`                | `false`  | Restricts stack to one expanded panel       |
 | `min-size`      | `minSize`      | `number`                 | `10`     | Minimum percentage size in the group        |
 | `max-size`      | `maxSize`      | `number`                 | `100`    | Maximum percentage size in the group        |
 
@@ -123,8 +123,7 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 - Being a real `lm-tabs`, it provides roving tabindex, Arrow/Home/End navigation
   and the same FLIP reorder animation.
 - Panels receive `panel-mode="tab"`, `selected` and `labelled-by`.
-- Stack layout uses `panel-mode="stack"` and keeps every header visible. By
-  default only one panel is expanded; add `multiple` to keep several open.
+- Stack layout uses `panel-mode="stack"` and keeps every header visible. Several panels can stay expanded; set `single` to restrict the stack to one active panel.
 - Stack panels use the shared `lm-details` disclosure. Content scrolls inside
   each expanded panel instead of the zone.
 - Expanded stack panels get percentage `size` values and a resize divider

@@ -52,6 +52,11 @@ export const panelStyles = css`
     background: var(--lm-panel-header-bg);
   }
 
+  .header[hidden],
+  :host([panel-mode='tab']) .header {
+    display: none;
+  }
+
   .disclosure {
     display: block;
 

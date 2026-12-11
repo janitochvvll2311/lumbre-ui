@@ -3,6 +3,7 @@ import {
   animateFlip,
   createId,
   defineElement,
+  DisclosureGroupController,
   LumbreElement,
   ResizeGesture,
   type ResizeOrientation,
@@ -65,7 +66,7 @@ export class LmPanelZone extends LumbreElement {
     size: { type: Number },
     resizeHandle: { attribute: 'resize-handle', type: String, reflect: true },
     relocatable: { type: Boolean, reflect: true },
-    multiple: { type: Boolean, reflect: true },
+    single: { type: Boolean, reflect: true },
     autoCreated: { attribute: 'auto-created', type: Boolean, reflect: true },
     minSize: { attribute: 'min-size', type: Number },
     maxSize: { attribute: 'max-size', type: Number },
@@ -85,8 +86,8 @@ export class LmPanelZone extends LumbreElement {
   declare resizeHandle: ResizeOrientation | '';
   /** Enables relocation handles on panels and tabs. */
   declare relocatable: boolean;
-  /** Allows more than one expanded panel in stack layout. */
-  declare multiple: boolean;
+  /** Restricts stack layout to one expanded panel at a time. */
+  declare single: boolean;
   /** Removes the zone automatically when it becomes empty. */
   declare autoCreated: boolean;
   /** Minimum percentage size assigned by the parent group. */
@@ -94,7 +95,15 @@ export class LmPanelZone extends LumbreElement {
   /** Maximum percentage size assigned by the parent group. */
   declare maxSize: number;
 
-  private expandedPanel = '';
+  private readonly stackDisclosure = new DisclosureGroupController<LmPanel>({
+    items: () => this.panels.filter((panel) => panel.collapsible),
+    single: () => this.single,
+    isOpen: (panel) => !panel.collapsed,
+    setOpen: (panel, open) => {
+      panel.collapsed = !open;
+    },
+    focus: (panel) => panel.focusSummary(),
+  });
   private readonly resizable = new ResizeGesture(this, {
     orientation: () => 'vertical',
     origin: () => this,
@@ -115,7 +124,7 @@ export class LmPanelZone extends LumbreElement {
     this.size = Number.NaN;
     this.resizeHandle = '';
     this.relocatable = false;
-    this.multiple = false;
+    this.single = false;
     this.autoCreated = false;
     this.minSize = 10;
     this.maxSize = 100;
@@ -450,7 +459,7 @@ export class LmPanelZone extends LumbreElement {
     }
 
     if (!tabs) {
-      this.syncStackDisclosure(panels);
+      this.syncStackDisclosure();
       this.syncStackPanels(panels);
     }
   }
@@ -490,20 +499,8 @@ export class LmPanelZone extends LumbreElement {
     }
   }
 
-  private syncStackDisclosure(panels: LmPanel[]): void {
-    if (this.multiple) return;
-    const expanded = panels.filter((panel) => panel.collapsible && !panel.collapsed);
-    if (expanded.length <= 1) {
-      if (expanded[0]) this.expandedPanel = expanded[0].name;
-      return;
-    }
-
-    const keep = expanded.find((panel) => panel.name === this.expandedPanel) ?? expanded[0];
-    if (!keep) return;
-    this.expandedPanel = keep.name;
-    for (const panel of expanded) {
-      if (panel !== keep) panel.collapsed = true;
-    }
+  private syncStackDisclosure(): void {
+    this.stackDisclosure.sync();
   }
 
   private tabId(panel: LmPanel): string {
@@ -617,7 +614,7 @@ export class LmPanelZone extends LumbreElement {
 
   private readonly handlePanelCollapse = (event: Event): void => {
     if (this.layout !== 'stack') return;
-    if (this.multiple) {
+    if (!this.single) {
       queueMicrotask(() => this.requestUpdate());
       return;
     }
@@ -631,12 +628,7 @@ export class LmPanelZone extends LumbreElement {
 
     queueMicrotask(() => {
       if (event.defaultPrevented) return;
-      this.expandedPanel = panel.name;
-      for (const candidate of this.panels) {
-        if (candidate !== panel && candidate.collapsible && !candidate.collapsed) {
-          candidate.collapsed = true;
-        }
-      }
+      this.stackDisclosure.request(panel, true);
       this.requestUpdate();
       void panel.updateComplete.then(() => panel.scrollIntoView({ block: 'nearest' }));
     });
@@ -676,22 +668,7 @@ export class LmPanelZone extends LumbreElement {
     const root = summary.getRootNode();
     if (!ownDetails || !(root instanceof ShadowRoot) || root.host !== ownDetails) return;
 
-    const panels = this.panels.filter((candidate) => candidate.collapsible);
-    if (panels.length < 2) return;
-    const index = panels.indexOf(panel);
-    if (index < 0) return;
-
-    const next =
-      event.key === 'Home'
-        ? panels[0]
-        : event.key === 'End'
-          ? panels[panels.length - 1]
-          : event.key === 'ArrowDown'
-            ? panels[(index + 1) % panels.length]
-            : panels[(index - 1 + panels.length) % panels.length];
-    if (!next) return;
-    event.preventDefault();
-    next.focusSummary();
+    this.stackDisclosure.handleKeydown(event, panel);
   };
 
   private panelFromEvent(event: Event): LmPanel | undefined {

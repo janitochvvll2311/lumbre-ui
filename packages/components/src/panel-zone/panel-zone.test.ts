@@ -23,14 +23,14 @@ function createZone(layout: 'tabs' | 'stack' = 'tabs'): {
   };
 }
 
-function createStackZone(multiple = false): {
+function createStackZone(single = false): {
   zone: LmPanelZone;
   panels: LmPanel[];
 } {
   const zone = document.createElement('lm-panel-zone') as LmPanelZone;
   zone.name = 'stack';
   zone.layout = 'stack';
-  zone.multiple = multiple;
+  zone.single = single;
   zone.innerHTML = `
     <lm-panel name="properties" heading="Properties" collapsible><p>Props</p></lm-panel>
     <lm-panel name="styles" heading="Styles" collapsible><p>Styles</p></lm-panel>
@@ -50,7 +50,6 @@ function createTwoPanelStackZone(): {
   const zone = document.createElement('lm-panel-zone') as LmPanelZone;
   zone.name = 'resizable-stack';
   zone.layout = 'stack';
-  zone.multiple = true;
   zone.innerHTML = `
     <lm-panel name="first" heading="First" collapsible><p>First</p></lm-panel>
     <lm-panel name="second" heading="Second" collapsible><p>Second</p></lm-panel>
@@ -211,25 +210,25 @@ describe('lm-panel-zone', () => {
     expect(zone.isConnected).toBe(true);
   });
 
-  it('opens one stack panel at a time by default', async () => {
+  it('allows several stack panels by default', async () => {
     const { zone, panels } = createStackZone();
     await settle(zone, panels);
 
-    expect(panels.map((panel) => panel.collapsed)).toEqual([false, true, true]);
+    expect(panels.map((panel) => panel.collapsed)).toEqual([false, false, false]);
     for (const panel of panels) {
       expect(panel.shadowRoot?.querySelector('lm-details')).not.toBeNull();
     }
   });
 
-  it('keeps several stack panels expanded with multiple', async () => {
+  it('restricts stack to one panel with single', async () => {
     const { zone, panels } = createStackZone(true);
     await settle(zone, panels);
 
-    expect(panels.map((panel) => panel.collapsed)).toEqual([false, false, false]);
+    expect(panels.map((panel) => panel.collapsed)).toEqual([false, true, true]);
   });
 
-  it('collapses the previous stack panel when another expands', async () => {
-    const { zone, panels } = createStackZone();
+  it('collapses the previous stack panel when single mode expands another', async () => {
+    const { zone, panels } = createStackZone(true);
     await settle(zone, panels);
     const details = panels[1]?.shadowRoot?.querySelector<HTMLElement>('lm-details');
     if (!details) throw new Error('Missing disclosure');

@@ -2927,10 +2927,22 @@ export const components: ComponentDoc[] = [
         "description": "Prevents toggling."
       },
       {
+        "name": "indicator-position",
+        "type": "'start' | 'end'",
+        "default": "'end'",
+        "description": "Places the indicator before or after the summary content."
+      },
+      {
         "name": "label",
         "type": "string",
         "default": "''",
         "description": "Summary text fallback."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Identifier used by `lm-accordion` and external coordinators."
       },
       {
         "name": "open",
@@ -2947,10 +2959,22 @@ export const components: ComponentDoc[] = [
         "description": "Prevents toggling."
       },
       {
+        "name": "indicatorPosition",
+        "type": "'start' | 'end'",
+        "default": "'end'",
+        "description": "Places the indicator before or after the summary content."
+      },
+      {
         "name": "label",
         "type": "string",
         "default": "''",
         "description": "Summary text fallback."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Identifier used by `lm-accordion` and external coordinators."
       },
       {
         "name": "open",
@@ -2993,6 +3017,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The disclosure indicator."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "The summary content wrapper."
       },
       {
         "name": "panel",
@@ -7055,12 +7085,6 @@ export const components: ComponentDoc[] = [
         "description": "Minimum percentage size assigned by the parent group."
       },
       {
-        "name": "multiple",
-        "type": "boolean",
-        "default": "false",
-        "description": "Allows more than one expanded panel in stack layout."
-      },
-      {
         "name": "name",
         "type": "string",
         "default": "''",
@@ -7083,6 +7107,12 @@ export const components: ComponentDoc[] = [
         "type": "string",
         "default": "''",
         "description": "Selected panel name in tab layout."
+      },
+      {
+        "name": "single",
+        "type": "boolean",
+        "default": "false",
+        "description": "Restricts stack layout to one expanded panel at a time."
       },
       {
         "name": "size",
@@ -7129,12 +7159,6 @@ export const components: ComponentDoc[] = [
         "description": "Minimum percentage size assigned by the parent group."
       },
       {
-        "name": "multiple",
-        "type": "boolean",
-        "default": "false",
-        "description": "Allows more than one expanded panel in stack layout."
-      },
-      {
         "name": "name",
         "type": "string",
         "default": "''",
@@ -7163,6 +7187,12 @@ export const components: ComponentDoc[] = [
         "type": "string",
         "default": "''",
         "description": "Selected panel name in tab layout."
+      },
+      {
+        "name": "single",
+        "type": "boolean",
+        "default": "false",
+        "description": "Restricts stack layout to one expanded panel at a time."
       },
       {
         "name": "size",

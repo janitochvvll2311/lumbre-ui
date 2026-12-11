@@ -84,6 +84,7 @@ describe('lm-panel', () => {
     panel.panelMode = 'stack';
     panel.collapsible = true;
     await panel.updateComplete;
+    await panel.updateComplete;
 
     const details = panel.shadowRoot?.querySelector<HTMLElement & { open: boolean }>('lm-details');
     expect(details).not.toBeNull();
@@ -96,6 +97,7 @@ describe('lm-panel', () => {
     panel.panelMode = 'stack';
     panel.collapsible = true;
     await panel.updateComplete;
+    await panel.updateComplete;
     const details = panel.shadowRoot?.querySelector<HTMLElement>('lm-details');
     const onRequest = vi.fn();
     panel.addEventListener('lm-panel-collapse-request', onRequest);
@@ -103,6 +105,7 @@ describe('lm-panel', () => {
     details?.dispatchEvent(
       new CustomEvent('lm-toggle', { detail: { open: false }, bubbles: true, composed: true }),
     );
+    await panel.updateComplete;
     await panel.updateComplete;
 
     expect(onRequest).toHaveBeenCalledOnce();
@@ -132,7 +135,7 @@ describe('lm-panel', () => {
     expect(panel.getAttribute('role')).toBe('tabpanel');
     expect(panel.getAttribute('aria-labelledby')).toBe('tab-id');
     expect(panel.hasAttribute('hidden')).toBe(false);
-    expect(panel.shadowRoot?.querySelector('[part~="header"]')).toBeNull();
+    expect(panel.shadowRoot?.querySelector('[part~="header"]')?.hasAttribute('hidden')).toBe(true);
 
     panel.selected = false;
     await panel.updateComplete;

@@ -108,6 +108,8 @@ export class LmPanel extends LumbreElement {
   /** Divider orientation assigned by a stack zone. @internal */
   declare resizeHandle: 'vertical' | '';
 
+  private hydrated = false;
+
   private readonly lazyContent = new LazyContentController(this, {
     active: () => this.lazy && this.selected,
   });
@@ -132,6 +134,11 @@ export class LmPanel extends LumbreElement {
     this.maxSize = 100;
     this.resizeHandle = '';
     enableLocaleUpdates(this);
+  }
+
+  protected override firstUpdated(): void {
+    this.hydrated = true;
+    this.requestUpdate();
   }
 
   protected override updated(changed: PropertyValues<this>): void {
@@ -179,10 +186,12 @@ export class LmPanel extends LumbreElement {
 
   protected render() {
     const disclosure = this.disclosure;
+    // Keep the template shape stable for hydration: `panelMode` is coordinated
+    // by the parent after upgrade, so it must not switch branches. Tab mode
+    // hides the header in CSS instead.
     const showHeader =
       disclosure ||
       (!this.noHeader &&
-        this.panelMode !== 'tab' &&
         (this.heading !== '' ||
           this.icon !== '' ||
           this.closable ||
@@ -196,6 +205,7 @@ export class LmPanel extends LumbreElement {
           disclosure
             ? html`<lm-details
                 class="disclosure"
+                indicator-position="start"
                 .open=${!this.collapsed}
                 @lm-toggle=${this.handleDisclosureToggle}
               >
@@ -208,8 +218,6 @@ export class LmPanel extends LumbreElement {
   }
 
   private renderResizeHandle() {
-    if (this.panelMode !== 'stack') return nothing;
-
     return html`<div
       part="resize-handle"
       class="resize-handle"
@@ -226,7 +234,12 @@ export class LmPanel extends LumbreElement {
   }
 
   private renderHeader(inDisclosure: boolean) {
-    return html`<header part="header" class="header" slot=${inDisclosure ? 'summary' : nothing}>
+    return html`<header
+      part="header"
+      class="header"
+      slot=${inDisclosure ? 'summary' : nothing}
+      ?hidden=${!inDisclosure && this.panelMode === 'tab'}
+    >
       ${
         this.relocatable
           ? html`<span
@@ -299,7 +312,7 @@ export class LmPanel extends LumbreElement {
   }
 
   private get disclosure(): boolean {
-    return this.panelMode === 'stack' && this.collapsible && !this.noHeader;
+    return this.hydrated && this.panelMode === 'stack' && this.collapsible && !this.noHeader;
   }
 
   private get detailsElement(): LmDetails | null {

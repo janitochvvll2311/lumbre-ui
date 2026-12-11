@@ -43,6 +43,13 @@
             },
             {
               "kind": "field",
+              "name": "group",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DisclosureGroupController<LmDetails>({ items: () => this.items, single: () => !this.multiple, isOpen: (item) => item.open, setOpen: (item, open) => { item.open = open; }, isDisabled: (item) => item.disabled, focus: (item) => item.focusSummary(), })"
+            },
+            {
+              "kind": "field",
               "name": "items",
               "type": {
                 "text": "LmDetails[]"
@@ -71,6 +78,24 @@
               "name": "handleKeydown",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "itemFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmDetails | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
             }
           ],
           "attributes": [
@@ -8026,6 +8051,10 @@
               "name": "summary"
             },
             {
+              "description": "The summary content wrapper.",
+              "name": "label"
+            },
+            {
               "description": "The disclosure indicator.",
               "name": "indicator"
             },
@@ -8045,6 +8074,18 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier used by `lm-accordion` and external coordinators.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
             {
               "kind": "field",
               "name": "open",
@@ -8079,6 +8120,25 @@
               "default": "false",
               "attribute": "disabled",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "indicatorPosition",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Places the indicator before or after the summary content.",
+              "default": "'end'",
+              "attribute": "indicator-position",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disclosure",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DisclosureController({ host: this, open: () => this.open, panel: () => this.panelElement, })"
             },
             {
               "kind": "method",
@@ -8119,13 +8179,22 @@
             },
             {
               "kind": "field",
+              "name": "panelElement",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "handleToggle",
               "privacy": "private",
               "readonly": true
             },
             {
               "kind": "field",
-              "name": "handleClick",
+              "name": "handleSummaryClick",
               "privacy": "private",
               "readonly": true
             },
@@ -8143,6 +8212,15 @@
             }
           ],
           "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier used by `lm-accordion` and external coordinators.",
+              "default": "''",
+              "fieldName": "name"
+            },
             {
               "name": "open",
               "type": {
@@ -8169,6 +8247,15 @@
               "description": "Prevents toggling.",
               "default": "false",
               "fieldName": "disabled"
+            },
+            {
+              "name": "indicator-position",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Places the indicator before or after the summary content.",
+              "default": "'end'",
+              "fieldName": "indicatorPosition"
             }
           ],
           "superclass": {
@@ -18088,14 +18175,14 @@
             },
             {
               "kind": "field",
-              "name": "multiple",
+              "name": "single",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
-              "description": "Allows more than one expanded panel in stack layout.",
+              "description": "Restricts stack layout to one expanded panel at a time.",
               "default": "false",
-              "attribute": "multiple",
+              "attribute": "single",
               "reflects": true
             },
             {
@@ -18134,12 +18221,10 @@
             },
             {
               "kind": "field",
-              "name": "expandedPanel",
-              "type": {
-                "text": "string"
-              },
+              "name": "stackDisclosure",
               "privacy": "private",
-              "default": "''"
+              "readonly": true,
+              "default": "new DisclosureGroupController<LmPanel>({ items: () => this.panels.filter((panel) => panel.collapsible), single: () => this.single, isOpen: (panel) => !panel.collapsed, setOpen: (panel, open) => { panel.collapsed = !open; }, focus: (panel) => panel.focusSummary(), })"
             },
             {
               "kind": "field",
@@ -18356,15 +18441,7 @@
                 "type": {
                   "text": "void"
                 }
-              },
-              "parameters": [
-                {
-                  "name": "panels",
-                  "type": {
-                    "text": "LmPanel[]"
-                  }
-                }
-              ]
+              }
             },
             {
               "kind": "method",
@@ -18667,13 +18744,13 @@
               "fieldName": "relocatable"
             },
             {
-              "name": "multiple",
+              "name": "single",
               "type": {
                 "text": "boolean"
               },
-              "description": "Allows more than one expanded panel in stack layout.",
+              "description": "Restricts stack layout to one expanded panel at a time.",
               "default": "false",
-              "fieldName": "multiple"
+              "fieldName": "single"
             },
             {
               "name": "auto-created",
@@ -19053,6 +19130,15 @@
               "description": "Maximum percentage size when resized inside a stack zone.",
               "default": "100",
               "attribute": "max-size"
+            },
+            {
+              "kind": "field",
+              "name": "hydrated",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
             },
             {
               "kind": "field",

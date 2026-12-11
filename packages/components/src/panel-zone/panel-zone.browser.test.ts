@@ -36,7 +36,6 @@ describe('lm-panel-zone in the browser', () => {
     zone.name = 'stack';
     zone.label = 'Stack';
     zone.layout = 'stack';
-    zone.multiple = true;
     zone.style.inlineSize = '400px';
     zone.style.blockSize = '400px';
     zone.innerHTML = `

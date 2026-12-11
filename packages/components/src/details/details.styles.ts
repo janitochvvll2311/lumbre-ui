@@ -34,6 +34,11 @@ export const detailsStyles = css`
     display: none;
   }
 
+  .label {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
   .summary:focus-visible {
     outline: 2px solid var(--lm-color-focus, #4666e0);
     outline-offset: -2px;

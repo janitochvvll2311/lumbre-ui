@@ -8,6 +8,8 @@ import type { LmDetails } from './details.js';
 function createDetails(label: string): LmDetails {
   const details = document.createElement('lm-details') as LmDetails;
   details.label = label;
+  // Keep assertions deterministic: animations are covered separately.
+  details.style.setProperty('--lm-details-duration', '0ms');
   details.innerHTML = `<p>${label} content</p>`;
   document.body.append(details);
   return details;

@@ -1169,9 +1169,9 @@ const demos = `
     <section class="section" data-page="panels">
       <h2>Stacked panels</h2>
       <p class="muted">
-        Stack mode behaves like an accordion: every header stays visible, one panel expands at a
-        time, and Arrow Up/Down, Home and End move focus between summaries. Add
-        <code>multiple</code> to keep several panels open.
+        Stack mode keeps every header visible and several panels can stay open at once.
+        Arrow Up/Down, Home and End move focus between summaries. Add <code>single</code> to
+        restrict the stack to one expanded panel.
       </p>
       <lm-panel-zone
         name="stack-demo"
@@ -1194,12 +1194,12 @@ const demos = `
     <section class="section" data-page="panels">
       <h2>Resizable stack + accordion</h2>
       <p class="muted">
-        The group divider keeps resizing while a stack panel is expanded. The left stack uses
-        <code>multiple</code> so its panels get their own vertical divider; the right stack keeps
-        single-panel accordion behavior and hosts an <code>lm-accordion</code> inside.
+        The group divider keeps resizing while a stack panel is expanded. The left stack gets a
+        vertical divider between its panels; the right stack hosts an <code>lm-accordion</code>
+        inside one of its panels.
       </p>
       <lm-panel-group style="block-size: 20rem">
-        <lm-panel-zone name="stack-inspector" label="Inspector" layout="stack" multiple>
+        <lm-panel-zone name="stack-inspector" label="Inspector" layout="stack">
           <lm-panel name="stack-files" heading="Files" icon="book-open" collapsible>
             <p>Open files and recent locations.</p>
           </lm-panel>

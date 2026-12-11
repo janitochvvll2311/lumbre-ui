@@ -2,7 +2,7 @@
   {
     "name": "@lumbre-ui/core",
     "path": "packages/core/dist/index.js",
-    "limit": "14 kB",
+    "limit": "14.5 kB",
     "ignore": ["lit", "lit/*"]
   },
   {
@@ -236,7 +236,7 @@
   {
     "name": "lm-panel",
     "path": "packages/components/dist/panel/index.js",
-    "limit": "3.9 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
