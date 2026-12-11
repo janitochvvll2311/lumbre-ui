@@ -2,22 +2,31 @@ import { ReorderGesture, resolveViewport, type ViewportMode } from '@lumbre-ui/c
 import type {
   LmBadge,
   LmButton,
+  LmCheckbox,
   LmDivider,
+  LmField,
   LmFileIcon,
   LmFilePreview,
   LmFlag,
+  LmForm,
   LmIcon,
+  LmInput,
   LmMenu,
   LmMenuItem,
+  LmPhoneInput,
+  LmRadioGroup,
   LmScrollbar,
   LmSelect,
+  LmSlider,
   LmSpinner,
+  LmSwitch,
   LmTab,
   LmPanel,
   LmPanelGroup,
   LmPanelZone,
   LmTable,
   LmTabs,
+  LmTextarea,
   LmToast,
   LmWindow,
 } from '@lumbre-ui/components';
@@ -1570,6 +1579,382 @@ const demos = `
         </lm-button>
       </div>
     </section>
+
+    <section class="section" data-page="field-form">
+      <h2>Configuration · Field</h2>
+      <div class="demo-controls">
+        <lm-select id="field-label" label="Label" value="Email">
+          <option value="Email">Email</option>
+          <option value="Company">Company</option>
+        </lm-select>
+        <lm-select id="field-help" label="Help text" value="We never share it.">
+          <option value="We never share it.">Help text</option>
+          <option value="none">None</option>
+        </lm-select>
+        <lm-select id="field-error" label="Error message" value="Enter a valid email.">
+          <option value="Enter a valid email.">Error message</option>
+          <option value="none">None</option>
+        </lm-select>
+        <lm-select id="field-required" label="Required" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="field-invalid" label="Invalid" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="field-inline" label="Inline label" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+      </div>
+      <div class="fields" style="margin-block-start: var(--lm-space-3)">
+        <lm-field id="field-demo" label="Email" help-text="We never share it." required>
+          <input type="email" name="email-field" />
+        </lm-field>
+      </div>
+      <p id="field-status" class="muted"></p>
+
+      <h2 style="margin-block-start: var(--lm-space-6)">Configuration · Form</h2>
+      <div class="demo-controls">
+        <lm-select id="form-novalidate" label="Novalidate" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="form-method" label="Method" value="">
+          <option value="">Default (GET)</option>
+          <option value="post">POST</option>
+        </lm-select>
+      </div>
+      <lm-form id="form-demo" class="fields" style="margin-block-start: var(--lm-space-3)">
+        <lm-field label="Nickname" help-text="Required for the submit test.">
+          <input id="form-nickname" name="nickname" required value="ada" />
+        </lm-field>
+        <div class="row">
+          <button type="submit">Submit</button>
+          <button type="reset">Reset</button>
+          <button id="form-validity" type="button">Report validity</button>
+        </div>
+      </lm-form>
+      <p id="form-status" class="muted">Submit is prevented so the page stays in place.</p>
+    </section>
+
+    <section class="section" data-page="input">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="input-type" label="Type" value="email">
+          <option value="text">Text</option>
+          <option value="email">Email</option>
+          <option value="password">Password</option>
+          <option value="search">Search</option>
+          <option value="tel">Tel</option>
+          <option value="url">URL</option>
+          <option value="number">Number</option>
+        </lm-select>
+        <lm-select id="input-size" label="Size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="input-state" label="State" value="normal">
+          <option value="normal">Normal</option>
+          <option value="disabled">Disabled</option>
+          <option value="readonly">Read only</option>
+          <option value="invalid">Invalid</option>
+        </lm-select>
+        <lm-select id="input-required" label="Required" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="input-help" label="Help text" value="We never share it.">
+          <option value="We never share it.">Help text</option>
+          <option value="none">None</option>
+        </lm-select>
+        <lm-select id="input-placeholder" label="Placeholder" value="you@example.com">
+          <option value="you@example.com">you@example.com</option>
+          <option value="Type a value">Type a value</option>
+        </lm-select>
+      </div>
+      <div class="fields" style="margin-block-start: var(--lm-space-3)">
+        <lm-input id="input-demo" label="Email" name="email" type="email"></lm-input>
+      </div>
+      <p id="input-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="phone-input">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="phone-country" label="Country" value="ES">
+          <option value="ES">Spain (+34)</option>
+          <option value="US">United States (+1)</option>
+          <option value="FR">France (+33)</option>
+          <option value="DE">Germany (+49)</option>
+          <option value="JP">Japan (+81)</option>
+          <option value="BR">Brazil (+55)</option>
+          <option value="MX">Mexico (+52)</option>
+        </lm-select>
+        <lm-select id="phone-format" label="Format" value="national">
+          <option value="national">National</option>
+          <option value="international">International</option>
+        </lm-select>
+        <lm-select id="phone-size" label="Size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="phone-state" label="State" value="normal">
+          <option value="normal">Normal</option>
+          <option value="disabled">Disabled</option>
+          <option value="readonly">Read only</option>
+          <option value="invalid">Invalid</option>
+        </lm-select>
+        <lm-select id="phone-required" label="Required" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+      </div>
+      <div class="fields" style="margin-block-start: var(--lm-space-3)">
+        <lm-phone-input id="phone-demo" label="Phone" name="phone" country="ES"></lm-phone-input>
+      </div>
+      <p id="phone-status" class="muted"></p>
+      <p class="muted">
+        Open the country trigger to check the virtualized single-line list and typeahead. Type a
+        national number, then blur or press Enter to normalize it to E.164.
+      </p>
+    </section>
+
+    <section class="section" data-page="textarea">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="textarea-size" label="Size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="textarea-resize" label="Resize" value="vertical">
+          <option value="none">None</option>
+          <option value="vertical">Vertical</option>
+          <option value="horizontal">Horizontal</option>
+          <option value="both">Both</option>
+        </lm-select>
+        <lm-select id="textarea-rows" label="Rows" value="3">
+          <option value="2">2 rows</option>
+          <option value="3">3 rows</option>
+          <option value="6">6 rows</option>
+        </lm-select>
+        <lm-select id="textarea-state" label="State" value="normal">
+          <option value="normal">Normal</option>
+          <option value="disabled">Disabled</option>
+          <option value="readonly">Read only</option>
+          <option value="invalid">Invalid</option>
+        </lm-select>
+        <lm-select id="textarea-required" label="Required" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="textarea-help" label="Help text" value="Markdown is supported.">
+          <option value="Markdown is supported.">Help text</option>
+          <option value="none">None</option>
+        </lm-select>
+      </div>
+      <div class="fields" style="margin-block-start: var(--lm-space-3)">
+        <lm-textarea id="textarea-demo" label="Notes" name="notes"></lm-textarea>
+      </div>
+      <p id="textarea-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="checkbox">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="checkbox-size" label="Size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="checkbox-state" label="State" value="normal">
+          <option value="normal">Normal</option>
+          <option value="disabled">Disabled</option>
+          <option value="indeterminate">Indeterminate</option>
+          <option value="invalid">Invalid</option>
+        </lm-select>
+        <lm-select id="checkbox-checked" label="Checked" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="checkbox-required" label="Required" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="checkbox-help" label="Help text" value="One email per week.">
+          <option value="One email per week.">Help text</option>
+          <option value="none">None</option>
+        </lm-select>
+      </div>
+      <div class="fields" style="margin-block-start: var(--lm-space-3)">
+        <lm-checkbox id="checkbox-demo" label="Subscribe" name="newsletter"></lm-checkbox>
+      </div>
+      <p id="checkbox-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="switch">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="switch-size" label="Size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="switch-state" label="State" value="normal">
+          <option value="normal">Normal</option>
+          <option value="disabled">Disabled</option>
+          <option value="invalid">Invalid</option>
+        </lm-select>
+        <lm-select id="switch-checked" label="Checked" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="switch-required" label="Required" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="switch-help" label="Help text" value="You can change this later.">
+          <option value="You can change this later.">Help text</option>
+          <option value="none">None</option>
+        </lm-select>
+      </div>
+      <div class="fields" style="margin-block-start: var(--lm-space-3)">
+        <lm-switch id="switch-demo" label="Notifications" name="notifications"></lm-switch>
+      </div>
+      <p id="switch-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="radio-group">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="radio-orientation" label="Orientation" value="vertical">
+          <option value="vertical">Vertical</option>
+          <option value="horizontal">Horizontal</option>
+        </lm-select>
+        <lm-select id="radio-size" label="Size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="radio-state" label="State" value="normal">
+          <option value="normal">Normal</option>
+          <option value="disabled">Disabled</option>
+          <option value="invalid">Invalid</option>
+        </lm-select>
+        <lm-select id="radio-required" label="Required" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="radio-value" label="Value" value="free">
+          <option value="">None</option>
+          <option value="free">Free</option>
+          <option value="pro">Pro</option>
+          <option value="team">Team</option>
+        </lm-select>
+        <lm-select id="radio-help" label="Help text" value="You can change this later.">
+          <option value="You can change this later.">Help text</option>
+          <option value="none">None</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3)">
+        <lm-radio-group id="radio-demo" label="Plan" name="plan">
+          <lm-radio value="free">Free</lm-radio>
+          <lm-radio value="pro">Pro</lm-radio>
+          <lm-radio value="team">Team</lm-radio>
+        </lm-radio-group>
+      </div>
+      <p id="radio-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="select">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="select-size" label="Size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="select-presentation" label="Presentation" value="auto">
+          <option value="auto">Auto</option>
+          <option value="popover">Popover</option>
+          <option value="sheet">Sheet</option>
+        </lm-select>
+        <lm-select id="select-state" label="State" value="normal">
+          <option value="normal">Normal</option>
+          <option value="disabled">Disabled</option>
+          <option value="invalid">Invalid</option>
+        </lm-select>
+        <lm-select id="select-required" label="Required" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="select-value" label="Value" value="free">
+          <option value="">Placeholder</option>
+          <option value="free">Free</option>
+          <option value="pro">Pro</option>
+          <option value="team">Team</option>
+        </lm-select>
+        <lm-select id="select-placeholder" label="Placeholder" value="Choose a plan">
+          <option value="Choose a plan">Choose a plan</option>
+          <option value="Select…">Select…</option>
+        </lm-select>
+      </div>
+      <div class="fields" style="margin-block-start: var(--lm-space-3)">
+        <lm-select id="select-demo" label="Plan" name="plan">
+          <option value="free">Free</option>
+          <option value="pro">Pro</option>
+          <option value="team">Team</option>
+        </lm-select>
+      </div>
+      <p id="select-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="slider">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="slider-min" label="Min" value="0">
+          <option value="0">0</option>
+          <option value="10">10</option>
+        </lm-select>
+        <lm-select id="slider-max" label="Max" value="100">
+          <option value="100">100</option>
+          <option value="10">10</option>
+          <option value="11">11</option>
+        </lm-select>
+        <lm-select id="slider-step" label="Step" value="1">
+          <option value="1">1</option>
+          <option value="5">5</option>
+          <option value="any">Any</option>
+        </lm-select>
+        <lm-select id="slider-levels" label="Levels" value="0">
+          <option value="0">Off</option>
+          <option value="5">5 levels</option>
+          <option value="10">10 levels</option>
+        </lm-select>
+        <lm-select id="slider-sticky" label="Sticky points" value="none">
+          <option value="none">None</option>
+          <option value="0:3, 50:8, 100:3">0 / 50 / 100</option>
+          <option value="0:2, 45:6, 100:2">0 / 45 / 100</option>
+        </lm-select>
+        <lm-select id="slider-show-value" label="Show value" value="yes">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </lm-select>
+        <lm-select id="slider-state" label="State" value="normal">
+          <option value="normal">Normal</option>
+          <option value="disabled">Disabled</option>
+          <option value="invalid">Invalid</option>
+        </lm-select>
+      </div>
+      <div class="fields" style="margin-block-start: var(--lm-space-3)">
+        <lm-slider id="slider-demo" label="Volume" name="volume"></lm-slider>
+      </div>
+      <p id="slider-status" class="muted"></p>
+    </section>
 `;
 
 app.innerHTML = renderShell(demos);
@@ -2136,6 +2521,430 @@ for (const select of [flagCountry, flagLabel, flagShape, flagSize]) {
   select?.addEventListener('lm-change', updateFlagDemo);
 }
 updateFlagDemo();
+
+const fieldDemo = document.querySelector<LmField>('#field-demo');
+const fieldLabel = document.querySelector<LmSelect>('#field-label');
+const fieldHelp = document.querySelector<LmSelect>('#field-help');
+const fieldError = document.querySelector<LmSelect>('#field-error');
+const fieldRequired = document.querySelector<LmSelect>('#field-required');
+const fieldInvalid = document.querySelector<LmSelect>('#field-invalid');
+const fieldInline = document.querySelector<LmSelect>('#field-inline');
+const fieldStatus = document.querySelector<HTMLElement>('#field-status');
+
+function updateFieldDemo(): void {
+  if (!fieldDemo) return;
+  fieldDemo.label = fieldLabel?.value || 'Email';
+  fieldDemo.helpText = fieldHelp?.value === 'none' ? '' : fieldHelp?.value || '';
+  fieldDemo.errorMessage = fieldError?.value === 'none' ? '' : fieldError?.value || '';
+  fieldDemo.required = fieldRequired?.value === 'yes';
+  fieldDemo.invalid = fieldInvalid?.value === 'yes';
+  fieldDemo.inline = fieldInline?.value === 'yes';
+  if (fieldStatus) {
+    fieldStatus.textContent = `${fieldDemo.label} · ${fieldDemo.inline ? 'inline' : 'stacked'} · ${
+      fieldDemo.required ? 'required' : 'optional'
+    } · ${fieldDemo.invalid ? 'invalid' : 'valid'} · ${
+      fieldDemo.helpText ? 'help' : 'no help'
+    } · ${fieldDemo.errorMessage ? 'error message' : 'no error message'}`;
+  }
+}
+
+for (const select of [fieldLabel, fieldHelp, fieldError, fieldRequired, fieldInvalid, fieldInline]) {
+  select?.addEventListener('lm-change', updateFieldDemo);
+}
+updateFieldDemo();
+
+const formDemo = document.querySelector<LmForm>('#form-demo');
+const formNovalidate = document.querySelector<LmSelect>('#form-novalidate');
+const formMethod = document.querySelector<LmSelect>('#form-method');
+const formStatus = document.querySelector<HTMLElement>('#form-status');
+
+function updateFormDemo(): void {
+  if (!formDemo) return;
+  formDemo.noValidate = formNovalidate?.value === 'yes';
+  if (formMethod?.value) formDemo.setAttribute('method', formMethod.value);
+  else formDemo.removeAttribute('method');
+  if (formStatus) {
+    formStatus.textContent = `${formDemo.noValidate ? 'novalidate' : 'validated'} · ${
+      formDemo.getAttribute('method') ?? 'GET'
+    } · submit is prevented so the page stays in place.`;
+  }
+}
+
+for (const select of [formNovalidate, formMethod]) {
+  select?.addEventListener('lm-change', updateFormDemo);
+}
+updateFormDemo();
+
+formDemo?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!formStatus) return;
+  const data = new FormData(formDemo.form ?? undefined);
+  formStatus.textContent = `submit · nickname=${data.get('nickname')}`;
+});
+formDemo?.addEventListener('reset', () => {
+  if (formStatus) formStatus.textContent = 'reset · nickname restored';
+});
+document.querySelector('#form-validity')?.addEventListener('click', () => {
+  if (!formDemo || !formStatus) return;
+  formStatus.textContent = `reportValidity · ${formDemo.reportValidity() ? 'valid' : 'invalid'}`;
+});
+
+const inputDemo = document.querySelector<LmInput>('#input-demo');
+const inputType = document.querySelector<LmSelect>('#input-type');
+const inputSize = document.querySelector<LmSelect>('#input-size');
+const inputState = document.querySelector<LmSelect>('#input-state');
+const inputRequired = document.querySelector<LmSelect>('#input-required');
+const inputHelp = document.querySelector<LmSelect>('#input-help');
+const inputPlaceholder = document.querySelector<LmSelect>('#input-placeholder');
+const inputStatus = document.querySelector<HTMLElement>('#input-status');
+
+function updateInputDemo(): void {
+  if (!inputDemo) return;
+  const state = inputState?.value ?? 'normal';
+  inputDemo.type = (inputType?.value ?? 'text') as LmInput['type'];
+  inputDemo.size = (inputSize?.value ?? 'md') as LmInput['size'];
+  inputDemo.disabled = state === 'disabled';
+  inputDemo.readonly = state === 'readonly';
+  inputDemo.invalid = state === 'invalid';
+  inputDemo.required = inputRequired?.value === 'yes';
+  inputDemo.helpText = inputHelp?.value === 'none' ? '' : inputHelp?.value || '';
+  inputDemo.placeholder = inputPlaceholder?.value || '';
+  if (inputStatus) {
+    inputStatus.textContent = `${inputDemo.type} · ${inputDemo.size} · ${state} · ${
+      inputDemo.required ? 'required' : 'optional'
+    } · ${inputDemo.helpText ? 'help' : 'no help'}`;
+  }
+}
+
+for (const select of [
+  inputType,
+  inputSize,
+  inputState,
+  inputRequired,
+  inputHelp,
+  inputPlaceholder,
+]) {
+  select?.addEventListener('lm-change', updateInputDemo);
+}
+updateInputDemo();
+
+inputDemo?.addEventListener('lm-change', (event) => {
+  if (inputStatus) {
+    inputStatus.textContent = `committed value: ${(event as CustomEvent<{ value: string }>).detail.value}`;
+  }
+});
+
+const phoneDemo = document.querySelector<LmPhoneInput>('#phone-demo');
+const phoneCountry = document.querySelector<LmSelect>('#phone-country');
+const phoneFormat = document.querySelector<LmSelect>('#phone-format');
+const phoneSize = document.querySelector<LmSelect>('#phone-size');
+const phoneState = document.querySelector<LmSelect>('#phone-state');
+const phoneRequired = document.querySelector<LmSelect>('#phone-required');
+const phoneStatus = document.querySelector<HTMLElement>('#phone-status');
+
+function updatePhoneDemo(): void {
+  if (!phoneDemo) return;
+  const state = phoneState?.value ?? 'normal';
+  phoneDemo.country = phoneCountry?.value || 'ES';
+  phoneDemo.format = (phoneFormat?.value ?? 'national') as LmPhoneInput['format'];
+  phoneDemo.size = (phoneSize?.value ?? 'md') as LmPhoneInput['size'];
+  phoneDemo.disabled = state === 'disabled';
+  phoneDemo.readonly = state === 'readonly';
+  phoneDemo.invalid = state === 'invalid';
+  phoneDemo.required = phoneRequired?.value === 'yes';
+  if (phoneStatus) {
+    phoneStatus.textContent = `${phoneDemo.country} · ${phoneDemo.format} · ${phoneDemo.size} · ${state} · ${
+      phoneDemo.required ? 'required' : 'optional'
+    } · ${phoneDemo.value || 'no value'}`;
+  }
+}
+
+for (const select of [phoneCountry, phoneFormat, phoneSize, phoneState, phoneRequired]) {
+  select?.addEventListener('lm-change', updatePhoneDemo);
+}
+updatePhoneDemo();
+
+phoneDemo?.addEventListener('lm-change', (event) => {
+  if (phoneStatus) {
+    const detail = (event as CustomEvent<{ value: string; valid: boolean }>).detail;
+    phoneStatus.textContent = `E.164: ${detail.value || '—'} · ${detail.valid ? 'valid' : 'invalid'}`;
+  }
+});
+
+const textareaDemo = document.querySelector<LmTextarea>('#textarea-demo');
+const textareaSize = document.querySelector<LmSelect>('#textarea-size');
+const textareaResize = document.querySelector<LmSelect>('#textarea-resize');
+const textareaRows = document.querySelector<LmSelect>('#textarea-rows');
+const textareaState = document.querySelector<LmSelect>('#textarea-state');
+const textareaRequired = document.querySelector<LmSelect>('#textarea-required');
+const textareaHelp = document.querySelector<LmSelect>('#textarea-help');
+const textareaStatus = document.querySelector<HTMLElement>('#textarea-status');
+
+function updateTextareaDemo(): void {
+  if (!textareaDemo) return;
+  const state = textareaState?.value ?? 'normal';
+  textareaDemo.size = (textareaSize?.value ?? 'md') as LmTextarea['size'];
+  textareaDemo.resize = (textareaResize?.value ?? 'vertical') as LmTextarea['resize'];
+  textareaDemo.rows = Number(textareaRows?.value ?? 3);
+  textareaDemo.disabled = state === 'disabled';
+  textareaDemo.readonly = state === 'readonly';
+  textareaDemo.invalid = state === 'invalid';
+  textareaDemo.required = textareaRequired?.value === 'yes';
+  textareaDemo.helpText = textareaHelp?.value === 'none' ? '' : textareaHelp?.value || '';
+  if (textareaStatus) {
+    textareaStatus.textContent = `${textareaDemo.size} · resize ${textareaDemo.resize} · ${
+      textareaDemo.rows
+    } rows · ${state} · ${textareaDemo.required ? 'required' : 'optional'}`;
+  }
+}
+
+for (const select of [
+  textareaSize,
+  textareaResize,
+  textareaRows,
+  textareaState,
+  textareaRequired,
+  textareaHelp,
+]) {
+  select?.addEventListener('lm-change', updateTextareaDemo);
+}
+updateTextareaDemo();
+
+textareaDemo?.addEventListener('lm-change', (event) => {
+  if (textareaStatus) {
+    textareaStatus.textContent = `committed ${(event as CustomEvent<{ value: string }>).detail.value.length} characters`;
+  }
+});
+
+const checkboxDemo = document.querySelector<LmCheckbox>('#checkbox-demo');
+const checkboxSize = document.querySelector<LmSelect>('#checkbox-size');
+const checkboxState = document.querySelector<LmSelect>('#checkbox-state');
+const checkboxChecked = document.querySelector<LmSelect>('#checkbox-checked');
+const checkboxRequired = document.querySelector<LmSelect>('#checkbox-required');
+const checkboxHelp = document.querySelector<LmSelect>('#checkbox-help');
+const checkboxStatus = document.querySelector<HTMLElement>('#checkbox-status');
+
+function updateCheckboxDemo(): void {
+  if (!checkboxDemo) return;
+  const state = checkboxState?.value ?? 'normal';
+  checkboxDemo.size = (checkboxSize?.value ?? 'md') as LmCheckbox['size'];
+  checkboxDemo.disabled = state === 'disabled';
+  checkboxDemo.indeterminate = state === 'indeterminate';
+  checkboxDemo.invalid = state === 'invalid';
+  checkboxDemo.checked = checkboxChecked?.value === 'yes';
+  checkboxDemo.required = checkboxRequired?.value === 'yes';
+  checkboxDemo.helpText = checkboxHelp?.value === 'none' ? '' : checkboxHelp?.value || '';
+  if (checkboxStatus) {
+    checkboxStatus.textContent = `${checkboxDemo.size} · ${state} · ${
+      checkboxDemo.checked ? 'checked' : 'unchecked'
+    } · ${checkboxDemo.required ? 'required' : 'optional'} · ${
+      checkboxDemo.helpText ? 'help' : 'no help'
+    }`;
+  }
+}
+
+for (const select of [
+  checkboxSize,
+  checkboxState,
+  checkboxChecked,
+  checkboxRequired,
+  checkboxHelp,
+]) {
+  select?.addEventListener('lm-change', updateCheckboxDemo);
+}
+updateCheckboxDemo();
+
+checkboxDemo?.addEventListener('lm-change', (event) => {
+  if (checkboxStatus) {
+    checkboxStatus.textContent = `checked: ${(event as CustomEvent<{ checked: boolean }>).detail.checked}`;
+  }
+});
+
+const switchDemo = document.querySelector<LmSwitch>('#switch-demo');
+const switchSize = document.querySelector<LmSelect>('#switch-size');
+const switchState = document.querySelector<LmSelect>('#switch-state');
+const switchChecked = document.querySelector<LmSelect>('#switch-checked');
+const switchRequired = document.querySelector<LmSelect>('#switch-required');
+const switchHelp = document.querySelector<LmSelect>('#switch-help');
+const switchStatus = document.querySelector<HTMLElement>('#switch-status');
+
+function updateSwitchDemo(): void {
+  if (!switchDemo) return;
+  const state = switchState?.value ?? 'normal';
+  switchDemo.size = (switchSize?.value ?? 'md') as LmSwitch['size'];
+  switchDemo.disabled = state === 'disabled';
+  switchDemo.invalid = state === 'invalid';
+  switchDemo.checked = switchChecked?.value === 'yes';
+  switchDemo.required = switchRequired?.value === 'yes';
+  switchDemo.helpText = switchHelp?.value === 'none' ? '' : switchHelp?.value || '';
+  if (switchStatus) {
+    switchStatus.textContent = `${switchDemo.size} · ${state} · ${
+      switchDemo.checked ? 'on' : 'off'
+    } · ${switchDemo.required ? 'required' : 'optional'} · ${
+      switchDemo.helpText ? 'help' : 'no help'
+    }`;
+  }
+}
+
+for (const select of [switchSize, switchState, switchChecked, switchRequired, switchHelp]) {
+  select?.addEventListener('lm-change', updateSwitchDemo);
+}
+updateSwitchDemo();
+
+switchDemo?.addEventListener('lm-change', (event) => {
+  if (switchStatus) {
+    switchStatus.textContent = `on: ${(event as CustomEvent<{ checked: boolean }>).detail.checked}`;
+  }
+});
+
+const radioDemo = document.querySelector<LmRadioGroup>('#radio-demo');
+const radioOrientation = document.querySelector<LmSelect>('#radio-orientation');
+const radioSize = document.querySelector<LmSelect>('#radio-size');
+const radioState = document.querySelector<LmSelect>('#radio-state');
+const radioRequired = document.querySelector<LmSelect>('#radio-required');
+const radioValue = document.querySelector<LmSelect>('#radio-value');
+const radioHelp = document.querySelector<LmSelect>('#radio-help');
+const radioStatus = document.querySelector<HTMLElement>('#radio-status');
+
+function updateRadioDemo(): void {
+  if (!radioDemo) return;
+  const state = radioState?.value ?? 'normal';
+  radioDemo.orientation = (radioOrientation?.value ?? 'vertical') as LmRadioGroup['orientation'];
+  radioDemo.size = (radioSize?.value ?? 'md') as LmRadioGroup['size'];
+  radioDemo.disabled = state === 'disabled';
+  radioDemo.invalid = state === 'invalid';
+  radioDemo.required = radioRequired?.value === 'yes';
+  radioDemo.value = radioValue?.value || '';
+  radioDemo.helpText = radioHelp?.value === 'none' ? '' : radioHelp?.value || '';
+  if (radioStatus) {
+    radioStatus.textContent = `${radioDemo.orientation} · ${radioDemo.size} · ${state} · value ${
+      radioDemo.value || 'none'
+    } · ${radioDemo.required ? 'required' : 'optional'}`;
+  }
+}
+
+for (const select of [
+  radioOrientation,
+  radioSize,
+  radioState,
+  radioRequired,
+  radioValue,
+  radioHelp,
+]) {
+  select?.addEventListener('lm-change', updateRadioDemo);
+}
+updateRadioDemo();
+
+radioDemo?.addEventListener('lm-change', (event) => {
+  if (radioStatus) {
+    radioStatus.textContent = `selected: ${(event as CustomEvent<{ value: string }>).detail.value || 'none'}`;
+  }
+});
+
+const selectDemo = document.querySelector<LmSelect>('#select-demo');
+const selectSize = document.querySelector<LmSelect>('#select-size');
+const selectPresentation = document.querySelector<LmSelect>('#select-presentation');
+const selectState = document.querySelector<LmSelect>('#select-state');
+const selectRequired = document.querySelector<LmSelect>('#select-required');
+const selectValue = document.querySelector<LmSelect>('#select-value');
+const selectPlaceholder = document.querySelector<LmSelect>('#select-placeholder');
+const selectStatus = document.querySelector<HTMLElement>('#select-status');
+
+function updateSelectDemo(): void {
+  if (!selectDemo) return;
+  const state = selectState?.value ?? 'normal';
+  selectDemo.size = (selectSize?.value ?? 'md') as LmSelect['size'];
+  selectDemo.presentation = (selectPresentation?.value ?? 'auto') as LmSelect['presentation'];
+  selectDemo.disabled = state === 'disabled';
+  selectDemo.invalid = state === 'invalid';
+  selectDemo.required = selectRequired?.value === 'yes';
+  selectDemo.value = selectValue?.value || '';
+  selectDemo.placeholder = selectPlaceholder?.value || '';
+  if (selectStatus) {
+    selectStatus.textContent = `${selectDemo.size} · ${selectDemo.presentation} · ${state} · value ${
+      selectDemo.value || 'none'
+    } · ${selectDemo.required ? 'required' : 'optional'}`;
+  }
+}
+
+for (const select of [
+  selectSize,
+  selectPresentation,
+  selectState,
+  selectRequired,
+  selectValue,
+  selectPlaceholder,
+]) {
+  select?.addEventListener('lm-change', updateSelectDemo);
+}
+updateSelectDemo();
+
+selectDemo?.addEventListener('lm-change', (event) => {
+  if (selectStatus) {
+    selectStatus.textContent = `selected: ${(event as CustomEvent<{ value: string }>).detail.value}`;
+  }
+});
+selectDemo?.addEventListener('lm-open', (event) => {
+  if (selectStatus) {
+    selectStatus.textContent = `open · ${(event as CustomEvent<{ presentation: string }>).detail.presentation}`;
+  }
+});
+
+const sliderDemo = document.querySelector<LmSlider>('#slider-demo');
+const sliderMin = document.querySelector<LmSelect>('#slider-min');
+const sliderMax = document.querySelector<LmSelect>('#slider-max');
+const sliderStep = document.querySelector<LmSelect>('#slider-step');
+const sliderLevels = document.querySelector<LmSelect>('#slider-levels');
+const sliderSticky = document.querySelector<LmSelect>('#slider-sticky');
+const sliderShowValue = document.querySelector<LmSelect>('#slider-show-value');
+const sliderState = document.querySelector<LmSelect>('#slider-state');
+const sliderStatus = document.querySelector<HTMLElement>('#slider-status');
+
+function updateSliderDemo(): void {
+  if (!sliderDemo) return;
+  const state = sliderState?.value ?? 'normal';
+  const min = Number(sliderMin?.value ?? 0);
+  const max = Number(sliderMax?.value ?? 100);
+  sliderDemo.min = String(min);
+  sliderDemo.max = String(max);
+  sliderDemo.step = sliderStep?.value || '1';
+  sliderDemo.levels = Number(sliderLevels?.value ?? 0);
+  if (sliderSticky?.value && sliderSticky.value !== 'none') {
+    sliderDemo.setAttribute('sticky-points', sliderSticky.value);
+  } else {
+    sliderDemo.removeAttribute('sticky-points');
+  }
+  sliderDemo.showValue = sliderShowValue?.value === 'yes';
+  sliderDemo.disabled = state === 'disabled';
+  sliderDemo.invalid = state === 'invalid';
+  sliderDemo.value = String(Math.round((min + max) / 2));
+  if (sliderStatus) {
+    sliderStatus.textContent = `${min}–${max} · step ${sliderDemo.step} · ${
+      sliderDemo.levels ? `${sliderDemo.levels} levels` : 'no levels'
+    } · ${sliderSticky?.value === 'none' ? 'no sticky points' : 'sticky points'} · ${
+      sliderDemo.showValue ? 'value shown' : 'value hidden'
+    } · ${state} · value ${sliderDemo.value}`;
+  }
+}
+
+for (const select of [
+  sliderMin,
+  sliderMax,
+  sliderStep,
+  sliderLevels,
+  sliderSticky,
+  sliderShowValue,
+  sliderState,
+]) {
+  select?.addEventListener('lm-change', updateSliderDemo);
+}
+updateSliderDemo();
+
+sliderDemo?.addEventListener('lm-change', (event) => {
+  if (sliderStatus) {
+    sliderStatus.textContent = `committed value: ${(event as CustomEvent<{ value: string }>).detail.value}`;
+  }
+});
 
 const dynamicTabs = document.querySelector<LmTabs>('#dynamic-tabs');
 let dynamicTabCount = 2;
