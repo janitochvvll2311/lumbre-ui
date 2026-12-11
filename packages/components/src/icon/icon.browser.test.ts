@@ -18,7 +18,7 @@ afterEach(() => {
 });
 
 describe('lm-icon in the browser', () => {
-  it('renders the Lucide contract at the expected size', async () => {
+  it('renders the Lumbre contract at the expected size', async () => {
     const icon = createIcon('search', 'Search');
     await icon.updateComplete;
 
