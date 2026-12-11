@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
@@ -73,5 +73,53 @@ describe('lm-panel-zone in the browser', () => {
 
     expect(panels[0]?.size).toBeGreaterThan(50);
     expect(panels[1]?.size).toBeLessThan(50);
+  });
+
+  it('reorders stack panels by dragging a header', async () => {
+    const zone = document.createElement('lm-panel-zone') as LmPanelZone;
+    zone.name = 'stack';
+    zone.label = 'Stack';
+    zone.layout = 'stack';
+    zone.reorderable = true;
+    zone.style.inlineSize = '400px';
+    zone.style.blockSize = '400px';
+    zone.innerHTML = `
+      <lm-panel name="one" heading="One" collapsible><p>One</p></lm-panel>
+      <lm-panel name="two" heading="Two" collapsible><p>Two</p></lm-panel>
+    `;
+    document.body.append(zone);
+    const panels = [...zone.querySelectorAll<LmPanel>('lm-panel')];
+    await Promise.all([zone.updateComplete, ...panels.map((panel) => panel.updateComplete)]);
+
+    const onReorder = vi.fn();
+    zone.addEventListener('lm-panel-reorder', onReorder);
+    const source = panels[1]?.shadowRoot?.querySelector<HTMLElement>('[part~="header"]');
+    const target = panels[0]?.shadowRoot?.querySelector<HTMLElement>('[part~="header"]');
+    if (!source || !target) throw new Error('Missing headers');
+    const sourceRect = source.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+
+    source.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        clientX: sourceRect.left + 20,
+        clientY: sourceRect.top + sourceRect.height / 2,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: targetRect.left + 20,
+        clientY: targetRect.top + 2,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    await zone.updateComplete;
+
+    expect(zone.panels.map((panel) => panel.name)).toEqual(['two', 'one']);
+    expect(onReorder).toHaveBeenCalledOnce();
   });
 });

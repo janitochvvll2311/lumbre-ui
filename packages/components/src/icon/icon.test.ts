@@ -118,6 +118,7 @@ describe('lm-icon', () => {
       'film',
       'folder',
       'globe',
+      'grip-vertical',
       'image',
       'info',
       'key-round',

@@ -1,5 +1,6 @@
 import { html, nothing } from 'lit';
 import { defineElement, LumbreElement } from '@lumbre-ui/core';
+import { gripIcon } from '../shared/grip-icon.js';
 import { tabStyles } from './tabs.styles.js';
 
 /**
@@ -99,7 +100,7 @@ export class LmTab extends LumbreElement {
     return html`<span part="base" class="base">
       ${
         this.dragHandle
-          ? html`<span part="drag-handle" class="drag-handle" aria-hidden="true">⠿</span>`
+          ? html`<span part="drag-handle" class="drag-handle" aria-hidden="true">${gripIcon}</span>`
           : nothing
       }
       <slot></slot>

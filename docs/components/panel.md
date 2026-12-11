@@ -56,25 +56,26 @@ role. The panel header is hidden in tab mode; the tab trigger is owned by
 
 ### Attributes and properties
 
-| Attribute       | Property       | Type                                   | Default      | Description                          |
-| --------------- | -------------- | -------------------------------------- | ------------ | ------------------------------------ |
-| `name`          | `name`         | `string`                               | `""`         | Identifier used by coordinators      |
-| `heading`       | `heading`      | `string`                               | `""`         | Default header title                 |
-| `icon`          | `icon`         | `string`                               | `""`         | Icon name rendered through `lm-icon` |
-| `panel-mode`    | `panelMode`    | `standalone \| tab \| stack \| window` | `standalone` | Mode controlled by the parent        |
-| `selected`      | `selected`     | `boolean`                              | `false`      | Selection in tab mode                |
-| `labelled-by`   | `labelledBy`   | `string`                               | `""`         | ID of the controlling tab or trigger |
-| `lazy`          | `lazy`         | `boolean`                              | `false`      | Defers content until first selection |
-| `closable`      | `closable`     | `boolean`                              | `false`      | Shows the close control              |
-| `detachable`    | `detachable`   | `boolean`                              | `false`      | Shows the detach control             |
-| `relocatable`   | `relocatable`  | `boolean`                              | `false`      | Shows the relocation drag handle     |
-| `collapsible`   | `collapsible`  | `boolean`                              | `false`      | Shows the collapse control           |
-| `collapsed`     | `collapsed`    | `boolean`                              | `false`      | Collapses the content                |
-| `no-header`     | `noHeader`     | `boolean`                              | `false`      | Hides the header entirely            |
-| `size`          | `size`         | `number`                               | assigned     | Percentage size in a stack zone      |
-| `min-size`      | `minSize`      | `number`                               | `10`         | Minimum percentage when resized      |
-| `max-size`      | `maxSize`      | `number`                               | `100`        | Maximum percentage when resized      |
-| `resize-handle` | `resizeHandle` | `vertical \| ""`                       | assigned     | Divider assigned by a stack zone     |
+| Attribute       | Property       | Type                                   | Default      | Description                           |
+| --------------- | -------------- | -------------------------------------- | ------------ | ------------------------------------- |
+| `name`          | `name`         | `string`                               | `""`         | Identifier used by coordinators       |
+| `heading`       | `heading`      | `string`                               | `""`         | Default header title                  |
+| `icon`          | `icon`         | `string`                               | `""`         | Icon name rendered through `lm-icon`  |
+| `panel-mode`    | `panelMode`    | `standalone \| tab \| stack \| window` | `standalone` | Mode controlled by the parent         |
+| `selected`      | `selected`     | `boolean`                              | `false`      | Selection in tab mode                 |
+| `labelled-by`   | `labelledBy`   | `string`                               | `""`         | ID of the controlling tab or trigger  |
+| `lazy`          | `lazy`         | `boolean`                              | `false`      | Defers content until first selection  |
+| `closable`      | `closable`     | `boolean`                              | `false`      | Shows the close control               |
+| `detachable`    | `detachable`   | `boolean`                              | `false`      | Shows the detach control              |
+| `relocatable`   | `relocatable`  | `boolean`                              | `false`      | Shows the relocation drag handle      |
+| `reorderable`   | `reorderable`  | `boolean`                              | `false`      | Shows the in-zone reorder drag handle |
+| `collapsible`   | `collapsible`  | `boolean`                              | `false`      | Shows the collapse control            |
+| `collapsed`     | `collapsed`    | `boolean`                              | `false`      | Collapses the content                 |
+| `no-header`     | `noHeader`     | `boolean`                              | `false`      | Hides the header entirely             |
+| `size`          | `size`         | `number`                               | assigned     | Percentage size in a stack zone       |
+| `min-size`      | `minSize`      | `number`                               | `10`         | Minimum percentage when resized       |
+| `max-size`      | `maxSize`      | `number`                               | `100`        | Maximum percentage when resized       |
+| `resize-handle` | `resizeHandle` | `vertical \| ""`                       | assigned     | Divider assigned by a stack zone      |
 
 ### Methods
 
@@ -153,8 +154,10 @@ Collapse is self-contained: the panel toggles locally unless a parent cancels
   vertical panel resize. The zone emits `lm-panel-resize-limit` on the panel
   when a requested size crosses those limits, so an ancestor can hide or
   relocate it.
-- `relocatable` shows the drag handle; only a parent panel group enables the
-  actual gesture.
+- `relocatable` and `reorderable` show the grip handle; only a parent panel
+  group or panel zone enables the actual gesture.
+- In a reorderable zone, dragging the panel header moves the panel. Interactive
+  controls inside the header never start a drag.
 - A coordinator such as `lm-tabs`, a panel zone or a panel group decides what to
   do with each event. Close and detach have no default implementation.
 

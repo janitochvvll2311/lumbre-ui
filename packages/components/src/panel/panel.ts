@@ -3,6 +3,7 @@ import { defineElement, LazyContentController, LumbreElement } from '@lumbre-ui/
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import '../details/details.js';
 import type { LmDetails } from '../details/details.js';
+import { gripIcon } from '../shared/grip-icon.js';
 import { panelStyles } from './panel.styles.js';
 
 export type PanelMode = 'standalone' | 'tab' | 'stack' | 'window';
@@ -26,7 +27,7 @@ export type PanelMode = 'standalone' | 'tab' | 'stack' | 'window';
  *
  * @part base - The panel surface.
  * @part header - The panel header.
- * @part drag-handle - The relocation drag handle.
+ * @part drag-handle - The relocation or reorder grip handle.
  * @part icon - The icon wrapper.
  * @part title - The default title.
  * @part actions - Header actions wrapper.
@@ -64,6 +65,7 @@ export class LmPanel extends LumbreElement {
     closable: { type: Boolean, reflect: true },
     detachable: { type: Boolean, reflect: true },
     relocatable: { type: Boolean, reflect: true },
+    reorderable: { type: Boolean, reflect: true },
     collapsible: { type: Boolean, reflect: true },
     collapsed: { type: Boolean, reflect: true },
     noHeader: { attribute: 'no-header', type: Boolean, reflect: true },
@@ -93,6 +95,8 @@ export class LmPanel extends LumbreElement {
   declare detachable: boolean;
   /** Shows the relocation drag handle. */
   declare relocatable: boolean;
+  /** Shows the reorder drag handle inside a panel zone. */
+  declare reorderable: boolean;
   /** Shows the collapse control. */
   declare collapsible: boolean;
   /** Collapses the content locally. */
@@ -126,6 +130,7 @@ export class LmPanel extends LumbreElement {
     this.closable = false;
     this.detachable = false;
     this.relocatable = false;
+    this.reorderable = false;
     this.collapsible = false;
     this.collapsed = false;
     this.noHeader = false;
@@ -197,6 +202,7 @@ export class LmPanel extends LumbreElement {
           this.closable ||
           this.detachable ||
           this.relocatable ||
+          this.reorderable ||
           this.collapsible ||
           this.hasSlottedHeader()));
 
@@ -241,13 +247,13 @@ export class LmPanel extends LumbreElement {
       ?hidden=${!inDisclosure && this.panelMode === 'tab'}
     >
       ${
-        this.relocatable
+        this.relocatable || this.reorderable
           ? html`<span
               part="drag-handle"
               class="drag-handle"
               aria-hidden="true"
               @click=${this.stopDisclosureToggle}
-              >⠿</span
+              >${gripIcon}</span
             >`
           : nothing
       }

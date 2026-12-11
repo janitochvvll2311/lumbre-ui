@@ -16912,6 +16912,18 @@
             },
             {
               "kind": "field",
+              "name": "reorderable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables reordering panels inside their zone.",
+              "default": "false",
+              "attribute": "reorderable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "autoCreated",
               "privacy": "public",
               "type": {
@@ -17369,6 +17381,24 @@
                   "name": "path",
                   "type": {
                     "text": "EventTarget[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "interactiveEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
                   }
                 }
               ]
@@ -17935,6 +17965,15 @@
               "fieldName": "relocatable"
             },
             {
+              "name": "reorderable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables reordering panels inside their zone.",
+              "default": "false",
+              "fieldName": "reorderable"
+            },
+            {
               "name": "auto-created",
               "type": {
                 "text": "boolean"
@@ -18175,6 +18214,18 @@
             },
             {
               "kind": "field",
+              "name": "reorderable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables pointer and keyboard reordering inside the zone.",
+              "default": "false",
+              "attribute": "reorderable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "single",
               "privacy": "public",
               "type": {
@@ -18225,6 +18276,22 @@
               "privacy": "private",
               "readonly": true,
               "default": "new TabsController<LmTab, LmPanel>({ host: this, tabs: () => this.tabElements, panels: () => this.panels, selected: () => this.selected, select: (name) => this.select(name), focus: (tab) => tab.focus(), scrollIntoView: (tab) => tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }), syncPanel: (panel, tab, selected) => { if (!tab) { panel.selected = false; return; } panel.panelMode = 'tab'; panel.labelledBy = ''; panel.selected = selected; }, })"
+            },
+            {
+              "kind": "field",
+              "name": "reorderPanelOrder",
+              "type": {
+                "text": "string[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "reorder",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ReorderGesture<HTMLElement>(this, { items: () => (this.layout === 'tabs' ? this.tabElements : this.panels), enabled: () => this.reorderable && !(this.relocatable && this.closest('lm-panel-group')), handle: (item) => this.reorderHandle(item), canStart: (event) => !this.interactiveEvent(event), axis: () => (this.layout === 'tabs' ? 'x' : 'y'), insert: (item, target, after) => this.insertReordered(item, target, after), scrollContainer: () => this.reorderScrollContainer(), onDragStart: () => { this.reorderPanelOrder = this.panels.map((panel) => panel.name); this.setAttribute('data-reordering', ''); }, onDragEnd: () => this.removeAttribute('data-reordering'), onReorder: ({ item, from, to }) => this.finishReorder(item, from, to), })"
             },
             {
               "kind": "field",
@@ -18398,6 +18465,112 @@
                   "name": "element",
                   "type": {
                     "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "reorderHandle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Element | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "interactiveEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "insertReordered",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "HTMLElement | null"
+                  }
+                },
+                {
+                  "name": "after",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "reorderScrollContainer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "finishReorder",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "number"
                   }
                 }
               ]
@@ -18610,6 +18783,24 @@
             },
             {
               "kind": "method",
+              "name": "handleReorderKeydown",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "tabFromEvent",
               "privacy": "private",
               "return": {
@@ -18691,6 +18882,10 @@
             {
               "description": "Emitted when a panel or zone resize crosses its limits.",
               "name": "lm-panel-resize-limit"
+            },
+            {
+              "description": "Emitted after reordering a panel inside the zone.",
+              "name": "lm-panel-reorder"
             }
           ],
           "attributes": [
@@ -18755,6 +18950,15 @@
               "description": "Enables relocation handles on panels and tabs.",
               "default": "false",
               "fieldName": "relocatable"
+            },
+            {
+              "name": "reorderable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Enables pointer and keyboard reordering inside the zone.",
+              "default": "false",
+              "fieldName": "reorderable"
             },
             {
               "name": "single",
@@ -18900,7 +19104,7 @@
               "name": "header"
             },
             {
-              "description": "The relocation drag handle.",
+              "description": "The relocation or reorder grip handle.",
               "name": "drag-handle"
             },
             {
@@ -19074,6 +19278,18 @@
               "description": "Shows the relocation drag handle.",
               "default": "false",
               "attribute": "relocatable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "reorderable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the reorder drag handle inside a panel zone.",
+              "default": "false",
+              "attribute": "reorderable",
               "reflects": true
             },
             {
@@ -19380,6 +19596,15 @@
               "description": "Shows the relocation drag handle.",
               "default": "false",
               "fieldName": "relocatable"
+            },
+            {
+              "name": "reorderable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the reorder drag handle inside a panel zone.",
+              "default": "false",
+              "fieldName": "reorderable"
             },
             {
               "name": "collapsible",
@@ -24392,6 +24617,28 @@
           "declaration": {
             "name": "LmSelect",
             "module": "packages/components/src/select/select.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/shared/grip-icon.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "gripIcon",
+          "default": "svg`<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\" > <circle cx=\"9\" cy=\"6\" r=\"1.35\" /> <circle cx=\"15\" cy=\"6\" r=\"1.35\" /> <circle cx=\"9\" cy=\"12\" r=\"1.35\" /> <circle cx=\"15\" cy=\"12\" r=\"1.35\" /> <circle cx=\"9\" cy=\"18\" r=\"1.35\" /> <circle cx=\"15\" cy=\"18\" r=\"1.35\" /> </svg>`",
+          "description": "Decorative grip used by draggable panel and tab handles."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "gripIcon",
+          "declaration": {
+            "name": "gripIcon",
+            "module": "packages/components/src/shared/grip-icon.ts"
           }
         }
       ]

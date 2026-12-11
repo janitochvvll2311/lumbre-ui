@@ -138,6 +138,7 @@ export const panelStyles = css`
   }
 
   .drag-handle {
+    display: inline-flex;
     flex: none;
     color: var(--lm-color-text-muted, #5b6472);
     font-size: 1rem;
@@ -150,6 +151,12 @@ export const panelStyles = css`
 
   .drag-handle:hover {
     opacity: 0.9;
+  }
+
+  .drag-handle svg {
+    display: block;
+    inline-size: 1rem;
+    block-size: 1rem;
   }
 
   .title {

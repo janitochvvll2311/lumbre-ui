@@ -108,6 +108,7 @@ export const tabStyles = css`
   }
 
   .drag-handle {
+    display: inline-flex;
     flex: none;
     color: var(--lm-color-text-muted, #5b6472);
     font-size: 1rem;
@@ -116,6 +117,12 @@ export const tabStyles = css`
     opacity: 0.55;
     touch-action: none;
     user-select: none;
+  }
+
+  .drag-handle svg {
+    display: block;
+    inline-size: 1rem;
+    block-size: 1rem;
   }
 
   .drag-handle:hover {

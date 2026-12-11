@@ -27,6 +27,13 @@ function createGroup(): { group: LmPanelGroup; zones: LmPanelZone[] } {
   return { group, zones: [...group.querySelectorAll('lm-panel-zone')] };
 }
 
+function zoneDragHandle(zone: LmPanelZone): HTMLElement {
+  const tab = zone.shadowRoot?.querySelector('lm-tab');
+  const handle = tab?.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+  if (!handle) throw new Error('Missing drag handle');
+  return handle;
+}
+
 afterEach(() => {
   document.body.replaceChildren();
 });
@@ -43,8 +50,7 @@ describe('lm-panel-group in the browser', () => {
     const { group, zones } = createGroup();
     group.relocatable = true;
     await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
-    const handle = zones[0]?.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
-    if (!handle) throw new Error('Missing drag handle');
+    const handle = zoneDragHandle(zones[0]!);
     const left = zones[0]!;
     const right = zones[1]!;
     const handleRect = handle.getBoundingClientRect();
@@ -117,8 +123,7 @@ describe('lm-panel-group in the browser', () => {
     const source = zones.find((zone) => zone.name === 'top-left');
     const target = zones.find((zone) => zone.name === 'bottom-right');
     if (!source || !target) throw new Error('Missing zones');
-    const handle = source.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
-    if (!handle) throw new Error('Missing drag handle');
+    const handle = zoneDragHandle(source);
     const handleRect = handle.getBoundingClientRect();
     const targetRect = target.getBoundingClientRect();
 
@@ -185,9 +190,9 @@ describe('lm-panel-group in the browser', () => {
     await group.updateComplete;
     const zone = group.querySelector('lm-panel-zone') as LmPanelZone;
     await zone.updateComplete;
-    const handle = zone.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    const handle = zoneDragHandle(zone);
     const tabs = [...zone.shadowRoot!.querySelectorAll<HTMLElement>('[role="tab"]')];
-    if (!handle || !tabs[2]) throw new Error('Missing elements');
+    if (!tabs[2]) throw new Error('Missing elements');
     const handleRect = handle.getBoundingClientRect();
     const targetRect = tabs[2]!.getBoundingClientRect();
 
@@ -270,8 +275,7 @@ describe('lm-panel-group in the browser', () => {
     const panel = left.panels[0]!;
     const onDetach = vi.fn();
     group.addEventListener('lm-panel-detach', onDetach);
-    const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
-    if (!handle) throw new Error('Missing drag handle');
+    const handle = zoneDragHandle(left);
     const rect = handle.getBoundingClientRect();
 
     handle.dispatchEvent(
