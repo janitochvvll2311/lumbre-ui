@@ -652,7 +652,7 @@ Estado: **en curso**.
 - [x] SSR completo: render determinista de todos los componentes, viewport inicial, hidratación de todos los fixtures y pruebas SSR de los wrappers React y Vue.
 - [x] Hidratación SSR con tests de browser: valores de formulario, foco y superficies de overlay.
 - [ ] Catálogos de locale completos y traducciones adicionales.
-- [ ] Documentación pública.
+- [x] Documentación pública.
 - [ ] Set de iconos propio.
 - [ ] Congelación de API y release `1.0.0`.
 
@@ -694,7 +694,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 1. Mantener actualizado el estado en `PLAN.md` y `README.md`.
 2. Cerrar la Fase 4: validar la fase con las apps piloto. La receta tabla ↔ tarjetas ya está documentada y `lm-combobox` queda descartado.
 3. Completar SSR: snapshots estables, viewport inicial y frameworks; la hidratación ya tiene tests de browser.
-4. Avanzar la Fase 5: wrappers Vue, catálogos de locale, set de iconos propio y congelación de API.
+4. Avanzar la Fase 5: catálogos de locale, set de iconos propio y congelación de API.
 5. Proteger `main` al llegar a la fase de publicación del repositorio y cerrar la política de contribución/DCO.
 
 ## 15. Decisiones de diseño y proceso

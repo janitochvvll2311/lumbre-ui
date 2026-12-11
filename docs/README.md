@@ -2,6 +2,8 @@
 
 Normative contracts live here. They are written in English because they are part of the public project documentation; the plan and ADRs remain in Spanish.
 
+The same pages are published by `apps/docs` (`bun run dev:docs`), which adds navigation and a generated API reference alongside the Markdown sources.
+
 ## Contracts
 
 - [API guidelines](./api-guidelines.md) — public surface, naming, state, events, composition, DoD.
