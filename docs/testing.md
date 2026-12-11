@@ -100,6 +100,14 @@ framework must replay before hydration, and nested tree discovery after
 hydration. The test runs when the browser supports `setHTMLUnsafe` and is
 skipped otherwise.
 
+## Pseudo-locale
+
+`test-utils/pseudo-locale.ts` configures an `en-XA` test locale whose templates
+wrap the Spanish catalog in expansion markers. The browser test in
+`packages/components/src/pseudo-locale.browser.test.ts` renders representative
+pickers, the dropzone and the spinner at mobile width and fails on horizontal
+overflow.
+
 ## Size budget
 
 `.size-limit.json` defines a brotli budget per published entry. Entries are
