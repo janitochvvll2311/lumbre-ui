@@ -65,7 +65,7 @@ private viewport = new ViewportController(this, { reflect: true });
 - `subscribe(listener)`: called when the mode changes.
 - `reflect`: writes `data-viewport` to the host for shadow CSS.
 
-See [Responsive](../responsive.md).
+See [Responsive](./responsive.md).
 
 ## PresentationController
 

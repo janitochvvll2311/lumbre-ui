@@ -18,6 +18,7 @@ Normative contracts live here. They are written in English because they are part
 ## Guides
 
 - [Component catalog](./component-catalog.md) — usage, composition and keep/drop review.
+- [Table ↔ cards recipe](./recipes/table-cards.md) — responsive switch from a table to cards.
 - [Core](./core.md)
 - [Router](./router.md)
 - [React](./react.md)

@@ -111,5 +111,6 @@ table.columns = [
 
 ## Related
 
+- [Table ↔ cards recipe](../recipes/table-cards.md)
 - [List](./list.md)
 - [Pagination](./pagination.md)

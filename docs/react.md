@@ -110,6 +110,6 @@ custom element directly.
 
 ## Related
 
-- [Core](../core.md)
-- [SSR](../ssr.md)
-- [API guidelines](../api-guidelines.md)
+- [Core](./core.md)
+- [SSR](./ssr.md)
+- [API guidelines](./api-guidelines.md)

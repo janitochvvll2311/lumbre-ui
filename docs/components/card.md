@@ -73,7 +73,8 @@ import '@lumbre-ui/components/card';
 
 ## Related
 
+- [Table ↔ cards recipe](../recipes/table-cards.md)
 - [Badge](./badge.md)
 - [Divider](./divider.md)
-- [Stack](./stack.md)
+- [Column](./column.md)
 - [Accessibility](../accessibility.md)

@@ -81,6 +81,6 @@ A `min` of `16rem` gives two columns in a 640px container and three in a 960px o
 
 ## Related
 
-- [Stack](./stack.md)
-- [Cluster](./cluster.md)
+- [Column](./column.md)
+- [Row](./row.md)
 - [Responsive](../responsive.md)

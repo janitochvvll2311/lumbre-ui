@@ -232,5 +232,5 @@ On the server, `enter` hooks are skipped: they are client-side navigation work. 
 ## Related
 
 - [Core](./core.md)
-- [Accessibility](../accessibility.md)
-- [ADR 0005](../adr/0005-router.md)
+- [Accessibility](./accessibility.md)
+- [ADR 0005](./adr/0005-router.md)
