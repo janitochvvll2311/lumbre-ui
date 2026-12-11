@@ -6,6 +6,7 @@ import {
   DisclosureGroupController,
   LumbreElement,
   ResizeGesture,
+  TabsController,
   type ResizeOrientation,
 } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
@@ -13,8 +14,6 @@ import { panelZoneStyles } from './panel-zone.styles.js';
 import '../scrollbar/scrollbar.js';
 import type { LmPanel } from '../panel/panel.js';
 import '../tabs/tab.js';
-import '../tabs/tabs.js';
-import type { LmTabs } from '../tabs/tabs.js';
 import type { LmTab } from '../tabs/tab.js';
 import { emitResizeLimit, fitSizes, limitsOf, type ResizablePanelNode } from '../panel/resize.js';
 
@@ -95,6 +94,24 @@ export class LmPanelZone extends LumbreElement {
   /** Maximum percentage size assigned by the parent group. */
   declare maxSize: number;
 
+  private readonly tabsController = new TabsController<LmTab, LmPanel>({
+    host: this,
+    tabs: () => this.tabElements,
+    panels: () => this.panels,
+    selected: () => this.selected,
+    select: (name) => this.select(name),
+    focus: (tab) => tab.focus(),
+    scrollIntoView: (tab) => tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }),
+    syncPanel: (panel, tab, selected) => {
+      if (!tab) {
+        panel.selected = false;
+        return;
+      }
+      panel.panelMode = 'tab';
+      panel.labelledBy = '';
+      panel.selected = selected;
+    },
+  });
   private readonly stackDisclosure = new DisclosureGroupController<LmPanel>({
     items: () => this.panels.filter((panel) => panel.collapsible),
     single: () => this.single,
@@ -138,10 +155,14 @@ export class LmPanelZone extends LumbreElement {
     );
   }
 
+  /** Tab triggers created by the zone, in DOM order. @internal */
+  get tabElements(): LmTab[] {
+    return Array.from(this.shadowRoot?.querySelectorAll<LmTab>('lm-tab') ?? []);
+  }
+
   /** Bounding rectangle of the tab strip, or null when stacked. */
   get tabStripRect(): DOMRect | null {
-    const tabs = this.shadowRoot?.querySelector<LmTabs>('lm-tabs');
-    const strip = tabs?.shadowRoot?.querySelector<HTMLElement>('[part~="tablist"]');
+    const strip = this.shadowRoot?.querySelector<HTMLElement>('[part~="tablist"]');
     return strip ? strip.getBoundingClientRect() : null;
   }
 
@@ -164,14 +185,18 @@ export class LmPanelZone extends LumbreElement {
     super.connectedCallback();
     this.addEventListener('lm-panel-close', this.handleClose);
     this.addEventListener('lm-panel-collapse-request', this.handlePanelCollapse);
-    this.addEventListener('keydown', this.handleStackKeydown);
+    this.addEventListener('lm-close', this.handleTabClose);
+    this.addEventListener('click', this.handleTabClick);
+    this.addEventListener('keydown', this.handleKeydown);
     this.addEventListener('pointerdown', this.handlePointerDown);
   }
 
   override disconnectedCallback(): void {
     this.removeEventListener('lm-panel-close', this.handleClose);
     this.removeEventListener('lm-panel-collapse-request', this.handlePanelCollapse);
-    this.removeEventListener('keydown', this.handleStackKeydown);
+    this.removeEventListener('lm-close', this.handleTabClose);
+    this.removeEventListener('click', this.handleTabClick);
+    this.removeEventListener('keydown', this.handleKeydown);
     this.removeEventListener('pointerdown', this.handlePointerDown);
     this.resizable.destroy();
     super.disconnectedCallback();
@@ -203,14 +228,15 @@ export class LmPanelZone extends LumbreElement {
     return html`<div part="base" class="base">
         ${
           tabs
-            ? html`<lm-tabs
-                part="tablist"
-                class="tablist"
-                .selected=${this.selected}
-                .label=${this.label || msg('Panels', { id: 'panelZone.label' })}
-                @lm-change=${this.handleTabsChange}
-                @lm-close=${this.handleTabClose}
-              ></lm-tabs>`
+            ? html`<lm-scrollbar part="tablist" class="tablist" .focusable=${false}>
+                <div
+                  part="tablist-track"
+                  class="tablist-track"
+                  role="tablist"
+                  aria-orientation="horizontal"
+                  aria-label=${this.label || msg('Panels', { id: 'panelZone.label' })}
+                ></div>
+              </lm-scrollbar>`
             : nothing
         }
         ${
@@ -239,14 +265,13 @@ export class LmPanelZone extends LumbreElement {
   }
 
   private syncTabs(): void {
-    const tabsElement = this.shadowRoot?.querySelector<LmTabs>('lm-tabs');
-    if (!tabsElement) return;
+    if (this.layout !== 'tabs') return;
+    const track = this.shadowRoot?.querySelector<HTMLElement>('[part~="tablist-track"]');
+    if (!track) return;
 
     const panels = this.panels;
     const tabs = new Map<string, LmTab>();
-    for (const tab of tabsElement.querySelectorAll<LmTab>('lm-tab')) {
-      tabs.set(tab.name, tab);
-    }
+    for (const tab of this.tabElements) tabs.set(tab.name, tab);
 
     for (const panel of panels) {
       let tab = tabs.get(panel.name);
@@ -255,13 +280,11 @@ export class LmPanelZone extends LumbreElement {
         tab.name = panel.name;
         tab.setAttribute('exportparts', 'base: tab, close: tab-close');
         tab.setAttribute('data-lm-panel-tab', '');
-        tabsElement.append(tab);
+        track.append(tab);
         tabs.set(panel.name, tab);
       }
       tab.dataset.panelName = panel.name;
-      tab.id = this.tabId(panel);
       tab.closable = panel.closable;
-      tab.selected = panel.name === this.selected;
       this.updateTabContent(tab, panel);
     }
 
@@ -273,11 +296,20 @@ export class LmPanelZone extends LumbreElement {
     for (const panel of panels) {
       const tab = tabs.get(panel.name);
       if (!tab) continue;
-      if (tabsElement.children[index] !== tab) {
-        tabsElement.insertBefore(tab, tabsElement.children[index] ?? null);
+      if (track.children[index] !== tab) {
+        track.insertBefore(tab, track.children[index] ?? null);
       }
       index += 1;
     }
+
+    const selected = this.tabsController.resolveSelected();
+    if (selected !== this.selected) this.selected = selected;
+    this.tabsController.sync(selected);
+
+    // Tabs live in the zone shadow root while panels are light-DOM children,
+    // so `aria-controls` would be an invalid cross-root IDREF. Panels carry
+    // their own `aria-label` from the heading instead.
+    for (const tab of this.tabElements) tab.controls = '';
   }
 
   private updateTabContent(tab: LmTab, panel: LmPanel): void {
@@ -327,10 +359,12 @@ export class LmPanelZone extends LumbreElement {
       this.layout === 'tabs'
         ? [...(this.shadowRoot?.querySelectorAll<HTMLElement>('[data-lm-panel-tab]') ?? [])]
         : this.panels;
-    const tabsElement =
-      this.layout === 'tabs' ? this.shadowRoot?.querySelector<LmTabs>('lm-tabs') : null;
+    const track =
+      this.layout === 'tabs'
+        ? this.shadowRoot?.querySelector<HTMLElement>('[part~="tablist-track"]')
+        : null;
     const tabByName = new Map(
-      [...(tabsElement?.querySelectorAll<HTMLElement>('lm-tab') ?? [])].map((tab) => [
+      [...(track?.querySelectorAll<HTMLElement>('lm-tab') ?? [])].map((tab) => [
         tab.getAttribute('name') ?? '',
         tab,
       ]),
@@ -339,13 +373,13 @@ export class LmPanelZone extends LumbreElement {
     animateFlip(elements, () => {
       this.insertBefore(panel, remaining[targetIndex] ?? null);
       this.sync();
-      if (tabsElement) {
+      if (track) {
         let index = 0;
         for (const candidate of this.panels) {
           const tab = tabByName.get(candidate.name);
           if (!tab) continue;
-          if (tabsElement.children[index] !== tab) {
-            tabsElement.insertBefore(tab, tabsElement.children[index] ?? null);
+          if (track.children[index] !== tab) {
+            track.insertBefore(tab, track.children[index] ?? null);
           }
           index += 1;
         }
@@ -503,10 +537,6 @@ export class LmPanelZone extends LumbreElement {
     this.stackDisclosure.sync();
   }
 
-  private tabId(panel: LmPanel): string {
-    return panel.id ? `${panel.id}-tab` : '';
-  }
-
   private labelOf(panel: LmPanel): string {
     const header = panel.querySelector('[slot="header"]');
     return (
@@ -634,6 +664,34 @@ export class LmPanelZone extends LumbreElement {
     });
   };
 
+  private readonly handleKeydown = (event: KeyboardEvent): void => {
+    if (this.layout !== 'tabs') {
+      this.handleStackKeydown(event);
+      return;
+    }
+    const tab = this.tabFromEvent(event);
+    if (tab) this.tabsController.handleKeydown(event, tab);
+  };
+
+  private tabFromEvent(event: Event): LmTab | null {
+    const tab = event
+      .composedPath()
+      .find(
+        (node): node is LmTab =>
+          node instanceof HTMLElement &&
+          node.localName === 'lm-tab' &&
+          this.tabElements.includes(node as LmTab),
+      );
+    return tab ?? null;
+  }
+
+  private readonly handleTabClick = (event: Event): void => {
+    if (this.layout !== 'tabs') return;
+    const tab = this.tabFromEvent(event);
+    if (!tab || tab.disabled) return;
+    this.select(tab.name);
+  };
+
   private readonly handleStackKeydown = (event: KeyboardEvent): void => {
     if (this.layout !== 'stack') return;
 
@@ -703,12 +761,9 @@ export class LmPanelZone extends LumbreElement {
     queueMicrotask(() => this.removePanel(panel.name, wasSelected));
   };
 
-  private readonly handleTabsChange = (event: CustomEvent<{ name: string }>): void => {
-    this.select(event.detail.name);
-  };
-
-  private readonly handleTabClose = (event: CustomEvent<{ name: string }>): void => {
-    const panel = this.panels.find((candidate) => candidate.name === event.detail.name);
+  private readonly handleTabClose = (event: Event): void => {
+    const detail = (event as CustomEvent<{ name: string }>).detail;
+    const panel = this.panels.find((candidate) => candidate.name === detail?.name);
     if (panel) this.requestClose(panel);
   };
 }

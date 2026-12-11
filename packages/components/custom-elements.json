@@ -18221,6 +18221,13 @@
             },
             {
               "kind": "field",
+              "name": "tabsController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new TabsController<LmTab, LmPanel>({ host: this, tabs: () => this.tabElements, panels: () => this.panels, selected: () => this.selected, select: (name) => this.select(name), focus: (tab) => tab.focus(), scrollIntoView: (tab) => tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }), syncPanel: (panel, tab, selected) => { if (!tab) { panel.selected = false; return; } panel.panelMode = 'tab'; panel.labelledBy = ''; panel.selected = selected; }, })"
+            },
+            {
+              "kind": "field",
               "name": "stackDisclosure",
               "privacy": "private",
               "readonly": true,
@@ -18445,24 +18452,6 @@
             },
             {
               "kind": "method",
-              "name": "tabId",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "panel",
-                  "type": {
-                    "text": "LmPanel"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
               "name": "labelOf",
               "privacy": "private",
               "return": {
@@ -18615,6 +18604,36 @@
             },
             {
               "kind": "field",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "tabFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTab | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleTabClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "handleStackKeydown",
               "privacy": "private",
               "readonly": true
@@ -18646,12 +18665,6 @@
             {
               "kind": "field",
               "name": "handleClose",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleTabsChange",
               "privacy": "private",
               "readonly": true
             },
@@ -27257,6 +27270,13 @@
               "default": "false",
               "attribute": "reorderable",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tabsController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new TabsController<LmTab, LmPanel>({ host: this, tabs: () => this.tabs, panels: () => this.panels, selected: () => this.selected, select: (name) => this.select(name), focus: (tab) => tab.focus(), scrollIntoView: (tab) => tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }), syncTab: (tab) => { if (tab.dragHandle !== this.reorderable) tab.dragHandle = this.reorderable; }, syncPanel: (panel, tab, selected) => { if (!tab) { panel.selected = false; return; } panel.panelMode = 'tab'; panel.labelledBy = tab.id; panel.selected = selected; }, })"
             },
             {
               "kind": "field",

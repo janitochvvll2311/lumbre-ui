@@ -14,6 +14,12 @@ export {
   type DisclosureGroupOptions,
   type DisclosureGroupOrientation,
 } from './disclosure-group.js';
+export {
+  TabsController,
+  type TabsControllerOptions,
+  type TabsItem,
+  type TabsPanelItem,
+} from './tabs.js';
 export { createId, resetIdCounter } from './id.js';
 export { lockBodyScroll } from './scroll-lock.js';
 export { prefersContrast, prefersReducedMotion } from './media.js';
