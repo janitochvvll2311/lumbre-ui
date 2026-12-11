@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **`0.1.1` publicado con OIDC y provenance; repositorio público; Fases 1–3.5 completadas, Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table`, `lm-tree`, `lm-calendar`, `lm-date-picker`, `lm-date-range-picker`, `lm-time-list`, `lm-time-picker`, `lm-timezone-list`, `lm-timezone-picker`, `lm-color-swatch`, `lm-color-picker`, `lm-dropzone`, `lm-file-picker`, `lm-file-icon`, `lm-file-preview`, `lm-flag`, `lm-format-phone` y `lm-phone-input` ya están implementados; quedan la validación con apps piloto y la receta tabla ↔ tarjetas. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. `main` está protegida; CI, Dependabot, secret scanning y CodeQL están activos. Deuda de Fase 0 cerrada.
+> Estado: **`0.1.1` publicado con OIDC y provenance; repositorio público; Fases 1–3.5 completadas, Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table`, `lm-tree`, `lm-calendar`, `lm-date-picker`, `lm-date-range-picker`, `lm-time-list`, `lm-time-picker`, `lm-timezone-list`, `lm-timezone-picker`, `lm-color-swatch`, `lm-color-picker`, `lm-dropzone`, `lm-file-picker`, `lm-file-icon`, `lm-file-preview`, `lm-flag`, `lm-format-phone` y `lm-phone-input` ya están implementados; queda la validación con apps piloto. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. `main` está protegida; CI, Dependabot, secret scanning y CodeQL están activos. Deuda de Fase 0 cerrada.
 > Rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -635,7 +635,7 @@ Estado: **en curso**.
 - [ ] `lm-map` — vista de mapas con capas, marcadores y controles de zoom.
 - [ ] `lm-chart` — gráficos accesibles con ejes, series, tooltip y leyenda.
 - [ ] Validar la fase con las apps piloto antes de cerrarla.
-- [ ] Documentar la receta tabla ↔ tarjetas.
+- [x] Documentar la receta tabla ↔ tarjetas en [docs/recipes/table-cards.md](./docs/recipes/table-cards.md).
 
 Solo se implementa lo que las apps propias necesiten; son los componentes de mayor coste de accesibilidad y mantenimiento. Combobox y date-picker son adaptativos.
 
@@ -691,7 +691,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 ## 14. Próximos pasos
 
 1. Mantener actualizado el estado en `PLAN.md` y `README.md`.
-2. Cerrar la Fase 4: implementar `lm-date-picker` si las apps piloto lo necesitan, validar la fase y documentar la receta tabla ↔ tarjetas. `lm-combobox` queda descartado.
+2. Cerrar la Fase 4: validar la fase con las apps piloto. La receta tabla ↔ tarjetas ya está documentada y `lm-combobox` queda descartado.
 3. Completar SSR: snapshots estables, viewport inicial y frameworks; la hidratación ya tiene tests de browser.
 4. Avanzar la Fase 5: wrappers Vue, catálogos de locale, set de iconos propio y congelación de API.
 5. Proteger `main` al llegar a la fase de publicación del repositorio y cerrar la política de contribución/DCO.

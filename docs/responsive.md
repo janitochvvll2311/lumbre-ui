@@ -133,7 +133,8 @@ Overlay controls accept `presentation="auto|popover|sheet"`:
 
 `lm-tooltip` exposes `trigger="hover|focus|click"`. It never becomes a modal.
 
-Tables adapt to cards through a documented recipe, not a modal.
+Tables adapt to cards through the
+[table ↔ cards recipe](./recipes/table-cards.md), not a modal.
 
 ## 9. SSR
 
