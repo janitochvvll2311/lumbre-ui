@@ -10,12 +10,13 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "bun run build:tokens && bun run build:core && bun run build:router && bun run build:icons && bun run build:components && bun run build:cem && bun run build:react && bun run build:docs && bun run build:playground",
+    "build": "bun run build:tokens && bun run build:core && bun run build:router && bun run build:icons && bun run build:components && bun run build:cem && bun run build:react && bun run build:vue && bun run build:docs && bun run build:playground",
     "build:tokens": "cd packages/tokens && bun run build",
     "build:core": "cd packages/core && bun run build",
     "build:router": "cd packages/router && bun run build",
     "build:components": "cd packages/components && bun run build",
     "build:react": "bun run react:generate && cd packages/react && bun run build",
+    "build:vue": "bun run vue:generate && cd packages/vue && bun run build",
     "build:cem": "cem analyze --config custom-elements-manifest.config.mjs",
     "build:docs": "cd apps/docs && bun run build",
     "check:cem": "bun run build:cem && bun scripts/check-cem.mjs",
@@ -25,6 +26,8 @@
     "check:i18n": "bun run i18n:extract && bun run i18n:build && git diff --exit-code -- xliff packages/core/src/generated",
     "react:generate": "bun scripts/generate-react-wrappers.mjs",
     "check:react": "bun run react:generate && git diff --exit-code -- packages/react/src",
+    "vue:generate": "bun scripts/generate-vue-wrappers.mjs",
+    "check:vue": "bun run vue:generate && git diff --exit-code -- packages/vue/src",
     "build:playground": "cd apps/playground && bun run build",
     "pack:check": "for dir in packages/*; do (cd \"$dir\" && bun pm pack --dry-run) || exit 1; done",
     "dev": "bun run build:tokens && bun run build:core && bun run build:router && bun run build:components && cd apps/playground && bun run dev",
@@ -73,7 +76,8 @@
     "typescript-eslint": "^8.74.0",
     "vite": "^8.4.1",
     "vite-plugin-dts": "^5.1.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "vue": "^3.5.0"
   },
   "customElements": "packages/components/custom-elements.json"
 }

@@ -59,7 +59,7 @@ jobs:
             exit 1
           fi
 
-          for pkg in tokens core router components react; do
+          for pkg in tokens core router components react vue; do
             actual=$(node -p "require('./packages/$pkg/package.json').version")
             if [ "$actual" != "$VERSION" ]; then
               echo "packages/$pkg is $actual, expected $VERSION."
@@ -67,11 +67,13 @@ jobs:
             fi
           done
 
-          peer=$(node -p "require('./packages/react/package.json').peerDependencies['@lumbre-ui/components']")
-          if [ "$peer" != "$VERSION" ]; then
-            echo "React peer dependency is $peer, expected $VERSION."
-            exit 1
-          fi
+          for framework in react vue; do
+            peer=$(node -p "require('./packages/$framework/package.json').peerDependencies['@lumbre-ui/components']")
+            if [ "$peer" != "$VERSION" ]; then
+              echo "$framework peer dependency is $peer, expected $VERSION."
+              exit 1
+            fi
+          done
 
       - name: Typecheck
         run: bun run typecheck
@@ -88,7 +90,7 @@ jobs:
       - name: Pack
         run: |
           rm -rf .pack
-          for pkg in tokens core router components react; do
+          for pkg in tokens core router components react vue; do
             (cd "packages/$pkg" && bun pm pack --destination ../../.pack)
           done
 
@@ -97,7 +99,7 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
         run: |
-          for pkg in tokens core router components react; do
+          for pkg in tokens core router components react vue; do
             tgz=$(ls .pack/lumbre-ui-"$pkg"-"$VERSION".tgz)
             tar -tzf "$tgz" >/dev/null
             echo "$tgz is readable."
@@ -109,7 +111,7 @@ jobs:
           VERSION: ${{ inputs.version }}
           TAG: ${{ inputs.tag }}
         run: |
-          for pkg in tokens core router components react; do
+          for pkg in tokens core router components react vue; do
             tgz=$(ls .pack/lumbre-ui-"$pkg"-"$VERSION".tgz)
             npm publish "$tgz" --access public --tag "$TAG" --provenance
           done
@@ -120,7 +122,7 @@ jobs:
           VERSION: ${{ inputs.version }}
           TAG: ${{ inputs.tag }}
         run: |
-          for pkg in tokens core router components react; do
+          for pkg in tokens core router components react vue; do
             published=''
             for attempt in $(seq 1 30); do
               published=$(npm view "@lumbre-ui/$pkg@$TAG" version 2>/dev/null || true)

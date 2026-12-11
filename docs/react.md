@@ -111,5 +111,6 @@ custom element directly.
 ## Related
 
 - [Core](./core.md)
+- [Vue](./vue.md)
 - [SSR](./ssr.md)
 - [API guidelines](./api-guidelines.md)

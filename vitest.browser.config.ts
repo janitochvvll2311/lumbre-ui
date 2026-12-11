@@ -57,6 +57,7 @@ export default defineConfig({
       'react',
       'react-dom/client',
       '@lit/react',
+      'vue',
     ],
   },
   resolve: {

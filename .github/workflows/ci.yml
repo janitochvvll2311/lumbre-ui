@@ -73,6 +73,9 @@ jobs:
       - name: Check React wrappers
         run: bun run check:react
 
+      - name: Check Vue wrappers
+        run: bun run check:vue
+
       - name: Check icons
         run: bun run check:icons
 

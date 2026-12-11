@@ -390,6 +390,19 @@
     "ignore": ["react", "react/*", "@lit/react", "@lumbre-ui/components", "@lumbre-ui/components/*"]
   },
   {
+    "name": "@lumbre-ui/vue",
+    "path": "packages/vue/dist/index.js",
+    "limit": "3 kB",
+    "ignore": [
+      "vue",
+      "vue/*",
+      "@lit-labs/vue-utils",
+      "@lit-labs/vue-utils/*",
+      "@lumbre-ui/components",
+      "@lumbre-ui/components/*"
+    ]
+  },
+  {
     "name": "lm-format-bytes",
     "path": "packages/components/dist/format-bytes/index.js",
     "limit": "1.5 kB",

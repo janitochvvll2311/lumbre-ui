@@ -10,10 +10,10 @@ and provenance; no long-lived npm token is stored in the repository.
 
 1. `main` is green in CI and clean.
 2. The version in every `packages/*/package.json` matches.
-3. `@lumbre-ui/react` points its `@lumbre-ui/components` peer dependency at that
-   same version.
+3. `@lumbre-ui/react` and `@lumbre-ui/vue` point their `@lumbre-ui/components`
+   peer dependency at that same version.
 4. Trusted publishing is configured once for every package:
-   `tokens`, `core`, `router`, `components` and `react`.
+   `tokens`, `core`, `router`, `components`, `react` and `vue`.
 
 The repository and workflow are `janitochvvll2311/lumbre-ui` and `release.yml`.
 
@@ -23,7 +23,7 @@ Run this once as an npm owner with 2FA enabled. The command opens a browser to
 complete the 2FA challenge; it does not work with a 2FA-bypass token.
 
 ```bash
-for pkg in tokens core router components react; do
+for pkg in tokens core router components react vue; do
   npm trust github "@lumbre-ui/$pkg" \
     --repo janitochvvll2311/lumbre-ui \
     --file release.yml \
@@ -36,7 +36,7 @@ done
 Verify the relationships:
 
 ```bash
-for pkg in tokens core router components react; do
+for pkg in tokens core router components react vue; do
   npm trust list "@lumbre-ui/$pkg"
 done
 ```
@@ -65,7 +65,7 @@ The workflow:
 The workflow verifies the registry at the end. To check manually:
 
 ```bash
-for pkg in tokens core router components react; do
+for pkg in tokens core router components react vue; do
   npm view "@lumbre-ui/$pkg" version
 done
 ```
@@ -80,7 +80,8 @@ bun add \
   @lumbre-ui/core@VERSION \
   @lumbre-ui/router@VERSION \
   @lumbre-ui/components@VERSION \
-  @lumbre-ui/react@VERSION
+  @lumbre-ui/react@VERSION \
+  @lumbre-ui/vue@VERSION
 ```
 
 ## Tag

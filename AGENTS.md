@@ -12,6 +12,7 @@ lockfile is `bun.lock` and Bun is the only package manager.
   with a focused entry point in `package.json` (`@lumbre-ui/components/button`);
   `src/index.ts` is the aggregate entry.
 - `packages/react` — React wrappers generated from the Custom Elements Manifest.
+- `packages/vue` — Vue wrappers generated from the Custom Elements Manifest.
 - `packages/router` — router package.
 - `apps/docs` — documentation site (port 5180).
 - `apps/playground` — development playground (port 5179).
@@ -53,7 +54,7 @@ bun x vitest run --config vitest.browser.config.ts packages/components/src/butto
 ```
 
 Builds are order-sensitive: tokens → core → router → icons → components → CEM →
-React → docs → playground. `dist/` is gitignored, but `size-limit` reads it, so
+React → Vue → docs → playground. `dist/` is gitignored, but `size-limit` reads it, so
 build the affected package before checking its budget.
 
 ## Generated files
@@ -67,11 +68,12 @@ Do not edit these by hand; regenerate and commit them with the source change:
 - `packages/core/src/generated/*` (`bun run i18n:build`); `xliff/es.xlf` is
   updated by `i18n:extract` and then translated
 - `packages/react/src/*` (`bun run build:cem && bun run react:generate`)
+- `packages/vue/src/*` (`bun run build:cem && bun run vue:generate`)
 - `apps/docs/src/generated/manifest.ts`
   (`bun run build:cem && bun run --cwd apps/docs generate`)
 
-`check:cem`, `check:docs`, `check:i18n`, `check:react`, `check:icons` and
-`check:flags` regenerate and fail on drift.
+`check:cem`, `check:docs`, `check:i18n`, `check:react`, `check:vue`, `check:icons`
+and `check:flags` regenerate and fail on drift.
 
 Adding a public component also means updating the manual entry lists in
 `packages/components/vite.config.ts`, `packages/components/package.json`
