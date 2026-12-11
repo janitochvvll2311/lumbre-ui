@@ -4,525 +4,6 @@
   "modules": [
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/accordion/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/alert/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/badge/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/breadcrumb/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/button/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/calendar/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/card/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/checkbox/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/color-picker/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/color-swatch/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/column/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/date-picker/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/date-range-picker/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/details/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/dialog/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/divider/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/drawer/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/dropzone/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/empty-state/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/field/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/file-icon/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/file-picker/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/file-preview/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/flag/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/form/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/format-bytes/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/format-date/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/format-number/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/format-phone/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/grid/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/icon/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/input/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/list/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/menu/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/option/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/phone-input/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/page-grid/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/pagination/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/panel/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/panel-zone/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/panel-group/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/popover/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/progress/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/radio/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/radio-group/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/relative-time/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/row/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/scrollbar/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/select/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/skeleton/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/slider/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/spinner/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/switch/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/table/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/tabs/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/textarea/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/time-list/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/time-picker/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/timezone-list/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/timezone-picker/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/toast/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/tooltip/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/tree/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/window/index.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/accordion/accordion.ts",
       "declarations": [
         {
@@ -2531,52 +2012,6 @@
       "declarations": [
         {
           "kind": "function",
-          "name": "parseISODate",
-          "return": {
-            "type": {
-              "text": "Date | null"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Parses a strict `YYYY-MM-DD` string into a UTC date, or returns `null`."
-        },
-        {
-          "kind": "function",
-          "name": "formatISODate",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "date",
-              "type": {
-                "text": "Date"
-              }
-            }
-          ],
-          "description": "Formats a date as a strict `YYYY-MM-DD` string."
-        },
-        {
-          "kind": "function",
-          "name": "todayISO",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "description": "Returns today's local date as `YYYY-MM-DD`."
-        },
-        {
-          "kind": "function",
           "name": "addDays",
           "return": {
             "type": {
@@ -2625,7 +2060,7 @@
         },
         {
           "kind": "function",
-          "name": "startOfMonth",
+          "name": "clampISODate",
           "return": {
             "type": {
               "text": "string"
@@ -2637,27 +2072,45 @@
               "type": {
                 "text": "string"
               }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              }
             }
           ],
-          "description": "Returns the first day of the month for an ISO date or month key."
+          "description": "Clamps an ISO date to inclusive `min` and `max` bounds."
         },
         {
           "kind": "function",
-          "name": "monthKey",
+          "name": "compareISODate",
           "return": {
             "type": {
-              "text": "string"
+              "text": "number"
             }
           },
           "parameters": [
             {
-              "name": "value",
+              "name": "a",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "b",
               "type": {
                 "text": "string"
               }
             }
           ],
-          "description": "Returns the ISO month key (`YYYY-MM`) for an ISO date."
+          "description": "Compares two ISO dates lexicographically."
         },
         {
           "kind": "function",
@@ -2697,27 +2150,21 @@
         },
         {
           "kind": "function",
-          "name": "compareISODate",
+          "name": "formatISODate",
           "return": {
             "type": {
-              "text": "number"
+              "text": "string"
             }
           },
           "parameters": [
             {
-              "name": "a",
+              "name": "date",
               "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "b",
-              "type": {
-                "text": "string"
+                "text": "Date"
               }
             }
           ],
-          "description": "Compares two ISO dates lexicographically."
+          "description": "Formats a date as a strict `YYYY-MM-DD` string."
         },
         {
           "kind": "function",
@@ -2751,7 +2198,7 @@
         },
         {
           "kind": "function",
-          "name": "clampISODate",
+          "name": "monthKey",
           "return": {
             "type": {
               "text": "string"
@@ -2763,21 +2210,55 @@
               "type": {
                 "text": "string"
               }
-            },
+            }
+          ],
+          "description": "Returns the ISO month key (`YYYY-MM`) for an ISO date."
+        },
+        {
+          "kind": "function",
+          "name": "parseISODate",
+          "return": {
+            "type": {
+              "text": "Date | null"
+            }
+          },
+          "parameters": [
             {
-              "name": "min",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "max",
+              "name": "value",
               "type": {
                 "text": "string"
               }
             }
           ],
-          "description": "Clamps an ISO date to inclusive `min` and `max` bounds."
+          "description": "Parses a strict `YYYY-MM-DD` string into a UTC date, or returns `null`."
+        },
+        {
+          "kind": "function",
+          "name": "startOfMonth",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns the first day of the month for an ISO date or month key."
+        },
+        {
+          "kind": "function",
+          "name": "todayISO",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "description": "Returns today's local date as `YYYY-MM-DD`."
         }
       ],
       "exports": [
@@ -5461,127 +4942,21 @@
       "declarations": [
         {
           "kind": "function",
-          "name": "parseColor",
+          "name": "colorsEqual",
           "return": {
             "type": {
-              "text": "RGB | null"
+              "text": "boolean"
             }
           },
           "parameters": [
             {
-              "name": "value",
+              "name": "a",
               "type": {
                 "text": "string"
               }
-            }
-          ],
-          "description": "Parses a CSS color string into RGB channels, or returns `null`."
-        },
-        {
-          "kind": "function",
-          "name": "rgbToHsv",
-          "return": {
-            "type": {
-              "text": "HSV"
-            }
-          },
-          "parameters": [
-            {
-              "name": "color",
-              "type": {
-                "text": "RGB"
-              }
-            }
-          ],
-          "description": "Converts RGB to HSV."
-        },
-        {
-          "kind": "function",
-          "name": "hsvToRgb",
-          "return": {
-            "type": {
-              "text": "RGB"
-            }
-          },
-          "parameters": [
-            {
-              "name": "color",
-              "type": {
-                "text": "HSV"
-              }
-            }
-          ],
-          "description": "Converts HSV to RGB."
-        },
-        {
-          "kind": "function",
-          "name": "rgbToHsl",
-          "return": {
-            "type": {
-              "text": "HSL"
-            }
-          },
-          "parameters": [
-            {
-              "name": "color",
-              "type": {
-                "text": "RGB"
-              }
-            }
-          ],
-          "description": "Converts RGB to HSL."
-        },
-        {
-          "kind": "function",
-          "name": "hslToRgb",
-          "return": {
-            "type": {
-              "text": "RGB"
-            }
-          },
-          "parameters": [
-            {
-              "name": "color",
-              "type": {
-                "text": "HSL"
-              }
-            }
-          ],
-          "description": "Converts HSL to RGB."
-        },
-        {
-          "kind": "function",
-          "name": "toHex",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "color",
-              "type": {
-                "text": "RGB"
-              }
             },
             {
-              "name": "withAlpha",
-              "default": "false"
-            }
-          ],
-          "description": "Formats RGB as a canonical hex string."
-        },
-        {
-          "kind": "function",
-          "name": "normalizeColor",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
+              "name": "b",
               "type": {
                 "text": "string"
               }
@@ -5591,7 +4966,7 @@
               "default": "false"
             }
           ],
-          "description": "Normalizes any supported color to a canonical hex string."
+          "description": "Compares two colors by their canonical hex value."
         },
         {
           "kind": "function",
@@ -5619,21 +4994,51 @@
         },
         {
           "kind": "function",
-          "name": "colorsEqual",
+          "name": "hslToRgb",
           "return": {
             "type": {
-              "text": "boolean"
+              "text": "RGB"
             }
           },
           "parameters": [
             {
-              "name": "a",
+              "name": "color",
               "type": {
-                "text": "string"
+                "text": "HSL"
               }
-            },
+            }
+          ],
+          "description": "Converts HSL to RGB."
+        },
+        {
+          "kind": "function",
+          "name": "hsvToRgb",
+          "return": {
+            "type": {
+              "text": "RGB"
+            }
+          },
+          "parameters": [
             {
-              "name": "b",
+              "name": "color",
+              "type": {
+                "text": "HSV"
+              }
+            }
+          ],
+          "description": "Converts HSV to RGB."
+        },
+        {
+          "kind": "function",
+          "name": "normalizeColor",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
               "type": {
                 "text": "string"
               }
@@ -5643,7 +5048,83 @@
               "default": "false"
             }
           ],
-          "description": "Compares two colors by their canonical hex value."
+          "description": "Normalizes any supported color to a canonical hex string."
+        },
+        {
+          "kind": "function",
+          "name": "parseColor",
+          "return": {
+            "type": {
+              "text": "RGB | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Parses a CSS color string into RGB channels, or returns `null`."
+        },
+        {
+          "kind": "function",
+          "name": "rgbToHsl",
+          "return": {
+            "type": {
+              "text": "HSL"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "RGB"
+              }
+            }
+          ],
+          "description": "Converts RGB to HSL."
+        },
+        {
+          "kind": "function",
+          "name": "rgbToHsv",
+          "return": {
+            "type": {
+              "text": "HSV"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "RGB"
+              }
+            }
+          ],
+          "description": "Converts RGB to HSV."
+        },
+        {
+          "kind": "function",
+          "name": "toHex",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "RGB"
+              }
+            },
+            {
+              "name": "withAlpha",
+              "default": "false"
+            }
+          ],
+          "description": "Formats RGB as a canonical hex string."
         }
       ],
       "exports": [
@@ -10065,44 +9546,6 @@
       "path": "packages/components/src/file-icon/file-icon.ts",
       "declarations": [
         {
-          "kind": "function",
-          "name": "resolveFileIconCategory",
-          "return": {
-            "type": {
-              "text": "FileIconCategory"
-            }
-          },
-          "parameters": [
-            {
-              "name": "source",
-              "default": "{}",
-              "type": {
-                "text": "FileIconSource"
-              }
-            }
-          ],
-          "description": "Resolves the icon category from a strict MIME catalog.\n\nIt first matches an exact `family/subtype` pattern, including optional\nextension qualifiers, then a `family/*` pattern, and finally the generic\n`*` fallback. The extension alone never selects a category; it can only\nrefine a MIME pattern such as `text/plain.csv`."
-        },
-        {
-          "kind": "function",
-          "name": "resolveFileIconExtension",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "source",
-              "default": "{}",
-              "type": {
-                "text": "FileIconSource"
-              }
-            }
-          ],
-          "description": "Resolves the lowercase extension used by the badge."
-        },
-        {
           "kind": "class",
           "description": "A MIME-aware file icon with the extension drawn over the document shape.\n\nIt is presentational: it never reads or uploads the file. The category is\nresolved from a strict MIME catalog with optional extension qualifiers, and\nthe extension badge is part of the icon. Directories and symbolic links can\nbe represented with `kind`. Use `label` when the icon stands alone; without\nit the icon is decorative and the surrounding text should name the file.",
           "name": "LmFileIcon",
@@ -10334,6 +9777,44 @@
           "tagName": "lm-file-icon",
           "customElement": true,
           "summary": "File icon by MIME type with an integrated extension badge."
+        },
+        {
+          "kind": "function",
+          "name": "resolveFileIconCategory",
+          "return": {
+            "type": {
+              "text": "FileIconCategory"
+            }
+          },
+          "parameters": [
+            {
+              "name": "source",
+              "default": "{}",
+              "type": {
+                "text": "FileIconSource"
+              }
+            }
+          ],
+          "description": "Resolves the icon category from a strict MIME catalog.\n\nIt first matches an exact `family/subtype` pattern, including optional\nextension qualifiers, then a `family/*` pattern, and finally the generic\n`*` fallback. The extension alone never selects a category; it can only\nrefine a MIME pattern such as `text/plain.csv`."
+        },
+        {
+          "kind": "function",
+          "name": "resolveFileIconExtension",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "source",
+              "default": "{}",
+              "type": {
+                "text": "FileIconSource"
+              }
+            }
+          ],
+          "description": "Resolves the lowercase extension used by the badge."
         }
       ],
       "exports": [
@@ -11576,42 +11057,6 @@
       "declarations": [
         {
           "kind": "function",
-          "name": "registerFilePreviewRenderer",
-          "return": {
-            "type": {
-              "text": "() => void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "renderer",
-              "type": {
-                "text": "FilePreviewRenderer"
-              }
-            }
-          ],
-          "description": "Registers a preview renderer for every `lm-file-preview` instance.\n\nRenderers registered later replace an existing renderer with the same id;\nties within the same priority keep their registration order. Instance-level\n`renderers` always take precedence over the global registry. Returns a\ndisposer that removes this exact renderer."
-        },
-        {
-          "kind": "function",
-          "name": "unregisterFilePreviewRenderer",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "id",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Removes a globally registered renderer by id."
-        },
-        {
-          "kind": "function",
           "name": "getFilePreviewRenderers",
           "return": {
             "type": {
@@ -11990,6 +11435,42 @@
           "tagName": "lm-file-preview",
           "customElement": true,
           "summary": "Extensible file preview with an icon fallback."
+        },
+        {
+          "kind": "function",
+          "name": "registerFilePreviewRenderer",
+          "return": {
+            "type": {
+              "text": "() => void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "renderer",
+              "type": {
+                "text": "FilePreviewRenderer"
+              }
+            }
+          ],
+          "description": "Registers a preview renderer for every `lm-file-preview` instance.\n\nRenderers registered later replace an existing renderer with the same id;\nties within the same priority keep their registration order. Instance-level\n`renderers` always take precedence over the global registry. Returns a\ndisposer that removes this exact renderer."
+        },
+        {
+          "kind": "function",
+          "name": "unregisterFilePreviewRenderer",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "id",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Removes a globally registered renderer by id."
         }
       ],
       "exports": [
@@ -12523,54 +12004,6 @@
           "declaration": {
             "name": "LmForm",
             "module": "./form.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/format/format.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "formatStyles",
-          "default": "css` :host { display: inline; } .base { font: inherit; white-space: nowrap; } `",
-          "description": "Shared presentation for text formatting primitives."
-        },
-        {
-          "kind": "function",
-          "name": "formatLocale",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Resolves the component override or the active Lumbre locale."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "formatStyles",
-          "declaration": {
-            "name": "formatStyles",
-            "module": "packages/components/src/format/format.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "formatLocale",
-          "declaration": {
-            "name": "formatLocale",
-            "module": "packages/components/src/format/format.ts"
           }
         }
       ]
@@ -13503,6 +12936,54 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/format/format.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "formatLocale",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Resolves the component override or the active Lumbre locale."
+        },
+        {
+          "kind": "variable",
+          "name": "formatStyles",
+          "default": "css` :host { display: inline; } .base { font: inherit; white-space: nowrap; } `",
+          "description": "Shared presentation for text formatting primitives."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "formatStyles",
+          "declaration": {
+            "name": "formatStyles",
+            "module": "packages/components/src/format/format.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatLocale",
+          "declaration": {
+            "name": "formatLocale",
+            "module": "packages/components/src/format/format.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/grid/grid.ts",
       "declarations": [
         {
@@ -13879,6 +13360,24 @@
       "declarations": [
         {
           "kind": "function",
+          "name": "getIcon",
+          "return": {
+            "type": {
+              "text": "string | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns the SVG markup for a registered icon, resolving compatibility aliases."
+        },
+        {
+          "kind": "function",
           "name": "registerIcon",
           "return": {
             "type": {
@@ -13900,24 +13399,6 @@
             }
           ],
           "description": "Registers or replaces an icon by name."
-        },
-        {
-          "kind": "function",
-          "name": "getIcon",
-          "return": {
-            "type": {
-              "text": "string | undefined"
-            }
-          },
-          "parameters": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns the SVG markup for a registered icon, resolving compatibility aliases."
         }
       ],
       "exports": [
@@ -13966,6 +13447,525 @@
           "declaration": {
             "name": "IconSize",
             "module": "./icon.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/accordion/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/alert/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/badge/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/breadcrumb/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/button/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/calendar/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/card/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/checkbox/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/color-picker/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/color-swatch/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/column/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/date-picker/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/date-range-picker/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/details/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/dialog/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/divider/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/drawer/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/dropzone/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/empty-state/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/field/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/file-icon/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/file-picker/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/file-preview/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/flag/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/form/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/format-bytes/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/format-date/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/format-number/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/format-phone/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/grid/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/icon/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/input/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/list/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/menu/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/option/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/phone-input/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/page-grid/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/pagination/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/panel/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/panel-zone/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/panel-group/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/popover/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/progress/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/radio/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/radio-group/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/relative-time/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/row/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/scrollbar/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/select/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/skeleton/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/slider/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/spinner/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/switch/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/table/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/tabs/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/textarea/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/time-list/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/time-picker/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/timezone-list/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/timezone-picker/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/toast/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/tooltip/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/tree/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/window/index.js"
           }
         }
       ]
@@ -15047,15 +15047,6 @@
       "path": "packages/components/src/layout/shared.ts",
       "declarations": [
         {
-          "kind": "variable",
-          "name": "layoutGaps",
-          "type": {
-            "text": "Record<LayoutGap, string>"
-          },
-          "default": "{ none: '0', xs: 'var(--lm-space-1, 0.25rem)', sm: 'var(--lm-space-2, 0.5rem)', md: 'var(--lm-space-4, 1rem)', lg: 'var(--lm-space-6, 1.5rem)', xl: 'var(--lm-space-8, 2rem)', }",
-          "description": "Spacing scale shared by the layout primitives."
-        },
-        {
           "kind": "function",
           "name": "gapAlignmentStyles",
           "return": {
@@ -15082,6 +15073,15 @@
             }
           ],
           "description": "Declarations for `gap`, `align` and (optionally) `justify`.\n\nCustom properties are scoped per primitive so nested layouts do not inherit\neach other's spacing or alignment."
+        },
+        {
+          "kind": "variable",
+          "name": "layoutGaps",
+          "type": {
+            "text": "Record<LayoutGap, string>"
+          },
+          "default": "{ none: '0', xs: 'var(--lm-space-1, 0.25rem)', sm: 'var(--lm-space-2, 0.5rem)', md: 'var(--lm-space-4, 1rem)', lg: 'var(--lm-space-6, 1.5rem)', xl: 'var(--lm-space-8, 2rem)', }",
+          "description": "Spacing scale shared by the layout primitives."
         }
       ],
       "exports": [
@@ -16679,470 +16679,6 @@
           "declaration": {
             "name": "LmPagination",
             "module": "packages/components/src/pagination/pagination.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/panel/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPanel",
-          "declaration": {
-            "name": "LmPanel",
-            "module": "./panel.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PanelMode",
-          "declaration": {
-            "name": "PanelMode",
-            "module": "./panel.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/panel/panel.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A neutral content panel with an optional header and composable actions.\n\nThe panel works standalone. Parent coordinators such as `lm-tabs` or a\nfuture panel zone decide its mode, selection and layout. Close, detach and\ncollapse are requests: the panel emits cancelable events and never removes,\nmoves or detaches itself.",
-          "name": "LmPanel",
-          "cssProperties": [
-            {
-              "description": "Panel background.",
-              "name": "--lm-panel-bg"
-            },
-            {
-              "description": "Text color.",
-              "name": "--lm-panel-fg"
-            },
-            {
-              "description": "Border color.",
-              "name": "--lm-panel-border"
-            },
-            {
-              "description": "Header background.",
-              "name": "--lm-panel-header-bg"
-            },
-            {
-              "description": "Header minimum height.",
-              "name": "--lm-panel-header-height"
-            },
-            {
-              "description": "Header padding.",
-              "name": "--lm-panel-header-padding"
-            },
-            {
-              "description": "Content padding.",
-              "name": "--lm-panel-padding"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The panel surface.",
-              "name": "base"
-            },
-            {
-              "description": "The panel header.",
-              "name": "header"
-            },
-            {
-              "description": "The relocation drag handle.",
-              "name": "drag-handle"
-            },
-            {
-              "description": "The icon wrapper.",
-              "name": "icon"
-            },
-            {
-              "description": "The default title.",
-              "name": "title"
-            },
-            {
-              "description": "Header actions wrapper.",
-              "name": "actions"
-            },
-            {
-              "description": "Collapse control.",
-              "name": "collapse"
-            },
-            {
-              "description": "Detach control.",
-              "name": "detach"
-            },
-            {
-              "description": "Close control.",
-              "name": "close"
-            },
-            {
-              "description": "The content wrapper.",
-              "name": "content"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Panel content.",
-              "name": ""
-            },
-            {
-              "description": "Replaces the default title.",
-              "name": "header"
-            },
-            {
-              "description": "Replaces the default icon.",
-              "name": "icon"
-            },
-            {
-              "description": "Extra header actions.",
-              "name": "actions"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier used by tabs, zones and persistence.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "heading",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Default header title.",
-              "default": "''",
-              "attribute": "heading"
-            },
-            {
-              "kind": "field",
-              "name": "icon",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Icon name rendered through `lm-icon`.",
-              "default": "''",
-              "attribute": "icon"
-            },
-            {
-              "kind": "field",
-              "name": "panelMode",
-              "privacy": "public",
-              "type": {
-                "text": "PanelMode"
-              },
-              "description": "Layout mode controlled by the parent coordinator.",
-              "default": "'standalone'",
-              "attribute": "panel-mode",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "selected",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the panel is selected in tab mode.",
-              "default": "false",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "labelledBy",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the controlling tab or trigger.",
-              "default": "''",
-              "attribute": "labelled-by"
-            },
-            {
-              "kind": "field",
-              "name": "lazy",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Defers content until the panel is first selected.",
-              "default": "false",
-              "attribute": "lazy",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "closable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the close request control.",
-              "default": "false",
-              "attribute": "closable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "detachable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the detach request control.",
-              "default": "false",
-              "attribute": "detachable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "relocatable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the relocation drag handle.",
-              "default": "false",
-              "attribute": "relocatable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "collapsible",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the collapse control.",
-              "default": "false",
-              "attribute": "collapsible",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "collapsed",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Collapses the content locally.",
-              "default": "false",
-              "attribute": "collapsed",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "noHeader",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the header entirely.",
-              "default": "false",
-              "attribute": "no-header",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "lazyContent",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new LazyContentController(this, { active: () => this.lazy && this.selected, })"
-            },
-            {
-              "kind": "method",
-              "name": "hasSlottedHeader",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "requestClose",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "requestDetach",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "requestCollapse",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Pure close notification. `detail` has `name`.",
-              "name": "lm-panel-close"
-            },
-            {
-              "description": "Pure detach notification. `detail` has `name`.",
-              "name": "lm-panel-detach"
-            },
-            {
-              "description": "Cancelable local collapse request. `detail` has `name` and `collapsed`.",
-              "name": "lm-panel-collapse-request"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier used by tabs, zones and persistence.",
-              "default": "''",
-              "fieldName": "name"
-            },
-            {
-              "name": "heading",
-              "type": {
-                "text": "string"
-              },
-              "description": "Default header title.",
-              "default": "''",
-              "fieldName": "heading"
-            },
-            {
-              "name": "icon",
-              "type": {
-                "text": "string"
-              },
-              "description": "Icon name rendered through `lm-icon`.",
-              "default": "''",
-              "fieldName": "icon"
-            },
-            {
-              "name": "panel-mode",
-              "type": {
-                "text": "PanelMode"
-              },
-              "description": "Layout mode controlled by the parent coordinator.",
-              "default": "'standalone'",
-              "fieldName": "panelMode"
-            },
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the panel is selected in tab mode.",
-              "default": "false",
-              "fieldName": "selected"
-            },
-            {
-              "name": "labelled-by",
-              "type": {
-                "text": "string"
-              },
-              "description": "ID of the controlling tab or trigger.",
-              "default": "''",
-              "fieldName": "labelledBy"
-            },
-            {
-              "name": "lazy",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Defers content until the panel is first selected.",
-              "default": "false",
-              "fieldName": "lazy"
-            },
-            {
-              "name": "closable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the close request control.",
-              "default": "false",
-              "fieldName": "closable"
-            },
-            {
-              "name": "detachable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the detach request control.",
-              "default": "false",
-              "fieldName": "detachable"
-            },
-            {
-              "name": "relocatable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the relocation drag handle.",
-              "default": "false",
-              "fieldName": "relocatable"
-            },
-            {
-              "name": "collapsible",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Shows the collapse control.",
-              "default": "false",
-              "fieldName": "collapsible"
-            },
-            {
-              "name": "collapsed",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Collapses the content locally.",
-              "default": "false",
-              "fieldName": "collapsed"
-            },
-            {
-              "name": "no-header",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Hides the header entirely.",
-              "default": "false",
-              "fieldName": "noHeader"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-panel",
-          "customElement": true,
-          "summary": "Standalone content panel for tabs, docks and windows."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmPanel",
-          "declaration": {
-            "name": "LmPanel",
-            "module": "packages/components/src/panel/panel.ts"
           }
         }
       ]
@@ -18864,6 +18400,470 @@
           "declaration": {
             "name": "LmPanelZone",
             "module": "packages/components/src/panel-zone/panel-zone.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/panel/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPanel",
+          "declaration": {
+            "name": "LmPanel",
+            "module": "./panel.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PanelMode",
+          "declaration": {
+            "name": "PanelMode",
+            "module": "./panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/panel/panel.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A neutral content panel with an optional header and composable actions.\n\nThe panel works standalone. Parent coordinators such as `lm-tabs` or a\nfuture panel zone decide its mode, selection and layout. Close, detach and\ncollapse are requests: the panel emits cancelable events and never removes,\nmoves or detaches itself.",
+          "name": "LmPanel",
+          "cssProperties": [
+            {
+              "description": "Panel background.",
+              "name": "--lm-panel-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--lm-panel-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-panel-border"
+            },
+            {
+              "description": "Header background.",
+              "name": "--lm-panel-header-bg"
+            },
+            {
+              "description": "Header minimum height.",
+              "name": "--lm-panel-header-height"
+            },
+            {
+              "description": "Header padding.",
+              "name": "--lm-panel-header-padding"
+            },
+            {
+              "description": "Content padding.",
+              "name": "--lm-panel-padding"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The panel surface.",
+              "name": "base"
+            },
+            {
+              "description": "The panel header.",
+              "name": "header"
+            },
+            {
+              "description": "The relocation drag handle.",
+              "name": "drag-handle"
+            },
+            {
+              "description": "The icon wrapper.",
+              "name": "icon"
+            },
+            {
+              "description": "The default title.",
+              "name": "title"
+            },
+            {
+              "description": "Header actions wrapper.",
+              "name": "actions"
+            },
+            {
+              "description": "Collapse control.",
+              "name": "collapse"
+            },
+            {
+              "description": "Detach control.",
+              "name": "detach"
+            },
+            {
+              "description": "Close control.",
+              "name": "close"
+            },
+            {
+              "description": "The content wrapper.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Panel content.",
+              "name": ""
+            },
+            {
+              "description": "Replaces the default title.",
+              "name": "header"
+            },
+            {
+              "description": "Replaces the default icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Extra header actions.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier used by tabs, zones and persistence.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Default header title.",
+              "default": "''",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Icon name rendered through `lm-icon`.",
+              "default": "''",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "panelMode",
+              "privacy": "public",
+              "type": {
+                "text": "PanelMode"
+              },
+              "description": "Layout mode controlled by the parent coordinator.",
+              "default": "'standalone'",
+              "attribute": "panel-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is selected in tab mode.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "labelledBy",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlling tab or trigger.",
+              "default": "''",
+              "attribute": "labelled-by"
+            },
+            {
+              "kind": "field",
+              "name": "lazy",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Defers content until the panel is first selected.",
+              "default": "false",
+              "attribute": "lazy",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the close request control.",
+              "default": "false",
+              "attribute": "closable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "detachable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the detach request control.",
+              "default": "false",
+              "attribute": "detachable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "relocatable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the relocation drag handle.",
+              "default": "false",
+              "attribute": "relocatable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapsible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the collapse control.",
+              "default": "false",
+              "attribute": "collapsible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Collapses the content locally.",
+              "default": "false",
+              "attribute": "collapsed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "noHeader",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the header entirely.",
+              "default": "false",
+              "attribute": "no-header",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lazyContent",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LazyContentController(this, { active: () => this.lazy && this.selected, })"
+            },
+            {
+              "kind": "method",
+              "name": "hasSlottedHeader",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "requestClose",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "requestDetach",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "requestCollapse",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Pure close notification. `detail` has `name`.",
+              "name": "lm-panel-close"
+            },
+            {
+              "description": "Pure detach notification. `detail` has `name`.",
+              "name": "lm-panel-detach"
+            },
+            {
+              "description": "Cancelable local collapse request. `detail` has `name` and `collapsed`.",
+              "name": "lm-panel-collapse-request"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier used by tabs, zones and persistence.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Default header title.",
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "Icon name rendered through `lm-icon`.",
+              "default": "''",
+              "fieldName": "icon"
+            },
+            {
+              "name": "panel-mode",
+              "type": {
+                "text": "PanelMode"
+              },
+              "description": "Layout mode controlled by the parent coordinator.",
+              "default": "'standalone'",
+              "fieldName": "panelMode"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is selected in tab mode.",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "labelled-by",
+              "type": {
+                "text": "string"
+              },
+              "description": "ID of the controlling tab or trigger.",
+              "default": "''",
+              "fieldName": "labelledBy"
+            },
+            {
+              "name": "lazy",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Defers content until the panel is first selected.",
+              "default": "false",
+              "fieldName": "lazy"
+            },
+            {
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the close request control.",
+              "default": "false",
+              "fieldName": "closable"
+            },
+            {
+              "name": "detachable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the detach request control.",
+              "default": "false",
+              "fieldName": "detachable"
+            },
+            {
+              "name": "relocatable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the relocation drag handle.",
+              "default": "false",
+              "fieldName": "relocatable"
+            },
+            {
+              "name": "collapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the collapse control.",
+              "default": "false",
+              "fieldName": "collapsible"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Collapses the content locally.",
+              "default": "false",
+              "fieldName": "collapsed"
+            },
+            {
+              "name": "no-header",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the header entirely.",
+              "default": "false",
+              "fieldName": "noHeader"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-panel",
+          "customElement": true,
+          "summary": "Standalone content panel for tabs, docks and windows."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPanel",
+          "declaration": {
+            "name": "LmPanel",
+            "module": "packages/components/src/panel/panel.ts"
           }
         }
       ]
@@ -20702,407 +20702,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/radio/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmRadio",
-          "declaration": {
-            "name": "LmRadio",
-            "module": "./radio.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "RadioSize",
-          "declaration": {
-            "name": "RadioSize",
-            "module": "./radio.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/radio/radio.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A radio option, normally used inside `lm-radio-group`.",
-          "name": "LmRadio",
-          "cssProperties": [
-            {
-              "description": "Radio width and height.",
-              "name": "--lm-radio-size"
-            },
-            {
-              "description": "Gap between radio and label.",
-              "name": "--lm-radio-gap"
-            },
-            {
-              "description": "Label font.",
-              "name": "--lm-radio-font-family"
-            },
-            {
-              "description": "Label size.",
-              "name": "--lm-radio-font-size"
-            },
-            {
-              "description": "Label line height.",
-              "name": "--lm-radio-line-height"
-            },
-            {
-              "description": "Transition duration.",
-              "name": "--lm-radio-duration"
-            },
-            {
-              "description": "Transition easing.",
-              "name": "--lm-radio-easing"
-            },
-            {
-              "description": "Label color.",
-              "name": "--lm-radio-fg"
-            },
-            {
-              "description": "Unchecked background.",
-              "name": "--lm-radio-bg"
-            },
-            {
-              "description": "Unchecked border color.",
-              "name": "--lm-radio-border"
-            },
-            {
-              "description": "Selected border and dot color.",
-              "name": "--lm-radio-accent"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The field wrapper.",
-              "name": "field"
-            },
-            {
-              "description": "The radio and label row.",
-              "name": "control"
-            },
-            {
-              "description": "The visual radio wrapper.",
-              "name": "indicator"
-            },
-            {
-              "description": "The selected inner dot.",
-              "name": "dot"
-            },
-            {
-              "description": "The native radio overlay.",
-              "name": "input"
-            },
-            {
-              "description": "The visible label.",
-              "name": "label"
-            },
-            {
-              "description": "The help or error message.",
-              "name": "help-text"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Label content. Takes precedence over the `label` property.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "RadioSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Value submitted by the group when selected.",
-              "default": "''",
-              "attribute": "value",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "checked",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Selected state, managed by the group.",
-              "default": "false",
-              "attribute": "checked",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables the option.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "invalid",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the option as invalid, normally set by the group.",
-              "default": "false",
-              "attribute": "invalid",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "errorMessage",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the option is invalid.",
-              "default": "''",
-              "attribute": "error-message"
-            },
-            {
-              "kind": "field",
-              "name": "ariaLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when no visible label is rendered.",
-              "default": "''",
-              "attribute": "aria-label"
-            },
-            {
-              "kind": "field",
-              "name": "generatedId",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "groupDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "tabIndexValue",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "errorId",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "input",
-              "type": {
-                "text": "HTMLInputElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "blur",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "click",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handleClick",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleChange",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "size",
-              "type": {
-                "text": "RadioSize"
-              },
-              "description": "Control size.",
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Value submitted by the group when selected.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "checked",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Selected state, managed by the group.",
-              "default": "false",
-              "fieldName": "checked"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Disables the option.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "invalid",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Marks the option as invalid, normally set by the group.",
-              "default": "false",
-              "fieldName": "invalid"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Visible label.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "error-message",
-              "type": {
-                "text": "string"
-              },
-              "description": "Error message shown when the option is invalid.",
-              "default": "''",
-              "fieldName": "errorMessage"
-            },
-            {
-              "name": "aria-label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name when no visible label is rendered.",
-              "default": "''",
-              "fieldName": "ariaLabel"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-radio",
-          "customElement": true,
-          "summary": "Radio input with a label."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmRadio",
-          "declaration": {
-            "name": "LmRadio",
-            "module": "packages/components/src/radio/radio.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/radio-group/index.ts",
       "declarations": [],
       "exports": [
@@ -21953,6 +21552,407 @@
           "declaration": {
             "name": "LmRadioGroup",
             "module": "packages/components/src/radio-group/radio-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/radio/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmRadio",
+          "declaration": {
+            "name": "LmRadio",
+            "module": "./radio.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RadioSize",
+          "declaration": {
+            "name": "RadioSize",
+            "module": "./radio.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/radio/radio.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A radio option, normally used inside `lm-radio-group`.",
+          "name": "LmRadio",
+          "cssProperties": [
+            {
+              "description": "Radio width and height.",
+              "name": "--lm-radio-size"
+            },
+            {
+              "description": "Gap between radio and label.",
+              "name": "--lm-radio-gap"
+            },
+            {
+              "description": "Label font.",
+              "name": "--lm-radio-font-family"
+            },
+            {
+              "description": "Label size.",
+              "name": "--lm-radio-font-size"
+            },
+            {
+              "description": "Label line height.",
+              "name": "--lm-radio-line-height"
+            },
+            {
+              "description": "Transition duration.",
+              "name": "--lm-radio-duration"
+            },
+            {
+              "description": "Transition easing.",
+              "name": "--lm-radio-easing"
+            },
+            {
+              "description": "Label color.",
+              "name": "--lm-radio-fg"
+            },
+            {
+              "description": "Unchecked background.",
+              "name": "--lm-radio-bg"
+            },
+            {
+              "description": "Unchecked border color.",
+              "name": "--lm-radio-border"
+            },
+            {
+              "description": "Selected border and dot color.",
+              "name": "--lm-radio-accent"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The field wrapper.",
+              "name": "field"
+            },
+            {
+              "description": "The radio and label row.",
+              "name": "control"
+            },
+            {
+              "description": "The visual radio wrapper.",
+              "name": "indicator"
+            },
+            {
+              "description": "The selected inner dot.",
+              "name": "dot"
+            },
+            {
+              "description": "The native radio overlay.",
+              "name": "input"
+            },
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The help or error message.",
+              "name": "help-text"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Label content. Takes precedence over the `label` property.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "RadioSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value submitted by the group when selected.",
+              "default": "''",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Selected state, managed by the group.",
+              "default": "false",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the option.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "invalid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the option as invalid, normally set by the group.",
+              "default": "false",
+              "attribute": "invalid",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the option is invalid.",
+              "default": "''",
+              "attribute": "error-message"
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "generatedId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "groupDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "tabIndexValue",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "errorId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleChange",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "RadioSize"
+              },
+              "description": "Control size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value submitted by the group when selected.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Selected state, managed by the group.",
+              "default": "false",
+              "fieldName": "checked"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the option.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the option as invalid, normally set by the group.",
+              "default": "false",
+              "fieldName": "invalid"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "error-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown when the option is invalid.",
+              "default": "''",
+              "fieldName": "errorMessage"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name when no visible label is rendered.",
+              "default": "''",
+              "fieldName": "ariaLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-radio",
+          "customElement": true,
+          "summary": "Radio input with a label."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmRadio",
+          "declaration": {
+            "name": "LmRadio",
+            "module": "packages/components/src/radio/radio.ts"
           }
         }
       ]
@@ -28276,21 +28276,57 @@
       "declarations": [
         {
           "kind": "function",
-          "name": "parseTime",
+          "name": "compareTime",
           "return": {
             "type": {
-              "text": "TimeParts | null"
+              "text": "number"
             }
           },
           "parameters": [
             {
-              "name": "value",
+              "name": "a",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "b",
               "type": {
                 "text": "string"
               }
             }
           ],
-          "description": "Parses a strict local time (`HH:mm` or `HH:mm:ss`) into parts, or returns `null`."
+          "description": "Returns `-1`, `0` or `1` comparing two local times."
+        },
+        {
+          "kind": "function",
+          "name": "formatHourLabel",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "hours",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "'12' | '24'"
+              }
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Formats an hour option label, including the meridiem when using a 12-hour clock."
         },
         {
           "kind": "function",
@@ -28344,48 +28380,6 @@
         },
         {
           "kind": "function",
-          "name": "timeToSeconds",
-          "return": {
-            "type": {
-              "text": "number | null"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Total seconds since midnight, used for range comparisons."
-        },
-        {
-          "kind": "function",
-          "name": "compareTime",
-          "return": {
-            "type": {
-              "text": "number"
-            }
-          },
-          "parameters": [
-            {
-              "name": "a",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "b",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns `-1`, `0` or `1` comparing two local times."
-        },
-        {
-          "kind": "function",
           "name": "isTimeWithinBounds",
           "return": {
             "type": {
@@ -28413,6 +28407,24 @@
             }
           ],
           "description": "Returns whether a time is inside inclusive bounds."
+        },
+        {
+          "kind": "function",
+          "name": "localeUses12Hours",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Resolves whether a locale displays a 12-hour clock."
         },
         {
           "kind": "function",
@@ -28445,21 +28457,21 @@
         },
         {
           "kind": "function",
-          "name": "localeUses12Hours",
+          "name": "parseTime",
           "return": {
             "type": {
-              "text": "boolean"
+              "text": "TimeParts | null"
             }
           },
           "parameters": [
             {
-              "name": "locale",
+              "name": "value",
               "type": {
                 "text": "string"
               }
             }
           ],
-          "description": "Resolves whether a locale displays a 12-hour clock."
+          "description": "Parses a strict local time (`HH:mm` or `HH:mm:ss`) into parts, or returns `null`."
         },
         {
           "kind": "function",
@@ -28487,33 +28499,21 @@
         },
         {
           "kind": "function",
-          "name": "formatHourLabel",
+          "name": "timeToSeconds",
           "return": {
             "type": {
-              "text": "string"
+              "text": "number | null"
             }
           },
           "parameters": [
             {
-              "name": "hours",
-              "type": {
-                "text": "number"
-              }
-            },
-            {
-              "name": "format",
-              "type": {
-                "text": "'12' | '24'"
-              }
-            },
-            {
-              "name": "locale",
+              "name": "value",
               "type": {
                 "text": "string"
               }
             }
           ],
-          "description": "Formats an hour option label, including the meridiem when using a 12-hour clock."
+          "description": "Total seconds since midnight, used for range comparisons."
         }
       ],
       "exports": [
@@ -30489,24 +30489,6 @@
       "declarations": [
         {
           "kind": "function",
-          "name": "isValidTimeZone",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns whether a string is a valid IANA time zone."
-        },
-        {
-          "kind": "function",
           "name": "availableTimeZones",
           "return": {
             "type": {
@@ -30514,42 +30496,6 @@
             }
           },
           "description": "Returns the available IANA zones, with a curated fallback."
-        },
-        {
-          "kind": "function",
-          "name": "timeZoneCity",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns the city segment of a zone identifier."
-        },
-        {
-          "kind": "function",
-          "name": "timeZoneRegion",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "zone",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Returns the region segment of a zone identifier."
         },
         {
           "kind": "function",
@@ -30575,24 +30521,6 @@
             }
           ],
           "description": "Formats a zone for display as `Region / City` or only the city."
-        },
-        {
-          "kind": "function",
-          "name": "resolveTimeZoneInstant",
-          "return": {
-            "type": {
-              "text": "Date"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Resolves an instant from an optional ISO string, falling back to now."
         },
         {
           "kind": "function",
@@ -30626,10 +30554,10 @@
         },
         {
           "kind": "function",
-          "name": "timeZoneSearchText",
+          "name": "isValidTimeZone",
           "return": {
             "type": {
-              "text": "string"
+              "text": "boolean"
             }
           },
           "parameters": [
@@ -30638,27 +30566,9 @@
               "type": {
                 "text": "string"
               }
-            },
-            {
-              "name": "locale",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "at",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "labelFormat",
-              "type": {
-                "text": "TimeZoneLabelFormat"
-              }
             }
           ],
-          "description": "Normalizes a query and a zone into comparable searchable text."
+          "description": "Returns whether a string is a valid IANA time zone."
         },
         {
           "kind": "function",
@@ -30701,6 +30611,96 @@
             }
           ],
           "description": "Returns whether a zone matches a normalized typeahead query."
+        },
+        {
+          "kind": "function",
+          "name": "resolveTimeZoneInstant",
+          "return": {
+            "type": {
+              "text": "Date"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Resolves an instant from an optional ISO string, falling back to now."
+        },
+        {
+          "kind": "function",
+          "name": "timeZoneCity",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns the city segment of a zone identifier."
+        },
+        {
+          "kind": "function",
+          "name": "timeZoneRegion",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns the region segment of a zone identifier."
+        },
+        {
+          "kind": "function",
+          "name": "timeZoneSearchText",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "at",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "labelFormat",
+              "type": {
+                "text": "TimeZoneLabelFormat"
+              }
+            }
+          ],
+          "description": "Normalizes a query and a zone into comparable searchable text."
         }
       ],
       "exports": [
@@ -32051,6 +32051,200 @@
       "declarations": [
         {
           "kind": "class",
+          "description": "A fixed region that queues and announces toasts.\n\nUse `show()` to create a toast. Each toast pauses its timer while hovered or\nfocused and announces through `role=\"status\"` or `role=\"alert\"`.",
+          "name": "LmToast",
+          "cssProperties": [
+            {
+              "description": "Toast background.",
+              "name": "--lm-toast-bg"
+            },
+            {
+              "description": "Toast text color.",
+              "name": "--lm-toast-color"
+            },
+            {
+              "description": "Toast border color.",
+              "name": "--lm-toast-border"
+            },
+            {
+              "description": "Accent color derived from the toast tone.",
+              "name": "--lm-toast-tone"
+            },
+            {
+              "description": "Link color for rich content.",
+              "name": "--lm-toast-link-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The toast stack wrapper.",
+              "name": "region"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "position",
+              "privacy": "public",
+              "type": {
+                "text": "ToastPosition"
+              },
+              "description": "Corner or edge where the stack is anchored.",
+              "default": "'bottom-end'",
+              "attribute": "position",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum number of visible toasts.",
+              "default": "4",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "duration",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Default auto-dismiss delay for `show()`.",
+              "default": "5000",
+              "attribute": "duration"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the region.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "toasts",
+              "type": {
+                "text": "LmToastItem[]"
+              },
+              "description": "Visible toasts, oldest first.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "LmToastItem"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "default": "{}",
+                  "type": {
+                    "text": "ToastOptions | string"
+                  }
+                }
+              ],
+              "description": "Creates and shows a toast."
+            },
+            {
+              "kind": "method",
+              "name": "dismissAll",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "reason",
+                  "default": "'api'",
+                  "type": {
+                    "text": "ToastCloseReason"
+                  }
+                }
+              ],
+              "description": "Closes every visible toast."
+            },
+            {
+              "kind": "method",
+              "name": "trim",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleToastClose",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when a toast closes. `detail.reason` is the source.",
+              "name": "lm-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "position",
+              "type": {
+                "text": "ToastPosition"
+              },
+              "description": "Corner or edge where the stack is anchored.",
+              "default": "'bottom-end'",
+              "fieldName": "position"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum number of visible toasts.",
+              "default": "4",
+              "fieldName": "max"
+            },
+            {
+              "name": "duration",
+              "type": {
+                "text": "number"
+              },
+              "description": "Default auto-dismiss delay for `show()`.",
+              "default": "5000",
+              "fieldName": "duration"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the region.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-toast",
+          "customElement": true,
+          "summary": "Accessible toast region with a queue and auto-dismiss."
+        },
+        {
+          "kind": "class",
           "description": "The internal toast item created by `LmToast.show()`.\n\nIt is defined as a custom element so the region can manage it. Use `LmToast`\nto create and dismiss toasts; this class is exported as a type so callers can\ntype the value returned by `show()` and `toasts`.",
           "name": "LmToastItem",
           "members": [
@@ -32304,200 +32498,6 @@
             "name": "LumbreElement",
             "package": "@lumbre-ui/core"
           }
-        },
-        {
-          "kind": "class",
-          "description": "A fixed region that queues and announces toasts.\n\nUse `show()` to create a toast. Each toast pauses its timer while hovered or\nfocused and announces through `role=\"status\"` or `role=\"alert\"`.",
-          "name": "LmToast",
-          "cssProperties": [
-            {
-              "description": "Toast background.",
-              "name": "--lm-toast-bg"
-            },
-            {
-              "description": "Toast text color.",
-              "name": "--lm-toast-color"
-            },
-            {
-              "description": "Toast border color.",
-              "name": "--lm-toast-border"
-            },
-            {
-              "description": "Accent color derived from the toast tone.",
-              "name": "--lm-toast-tone"
-            },
-            {
-              "description": "Link color for rich content.",
-              "name": "--lm-toast-link-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The toast stack wrapper.",
-              "name": "region"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "position",
-              "privacy": "public",
-              "type": {
-                "text": "ToastPosition"
-              },
-              "description": "Corner or edge where the stack is anchored.",
-              "default": "'bottom-end'",
-              "attribute": "position",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "max",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum number of visible toasts.",
-              "default": "4",
-              "attribute": "max"
-            },
-            {
-              "kind": "field",
-              "name": "duration",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Default auto-dismiss delay for `show()`.",
-              "default": "5000",
-              "attribute": "duration"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the region.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "toasts",
-              "type": {
-                "text": "LmToastItem[]"
-              },
-              "description": "Visible toasts, oldest first.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "show",
-              "return": {
-                "type": {
-                  "text": "LmToastItem"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "default": "{}",
-                  "type": {
-                    "text": "ToastOptions | string"
-                  }
-                }
-              ],
-              "description": "Creates and shows a toast."
-            },
-            {
-              "kind": "method",
-              "name": "dismissAll",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "reason",
-                  "default": "'api'",
-                  "type": {
-                    "text": "ToastCloseReason"
-                  }
-                }
-              ],
-              "description": "Closes every visible toast."
-            },
-            {
-              "kind": "method",
-              "name": "trim",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "handleToastClose",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when a toast closes. `detail.reason` is the source.",
-              "name": "lm-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "position",
-              "type": {
-                "text": "ToastPosition"
-              },
-              "description": "Corner or edge where the stack is anchored.",
-              "default": "'bottom-end'",
-              "fieldName": "position"
-            },
-            {
-              "name": "max",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum number of visible toasts.",
-              "default": "4",
-              "fieldName": "max"
-            },
-            {
-              "name": "duration",
-              "type": {
-                "text": "number"
-              },
-              "description": "Default auto-dismiss delay for `show()`.",
-              "default": "5000",
-              "fieldName": "duration"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the region.",
-              "default": "''",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-toast",
-          "customElement": true,
-          "summary": "Accessible toast region with a queue and auto-dismiss."
         }
       ],
       "exports": [
