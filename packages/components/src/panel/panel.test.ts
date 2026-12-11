@@ -35,6 +35,16 @@ describe('lm-panel', () => {
     expect(panel.hasAttribute('role')).toBe(false);
   });
 
+  it('shows a grip handle when reorderable', async () => {
+    const panel = createPanel();
+    panel.reorderable = true;
+    await panel.updateComplete;
+
+    const handle = panel.shadowRoot?.querySelector('[part~="drag-handle"]');
+    expect(handle).not.toBeNull();
+    expect(handle?.querySelector('svg')).not.toBeNull();
+  });
+
   it('emits pure close and detach events without acting', async () => {
     const panel = createPanel();
     panel.name = 'panel';

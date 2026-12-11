@@ -1171,12 +1171,13 @@ const demos = `
       <p class="muted">
         Stack mode keeps every header visible and several panels can stay open at once.
         Arrow Up/Down, Home and End move focus between summaries. Add <code>single</code> to
-        restrict the stack to one expanded panel.
+        restrict the stack to one expanded panel. Drag a header or its grip to reorder.
       </p>
       <lm-panel-zone
         name="stack-demo"
         label="Inspector sections"
         layout="stack"
+        reorderable
         style="block-size: 22rem; --lm-panel-zone-stack-padding: var(--lm-space-3)"
       >
         <lm-panel name="outline" heading="Outline" icon="book-open" collapsible>

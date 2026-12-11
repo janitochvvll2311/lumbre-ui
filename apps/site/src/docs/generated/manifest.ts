@@ -6551,6 +6551,12 @@ export const components: ComponentDoc[] = [
         "description": "Shows the relocation drag handle."
       },
       {
+        "name": "reorderable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the reorder drag handle inside a panel zone."
+      },
+      {
         "name": "resize-handle",
         "type": "string",
         "default": "''",
@@ -6653,6 +6659,12 @@ export const components: ComponentDoc[] = [
         "type": "boolean",
         "default": "false",
         "description": "Shows the relocation drag handle."
+      },
+      {
+        "name": "reorderable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the reorder drag handle inside a panel zone."
       },
       {
         "name": "resizeHandle",
@@ -6772,7 +6784,7 @@ export const components: ComponentDoc[] = [
         "name": "drag-handle",
         "type": "",
         "default": "",
-        "description": "The relocation drag handle."
+        "description": "The relocation or reorder grip handle."
       },
       {
         "name": "header",
@@ -6887,6 +6899,12 @@ export const components: ComponentDoc[] = [
         "description": "Enables moving panels between descendant zones."
       },
       {
+        "name": "reorderable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Enables reordering panels inside their zone."
+      },
+      {
         "name": "resize-handle",
         "type": "ResizeOrientation | ''",
         "default": "''",
@@ -6947,6 +6965,12 @@ export const components: ComponentDoc[] = [
         "type": "LmPanelGroup",
         "default": "",
         "description": "Topmost group that enables relocation for the tree."
+      },
+      {
+        "name": "reorderable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Enables reordering panels inside their zone."
       },
       {
         "name": "resizeHandle",
@@ -7103,6 +7127,12 @@ export const components: ComponentDoc[] = [
         "description": "Enables relocation handles on panels and tabs."
       },
       {
+        "name": "reorderable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Enables pointer and keyboard reordering inside the zone."
+      },
+      {
         "name": "resize-handle",
         "type": "ResizeOrientation | ''",
         "default": "''",
@@ -7183,6 +7213,12 @@ export const components: ComponentDoc[] = [
         "description": "Enables relocation handles on panels and tabs."
       },
       {
+        "name": "reorderable",
+        "type": "boolean",
+        "default": "false",
+        "description": "Enables pointer and keyboard reordering inside the zone."
+      },
+      {
         "name": "resizeHandle",
         "type": "ResizeOrientation | ''",
         "default": "''",
@@ -7219,6 +7255,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Emitted when a tab close control removes a panel."
+      },
+      {
+        "name": "lm-panel-reorder",
+        "type": "",
+        "default": "",
+        "description": "Emitted after reordering a panel inside the zone."
       },
       {
         "name": "lm-panel-resize",

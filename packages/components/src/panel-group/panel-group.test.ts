@@ -20,6 +20,13 @@ function createGroup(): { group: LmPanelGroup; zones: LmPanelZone[] } {
   return { group, zones: [...group.querySelectorAll('lm-panel-zone')] };
 }
 
+function zoneDragHandle(zone: LmPanelZone): HTMLElement {
+  const tab = zone.shadowRoot?.querySelector('lm-tab');
+  const handle = tab?.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+  if (!handle) throw new Error('Missing drag handle');
+  return handle;
+}
+
 afterEach(() => {
   document.body.replaceChildren();
 });
@@ -304,8 +311,7 @@ describe('lm-panel-group', () => {
       }) as DOMRect;
     const onMove = vi.fn();
     group.addEventListener('lm-panel-move', onMove);
-    const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
-    if (!handle) throw new Error('Missing drag handle');
+    const handle = zoneDragHandle(left);
 
     handle.dispatchEvent(
       new PointerEvent('pointerdown', {
@@ -357,8 +363,7 @@ describe('lm-panel-group', () => {
     } as DOMRect;
     vi.spyOn(left, 'tabRect').mockReturnValue(tabRect);
     Object.defineProperty(left, 'tabStripRect', { configurable: true, value: stripRect });
-    const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
-    if (!handle) throw new Error('Missing drag handle');
+    const handle = zoneDragHandle(left);
 
     handle.dispatchEvent(
       new PointerEvent('pointerdown', {
@@ -375,7 +380,7 @@ describe('lm-panel-group', () => {
 
     const ghost = group.shadowRoot?.querySelector<HTMLElement>('[part~="drag-ghost"]');
     expect(ghost?.hidden).toBe(true);
-    expect(handle.closest('[data-lm-panel-tab]')?.hasAttribute('data-relocating')).toBe(false);
+    expect(left.shadowRoot?.querySelector('lm-tab')?.hasAttribute('data-relocating')).toBe(false);
     expect(left.hasAttribute('data-drop-target')).toBe(false);
     expect(left.hasAttribute('data-drop-split')).toBe(false);
 
@@ -432,8 +437,7 @@ describe('lm-panel-group', () => {
     });
     const onReorder = vi.fn();
     group.addEventListener('lm-panel-reorder', onReorder);
-    const handle = zone.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
-    if (!handle) throw new Error('Missing drag handle');
+    const handle = zoneDragHandle(zone);
 
     handle.dispatchEvent(
       new PointerEvent('pointerdown', {
@@ -491,8 +495,7 @@ describe('lm-panel-group', () => {
       }) as DOMRect;
     const onSplit = vi.fn();
     group.addEventListener('lm-panel-split', onSplit);
-    const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
-    if (!handle) throw new Error('Missing drag handle');
+    const handle = zoneDragHandle(left);
 
     handle.dispatchEvent(
       new PointerEvent('pointerdown', {
@@ -574,8 +577,7 @@ describe('lm-panel-group', () => {
     });
     const onSplit = vi.fn();
     group.addEventListener('lm-panel-split', onSplit);
-    const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
-    if (!handle) throw new Error('Missing drag handle');
+    const handle = zoneDragHandle(left);
 
     handle.dispatchEvent(
       new PointerEvent('pointerdown', {
@@ -737,8 +739,7 @@ describe('lm-panel-group', () => {
       }) as DOMRect;
     const onDetach = vi.fn();
     group.addEventListener('lm-panel-detach', onDetach);
-    const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
-    if (!handle) throw new Error('Missing drag handle');
+    const handle = zoneDragHandle(left);
 
     handle.dispatchEvent(
       new PointerEvent('pointerdown', {
