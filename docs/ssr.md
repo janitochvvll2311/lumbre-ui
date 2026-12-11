@@ -83,12 +83,29 @@ Next.js App Router:
 - Render the custom element in the server component.
 - Do not access browser APIs in the server component.
 
-Nuxt is validated after the Vue wrapper exists.
+Nuxt:
+
+```vue
+<script setup lang="ts">
+import { Button } from '@lumbre-ui/vue';
+</script>
+
+<template>
+  <Button>Save</Button>
+</template>
+```
+
+The wrapper renders the custom element tag on the server. Element properties
+are applied on the client after hydration; use native attributes for values
+that must be present in the first response.
 
 ## 10. Testing
 
 - SSR smoke test for every component in `packages/components/src/ssr.test.ts` (Node + `@lit-labs/ssr`).
-- Markup snapshot for stable components.
+- Deterministic render test for every component: reset the id counter, render
+  twice and compare the exact markup.
+- Framework SSR tests for `@lumbre-ui/react` and `@lumbre-ui/vue`: the wrappers
+  render tags, children and native slots without browser globals.
 - Hydration test: no mismatch warnings, no duplicated nodes, no lost focus. The
   browser suite in `packages/components/src/ssr-hydration.browser.test.ts` covers
   initial form values, server-node preservation and focus.
