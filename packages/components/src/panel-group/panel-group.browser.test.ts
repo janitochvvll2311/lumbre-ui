@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
@@ -602,7 +603,7 @@ describe('lm-panel-group in the browser', () => {
     expect(top.size + bottom.size).toBeCloseTo(100, 5);
   });
 
-  it('highlights the gap while a resize gesture is active', async () => {
+  it('delays the gap focus outline until the pointer rests over it', async () => {
     const { group, zones } = createGroup();
     await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
 
@@ -610,7 +611,8 @@ describe('lm-panel-group in the browser', () => {
     const handle = zone.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
     if (!handle) throw new Error('Missing handle');
     const rect = handle.getBoundingClientRect();
-    expect(getComputedStyle(handle).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    const base = getComputedStyle(handle).backgroundColor;
+    expect(base).not.toBe('rgba(0, 0, 0, 0)');
 
     handle.dispatchEvent(
       new PointerEvent('pointerdown', {
@@ -622,18 +624,21 @@ describe('lm-panel-group in the browser', () => {
         clientY: rect.top + rect.height / 2,
       }),
     );
-
-    expect(zone.hasAttribute('data-resizing')).toBe(true);
-    await new Promise((resolve) => setTimeout(resolve, 150));
-
-    const style = getComputedStyle(handle);
-    const grip = zone.shadowRoot?.querySelector<HTMLElement>('[part~="resize-grip"]');
-    expect(style.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
-    expect(style.boxShadow).not.toBe('none');
-    expect(getComputedStyle(grip!).color).toBe('rgb(70, 102, 224)');
-
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(getComputedStyle(handle).backgroundColor).toBe(base);
     document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
-    expect(zone.hasAttribute('data-resizing')).toBe(false);
+
+    await userEvent.hover(handle);
+    expect(handle.matches(':hover')).toBe(true);
+    expect(getComputedStyle(handle).transitionDelay).toContain('0.05s');
+    await new Promise((resolve) => setTimeout(resolve, 180));
+
+    const hovered = getComputedStyle(handle);
+    const grip = zone.shadowRoot?.querySelector<HTMLElement>('[part~="resize-grip"]');
+    expect(hovered.backgroundColor).not.toBe(base);
+    expect(hovered.boxShadow).not.toBe('none');
+    expect(getComputedStyle(grip!).color).toBe('rgb(70, 102, 224)');
+    await userEvent.unhover(handle);
   });
 
   it('uses a real row gap between stacked panels', async () => {
@@ -668,6 +673,7 @@ describe('lm-panel-group in the browser', () => {
     expect(handleRect.height).toBeCloseTo(gap, 0);
     expect(handleRect.top).toBeCloseTo(topRect.bottom, 0);
     expect(handleRect.bottom).toBeCloseTo(bottomRect.top, 0);
+    expect(getComputedStyle(handle).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
   });
 
   it('fills the gap between panels with the divider handle and grip', async () => {
@@ -689,8 +695,9 @@ describe('lm-panel-group in the browser', () => {
     expect(getComputedStyle(grip).display).toBe('none');
     expect(gap).toBeGreaterThan(8);
     expect(handleRect.width).toBeCloseTo(gap, 0);
-    expect(handleRect.left).toBeCloseTo(leftRect.right, 0);
+    expect(handleRect.left).toBeCloseTo(leftRect.left + leftRect.width, 0);
     expect(handleRect.right).toBeCloseTo(rightRect.left, 0);
+    expect(getComputedStyle(handle).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
     expect(getComputedStyle(handle, '::after').content).toBe('none');
     expect(scroller.getBoundingClientRect().right).toBeLessThanOrEqual(leftRect.right + 0.5);
 

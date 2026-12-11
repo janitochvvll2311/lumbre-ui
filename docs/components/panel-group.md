@@ -117,11 +117,13 @@ Explicit sizes:
 - Children are separated by a real gap controlled by
   `--lm-panel-divider-size`. The resize handle fills that gap instead of
   drawing a line over a panel, so scrollbars and content stay inside their own
-  panel bounds.
+  panel bounds. The gap has a subtle divider tint so it stays visible in both
+  orientations, even when panels share the same background.
 - Every child except the last receives a divider handle with a slim grip that
   appears on hover, keyboard focus or while a resize gesture is active.
-- While a resize gesture is active, the gap and grip use the focus color so the
-  active divider is clearly visible in both orientations.
+- The gap focus outline waits 50 ms while the pointer rests over the divider, so
+  incidental pointer movement does not flash the active divider. Keyboard focus
+  shows it immediately.
 - Moving or reordering panels keeps the gap and reassigns the remaining divider
   handles, including nested vertical groups.
 - Pointer resizing is delegated to `ResizeGesture` in core.

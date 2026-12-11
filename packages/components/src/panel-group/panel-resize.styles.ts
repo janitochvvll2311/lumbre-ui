@@ -22,9 +22,11 @@ export const panelResizeStyles = css`
     position: absolute;
     z-index: 3;
     border-radius: var(--lm-radius-sm, 0.375rem);
-    background: transparent;
+    background: color-mix(in srgb, var(--lm-panel-divider-color) 12%, transparent);
     touch-action: none;
-    transition: background-color var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
+    transition:
+      background-color var(--lm-duration-fast, 120ms) var(--lm-easing, ease),
+      box-shadow var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
   }
 
   :host([resize-handle='horizontal']) .resize-handle {
@@ -92,18 +94,22 @@ export const panelResizeStyles = css`
     display: block;
   }
 
-  .resize-handle:focus-visible,
-  :host([data-resizing]) .resize-handle {
+  .resize-handle:hover {
+    transition-delay: 50ms;
     background: color-mix(in srgb, var(--lm-color-focus, #4666e0) 22%, transparent);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lm-color-focus, #4666e0) 55%, transparent);
   }
 
   .resize-handle:focus-visible {
+    transition-delay: 0ms;
+    background: color-mix(in srgb, var(--lm-color-focus, #4666e0) 22%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lm-color-focus, #4666e0) 55%, transparent);
     outline: 2px solid var(--lm-color-focus, #4666e0);
     outline-offset: -2px;
   }
 
-  :host([data-resizing]) .resize-grip {
+  .resize-handle:hover .resize-grip,
+  .resize-handle:focus-visible .resize-grip {
     border-color: var(--lm-color-focus, #4666e0);
     color: var(--lm-color-focus, #4666e0);
   }
