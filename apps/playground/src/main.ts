@@ -1,10 +1,15 @@
 import { ReorderGesture, resolveViewport, type ViewportMode } from '@lumbre-ui/core';
 import type {
+  LmAccordion,
   LmAlert,
   LmBadge,
+  LmBreadcrumb,
+  LmBreadcrumbItem,
   LmButton,
   LmCard,
   LmCheckbox,
+  LmColumn,
+  LmDetails,
   LmDivider,
   LmDropzone,
   LmEmptyState,
@@ -18,16 +23,20 @@ import type {
   LmFormatNumber,
   LmFormatPhone,
   LmForm,
+  LmGrid,
   LmIcon,
   LmInput,
   LmList,
   LmMenu,
   LmMenuItem,
   LmOption,
+  LmPageGrid,
+  LmPagination,
   LmPhoneInput,
   LmProgress,
   LmRadioGroup,
   LmRelativeTime,
+  LmRow,
   LmScrollbar,
   LmSelect,
   LmSkeleton,
@@ -2557,6 +2566,343 @@ const demos = `
       <p id="phone-format-status" class="muted" style="margin-block-start: var(--lm-space-3)"></p>
       <lm-format-phone id="phone-format-demo" value="+34 600 123 456"></lm-format-phone>
     </section>
+
+    <section class="section" data-page="layout-primitives">
+      <h2>Column</h2>
+      <div class="demo-controls">
+        <lm-select id="column-gap" label="Gap" value="md">
+          <option value="none">None</option>
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="column-align" label="Align" value="stretch">
+          <option value="start">Start</option>
+          <option value="center">Center</option>
+          <option value="end">End</option>
+          <option value="stretch">Stretch</option>
+        </lm-select>
+        <lm-select id="column-justify" label="Justify" value="start">
+          <option value="start">Start</option>
+          <option value="center">Center</option>
+          <option value="end">End</option>
+          <option value="between">Between</option>
+          <option value="around">Around</option>
+          <option value="evenly">Evenly</option>
+        </lm-select>
+        <lm-select id="column-container" label="Container" value="inline-size">
+          <option value="inline-size">Inline size</option>
+          <option value="none">None</option>
+        </lm-select>
+      </div>
+      <lm-column
+        id="column-demo"
+        gap="md"
+        style="margin-block-start: var(--lm-space-3); min-block-size: 8rem"
+      >
+        <div class="demo-item">One</div>
+        <div class="demo-item">Two</div>
+        <div class="demo-item">Three</div>
+      </lm-column>
+      <p id="column-status" class="muted"></p>
+
+      <h2 style="margin-block-start: var(--lm-space-6)">Row</h2>
+      <div class="demo-controls">
+        <lm-select id="row-gap" label="Gap" value="md">
+          <option value="none">None</option>
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="row-align" label="Align" value="center">
+          <option value="start">Start</option>
+          <option value="center">Center</option>
+          <option value="end">End</option>
+          <option value="stretch">Stretch</option>
+        </lm-select>
+        <lm-select id="row-justify" label="Justify" value="start">
+          <option value="start">Start</option>
+          <option value="center">Center</option>
+          <option value="end">End</option>
+          <option value="between">Between</option>
+          <option value="around">Around</option>
+          <option value="evenly">Evenly</option>
+        </lm-select>
+        <lm-select id="row-container" label="Container" value="inline-size">
+          <option value="inline-size">Inline size</option>
+          <option value="none">None</option>
+        </lm-select>
+      </div>
+      <lm-row id="row-demo" gap="md" style="margin-block-start: var(--lm-space-3)">
+        <div class="demo-item">One</div>
+        <div class="demo-item">Two</div>
+        <div class="demo-item">Three</div>
+      </lm-row>
+      <p id="row-status" class="muted"></p>
+
+      <h2 style="margin-block-start: var(--lm-space-6)">Grid</h2>
+      <div class="demo-controls">
+        <lm-select id="grid-gap" label="Gap" value="md">
+          <option value="none">None</option>
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="grid-columns" label="Columns" value="0">
+          <option value="0">Auto-fit</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </lm-select>
+        <lm-select id="grid-min" label="Min width" value="8rem">
+          <option value="6rem">6 rem</option>
+          <option value="8rem">8 rem</option>
+          <option value="12rem">12 rem</option>
+        </lm-select>
+        <lm-select id="grid-container" label="Container" value="inline-size">
+          <option value="inline-size">Inline size</option>
+          <option value="none">None</option>
+        </lm-select>
+      </div>
+      <lm-grid id="grid-demo" gap="md" min="8rem" style="margin-block-start: var(--lm-space-3)">
+        <div class="demo-item">One</div>
+        <div class="demo-item">Two</div>
+        <div class="demo-item">Three</div>
+        <div class="demo-item">Four</div>
+      </lm-grid>
+      <p id="grid-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="page-grid">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="page-grid-gap" label="Gap" value="">
+          <option value="">Mode default</option>
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="page-grid-span-main" label="Main span" value="8">
+          <option value="4">4</option>
+          <option value="6">6</option>
+          <option value="8">8</option>
+          <option value="12">12</option>
+        </lm-select>
+        <lm-select id="page-grid-span-aside" label="Aside span" value="4">
+          <option value="4">4</option>
+          <option value="6">6</option>
+          <option value="8">8</option>
+        </lm-select>
+        <lm-select id="page-grid-container" label="Container" value="inline-size">
+          <option value="inline-size">Inline size</option>
+          <option value="none">None</option>
+        </lm-select>
+      </div>
+      <div class="demo-page-grid" style="margin-block-start: var(--lm-space-3)">
+        <lm-page-grid id="page-grid-demo">
+          <div id="page-grid-main" class="demo-item" data-span="8">Main · span 8</div>
+          <div id="page-grid-aside" class="demo-item" data-span="4">Aside · span 4</div>
+          <div class="demo-item" data-span="4">Card · span 4</div>
+          <div class="demo-item" data-span="4">Card · span 4</div>
+          <div class="demo-item" data-span="4">Card · span 4</div>
+        </lm-page-grid>
+      </div>
+      <p id="page-grid-status" class="muted">Use the viewport control in the toolbar to change mode.</p>
+    </section>
+
+    <section class="section" data-page="breadcrumb">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="breadcrumb-label" label="Landmark name" value="Breadcrumb">
+          <option value="Breadcrumb">Breadcrumb</option>
+          <option value="Page path">Page path</option>
+        </lm-select>
+        <lm-select id="breadcrumb-separator" label="Separator" value="›">
+          <option value="›">Chevron</option>
+          <option value="/">Slash</option>
+          <option value="·">Dot</option>
+        </lm-select>
+        <lm-select id="breadcrumb-auto-current" label="Auto current" value="yes">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </lm-select>
+        <lm-select id="breadcrumb-item-separator" label="Item separator" value="">
+          <option value="">Default</option>
+          <option value="/">Slash</option>
+          <option value="·">Dot</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3)">
+        <lm-breadcrumb id="breadcrumb-demo" label="Breadcrumb">
+          <lm-breadcrumb-item href="#/">Home</lm-breadcrumb-item>
+          <lm-breadcrumb-item id="breadcrumb-library" href="#/library">Library</lm-breadcrumb-item>
+          <lm-breadcrumb-item>Data</lm-breadcrumb-item>
+        </lm-breadcrumb>
+      </div>
+      <p id="breadcrumb-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="pagination">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="pagination-page" label="Page" value="6">
+          <option value="1">1</option>
+          <option value="6">6</option>
+          <option value="12">12</option>
+          <option value="99">99 (clamped)</option>
+        </lm-select>
+        <lm-select id="pagination-total" label="Total" value="12">
+          <option value="5">5</option>
+          <option value="12">12</option>
+          <option value="40">40</option>
+        </lm-select>
+        <lm-select id="pagination-siblings" label="Siblings" value="1">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+        </lm-select>
+        <lm-select id="pagination-boundary" label="Boundary" value="1">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+        </lm-select>
+        <lm-select id="pagination-disabled" label="Disabled" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="pagination-label" label="Landmark name" value="Pages">
+          <option value="Pages">Pages</option>
+          <option value="Results pages">Results pages</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3)">
+        <lm-pagination id="pagination-config-demo" total="12" page="6"></lm-pagination>
+      </div>
+      <p id="pagination-config-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="accordion">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="accordion-multiple" label="Multiple" value="no">
+          <option value="no">One open</option>
+          <option value="yes">Several open</option>
+        </lm-select>
+        <lm-select id="accordion-open" label="Open item" value="shipping">
+          <option value="">None</option>
+          <option value="shipping">Shipping</option>
+          <option value="returns">Returns</option>
+        </lm-select>
+        <lm-select id="accordion-disabled" label="Disabled item" value="">
+          <option value="">None</option>
+          <option value="support">Support</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3)">
+        <lm-accordion id="accordion-demo">
+          <lm-details id="details-shipping" label="Shipping" open>
+            <p>Orders ship in 2–3 business days.</p>
+          </lm-details>
+          <lm-details id="details-returns" label="Returns">
+            <p>Return within 30 days.</p>
+          </lm-details>
+          <lm-details id="details-support" label="Support">
+            <p>Contact support for help.</p>
+          </lm-details>
+        </lm-accordion>
+      </div>
+      <p id="accordion-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="tabs">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="tabs-selected" label="Selected" value="account">
+          <option value="account">Account</option>
+          <option value="security">Security</option>
+          <option value="billing">Billing</option>
+        </lm-select>
+        <lm-select id="tabs-reorderable" label="Reorderable" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="tabs-label" label="Tablist name" value="Account settings">
+          <option value="Account settings">Account settings</option>
+          <option value="Settings">Settings</option>
+        </lm-select>
+        <lm-select id="tabs-disabled" label="Disabled tab" value="billing">
+          <option value="">None</option>
+          <option value="billing">Billing</option>
+        </lm-select>
+        <lm-select id="tabs-closable" label="Closable tab" value="">
+          <option value="">None</option>
+          <option value="security">Security</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3)">
+        <lm-tabs id="tabs-demo" selected="account" label="Account settings">
+          <lm-tab name="account">Account</lm-tab>
+          <lm-tab id="tab-security" name="security">Security</lm-tab>
+          <lm-tab id="tab-billing" name="billing" disabled>Billing</lm-tab>
+          <lm-panel slot="panel" name="account"><p>Signed in as Ada.</p></lm-panel>
+          <lm-panel slot="panel" name="security"><p>Two-factor authentication is enabled.</p></lm-panel>
+          <lm-panel slot="panel" name="billing"><p>Billing is unavailable.</p></lm-panel>
+        </lm-tabs>
+      </div>
+      <p id="tabs-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="panels">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="panel-group-orientation" label="Orientation" value="horizontal">
+          <option value="horizontal">Horizontal</option>
+          <option value="vertical">Vertical</option>
+        </lm-select>
+        <lm-select id="panel-group-modifier" label="Resize modifier" value="alt">
+          <option value="alt">Alt</option>
+          <option value="ctrl">Ctrl</option>
+          <option value="shift">Shift</option>
+          <option value="none">None</option>
+        </lm-select>
+        <lm-select id="panel-zone-layout" label="Zone layout" value="tabs">
+          <option value="tabs">Tabs</option>
+          <option value="stack">Stack</option>
+        </lm-select>
+        <lm-select id="panel-selected" label="Selected panel" value="one">
+          <option value="one">One</option>
+          <option value="two">Two</option>
+        </lm-select>
+        <lm-select id="panel-flags" label="Panel controls" value="none">
+          <option value="none">None</option>
+          <option value="closable">Closable</option>
+          <option value="detachable">Detachable</option>
+          <option value="collapsible">Collapsible</option>
+          <option value="relocatable">Relocatable</option>
+        </lm-select>
+        <lm-select id="panel-gap" label="Divider gap" value="8px">
+          <option value="4px">4 px</option>
+          <option value="8px">8 px</option>
+          <option value="12px">12 px</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3); block-size: 16rem">
+        <lm-panel-group
+          id="panel-group-demo"
+          orientation="horizontal"
+          resize-modifier="alt"
+          style="--lm-panel-divider-size: 8px"
+        >
+          <lm-panel-zone id="panel-zone-demo" name="left" label="Explorer" layout="tabs" selected="one">
+            <lm-panel id="panel-one" name="one" heading="One"><p>First panel.</p></lm-panel>
+            <lm-panel id="panel-two" name="two" heading="Two"><p>Second panel.</p></lm-panel>
+          </lm-panel-zone>
+          <lm-panel-zone name="right" label="Preview" layout="tabs">
+            <lm-panel name="preview" heading="Preview"><p>Preview panel.</p></lm-panel>
+          </lm-panel-zone>
+        </lm-panel-group>
+      </div>
+      <p id="panels-status" class="muted"></p>
+    </section>
 `;
 
 app.innerHTML = renderShell(demos);
@@ -2672,7 +3018,9 @@ function updateDropzoneDemo(): void {
     } · max ${dropzoneDemo.maxFiles ?? '∞'} files · ${
       dropzoneDemo.maxSize ?? '∞'
     } bytes · ${dropzoneDemo.paste ? 'paste on' : 'paste off'} · ${
-      dropzoneDemo.directories ? `directories to depth ${dropzoneDemo.maxDepth ?? 4}` : 'no directories'
+      dropzoneDemo.directories
+        ? `directories to depth ${dropzoneDemo.maxDepth ?? 4}`
+        : 'no directories'
     } · ${dropzoneDemo.disabled ? 'disabled' : 'enabled'}`;
   }
 }
@@ -2764,7 +3112,8 @@ for (const select of [
 updatePickerDemo();
 
 pickerDemo?.addEventListener('lm-change', () => {
-  if (pickerStatus) pickerStatus.textContent = `selection changed · ${pickerDemo.files.length} file(s)`;
+  if (pickerStatus)
+    pickerStatus.textContent = `selection changed · ${pickerDemo.files.length} file(s)`;
 });
 pickerDemo?.addEventListener('lm-reject', (event) => {
   const detail = (event as CustomEvent<{ rejected: unknown[] }>).detail;
@@ -4240,6 +4589,302 @@ for (const select of [phoneFormatValue, phoneFormatCountry, phoneFormatFormat]) 
   select?.addEventListener('lm-change', updatePhoneFormatDemo);
 }
 updatePhoneFormatDemo();
+
+const columnDemo = document.querySelector<LmColumn>('#column-demo');
+const columnGap = document.querySelector<LmSelect>('#column-gap');
+const columnAlign = document.querySelector<LmSelect>('#column-align');
+const columnJustify = document.querySelector<LmSelect>('#column-justify');
+const columnContainer = document.querySelector<LmSelect>('#column-container');
+const columnStatus = document.querySelector<HTMLElement>('#column-status');
+
+function updateColumnDemo(): void {
+  if (!columnDemo) return;
+  columnDemo.gap = (columnGap?.value ?? 'md') as LmColumn['gap'];
+  columnDemo.align = (columnAlign?.value ?? 'stretch') as LmColumn['align'];
+  columnDemo.justify = (columnJustify?.value ?? 'start') as LmColumn['justify'];
+  columnDemo.container = (columnContainer?.value ?? 'inline-size') as LmColumn['container'];
+  if (columnStatus) {
+    columnStatus.textContent = `${columnDemo.gap} · ${columnDemo.align} · ${columnDemo.justify} · container ${columnDemo.container}`;
+  }
+}
+
+for (const select of [columnGap, columnAlign, columnJustify, columnContainer]) {
+  select?.addEventListener('lm-change', updateColumnDemo);
+}
+updateColumnDemo();
+
+const rowDemo = document.querySelector<LmRow>('#row-demo');
+const rowGap = document.querySelector<LmSelect>('#row-gap');
+const rowAlign = document.querySelector<LmSelect>('#row-align');
+const rowJustify = document.querySelector<LmSelect>('#row-justify');
+const rowContainer = document.querySelector<LmSelect>('#row-container');
+const rowStatus = document.querySelector<HTMLElement>('#row-status');
+
+function updateRowDemo(): void {
+  if (!rowDemo) return;
+  rowDemo.gap = (rowGap?.value ?? 'md') as LmRow['gap'];
+  rowDemo.align = (rowAlign?.value ?? 'center') as LmRow['align'];
+  rowDemo.justify = (rowJustify?.value ?? 'start') as LmRow['justify'];
+  rowDemo.container = (rowContainer?.value ?? 'inline-size') as LmRow['container'];
+  if (rowStatus) {
+    rowStatus.textContent = `${rowDemo.gap} · ${rowDemo.align} · ${rowDemo.justify} · container ${rowDemo.container}`;
+  }
+}
+
+for (const select of [rowGap, rowAlign, rowJustify, rowContainer]) {
+  select?.addEventListener('lm-change', updateRowDemo);
+}
+updateRowDemo();
+
+const gridDemo = document.querySelector<LmGrid>('#grid-demo');
+const gridGap = document.querySelector<LmSelect>('#grid-gap');
+const gridColumns = document.querySelector<LmSelect>('#grid-columns');
+const gridMin = document.querySelector<LmSelect>('#grid-min');
+const gridContainer = document.querySelector<LmSelect>('#grid-container');
+const gridStatus = document.querySelector<HTMLElement>('#grid-status');
+
+function updateGridDemo(): void {
+  if (!gridDemo) return;
+  gridDemo.gap = (gridGap?.value ?? 'md') as LmGrid['gap'];
+  gridDemo.columns = Number(gridColumns?.value ?? 0);
+  gridDemo.min = gridMin?.value || '16rem';
+  gridDemo.container = (gridContainer?.value ?? 'inline-size') as LmGrid['container'];
+  if (gridStatus) {
+    gridStatus.textContent = `${gridDemo.gap} · ${
+      gridDemo.columns ? `${gridDemo.columns} fixed columns` : `auto-fit from ${gridDemo.min}`
+    } · container ${gridDemo.container}`;
+  }
+}
+
+for (const select of [gridGap, gridColumns, gridMin, gridContainer]) {
+  select?.addEventListener('lm-change', updateGridDemo);
+}
+updateGridDemo();
+
+const pageGridDemo = document.querySelector<LmPageGrid>('#page-grid-demo');
+const pageGridMain = document.querySelector<HTMLElement>('#page-grid-main');
+const pageGridAside = document.querySelector<HTMLElement>('#page-grid-aside');
+const pageGridGap = document.querySelector<LmSelect>('#page-grid-gap');
+const pageGridSpanMain = document.querySelector<LmSelect>('#page-grid-span-main');
+const pageGridSpanAside = document.querySelector<LmSelect>('#page-grid-span-aside');
+const pageGridContainer = document.querySelector<LmSelect>('#page-grid-container');
+const pageGridStatus = document.querySelector<HTMLElement>('#page-grid-status');
+
+function updatePageGridDemo(): void {
+  if (!pageGridDemo) return;
+  if (pageGridGap?.value) pageGridDemo.setAttribute('gap', pageGridGap.value);
+  else pageGridDemo.removeAttribute('gap');
+  pageGridDemo.container = (pageGridContainer?.value ?? 'inline-size') as LmPageGrid['container'];
+  pageGridMain?.setAttribute('data-span', pageGridSpanMain?.value || '8');
+  pageGridAside?.setAttribute('data-span', pageGridSpanAside?.value || '4');
+  if (pageGridMain) pageGridMain.textContent = `Main · span ${pageGridSpanMain?.value || '8'}`;
+  if (pageGridAside) pageGridAside.textContent = `Aside · span ${pageGridSpanAside?.value || '4'}`;
+  if (pageGridStatus) {
+    pageGridStatus.textContent = `${pageGridGap?.value || 'mode gap'} · main ${
+      pageGridSpanMain?.value || '8'
+    } · aside ${pageGridSpanAside?.value || '4'} · container ${pageGridDemo.container} · use the toolbar viewport control to switch mode`;
+  }
+}
+
+for (const select of [pageGridGap, pageGridSpanMain, pageGridSpanAside, pageGridContainer]) {
+  select?.addEventListener('lm-change', updatePageGridDemo);
+}
+updatePageGridDemo();
+
+const breadcrumbDemo = document.querySelector<LmBreadcrumb>('#breadcrumb-demo');
+const breadcrumbLibrary = document.querySelector<LmBreadcrumbItem>('#breadcrumb-library');
+const breadcrumbLabel = document.querySelector<LmSelect>('#breadcrumb-label');
+const breadcrumbSeparator = document.querySelector<LmSelect>('#breadcrumb-separator');
+const breadcrumbAutoCurrent = document.querySelector<LmSelect>('#breadcrumb-auto-current');
+const breadcrumbItemSeparator = document.querySelector<LmSelect>('#breadcrumb-item-separator');
+const breadcrumbStatus = document.querySelector<HTMLElement>('#breadcrumb-status');
+
+function updateBreadcrumbDemo(): void {
+  if (!breadcrumbDemo) return;
+  breadcrumbDemo.label = breadcrumbLabel?.value || 'Breadcrumb';
+  breadcrumbDemo.separator = breadcrumbSeparator?.value || '›';
+  breadcrumbDemo.autoCurrent = breadcrumbAutoCurrent?.value !== 'no';
+  if (breadcrumbLibrary) breadcrumbLibrary.separator = breadcrumbItemSeparator?.value || '';
+  if (breadcrumbStatus) {
+    breadcrumbStatus.textContent = `${breadcrumbDemo.label} · separator ${breadcrumbDemo.separator} · ${
+      breadcrumbDemo.autoCurrent ? 'auto current' : 'manual current'
+    } · item ${breadcrumbLibrary?.separator || 'default'} separator`;
+  }
+}
+
+for (const select of [
+  breadcrumbLabel,
+  breadcrumbSeparator,
+  breadcrumbAutoCurrent,
+  breadcrumbItemSeparator,
+]) {
+  select?.addEventListener('lm-change', updateBreadcrumbDemo);
+}
+updateBreadcrumbDemo();
+
+const paginationDemo = document.querySelector<LmPagination>('#pagination-config-demo');
+const paginationPage = document.querySelector<LmSelect>('#pagination-page');
+const paginationTotal = document.querySelector<LmSelect>('#pagination-total');
+const paginationSiblings = document.querySelector<LmSelect>('#pagination-siblings');
+const paginationBoundary = document.querySelector<LmSelect>('#pagination-boundary');
+const paginationDisabled = document.querySelector<LmSelect>('#pagination-disabled');
+const paginationConfigLabel = document.querySelector<LmSelect>('#pagination-label');
+const paginationConfigStatus = document.querySelector<HTMLElement>('#pagination-config-status');
+
+function updatePaginationDemo(): void {
+  if (!paginationDemo) return;
+  paginationDemo.total = Number(paginationTotal?.value ?? 12);
+  paginationDemo.page = Number(paginationPage?.value ?? 1);
+  paginationDemo.siblings = Number(paginationSiblings?.value ?? 1);
+  paginationDemo.boundary = Number(paginationBoundary?.value ?? 1);
+  paginationDemo.disabled = paginationDisabled?.value === 'yes';
+  paginationDemo.label = paginationConfigLabel?.value || 'Pages';
+  if (paginationConfigStatus) {
+    const requested = Number(paginationPage?.value ?? 1);
+    const shownPage = Math.min(Math.max(requested, 1), paginationDemo.total);
+    paginationConfigStatus.textContent = `page ${shownPage}/${paginationDemo.total} · ${
+      paginationDemo.siblings
+    } siblings · ${paginationDemo.boundary} boundary · ${
+      paginationDemo.disabled ? 'disabled' : 'enabled'
+    } · ${paginationDemo.label} · ${paginationDemo.items.length} items`;
+  }
+}
+
+for (const select of [
+  paginationPage,
+  paginationTotal,
+  paginationSiblings,
+  paginationBoundary,
+  paginationDisabled,
+  paginationConfigLabel,
+]) {
+  select?.addEventListener('lm-change', updatePaginationDemo);
+}
+updatePaginationDemo();
+
+const accordionDemo = document.querySelector<LmAccordion>('#accordion-demo');
+const accordionShipping = document.querySelector<LmDetails>('#details-shipping');
+const accordionReturns = document.querySelector<LmDetails>('#details-returns');
+const accordionSupport = document.querySelector<LmDetails>('#details-support');
+const accordionMultiple = document.querySelector<LmSelect>('#accordion-multiple');
+const accordionOpen = document.querySelector<LmSelect>('#accordion-open');
+const accordionDisabled = document.querySelector<LmSelect>('#accordion-disabled');
+const accordionStatus = document.querySelector<HTMLElement>('#accordion-status');
+
+function updateAccordionDemo(): void {
+  if (!accordionDemo) return;
+  accordionDemo.multiple = accordionMultiple?.value === 'yes';
+  for (const [key, details] of [
+    ['shipping', accordionShipping],
+    ['returns', accordionReturns],
+    ['support', accordionSupport],
+  ] as const) {
+    if (!details) continue;
+    details.open = accordionOpen?.value === key;
+    details.disabled = accordionDisabled?.value === key;
+  }
+  if (accordionStatus) {
+    accordionStatus.textContent = `${accordionDemo.multiple ? 'multiple' : 'single'} · open ${
+      accordionOpen?.value || 'none'
+    } · disabled ${accordionDisabled?.value || 'none'}`;
+  }
+}
+
+for (const select of [accordionMultiple, accordionOpen, accordionDisabled]) {
+  select?.addEventListener('lm-change', updateAccordionDemo);
+}
+updateAccordionDemo();
+
+const tabsConfigDemo = document.querySelector<LmTabs>('#tabs-demo');
+const tabsSecurity = document.querySelector<LmTab>('#tab-security');
+const tabsBilling = document.querySelector<LmTab>('#tab-billing');
+const tabsSelected = document.querySelector<LmSelect>('#tabs-selected');
+const tabsReorderable = document.querySelector<LmSelect>('#tabs-reorderable');
+const tabsLabel = document.querySelector<LmSelect>('#tabs-label');
+const tabsDisabled = document.querySelector<LmSelect>('#tabs-disabled');
+const tabsClosable = document.querySelector<LmSelect>('#tabs-closable');
+const tabsConfigStatus = document.querySelector<HTMLElement>('#tabs-status');
+
+function updateTabsDemo(): void {
+  if (!tabsConfigDemo) return;
+  tabsConfigDemo.reorderable = tabsReorderable?.value === 'yes';
+  tabsConfigDemo.label = tabsLabel?.value || 'Account settings';
+  if (tabsSecurity) tabsSecurity.closable = tabsClosable?.value === 'security';
+  tabsConfigDemo.select(tabsSelected?.value || 'account');
+  if (tabsBilling) tabsBilling.disabled = tabsDisabled?.value === 'billing';
+  if (tabsSecurity) tabsSecurity.disabled = tabsDisabled?.value === 'security';
+  if (tabsConfigStatus) {
+    tabsConfigStatus.textContent = `${tabsConfigDemo.selected} · ${
+      tabsConfigDemo.reorderable ? 'reorderable' : 'fixed'
+    } · ${tabsConfigDemo.label} · disabled ${tabsDisabled?.value || 'none'} · closable ${
+      tabsClosable?.value || 'none'
+    }`;
+  }
+}
+
+for (const select of [tabsSelected, tabsReorderable, tabsLabel, tabsDisabled, tabsClosable]) {
+  select?.addEventListener('lm-change', updateTabsDemo);
+}
+updateTabsDemo();
+
+tabsConfigDemo?.addEventListener('lm-change', (event) => {
+  if (tabsConfigStatus) {
+    tabsConfigStatus.textContent = `selected: ${(event as CustomEvent<{ name: string }>).detail.name}`;
+  }
+});
+
+const panelGroupDemo = document.querySelector<LmPanelGroup>('#panel-group-demo');
+const panelZoneDemo = document.querySelector<LmPanelZone>('#panel-zone-demo');
+const panelOne = document.querySelector<LmPanel>('#panel-one');
+const panelTwo = document.querySelector<LmPanel>('#panel-two');
+const panelGroupOrientation = document.querySelector<LmSelect>('#panel-group-orientation');
+const panelGroupModifier = document.querySelector<LmSelect>('#panel-group-modifier');
+const panelZoneLayout = document.querySelector<LmSelect>('#panel-zone-layout');
+const panelSelected = document.querySelector<LmSelect>('#panel-selected');
+const panelFlags = document.querySelector<LmSelect>('#panel-flags');
+const panelGap = document.querySelector<LmSelect>('#panel-gap');
+const panelsStatus = document.querySelector<HTMLElement>('#panels-status');
+
+function updatePanelsDemo(): void {
+  if (!panelGroupDemo || !panelZoneDemo) return;
+  panelGroupDemo.orientation = (panelGroupOrientation?.value ??
+    'horizontal') as LmPanelGroup['orientation'];
+  panelGroupDemo.resizeModifier = (panelGroupModifier?.value ??
+    'alt') as LmPanelGroup['resizeModifier'];
+  panelGroupDemo.style.setProperty('--lm-panel-divider-size', panelGap?.value || '8px');
+  panelZoneDemo.layout = (panelZoneLayout?.value ?? 'tabs') as LmPanelZone['layout'];
+  panelZoneDemo.select(panelSelected?.value || 'one');
+  for (const panel of [panelOne, panelTwo]) {
+    if (!panel) continue;
+    panel.closable = panelFlags?.value === 'closable';
+    panel.detachable = panelFlags?.value === 'detachable';
+    panel.collapsible = panelFlags?.value === 'collapsible';
+    panel.relocatable = panelFlags?.value === 'relocatable';
+  }
+  if (panelsStatus) {
+    panelsStatus.textContent = `${panelGroupDemo.orientation} group · modifier ${
+      panelGroupDemo.resizeModifier
+    } · ${panelZoneDemo.layout} zone · ${
+      panelZoneDemo.selected
+        ? `selected ${panelZoneDemo.selected}`
+        : panelZoneDemo.layout === 'stack'
+          ? 'all panels visible'
+          : 'no selection'
+    } · ${panelFlags?.value || 'no panel controls'} · gap ${panelGap?.value || '8px'}`;
+  }
+}
+
+for (const select of [
+  panelGroupOrientation,
+  panelGroupModifier,
+  panelZoneLayout,
+  panelSelected,
+  panelFlags,
+  panelGap,
+]) {
+  select?.addEventListener('lm-change', updatePanelsDemo);
+}
+updatePanelsDemo();
 
 const dynamicTabs = document.querySelector<LmTabs>('#dynamic-tabs');
 let dynamicTabCount = 2;
