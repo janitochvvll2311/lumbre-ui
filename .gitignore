@@ -11,4 +11,4 @@ test-results/
 .env.*
 !.env.example
 
-apps/playground/vite-cache/
+apps/site/vite-cache/

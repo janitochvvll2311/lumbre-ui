@@ -19,7 +19,7 @@ Bun is the only package manager. Do not commit `package-lock.json`, `yarn.lock` 
 
 ```bash
 bun install
-bun run dev          # playground
+bun run dev          # unified site
 bun run test         # unit tests
 bun run test:browser # Chromium + Firefox + WebKit + axe
 bun run build
@@ -36,8 +36,7 @@ packages/components   Public components
 packages/icons        Icon modules
 packages/react        React wrappers
 packages/vue          Vue wrappers
-apps/docs             Documentation site
-apps/playground       Development playground
+apps/site             Documentation and playground site
 docs                  Contracts and ADRs
 ```
 

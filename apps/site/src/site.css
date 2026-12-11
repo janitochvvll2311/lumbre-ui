@@ -1,0 +1,196 @@
+:root {
+  --site-topbar-height: 3.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--lm-color-bg);
+  color: var(--lm-color-text);
+}
+
+.site-topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--lm-space-5);
+  block-size: var(--site-topbar-height);
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  border-block-end: 1px solid var(--lm-color-border);
+  background: var(--lm-color-surface);
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lm-space-2);
+  color: inherit;
+  font-weight: var(--lm-weight-semibold, 600);
+  text-decoration: none;
+}
+
+.site-brand-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: var(--lm-radius-sm);
+  background: var(--lm-color-accent);
+  color: var(--lm-color-on-accent);
+  font-size: var(--lm-text-sm-size);
+}
+
+.site-topbar nav {
+  display: flex;
+  align-items: center;
+  gap: var(--lm-space-1);
+  margin-inline-start: auto;
+}
+
+.site-topbar nav a {
+  padding: var(--lm-space-1) var(--lm-space-3);
+  border-radius: var(--lm-radius-sm);
+  color: var(--lm-color-text-muted);
+  font-size: var(--lm-text-sm-size);
+  text-decoration: none;
+}
+
+.site-topbar nav a:hover {
+  background: var(--lm-color-surface-sunken);
+  color: var(--lm-color-text);
+}
+
+.site-topbar nav a[aria-current='page'] {
+  background: var(--lm-color-accent-soft);
+  color: var(--lm-color-accent-text);
+  font-weight: var(--lm-weight-semibold, 600);
+}
+
+.site-page {
+  max-inline-size: 76rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 5rem) clamp(1rem, 4vw, 3rem);
+}
+
+.site-page h1 {
+  max-inline-size: 20ch;
+  margin: 0.35rem 0 1rem;
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.site-eyebrow {
+  margin: 0;
+  color: var(--lm-color-text-muted);
+  font-size: var(--lm-text-xs-size, 0.75rem);
+  font-weight: var(--lm-weight-semibold, 600);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.site-lead {
+  max-inline-size: 62ch;
+  margin: 0;
+  color: var(--lm-color-text-muted);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.6;
+}
+
+.site-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lm-space-2);
+  margin-block-start: var(--lm-space-6);
+}
+
+.site-button {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--lm-space-2) var(--lm-space-4);
+  border: 1px solid var(--lm-color-border-strong);
+  border-radius: var(--lm-radius-md);
+  color: inherit;
+  font-weight: var(--lm-weight-semibold, 600);
+  text-decoration: none;
+}
+
+.site-button:hover {
+  background: var(--lm-color-surface-sunken);
+}
+
+.site-button.primary {
+  border-color: var(--lm-color-accent);
+  background: var(--lm-color-accent);
+  color: var(--lm-color-on-accent);
+}
+
+.site-button.primary:hover {
+  background: var(--lm-color-accent-hover, var(--lm-color-accent));
+}
+
+.site-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: var(--lm-space-3);
+  margin-block-start: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.site-card {
+  display: grid;
+  gap: var(--lm-space-2);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--lm-color-border);
+  border-radius: var(--lm-radius-lg);
+  background: var(--lm-color-surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-card:hover {
+  border-color: var(--lm-color-border-strong);
+  background: var(--lm-color-surface-sunken);
+}
+
+.site-card strong {
+  font-size: var(--lm-text-lg-size);
+}
+
+.site-card span:last-child {
+  color: var(--lm-color-text-muted);
+}
+
+.site-card-kicker {
+  color: var(--lm-color-accent-text);
+  font-size: var(--lm-text-xs-size, 0.75rem);
+  font-weight: var(--lm-weight-semibold, 600);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-meta {
+  margin-block-start: var(--lm-space-6);
+  color: var(--lm-color-text-muted);
+  font-size: var(--lm-text-sm-size);
+}
+
+.site-meta code {
+  font-family: var(--lm-font-mono);
+}
+
+@media (max-width: 36rem) {
+  .site-topbar {
+    gap: var(--lm-space-2);
+    padding-inline: var(--lm-space-3);
+  }
+
+  .site-brand span:last-child {
+    display: none;
+  }
+}

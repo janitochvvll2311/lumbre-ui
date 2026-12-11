@@ -14,8 +14,7 @@ lockfile is `bun.lock` and Bun is the only package manager.
 - `packages/react` — React wrappers generated from the Custom Elements Manifest.
 - `packages/vue` — Vue wrappers generated from the Custom Elements Manifest.
 - `packages/router` — router package.
-- `apps/docs` — documentation site (port 5180).
-- `apps/playground` — development playground (port 5179).
+- `apps/site` — unified documentation and playground site (port 5179). Routes: `/`, `/docs`, `/playground`.
 
 Normative contracts live in `docs/` (English). `PLAN.md` and ADRs are Spanish.
 Read `docs/api-guidelines.md`, `docs/accessibility.md`, `docs/testing.md`,
@@ -25,8 +24,7 @@ Read `docs/api-guidelines.md`, `docs/accessibility.md`, `docs/testing.md`,
 
 ```bash
 bun install
-bun run dev            # builds tokens/core/router/components, then playground :5179
-bun run dev:docs       # docs site :5180
+bun run dev            # builds tokens/core/router/components, then site :5179
 bun run test           # unit tests (happy-dom)
 bun run test:browser   # builds tokens, then Chromium + Firefox + WebKit
 bun run typecheck
@@ -37,7 +35,7 @@ bun run size           # builds everything, then size-limit
 ```
 
 Playground HMR is intentionally off because mobile browsers suspend the page
-while the file picker is open. Use `bun run --cwd apps/playground dev:hmr` only
+while the file picker is open. Use `bun run --cwd apps/site dev:hmr` only
 on desktop.
 
 Browser tests need Playwright engines once:
@@ -54,7 +52,7 @@ bun x vitest run --config vitest.browser.config.ts packages/components/src/butto
 ```
 
 Builds are order-sensitive: tokens → core → router → icons → components → CEM →
-React → Vue → docs → playground. `dist/` is gitignored, but `size-limit` reads it, so
+React → Vue → site. `dist/` is gitignored, but `size-limit` reads it, so
 build the affected package before checking its budget.
 
 ## Generated files
@@ -69,10 +67,10 @@ Do not edit these by hand; regenerate and commit them with the source change:
   updated by `i18n:extract` and then translated
 - `packages/react/src/*` (`bun run build:cem && bun run react:generate`)
 - `packages/vue/src/*` (`bun run build:cem && bun run vue:generate`)
-- `apps/docs/src/generated/manifest.ts`
-  (`bun run build:cem && bun run --cwd apps/docs generate`)
-- `apps/docs/src/generated/docs.ts`
-  (`bun run --cwd apps/docs generate`; renders `docs/` into the documentation site)
+- `apps/site/src/docs/generated/manifest.ts`
+  (`bun run build:cem && bun run --cwd apps/site generate`)
+- `apps/site/src/docs/generated/docs.ts`
+  (`bun run --cwd apps/site generate`; renders `docs/` into the documentation site)
 
 `check:cem`, `check:docs`, `check:i18n`, `check:react`, `check:vue`, `check:icons`
 and `check:flags` regenerate and fail on drift.
@@ -80,7 +78,7 @@ and `check:flags` regenerate and fail on drift.
 Adding a public component also means updating the manual entry lists in
 `packages/components/vite.config.ts`, `packages/components/package.json`
 (`exports` and `sideEffects`), `packages/components/src/index.ts`, the docs page,
-the playground registry/story, and a `.size-limit.json` budget.
+the site playground registry/story, and a `.size-limit.json` budget.
 
 ## Conventions and gotchas
 

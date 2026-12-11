@@ -1,10 +1,13 @@
 {
-  "name": "@lumbre-ui/playground",
+  "name": "@lumbre-ui/site",
   "private": true,
   "type": "module",
   "scripts": {
+    "generate": "bun scripts/generate-manifest.mjs && bun scripts/generate-docs.mjs",
+    "predev": "bun run --cwd ../.. build:cem && bun run generate",
     "dev": "vite",
     "dev:hmr": "LM_HMR=1 vite",
+    "prebuild": "bun run --cwd ../.. build:cem && bun run generate",
     "build": "vite build",
     "preview": "vite preview"
   },
@@ -13,6 +16,7 @@
     "@lumbre-ui/core": "workspace:*",
     "@lumbre-ui/router": "workspace:*",
     "@lumbre-ui/tokens": "workspace:*",
-    "lit": "^3.0.0"
+    "lit": "^3.0.0",
+    "marked": "^15"
   }
 }

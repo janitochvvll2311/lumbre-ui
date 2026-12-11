@@ -4,7 +4,7 @@
   line-height: 1.6;
   background: #f7f8fa;
   color: #16181d;
-  scroll-padding-block-start: 1.5rem;
+  scroll-padding-block-start: calc(var(--site-topbar-height, 0px) + 1.5rem);
 }
 
 * {
@@ -50,28 +50,7 @@ pre code {
 }
 
 .skip-link:focus {
-  inset-block-start: 1rem;
-}
-
-.site-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.5rem clamp(1rem, 4vw, 3rem);
-  border-block-end: 1px solid #dfe3ea;
-  background: #ffffff;
-}
-
-.site-header h1 {
-  margin: 0.25rem 0 0;
-  font-size: clamp(1.35rem, 3vw, 1.9rem);
-}
-
-.site-header h1 a {
-  color: inherit;
-  text-decoration: none;
+  inset-block-start: calc(var(--site-topbar-height, 0px) + 0.5rem);
 }
 
 .eyebrow {
@@ -100,9 +79,9 @@ pre code {
 
 .sidebar {
   position: sticky;
-  inset-block-start: 1rem;
+  inset-block-start: calc(var(--site-topbar-height, 0px) + 1rem);
   align-self: start;
-  max-block-size: calc(100dvh - 2rem);
+  max-block-size: calc(100dvh - var(--site-topbar-height, 0px) - 2rem);
   overflow: auto;
   padding-inline-end: 0.25rem;
 }
@@ -450,7 +429,6 @@ tbody tr:last-child td {
     color: #9db2ff;
   }
 
-  .site-header,
   .doc,
   .component,
   pre,

@@ -38,21 +38,15 @@
         "vue": "^3.5.0",
       },
     },
-    "apps/docs": {
-      "name": "@lumbre-ui/docs",
-      "dependencies": {
-        "lit": "^3.0.0",
-        "marked": "^15",
-      },
-    },
-    "apps/playground": {
-      "name": "@lumbre-ui/playground",
+    "apps/site": {
+      "name": "@lumbre-ui/site",
       "dependencies": {
         "@lumbre-ui/components": "workspace:*",
         "@lumbre-ui/core": "workspace:*",
         "@lumbre-ui/router": "workspace:*",
         "@lumbre-ui/tokens": "workspace:*",
         "lit": "^3.0.0",
+        "marked": "^15",
       },
     },
     "packages/components": {
@@ -298,13 +292,11 @@
 
     "@lumbre-ui/core": ["@lumbre-ui/core@workspace:packages/core"],
 
-    "@lumbre-ui/docs": ["@lumbre-ui/docs@workspace:apps/docs"],
-
-    "@lumbre-ui/playground": ["@lumbre-ui/playground@workspace:apps/playground"],
-
     "@lumbre-ui/react": ["@lumbre-ui/react@workspace:packages/react"],
 
     "@lumbre-ui/router": ["@lumbre-ui/router@workspace:packages/router"],
+
+    "@lumbre-ui/site": ["@lumbre-ui/site@workspace:apps/site"],
 
     "@lumbre-ui/tokens": ["@lumbre-ui/tokens@workspace:packages/tokens"],
 

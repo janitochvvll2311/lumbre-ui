@@ -3,12 +3,12 @@ import { RouterController } from '@lumbre-ui/router';
 
 class RouterDemo extends LitElement {
   private readonly router = new RouterController(this, {
+    basePath: '/playground',
     linkSelector: 'a[data-router-link]',
     focusTarget: () => this.renderRoot.querySelector('h1'),
     routes: [
       {
         path: '/',
-        title: 'Lumbre router',
         render: () => html`
           <h1>Home</h1>
           <p>History mode with URLPattern and conditional polyfill.</p>
@@ -16,7 +16,6 @@ class RouterDemo extends LitElement {
       },
       {
         path: '/projects',
-        title: 'Projects',
         render: (_params, context) => html`
           <h1>Projects</h1>
           <p>Nested layout: the parent shell stays while the child route changes.</p>
@@ -29,7 +28,6 @@ class RouterDemo extends LitElement {
           },
           {
             path: ':id',
-            title: ({ id }) => `Project ${id}`,
             render: ({ id }) => html`
               <h2>Project ${id}</h2>
               <p>The child route matched <code>/projects/:id</code> with id ${id}.</p>
@@ -39,7 +37,6 @@ class RouterDemo extends LitElement {
       },
     ],
     fallback: {
-      title: 'Not found',
       render: () =>
         html`<h1>Not found</h1>
           <p>No route matched this URL.</p>`,
@@ -94,10 +91,10 @@ class RouterDemo extends LitElement {
     const { router } = this;
     return html`
       <nav class="router-nav">
-        <a href="/" data-router-link>Home</a>
-        <a href="/projects" data-router-link>Projects</a>
-        <a href="/projects/42" data-router-link>Project 42</a>
-        <a href="/missing" data-router-link>Missing</a>
+        <a href="/playground" data-router-link>Home</a>
+        <a href="/playground/projects" data-router-link>Projects</a>
+        <a href="/playground/projects/42" data-router-link>Project 42</a>
+        <a href="/playground/missing" data-router-link>Missing</a>
       </nav>
       <p class="muted">
         Path: <code>${router.path}</code>

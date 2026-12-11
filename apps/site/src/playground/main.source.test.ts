@@ -2,7 +2,10 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const source = readFileSync(resolve(process.cwd(), 'apps/playground/src/main.ts'), 'utf8');
+const source = readFileSync(
+  resolve(process.cwd(), 'apps/site/src/playground/playground-app.ts'),
+  'utf8',
+);
 
 function demoMarkup(): string {
   const start = source.indexOf('const demos = `');
@@ -35,12 +38,12 @@ describe('playground source', () => {
     for (const match of markup.matchAll(/<([a-z][\w-]*)\b[^>]*\sid="([^"]+)"[^>]*>/g)) {
       elements.set(match[2]!, match[1]!);
     }
-    const mismatches = [
-      ...source.matchAll(/querySelector<LmSelect>\('#([^']+)'\)/g),
-    ].flatMap((match) => {
-      const tag = elements.get(match[1]!);
-      return tag && tag !== 'lm-select' ? [{ id: match[1], tag }] : [];
-    });
+    const mismatches = [...source.matchAll(/querySelector<LmSelect>\('#([^']+)'\)/g)].flatMap(
+      (match) => {
+        const tag = elements.get(match[1]!);
+        return tag && tag !== 'lm-select' ? [{ id: match[1], tag }] : [];
+      },
+    );
     expect(mismatches).toEqual([]);
   });
 });
