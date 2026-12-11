@@ -8,7 +8,10 @@ import type {
   LmButton,
   LmCard,
   LmCheckbox,
+  LmColorPicker,
   LmColumn,
+  LmDatePicker,
+  LmDateRangePicker,
   LmDetails,
   LmDialog,
   LmDivider,
@@ -53,6 +56,8 @@ import type {
   LmTable,
   LmTabs,
   LmTextarea,
+  LmTimePicker,
+  LmTimeZonePicker,
   LmToast,
   LmTooltip,
   LmTree,
@@ -3163,6 +3168,261 @@ const demos = `
         <p>Drag the header to move this window. Resize it from any edge or corner.</p>
       </lm-window>
     </section>
+
+    <section class="section" data-page="pickers">
+      <h2>Date picker</h2>
+      <div class="demo-controls">
+        <lm-select id="date-picker-presentation" label="Presentation" value="auto">
+          <option value="auto">Auto</option>
+          <option value="popover">Popover</option>
+          <option value="sheet">Sheet</option>
+        </lm-select>
+        <lm-select id="date-picker-confirmation" label="Confirmation" value="auto">
+          <option value="auto">Auto</option>
+          <option value="always">Always</option>
+          <option value="never">Never</option>
+        </lm-select>
+        <lm-select id="date-picker-value" label="Value" value="2026-12-09">
+          <option value="">None</option>
+          <option value="2026-12-09">2026-12-09</option>
+          <option value="2027-01-31">2027-01-31</option>
+        </lm-select>
+        <lm-select id="date-picker-locale" label="Locale" value="">
+          <option value="">Active locale</option>
+          <option value="en-US">en-US</option>
+          <option value="es-ES">es-ES</option>
+        </lm-select>
+        <lm-select id="date-picker-state" label="State" value="normal">
+          <option value="normal">Normal</option>
+          <option value="disabled">Disabled</option>
+          <option value="invalid">Invalid</option>
+        </lm-select>
+      </div>
+      <div class="fields" style="margin-block-start: var(--lm-space-3)">
+        <lm-date-picker id="date-picker-demo" label="Start date" name="start-date"></lm-date-picker>
+      </div>
+      <p id="date-picker-status" class="muted"></p>
+
+      <h2 style="margin-block-start: var(--lm-space-6)">Date range picker</h2>
+      <div class="demo-controls">
+        <lm-select id="range-picker-presentation" label="Presentation" value="auto">
+          <option value="auto">Auto</option>
+          <option value="popover">Popover</option>
+          <option value="sheet">Sheet</option>
+        </lm-select>
+        <lm-select id="range-picker-confirmation" label="Confirmation" value="auto">
+          <option value="auto">Auto</option>
+          <option value="always">Always</option>
+          <option value="never">Never</option>
+        </lm-select>
+        <lm-select id="range-picker-start" label="Start" value="2026-12-01">
+          <option value="">None</option>
+          <option value="2026-12-01">2026-12-01</option>
+          <option value="2026-12-10">2026-12-10</option>
+        </lm-select>
+        <lm-select id="range-picker-end" label="End" value="2026-12-15">
+          <option value="">None</option>
+          <option value="2026-12-15">2026-12-15</option>
+          <option value="2026-12-20">2026-12-20</option>
+        </lm-select>
+        <lm-select id="range-picker-state" label="State" value="normal">
+          <option value="normal">Normal</option>
+          <option value="disabled">Disabled</option>
+          <option value="invalid">Invalid</option>
+        </lm-select>
+      </div>
+      <div class="fields" style="margin-block-start: var(--lm-space-3)">
+        <lm-date-range-picker
+          id="range-picker-demo"
+          label="Reporting period"
+          name="period"
+        ></lm-date-range-picker>
+      </div>
+      <p id="range-picker-status" class="muted"></p>
+
+      <h2 style="margin-block-start: var(--lm-space-6)">Time picker</h2>
+      <div class="demo-controls">
+        <lm-select id="time-picker-presentation" label="Presentation" value="auto">
+          <option value="auto">Auto</option>
+          <option value="popover">Popover</option>
+          <option value="sheet">Sheet</option>
+        </lm-select>
+        <lm-select id="time-picker-confirmation" label="Confirmation" value="auto">
+          <option value="auto">Auto</option>
+          <option value="always">Always</option>
+          <option value="never">Never</option>
+        </lm-select>
+        <lm-select id="time-picker-precision" label="Precision" value="minute">
+          <option value="hour">Hour</option>
+          <option value="minute">Minute</option>
+          <option value="second">Second</option>
+        </lm-select>
+        <lm-select id="time-picker-step" label="Step" value="15">
+          <option value="5">5 min</option>
+          <option value="15">15 min</option>
+          <option value="30">30 min</option>
+        </lm-select>
+        <lm-select id="time-picker-hour-format" label="Hour format" value="auto">
+          <option value="auto">Auto</option>
+          <option value="12">12 h</option>
+          <option value="24">24 h</option>
+        </lm-select>
+        <lm-select id="time-picker-state" label="State" value="normal">
+          <option value="normal">Normal</option>
+          <option value="disabled">Disabled</option>
+          <option value="invalid">Invalid</option>
+        </lm-select>
+      </div>
+      <div class="fields" style="margin-block-start: var(--lm-space-3)">
+        <lm-time-picker id="time-picker-demo" label="Start time" name="start-time"></lm-time-picker>
+      </div>
+      <p id="time-picker-status" class="muted"></p>
+
+      <h2 style="margin-block-start: var(--lm-space-6)">Time zone picker</h2>
+      <div class="demo-controls">
+        <lm-select id="zone-picker-presentation" label="Presentation" value="auto">
+          <option value="auto">Auto</option>
+          <option value="popover">Popover</option>
+          <option value="sheet">Sheet</option>
+        </lm-select>
+        <lm-select id="zone-picker-confirmation" label="Confirmation" value="auto">
+          <option value="auto">Auto</option>
+          <option value="always">Always</option>
+          <option value="never">Never</option>
+        </lm-select>
+        <lm-select id="zone-picker-value" label="Value" value="Europe/Madrid">
+          <option value="">None</option>
+          <option value="Europe/Madrid">Europe/Madrid</option>
+          <option value="America/New_York">America/New_York</option>
+          <option value="Asia/Tokyo">Asia/Tokyo</option>
+        </lm-select>
+        <lm-select id="zone-picker-label-format" label="Label format" value="full">
+          <option value="full">Full</option>
+          <option value="city">City</option>
+        </lm-select>
+        <lm-select id="zone-picker-show-offset" label="Show offset" value="yes">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </lm-select>
+        <lm-select id="zone-picker-state" label="State" value="normal">
+          <option value="normal">Normal</option>
+          <option value="disabled">Disabled</option>
+          <option value="invalid">Invalid</option>
+        </lm-select>
+      </div>
+      <div class="fields" style="margin-block-start: var(--lm-space-3)">
+        <lm-timezone-picker
+          id="zone-picker-demo"
+          label="Time zone"
+          name="time-zone"
+        ></lm-timezone-picker>
+      </div>
+      <p id="zone-picker-status" class="muted"></p>
+
+      <h2 style="margin-block-start: var(--lm-space-6)">Color picker</h2>
+      <div class="demo-controls">
+        <lm-select id="color-picker-presentation" label="Presentation" value="auto">
+          <option value="auto">Auto</option>
+          <option value="popover">Popover</option>
+          <option value="sheet">Sheet</option>
+        </lm-select>
+        <lm-select id="color-picker-confirmation" label="Confirmation" value="auto">
+          <option value="auto">Auto</option>
+          <option value="always">Always</option>
+          <option value="never">Never</option>
+        </lm-select>
+        <lm-select id="color-picker-format" label="Format" value="hex">
+          <option value="hex">Hex</option>
+          <option value="rgb">RGB</option>
+          <option value="hsl">HSL</option>
+        </lm-select>
+        <lm-select id="color-picker-alpha" label="Alpha" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="color-picker-value" label="Value" value="#4666e0">
+          <option value="#4666e0">#4666e0</option>
+          <option value="#16a34a">#16a34a</option>
+          <option value="#dc2626">#dc2626</option>
+        </lm-select>
+        <lm-select id="color-picker-state" label="State" value="normal">
+          <option value="normal">Normal</option>
+          <option value="disabled">Disabled</option>
+          <option value="invalid">Invalid</option>
+        </lm-select>
+      </div>
+      <div class="fields" style="margin-block-start: var(--lm-space-3)">
+        <lm-color-picker id="color-picker-demo" label="Brand color" name="brand"></lm-color-picker>
+      </div>
+      <p id="color-picker-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="reorderable-list">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="reorder-count" label="Items" value="5">
+          <option value="3">3 items</option>
+          <option value="5">5 items</option>
+          <option value="8">8 items</option>
+        </lm-select>
+        <lm-select id="reorder-preset" label="Order" value="default">
+          <option value="default">Default</option>
+          <option value="reverse">Reverse</option>
+        </lm-select>
+      </div>
+      <p id="reorder-config-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="router">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="router-path" label="Route" value="/">
+          <option value="/">Home</option>
+          <option value="/projects">Projects</option>
+          <option value="/projects/42">Project 42</option>
+          <option value="/missing">Missing</option>
+        </lm-select>
+      </div>
+      <p id="router-status" class="muted">Use the select to navigate the router demo.</p>
+    </section>
+
+    <section class="section" data-page="primitives">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="primitives-icon" label="Icon" value="search">
+          <option value="search">search</option>
+          <option value="check">check</option>
+          <option value="plus">plus</option>
+        </lm-select>
+        <lm-select id="primitives-icon-size" label="Icon size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="primitives-icon-label" label="Icon label" value="Search">
+          <option value="Search">Search</option>
+          <option value="none">None (decorative)</option>
+        </lm-select>
+        <lm-select id="primitives-spinner-size" label="Spinner size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="primitives-spinner-label" label="Spinner label" value="Loading">
+          <option value="Loading">Loading</option>
+          <option value="Saving changes">Saving changes</option>
+        </lm-select>
+        <lm-select id="primitives-button-variant" label="Button variant" value="solid">
+          <option value="solid">Solid</option>
+          <option value="outline">Outline</option>
+          <option value="ghost">Ghost</option>
+        </lm-select>
+      </div>
+      <div class="row" style="margin-block-start: var(--lm-space-3)">
+        <div id="primitives-demo" class="row"></div>
+      </div>
+      <p id="primitives-status" class="muted"></p>
+    </section>
 `;
 
 app.innerHTML = renderShell(demos);
@@ -5431,6 +5691,260 @@ for (const select of [
 }
 updateWindowDemo();
 
+const datePickerDemo = document.querySelector<LmDatePicker>('#date-picker-demo');
+const datePickerPresentation = document.querySelector<LmSelect>('#date-picker-presentation');
+const datePickerConfirmation = document.querySelector<LmSelect>('#date-picker-confirmation');
+const datePickerValue = document.querySelector<LmSelect>('#date-picker-value');
+const datePickerLocale = document.querySelector<LmSelect>('#date-picker-locale');
+const datePickerState = document.querySelector<LmSelect>('#date-picker-state');
+const datePickerStatus = document.querySelector<HTMLElement>('#date-picker-status');
+
+function updateDatePickerDemo(): void {
+  if (!datePickerDemo) return;
+  const state = datePickerState?.value ?? 'normal';
+  datePickerDemo.presentation = (datePickerPresentation?.value ?? 'auto') as LmDatePicker['presentation'];
+  datePickerDemo.confirmation = (datePickerConfirmation?.value ?? 'auto') as LmDatePicker['confirmation'];
+  datePickerDemo.value = datePickerValue?.value || '';
+  datePickerDemo.locale = datePickerLocale?.value || '';
+  datePickerDemo.disabled = state === 'disabled';
+  datePickerDemo.invalid = state === 'invalid';
+  if (datePickerStatus) {
+    datePickerStatus.textContent = `${datePickerDemo.presentation} · ${datePickerDemo.confirmation} · ${
+      datePickerDemo.value || 'no value'
+    } · ${datePickerDemo.locale || 'active locale'} · ${state}`;
+  }
+}
+
+for (const select of [
+  datePickerPresentation,
+  datePickerConfirmation,
+  datePickerValue,
+  datePickerLocale,
+  datePickerState,
+]) {
+  select?.addEventListener('lm-change', updateDatePickerDemo);
+}
+updateDatePickerDemo();
+
+const rangePickerDemo = document.querySelector<LmDateRangePicker>('#range-picker-demo');
+const rangePickerPresentation = document.querySelector<LmSelect>('#range-picker-presentation');
+const rangePickerConfirmation = document.querySelector<LmSelect>('#range-picker-confirmation');
+const rangePickerStart = document.querySelector<LmSelect>('#range-picker-start');
+const rangePickerEnd = document.querySelector<LmSelect>('#range-picker-end');
+const rangePickerState = document.querySelector<LmSelect>('#range-picker-state');
+const rangePickerStatus = document.querySelector<HTMLElement>('#range-picker-status');
+
+function updateRangePickerDemo(): void {
+  if (!rangePickerDemo) return;
+  const state = rangePickerState?.value ?? 'normal';
+  rangePickerDemo.presentation = (rangePickerPresentation?.value ?? 'auto') as LmDateRangePicker['presentation'];
+  rangePickerDemo.confirmation = (rangePickerConfirmation?.value ?? 'auto') as LmDateRangePicker['confirmation'];
+  rangePickerDemo.start = rangePickerStart?.value || '';
+  rangePickerDemo.end = rangePickerEnd?.value || '';
+  rangePickerDemo.disabled = state === 'disabled';
+  rangePickerDemo.invalid = state === 'invalid';
+  if (rangePickerStatus) {
+    rangePickerStatus.textContent = `${rangePickerDemo.presentation} · ${
+      rangePickerDemo.confirmation
+    } · ${rangePickerDemo.start || '—'} → ${rangePickerDemo.end || '—'} · ${state}`;
+  }
+}
+
+for (const select of [
+  rangePickerPresentation,
+  rangePickerConfirmation,
+  rangePickerStart,
+  rangePickerEnd,
+  rangePickerState,
+]) {
+  select?.addEventListener('lm-change', updateRangePickerDemo);
+}
+updateRangePickerDemo();
+
+const timePickerDemo = document.querySelector<LmTimePicker>('#time-picker-demo');
+const timePickerPresentation = document.querySelector<LmSelect>('#time-picker-presentation');
+const timePickerConfirmation = document.querySelector<LmSelect>('#time-picker-confirmation');
+const timePickerPrecision = document.querySelector<LmSelect>('#time-picker-precision');
+const timePickerStep = document.querySelector<LmSelect>('#time-picker-step');
+const timePickerHourFormat = document.querySelector<LmSelect>('#time-picker-hour-format');
+const timePickerState = document.querySelector<LmSelect>('#time-picker-state');
+const timePickerStatus = document.querySelector<HTMLElement>('#time-picker-status');
+
+function updateTimePickerDemo(): void {
+  if (!timePickerDemo) return;
+  const state = timePickerState?.value ?? 'normal';
+  const precision = (timePickerPrecision?.value ?? 'minute') as LmTimePicker['precision'];
+  timePickerDemo.presentation = (timePickerPresentation?.value ?? 'auto') as LmTimePicker['presentation'];
+  timePickerDemo.confirmation = (timePickerConfirmation?.value ?? 'auto') as LmTimePicker['confirmation'];
+  timePickerDemo.precision = precision;
+  timePickerDemo.step = Number(timePickerStep?.value || 15);
+  timePickerDemo.hourFormat = (timePickerHourFormat?.value ?? 'auto') as LmTimePicker['hourFormat'];
+  timePickerDemo.value = precision === 'second' ? '09:30:00' : '09:30';
+  timePickerDemo.disabled = state === 'disabled';
+  timePickerDemo.invalid = state === 'invalid';
+  if (timePickerStatus) {
+    timePickerStatus.textContent = `${timePickerDemo.presentation} · ${
+      timePickerDemo.confirmation
+    } · ${precision} · step ${timePickerDemo.step} · ${
+      timePickerDemo.hourFormat
+    } h · ${timePickerDemo.value} · ${state}`;
+  }
+}
+
+for (const select of [
+  timePickerPresentation,
+  timePickerConfirmation,
+  timePickerPrecision,
+  timePickerStep,
+  timePickerHourFormat,
+  timePickerState,
+]) {
+  select?.addEventListener('lm-change', updateTimePickerDemo);
+}
+updateTimePickerDemo();
+
+const zonePickerDemo = document.querySelector<LmTimeZonePicker>('#zone-picker-demo');
+const zonePickerPresentation = document.querySelector<LmSelect>('#zone-picker-presentation');
+const zonePickerConfirmation = document.querySelector<LmSelect>('#zone-picker-confirmation');
+const zonePickerValue = document.querySelector<LmSelect>('#zone-picker-value');
+const zonePickerLabelFormat = document.querySelector<LmSelect>('#zone-picker-label-format');
+const zonePickerShowOffset = document.querySelector<LmSelect>('#zone-picker-show-offset');
+const zonePickerState = document.querySelector<LmSelect>('#zone-picker-state');
+const zonePickerStatus = document.querySelector<HTMLElement>('#zone-picker-status');
+
+function updateZonePickerDemo(): void {
+  if (!zonePickerDemo) return;
+  const state = zonePickerState?.value ?? 'normal';
+  zonePickerDemo.presentation = (zonePickerPresentation?.value ?? 'auto') as LmTimeZonePicker['presentation'];
+  zonePickerDemo.confirmation = (zonePickerConfirmation?.value ?? 'auto') as LmTimeZonePicker['confirmation'];
+  zonePickerDemo.value = zonePickerValue?.value || '';
+  zonePickerDemo.labelFormat = (zonePickerLabelFormat?.value ?? 'full') as LmTimeZonePicker['labelFormat'];
+  zonePickerDemo.showOffset = zonePickerShowOffset?.value === 'yes';
+  zonePickerDemo.disabled = state === 'disabled';
+  zonePickerDemo.invalid = state === 'invalid';
+  if (zonePickerStatus) {
+    zonePickerStatus.textContent = `${zonePickerDemo.presentation} · ${
+      zonePickerDemo.confirmation
+    } · ${zonePickerDemo.value || 'no zone'} · ${zonePickerDemo.labelFormat} · ${
+      zonePickerDemo.showOffset ? 'offset shown' : 'no offset'
+    } · ${state}`;
+  }
+}
+
+for (const select of [
+  zonePickerPresentation,
+  zonePickerConfirmation,
+  zonePickerValue,
+  zonePickerLabelFormat,
+  zonePickerShowOffset,
+  zonePickerState,
+]) {
+  select?.addEventListener('lm-change', updateZonePickerDemo);
+}
+updateZonePickerDemo();
+
+const colorPickerDemo = document.querySelector<LmColorPicker>('#color-picker-demo');
+const colorPickerPresentation = document.querySelector<LmSelect>('#color-picker-presentation');
+const colorPickerConfirmation = document.querySelector<LmSelect>('#color-picker-confirmation');
+const colorPickerFormat = document.querySelector<LmSelect>('#color-picker-format');
+const colorPickerAlpha = document.querySelector<LmSelect>('#color-picker-alpha');
+const colorPickerValue = document.querySelector<LmSelect>('#color-picker-value');
+const colorPickerState = document.querySelector<LmSelect>('#color-picker-state');
+const colorPickerStatus = document.querySelector<HTMLElement>('#color-picker-status');
+
+function updateColorPickerDemo(): void {
+  if (!colorPickerDemo) return;
+  const state = colorPickerState?.value ?? 'normal';
+  colorPickerDemo.presentation = (colorPickerPresentation?.value ?? 'auto') as LmColorPicker['presentation'];
+  colorPickerDemo.confirmation = (colorPickerConfirmation?.value ?? 'auto') as LmColorPicker['confirmation'];
+  colorPickerDemo.format = (colorPickerFormat?.value ?? 'hex') as LmColorPicker['format'];
+  colorPickerDemo.alpha = colorPickerAlpha?.value === 'yes';
+  colorPickerDemo.value = colorPickerValue?.value || '';
+  colorPickerDemo.presets = ['#16181d', '#4666e0', '#16a34a', '#dc2626'];
+  colorPickerDemo.disabled = state === 'disabled';
+  colorPickerDemo.invalid = state === 'invalid';
+  if (colorPickerStatus) {
+    colorPickerStatus.textContent = `${colorPickerDemo.presentation} · ${
+      colorPickerDemo.confirmation
+    } · ${colorPickerDemo.format} · ${colorPickerDemo.alpha ? 'alpha' : 'opaque'} · ${
+      colorPickerDemo.value || 'no color'
+    } · ${state}`;
+  }
+}
+
+for (const select of [
+  colorPickerPresentation,
+  colorPickerConfirmation,
+  colorPickerFormat,
+  colorPickerAlpha,
+  colorPickerValue,
+  colorPickerState,
+]) {
+  select?.addEventListener('lm-change', updateColorPickerDemo);
+}
+updateColorPickerDemo();
+
+const routerPath = document.querySelector<LmSelect>('#router-path');
+const routerStatus = document.querySelector<HTMLElement>('#router-status');
+
+routerPath?.addEventListener('lm-change', () => {
+  const path = routerPath?.value || '/';
+  const link = document
+    .querySelector('router-demo')
+    ?.shadowRoot?.querySelector<HTMLAnchorElement>(`a[href="${path}"]`);
+  link?.click();
+  if (routerStatus) routerStatus.textContent = `navigating to ${path}`;
+});
+
+const primitivesDemo = document.querySelector<HTMLElement>('#primitives-demo');
+const primitivesIcon = document.querySelector<LmSelect>('#primitives-icon');
+const primitivesIconSize = document.querySelector<LmSelect>('#primitives-icon-size');
+const primitivesIconLabel = document.querySelector<LmSelect>('#primitives-icon-label');
+const primitivesSpinnerSize = document.querySelector<LmSelect>('#primitives-spinner-size');
+const primitivesSpinnerLabel = document.querySelector<LmSelect>('#primitives-spinner-label');
+const primitivesButtonVariant = document.querySelector<LmSelect>('#primitives-button-variant');
+const primitivesStatus = document.querySelector<HTMLElement>('#primitives-status');
+
+function updatePrimitivesDemo(): void {
+  if (!primitivesDemo) return;
+  primitivesDemo.replaceChildren();
+
+  const icon = document.createElement('lm-icon') as LmIcon;
+  icon.name = primitivesIcon?.value || 'search';
+  icon.size = (primitivesIconSize?.value ?? 'md') as LmIcon['size'];
+  icon.label = primitivesIconLabel?.value === 'none' ? '' : primitivesIconLabel?.value || '';
+
+  const spinner = document.createElement('lm-spinner') as LmSpinner;
+  spinner.size = (primitivesSpinnerSize?.value ?? 'md') as LmSpinner['size'];
+  spinner.label = primitivesSpinnerLabel?.value || 'Loading';
+
+  const button = document.createElement('lm-button') as LmButton;
+  button.variant = (primitivesButtonVariant?.value ?? 'solid') as LmButton['variant'];
+  const buttonIcon = document.createElement('lm-icon') as LmIcon;
+  buttonIcon.slot = 'icon-start';
+  buttonIcon.name = 'plus';
+  button.append(buttonIcon, document.createTextNode('Add account'));
+
+  primitivesDemo.append(icon, spinner, button);
+  if (primitivesStatus) {
+    primitivesStatus.textContent = `${icon.name} · ${icon.size} · ${
+      icon.label ? `label: ${icon.label}` : 'decorative'
+    } · spinner ${spinner.size} · ${spinner.label} · button ${button.variant}`;
+  }
+}
+
+for (const select of [
+  primitivesIcon,
+  primitivesIconSize,
+  primitivesIconLabel,
+  primitivesSpinnerSize,
+  primitivesSpinnerLabel,
+  primitivesButtonVariant,
+]) {
+  select?.addEventListener('lm-change', updatePrimitivesDemo);
+}
+updatePrimitivesDemo();
+
 const dynamicTabs = document.querySelector<LmTabs>('#dynamic-tabs');
 let dynamicTabCount = 2;
 
@@ -5556,6 +6070,40 @@ if (reorderList) {
 
   updateStatus();
 }
+
+const reorderCount = document.querySelector<LmSelect>('#reorder-count');
+const reorderPreset = document.querySelector<LmSelect>('#reorder-preset');
+const reorderConfigStatus = document.querySelector<HTMLElement>('#reorder-config-status');
+
+function updateReorderDemo(): void {
+  if (!reorderList) return;
+  const names = ['Inbox', 'Today', 'Upcoming', 'Projects', 'Archive', 'Later', 'Someday', 'Done'];
+  const count = Number(reorderCount?.value || 5);
+  const ordered = reorderPreset?.value === 'reverse' ? names.slice(0, count).reverse() : names.slice(0, count);
+  reorderList.replaceChildren();
+  for (const name of ordered) {
+    const item = document.createElement('li');
+    item.className = 'reorder-item';
+    item.tabIndex = 0;
+    const handle = document.createElement('span');
+    handle.className = 'reorder-handle';
+    handle.setAttribute('aria-hidden', 'true');
+    handle.textContent = '⠿';
+    const label = document.createElement('span');
+    label.textContent = name;
+    item.append(handle, label);
+    reorderList.append(item);
+  }
+  if (reorderConfigStatus) {
+    reorderConfigStatus.textContent = `${count} items · ${reorderPreset?.value ?? 'default'} order`;
+  }
+  if (reorderStatus) reorderStatus.textContent = ordered.join(', ');
+}
+
+for (const select of [reorderCount, reorderPreset]) {
+  select?.addEventListener('lm-change', updateReorderDemo);
+}
+updateReorderDemo();
 
 function wireOpen(buttonId: string, targetId: string): void {
   const button = document.querySelector(buttonId);
