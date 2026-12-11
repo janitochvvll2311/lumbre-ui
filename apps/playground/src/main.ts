@@ -1,6 +1,7 @@
 import { ReorderGesture, resolveViewport, type ViewportMode } from '@lumbre-ui/core';
 import type {
   LmBadge,
+  LmButton,
   LmDivider,
   LmFileIcon,
   LmFilePreview,
@@ -91,6 +92,60 @@ const app = document.querySelector<HTMLDivElement>('#app');
 if (!app) throw new Error('Missing #app');
 
 const demos = `
+    <section class="section" data-page="button">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="button-variant" label="Variant" value="solid">
+          <option value="solid">Solid</option>
+          <option value="outline">Outline</option>
+          <option value="ghost">Ghost</option>
+          <option value="plain">Plain</option>
+        </lm-select>
+        <lm-select id="button-tone" label="Tone" value="primary">
+          <option value="neutral">Neutral</option>
+          <option value="primary">Primary</option>
+          <option value="success">Success</option>
+          <option value="warning">Warning</option>
+          <option value="danger">Danger</option>
+        </lm-select>
+        <lm-select id="button-size" label="Size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="button-state" label="State" value="normal">
+          <option value="normal">Enabled</option>
+          <option value="disabled">Disabled</option>
+          <option value="loading">Loading</option>
+        </lm-select>
+        <lm-select id="button-type" label="Type" value="button">
+          <option value="button">Button</option>
+          <option value="submit">Submit</option>
+          <option value="reset">Reset</option>
+        </lm-select>
+        <lm-select id="button-icon" label="Icon slot" value="none">
+          <option value="none">None</option>
+          <option value="start">icon-start</option>
+          <option value="end">icon-end</option>
+          <option value="both">Both slots</option>
+        </lm-select>
+        <lm-select id="button-label" label="Label" value="Save">
+          <option value="Save">Save</option>
+          <option value="Delete">Delete</option>
+          <option value="Cancel">Cancel</option>
+        </lm-select>
+        <lm-select id="button-content" label="Content" value="text">
+          <option value="text">Text label</option>
+          <option value="icon-only">Icon only (aria-label)</option>
+        </lm-select>
+      </div>
+      <form id="button-form" class="row" style="margin-block-start: var(--lm-space-3)">
+        <lm-button id="button-demo" name="intent" value="save">Save</lm-button>
+        <input id="button-query" name="query" value="lumbre" aria-label="Query" />
+      </form>
+      <p id="button-status" class="muted">Click the button; switch type to submit or reset to test form behavior.</p>
+    </section>
+
     <section class="section" data-page="button">
       <h2>Variants</h2>
       <div class="row">
@@ -1239,8 +1294,32 @@ const demos = `
 
     <section class="section" data-page="menu">
       <h2>Menu</h2>
-      <div class="row">
-        <lm-menu>
+      <div class="demo-controls">
+        <lm-select id="menu-presentation" label="Presentation" value="auto">
+          <option value="auto">Auto</option>
+          <option value="popover">Popover</option>
+          <option value="sheet">Sheet</option>
+        </lm-select>
+        <lm-select id="menu-placement" label="Placement" value="bottom-start">
+          <option value="bottom-start">bottom-start</option>
+          <option value="bottom-end">bottom-end</option>
+          <option value="top-start">top-start</option>
+          <option value="top-end">top-end</option>
+          <option value="right-start">right-start</option>
+          <option value="left-start">left-start</option>
+        </lm-select>
+        <lm-select id="menu-disabled" label="Disabled" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="menu-label" label="Accessible name" value="Actions">
+          <option value="Actions">Actions</option>
+          <option value="More actions">More actions</option>
+        </lm-select>
+      </div>
+      <p id="menu-status" class="muted" style="margin-block-start: var(--lm-space-3)"></p>
+      <div class="row" style="margin-block-start: var(--lm-space-3)">
+        <lm-menu id="menu-demo">
           <lm-button slot="trigger" variant="outline">Actions</lm-button>
           <lm-menu-item href="#menu-profile">Profile</lm-menu-item>
           <lm-menu-item>
@@ -1262,6 +1341,29 @@ const demos = `
 
     <section class="section" data-page="context-menu">
       <h2>Context menu</h2>
+      <div class="demo-controls">
+        <lm-select id="context-presentation" label="Presentation" value="auto">
+          <option value="auto">Auto</option>
+          <option value="popover">Popover</option>
+          <option value="sheet">Sheet</option>
+        </lm-select>
+        <lm-select id="context-placement" label="Placement" value="bottom-start">
+          <option value="bottom-start">bottom-start</option>
+          <option value="right-start">right-start</option>
+          <option value="left-start">left-start</option>
+          <option value="top-start">top-start</option>
+        </lm-select>
+        <lm-select id="context-submenu" label="Submenu levels" value="one">
+          <option value="none">None</option>
+          <option value="one">One level</option>
+          <option value="two">Two levels</option>
+        </lm-select>
+        <lm-select id="context-disabled" label="Disabled items" value="one">
+          <option value="none">No disabled item</option>
+          <option value="one">Archive disabled</option>
+        </lm-select>
+      </div>
+      <p id="context-status" class="muted" style="margin-block-start: var(--lm-space-3)"></p>
       <p class="muted">Right-click anywhere inside the zone to open the menu at the pointer.</p>
       <div id="context-zone" class="context-zone" tabindex="0">
         Right-click in this area
@@ -1534,7 +1636,6 @@ window.addEventListener(
 
 applyViewport(viewportMode);
 
-const contextMenu = document.querySelector<LmMenu>('#context-menu');
 const contextZone = document.querySelector<HTMLElement>('#context-zone');
 contextZone?.addEventListener('contextmenu', (event) => {
   event.preventDefault();
@@ -1808,6 +1909,177 @@ for (const select of [spinnerSize, spinnerLabel]) {
   select?.addEventListener('lm-change', updateSpinnerDemo);
 }
 updateSpinnerDemo();
+
+const buttonDemo = document.querySelector<LmButton>('#button-demo');
+const buttonForm = document.querySelector<HTMLFormElement>('#button-form');
+const buttonVariant = document.querySelector<LmSelect>('#button-variant');
+const buttonTone = document.querySelector<LmSelect>('#button-tone');
+const buttonSize = document.querySelector<LmSelect>('#button-size');
+const buttonState = document.querySelector<LmSelect>('#button-state');
+const buttonType = document.querySelector<LmSelect>('#button-type');
+const buttonIcon = document.querySelector<LmSelect>('#button-icon');
+const buttonLabel = document.querySelector<LmSelect>('#button-label');
+const buttonContent = document.querySelector<LmSelect>('#button-content');
+const buttonStatus = document.querySelector<HTMLElement>('#button-status');
+
+function updateButtonDemo(): void {
+  if (!buttonDemo) return;
+  const label = buttonLabel?.value || 'Save';
+  const content = buttonContent?.value ?? 'text';
+  const icon = content === 'icon-only' && buttonIcon?.value === 'none' ? 'start' : buttonIcon?.value;
+  buttonDemo.variant = (buttonVariant?.value ?? 'solid') as LmButton['variant'];
+  buttonDemo.tone = (buttonTone?.value ?? 'primary') as LmButton['tone'];
+  buttonDemo.size = (buttonSize?.value ?? 'md') as LmButton['size'];
+  buttonDemo.disabled = buttonState?.value === 'disabled';
+  buttonDemo.loading = buttonState?.value === 'loading';
+  buttonDemo.type = (buttonType?.value ?? 'button') as LmButton['type'];
+  buttonDemo.value = label.toLowerCase();
+  buttonDemo.ariaLabel = content === 'icon-only' ? label : '';
+  const start = icon === 'start' || icon === 'both' ? '<lm-icon slot="icon-start" name="plus"></lm-icon>' : '';
+  const end = icon === 'end' || icon === 'both' ? '<lm-icon slot="icon-end" name="chevron-right"></lm-icon>' : '';
+  buttonDemo.innerHTML = `${start}${content === 'text' ? label : ''}${end}`;
+  if (buttonStatus && buttonState?.value === 'normal') {
+    buttonStatus.textContent = `${buttonDemo.variant} · ${buttonDemo.tone} · ${buttonDemo.size} · ${
+      buttonDemo.type
+    } · ${icon ?? 'no icon'} · ${content === 'icon-only' ? `aria-label: ${label}` : label}`;
+  } else if (buttonStatus) {
+    buttonStatus.textContent = `${buttonState?.value} · ${label}`;
+  }
+}
+
+for (const select of [
+  buttonVariant,
+  buttonTone,
+  buttonSize,
+  buttonState,
+  buttonType,
+  buttonIcon,
+  buttonLabel,
+  buttonContent,
+]) {
+  select?.addEventListener('lm-change', updateButtonDemo);
+}
+updateButtonDemo();
+
+buttonDemo?.addEventListener('click', () => {
+  if (buttonDemo.type !== 'button' || !buttonStatus) return;
+  buttonStatus.textContent = `click · intent=${buttonDemo.value}`;
+});
+buttonForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!buttonStatus) return;
+  const submitter = (event as SubmitEvent).submitter as HTMLButtonElement | null;
+  const data = new FormData(buttonForm, submitter ?? undefined);
+  buttonStatus.textContent = `submit · intent=${data.get('intent')} · query=${data.get('query')}`;
+});
+buttonForm?.addEventListener('reset', () => {
+  if (buttonStatus) buttonStatus.textContent = 'reset · form restored';
+});
+
+const menuDemo = document.querySelector<LmMenu>('#menu-demo');
+const menuPresentation = document.querySelector<LmSelect>('#menu-presentation');
+const menuPlacement = document.querySelector<LmSelect>('#menu-placement');
+const menuDisabled = document.querySelector<LmSelect>('#menu-disabled');
+const menuLabel = document.querySelector<LmSelect>('#menu-label');
+const menuStatus = document.querySelector<HTMLElement>('#menu-status');
+
+function updateMenuDemo(): void {
+  if (!menuDemo) return;
+  menuDemo.presentation = (menuPresentation?.value ?? 'auto') as LmMenu['presentation'];
+  menuDemo.placement = (menuPlacement?.value ?? 'bottom-start') as LmMenu['placement'];
+  menuDemo.disabled = menuDisabled?.value === 'yes';
+  menuDemo.ariaLabel = menuLabel?.value || 'Actions';
+  if (menuStatus) {
+    menuStatus.textContent = `${menuDemo.presentation} · ${menuDemo.placement} · ${
+      menuDemo.disabled ? 'disabled' : 'enabled'
+    } · ${menuDemo.ariaLabel}`;
+  }
+}
+
+for (const select of [menuPresentation, menuPlacement, menuDisabled, menuLabel]) {
+  select?.addEventListener('lm-change', updateMenuDemo);
+}
+updateMenuDemo();
+
+menuDemo?.addEventListener('lm-open', (event) => {
+  if (menuStatus) menuStatus.textContent = `open · ${(event as CustomEvent).detail.presentation}`;
+});
+menuDemo?.addEventListener('lm-close', (event) => {
+  if (menuStatus) menuStatus.textContent = `close · ${(event as CustomEvent).detail.presentation}`;
+});
+
+const contextMenu = document.querySelector<LmMenu>('#context-menu');
+const contextPresentation = document.querySelector<LmSelect>('#context-presentation');
+const contextPlacement = document.querySelector<LmSelect>('#context-placement');
+const contextSubmenu = document.querySelector<LmSelect>('#context-submenu');
+const contextDisabled = document.querySelector<LmSelect>('#context-disabled');
+const contextStatus = document.querySelector<HTMLElement>('#context-status');
+
+const CONTEXT_ARRANGE_ITEMS = `
+  <lm-menu-item>Bring to front</lm-menu-item>
+  <lm-menu-item>Bring forward</lm-menu-item>
+  <lm-menu-item>Send backward</lm-menu-item>
+  <lm-menu-item>Send to back</lm-menu-item>
+`;
+
+const CONTEXT_ALIGN_ITEMS = `
+  <lm-menu-item>Align left</lm-menu-item>
+  <lm-menu-item>Align center</lm-menu-item>
+  <lm-menu-item>Align right</lm-menu-item>
+  <lm-menu-item>Distribute evenly</lm-menu-item>
+`;
+
+function contextMenuItems(): string {
+  const levels = contextSubmenu?.value ?? 'one';
+  const submenu =
+    levels === 'none'
+      ? ''
+      : `<lm-menu-item>
+          Arrange
+          <lm-menu slot="submenu" placement="right-start" aria-label="Arrange actions">
+            ${CONTEXT_ARRANGE_ITEMS}
+            ${
+              levels === 'two'
+                ? `<lm-menu-item>
+                    More
+                    <lm-menu slot="submenu" placement="right-start" aria-label="More arrange actions">
+                      ${CONTEXT_ALIGN_ITEMS}
+                    </lm-menu>
+                  </lm-menu-item>`
+                : ''
+            }
+          </lm-menu>
+        </lm-menu-item>`;
+  const disabled = contextDisabled?.value === 'one' ? ' disabled' : '';
+  return `<lm-menu-item>Duplicate</lm-menu-item>
+    ${submenu}
+    <lm-menu-item>Rename</lm-menu-item>
+    <lm-menu-item${disabled}>Archive</lm-menu-item>`;
+}
+
+function updateContextMenuDemo(): void {
+  if (!contextMenu) return;
+  contextMenu.presentation = (contextPresentation?.value ?? 'auto') as LmMenu['presentation'];
+  contextMenu.placement = (contextPlacement?.value ?? 'bottom-start') as LmMenu['placement'];
+  contextMenu.innerHTML = contextMenuItems();
+  if (contextStatus) {
+    contextStatus.textContent = `${contextMenu.presentation} · ${contextMenu.placement} · ${
+      contextSubmenu?.value ?? 'one'
+    } submenu · ${contextDisabled?.value === 'one' ? 'one disabled item' : 'no disabled items'}`;
+  }
+}
+
+for (const select of [contextPresentation, contextPlacement, contextSubmenu, contextDisabled]) {
+  select?.addEventListener('lm-change', updateContextMenuDemo);
+}
+updateContextMenuDemo();
+
+contextMenu?.addEventListener('lm-open', (event) => {
+  if (contextStatus) contextStatus.textContent = `open · ${(event as CustomEvent).detail.presentation}`;
+});
+contextMenu?.addEventListener('lm-close', (event) => {
+  if (contextStatus) contextStatus.textContent = `close · ${(event as CustomEvent).detail.presentation}`;
+});
 
 const FLAG_NAMES: Record<string, string> = {
   es: 'Spain',
