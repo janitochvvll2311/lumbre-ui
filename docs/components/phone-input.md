@@ -74,7 +74,8 @@ React:
 | `control`         | Control frame.                         |
 | `country-popover` | Popover that anchors the country list. |
 | `country`         | Country trigger button.                |
-| `country-list`    | Composed `lm-list` of countries.       |
+| `country-scroll`  | Themed scroller for the country list.  |
+| `country-list`    | Virtualized listbox of countries.      |
 | `flag`            | Selected country flag.                 |
 | `prefix`          | Selected calling code.                 |
 | `input`           | Native phone input.                    |
@@ -101,12 +102,17 @@ React:
   inferred.
 - Invalid or incomplete numbers keep `value` empty and show a localized error
   after the field is touched.
-- The country picker is composed with `lm-popover`, `lm-list` and
-  `lm-option`. The trigger shows only the flag and calling code. Each list row
-  shows the flag, the localized country name and the calling code.
+- The country picker is composed with `lm-popover`, `lm-scrollbar`, `lm-option`
+  and `lm-flag`. The trigger shows only the flag and calling code. Each list row
+  is a single line with the flag, the localized country name and the calling
+  code.
+- The country list is virtualized with a fixed-row window. Only the visible
+  rows plus a small overscan are in the DOM, so flags and options load as the
+  user scrolls instead of rendering all countries at once.
 - Typing a letter inside the country list jumps to the next country whose name
-  starts with that letter. Additional letters narrow the match; repeating the
-  same letter cycles through countries that share that initial.
+  starts with that letter. Additional letters narrow the match, spaces are
+  ignored, and repeating the same letter cycles through countries that share
+  that initial. Typeahead moves the active row without selecting it.
 - `formResetCallback` restores the default `value` attribute.
 
 ## Events
@@ -120,6 +126,9 @@ React:
 
 - The phone input uses the field label and the standard help/error wiring.
 - The country selector has its own accessible “Country” label.
+- The virtualized country picker uses a listbox with
+  `aria-activedescendant`, so keyboard focus stays on the list while the active
+  country changes.
 - The flags are decorative. Each country option combines the country name and
   calling code in its accessible label.
 - Required, invalid and described-by state are exposed on the native input.

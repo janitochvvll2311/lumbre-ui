@@ -7402,13 +7402,19 @@ export const components: ComponentDoc[] = [
         "name": "country-list",
         "type": "",
         "default": "",
-        "description": "The composed country list."
+        "description": "The virtualized country listbox."
       },
       {
         "name": "country-popover",
         "type": "",
         "default": "",
         "description": "The popover that anchors the country list."
+      },
+      {
+        "name": "country-scroll",
+        "type": "",
+        "default": "",
+        "description": "The themed scroller for the country list."
       },
       {
         "name": "field",

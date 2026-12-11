@@ -200,7 +200,7 @@
   {
     "name": "lm-phone-input",
     "path": "packages/components/dist/phone-input/index.js",
-    "limit": "4 kB",
+    "limit": "4.6 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

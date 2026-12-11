@@ -112,10 +112,59 @@ export const phoneInputStyles = css`
     border-radius: var(--lm-radius-sm, 0.375rem);
   }
 
-  .country-list {
+  .country-scroll {
     display: block;
     inline-size: 100%;
     max-block-size: 16rem;
+    border: 1px solid var(--lm-color-border, #dfe3ea);
+    border-radius: var(--lm-radius-md, 0.625rem);
+    background: var(--lm-color-surface-raised, #ffffff);
+
+    --lm-scrollbar-size: 0.5rem;
+    --lm-scrollbar-track: transparent;
+    --lm-scrollbar-thumb: var(--lm-color-border-strong, #c9cfda);
+    --lm-scrollbar-thumb-hover: var(--lm-color-text-muted, #5b6472);
+    --lm-scrollbar-gutter: stable;
+  }
+
+  .country-scroll::part(viewport) {
+    border-radius: inherit;
+    overflow-anchor: none;
+  }
+
+  .country-list {
+    position: relative;
+    display: block;
+    outline: none;
+  }
+
+  .country-list:focus-visible {
+    outline: 2px solid var(--lm-color-focus, #4666e0);
+    outline-offset: -2px;
+    border-radius: var(--lm-radius-md, 0.625rem);
+  }
+
+  .country-window {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    display: block;
+  }
+
+  .country-option {
+    --lm-option-min-block: 1.25rem;
+  }
+
+  .country-option::part(content) {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--lm-space-2, 0.5rem);
+  }
+
+  .country-option [slot='description'] {
+    flex: none;
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
   }
 
   .country-option-flag {

@@ -59,22 +59,74 @@ describe('lm-phone-input in the browser', () => {
     );
   });
 
-  it('selects a country from the composed list', async () => {
-    const phone = createPhone();
-    await phone.updateComplete;
-
+  async function openCountryList(phone: LmPhoneInput) {
     const trigger = phone.shadowRoot?.querySelector<HTMLButtonElement>('.country-trigger');
     const popover = phone.shadowRoot?.querySelector<LmPopover>('lm-popover');
     if (!trigger || !popover) throw new Error('Missing country popover');
     trigger.click();
     await popover.updateComplete;
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    const list = phone.shadowRoot?.querySelector<HTMLElement>('[part~="country-list"]');
+    if (!list) throw new Error('Missing country list');
+    return { trigger, popover, list };
+  }
+
+  function press(list: HTMLElement, key: string): void {
+    list.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, composed: true }));
+  }
+
+  it('renders country rows on one line and virtualizes the list', async () => {
+    const phone = createPhone();
+    await phone.updateComplete;
+    const { list } = await openCountryList(phone);
+
+    const options = [...list.querySelectorAll<HTMLElement>('lm-option')];
+    expect(options.length).toBeGreaterThan(0);
+    expect(options.length).toBeLessThan(30);
+
+    const first = options[0]!;
+    const flag = first.querySelector('lm-flag')?.getBoundingClientRect();
+    const label = first.querySelector('[slot="label"]')?.getBoundingClientRect();
+    const description = first.querySelector('[slot="description"]')?.getBoundingClientRect();
+    if (!flag || !label || !description) throw new Error('Missing country row parts');
+
+    expect(Math.abs(flag.top + flag.height / 2 - (label.top + label.height / 2))).toBeLessThan(2);
+    expect(
+      Math.abs(description.top + description.height / 2 - (label.top + label.height / 2)),
+    ).toBeLessThan(2);
+    expect(label.left).toBeLessThan(description.left);
+
+    const scrollbar = phone.shadowRoot?.querySelector('lm-scrollbar.country-scroll');
+    const viewport = scrollbar?.shadowRoot?.querySelector<HTMLElement>('[part~="viewport"]');
+    if (!viewport) throw new Error('Missing country viewport');
+    const firstLabel = first.textContent;
+    viewport.scrollTop = 1800;
+    viewport.dispatchEvent(new Event('scroll'));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    await phone.updateComplete;
+
+    const scrolled = [...list.querySelectorAll<HTMLElement>('lm-option')];
+    expect(scrolled.length).toBeLessThan(30);
+    expect(scrolled[0]?.textContent).not.toBe(firstLabel);
+
+    press(list, 'End');
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    await phone.updateComplete;
+
+    const windowed = [...list.querySelectorAll<HTMLElement>('lm-option')];
+    expect(windowed.length).toBeLessThan(30);
+    expect(windowed.at(-1)?.textContent).toContain('Zimbabwe');
+  });
+
+  it('selects a country from the virtualized list with typeahead', async () => {
+    const phone = createPhone();
+    await phone.updateComplete;
+    const { trigger, popover, list } = await openCountryList(phone);
     expect(popover.open).toBe(true);
 
-    const unitedStates = phone.shadowRoot?.querySelector<HTMLElement>('lm-option[value="US"]');
-    expect(unitedStates?.textContent).toContain('United States');
-    expect(unitedStates?.querySelector('lm-flag')?.getAttribute('country')).toBe('US');
-
-    unitedStates?.click();
+    for (const character of 'united states') press(list, character);
+    await phone.updateComplete;
+    press(list, 'Enter');
     await phone.updateComplete;
 
     expect(phone.country).toBe('US');
@@ -85,23 +137,15 @@ describe('lm-phone-input in the browser', () => {
   it('jumps to a country by its initial letter', async () => {
     const phone = createPhone();
     await phone.updateComplete;
+    const { popover, list } = await openCountryList(phone);
 
-    const trigger = phone.shadowRoot?.querySelector<HTMLButtonElement>('.country-trigger');
-    const popover = phone.shadowRoot?.querySelector<LmPopover>('lm-popover');
-    if (!trigger || !popover) throw new Error('Missing country popover');
-    trigger.click();
-    await popover.updateComplete;
-    await new Promise((resolve) => requestAnimationFrame(resolve));
-
-    const list = phone.shadowRoot?.querySelector('lm-list');
-    const first = list?.querySelector<HTMLElement>('lm-option');
-    if (!first) throw new Error('Missing country options');
-    first.focus();
-    first.dispatchEvent(new KeyboardEvent('keydown', { key: 'u', bubbles: true, composed: true }));
+    press(list, 'u');
     await phone.updateComplete;
 
-    const active = phone.shadowRoot?.activeElement;
-    expect(active).not.toBe(first);
+    const activeId = list.getAttribute('aria-activedescendant');
+    const active = [...list.querySelectorAll<HTMLElement>('lm-option')].find(
+      (option) => option.id === activeId,
+    );
     expect(active?.textContent?.trim()).toMatch(/^U/);
     expect(phone.country).toBe('ES');
     expect(popover.open).toBe(true);
