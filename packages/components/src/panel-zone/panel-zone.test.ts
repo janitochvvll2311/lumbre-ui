@@ -318,6 +318,40 @@ describe('lm-panel-zone', () => {
     expect(detail.requested).toBeGreaterThan(60);
   });
 
+  it('adopts rich panel header content into tabs and restores it', async () => {
+    const { zone, panels } = createZone('tabs');
+    const panel = panels[0]!;
+    const header = document.createElement('strong');
+    header.setAttribute('slot', 'header');
+    header.textContent = 'Custom header';
+    const icon = document.createElement('span');
+    icon.setAttribute('slot', 'icon');
+    icon.textContent = '★';
+    const actions = document.createElement('span');
+    actions.setAttribute('slot', 'actions');
+    actions.textContent = '3';
+    panel.append(header, icon, actions);
+    await settle(zone, panels);
+
+    const tab = zone.tabElements[0];
+    if (!tab) throw new Error('Missing tab');
+    expect(header.parentElement).toBe(tab);
+    expect(header.hasAttribute('slot')).toBe(false);
+    expect(icon.parentElement).toBe(tab);
+    expect(actions.parentElement).toBe(tab);
+    expect(tab.hasAttribute('data-has-icon')).toBe(true);
+    expect(tab.hasAttribute('data-has-actions')).toBe(true);
+    expect(tab.label).toBe('Custom header');
+
+    zone.layout = 'stack';
+    await settle(zone, panels);
+
+    expect(header.parentElement).toBe(panel);
+    expect(header.getAttribute('slot')).toBe('header');
+    expect(icon.getAttribute('slot')).toBe('icon');
+    expect(actions.getAttribute('slot')).toBe('actions');
+  });
+
   it('reorders stack panels with Alt+Arrow when reorderable', async () => {
     const { zone, panels } = createStackZone();
     zone.reorderable = true;

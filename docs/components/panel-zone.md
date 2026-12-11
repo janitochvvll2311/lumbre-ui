@@ -125,6 +125,9 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 - The tablist uses the shared `TabsController` from core, so it provides the
   same roving tabindex, Arrow/Home/End navigation and FLIP reorder animation as
   standalone `lm-tabs`.
+- The panel's `header`, `icon` and `actions` slot content is adopted into the
+  tab, with a default heading fallback. The nodes move back to the panel when
+  the layout switches to stack or the panel moves to another zone.
 - Panels receive `panel-mode="tab"` and `selected`. They keep an `aria-label`
   from the heading instead of `aria-labelledby`, because tabs live in the zone
   shadow root and panels are light-DOM children.

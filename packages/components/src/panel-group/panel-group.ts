@@ -776,8 +776,10 @@ export class LmPanelGroup extends LumbreElement {
     newZone.autoCreated = true;
     newZone.size = 50;
     newZone.relocatable = this.relocationRoot.relocatable;
+    newZone.reorderable = this.relocationRoot.reorderable;
     target.size = 50;
 
+    source.releasePanel(panel.name);
     target.replaceWith(group);
     group.append(target);
     newZone.append(panel);
@@ -802,6 +804,7 @@ export class LmPanelGroup extends LumbreElement {
 
   private movePanel(panel: LmPanel, source: LmPanelZone, target: LmPanelZone, focus = false): void {
     const name = panel.name;
+    source.releasePanel(name);
     target.append(panel);
     target.select(name);
 
