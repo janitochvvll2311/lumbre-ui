@@ -11,6 +11,10 @@ import type {
   LmFileIcon,
   LmFilePreview,
   LmFlag,
+  LmFormatBytes,
+  LmFormatDate,
+  LmFormatNumber,
+  LmFormatPhone,
   LmForm,
   LmIcon,
   LmInput,
@@ -21,6 +25,7 @@ import type {
   LmPhoneInput,
   LmProgress,
   LmRadioGroup,
+  LmRelativeTime,
   LmScrollbar,
   LmSelect,
   LmSkeleton,
@@ -2237,6 +2242,208 @@ const demos = `
       </div>
       <p id="progress-status" class="muted"></p>
     </section>
+
+    <section class="section" data-page="format-number">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="number-value" label="Value" value="1234.5">
+          <option value="1234.5">1234.5</option>
+          <option value="12.5">12.5</option>
+          <option value="0.25">0.25</option>
+          <option value="1234567.891">1234567.891</option>
+        </lm-select>
+        <lm-select id="number-type" label="Type" value="decimal">
+          <option value="decimal">Decimal</option>
+          <option value="percent">Percent</option>
+          <option value="currency">Currency</option>
+        </lm-select>
+        <lm-select id="number-currency" label="Currency" value="EUR">
+          <option value="EUR">EUR</option>
+          <option value="USD">USD</option>
+          <option value="JPY">JPY</option>
+        </lm-select>
+        <lm-select id="number-currency-display" label="Currency display" value="symbol">
+          <option value="symbol">Symbol</option>
+          <option value="narrowSymbol">Narrow symbol</option>
+          <option value="code">Code</option>
+          <option value="name">Name</option>
+        </lm-select>
+        <lm-select id="number-fraction" label="Fraction digits" value="">
+          <option value="">Locale default</option>
+          <option value="0">0</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </lm-select>
+        <lm-select id="number-grouping" label="Grouping" value="yes">
+          <option value="yes">Grouped</option>
+          <option value="no">No grouping</option>
+        </lm-select>
+        <lm-select id="number-locale" label="Locale" value="">
+          <option value="">Active locale</option>
+          <option value="en-US">en-US</option>
+          <option value="es-ES">es-ES</option>
+          <option value="de-DE">de-DE</option>
+        </lm-select>
+      </div>
+      <p id="number-status" class="muted" style="margin-block-start: var(--lm-space-3)"></p>
+      <lm-format-number id="number-demo" value="1234.5"></lm-format-number>
+    </section>
+
+    <section class="section" data-page="format-bytes">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="bytes-value" label="Value" value="1536">
+          <option value="1536">1536</option>
+          <option value="1500">1500</option>
+          <option value="1048576">1 048 576</option>
+          <option value="1234567890">1 234 567 890</option>
+        </lm-select>
+        <lm-select id="bytes-unit" label="Unit" value="byte">
+          <option value="byte">Byte</option>
+          <option value="bit">Bit</option>
+        </lm-select>
+        <lm-select id="bytes-display" label="Display" value="short">
+          <option value="short">Short</option>
+          <option value="long">Long</option>
+          <option value="narrow">Narrow</option>
+        </lm-select>
+        <lm-select id="bytes-fraction" label="Max fraction digits" value="1">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+        </lm-select>
+        <lm-select id="bytes-locale" label="Locale" value="">
+          <option value="">Active locale</option>
+          <option value="en-US">en-US</option>
+          <option value="es-ES">es-ES</option>
+        </lm-select>
+      </div>
+      <p id="bytes-status" class="muted" style="margin-block-start: var(--lm-space-3)"></p>
+      <lm-format-bytes id="bytes-demo" value="1536"></lm-format-bytes>
+    </section>
+
+    <section class="section" data-page="format-date">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="date-value" label="Date" value="2024-03-05T12:00:00Z">
+          <option value="2024-03-05T12:00:00Z">2024-03-05T12:00:00Z</option>
+          <option value="2026-12-11T09:30:00Z">2026-12-11T09:30:00Z</option>
+          <option value="invalid">Invalid date</option>
+        </lm-select>
+        <lm-select id="date-locale" label="Locale" value="">
+          <option value="">Active locale</option>
+          <option value="en-US">en-US</option>
+          <option value="es-ES">es-ES</option>
+          <option value="de-DE">de-DE</option>
+        </lm-select>
+        <lm-select id="date-timezone" label="Time zone" value="UTC">
+          <option value="UTC">UTC</option>
+          <option value="America/New_York">America/New_York</option>
+          <option value="Europe/Madrid">Europe/Madrid</option>
+        </lm-select>
+        <lm-select id="date-weekday" label="Weekday" value="">
+          <option value="">None</option>
+          <option value="short">Short</option>
+          <option value="long">Long</option>
+        </lm-select>
+        <lm-select id="date-month" label="Month" value="numeric">
+          <option value="numeric">Numeric</option>
+          <option value="2-digit">2-digit</option>
+          <option value="short">Short</option>
+          <option value="long">Long</option>
+        </lm-select>
+        <lm-select id="date-day" label="Day" value="numeric">
+          <option value="numeric">Numeric</option>
+          <option value="2-digit">2-digit</option>
+        </lm-select>
+        <lm-select id="date-year" label="Year" value="numeric">
+          <option value="numeric">Numeric</option>
+          <option value="2-digit">2-digit</option>
+        </lm-select>
+        <lm-select id="date-hour" label="Hour" value="">
+          <option value="">None</option>
+          <option value="numeric">Numeric</option>
+          <option value="2-digit">2-digit</option>
+        </lm-select>
+        <lm-select id="date-minute" label="Minute" value="">
+          <option value="">None</option>
+          <option value="numeric">Numeric</option>
+          <option value="2-digit">2-digit</option>
+        </lm-select>
+        <lm-select id="date-hour-format" label="Hour format" value="auto">
+          <option value="auto">Auto</option>
+          <option value="12">12 h</option>
+          <option value="24">24 h</option>
+        </lm-select>
+        <lm-select id="date-zone-name" label="Time zone name" value="">
+          <option value="">None</option>
+          <option value="short">Short</option>
+          <option value="long">Long</option>
+        </lm-select>
+      </div>
+      <p id="date-status" class="muted" style="margin-block-start: var(--lm-space-3)"></p>
+      <lm-format-date id="date-demo" date="2024-03-05T12:00:00Z" time-zone="UTC"></lm-format-date>
+    </section>
+
+    <section class="section" data-page="format-relative">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="relative-date" label="Date" value="minutes">
+          <option value="minutes">3 minutes ago</option>
+          <option value="days">3 days ago</option>
+          <option value="months">2 months ago</option>
+          <option value="years">1 year ago</option>
+          <option value="future">In 2 days</option>
+          <option value="invalid">Invalid date</option>
+        </lm-select>
+        <lm-select id="relative-format" label="Format" value="long">
+          <option value="long">Long</option>
+          <option value="short">Short</option>
+          <option value="narrow">Narrow</option>
+        </lm-select>
+        <lm-select id="relative-numeric" label="Numeric" value="auto">
+          <option value="auto">Auto</option>
+          <option value="always">Always</option>
+        </lm-select>
+        <lm-select id="relative-sync" label="Sync every minute" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="relative-locale" label="Locale" value="">
+          <option value="">Active locale</option>
+          <option value="en-US">en-US</option>
+          <option value="es-ES">es-ES</option>
+        </lm-select>
+      </div>
+      <p id="relative-status" class="muted" style="margin-block-start: var(--lm-space-3)"></p>
+      <lm-relative-time id="relative-demo"></lm-relative-time>
+    </section>
+
+    <section class="section" data-page="format-phone">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="phone-format-value" label="Value" value="+34 600 123 456">
+          <option value="+34 600 123 456">+34 600 123 456</option>
+          <option value="+1 202 555 0173">+1 202 555 0173</option>
+          <option value="600 123 456">600 123 456 (national)</option>
+          <option value="not a phone">Not a phone</option>
+        </lm-select>
+        <lm-select id="phone-format-country" label="Default country" value="">
+          <option value="">None</option>
+          <option value="ES">Spain</option>
+          <option value="US">United States</option>
+          <option value="FR">France</option>
+        </lm-select>
+        <lm-select id="phone-format-format" label="Format" value="national">
+          <option value="national">National</option>
+          <option value="international">International</option>
+          <option value="e164">E.164</option>
+          <option value="rfc3966">RFC 3966</option>
+        </lm-select>
+      </div>
+      <p id="phone-format-status" class="muted" style="margin-block-start: var(--lm-space-3)"></p>
+      <lm-format-phone id="phone-format-demo" value="+34 600 123 456"></lm-format-phone>
+    </section>
 `;
 
 app.innerHTML = renderShell(demos);
@@ -2594,7 +2801,8 @@ function updateButtonDemo(): void {
   if (!buttonDemo) return;
   const label = buttonLabel?.value || 'Save';
   const content = buttonContent?.value ?? 'text';
-  const icon = content === 'icon-only' && buttonIcon?.value === 'none' ? 'start' : buttonIcon?.value;
+  const icon =
+    content === 'icon-only' && buttonIcon?.value === 'none' ? 'start' : buttonIcon?.value;
   buttonDemo.variant = (buttonVariant?.value ?? 'solid') as LmButton['variant'];
   buttonDemo.tone = (buttonTone?.value ?? 'primary') as LmButton['tone'];
   buttonDemo.size = (buttonSize?.value ?? 'md') as LmButton['size'];
@@ -2690,7 +2898,10 @@ const contextSubmenu = document.querySelector<LmSelect>('#context-submenu');
 const contextDisabled = document.querySelector<LmSelect>('#context-disabled');
 const contextStatus = document.querySelector<HTMLElement>('#context-status');
 
-function createMenuItem(label: string, options: { disabled?: boolean; submenu?: LmMenu } = {}): LmMenuItem {
+function createMenuItem(
+  label: string,
+  options: { disabled?: boolean; submenu?: LmMenu } = {},
+): LmMenuItem {
   const item = document.createElement('lm-menu-item') as LmMenuItem;
   item.textContent = label;
   item.disabled = options.disabled ?? false;
@@ -2717,11 +2928,15 @@ function contextMenuItems(): HTMLElement[] {
     (label) => createMenuItem(label),
   );
   if ((contextSubmenu?.value ?? 'one') === 'two') {
-    arrangeItems.push(createMenuItem('More', { submenu: createSubmenu('More actions', alignItems) }));
+    arrangeItems.push(
+      createMenuItem('More', { submenu: createSubmenu('More actions', alignItems) }),
+    );
   }
   const items: HTMLElement[] = [createMenuItem('Duplicate')];
   if ((contextSubmenu?.value ?? 'one') !== 'none') {
-    items.push(createMenuItem('Arrange', { submenu: createSubmenu('Arrange actions', arrangeItems) }));
+    items.push(
+      createMenuItem('Arrange', { submenu: createSubmenu('Arrange actions', arrangeItems) }),
+    );
   }
   items.push(createMenuItem('Rename'));
   items.push(createMenuItem('Archive', { disabled: contextDisabled?.value === 'one' }));
@@ -2746,10 +2961,12 @@ for (const select of [contextPresentation, contextPlacement, contextSubmenu, con
 updateContextMenuDemo();
 
 contextMenu?.addEventListener('lm-open', (event) => {
-  if (contextStatus) contextStatus.textContent = `open · ${(event as CustomEvent).detail.presentation}`;
+  if (contextStatus)
+    contextStatus.textContent = `open · ${(event as CustomEvent).detail.presentation}`;
 });
 contextMenu?.addEventListener('lm-close', (event) => {
-  if (contextStatus) contextStatus.textContent = `close · ${(event as CustomEvent).detail.presentation}`;
+  if (contextStatus)
+    contextStatus.textContent = `close · ${(event as CustomEvent).detail.presentation}`;
 });
 
 const FLAG_NAMES: Record<string, string> = {
@@ -2830,7 +3047,14 @@ function updateFieldDemo(): void {
   }
 }
 
-for (const select of [fieldLabel, fieldHelp, fieldError, fieldRequired, fieldInvalid, fieldInline]) {
+for (const select of [
+  fieldLabel,
+  fieldHelp,
+  fieldError,
+  fieldRequired,
+  fieldInvalid,
+  fieldInline,
+]) {
   select?.addEventListener('lm-change', updateFieldDemo);
 }
 updateFieldDemo();
@@ -3335,7 +3559,9 @@ function updateTableDemo(): void {
   const sort = (tableSort?.value || '').split(':');
   const key = sort[0] as 'name' | 'role' | undefined;
   const direction = (sort[1] ?? '') as 'asc' | 'desc' | '';
-  const rows = TABLE_PEOPLE.slice(0, Number(tableRows?.value ?? 5)).map((person) => ({ ...person }));
+  const rows = TABLE_PEOPLE.slice(0, Number(tableRows?.value ?? 5)).map((person) => ({
+    ...person,
+  }));
   if (key && direction) {
     rows.sort((a, b) => a[key].localeCompare(b[key]) * (direction === 'desc' ? -1 : 1));
   }
@@ -3565,6 +3791,199 @@ for (const select of [
   select?.addEventListener('lm-change', updateProgressDemo);
 }
 updateProgressDemo();
+
+const numberDemo = document.querySelector<LmFormatNumber>('#number-demo');
+const numberValue = document.querySelector<LmSelect>('#number-value');
+const numberType = document.querySelector<LmSelect>('#number-type');
+const numberCurrency = document.querySelector<LmSelect>('#number-currency');
+const numberCurrencyDisplay = document.querySelector<LmSelect>('#number-currency-display');
+const numberFraction = document.querySelector<LmSelect>('#number-fraction');
+const numberGrouping = document.querySelector<LmSelect>('#number-grouping');
+const numberLocale = document.querySelector<LmSelect>('#number-locale');
+const numberStatus = document.querySelector<HTMLElement>('#number-status');
+
+function updateNumberDemo(): void {
+  if (!numberDemo) return;
+  const type = (numberType?.value ?? 'decimal') as LmFormatNumber['type'];
+  const fraction = numberFraction?.value ? Number(numberFraction.value) : Number.NaN;
+  numberDemo.value = Number(numberValue?.value ?? 0);
+  numberDemo.type = type;
+  numberDemo.currency = type === 'currency' ? numberCurrency?.value || 'EUR' : '';
+  numberDemo.currencyDisplay = (numberCurrencyDisplay?.value ??
+    'symbol') as LmFormatNumber['currencyDisplay'];
+  numberDemo.minimumFractionDigits = fraction;
+  numberDemo.maximumFractionDigits = fraction;
+  numberDemo.noGrouping = numberGrouping?.value === 'no';
+  numberDemo.locale = numberLocale?.value || '';
+  if (numberStatus) {
+    numberStatus.textContent = `${numberDemo.type} · ${
+      numberDemo.currency || 'no currency'
+    } · ${numberDemo.currencyDisplay} · ${
+      Number.isFinite(fraction) ? `${fraction} fraction digits` : 'locale fraction digits'
+    } · ${numberDemo.noGrouping ? 'no grouping' : 'grouped'} · ${
+      numberDemo.locale || 'active locale'
+    }`;
+  }
+}
+
+for (const select of [
+  numberValue,
+  numberType,
+  numberCurrency,
+  numberCurrencyDisplay,
+  numberFraction,
+  numberGrouping,
+  numberLocale,
+]) {
+  select?.addEventListener('lm-change', updateNumberDemo);
+}
+updateNumberDemo();
+
+const bytesDemo = document.querySelector<LmFormatBytes>('#bytes-demo');
+const bytesValue = document.querySelector<LmSelect>('#bytes-value');
+const bytesUnit = document.querySelector<LmSelect>('#bytes-unit');
+const bytesDisplay = document.querySelector<LmSelect>('#bytes-display');
+const bytesFraction = document.querySelector<LmSelect>('#bytes-fraction');
+const bytesLocale = document.querySelector<LmSelect>('#bytes-locale');
+const bytesStatus = document.querySelector<HTMLElement>('#bytes-status');
+
+function updateBytesDemo(): void {
+  if (!bytesDemo) return;
+  bytesDemo.value = Number(bytesValue?.value ?? 0);
+  bytesDemo.unit = (bytesUnit?.value ?? 'byte') as LmFormatBytes['unit'];
+  bytesDemo.display = (bytesDisplay?.value ?? 'short') as LmFormatBytes['display'];
+  bytesDemo.maximumFractionDigits = Number(bytesFraction?.value ?? 1);
+  bytesDemo.locale = bytesLocale?.value || '';
+  if (bytesStatus) {
+    bytesStatus.textContent = `${bytesDemo.value} ${bytesDemo.unit} · ${bytesDemo.display} · ${
+      bytesDemo.maximumFractionDigits
+    } fraction digits · ${bytesDemo.locale || 'active locale'}`;
+  }
+}
+
+for (const select of [bytesValue, bytesUnit, bytesDisplay, bytesFraction, bytesLocale]) {
+  select?.addEventListener('lm-change', updateBytesDemo);
+}
+updateBytesDemo();
+
+const dateDemo = document.querySelector<LmFormatDate>('#date-demo');
+const dateValue = document.querySelector<LmSelect>('#date-value');
+const dateLocale = document.querySelector<LmSelect>('#date-locale');
+const dateTimezone = document.querySelector<LmSelect>('#date-timezone');
+const dateWeekday = document.querySelector<LmSelect>('#date-weekday');
+const dateMonth = document.querySelector<LmSelect>('#date-month');
+const dateDay = document.querySelector<LmSelect>('#date-day');
+const dateYear = document.querySelector<LmSelect>('#date-year');
+const dateHour = document.querySelector<LmSelect>('#date-hour');
+const dateMinute = document.querySelector<LmSelect>('#date-minute');
+const dateHourFormat = document.querySelector<LmSelect>('#date-hour-format');
+const dateZoneName = document.querySelector<LmSelect>('#date-zone-name');
+const dateStatus = document.querySelector<HTMLElement>('#date-status');
+
+function updateDateDemo(): void {
+  if (!dateDemo) return;
+  dateDemo.date = dateValue?.value === 'invalid' ? 'not a date' : dateValue?.value || '';
+  dateDemo.locale = dateLocale?.value || '';
+  dateDemo.timeZone = dateTimezone?.value || '';
+  dateDemo.weekday = (dateWeekday?.value ?? '') as LmFormatDate['weekday'];
+  dateDemo.month = (dateMonth?.value ?? 'numeric') as LmFormatDate['month'];
+  dateDemo.day = (dateDay?.value ?? 'numeric') as LmFormatDate['day'];
+  dateDemo.year = (dateYear?.value ?? 'numeric') as LmFormatDate['year'];
+  dateDemo.hour = (dateHour?.value ?? '') as LmFormatDate['hour'];
+  dateDemo.minute = (dateMinute?.value ?? '') as LmFormatDate['minute'];
+  dateDemo.hourFormat = (dateHourFormat?.value ?? 'auto') as LmFormatDate['hourFormat'];
+  dateDemo.timeZoneName = (dateZoneName?.value ?? '') as LmFormatDate['timeZoneName'];
+  if (dateStatus) {
+    dateStatus.textContent = `${dateDemo.date || 'no date'} · ${dateDemo.locale || 'active locale'} · ${
+      dateDemo.timeZone || 'local zone'
+    } · weekday ${dateDemo.weekday || 'none'} · month ${dateDemo.month} · ${
+      dateDemo.hour ? `hour ${dateDemo.hour}` : 'no hour'
+    } · ${dateDemo.hourFormat} h · ${dateDemo.timeZoneName || 'no zone name'}`;
+  }
+}
+
+for (const select of [
+  dateValue,
+  dateLocale,
+  dateTimezone,
+  dateWeekday,
+  dateMonth,
+  dateDay,
+  dateYear,
+  dateHour,
+  dateMinute,
+  dateHourFormat,
+  dateZoneName,
+]) {
+  select?.addEventListener('lm-change', updateDateDemo);
+}
+updateDateDemo();
+
+const relativeDemo = document.querySelector<LmRelativeTime>('#relative-demo');
+const relativeDate = document.querySelector<LmSelect>('#relative-date');
+const relativeFormat = document.querySelector<LmSelect>('#relative-format');
+const relativeNumeric = document.querySelector<LmSelect>('#relative-numeric');
+const relativeSync = document.querySelector<LmSelect>('#relative-sync');
+const relativeLocale = document.querySelector<LmSelect>('#relative-locale');
+const relativeStatus = document.querySelector<HTMLElement>('#relative-status');
+
+function relativeDateValue(key: string): string {
+  const date = new Date();
+  if (key === 'minutes') date.setMinutes(date.getMinutes() - 3);
+  else if (key === 'days') date.setDate(date.getDate() - 3);
+  else if (key === 'months') date.setMonth(date.getMonth() - 2);
+  else if (key === 'years') date.setFullYear(date.getFullYear() - 1);
+  else if (key === 'future') date.setDate(date.getDate() + 2);
+  return key === 'invalid' ? 'not a date' : date.toISOString();
+}
+
+function updateRelativeDemo(): void {
+  if (!relativeDemo) return;
+  relativeDemo.date = relativeDateValue(relativeDate?.value ?? 'minutes');
+  relativeDemo.format = (relativeFormat?.value ?? 'long') as LmRelativeTime['format'];
+  relativeDemo.numeric = (relativeNumeric?.value ?? 'auto') as LmRelativeTime['numeric'];
+  relativeDemo.sync = relativeSync?.value === 'yes';
+  relativeDemo.locale = relativeLocale?.value || '';
+  if (relativeStatus) {
+    relativeStatus.textContent = `${relativeDemo.date} · ${relativeDemo.format} · ${
+      relativeDemo.numeric
+    } · ${relativeDemo.sync ? 'sync on' : 'sync off'} · ${relativeDemo.locale || 'active locale'}`;
+  }
+}
+
+for (const select of [
+  relativeDate,
+  relativeFormat,
+  relativeNumeric,
+  relativeSync,
+  relativeLocale,
+]) {
+  select?.addEventListener('lm-change', updateRelativeDemo);
+}
+updateRelativeDemo();
+
+const phoneFormatDemo = document.querySelector<LmFormatPhone>('#phone-format-demo');
+const phoneFormatValue = document.querySelector<LmSelect>('#phone-format-value');
+const phoneFormatCountry = document.querySelector<LmSelect>('#phone-format-country');
+const phoneFormatFormat = document.querySelector<LmSelect>('#phone-format-format');
+const phoneFormatStatus = document.querySelector<HTMLElement>('#phone-format-status');
+
+function updatePhoneFormatDemo(): void {
+  if (!phoneFormatDemo) return;
+  phoneFormatDemo.value = phoneFormatValue?.value || '';
+  phoneFormatDemo.country = phoneFormatCountry?.value || '';
+  phoneFormatDemo.format = (phoneFormatFormat?.value ?? 'national') as LmFormatPhone['format'];
+  if (phoneFormatStatus) {
+    phoneFormatStatus.textContent = `${phoneFormatDemo.value} · ${
+      phoneFormatDemo.country || 'no default country'
+    } · ${phoneFormatDemo.format}`;
+  }
+}
+
+for (const select of [phoneFormatValue, phoneFormatCountry, phoneFormatFormat]) {
+  select?.addEventListener('lm-change', updatePhoneFormatDemo);
+}
+updatePhoneFormatDemo();
 
 const dynamicTabs = document.querySelector<LmTabs>('#dynamic-tabs');
 let dynamicTabCount = 2;
