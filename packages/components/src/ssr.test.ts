@@ -1,9 +1,10 @@
 // @vitest-environment node
 
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { html, type TemplateResult } from 'lit';
 import { render } from '@lit-labs/ssr';
 import { collectResultSync } from '@lit-labs/ssr/lib/render-result.js';
+import { resetIdCounter } from '@lumbre-ui/core';
 
 import './accordion/accordion.js';
 import './alert/alert.js';
@@ -262,12 +263,38 @@ const cases: Array<[tag: string, template: TemplateResult]> = [
 ];
 
 describe('SSR smoke test', () => {
+  beforeEach(() => {
+    resetIdCounter();
+  });
+
   it.each(cases)('renders %s with declarative shadow DOM', (tag, template) => {
     const output = collectResultSync(render(template));
 
     expect(output).toContain(`<${tag}`);
     expect(output).toContain('shadowrootmode="open"');
     expect(output).not.toContain('undefined');
+  });
+
+  it.each(cases)('renders %s deterministically', (_tag, template) => {
+    resetIdCounter();
+    const first = collectResultSync(render(template));
+    resetIdCounter();
+    const second = collectResultSync(render(template));
+
+    expect(second).toBe(first);
+  });
+
+  it('keeps the inherited viewport in the initial markup', () => {
+    const output = collectResultSync(
+      render(
+        html`<main data-viewport="mobile" data-viewport-mode="mobile">
+          <lm-button>Save</lm-button>
+        </main>`,
+      ),
+    );
+
+    expect(output).toContain('data-viewport="mobile"');
+    expect(output).toContain('data-viewport-mode="mobile"');
   });
 
   it('renders the select trigger and keeps the surface client-only', () => {
