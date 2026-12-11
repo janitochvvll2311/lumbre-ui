@@ -10,7 +10,9 @@ import type {
   LmCheckbox,
   LmColumn,
   LmDetails,
+  LmDialog,
   LmDivider,
+  LmDrawer,
   LmDropzone,
   LmEmptyState,
   LmField,
@@ -47,12 +49,14 @@ import type {
   LmPanel,
   LmPanelGroup,
   LmPanelZone,
+  LmPopover,
   LmTable,
   LmTabs,
   LmTextarea,
+  LmToast,
+  LmTooltip,
   LmTree,
   LmTreeItem,
-  LmToast,
   LmWindow,
 } from '@lumbre-ui/components';
 import '@lumbre-ui/tokens/tokens.css';
@@ -2903,6 +2907,262 @@ const demos = `
       </div>
       <p id="panels-status" class="muted"></p>
     </section>
+
+    <section class="section" data-page="popover">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="popover-trigger" label="Trigger" value="click">
+          <option value="click">Click</option>
+          <option value="manual">Manual</option>
+        </lm-select>
+        <lm-select id="popover-placement" label="Placement" value="bottom-start">
+          <option value="bottom-start">bottom-start</option>
+          <option value="top">top</option>
+          <option value="right">right</option>
+          <option value="left">left</option>
+        </lm-select>
+        <lm-select id="popover-presentation" label="Presentation" value="auto">
+          <option value="auto">Auto</option>
+          <option value="popover">Popover</option>
+          <option value="sheet">Sheet</option>
+        </lm-select>
+        <lm-select id="popover-modal" label="Modal" value="auto">
+          <option value="auto">Auto</option>
+          <option value="true">Forced</option>
+          <option value="false">Never</option>
+        </lm-select>
+        <lm-select id="popover-offset" label="Offset" value="8">
+          <option value="0">0 px</option>
+          <option value="8">8 px</option>
+          <option value="16">16 px</option>
+        </lm-select>
+        <lm-select id="popover-disabled" label="Disabled" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="popover-label" label="Accessible name" value="Filters">
+          <option value="Filters">Filters</option>
+          <option value="More options">More options</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3)">
+        <lm-popover id="popover-config-demo">
+          <lm-button slot="trigger" variant="outline">Filters</lm-button>
+          <div class="fields">
+            <lm-input label="Search" name="popover-config-search"></lm-input>
+            <lm-button size="sm">Apply</lm-button>
+          </div>
+        </lm-popover>
+      </div>
+      <p id="popover-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="dialog">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="dialog-layout" label="Layout" value="dialog">
+          <option value="dialog">Dialog</option>
+          <option value="task">Task</option>
+          <option value="fullscreen">Fullscreen</option>
+        </lm-select>
+        <lm-select id="dialog-label" label="Accessible name" value="Delete account">
+          <option value="Delete account">Delete account</option>
+          <option value="Confirm action">Confirm action</option>
+        </lm-select>
+        <lm-select id="dialog-dismissible" label="Dismissible" value="yes">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </lm-select>
+        <lm-select id="dialog-open" label="Open" value="no">
+          <option value="no">Closed</option>
+          <option value="yes">Open</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3)">
+        <lm-dialog id="dialog-config-demo" label="Delete account">
+          <p>This action cannot be undone.</p>
+          <lm-button slot="footer" id="dialog-config-cancel" variant="ghost">Cancel</lm-button>
+          <lm-button slot="footer" id="dialog-config-confirm" tone="danger">Delete</lm-button>
+        </lm-dialog>
+      </div>
+      <p id="dialog-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="drawer">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="drawer-placement" label="Placement" value="end">
+          <option value="start">Start</option>
+          <option value="end">End</option>
+          <option value="top">Top</option>
+          <option value="bottom">Bottom sheet</option>
+        </lm-select>
+        <lm-select id="drawer-size" label="Size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="drawer-label" label="Accessible name" value="Filters">
+          <option value="Filters">Filters</option>
+          <option value="Details">Details</option>
+        </lm-select>
+        <lm-select id="drawer-dismissible" label="Dismissible" value="yes">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </lm-select>
+        <lm-select id="drawer-open" label="Open" value="no">
+          <option value="no">Closed</option>
+          <option value="yes">Open</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3)">
+        <lm-drawer id="drawer-config-demo" label="Filters" placement="end">
+          <div class="fields">
+            <lm-switch label="Only active"></lm-switch>
+            <lm-switch label="Include archived"></lm-switch>
+          </div>
+          <lm-button slot="footer" id="drawer-config-close" variant="ghost">Close</lm-button>
+        </lm-drawer>
+      </div>
+      <p id="drawer-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="toast">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="toast-position" label="Position" value="bottom-end">
+          <option value="top-start">top-start</option>
+          <option value="top-center">top-center</option>
+          <option value="top-end">top-end</option>
+          <option value="bottom-start">bottom-start</option>
+          <option value="bottom-center">bottom-center</option>
+          <option value="bottom-end">bottom-end</option>
+        </lm-select>
+        <lm-select id="toast-max" label="Max visible" value="4">
+          <option value="1">1</option>
+          <option value="4">4</option>
+          <option value="8">8</option>
+        </lm-select>
+        <lm-select id="toast-duration" label="Default duration" value="5000">
+          <option value="1000">1 s</option>
+          <option value="5000">5 s</option>
+          <option value="0">Persistent</option>
+        </lm-select>
+        <lm-select id="toast-tone" label="Tone" value="success">
+          <option value="neutral">Neutral</option>
+          <option value="success">Success</option>
+          <option value="warning">Warning</option>
+          <option value="danger">Danger</option>
+        </lm-select>
+        <lm-select id="toast-dismissible" label="Dismissible" value="yes">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </lm-select>
+        <lm-select id="toast-action" label="Action" value="no">
+          <option value="no">None</option>
+          <option value="yes">Undo button</option>
+        </lm-select>
+      </div>
+      <div class="row" style="margin-block-start: var(--lm-space-3)">
+        <button id="toast-config-show" type="button">Show toast</button>
+        <button id="toast-config-clear" type="button">Dismiss all</button>
+      </div>
+      <p id="toast-config-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="tooltip">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="tooltip-content" label="Content" value="Copies the link">
+          <option value="Copies the link">Copies the link</option>
+          <option value="Saved at 10:42">Saved at 10:42</option>
+        </lm-select>
+        <lm-select id="tooltip-trigger" label="Trigger" value="hover">
+          <option value="hover">Hover</option>
+          <option value="focus">Focus</option>
+          <option value="click">Click</option>
+          <option value="manual">Manual</option>
+        </lm-select>
+        <lm-select id="tooltip-placement" label="Placement" value="top">
+          <option value="top">Top</option>
+          <option value="bottom">Bottom</option>
+          <option value="right">Right</option>
+          <option value="left">Left</option>
+        </lm-select>
+        <lm-select id="tooltip-open-delay" label="Open delay" value="150">
+          <option value="0">0 ms</option>
+          <option value="150">150 ms</option>
+          <option value="300">300 ms</option>
+        </lm-select>
+        <lm-select id="tooltip-close-delay" label="Close delay" value="100">
+          <option value="0">0 ms</option>
+          <option value="100">100 ms</option>
+          <option value="300">300 ms</option>
+        </lm-select>
+        <lm-select id="tooltip-disabled" label="Disabled" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="tooltip-open" label="Open" value="no">
+          <option value="no">Closed</option>
+          <option value="yes">Open</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3)">
+        <lm-tooltip id="tooltip-config-demo" content="Copies the link">
+          <lm-button variant="ghost">Copy</lm-button>
+        </lm-tooltip>
+      </div>
+      <p id="tooltip-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="floating-window">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="window-open" label="Open" value="no">
+          <option value="no">Closed</option>
+          <option value="yes">Open</option>
+        </lm-select>
+        <lm-select id="window-heading" label="Heading" value="Inspector">
+          <option value="Inspector">Inspector</option>
+          <option value="Console">Console</option>
+          <option value="">None (aria-label)</option>
+        </lm-select>
+        <lm-select id="window-width" label="Width" value="360">
+          <option value="280">280 px</option>
+          <option value="360">360 px</option>
+          <option value="480">480 px</option>
+        </lm-select>
+        <lm-select id="window-height" label="Height" value="240">
+          <option value="180">180 px</option>
+          <option value="240">240 px</option>
+          <option value="320">320 px</option>
+        </lm-select>
+        <lm-select id="window-controls" label="Controls" value="all">
+          <option value="all">All enabled</option>
+          <option value="no-close">No close</option>
+          <option value="no-resize">No resize</option>
+          <option value="no-move">No move</option>
+          <option value="fixed">Fixed panel</option>
+        </lm-select>
+        <lm-select id="window-no-header" label="No header" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="window-maximized" label="Maximized" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="window-minimized" label="Minimized" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+      </div>
+      <p id="window-status" class="muted"></p>
+      <lm-window id="window-config-demo" heading="Inspector" width="360" height="240">
+        <p>Drag the header to move this window. Resize it from any edge or corner.</p>
+      </lm-window>
+    </section>
 `;
 
 app.innerHTML = renderShell(demos);
@@ -3214,7 +3474,7 @@ function updateFilePreviewDemo(): void {
   if (!filePreviewDemo) return;
   filePreviewDemo.file = previewFile;
   filePreviewDemo.renderer = filePreviewRenderer?.value ?? '';
-  filePreviewDemo.maxTextLength = Number(filePreviewLength?.value ?? 20000);
+  filePreviewDemo.maxTextLength = Number(filePreviewLength?.value || 20000);
   filePreviewDemo.name = filePreviewName?.value ?? '';
   filePreviewDemo.alt = filePreviewAlt?.value ?? '';
   void filePreviewDemo.updateComplete.then(() => {
@@ -3796,7 +4056,7 @@ function updateTextareaDemo(): void {
   const state = textareaState?.value ?? 'normal';
   textareaDemo.size = (textareaSize?.value ?? 'md') as LmTextarea['size'];
   textareaDemo.resize = (textareaResize?.value ?? 'vertical') as LmTextarea['resize'];
-  textareaDemo.rows = Number(textareaRows?.value ?? 3);
+  textareaDemo.rows = Number(textareaRows?.value || 3);
   textareaDemo.disabled = state === 'disabled';
   textareaDemo.readonly = state === 'readonly';
   textareaDemo.invalid = state === 'invalid';
@@ -4014,12 +4274,12 @@ const sliderStatus = document.querySelector<HTMLElement>('#slider-status');
 function updateSliderDemo(): void {
   if (!sliderDemo) return;
   const state = sliderState?.value ?? 'normal';
-  const min = Number(sliderMin?.value ?? 0);
-  const max = Number(sliderMax?.value ?? 100);
+  const min = Number(sliderMin?.value || 0);
+  const max = Number(sliderMax?.value || 100);
   sliderDemo.min = String(min);
   sliderDemo.max = String(max);
   sliderDemo.step = sliderStep?.value || '1';
-  sliderDemo.levels = Number(sliderLevels?.value ?? 0);
+  sliderDemo.levels = Number(sliderLevels?.value || 0);
   if (sliderSticky?.value && sliderSticky.value !== 'none') {
     sliderDemo.setAttribute('sticky-points', sliderSticky.value);
   } else {
@@ -4164,7 +4424,7 @@ function updateTableDemo(): void {
   const sort = (tableSort?.value || '').split(':');
   const key = sort[0] as 'name' | 'role' | undefined;
   const direction = (sort[1] ?? '') as 'asc' | 'desc' | '';
-  const rows = TABLE_PEOPLE.slice(0, Number(tableRows?.value ?? 5)).map((person) => ({
+  const rows = TABLE_PEOPLE.slice(0, Number(tableRows?.value || 5)).map((person) => ({
     ...person,
   }));
   if (key && direction) {
@@ -4290,7 +4550,7 @@ function updateSkeletonDemo(): void {
   if (!skeletonDemo) return;
   const variant = (skeletonVariant?.value ?? 'text') as LmSkeleton['variant'];
   const animation = (skeletonAnimation?.value ?? 'none') as LmSkeleton['animation'];
-  const count = Number(skeletonCount?.value ?? 1);
+  const count = Number(skeletonCount?.value || 1);
   skeletonDemo.variant = variant;
   skeletonDemo.animation = animation;
   skeletonDemo.animated = animation === 'shimmer';
@@ -4374,8 +4634,8 @@ function updateProgressDemo(): void {
   if (!progressDemo) return;
   progressDemo.type = (progressType?.value ?? 'linear') as LmProgress['type'];
   progressDemo.tone = (progressTone?.value ?? 'primary') as LmProgress['tone'];
-  progressDemo.max = Number(progressMax?.value ?? 100);
-  progressDemo.value = Number(progressValue?.value ?? 0);
+  progressDemo.max = Number(progressMax?.value || 100);
+  progressDemo.value = Number(progressValue?.value || 0);
   progressDemo.indeterminate = progressIndeterminate?.value === 'yes';
   progressDemo.showValue = progressShowValue?.value === 'yes';
   if (progressStatus) {
@@ -4411,7 +4671,7 @@ function updateNumberDemo(): void {
   if (!numberDemo) return;
   const type = (numberType?.value ?? 'decimal') as LmFormatNumber['type'];
   const fraction = numberFraction?.value ? Number(numberFraction.value) : Number.NaN;
-  numberDemo.value = Number(numberValue?.value ?? 0);
+  numberDemo.value = Number(numberValue?.value || 0);
   numberDemo.type = type;
   numberDemo.currency = type === 'currency' ? numberCurrency?.value || 'EUR' : '';
   numberDemo.currencyDisplay = (numberCurrencyDisplay?.value ??
@@ -4454,10 +4714,10 @@ const bytesStatus = document.querySelector<HTMLElement>('#bytes-status');
 
 function updateBytesDemo(): void {
   if (!bytesDemo) return;
-  bytesDemo.value = Number(bytesValue?.value ?? 0);
+  bytesDemo.value = Number(bytesValue?.value || 0);
   bytesDemo.unit = (bytesUnit?.value ?? 'byte') as LmFormatBytes['unit'];
   bytesDemo.display = (bytesDisplay?.value ?? 'short') as LmFormatBytes['display'];
-  bytesDemo.maximumFractionDigits = Number(bytesFraction?.value ?? 1);
+  bytesDemo.maximumFractionDigits = Number(bytesFraction?.value || 1);
   bytesDemo.locale = bytesLocale?.value || '';
   if (bytesStatus) {
     bytesStatus.textContent = `${bytesDemo.value} ${bytesDemo.unit} · ${bytesDemo.display} · ${
@@ -4646,7 +4906,7 @@ const gridStatus = document.querySelector<HTMLElement>('#grid-status');
 function updateGridDemo(): void {
   if (!gridDemo) return;
   gridDemo.gap = (gridGap?.value ?? 'md') as LmGrid['gap'];
-  gridDemo.columns = Number(gridColumns?.value ?? 0);
+  gridDemo.columns = Number(gridColumns?.value || 0);
   gridDemo.min = gridMin?.value || '16rem';
   gridDemo.container = (gridContainer?.value ?? 'inline-size') as LmGrid['container'];
   if (gridStatus) {
@@ -4733,14 +4993,14 @@ const paginationConfigStatus = document.querySelector<HTMLElement>('#pagination-
 
 function updatePaginationDemo(): void {
   if (!paginationDemo) return;
-  paginationDemo.total = Number(paginationTotal?.value ?? 12);
-  paginationDemo.page = Number(paginationPage?.value ?? 1);
-  paginationDemo.siblings = Number(paginationSiblings?.value ?? 1);
-  paginationDemo.boundary = Number(paginationBoundary?.value ?? 1);
+  paginationDemo.total = Number(paginationTotal?.value || 12);
+  paginationDemo.page = Number(paginationPage?.value || 1);
+  paginationDemo.siblings = Number(paginationSiblings?.value || 1);
+  paginationDemo.boundary = Number(paginationBoundary?.value || 1);
   paginationDemo.disabled = paginationDisabled?.value === 'yes';
   paginationDemo.label = paginationConfigLabel?.value || 'Pages';
   if (paginationConfigStatus) {
-    const requested = Number(paginationPage?.value ?? 1);
+    const requested = Number(paginationPage?.value || 1);
     const shownPage = Math.min(Math.max(requested, 1), paginationDemo.total);
     paginationConfigStatus.textContent = `page ${shownPage}/${paginationDemo.total} · ${
       paginationDemo.siblings
@@ -4885,6 +5145,291 @@ for (const select of [
   select?.addEventListener('lm-change', updatePanelsDemo);
 }
 updatePanelsDemo();
+
+const popoverDemo = document.querySelector<LmPopover>('#popover-config-demo');
+const popoverTrigger = document.querySelector<LmSelect>('#popover-trigger');
+const popoverPlacement = document.querySelector<LmSelect>('#popover-placement');
+const popoverPresentation = document.querySelector<LmSelect>('#popover-presentation');
+const popoverModal = document.querySelector<LmSelect>('#popover-modal');
+const popoverOffset = document.querySelector<LmSelect>('#popover-offset');
+const popoverDisabled = document.querySelector<LmSelect>('#popover-disabled');
+const popoverLabel = document.querySelector<LmSelect>('#popover-label');
+const popoverStatus = document.querySelector<HTMLElement>('#popover-status');
+
+function updatePopoverDemo(): void {
+  if (!popoverDemo) return;
+  popoverDemo.trigger = (popoverTrigger?.value ?? 'click') as LmPopover['trigger'];
+  popoverDemo.placement = (popoverPlacement?.value ?? 'bottom-start') as LmPopover['placement'];
+  popoverDemo.presentation = (popoverPresentation?.value ?? 'auto') as LmPopover['presentation'];
+  popoverDemo.modal =
+    popoverModal?.value === 'auto' ? undefined : popoverModal?.value === 'true';
+  popoverDemo.offset = Number(popoverOffset?.value || 8);
+  popoverDemo.disabled = popoverDisabled?.value === 'yes';
+  popoverDemo.ariaLabel = popoverLabel?.value || 'Filters';
+  if (popoverStatus) {
+    popoverStatus.textContent = `${popoverDemo.trigger} · ${popoverDemo.placement} · ${
+      popoverDemo.presentation
+    } · modal ${popoverDemo.modal === undefined ? 'auto' : popoverDemo.modal} · ${
+      popoverDemo.offset
+    } px · ${popoverDemo.disabled ? 'disabled' : 'enabled'} · ${popoverDemo.ariaLabel}`;
+  }
+}
+
+for (const select of [
+  popoverTrigger,
+  popoverPlacement,
+  popoverPresentation,
+  popoverModal,
+  popoverOffset,
+  popoverDisabled,
+  popoverLabel,
+]) {
+  select?.addEventListener('lm-change', updatePopoverDemo);
+}
+updatePopoverDemo();
+
+popoverDemo?.addEventListener('lm-open', (event) => {
+  if (popoverStatus) {
+    popoverStatus.textContent = `open · ${(event as CustomEvent).detail.presentation}`;
+  }
+});
+popoverDemo?.addEventListener('lm-close', (event) => {
+  if (popoverStatus) {
+    popoverStatus.textContent = `close · ${(event as CustomEvent).detail.presentation}`;
+  }
+});
+
+const dialogDemo = document.querySelector<LmDialog>('#dialog-config-demo');
+const dialogLayout = document.querySelector<LmSelect>('#dialog-layout');
+const dialogLabel = document.querySelector<LmSelect>('#dialog-label');
+const dialogDismissible = document.querySelector<LmSelect>('#dialog-dismissible');
+const dialogOpen = document.querySelector<LmSelect>('#dialog-open');
+const dialogStatus = document.querySelector<HTMLElement>('#dialog-status');
+
+function updateDialogDemo(): void {
+  if (!dialogDemo) return;
+  dialogDemo.layout = (dialogLayout?.value ?? 'dialog') as LmDialog['layout'];
+  dialogDemo.label = dialogLabel?.value || 'Delete account';
+  dialogDemo.dismissible = dialogDismissible?.value === 'yes';
+  const shouldOpen = dialogOpen?.value === 'yes';
+  if (shouldOpen && !dialogDemo.open) dialogDemo.show();
+  else if (!shouldOpen && dialogDemo.open) dialogDemo.hide();
+  if (dialogStatus && !dialogDemo.open) {
+    dialogStatus.textContent = `${dialogDemo.layout} · ${dialogDemo.label} · ${
+      dialogDemo.dismissible ? 'dismissible' : 'fixed'
+    } · closed`;
+  }
+}
+
+for (const select of [dialogLayout, dialogLabel, dialogDismissible, dialogOpen]) {
+  select?.addEventListener('lm-change', updateDialogDemo);
+}
+updateDialogDemo();
+
+dialogDemo?.addEventListener('lm-open', (event) => {
+  if (dialogStatus) dialogStatus.textContent = `open · ${(event as CustomEvent).detail.layout}`;
+});
+dialogDemo?.addEventListener('lm-close', (event) => {
+  if (dialogStatus) dialogStatus.textContent = `close · ${(event as CustomEvent).detail.reason}`;
+});
+document.querySelector('#dialog-config-cancel')?.addEventListener('click', () => dialogDemo?.hide());
+document.querySelector('#dialog-config-confirm')?.addEventListener('click', () => dialogDemo?.hide());
+
+const drawerDemo = document.querySelector<LmDrawer>('#drawer-config-demo');
+const drawerPlacement = document.querySelector<LmSelect>('#drawer-placement');
+const drawerSize = document.querySelector<LmSelect>('#drawer-size');
+const drawerLabel = document.querySelector<LmSelect>('#drawer-label');
+const drawerDismissible = document.querySelector<LmSelect>('#drawer-dismissible');
+const drawerOpen = document.querySelector<LmSelect>('#drawer-open');
+const drawerStatus = document.querySelector<HTMLElement>('#drawer-status');
+
+function updateDrawerDemo(): void {
+  if (!drawerDemo) return;
+  drawerDemo.placement = (drawerPlacement?.value ?? 'end') as LmDrawer['placement'];
+  drawerDemo.size = (drawerSize?.value ?? 'md') as LmDrawer['size'];
+  drawerDemo.label = drawerLabel?.value || 'Filters';
+  drawerDemo.dismissible = drawerDismissible?.value === 'yes';
+  const shouldOpen = drawerOpen?.value === 'yes';
+  if (shouldOpen && !drawerDemo.open) drawerDemo.show();
+  else if (!shouldOpen && drawerDemo.open) drawerDemo.hide();
+  if (drawerStatus && !drawerDemo.open) {
+    drawerStatus.textContent = `${drawerDemo.placement} · ${drawerDemo.size} · ${
+      drawerDemo.label
+    } · ${drawerDemo.dismissible ? 'dismissible' : 'fixed'} · closed`;
+  }
+}
+
+for (const select of [drawerPlacement, drawerSize, drawerLabel, drawerDismissible, drawerOpen]) {
+  select?.addEventListener('lm-change', updateDrawerDemo);
+}
+updateDrawerDemo();
+
+drawerDemo?.addEventListener('lm-open', (event) => {
+  if (drawerStatus) {
+    const detail = (event as CustomEvent<{ placement: string; size: string }>).detail;
+    drawerStatus.textContent = `open · ${detail.placement} · ${detail.size}`;
+  }
+});
+drawerDemo?.addEventListener('lm-close', (event) => {
+  if (drawerStatus) drawerStatus.textContent = `close · ${(event as CustomEvent).detail.reason}`;
+});
+document.querySelector('#drawer-config-close')?.addEventListener('click', () => drawerDemo?.hide());
+
+const toastDemo = document.querySelector<LmToast>('#toasts');
+const toastPosition = document.querySelector<LmSelect>('#toast-position');
+const toastMax = document.querySelector<LmSelect>('#toast-max');
+const toastDuration = document.querySelector<LmSelect>('#toast-duration');
+const toastTone = document.querySelector<LmSelect>('#toast-tone');
+const toastDismissible = document.querySelector<LmSelect>('#toast-dismissible');
+const toastAction = document.querySelector<LmSelect>('#toast-action');
+const toastConfigStatus = document.querySelector<HTMLElement>('#toast-config-status');
+
+function updateToastDemo(): void {
+  if (!toastDemo) return;
+  toastDemo.position = (toastPosition?.value ?? 'bottom-end') as LmToast['position'];
+  toastDemo.max = Number(toastMax?.value || 4);
+  toastDemo.duration = Number(toastDuration?.value || 5000);
+  if (toastConfigStatus) {
+    toastConfigStatus.textContent = `${toastDemo.position} · max ${toastDemo.max} · ${
+      toastDemo.duration ? `${toastDemo.duration} ms` : 'persistent'
+    } · ${toastDemo.toasts.length} visible`;
+  }
+}
+
+for (const select of [toastPosition, toastMax, toastDuration, toastTone, toastDismissible, toastAction]) {
+  select?.addEventListener('lm-change', updateToastDemo);
+}
+updateToastDemo();
+
+toastDemo?.addEventListener('lm-close', () => updateToastDemo());
+document.querySelector('#toast-config-show')?.addEventListener('click', () => {
+  if (!toastDemo) return;
+  const duration = Number(toastDuration?.value || 5000);
+  toastDemo.show({
+    message: 'Changes saved.',
+    tone: (toastTone?.value ?? 'success') as 'neutral' | 'success' | 'warning' | 'danger',
+    duration,
+    dismissible: toastDismissible?.value === 'yes',
+    ...(toastAction?.value === 'yes'
+      ? { action: { label: 'Undo', onSelect: () => {
+          if (toastConfigStatus) toastConfigStatus.textContent = 'Undo selected';
+        } } }
+      : {}),
+  });
+  if (toastConfigStatus) {
+    toastConfigStatus.textContent = `shown · ${toastTone?.value} · ${toastDemo.toasts.length} visible`;
+  }
+});
+document.querySelector('#toast-config-clear')?.addEventListener('click', () => {
+  toastDemo?.dismissAll();
+  if (toastConfigStatus) toastConfigStatus.textContent = 'all toasts dismissed';
+});
+
+const tooltipDemo = document.querySelector<LmTooltip>('#tooltip-config-demo');
+const tooltipContent = document.querySelector<LmSelect>('#tooltip-content');
+const tooltipTrigger = document.querySelector<LmSelect>('#tooltip-trigger');
+const tooltipPlacement = document.querySelector<LmSelect>('#tooltip-placement');
+const tooltipOpenDelay = document.querySelector<LmSelect>('#tooltip-open-delay');
+const tooltipCloseDelay = document.querySelector<LmSelect>('#tooltip-close-delay');
+const tooltipDisabled = document.querySelector<LmSelect>('#tooltip-disabled');
+const tooltipOpen = document.querySelector<LmSelect>('#tooltip-open');
+const tooltipStatus = document.querySelector<HTMLElement>('#tooltip-status');
+
+function updateTooltipDemo(): void {
+  if (!tooltipDemo) return;
+  tooltipDemo.content = tooltipContent?.value || '';
+  tooltipDemo.trigger = (tooltipTrigger?.value ?? 'hover') as LmTooltip['trigger'];
+  tooltipDemo.placement = (tooltipPlacement?.value ?? 'top') as LmTooltip['placement'];
+  tooltipDemo.openDelay = Number(tooltipOpenDelay?.value || 150);
+  tooltipDemo.closeDelay = Number(tooltipCloseDelay?.value || 100);
+  tooltipDemo.disabled = tooltipDisabled?.value === 'yes';
+  const shouldOpen = tooltipOpen?.value === 'yes';
+  if (shouldOpen && !tooltipDemo.open) tooltipDemo.show();
+  else if (!shouldOpen && tooltipDemo.open) tooltipDemo.hide();
+  if (tooltipStatus && !tooltipDemo.open) {
+    tooltipStatus.textContent = `${tooltipDemo.content} · ${tooltipDemo.trigger} · ${
+      tooltipDemo.placement
+    } · ${tooltipDemo.openDelay}/${tooltipDemo.closeDelay} ms · ${
+      tooltipDemo.disabled ? 'disabled' : 'enabled'
+    } · closed`;
+  }
+}
+
+for (const select of [
+  tooltipContent,
+  tooltipTrigger,
+  tooltipPlacement,
+  tooltipOpenDelay,
+  tooltipCloseDelay,
+  tooltipDisabled,
+  tooltipOpen,
+]) {
+  select?.addEventListener('lm-change', updateTooltipDemo);
+}
+updateTooltipDemo();
+
+tooltipDemo?.addEventListener('lm-open', () => {
+  if (tooltipStatus) tooltipStatus.textContent = `open · ${tooltipDemo.content}`;
+});
+tooltipDemo?.addEventListener('lm-close', () => {
+  if (tooltipStatus) tooltipStatus.textContent = `close · ${tooltipDemo.content}`;
+});
+
+const windowDemo = document.querySelector<LmWindow>('#window-config-demo');
+const windowOpen = document.querySelector<LmSelect>('#window-open');
+const windowHeading = document.querySelector<LmSelect>('#window-heading');
+const windowWidth = document.querySelector<LmSelect>('#window-width');
+const windowHeight = document.querySelector<LmSelect>('#window-height');
+const windowControls = document.querySelector<LmSelect>('#window-controls');
+const windowNoHeader = document.querySelector<LmSelect>('#window-no-header');
+const windowMaximized = document.querySelector<LmSelect>('#window-maximized');
+const windowMinimized = document.querySelector<LmSelect>('#window-minimized');
+const windowStatus = document.querySelector<HTMLElement>('#window-status');
+
+function updateWindowDemo(): void {
+  if (!windowDemo) return;
+  const controls = windowControls?.value ?? 'all';
+  windowDemo.width = Number(windowWidth?.value || 360);
+  windowDemo.height = Number(windowHeight?.value || 240);
+  windowDemo.heading = windowHeading?.value ?? '';
+  windowDemo.label = windowDemo.heading ? '' : 'Drawing tools';
+  windowDemo.closable = controls !== 'no-close' && controls !== 'fixed';
+  windowDemo.resizable = controls !== 'no-resize' && controls !== 'fixed';
+  windowDemo.movable = controls !== 'no-move' && controls !== 'fixed';
+  windowDemo.maximizable = controls !== 'fixed';
+  windowDemo.minimizable = controls !== 'fixed';
+  windowDemo.noHeader = windowNoHeader?.value === 'yes';
+  windowDemo.maximized = windowMaximized?.value === 'yes';
+  windowDemo.minimized = windowMinimized?.value === 'yes';
+  const shouldOpen = windowOpen?.value === 'yes';
+  if (shouldOpen && !windowDemo.open) {
+    windowDemo.center();
+    windowDemo.open = true;
+  } else if (!shouldOpen && windowDemo.open) {
+    windowDemo.close();
+  }
+  if (windowStatus) {
+    windowStatus.textContent = `${windowDemo.open ? 'open' : 'closed'} · ${
+      windowDemo.heading || windowDemo.label
+    } · ${windowDemo.width}×${windowDemo.height} · ${
+      windowDemo.maximized ? 'maximized' : windowDemo.minimized ? 'minimized' : 'normal'
+    } · ${controls} · ${windowDemo.noHeader ? 'no header' : 'header'}`;
+  }
+}
+
+for (const select of [
+  windowOpen,
+  windowHeading,
+  windowWidth,
+  windowHeight,
+  windowControls,
+  windowNoHeader,
+  windowMaximized,
+  windowMinimized,
+]) {
+  select?.addEventListener('lm-change', updateWindowDemo);
+}
+updateWindowDemo();
 
 const dynamicTabs = document.querySelector<LmTabs>('#dynamic-tabs');
 let dynamicTabCount = 2;
