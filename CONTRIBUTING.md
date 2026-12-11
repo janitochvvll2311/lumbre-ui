@@ -35,6 +35,7 @@ packages/core         Base element, controllers, utilities
 packages/components   Public components
 packages/icons        Icon modules
 packages/react        React wrappers
+packages/vue          Vue wrappers
 apps/docs             Documentation site
 apps/playground       Development playground
 docs                  Contracts and ADRs

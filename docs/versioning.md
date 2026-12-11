@@ -4,7 +4,7 @@ Status: **normative**. All packages move together.
 
 ## 1. Packages
 
-`@lumbre-ui/tokens`, `@lumbre-ui/core`, `@lumbre-ui/components`, `@lumbre-ui/icons` and `@lumbre-ui/react` share a single version. A change in one package bumps all of them.
+`@lumbre-ui/tokens`, `@lumbre-ui/core`, `@lumbre-ui/components`, `@lumbre-ui/icons`, `@lumbre-ui/react` and `@lumbre-ui/vue` share a single version. A change in one package bumps all of them.
 
 Why: the packages are tightly coupled, and independent versions create a compatibility matrix the team cannot maintain.
 
@@ -46,7 +46,7 @@ bunx changeset
 The flow is documented in [release.md](./release.md):
 
 1. Merge the PR into `main` and wait for green CI.
-2. Bump every workspace in lockstep and align the React peer dependency.
+2. Bump every workspace in lockstep and align the React and Vue peer dependencies.
 3. Run the **Release** workflow from `main`, optionally with `dry_run`.
 4. The workflow builds, tests, packs and publishes with npm OIDC and
    provenance, then verifies the registry.

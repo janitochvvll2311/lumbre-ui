@@ -1,0 +1,42 @@
+{
+  "name": "@lumbre-ui/vue",
+  "version": "0.1.1",
+  "description": "Vue wrappers for Lumbre UI.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@lit-labs/vue-utils": "^0.1.3"
+  },
+  "peerDependencies": {
+    "@lumbre-ui/components": "0.1.1",
+    "vue": ">=3.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/janitochvvll2311/lumbre-ui.git",
+    "directory": "packages/vue"
+  }
+}

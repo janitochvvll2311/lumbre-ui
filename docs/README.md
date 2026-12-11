@@ -22,6 +22,7 @@ Normative contracts live here. They are written in English because they are part
 - [Core](./core.md)
 - [Router](./router.md)
 - [React](./react.md)
+- [Vue](./vue.md)
 - [Form controls](./form-controls.md)
 
 ## Components

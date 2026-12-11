@@ -1,6 +1,6 @@
 # Plan — Lumbre UI
 
-> Estado: **`0.1.1` publicado con OIDC y provenance; repositorio público; Fases 1–3.5 completadas, Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table`, `lm-tree`, `lm-calendar`, `lm-date-picker`, `lm-date-range-picker`, `lm-time-list`, `lm-time-picker`, `lm-timezone-list`, `lm-timezone-picker`, `lm-color-swatch`, `lm-color-picker`, `lm-dropzone`, `lm-file-picker`, `lm-file-icon`, `lm-file-preview`, `lm-flag`, `lm-format-phone` y `lm-phone-input` ya están implementados; queda la validación con apps piloto. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React están hechos. `main` está protegida; CI, Dependabot, secret scanning y CodeQL están activos. Deuda de Fase 0 cerrada.
+> Estado: **`0.1.1` publicado con OIDC y provenance; repositorio público; Fases 1–3.5 completadas, Fase 4 en curso y Fase 5 parcialmente iniciada**. `lm-table`, `lm-tree`, `lm-calendar`, `lm-date-picker`, `lm-date-range-picker`, `lm-time-list`, `lm-time-picker`, `lm-timezone-list`, `lm-timezone-picker`, `lm-color-swatch`, `lm-color-picker`, `lm-dropzone`, `lm-file-picker`, `lm-file-icon`, `lm-file-preview`, `lm-flag`, `lm-format-phone` y `lm-phone-input` ya están implementados; queda la validación con apps piloto. `lm-combobox` se descartó: se compone con `lm-select` para listas cortas o con `lm-input` + `lm-popover` + `lm-list` para búsqueda inline. Se unificó `lm-list-item` en `lm-option`, `lm-accordion-item` en `lm-details` y se automatizó `lm-breadcrumb`. Router y wrappers React y Vue están hechos. `main` está protegida; CI, Dependabot, secret scanning y CodeQL están activos. Deuda de Fase 0 cerrada.
 > Rama principal `main`.
 
 ## 1. Decisiones cerradas
@@ -87,7 +87,8 @@ lumbre-ui/
 │  ├─ core/          @lumbre-ui/core        LumbreElement, controllers, utils
 │  ├─ components/    @lumbre-ui/components  componentes publicados
 │  ├─ icons/         @lumbre-ui/icons       SVG → plantillas Lit
-│  └─ react/         @lumbre-ui/react       wrappers React (fase 5)
+│  ├─ react/         @lumbre-ui/react       wrappers React (fase 5)
+│  └─ vue/           @lumbre-ui/vue         wrappers Vue (fase 5)
 ├─ apps/
 │  ├─ docs/          documentación pública (no se publica en npm)
 │  └─ playground/    desarrollo visual y pruebas manuales
@@ -456,7 +457,7 @@ FloatingController → tooltip/dialog/select/menu
   - Tablas de API en la documentación.
   - Autocompletado y tipos en editores.
   - Generación de wrappers React/Vue.
-- Wrappers React con `@lit/react` y codegen desde el CEM.
+- Wrappers React (`@lit/react`) y Vue (`@lit-labs/vue-utils`) con codegen desde el CEM.
 - **Versionado lockstep**: todos los `@lumbre-ui/*` comparten versión.
 - **Canales**: `latest` para estable y `next` para pre-releases; releases bajo demanda con Changesets.
 - **Deprecación**: aviso durante al menos un minor y 90 días antes de eliminar.
@@ -647,7 +648,7 @@ Estado: **en curso**.
 
 - [x] Router propio `@lumbre-ui/router` con `URLPattern` nativo y polyfill condicional (ADR 0005): SSR, rutas anidadas y resolución síncrona inicial.
 - [x] Wrappers React `@lumbre-ui/react` generados desde el CEM.
-- [ ] Wrappers Vue.
+- [x] Wrappers Vue `@lumbre-ui/vue` generados desde el CEM.
 - [ ] SSR completo (snapshots estables, viewport inicial y frameworks).
 - [x] Hidratación SSR con tests de browser: valores de formulario, foco y superficies de overlay.
 - [ ] Catálogos de locale completos y traducciones adicionales.
