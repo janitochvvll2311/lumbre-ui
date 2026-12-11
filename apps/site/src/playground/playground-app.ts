@@ -1167,6 +1167,30 @@ const demos = `
     </section>
 
     <section class="section" data-page="panels">
+      <h2>Stacked panels</h2>
+      <p class="muted">
+        In stack mode the zone keeps every panel visible, so each panel owns its header,
+        collapse control and content instead of exposing a tab.
+      </p>
+      <lm-panel-zone
+        name="stack-demo"
+        label="Inspector sections"
+        layout="stack"
+        style="block-size: 22rem; --lm-panel-zone-stack-padding: var(--lm-space-3)"
+      >
+        <lm-panel name="outline" heading="Outline" icon="book-open" collapsible>
+          <p>Files, symbols and bookmarks for the current workspace.</p>
+        </lm-panel>
+        <lm-panel name="appearance" heading="Appearance" icon="palette" collapsible>
+          <p>Theme, density and accent color. Collapse this section to focus on the outline.</p>
+        </lm-panel>
+        <lm-panel name="activity" heading="Activity" icon="info" collapsible>
+          <p>Recent edits, comments and review requests appear here.</p>
+        </lm-panel>
+      </lm-panel-zone>
+    </section>
+
+    <section class="section" data-page="panels">
       <h2>Panel group</h2>
       <lm-panel-group relocatable style="block-size: 16rem">
         <lm-panel-group orientation="vertical" auto-created>
