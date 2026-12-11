@@ -14,7 +14,7 @@ Decision values:
 
 | Tag                | Use                                            | Composes with                 | Decision            |
 | ------------------ | ---------------------------------------------- | ----------------------------- | ------------------- |
-| `lm-icon`          | Icon from the temporary Lucide-backed set      | Buttons, fields, lists, menus | Keep                |
+| `lm-icon`          | Icon from the original Lumbre UI set           | Buttons, fields, lists, menus | Keep                |
 | `lm-file-icon`     | MIME-aware file icon with extension badge      | File preview, lists, tables   | Keep (experimental) |
 | `lm-file-preview`  | Extensible preview with an icon fallback       | File picker, galleries        | Keep (experimental) |
 | `lm-flag`          | Offline country flag by ISO code               | Phone input, lists, tables    | Keep (experimental) |

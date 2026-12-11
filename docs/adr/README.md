@@ -54,3 +54,4 @@ Qué se gana, qué se pierde y qué trabajo implica.
 | [0003](./0003-presentaciones-adaptativas.md) | Presentaciones adaptativas de overlays     | Aceptado |
 | [0004](./0004-bottom-sheet-unico.md)         | Una sola primitiva para bottom sheets      | Aceptado |
 | [0005](./0005-router.md)                     | Router propio con URLPattern               | Aceptado |
+| [0006](./0006-iconos-propios.md)             | Set de iconos propio                       | Aceptado |

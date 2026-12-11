@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { lucideIcons } from './icons.generated.js';
+import { builtInIcons } from './icons.generated.js';
 import { getIcon, registerIcon } from './icons.js';
 import './icon.js';
 import type { LmIcon } from './icon.js';
@@ -64,7 +64,7 @@ describe('lm-icon', () => {
     expect(icon.shadowRoot?.querySelector('svg')).toBeNull();
   });
 
-  it('ships Lucide icons with currentColor strokes at 1.5px', async () => {
+  it('ships Lumbre icons with currentColor strokes at 1.5px', async () => {
     const icon = createIcon();
     icon.name = 'search';
     await icon.updateComplete;
@@ -76,7 +76,7 @@ describe('lm-icon', () => {
   });
 
   it('normalizes every shipped icon to the visual contract', () => {
-    for (const [name, svg] of Object.entries(lucideIcons)) {
+    for (const [name, svg] of Object.entries(builtInIcons)) {
       expect(svg, name).toContain('viewBox="0 0 24 24"');
       expect(svg, name).toContain('stroke="currentColor"');
       expect(svg, name).toContain('stroke-width="1.5"');
@@ -84,8 +84,8 @@ describe('lm-icon', () => {
     }
   });
 
-  it('lists the built-in Lucide names', () => {
-    expect(Object.keys(lucideIcons).sort()).toEqual([
+  it('lists the built-in Lumbre names', () => {
+    expect(Object.keys(builtInIcons).sort()).toEqual([
       'archive',
       'binary',
       'book-open',
@@ -141,7 +141,18 @@ describe('lm-icon', () => {
     ]);
   });
 
-  it('resolves the alert-triangle alias to the canonical markup', () => {
-    expect(getIcon('alert-triangle')).toBe(lucideIcons['triangle-alert']);
+  it('resolves compatibility aliases to the canonical markup', () => {
+    expect(getIcon('alert-triangle')).toBe(builtInIcons['triangle-alert']);
+    expect(getIcon('close')).toBe(builtInIcons.x);
+  });
+
+  it('keeps every icon within the shared visual contract', () => {
+    for (const [name, svg] of Object.entries(builtInIcons)) {
+      expect(svg, name).toContain('viewBox="0 0 24 24"');
+      expect(svg, name).toContain('stroke="currentColor"');
+      expect(svg, name).toContain('stroke-linecap="round"');
+      expect(svg, name).toContain('stroke-linejoin="round"');
+      expect(svg, name).not.toMatch(/fill="(?!none|currentColor)/);
+    }
   });
 });

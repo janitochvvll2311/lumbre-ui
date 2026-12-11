@@ -65,7 +65,7 @@ registerIcon(
 
 ## Built-in icons
 
-The package ships a curated **Lucide** subset (ISC) generated into the bundle:
+The package ships an original **Lumbre UI** icon set generated into the bundle:
 
 `archive`, `binary`, `book-open`, `box`, `braces`, `check`, `chevron-down`,
 `chevron-left`, `chevron-right`, `chevron-up`, `circle-check`, `circle-x`,
@@ -77,14 +77,25 @@ The package ships a curated **Lucide** subset (ISC) generated into the bundle:
 `square-code`, `square-terminal`, `table`, `terminal`, `text`, `triangle-alert`, `type`,
 `x`.
 
-Compatibility alias: `alert-triangle` → `triangle-alert`.
+Compatibility aliases: `alert-triangle` → `triangle-alert`, `close` → `x`.
 
-The subset lives in `packages/components/scripts/build-icons.mjs` and is
+### Design contract
+
+- 24 × 24 grid with a 3 px padding, so the live area is 18 × 18.
+- 1.5 px stroke, round caps and round joins.
+- `currentColor` only; dots may use `fill="currentColor"`.
+- No filled shapes, gradients, filters or embedded text, so icons stay legible at
+  `sm` size and in forced-colors mode.
+
+The SVG sources live in `packages/components/scripts/icons/` and are
 regenerated with:
 
 ```bash
 bun run build:icons
 ```
+
+The build validates the grid, stroke and fill contract before writing
+`packages/components/src/icon/icons.generated.ts`.
 
 ## Accessibility
 

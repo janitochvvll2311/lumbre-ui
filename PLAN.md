@@ -21,7 +21,7 @@
 | Compatibilidad                | Baseline 2024, últimas 2 versiones, iOS 17.5+, Lit `^3`                                 |
 | API pública                   | Contrato explícito; lo no documentado es privado                                        |
 | i18n                          | `@lit/localize` runtime, `en` + `es`                                                    |
-| Iconos                        | Lucide temporal tras API propia; set propio antes de `1.0`                              |
+| Iconos                        | Set propio original (24px, trazo 1.5) tras API estable                                  |
 | Versionado                    | Lockstep, trunk-based, canales `latest`/`next`                                          |
 | Toolchain                     | Bun 1.4+, `bun.lock`, `bun run` y `bun publish`                                         |
 | Calidad                       | axe 0; cobertura y tamaño con ratchet                                                   |
@@ -56,7 +56,7 @@ Construir un conjunto propio, mantenible y accesible de Web Components basados e
 
 1. **Core propio y pequeño**: clase base, utilidades, controllers y convenciones modernas. Nada de heredar el build ni la estructura de Shoelace.
 2. **Shoelace como inspiración, no como fuente**: se estudian sus patrones de API, su enfoque de accesibilidad, la organización de componentes y la experiencia de documentación. Las ideas se reinterpretan; el código se escribe desde cero.
-3. **Sin código de terceros en los componentes**: no se copia ni se adapta implementación de Shoelace. `THIRD_PARTY_NOTICES.md` se reserva para dependencias reales (Lit, Lucide, `@floating-ui/dom`, etc.).
+3. **Sin código de terceros en los componentes**: no se copia ni se adapta implementación de Shoelace. `THIRD_PARTY_NOTICES.md` se reserva para dependencias reales (Lit, `flag-icons`, `@floating-ui/dom`, etc.).
 4. **Usar la plataforma antes que JavaScript**: `<dialog>` para modales, Popover API para capas flotantes, `ElementInternals` para formularios, `light-dark()` para temas.
 
 Shoelace y Web Awesome se usan como referencia conceptual y de UX, nunca como dependencia ni como origen de código. La independencia es total.
@@ -70,7 +70,7 @@ Shoelace y Web Awesome se usan como referencia conceptual y de UX, nunca como de
 - **axe-core** para accesibilidad; Playwright para regresión visual.
 - **@lit/localize** en modo runtime para i18n, con `en` como fuente y `es` como objetivo.
 - **@floating-ui/dom** solo como fallback de posicionamiento.
-- **Lucide** (ISC) como set temporal de iconos hasta el set propio.
+- **Set de iconos propio** en SVG, generado a plantillas Lit y expuesto tras `lm-icon`.
 - **size-limit** para presupuestos por entry.
 - **ESLint** + `eslint-plugin-lit-a11y` + **Prettier**.
 - **Custom Elements Manifest** (`@custom-elements-manifest/analyzer`) como fuente de verdad para docs y wrappers.
@@ -342,7 +342,7 @@ Se documentan antes de escribir código y viven en `docs/`:
 | `docs/i18n.md`            | Ninguna cadena visible hardcodeada                                                         |
 | `docs/versioning.md`      | SemVer, `0.x` hasta congelar la API y política de deprecación                              |
 
-Además: `THIRD_PARTY_NOTICES.md` para dependencias reales (Lit, Lucide, `@floating-ui/dom`...) y la licencia del proyecto, que se decide antes del primer release público. No hay avisos de Shoelace porque no se porta su código.
+Además: `THIRD_PARTY_NOTICES.md` para dependencias reales (Lit, `flag-icons`, `@floating-ui/dom`...) y la licencia del proyecto, que se decide antes del primer release público. No hay avisos de Shoelace porque no se porta su código.
 
 ### 7.2 Fundamento visual
 
@@ -518,7 +518,7 @@ FloatingController → tooltip/dialog/select/menu
 - [x] Tema claro/oscuro con `light-dark()`.
 - [x] Capa de tokens por modo (`[data-viewport]`) para densidad y medidas.
 - [x] Especificación visual aplicada (`docs/visual-direction.md`) y tokens base generados.
-- [x] Integración de Lucide (ISC) detrás de `lm-icon` y pipeline SVG → Lit para el set propio.
+- [x] Set de iconos propio detrás de `lm-icon` y pipeline SVG → Lit.
 
 **0.4 Runtime core**
 
@@ -653,7 +653,7 @@ Estado: **en curso**.
 - [x] Hidratación SSR con tests de browser: valores de formulario, foco y superficies de overlay.
 - [ ] Catálogos de locale completos y traducciones adicionales.
 - [x] Documentación pública.
-- [ ] Set de iconos propio.
+- [x] Set de iconos propio.
 - [ ] Congelación de API y release `1.0.0`.
 
 ## 12. MVP: 8–10 componentes públicos
@@ -694,7 +694,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 1. Mantener actualizado el estado en `PLAN.md` y `README.md`.
 2. Cerrar la Fase 4: validar la fase con las apps piloto. La receta tabla ↔ tarjetas ya está documentada y `lm-combobox` queda descartado.
 3. Completar SSR: snapshots estables, viewport inicial y frameworks; la hidratación ya tiene tests de browser.
-4. Avanzar la Fase 5: catálogos de locale, set de iconos propio y congelación de API.
+4. Avanzar la Fase 5: catálogos de locale y congelación de API.
 5. Proteger `main` al llegar a la fase de publicación del repositorio y cerrar la política de contribución/DCO.
 
 ## 15. Decisiones de diseño y proceso
@@ -733,7 +733,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | CSS                  | Capas `lm.reset`, `lm.tokens`, `lm.base`, `lm.components` y `lm.utilities`; reset en `:where()`; overrides del consumidor en capa posterior.                                                                              |
 | Theming              | `light-dark()` con `data-lm-theme` (`light` o `dark`) para forzar. Tres niveles: global, marca y componente. Solo CSS, sin API JS.                                                                                        |
 | i18n                 | `@lit/localize` en runtime con auto-detección de `lang` y helper `configureLumbreLocalization()`. `en` fuente y `es` objetivo, XLIFF en build y tests en ambos idiomas.                                                   |
-| Iconos               | Lucide (ISC) temporal detrás de API propia (`lm-icon`, módulos ESM y `registerIcon`). Set propio antes de `1.0`. SVG inline, `currentColor` y metadato direccional.                                                       |
+| Iconos               | Set propio original detrás de API estable (`lm-icon`, módulos ESM y `registerIcon`). SVG inline, `currentColor`, trazo 1.5 y metadato direccional.                                                                        |
 | Responsive           | `data-viewport` heredado, cortes 700/1100, `ViewportController`, tokens por modo y container queries. Prohibido `window.innerWidth` y `@media` para layout.                                                               |
 | Overlays adaptativos | Un componente con `presentation="auto\|popover\|sheet"`. `auto`: mobile o contenedor < 28rem → sheet; resto → popover. Mismo contrato en ambas.                                                                           |
 | Diálogo              | `layout="dialog\|task\|fullscreen"`. `dialog` para decisiones (nunca fullscreen); `task` para formularios/complejo (grande en desktop, fullscreen en mobile). Bottom sheets en `lm-drawer placement="bottom"` (ADR 0004). |
@@ -755,7 +755,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 
 1. **Capacidad y calendario**: definir cuando haya disponibilidad real.
 2. **Política de contribución**: confirmar el DCO y la plantilla de PR antes de `0.1.0`.
-3. **Set de iconos propio**: sustituir Lucide antes de `1.0`.
+3. **Iconos direccionales**: validar con apps piloto qué iconos requieren `flip` en RTL.
 4. **Detalles de implementación a validar en Fase 1**: umbrales de sheet (28rem) y task (40rem), búsqueda por defecto en el select, disparador táctil del tooltip, hidratación SSR de la superficie y overlays anidados.
 
 ## 16. Registro de decisiones
