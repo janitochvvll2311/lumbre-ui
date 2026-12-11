@@ -9,7 +9,7 @@ import { css } from 'lit';
  */
 export const panelResizeStyles = css`
   :host {
-    --lm-panel-divider-size: 0.75rem;
+    --lm-panel-divider-size: 0.5rem;
     --lm-panel-divider-color: var(--lm-panel-zone-border, var(--lm-color-border, #dfe3ea));
   }
 
@@ -22,7 +22,7 @@ export const panelResizeStyles = css`
     position: absolute;
     z-index: 3;
     border-radius: var(--lm-radius-sm, 0.375rem);
-    background: color-mix(in srgb, var(--lm-panel-divider-color) 12%, transparent);
+    background: color-mix(in srgb, var(--lm-panel-divider-color) 35%, transparent);
     touch-action: none;
     transition:
       background-color var(--lm-duration-fast, 120ms) var(--lm-easing, ease),
@@ -32,7 +32,7 @@ export const panelResizeStyles = css`
   :host([resize-handle='horizontal']) .resize-handle {
     display: block;
     inset-block: 0;
-    inset-inline-end: calc(-1 * var(--lm-panel-divider-size));
+    inset-inline-end: 0;
     inline-size: var(--lm-panel-divider-size);
     cursor: col-resize;
   }
@@ -40,7 +40,7 @@ export const panelResizeStyles = css`
   :host([resize-handle='vertical']) .resize-handle {
     display: block;
     inset-inline: 0;
-    inset-block-end: calc(-1 * var(--lm-panel-divider-size));
+    inset-block-end: 0;
     block-size: var(--lm-panel-divider-size);
     cursor: row-resize;
   }
@@ -51,8 +51,8 @@ export const panelResizeStyles = css`
     z-index: 1;
     inset-block-start: 50%;
     inset-inline-start: 50%;
-    inline-size: 0.75rem;
-    block-size: 1.5rem;
+    inline-size: var(--lm-panel-divider-size);
+    block-size: 1.25rem;
     transform: translate(-50%, -50%);
     border: 1px solid var(--lm-panel-divider-color);
     border-radius: var(--lm-radius-full, 999px);
@@ -63,8 +63,8 @@ export const panelResizeStyles = css`
   }
 
   :host([resize-handle='vertical']) .resize-grip {
-    inline-size: 1.5rem;
-    block-size: 0.75rem;
+    inline-size: 1.25rem;
+    block-size: var(--lm-panel-divider-size);
   }
 
   .resize-grip::before {

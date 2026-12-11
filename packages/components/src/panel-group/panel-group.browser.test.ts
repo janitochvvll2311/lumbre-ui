@@ -74,11 +74,15 @@ describe('lm-panel-group in the browser', () => {
     expect(right.panels).toHaveLength(2);
     expect(right.selected).toBe('one');
 
-    const gap = parseFloat(getComputedStyle(left).marginInlineEnd);
+    const gap = parseFloat(getComputedStyle(left).paddingInlineEnd);
     const leftRect = left.getBoundingClientRect();
     const rightRect = right.getBoundingClientRect();
-    expect(gap).toBeGreaterThan(8);
-    expect(rightRect.left - leftRect.right).toBeCloseTo(gap, 0);
+    const scroller = left.shadowRoot?.querySelector<HTMLElement>('lm-scrollbar');
+    expect(gap).toBeGreaterThanOrEqual(8);
+    expect(rightRect.left).toBeCloseTo(leftRect.right, 0);
+    expect(
+      leftRect.right - (scroller?.getBoundingClientRect().right ?? leftRect.right),
+    ).toBeCloseTo(gap, 0);
     expect(left.getAttribute('resize-handle')).toBe('horizontal');
     expect(right.getAttribute('resize-handle')).toBe('');
   });
@@ -140,8 +144,8 @@ describe('lm-panel-group in the browser', () => {
     await group.updateComplete;
 
     const children = group.layoutChildren;
-    const gap = parseFloat(getComputedStyle(children[0]!).marginInlineEnd);
-    expect(gap).toBeGreaterThan(8);
+    const gap = parseFloat(getComputedStyle(children[0]!).paddingInlineEnd);
+    expect(gap).toBeGreaterThanOrEqual(8);
     expect(children.length).toBeGreaterThan(1);
     for (let index = 0; index < children.length; index += 1) {
       const child = children[index]!;
@@ -149,11 +153,14 @@ describe('lm-panel-group in the browser', () => {
         index === children.length - 1 ? '' : 'horizontal',
       );
       if (index > 0) {
-        const previous = children[index - 1]!.getBoundingClientRect();
+        const previousChild = children[index - 1]!;
+        const previous = previousChild.getBoundingClientRect();
         const current = child.getBoundingClientRect();
-        expect(current.left - previous.right).toBeCloseTo(gap, 0);
+        expect(current.left).toBeCloseTo(previous.right, 0);
+        expect(parseFloat(getComputedStyle(previousChild).paddingInlineEnd)).toBeCloseTo(gap, 0);
       }
     }
+    expect(parseFloat(getComputedStyle(children.at(-1)!).paddingInlineEnd)).toBe(0);
   });
 
   it('reorders a tab inside its zone with the pointer', async () => {
@@ -582,18 +589,12 @@ describe('lm-panel-group in the browser', () => {
     );
 
     const [zone, nested, last] = children as [LmPanelZone, LmPanelGroup, LmPanelZone];
-    const gap = parseFloat(getComputedStyle(zone).marginInlineEnd);
-    expect(gap).toBeGreaterThan(8);
-    expect(parseFloat(getComputedStyle(nested).marginInlineEnd)).toBeCloseTo(gap, 0);
-    expect(parseFloat(getComputedStyle(last).marginInlineEnd)).toBe(0);
-    expect(nested.getBoundingClientRect().left - zone.getBoundingClientRect().right).toBeCloseTo(
-      gap,
-      0,
-    );
-    expect(last.getBoundingClientRect().left - nested.getBoundingClientRect().right).toBeCloseTo(
-      gap,
-      0,
-    );
+    const gap = parseFloat(getComputedStyle(zone).paddingInlineEnd);
+    expect(gap).toBeGreaterThanOrEqual(8);
+    expect(parseFloat(getComputedStyle(nested).paddingInlineEnd)).toBeCloseTo(gap, 0);
+    expect(parseFloat(getComputedStyle(last).paddingInlineEnd)).toBe(0);
+    expect(nested.getBoundingClientRect().left).toBeCloseTo(zone.getBoundingClientRect().right, 0);
+    expect(last.getBoundingClientRect().left).toBeCloseTo(nested.getBoundingClientRect().right, 0);
   });
 
   it('resizes vertically through the gap handle', async () => {
@@ -703,15 +704,17 @@ describe('lm-panel-group in the browser', () => {
     const handle = top.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
     if (!handle) throw new Error('Missing resize elements');
 
-    const gap = parseFloat(getComputedStyle(top).marginBlockEnd);
+    const gap = parseFloat(getComputedStyle(top).paddingBlockEnd);
     const handleRect = handle.getBoundingClientRect();
     const topRect = top.getBoundingClientRect();
     const bottomRect = bottom.getBoundingClientRect();
 
-    expect(gap).toBeGreaterThan(8);
+    expect(gap).toBeGreaterThanOrEqual(8);
+    expect(top.shadowRoot?.querySelector('.base .resize-handle')).toBeNull();
     expect(handleRect.height).toBeCloseTo(gap, 0);
-    expect(handleRect.top).toBeCloseTo(topRect.bottom, 0);
-    expect(handleRect.bottom).toBeCloseTo(bottomRect.top, 0);
+    expect(handleRect.top).toBeCloseTo(topRect.bottom - gap, 0);
+    expect(handleRect.bottom).toBeCloseTo(topRect.bottom, 0);
+    expect(bottomRect.top).toBeCloseTo(topRect.bottom, 0);
     expect(getComputedStyle(handle).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
   });
 
@@ -725,19 +728,20 @@ describe('lm-panel-group in the browser', () => {
     const scroller = left.shadowRoot?.querySelector<HTMLElement>('lm-scrollbar');
     if (!handle || !grip || !scroller) throw new Error('Missing resize elements');
 
-    const gap = parseFloat(getComputedStyle(left).marginInlineEnd);
+    const gap = parseFloat(getComputedStyle(left).paddingInlineEnd);
     const handleRect = handle.getBoundingClientRect();
     const leftRect = left.getBoundingClientRect();
     const rightRect = right.getBoundingClientRect();
 
     expect(getComputedStyle(grip).display).toBe('none');
-    expect(gap).toBeGreaterThan(8);
+    expect(gap).toBeGreaterThanOrEqual(8);
     expect(handleRect.width).toBeCloseTo(gap, 0);
-    expect(handleRect.left).toBeCloseTo(leftRect.left + leftRect.width, 0);
-    expect(handleRect.right).toBeCloseTo(rightRect.left, 0);
+    expect(handleRect.left).toBeCloseTo(leftRect.right - gap, 0);
+    expect(handleRect.right).toBeCloseTo(leftRect.right, 0);
+    expect(rightRect.left).toBeCloseTo(leftRect.right, 0);
     expect(getComputedStyle(handle).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
     expect(getComputedStyle(handle, '::after').content).toBe('none');
-    expect(scroller.getBoundingClientRect().right).toBeLessThanOrEqual(leftRect.right + 0.5);
+    expect(scroller.getBoundingClientRect().right).toBeLessThanOrEqual(handleRect.left + 0.5);
 
     const dotShadow = getComputedStyle(grip, '::before').boxShadow;
     expect(dotShadow).toContain('-4px');

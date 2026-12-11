@@ -115,12 +115,12 @@ Explicit sizes:
 - Children are direct `lm-panel-zone` or nested `lm-panel-group` elements.
 - Missing sizes are distributed equally or from the remaining percentage.
 - Direct `lm-panel-zone` and nested `lm-panel-group` children are separated by
-  a real gap controlled by `--lm-panel-divider-size`. The gap is applied to the
-  layout child itself, so it survives reordering and works the same for zones
-  and groups. The resize handle fills that gap instead of drawing a line over a
-  panel, so scrollbars and content stay inside their own panel bounds. The gap
-  has a subtle divider tint so it stays visible in both orientations, even when
-  panels share the same background.
+  a real gap controlled by `--lm-panel-divider-size` (8 px by default). The gap
+  is reserved as padding on the layout child itself, so it survives reordering
+  and works the same for zones and groups. The resize handle uses the same
+  padding area instead of drawing a line over a panel, so scrollbars and content
+  stay inside their own panel bounds. The gap has a divider tint so it stays
+  visible in both orientations, even when panels share the same background.
 - Every child except the last receives a divider handle with a slim grip that
   appears on hover, keyboard focus or while a resize gesture is active.
 - The gap focus outline waits 50 ms while the pointer rests over the divider, so

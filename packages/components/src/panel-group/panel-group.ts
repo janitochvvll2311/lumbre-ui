@@ -257,7 +257,7 @@ export class LmPanelGroup extends LumbreElement {
 
     const style = getComputedStyle(first);
     const gap = parseFloat(
-      this.orientation === 'horizontal' ? style.marginInlineEnd : style.marginBlockEnd,
+      this.orientation === 'horizontal' ? style.paddingInlineEnd : style.paddingBlockEnd,
     );
     const rect = this.getBoundingClientRect();
     const size = this.orientation === 'horizontal' ? rect.width : rect.height;
