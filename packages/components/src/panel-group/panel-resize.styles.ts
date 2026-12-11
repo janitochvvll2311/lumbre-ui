@@ -13,11 +13,18 @@ export const panelResizeStyles = css`
     --lm-panel-divider-color: var(--lm-panel-zone-border, var(--lm-color-border, #dfe3ea));
   }
 
+  :host([resize-handle]) {
+    z-index: 2;
+  }
+
   .resize-handle {
     display: none;
     position: absolute;
     z-index: 3;
+    border-radius: var(--lm-radius-sm, 0.375rem);
+    background: transparent;
     touch-action: none;
+    transition: background-color var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
   }
 
   :host([resize-handle='horizontal']) .resize-handle {
@@ -85,9 +92,26 @@ export const panelResizeStyles = css`
     display: block;
   }
 
+  .resize-handle:focus-visible,
+  :host([data-resizing]) .resize-handle {
+    background: color-mix(in srgb, var(--lm-color-focus, #4666e0) 22%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lm-color-focus, #4666e0) 55%, transparent);
+  }
+
   .resize-handle:focus-visible {
     outline: 2px solid var(--lm-color-focus, #4666e0);
     outline-offset: -2px;
+  }
+
+  :host([data-resizing]) .resize-grip {
+    border-color: var(--lm-color-focus, #4666e0);
+    color: var(--lm-color-focus, #4666e0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .resize-handle {
+      transition: none;
+    }
   }
 
   @media (forced-colors: active) {

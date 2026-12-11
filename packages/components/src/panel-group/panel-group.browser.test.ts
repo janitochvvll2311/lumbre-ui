@@ -72,6 +72,91 @@ describe('lm-panel-group in the browser', () => {
     expect(left.panels).toHaveLength(0);
     expect(right.panels).toHaveLength(2);
     expect(right.selected).toBe('one');
+
+    const base = group.shadowRoot?.querySelector<HTMLElement>('.base');
+    if (!base) throw new Error('Missing group base');
+    const gap = parseFloat(getComputedStyle(base).columnGap);
+    const leftRect = left.getBoundingClientRect();
+    const rightRect = right.getBoundingClientRect();
+    expect(gap).toBeGreaterThan(8);
+    expect(rightRect.left - leftRect.right).toBeCloseTo(gap, 0);
+    expect(left.getAttribute('resize-handle')).toBe('horizontal');
+    expect(right.getAttribute('resize-handle')).toBe('');
+  });
+
+  it('keeps the gap when relocation removes an empty auto-created branch', async () => {
+    const group = document.createElement('lm-panel-group') as LmPanelGroup;
+    group.relocatable = true;
+    group.style.inlineSize = '900px';
+    group.style.blockSize = '400px';
+    group.innerHTML = `
+      <lm-panel-group orientation="vertical" auto-created>
+        <lm-panel-zone name="top-left" auto-created label="Top left">
+          <lm-panel name="one" heading="One"><p>One</p></lm-panel>
+        </lm-panel-zone>
+        <lm-panel-zone name="bottom-left" auto-created label="Bottom left">
+          <lm-panel name="two" heading="Two"><p>Two</p></lm-panel>
+        </lm-panel-zone>
+      </lm-panel-group>
+      <lm-panel-group orientation="vertical" auto-created>
+        <lm-panel-zone name="top-right" auto-created label="Top right">
+          <lm-panel name="three" heading="Three"><p>Three</p></lm-panel>
+        </lm-panel-zone>
+        <lm-panel-zone name="bottom-right" auto-created label="Bottom right">
+          <lm-panel name="four" heading="Four"><p>Four</p></lm-panel>
+        </lm-panel-zone>
+      </lm-panel-group>
+    `;
+    document.body.append(group);
+    await group.updateComplete;
+    const zones = [...group.querySelectorAll('lm-panel-zone')] as LmPanelZone[];
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+    const source = zones.find((zone) => zone.name === 'top-left');
+    const target = zones.find((zone) => zone.name === 'bottom-right');
+    if (!source || !target) throw new Error('Missing zones');
+    const handle = source.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
+    if (!handle) throw new Error('Missing drag handle');
+    const handleRect = handle.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        clientX: handleRect.left + 4,
+        clientY: handleRect.top + 8,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: targetRect.left + targetRect.width / 2,
+        clientY: targetRect.top + targetRect.height / 2,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    await group.updateComplete;
+
+    const base = group.shadowRoot?.querySelector<HTMLElement>('.base');
+    if (!base) throw new Error('Missing group base');
+    const gap = parseFloat(getComputedStyle(base).columnGap);
+    const children = group.layoutChildren;
+    expect(gap).toBeGreaterThan(8);
+    expect(children.length).toBeGreaterThan(1);
+    for (let index = 0; index < children.length; index += 1) {
+      const child = children[index]!;
+      expect(child.getAttribute('resize-handle')).toBe(
+        index === children.length - 1 ? '' : 'horizontal',
+      );
+      if (index > 0) {
+        const previous = children[index - 1]!.getBoundingClientRect();
+        const current = child.getBoundingClientRect();
+        expect(current.left - previous.right).toBeCloseTo(gap, 0);
+      }
+    }
   });
 
   it('reorders a tab inside its zone with the pointer', async () => {
@@ -468,6 +553,87 @@ describe('lm-panel-group in the browser', () => {
     expect(a.size).toBeGreaterThan(sizes[0]!);
     expect(b.size).toBeLessThan(sizes[1]!);
     expect(c.size).toBeCloseTo(sizes[2]!, 5);
+  });
+
+  it('resizes vertically through the gap handle', async () => {
+    const group = document.createElement('lm-panel-group') as LmPanelGroup;
+    group.orientation = 'vertical';
+    group.style.inlineSize = '500px';
+    group.style.blockSize = '400px';
+    group.innerHTML = `
+      <lm-panel-zone name="top" label="Top">
+        <lm-panel name="one" heading="One"><p>One</p></lm-panel>
+      </lm-panel-zone>
+      <lm-panel-zone name="bottom" label="Bottom">
+        <lm-panel name="two" heading="Two"><p>Two</p></lm-panel>
+      </lm-panel-zone>
+    `;
+    document.body.append(group);
+    await group.updateComplete;
+    const zones = [...group.querySelectorAll('lm-panel-zone')] as [LmPanelZone, LmPanelZone];
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+
+    const [top, bottom] = zones;
+    const start = top.size;
+    const handle = top.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
+    if (!handle) throw new Error('Missing handle');
+    const rect = handle.getBoundingClientRect();
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        clientX: rect.left + 80,
+        clientY: rect.top + rect.height / 2,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: rect.left + 80,
+        clientY: rect.top + rect.height / 2 + 40,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+
+    expect(top.size).toBeGreaterThan(start);
+    expect(top.size + bottom.size).toBeCloseTo(100, 5);
+  });
+
+  it('highlights the gap while a resize gesture is active', async () => {
+    const { group, zones } = createGroup();
+    await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+
+    const zone = zones[0]!;
+    const handle = zone.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
+    if (!handle) throw new Error('Missing handle');
+    const rect = handle.getBoundingClientRect();
+    expect(getComputedStyle(handle).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        clientX: rect.left + rect.width / 2,
+        clientY: rect.top + rect.height / 2,
+      }),
+    );
+
+    expect(zone.hasAttribute('data-resizing')).toBe(true);
+    await new Promise((resolve) => setTimeout(resolve, 150));
+
+    const style = getComputedStyle(handle);
+    const grip = zone.shadowRoot?.querySelector<HTMLElement>('[part~="resize-grip"]');
+    expect(style.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+    expect(style.boxShadow).not.toBe('none');
+    expect(getComputedStyle(grip!).color).toBe('rgb(70, 102, 224)');
+
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    expect(zone.hasAttribute('data-resizing')).toBe(false);
   });
 
   it('uses a real row gap between stacked panels', async () => {

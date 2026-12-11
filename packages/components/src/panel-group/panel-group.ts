@@ -741,6 +741,12 @@ export class LmPanelGroup extends LumbreElement {
     if (side === 'left' || side === 'top') group.insertBefore(newZone, target);
     else group.append(newZone);
 
+    group.sync();
+    if (parent instanceof LmPanelGroup) {
+      parent.sync();
+      parent.requestUpdate();
+    }
+
     newZone.select(panel.name);
     this.emit('lm-panel-split', {
       target: target.name,
@@ -755,6 +761,16 @@ export class LmPanelGroup extends LumbreElement {
     const name = panel.name;
     target.append(panel);
     target.select(name);
+
+    // Reapply sizes and divider handles synchronously so the gap and its hit
+    // area never disappear between the DOM move and the next slotchange.
+    for (const zone of [source, target]) {
+      const group = zone.parentElement;
+      if (!(group instanceof LmPanelGroup)) continue;
+      group.sync();
+      group.requestUpdate();
+    }
+
     if (focus) void target.updateComplete.then(() => target.focusPanel(name));
     this.emit('lm-panel-move', { name, from: source.name, to: target.name });
   }

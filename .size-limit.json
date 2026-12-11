@@ -248,7 +248,7 @@
   {
     "name": "lm-panel-group",
     "path": "packages/components/dist/panel-group/index.js",
-    "limit": "5.8 kB",
+    "limit": "6 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

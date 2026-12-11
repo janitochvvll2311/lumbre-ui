@@ -85,6 +85,9 @@ Stack:
 | `resize-handle` | Divider handle assigned by the group         |
 | `resize-grip`   | Grip shown on hover, focus or while resizing |
 
+The handle fills the gap reserved by the parent group. During a resize gesture
+the gap shows a focus tint in addition to the grip.
+
 ### Events
 
 | Event            | Detail               | Description                     |
