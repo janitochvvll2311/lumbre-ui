@@ -49,13 +49,29 @@ export class LmTreeItem extends LumbreItemElement {
     this.selected = false;
   }
 
-  /** Whether the node shows an expand control. */
+  /**
+   * Whether the node shows an expand control.
+   *
+   * The first render ignores nested light-DOM children so the server and the
+   * client agree during hydration. `firstUpdated` requests a second render
+   * when nested items are present.
+   */
   get hasNestedItems(): boolean {
     return (
       this.hasChildren ||
-      [...(this.children ?? [])].some((child) => child.localName === 'lm-tree-item')
+      (this.hasUpdated && [...this.children].some((child) => child.localName === 'lm-tree-item'))
     );
   }
+
+  protected override firstUpdated(): void {
+    if ([...this.children].some((child) => child.localName === 'lm-tree-item')) {
+      this.requestUpdate();
+    }
+  }
+
+  private readonly handleSlotChange = (): void => {
+    this.requestUpdate();
+  };
 
   private readonly handleToggle = (event: MouseEvent): void => {
     event.preventDefault();
@@ -88,7 +104,7 @@ export class LmTreeItem extends LumbreItemElement {
         <span part="label" class="label"><slot name="label">${this.label}</slot></span>
       </div>
       <div part="group" class="group" role="group" ?hidden=${!this.expanded}>
-        <slot></slot>
+        <slot @slotchange=${this.handleSlotChange}></slot>
       </div>
     `;
   }

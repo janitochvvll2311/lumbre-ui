@@ -649,7 +649,7 @@ Estado: **en curso**.
 - [x] Router propio `@lumbre-ui/router` con `URLPattern` nativo y polyfill condicional (ADR 0005): SSR, rutas anidadas y resolución síncrona inicial.
 - [x] Wrappers React `@lumbre-ui/react` generados desde el CEM.
 - [x] Wrappers Vue `@lumbre-ui/vue` generados desde el CEM.
-- [ ] SSR completo (snapshots estables, viewport inicial y frameworks).
+- [x] SSR completo: render determinista de todos los componentes, viewport inicial, hidratación de todos los fixtures y pruebas SSR de los wrappers React y Vue.
 - [x] Hidratación SSR con tests de browser: valores de formulario, foco y superficies de overlay.
 - [ ] Catálogos de locale completos y traducciones adicionales.
 - [ ] Documentación pública.

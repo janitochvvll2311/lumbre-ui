@@ -76,8 +76,10 @@ Add a row to that file when a component gains viewport-dependent behavior.
 every public component with `@lit-labs/ssr`. It checks:
 
 - declarative shadow DOM output for each tag;
+- deterministic output when the same fixture is rendered twice;
 - the select trigger renders on the server while the listbox surface stays
   client-only;
+- the inherited `data-viewport` attributes survive the initial response;
 - no render path touches `window` or `document`.
 
 The smoke test catches browser globals in constructors, module scope and the
@@ -86,11 +88,17 @@ render path.
 ## Hydration tests
 
 `packages/components/src/ssr-hydration.browser.test.ts` hydrates markup produced
-by `@lit-labs/ssr`. Fixtures live in `test-utils/ssr-fixtures.ts` and are rendered
-in the Vite Node process at `/__ssr-fixture`; the browser only receives finished
-declarative-shadow-DOM HTML. The test covers initial form values, server-node
-preservation, focus preservation and client-only overlay surfaces. It runs when
-the browser supports `setHTMLUnsafe` and is skipped otherwise.
+by `@lit-labs/ssr`. Fixtures live in `test-utils/ssr-fixtures.ts`; their metadata
+lives in `test-utils/ssr-fixture-manifest.ts` so the browser does not load the
+SSR renderer. The Vite Node process renders them at `/__ssr-fixture` and the
+browser only receives finished declarative-shadow-DOM HTML.
+
+Every fixture is hydrated and checked for server-node identity and a stable
+shadow-root child count. Component-specific tests cover initial form values,
+focus preservation, client-only overlay surfaces, `lm-table` properties that a
+framework must replay before hydration, and nested tree discovery after
+hydration. The test runs when the browser supports `setHTMLUnsafe` and is
+skipped otherwise.
 
 ## Size budget
 
