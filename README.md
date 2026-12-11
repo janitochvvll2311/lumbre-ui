@@ -37,8 +37,7 @@ paquetes se publican en lockstep bajo `@lumbre-ui/*`.
 
 ```bash
 bun install
-bun run dev          # playground on 0.0.0.0:5179
-bun run dev:docs     # documentation site on 0.0.0.0:5180
+bun run dev          # unified site on 0.0.0.0:5179
 bun run test         # unit tests
 bun run test:browser # Chromium + Firefox + WebKit + axe
 bun run build
@@ -46,9 +45,9 @@ bun run build
 
 El proceso de release está en [docs/release.md](./docs/release.md).
 
-The playground is served at `http://0.0.0.0:5179` and through the HTTPS proxy at `https://lumbre.kolibsoftware.com/` (VPN only). Each component has a direct route, for example `http://0.0.0.0:5179/#/format-phone`. The documentation site is served at `http://0.0.0.0:5180` and renders the guides, component pages, recipes and ADRs from `docs/`; the API reference is generated from the Custom Elements Manifest.
+The site is served at `http://0.0.0.0:5179` and through the HTTPS proxy at `https://lumbre.kolibsoftware.com/` (VPN only). It exposes three routes: `/` as the landing index, `/docs` for guides, component pages, recipes, ADRs and the generated API reference, and `/playground` for the live component workbench. Each playground component has a direct hash route, for example `http://0.0.0.0:5179/playground#/format-phone`.
 
-Playground HMR is disabled by default: mobile browsers suspend the page while the native file picker is open, and reconnecting HMR can reload it when the user returns. Use `bun run --cwd apps/playground dev:hmr` when hot reload is needed on desktop.
+Playground HMR is disabled by default: mobile browsers suspend the page while the native file picker is open, and reconnecting HMR can reload it when the user returns. Use `bun run --cwd apps/site dev:hmr` when hot reload is needed on desktop.
 
 ## Paquetes
 

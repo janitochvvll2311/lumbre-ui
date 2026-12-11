@@ -22,17 +22,17 @@ body {
 .playground {
   display: grid;
   grid-template-columns: var(--playground-sidebar-width) minmax(0, 1fr);
-  min-block-size: 100dvh;
+  min-block-size: calc(100dvh - var(--site-topbar-height, 0px));
 }
 
 .playground-sidebar {
   position: sticky;
-  inset-block-start: 0;
+  inset-block-start: var(--site-topbar-height, 0px);
   z-index: 20;
   display: flex;
   flex-direction: column;
   gap: var(--lm-space-4);
-  block-size: 100dvh;
+  block-size: calc(100dvh - var(--site-topbar-height, 0px));
   padding: var(--lm-space-4);
   overflow: auto;
   border-inline-end: 1px solid var(--lm-color-border);
@@ -155,7 +155,7 @@ body {
 
 .toolbar {
   position: sticky;
-  inset-block-start: 0;
+  inset-block-start: var(--site-topbar-height, 0px);
   z-index: 10;
   display: flex;
   flex-wrap: wrap;
@@ -274,7 +274,7 @@ body {
 
   .playground-sidebar {
     position: fixed;
-    inset-block: 0;
+    inset-block: var(--site-topbar-height, 0px) 0;
     inset-inline-start: 0;
     inline-size: min(20rem, 86vw);
     transform: translateX(-100%);

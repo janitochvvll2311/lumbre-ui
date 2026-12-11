@@ -342,19 +342,11 @@ function renderApp(): void {
   const route = readRoute();
 
   document.title =
-    route.slug === 'home' ? 'Lumbre UI — Documentation' : `${titleOf(route)} — Lumbre UI`;
+    route.slug === 'home' ? 'Docs — Lumbre UI' : `${titleOf(route)} — Lumbre UI Docs`;
 
   render(
     html`
       <a class="skip-link" href="#main">Skip to content</a>
-
-      <header class="site-header">
-        <div>
-          <p class="eyebrow">Lumbre UI</p>
-          <h1><a href="#/">Documentation</a></h1>
-        </div>
-        <p class="meta">${components.length} components · Lit 3 · TypeScript</p>
-      </header>
 
       <div class="layout">
         <aside class="sidebar">

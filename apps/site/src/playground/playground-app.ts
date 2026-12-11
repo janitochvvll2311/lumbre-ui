@@ -130,7 +130,7 @@ import '@lumbre-ui/components/tooltip';
 import '@lumbre-ui/components/tree';
 import '@lumbre-ui/components/window';
 import './router-demo.js';
-import { initShell, renderShell } from './playground/shell.js';
+import { initShell, renderShell } from './shell.js';
 import './styles.css';
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -4050,7 +4050,9 @@ function updateFilePreviewDemo(): void {
   filePreviewDemo.renderers =
     filePreviewRenderer?.value === 'custom-text' ? [customTextRenderer] : [];
   filePreviewDemo.renderer =
-    filePreviewRenderer?.value === 'custom-text' ? 'custom-text' : filePreviewRenderer?.value ?? '';
+    filePreviewRenderer?.value === 'custom-text'
+      ? 'custom-text'
+      : (filePreviewRenderer?.value ?? '');
   filePreviewDemo.maxTextLength = Number(filePreviewLength?.value || 20000);
   filePreviewDemo.name = filePreviewName?.value ?? '';
   filePreviewDemo.alt = filePreviewAlt?.value ?? '';
@@ -4861,9 +4863,9 @@ function updateRadioDemo(): void {
   radioDemo.value = radioValue?.value || '';
   radioDemo.helpText = radioHelp?.value === 'none' ? '' : radioHelp?.value || '';
   radioDemo.errorMessage = radioError?.value === 'none' ? '' : radioError?.value || '';
-  for (const radio of radioDemo.querySelectorAll<HTMLElement & { value: string; disabled: boolean }>(
-    ':scope > lm-radio',
-  )) {
+  for (const radio of radioDemo.querySelectorAll<
+    HTMLElement & { value: string; disabled: boolean }
+  >(':scope > lm-radio')) {
     radio.disabled = radio.value === radioDisabledOption?.value;
   }
   if (radioStatus) {
@@ -5415,7 +5417,14 @@ function updateAlertDemo(): void {
   }
 }
 
-for (const select of [alertTone, alertHeading, alertDismissible, alertOpen, alertActions, alertIcon]) {
+for (const select of [
+  alertTone,
+  alertHeading,
+  alertDismissible,
+  alertOpen,
+  alertActions,
+  alertIcon,
+]) {
   select?.addEventListener('lm-change', updateAlertDemo);
 }
 updateAlertDemo();
@@ -5991,8 +6000,7 @@ function updatePopoverDemo(): void {
   popoverDemo.trigger = (popoverTrigger?.value ?? 'click') as LmPopover['trigger'];
   popoverDemo.placement = (popoverPlacement?.value ?? 'bottom-start') as LmPopover['placement'];
   popoverDemo.presentation = (popoverPresentation?.value ?? 'auto') as LmPopover['presentation'];
-  popoverDemo.modal =
-    popoverModal?.value === 'auto' ? undefined : popoverModal?.value === 'true';
+  popoverDemo.modal = popoverModal?.value === 'auto' ? undefined : popoverModal?.value === 'true';
   popoverDemo.offset = Number(popoverOffset?.value || 8);
   popoverDemo.disabled = popoverDisabled?.value === 'yes';
   popoverDemo.ariaLabel = popoverLabel?.value || 'Filters';
@@ -6068,8 +6076,12 @@ dialogDemo?.addEventListener('lm-close', (event) => {
   if (dialogOpen) dialogOpen.value = 'no';
   if (dialogStatus) dialogStatus.textContent = `close · ${(event as CustomEvent).detail.reason}`;
 });
-document.querySelector('#dialog-config-cancel')?.addEventListener('click', () => dialogDemo?.hide());
-document.querySelector('#dialog-config-confirm')?.addEventListener('click', () => dialogDemo?.hide());
+document
+  .querySelector('#dialog-config-cancel')
+  ?.addEventListener('click', () => dialogDemo?.hide());
+document
+  .querySelector('#dialog-config-confirm')
+  ?.addEventListener('click', () => dialogDemo?.hide());
 
 const drawerDemo = document.querySelector<LmDrawer>('#drawer-config-demo');
 const drawerPlacement = document.querySelector<LmSelect>('#drawer-placement');
@@ -6134,7 +6146,14 @@ function updateToastDemo(): void {
   }
 }
 
-for (const select of [toastPosition, toastMax, toastDuration, toastTone, toastDismissible, toastAction]) {
+for (const select of [
+  toastPosition,
+  toastMax,
+  toastDuration,
+  toastTone,
+  toastDismissible,
+  toastAction,
+]) {
   select?.addEventListener('lm-change', updateToastDemo);
 }
 updateToastDemo();
@@ -6149,9 +6168,14 @@ document.querySelector('#toast-config-show')?.addEventListener('click', () => {
     duration,
     dismissible: toastDismissible?.value === 'yes',
     ...(toastAction?.value === 'yes'
-      ? { action: { label: 'Undo', onSelect: () => {
-          if (toastConfigStatus) toastConfigStatus.textContent = 'Undo selected';
-        } } }
+      ? {
+          action: {
+            label: 'Undo',
+            onSelect: () => {
+              if (toastConfigStatus) toastConfigStatus.textContent = 'Undo selected';
+            },
+          },
+        }
       : {}),
   });
   if (toastConfigStatus) {
@@ -6305,8 +6329,10 @@ function updateDatePickerDemo(): void {
   if (!datePickerDemo) return;
   const state = datePickerState?.value ?? 'normal';
   const constraints = (datePickerConstraints?.value ?? 'none').split('|');
-  datePickerDemo.presentation = (datePickerPresentation?.value ?? 'auto') as LmDatePicker['presentation'];
-  datePickerDemo.confirmation = (datePickerConfirmation?.value ?? 'auto') as LmDatePicker['confirmation'];
+  datePickerDemo.presentation = (datePickerPresentation?.value ??
+    'auto') as LmDatePicker['presentation'];
+  datePickerDemo.confirmation = (datePickerConfirmation?.value ??
+    'auto') as LmDatePicker['confirmation'];
   datePickerDemo.value = datePickerValue?.value || '';
   datePickerDemo.locale = datePickerLocale?.value || '';
   datePickerDemo.min = constraints.length === 2 ? constraints[0]! : '';
@@ -6358,8 +6384,10 @@ function updateRangePickerDemo(): void {
   if (!rangePickerDemo) return;
   const state = rangePickerState?.value ?? 'normal';
   const constraints = (rangePickerConstraints?.value ?? 'none').split('|');
-  rangePickerDemo.presentation = (rangePickerPresentation?.value ?? 'auto') as LmDateRangePicker['presentation'];
-  rangePickerDemo.confirmation = (rangePickerConfirmation?.value ?? 'auto') as LmDateRangePicker['confirmation'];
+  rangePickerDemo.presentation = (rangePickerPresentation?.value ??
+    'auto') as LmDateRangePicker['presentation'];
+  rangePickerDemo.confirmation = (rangePickerConfirmation?.value ??
+    'auto') as LmDateRangePicker['confirmation'];
   rangePickerDemo.start = rangePickerStart?.value || '';
   rangePickerDemo.end = rangePickerEnd?.value || '';
   rangePickerDemo.min = constraints.length === 2 ? constraints[0]! : '';
@@ -6413,8 +6441,10 @@ function updateTimePickerDemo(): void {
   const state = timePickerState?.value ?? 'normal';
   const precision = (timePickerPrecision?.value ?? 'minute') as LmTimePicker['precision'];
   const constraints = (timePickerConstraints?.value ?? 'none').split('|');
-  timePickerDemo.presentation = (timePickerPresentation?.value ?? 'auto') as LmTimePicker['presentation'];
-  timePickerDemo.confirmation = (timePickerConfirmation?.value ?? 'auto') as LmTimePicker['confirmation'];
+  timePickerDemo.presentation = (timePickerPresentation?.value ??
+    'auto') as LmTimePicker['presentation'];
+  timePickerDemo.confirmation = (timePickerConfirmation?.value ??
+    'auto') as LmTimePicker['confirmation'];
   timePickerDemo.precision = precision;
   timePickerDemo.step = Number(timePickerStep?.value || 15);
   timePickerDemo.hourFormat = (timePickerHourFormat?.value ?? 'auto') as LmTimePicker['hourFormat'];
@@ -6468,10 +6498,13 @@ const zonePickerStatus = document.querySelector<HTMLElement>('#zone-picker-statu
 function updateZonePickerDemo(): void {
   if (!zonePickerDemo) return;
   const state = zonePickerState?.value ?? 'normal';
-  zonePickerDemo.presentation = (zonePickerPresentation?.value ?? 'auto') as LmTimeZonePicker['presentation'];
-  zonePickerDemo.confirmation = (zonePickerConfirmation?.value ?? 'auto') as LmTimeZonePicker['confirmation'];
+  zonePickerDemo.presentation = (zonePickerPresentation?.value ??
+    'auto') as LmTimeZonePicker['presentation'];
+  zonePickerDemo.confirmation = (zonePickerConfirmation?.value ??
+    'auto') as LmTimeZonePicker['confirmation'];
   zonePickerDemo.value = zonePickerValue?.value || '';
-  zonePickerDemo.labelFormat = (zonePickerLabelFormat?.value ?? 'full') as LmTimeZonePicker['labelFormat'];
+  zonePickerDemo.labelFormat = (zonePickerLabelFormat?.value ??
+    'full') as LmTimeZonePicker['labelFormat'];
   zonePickerDemo.showOffset = zonePickerShowOffset?.value === 'yes';
   zonePickerDemo.placeholder = zonePickerPlaceholder?.value || '';
   zonePickerDemo.helpText = zonePickerHelp?.value || '';
@@ -6518,8 +6551,10 @@ let colorStatusVersion = 0;
 function updateColorPickerDemo(): void {
   if (!colorPickerDemo) return;
   const state = colorPickerState?.value ?? 'normal';
-  colorPickerDemo.presentation = (colorPickerPresentation?.value ?? 'auto') as LmColorPicker['presentation'];
-  colorPickerDemo.confirmation = (colorPickerConfirmation?.value ?? 'auto') as LmColorPicker['confirmation'];
+  colorPickerDemo.presentation = (colorPickerPresentation?.value ??
+    'auto') as LmColorPicker['presentation'];
+  colorPickerDemo.confirmation = (colorPickerConfirmation?.value ??
+    'auto') as LmColorPicker['confirmation'];
   colorPickerDemo.format = (colorPickerFormat?.value ?? 'hex') as LmColorPicker['format'];
   colorPickerDemo.alpha = colorPickerAlpha?.value === 'yes';
   colorPickerDemo.value = colorPickerValue?.value || '';
@@ -6760,7 +6795,8 @@ function updateReorderDemo(): void {
   if (!reorderList) return;
   const names = ['Inbox', 'Today', 'Upcoming', 'Projects', 'Archive', 'Later', 'Someday', 'Done'];
   const count = Number(reorderCount?.value || 5);
-  const ordered = reorderPreset?.value === 'reverse' ? names.slice(0, count).reverse() : names.slice(0, count);
+  const ordered =
+    reorderPreset?.value === 'reverse' ? names.slice(0, count).reverse() : names.slice(0, count);
   reorderList.replaceChildren();
   for (const name of ordered) {
     const item = document.createElement('li');

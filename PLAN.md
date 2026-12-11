@@ -76,7 +76,7 @@ Shoelace y Web Awesome se usan como referencia conceptual y de UX, nunca como de
 - **Custom Elements Manifest** (`@custom-elements-manifest/analyzer`) como fuente de verdad para docs y wrappers.
 - **Changesets** para versionado y releases.
 - **GitHub Actions** para CI.
-- **Astro Starlight** para el sitio de documentación.
+- **Vite** para el sitio unificado de documentación y playground.
 
 ## 5. Estructura del repositorio
 
@@ -90,8 +90,7 @@ lumbre-ui/
 │  ├─ react/         @lumbre-ui/react       wrappers React (fase 5)
 │  └─ vue/           @lumbre-ui/vue         wrappers Vue (fase 5)
 ├─ apps/
-│  ├─ docs/          documentación pública (no se publica en npm)
-│  └─ playground/    desarrollo visual y pruebas manuales
+│  └─ site/          documentación y playground unificados (no se publica en npm)
 ├─ docs/
 │  ├─ README.md
 │  ├─ api-guidelines.md
@@ -494,8 +493,8 @@ FloatingController → tooltip/dialog/select/menu
 
 **0.2 Repositorio e infraestructura**
 
-- [x] Monorepo Bun con `packages/{tokens,core,components}` y `apps/playground`; `bun.lock` versionado.
-- [x] Añadir `apps/docs` con tablas de API generadas desde el CEM.
+- [x] Monorepo Bun con `packages/{tokens,core,components}` y `apps/site`; `bun.lock` versionado.
+- [x] Añadir `apps/site` con documentación pública y playground en una sola app.
 - [ ] Añadir `packages/{icons,react}` en fases posteriores.
 - [x] TypeScript estricto con `tsconfig.base.json`.
 - [x] Vite library mode, entry por componente y `exports` map.
