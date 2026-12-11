@@ -31,12 +31,14 @@ export const panelGroupStyles = css`
 
   :host(:not([orientation='vertical'])) ::slotted(lm-panel-zone:not(:last-child)),
   :host(:not([orientation='vertical'])) ::slotted(lm-panel-group:not(:last-child)) {
-    margin-inline-end: var(--lm-panel-divider-size);
+    box-sizing: border-box;
+    padding-inline-end: var(--lm-panel-divider-size);
   }
 
   :host([orientation='vertical']) ::slotted(lm-panel-zone:not(:last-child)),
   :host([orientation='vertical']) ::slotted(lm-panel-group:not(:last-child)) {
-    margin-block-end: var(--lm-panel-divider-size);
+    box-sizing: border-box;
+    padding-block-end: var(--lm-panel-divider-size);
   }
 
   .drag-ghost {

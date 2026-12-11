@@ -157,21 +157,22 @@ export class LmPanelZone extends LumbreElement {
     const tabs = this.layout === 'tabs';
 
     return html`<div part="base" class="base">
-      ${
-        tabs
-          ? html`<lm-tabs
-              part="tablist"
-              class="tablist"
-              .selected=${this.selected}
-              .label=${this.label || msg('Panels', { id: 'panelZone.label' })}
-              @lm-change=${this.handleTabsChange}
-              @lm-close=${this.handleTabClose}
-            ></lm-tabs>`
-          : nothing
-      }
-      <lm-scrollbar part="panels" class="panels" .focusable=${false}>
-        <slot @slotchange=${this.handleSlotChange}></slot>
-      </lm-scrollbar>
+        ${
+          tabs
+            ? html`<lm-tabs
+                part="tablist"
+                class="tablist"
+                .selected=${this.selected}
+                .label=${this.label || msg('Panels', { id: 'panelZone.label' })}
+                @lm-change=${this.handleTabsChange}
+                @lm-close=${this.handleTabClose}
+              ></lm-tabs>`
+            : nothing
+        }
+        <lm-scrollbar part="panels" class="panels" .focusable=${false}>
+          <slot @slotchange=${this.handleSlotChange}></slot>
+        </lm-scrollbar>
+      </div>
       <div
         part="resize-handle"
         class="resize-handle"
@@ -184,8 +185,7 @@ export class LmPanelZone extends LumbreElement {
         aria-label=${msg('Resize panels', { id: 'panelGroup.resize' })}
       >
         <span part="resize-grip" class="resize-grip" aria-hidden="true"></span>
-      </div>
-    </div>`;
+      </div>`;
   }
 
   private syncTabs(): void {
