@@ -6,9 +6,11 @@ import type {
   LmCard,
   LmCheckbox,
   LmDivider,
+  LmDropzone,
   LmEmptyState,
   LmField,
   LmFileIcon,
+  LmFilePicker,
   LmFilePreview,
   LmFlag,
   LmFormatBytes,
@@ -602,7 +604,53 @@ const demos = `
 
     <section class="section" data-page="dropzone">
       <h2>Dropzone</h2>
+      <div class="demo-controls">
+        <lm-select id="dropzone-accept" label="Accept" value="image/*,.pdf">
+          <option value="">Any payload</option>
+          <option value="image/*,.pdf">Images and PDFs</option>
+          <option value=".csv">CSV only</option>
+        </lm-select>
+        <lm-select id="dropzone-multiple" label="Multiple" value="yes">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="dropzone-max-files" label="Max files" value="8">
+          <option value="">None</option>
+          <option value="1">1</option>
+          <option value="8">8</option>
+        </lm-select>
+        <lm-select id="dropzone-max-size" label="Max size" value="5242880">
+          <option value="">None</option>
+          <option value="1024">1 KB</option>
+          <option value="5242880">5 MB</option>
+        </lm-select>
+        <lm-select id="dropzone-paste" label="Paste" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="dropzone-directories" label="Directories" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="dropzone-max-depth" label="Max depth" value="4">
+          <option value="1">1</option>
+          <option value="4">4</option>
+        </lm-select>
+        <lm-select id="dropzone-disabled" label="Disabled" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="dropzone-label" label="Accessible name" value="Uploads">
+          <option value="Uploads">Uploads</option>
+          <option value="Paste area">Paste area</option>
+        </lm-select>
+      </div>
+      <div class="row" style="margin-block-start: var(--lm-space-3)">
+        <button id="dropzone-simulate" type="button">Simulate a drop</button>
+        <p id="dropzone-status" class="muted"></p>
+      </div>
       <lm-dropzone
+        id="dropzone-demo"
         label="Uploads"
         multiple
         accept="image/*,.pdf"
@@ -617,7 +665,53 @@ const demos = `
 
     <section class="section" data-page="file-picker">
       <h2>File picker</h2>
+      <div class="demo-controls">
+        <lm-select id="picker-accept" label="Accept" value="image/*,.pdf">
+          <option value="">Any file</option>
+          <option value="image/*,.pdf">Images and PDFs</option>
+          <option value=".csv">CSV only</option>
+        </lm-select>
+        <lm-select id="picker-multiple" label="Multiple" value="yes">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="picker-max-files" label="Max files" value="5">
+          <option value="">None</option>
+          <option value="1">1</option>
+          <option value="5">5</option>
+        </lm-select>
+        <lm-select id="picker-max-size" label="Max size" value="5242880">
+          <option value="">None</option>
+          <option value="1024">1 KB</option>
+          <option value="5242880">5 MB</option>
+        </lm-select>
+        <lm-select id="picker-max-total" label="Max total size" value="10485760">
+          <option value="">None</option>
+          <option value="10485760">10 MB</option>
+        </lm-select>
+        <lm-select id="picker-dropzone" label="Dropzone" value="yes">
+          <option value="no">Button only</option>
+          <option value="yes">Visible</option>
+        </lm-select>
+        <lm-select id="picker-directory" label="Directory" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="picker-capture" label="Capture" value="">
+          <option value="">None</option>
+          <option value="user">User camera</option>
+          <option value="environment">Environment camera</option>
+        </lm-select>
+        <lm-select id="picker-state" label="State" value="normal">
+          <option value="normal">Normal</option>
+          <option value="required">Required</option>
+          <option value="disabled">Disabled</option>
+          <option value="invalid">Invalid</option>
+        </lm-select>
+      </div>
+      <p id="picker-status" class="muted" style="margin-block-start: var(--lm-space-3)"></p>
       <lm-file-picker
+        id="picker-demo"
         label="Attachments"
         name="attachments"
         accept="image/*,.pdf"
@@ -725,6 +819,16 @@ const demos = `
           <option value="var(--lm-color-text)">Text</option>
           <option value="var(--lm-color-text-muted)">Muted</option>
         </lm-select>
+        <lm-select id="file-icon-extension" label="Extension override" value="">
+          <option value="">From name</option>
+          <option value="pdf">pdf</option>
+          <option value="7z">7z</option>
+          <option value="verylongname">truncated badge</option>
+        </lm-select>
+        <lm-select id="file-icon-label" label="Accessible name" value="File icon preview">
+          <option value="File icon preview">Icon preview</option>
+          <option value="none">None (decorative)</option>
+        </lm-select>
       </div>
       <div class="row" style="margin-block-start: var(--lm-space-4)">
         <lm-file-icon
@@ -755,6 +859,15 @@ const demos = `
           <option value="60">60 bytes</option>
           <option value="120">120 bytes</option>
           <option value="20000">20 000 bytes</option>
+        </lm-select>
+        <lm-select id="file-preview-name" label="Name override" value="">
+          <option value="">From file</option>
+          <option value="Custom name.txt">Custom name.txt</option>
+          <option value="Renamed image.svg">Renamed image.svg</option>
+        </lm-select>
+        <lm-select id="file-preview-alt" label="Accessible description" value="File preview demo">
+          <option value="File preview demo">Description</option>
+          <option value="">None</option>
         </lm-select>
       </div>
       <lm-file-picker
@@ -2530,12 +2643,142 @@ pagination?.addEventListener('lm-change', (event) => {
   if (paginationValue) paginationValue.textContent = `Page ${detail.page} of 12`;
 });
 
+const dropzoneDemo = document.querySelector<LmDropzone>('#dropzone-demo');
+const dropzoneAccept = document.querySelector<LmSelect>('#dropzone-accept');
+const dropzoneMultiple = document.querySelector<LmSelect>('#dropzone-multiple');
+const dropzoneMaxFiles = document.querySelector<LmSelect>('#dropzone-max-files');
+const dropzoneMaxSize = document.querySelector<LmSelect>('#dropzone-max-size');
+const dropzonePaste = document.querySelector<LmSelect>('#dropzone-paste');
+const dropzoneDirectories = document.querySelector<LmSelect>('#dropzone-directories');
+const dropzoneMaxDepth = document.querySelector<LmSelect>('#dropzone-max-depth');
+const dropzoneDisabled = document.querySelector<LmSelect>('#dropzone-disabled');
+const dropzoneLabel = document.querySelector<LmSelect>('#dropzone-label');
+const dropzoneStatus = document.querySelector<HTMLElement>('#dropzone-status');
+
+function updateDropzoneDemo(): void {
+  if (!dropzoneDemo) return;
+  dropzoneDemo.accept = dropzoneAccept?.value || '';
+  dropzoneDemo.multiple = dropzoneMultiple?.value === 'yes';
+  dropzoneDemo.maxFiles = dropzoneMaxFiles?.value ? Number(dropzoneMaxFiles.value) : undefined;
+  dropzoneDemo.maxSize = dropzoneMaxSize?.value ? Number(dropzoneMaxSize.value) : undefined;
+  dropzoneDemo.paste = dropzonePaste?.value === 'yes';
+  dropzoneDemo.directories = dropzoneDirectories?.value === 'yes';
+  dropzoneDemo.maxDepth = dropzoneMaxDepth?.value ? Number(dropzoneMaxDepth.value) : undefined;
+  dropzoneDemo.disabled = dropzoneDisabled?.value === 'yes';
+  dropzoneDemo.label = dropzoneLabel?.value || 'Uploads';
+  if (dropzoneStatus) {
+    dropzoneStatus.textContent = `${dropzoneDemo.accept || 'any payload'} · ${
+      dropzoneDemo.multiple ? 'multiple' : 'single'
+    } · max ${dropzoneDemo.maxFiles ?? '∞'} files · ${
+      dropzoneDemo.maxSize ?? '∞'
+    } bytes · ${dropzoneDemo.paste ? 'paste on' : 'paste off'} · ${
+      dropzoneDemo.directories ? `directories to depth ${dropzoneDemo.maxDepth ?? 4}` : 'no directories'
+    } · ${dropzoneDemo.disabled ? 'disabled' : 'enabled'}`;
+  }
+}
+
+for (const select of [
+  dropzoneAccept,
+  dropzoneMultiple,
+  dropzoneMaxFiles,
+  dropzoneMaxSize,
+  dropzonePaste,
+  dropzoneDirectories,
+  dropzoneMaxDepth,
+  dropzoneDisabled,
+  dropzoneLabel,
+]) {
+  select?.addEventListener('lm-change', updateDropzoneDemo);
+}
+updateDropzoneDemo();
+
+dropzoneDemo?.addEventListener('lm-drop', (event) => {
+  const detail = (event as CustomEvent<{ accepted: boolean; files: File[] }>).detail;
+  if (dropzoneStatus) {
+    dropzoneStatus.textContent = `dropped ${detail.files.length} file(s) · accepted: ${detail.accepted}`;
+  }
+});
+
+document.querySelector('#dropzone-simulate')?.addEventListener('click', () => {
+  if (!dropzoneDemo) return;
+  const file = new File(['demo'], 'sample.txt', { type: 'text/plain' });
+  dropzoneDemo.dispatchEvent(
+    new CustomEvent('lm-drop', {
+      bubbles: true,
+      composed: true,
+      detail: { accepted: true, files: [file], rejected: [], payload: {} },
+    }),
+  );
+});
+
+const pickerDemo = document.querySelector<LmFilePicker>('#picker-demo');
+const pickerAccept = document.querySelector<LmSelect>('#picker-accept');
+const pickerMultiple = document.querySelector<LmSelect>('#picker-multiple');
+const pickerMaxFiles = document.querySelector<LmSelect>('#picker-max-files');
+const pickerMaxSize = document.querySelector<LmSelect>('#picker-max-size');
+const pickerMaxTotal = document.querySelector<LmSelect>('#picker-max-total');
+const pickerDropzone = document.querySelector<LmSelect>('#picker-dropzone');
+const pickerDirectory = document.querySelector<LmSelect>('#picker-directory');
+const pickerCapture = document.querySelector<LmSelect>('#picker-capture');
+const pickerState = document.querySelector<LmSelect>('#picker-state');
+const pickerStatus = document.querySelector<HTMLElement>('#picker-status');
+
+function updatePickerDemo(): void {
+  if (!pickerDemo) return;
+  const state = pickerState?.value ?? 'normal';
+  pickerDemo.accept = pickerAccept?.value || '';
+  pickerDemo.multiple = pickerMultiple?.value === 'yes';
+  pickerDemo.maxFiles = pickerMaxFiles?.value ? Number(pickerMaxFiles.value) : undefined;
+  pickerDemo.maxSize = pickerMaxSize?.value ? Number(pickerMaxSize.value) : undefined;
+  pickerDemo.maxTotalSize = pickerMaxTotal?.value ? Number(pickerMaxTotal.value) : undefined;
+  pickerDemo.dropzone = pickerDropzone?.value === 'yes';
+  pickerDemo.directory = pickerDirectory?.value === 'yes';
+  pickerDemo.capture = (pickerCapture?.value ?? '') as LmFilePicker['capture'];
+  pickerDemo.required = state === 'required';
+  pickerDemo.disabled = state === 'disabled';
+  pickerDemo.invalid = state === 'invalid';
+  if (pickerStatus) {
+    pickerStatus.textContent = `${pickerDemo.accept || 'any file'} · ${
+      pickerDemo.multiple ? 'multiple' : 'single'
+    } · max ${pickerDemo.maxFiles ?? '∞'} files · ${pickerDemo.maxSize ?? '∞'} bytes each · ${
+      pickerDemo.dropzone ? 'dropzone' : 'button only'
+    } · ${pickerDemo.directory ? 'directory' : 'files'} · ${
+      pickerDemo.capture || 'no capture'
+    } · ${state} · ${pickerDemo.files.length} selected`;
+  }
+}
+
+for (const select of [
+  pickerAccept,
+  pickerMultiple,
+  pickerMaxFiles,
+  pickerMaxSize,
+  pickerMaxTotal,
+  pickerDropzone,
+  pickerDirectory,
+  pickerCapture,
+  pickerState,
+]) {
+  select?.addEventListener('lm-change', updatePickerDemo);
+}
+updatePickerDemo();
+
+pickerDemo?.addEventListener('lm-change', () => {
+  if (pickerStatus) pickerStatus.textContent = `selection changed · ${pickerDemo.files.length} file(s)`;
+});
+pickerDemo?.addEventListener('lm-reject', (event) => {
+  const detail = (event as CustomEvent<{ rejected: unknown[] }>).detail;
+  if (pickerStatus) pickerStatus.textContent = `rejected ${detail.rejected.length} file(s)`;
+});
+
 const fileIconDemo = document.querySelector<LmFileIcon>('#file-icon-demo');
 const fileIconFormat = document.querySelector<LmSelect>('#file-icon-format');
 const fileIconKind = document.querySelector<LmSelect>('#file-icon-kind');
 const fileIconSize = document.querySelector<LmSelect>('#file-icon-size');
 const fileIconColor = document.querySelector<LmSelect>('#file-icon-color');
 const fileIconExtensionColor = document.querySelector<LmSelect>('#file-icon-extension-color');
+const fileIconExtension = document.querySelector<LmSelect>('#file-icon-extension');
+const fileIconLabel = document.querySelector<LmSelect>('#file-icon-label');
 const fileIconStatus = document.querySelector<HTMLElement>('#file-icon-status');
 
 function updateFileIconDemo(): void {
@@ -2548,8 +2791,12 @@ function updateFileIconDemo(): void {
   if (fileIconSize) fileIconDemo.size = fileIconSize.value as LmFileIcon['size'];
   fileIconDemo.color = fileIconColor?.value ?? '';
   fileIconDemo.extensionColor = fileIconExtensionColor?.value ?? '';
+  fileIconDemo.extension = fileIconExtension?.value ?? '';
+  fileIconDemo.label = fileIconLabel?.value === 'none' ? '' : fileIconLabel?.value || '';
   if (fileIconStatus) {
-    fileIconStatus.textContent = `${fileIconDemo.category} · ${fileIconDemo.name}`;
+    fileIconStatus.textContent = `${fileIconDemo.category} · ${fileIconDemo.name} · ${
+      fileIconDemo.extension || 'auto extension'
+    } · ${fileIconDemo.label ? `label: ${fileIconDemo.label}` : 'decorative'}`;
   }
 }
 
@@ -2559,6 +2806,8 @@ for (const select of [
   fileIconSize,
   fileIconColor,
   fileIconExtensionColor,
+  fileIconExtension,
+  fileIconLabel,
 ]) {
   select?.addEventListener('lm-change', updateFileIconDemo);
 }
@@ -2606,6 +2855,8 @@ const filePreviewDemo = document.querySelector<LmFilePreview>('#file-preview-dem
 const filePreviewSample = document.querySelector<LmSelect>('#file-preview-sample');
 const filePreviewRenderer = document.querySelector<LmSelect>('#file-preview-renderer');
 const filePreviewLength = document.querySelector<LmSelect>('#file-preview-length');
+const filePreviewName = document.querySelector<LmSelect>('#file-preview-name');
+const filePreviewAlt = document.querySelector<LmSelect>('#file-preview-alt');
 const filePreviewPicker = document.querySelector<HTMLElement>('#file-preview-picker');
 const filePreviewStatus = document.querySelector<HTMLElement>('#file-preview-status');
 let previewFile: File | null = previewSamples.diagram ?? null;
@@ -2615,11 +2866,14 @@ function updateFilePreviewDemo(): void {
   filePreviewDemo.file = previewFile;
   filePreviewDemo.renderer = filePreviewRenderer?.value ?? '';
   filePreviewDemo.maxTextLength = Number(filePreviewLength?.value ?? 20000);
-  filePreviewDemo.alt = previewFile ? `${previewFile.name} preview` : '';
+  filePreviewDemo.name = filePreviewName?.value ?? '';
+  filePreviewDemo.alt = filePreviewAlt?.value ?? '';
   void filePreviewDemo.updateComplete.then(() => {
     if (filePreviewStatus) {
       filePreviewStatus.textContent = previewFile
-        ? `${previewFile.name} · ${filePreviewDemo.selectedRenderer.id}`
+        ? `${filePreviewDemo.name || previewFile.name} · ${filePreviewDemo.selectedRenderer.id} · ${
+            filePreviewDemo.alt || 'no alt'
+          }`
         : 'No file selected';
     }
   });
@@ -2632,6 +2886,8 @@ filePreviewSample?.addEventListener('lm-change', () => {
 
 filePreviewRenderer?.addEventListener('lm-change', updateFilePreviewDemo);
 filePreviewLength?.addEventListener('lm-change', updateFilePreviewDemo);
+filePreviewName?.addEventListener('lm-change', updateFilePreviewDemo);
+filePreviewAlt?.addEventListener('lm-change', updateFilePreviewDemo);
 
 filePreviewPicker?.addEventListener('lm-change', (event) => {
   const detail = (event as CustomEvent<{ files: File[] }>).detail;
