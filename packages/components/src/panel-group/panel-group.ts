@@ -252,11 +252,13 @@ export class LmPanelGroup extends LumbreElement {
 
   private gapResizeScale(): number {
     const children = this.layoutChildren;
-    const base = this.shadowRoot?.querySelector<HTMLElement>('.base');
-    if (children.length < 2 || !base) return 1;
+    const first = children[0];
+    if (children.length < 2 || !first) return 1;
 
-    const style = getComputedStyle(base);
-    const gap = parseFloat(this.orientation === 'horizontal' ? style.columnGap : style.rowGap);
+    const style = getComputedStyle(first);
+    const gap = parseFloat(
+      this.orientation === 'horizontal' ? style.marginInlineEnd : style.marginBlockEnd,
+    );
     const rect = this.getBoundingClientRect();
     const size = this.orientation === 'horizontal' ? rect.width : rect.height;
     if (!Number.isFinite(gap) || gap <= 0 || size <= 0) return 1;
