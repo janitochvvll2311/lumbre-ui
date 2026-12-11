@@ -158,6 +158,8 @@ Collapse is self-contained: the panel toggles locally unless a parent cancels
   group or panel zone enables the actual gesture.
 - In a reorderable zone, dragging the panel header moves the panel. Interactive
   controls inside the header never start a drag.
+- The `header`, `icon` and `actions` slots are the rich header contract. A panel
+  zone adopts those nodes into its tab in tab layout and restores them in stack.
 - A coordinator such as `lm-tabs`, a panel zone or a panel group decides what to
   do with each event. Close and detach have no default implementation.
 

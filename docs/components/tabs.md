@@ -67,10 +67,11 @@ tabs.addEventListener('lm-close', (event) => {
 With `reorderable`, tabs can be dragged with the pointer or moved with Alt+Left/Right. The component moves the matching panel and emits `lm-reorder` with `{ name, from, to }`. The dragged tab tracks the pointer directly while the rest animate into their new positions with a short FLIP transition; `prefers-reduced-motion` disables it. Dragging near either edge auto-scrolls the tab strip so a tab can travel across a long list. Each tab shows a drag handle (`part="drag-handle"`) with `touch-action: none`, so touch users can start the gesture without scrolling the tab list.
 
 `lm-tabs` stays the standalone tab primitive and the source of arbitrary tab
-content. Panel zones render an internal `lm-tabs` and generate their `lm-tab`
-triggers from each panel's `heading`, `icon` and `closable` attributes, so both
-surfaces share selection, roving focus, close handling and the same
-`animateFlip` reorder animation.
+content. Panel zones render their own tablist with the shared `TabsController`
+and generate `lm-tab` triggers from each panel's `heading`, `icon` and
+`closable` attributes. In a zone, the panel's `header`, `icon` and `actions`
+slot content is adopted into the tab and restored when the panel moves to a
+stack or another zone, so rich headings survive layout changes.
 
 ```html
 <lm-tabs reorderable>…</lm-tabs>
@@ -122,6 +123,7 @@ tabs.select('reports');
 | `lm-tabs`  | `label`       | `label`       | `string`  | `""`    | Accessible tab-list name              |
 | `lm-tabs`  | `reorderable` | `reorderable` | `boolean` | `false` | Enables drag and Alt+Arrow reordering |
 | `lm-tab`   | `name`        | `name`        | `string`  | `""`    | Matches a panel name                  |
+| `lm-tab`   | `label`       | `label`       | `string`  | `""`    | Default label when the slot is empty  |
 | `lm-tab`   | `disabled`    | `disabled`    | `boolean` | `false` | Prevents selection and focus          |
 | `lm-tab`   | `closable`    | `closable`    | `boolean` | `false` | Shows close and enables Delete        |
 | `lm-panel` | `name`        | `name`        | `string`  | `""`    | Matches a tab name                    |
@@ -137,12 +139,14 @@ When `selected` is empty or invalid, the first enabled tab is selected. The read
 
 ### Slots
 
-| Element    | Slot    | Description         |
-| ---------- | ------- | ------------------- |
-| `lm-tabs`  | —       | `lm-tab` elements   |
-| `lm-tabs`  | `panel` | `lm-panel` elements |
-| `lm-tab`   | —       | Tab label           |
-| `lm-panel` | —       | Panel content       |
+| Element    | Slot      | Description         |
+| ---------- | --------- | ------------------- |
+| `lm-tabs`  | —         | `lm-tab` elements   |
+| `lm-tabs`  | `panel`   | `lm-panel` elements |
+| `lm-tab`   | —         | Tab label           |
+| `lm-tab`   | `icon`    | Icon or media       |
+| `lm-tab`   | `actions` | Badges or status    |
+| `lm-panel` | —         | Panel content       |
 
 ### Parts
 
@@ -152,7 +156,9 @@ When `selected` is empty or invalid, the first enabled tab is selected. The read
 | `lm-tabs`  | `tablist-track` | The focusable tab row                         |
 | `lm-tabs`  | `panels`        | The panel wrapper                             |
 | `lm-tab`   | `base`          | The tab surface                               |
-| `lm-tab`   | `drag-handle`   | The reorder drag handle                       |
+| `lm-tab`   | `drag-handle`   | The reorder grip handle                       |
+| `lm-tab`   | `icon`          | The icon wrapper                              |
+| `lm-tab`   | `actions`       | The actions wrapper                           |
 | `lm-tab`   | `close`         | The close affordance                          |
 | `lm-panel` | `base`          | The panel surface                             |
 
@@ -187,7 +193,8 @@ When `selected` is empty or invalid, the first enabled tab is selected. The read
 - Panels are hidden with `hidden` and receive focus with Tab.
 - The tab list scrolls horizontally on narrow containers and never wraps.
 - Lazy panels render only after first activation; their template content is not in the accessibility tree before that.
-- Tabs accept arbitrary inline content; keep a clear text label so the tab keeps an accessible name.
+- Tabs accept arbitrary inline content; keep a clear text label so the tab keeps an accessible name. Use the `icon` and `actions` slots for media and badges around that label.
+- Panel zones adopt the panel's rich header nodes into the tab. Interactive actions stay operable and never start a drag.
 - Closable tabs close with Delete or Backspace; move focus to another tab after removing it.
 - Reorderable tabs support pointer drag and Alt+Left/Right; the matching panel moves with the tab.
 - `lm-panel` works standalone; in tab mode its header is hidden and `lm-tabs` owns the trigger, role and selection.

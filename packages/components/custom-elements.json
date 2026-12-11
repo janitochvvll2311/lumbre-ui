@@ -18435,6 +18435,40 @@
             },
             {
               "kind": "method",
+              "name": "adoptPanelHeader",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "panel",
+                  "type": {
+                    "text": "LmPanel"
+                  }
+                },
+                {
+                  "name": "tab",
+                  "type": {
+                    "text": "LmTab"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "releaseAllPanelHeaders",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "focusPanel",
               "return": {
                 "type": {
@@ -27264,6 +27298,14 @@
               "name": "drag-handle"
             },
             {
+              "description": "The icon wrapper.",
+              "name": "icon"
+            },
+            {
+              "description": "The actions wrapper.",
+              "name": "actions"
+            },
+            {
               "description": "The close affordance when `closable`.",
               "name": "close"
             }
@@ -27272,6 +27314,14 @@
             {
               "description": "Arbitrary tab content: text, media, badges or other inline elements.",
               "name": ""
+            },
+            {
+              "description": "Icon or media placed before the label.",
+              "name": "icon"
+            },
+            {
+              "description": "Badges or controls placed after the label.",
+              "name": "actions"
             }
           ],
           "members": [
@@ -27347,6 +27397,17 @@
             },
             {
               "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Default label used when the default slot is empty.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
               "name": "handleKeydown",
               "privacy": "private",
               "readonly": true
@@ -27418,6 +27479,15 @@
               "description": "ID of the controlled panel, managed by `lm-tabs`.",
               "default": "''",
               "fieldName": "controls"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Default label used when the default slot is empty.",
+              "default": "''",
+              "fieldName": "label"
             }
           ],
           "superclass": {
