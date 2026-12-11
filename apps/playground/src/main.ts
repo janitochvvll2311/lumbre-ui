@@ -8,6 +8,7 @@ import type {
   LmFlag,
   LmIcon,
   LmMenu,
+  LmMenuItem,
   LmScrollbar,
   LmSelect,
   LmSpinner,
@@ -1935,9 +1936,16 @@ function updateButtonDemo(): void {
   buttonDemo.type = (buttonType?.value ?? 'button') as LmButton['type'];
   buttonDemo.value = label.toLowerCase();
   buttonDemo.ariaLabel = content === 'icon-only' ? label : '';
-  const start = icon === 'start' || icon === 'both' ? '<lm-icon slot="icon-start" name="plus"></lm-icon>' : '';
-  const end = icon === 'end' || icon === 'both' ? '<lm-icon slot="icon-end" name="chevron-right"></lm-icon>' : '';
-  buttonDemo.innerHTML = `${start}${content === 'text' ? label : ''}${end}`;
+  buttonDemo.replaceChildren();
+  const appendIcon = (slot: 'icon-start' | 'icon-end', name: string): void => {
+    const element = document.createElement('lm-icon');
+    element.slot = slot;
+    element.name = name;
+    buttonDemo?.append(element);
+  };
+  if (icon === 'start' || icon === 'both') appendIcon('icon-start', 'plus');
+  if (content === 'text') buttonDemo.append(document.createTextNode(label));
+  if (icon === 'end' || icon === 'both') appendIcon('icon-end', 'chevron-right');
   if (buttonStatus && buttonState?.value === 'normal') {
     buttonStatus.textContent = `${buttonDemo.variant} · ${buttonDemo.tone} · ${buttonDemo.size} · ${
       buttonDemo.type
@@ -2015,53 +2023,49 @@ const contextSubmenu = document.querySelector<LmSelect>('#context-submenu');
 const contextDisabled = document.querySelector<LmSelect>('#context-disabled');
 const contextStatus = document.querySelector<HTMLElement>('#context-status');
 
-const CONTEXT_ARRANGE_ITEMS = `
-  <lm-menu-item>Bring to front</lm-menu-item>
-  <lm-menu-item>Bring forward</lm-menu-item>
-  <lm-menu-item>Send backward</lm-menu-item>
-  <lm-menu-item>Send to back</lm-menu-item>
-`;
+function createMenuItem(label: string, options: { disabled?: boolean; submenu?: LmMenu } = {}): LmMenuItem {
+  const item = document.createElement('lm-menu-item') as LmMenuItem;
+  item.textContent = label;
+  item.disabled = options.disabled ?? false;
+  if (options.submenu) {
+    options.submenu.slot = 'submenu';
+    item.append(options.submenu);
+  }
+  return item;
+}
 
-const CONTEXT_ALIGN_ITEMS = `
-  <lm-menu-item>Align left</lm-menu-item>
-  <lm-menu-item>Align center</lm-menu-item>
-  <lm-menu-item>Align right</lm-menu-item>
-  <lm-menu-item>Distribute evenly</lm-menu-item>
-`;
+function createSubmenu(label: string, items: HTMLElement[]): LmMenu {
+  const menu = document.createElement('lm-menu') as LmMenu;
+  menu.placement = 'right-start';
+  menu.ariaLabel = label;
+  menu.append(...items);
+  return menu;
+}
 
-function contextMenuItems(): string {
-  const levels = contextSubmenu?.value ?? 'one';
-  const submenu =
-    levels === 'none'
-      ? ''
-      : `<lm-menu-item>
-          Arrange
-          <lm-menu slot="submenu" placement="right-start" aria-label="Arrange actions">
-            ${CONTEXT_ARRANGE_ITEMS}
-            ${
-              levels === 'two'
-                ? `<lm-menu-item>
-                    More
-                    <lm-menu slot="submenu" placement="right-start" aria-label="More arrange actions">
-                      ${CONTEXT_ALIGN_ITEMS}
-                    </lm-menu>
-                  </lm-menu-item>`
-                : ''
-            }
-          </lm-menu>
-        </lm-menu-item>`;
-  const disabled = contextDisabled?.value === 'one' ? ' disabled' : '';
-  return `<lm-menu-item>Duplicate</lm-menu-item>
-    ${submenu}
-    <lm-menu-item>Rename</lm-menu-item>
-    <lm-menu-item${disabled}>Archive</lm-menu-item>`;
+function contextMenuItems(): HTMLElement[] {
+  const alignItems = ['Align left', 'Align center', 'Align right', 'Distribute evenly'].map(
+    (label) => createMenuItem(label),
+  );
+  const arrangeItems = ['Bring to front', 'Bring forward', 'Send backward', 'Send to back'].map(
+    (label) => createMenuItem(label),
+  );
+  if ((contextSubmenu?.value ?? 'one') === 'two') {
+    arrangeItems.push(createMenuItem('More', { submenu: createSubmenu('More actions', alignItems) }));
+  }
+  const items: HTMLElement[] = [createMenuItem('Duplicate')];
+  if ((contextSubmenu?.value ?? 'one') !== 'none') {
+    items.push(createMenuItem('Arrange', { submenu: createSubmenu('Arrange actions', arrangeItems) }));
+  }
+  items.push(createMenuItem('Rename'));
+  items.push(createMenuItem('Archive', { disabled: contextDisabled?.value === 'one' }));
+  return items;
 }
 
 function updateContextMenuDemo(): void {
   if (!contextMenu) return;
   contextMenu.presentation = (contextPresentation?.value ?? 'auto') as LmMenu['presentation'];
   contextMenu.placement = (contextPlacement?.value ?? 'bottom-start') as LmMenu['placement'];
-  contextMenu.innerHTML = contextMenuItems();
+  contextMenu.replaceChildren(...contextMenuItems());
   if (contextStatus) {
     contextStatus.textContent = `${contextMenu.presentation} · ${contextMenu.placement} · ${
       contextSubmenu?.value ?? 'one'
