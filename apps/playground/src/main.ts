@@ -23,6 +23,7 @@ import type {
   LmFilePicker,
   LmFilePreview,
   LmFlag,
+  FilePreviewRenderer,
   LmFormatBytes,
   LmFormatDate,
   LmFormatNumber,
@@ -642,6 +643,11 @@ const demos = `
           <option value="1024">1 KB</option>
           <option value="5242880">5 MB</option>
         </lm-select>
+        <lm-select id="dropzone-min-size" label="Min size" value="">
+          <option value="">None</option>
+          <option value="1">1 byte</option>
+          <option value="1024">1 KB</option>
+        </lm-select>
         <lm-select id="dropzone-paste" label="Paste" value="no">
           <option value="no">No</option>
           <option value="yes">Yes</option>
@@ -706,6 +712,19 @@ const demos = `
         <lm-select id="picker-max-total" label="Max total size" value="10485760">
           <option value="">None</option>
           <option value="10485760">10 MB</option>
+        </lm-select>
+        <lm-select id="picker-min-size" label="Min size" value="">
+          <option value="">None</option>
+          <option value="1">1 byte</option>
+          <option value="1024">1 KB</option>
+        </lm-select>
+        <lm-select id="picker-help" label="Help text" value="Images or PDFs, up to 5 MB each.">
+          <option value="Images or PDFs, up to 5 MB each.">Help text</option>
+          <option value="none">None</option>
+        </lm-select>
+        <lm-select id="picker-error" label="Error message" value="none">
+          <option value="none">None</option>
+          <option value="Choose a valid file.">Custom error</option>
         </lm-select>
         <lm-select id="picker-dropzone" label="Dropzone" value="yes">
           <option value="no">Button only</option>
@@ -847,6 +866,10 @@ const demos = `
           <option value="File icon preview">Icon preview</option>
           <option value="none">None (decorative)</option>
         </lm-select>
+        <lm-select id="file-icon-source" label="Source" value="fields">
+          <option value="fields">Name + MIME</option>
+          <option value="file">File object</option>
+        </lm-select>
       </div>
       <div class="row" style="margin-block-start: var(--lm-space-4)">
         <lm-file-icon
@@ -872,6 +895,7 @@ const demos = `
           <option value="">Auto</option>
           <option value="icon">Icon fallback</option>
           <option value="text">Text</option>
+          <option value="custom-text">Custom text renderer</option>
         </lm-select>
         <lm-select id="file-preview-length" label="Text limit" value="120">
           <option value="60">60 bytes</option>
@@ -1770,6 +1794,10 @@ const demos = `
           <option value="">Default (GET)</option>
           <option value="post">POST</option>
         </lm-select>
+        <lm-select id="form-action" label="Action" value="">
+          <option value="">None</option>
+          <option value="/save">/save</option>
+        </lm-select>
       </div>
       <lm-form id="form-demo" class="fields" style="margin-block-start: var(--lm-space-3)">
         <lm-field label="Nickname" help-text="Required for the submit test.">
@@ -1819,6 +1847,38 @@ const demos = `
           <option value="you@example.com">you@example.com</option>
           <option value="Type a value">Type a value</option>
         </lm-select>
+        <lm-select id="input-value" label="Value" value="">
+          <option value="">Empty</option>
+          <option value="Ada Lovelace">Ada Lovelace</option>
+          <option value="42">42</option>
+          <option value="not-an-email">not-an-email</option>
+        </lm-select>
+        <lm-select id="input-autocomplete" label="Autocomplete" value="">
+          <option value="">None</option>
+          <option value="email">email</option>
+          <option value="off">off</option>
+        </lm-select>
+        <lm-select id="input-inputmode" label="Input mode" value="">
+          <option value="">None</option>
+          <option value="email">email</option>
+          <option value="numeric">numeric</option>
+          <option value="tel">tel</option>
+        </lm-select>
+        <lm-select id="input-pattern" label="Pattern" value="">
+          <option value="">None</option>
+          <option value="[A-Za-z]+">Letters</option>
+          <option value="[0-9]+">Digits</option>
+        </lm-select>
+        <lm-select id="input-numeric" label="Numeric constraints" value="none">
+          <option value="none">None</option>
+          <option value="0-10-1">0–10, step 1</option>
+          <option value="1-5-0.5">1–5, step 0.5</option>
+        </lm-select>
+        <lm-select id="input-length" label="Length" value="none">
+          <option value="none">None</option>
+          <option value="3-20">3–20</option>
+          <option value="5-10">5–10</option>
+        </lm-select>
       </div>
       <div class="fields" style="margin-block-start: var(--lm-space-3)">
         <lm-input id="input-demo" label="Email" name="email" type="email"></lm-input>
@@ -1856,6 +1916,27 @@ const demos = `
         <lm-select id="phone-required" label="Required" value="no">
           <option value="no">No</option>
           <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="phone-value" label="Value" value="">
+          <option value="">Empty</option>
+          <option value="+34600123456">+34 600 123 456</option>
+          <option value="+12025550173">+1 202 555 0173</option>
+        </lm-select>
+        <lm-select id="phone-help" label="Help text" value="Include the country code.">
+          <option value="Include the country code.">Help text</option>
+          <option value="none">None</option>
+        </lm-select>
+        <lm-select id="phone-placeholder" label="Placeholder" value="">
+          <option value="">None</option>
+          <option value="600 123 456">600 123 456</option>
+        </lm-select>
+        <lm-select id="phone-autocomplete" label="Autocomplete" value="tel">
+          <option value="tel">tel</option>
+          <option value="off">off</option>
+        </lm-select>
+        <lm-select id="phone-error" label="Error message" value="none">
+          <option value="none">None</option>
+          <option value="Use a valid phone number.">Custom error</option>
         </lm-select>
       </div>
       <div class="fields" style="margin-block-start: var(--lm-space-3)">
@@ -1901,6 +1982,19 @@ const demos = `
           <option value="Markdown is supported.">Help text</option>
           <option value="none">None</option>
         </lm-select>
+        <lm-select id="textarea-placeholder" label="Placeholder" value="">
+          <option value="">None</option>
+          <option value="Write a note…">Write a note…</option>
+        </lm-select>
+        <lm-select id="textarea-autocomplete" label="Autocomplete" value="">
+          <option value="">None</option>
+          <option value="off">off</option>
+        </lm-select>
+        <lm-select id="textarea-length" label="Length" value="none">
+          <option value="none">None</option>
+          <option value="3-20">3–20</option>
+          <option value="5-10">5–10</option>
+        </lm-select>
       </div>
       <div class="fields" style="margin-block-start: var(--lm-space-3)">
         <lm-textarea id="textarea-demo" label="Notes" name="notes"></lm-textarea>
@@ -1934,6 +2028,10 @@ const demos = `
           <option value="One email per week.">Help text</option>
           <option value="none">None</option>
         </lm-select>
+        <lm-select id="checkbox-value" label="Value" value="on">
+          <option value="on">on</option>
+          <option value="subscribed">subscribed</option>
+        </lm-select>
       </div>
       <div class="fields" style="margin-block-start: var(--lm-space-3)">
         <lm-checkbox id="checkbox-demo" label="Subscribe" name="newsletter"></lm-checkbox>
@@ -1965,6 +2063,10 @@ const demos = `
         <lm-select id="switch-help" label="Help text" value="You can change this later.">
           <option value="You can change this later.">Help text</option>
           <option value="none">None</option>
+        </lm-select>
+        <lm-select id="switch-value" label="Value" value="on">
+          <option value="on">on</option>
+          <option value="enabled">enabled</option>
         </lm-select>
       </div>
       <div class="fields" style="margin-block-start: var(--lm-space-3)">
@@ -2003,6 +2105,16 @@ const demos = `
         <lm-select id="radio-help" label="Help text" value="You can change this later.">
           <option value="You can change this later.">Help text</option>
           <option value="none">None</option>
+        </lm-select>
+        <lm-select id="radio-disabled-option" label="Disabled option" value="">
+          <option value="">None</option>
+          <option value="free">Free</option>
+          <option value="pro">Pro</option>
+          <option value="team">Team</option>
+        </lm-select>
+        <lm-select id="radio-error" label="Error message" value="none">
+          <option value="none">None</option>
+          <option value="Select a plan to continue.">Custom error</option>
         </lm-select>
       </div>
       <div style="margin-block-start: var(--lm-space-3)">
@@ -2047,6 +2159,18 @@ const demos = `
           <option value="Choose a plan">Choose a plan</option>
           <option value="Select…">Select…</option>
         </lm-select>
+        <lm-select id="select-help" label="Help text" value="You can change this later.">
+          <option value="You can change this later.">Help text</option>
+          <option value="none">None</option>
+        </lm-select>
+        <lm-select id="select-error" label="Error message" value="none">
+          <option value="none">None</option>
+          <option value="Select a plan to continue.">Custom error</option>
+        </lm-select>
+        <lm-select id="select-open" label="Open" value="no">
+          <option value="no">Closed</option>
+          <option value="yes">Open</option>
+        </lm-select>
       </div>
       <div class="fields" style="margin-block-start: var(--lm-space-3)">
         <lm-select id="select-demo" label="Plan" name="plan">
@@ -2056,6 +2180,18 @@ const demos = `
         </lm-select>
       </div>
       <p id="select-status" class="muted"></p>
+      <div class="fields" style="margin-block-start: var(--lm-space-4)">
+        <lm-select label="Contact" name="contact">
+          <lm-option value="ada" label="Ada Lovelace">
+            <span slot="label">Ada Lovelace</span>
+            <span slot="description">ada@example.com</span>
+          </lm-option>
+          <lm-option value="grace" label="Grace Hopper">
+            <span slot="label">Grace Hopper</span>
+            <span slot="description">grace@example.com</span>
+          </lm-option>
+        </lm-select>
+      </div>
     </section>
 
     <section class="section" data-page="slider">
@@ -2094,6 +2230,24 @@ const demos = `
           <option value="disabled">Disabled</option>
           <option value="invalid">Invalid</option>
         </lm-select>
+        <lm-select id="slider-size" label="Size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="slider-value" label="Value" value="50">
+          <option value="0">0</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </lm-select>
+        <lm-select id="slider-help" label="Help text" value="none">
+          <option value="none">None</option>
+          <option value="Applies to the current output.">Help text</option>
+        </lm-select>
+        <lm-select id="slider-error" label="Error message" value="none">
+          <option value="none">None</option>
+          <option value="Value out of range.">Custom error</option>
+        </lm-select>
       </div>
       <div class="fields" style="margin-block-start: var(--lm-space-3)">
         <lm-slider id="slider-demo" label="Volume" name="volume"></lm-slider>
@@ -2122,6 +2276,10 @@ const demos = `
         <lm-select id="list-disabled" label="Disabled item" value="archive">
           <option value="">None</option>
           <option value="archive">Archive</option>
+        </lm-select>
+        <lm-select id="list-content" label="Content" value="plain">
+          <option value="plain">Plain labels</option>
+          <option value="rich">Rich media + description</option>
         </lm-select>
       </div>
       <div style="margin-block-start: var(--lm-space-3); max-inline-size: 22rem">
@@ -2156,6 +2314,11 @@ const demos = `
         <lm-select id="tree-expanded" label="Expand src" value="yes">
           <option value="yes">Yes</option>
           <option value="no">No</option>
+        </lm-select>
+        <lm-select id="tree-disabled" label="Disabled node" value="">
+          <option value="">None</option>
+          <option value="readme">README.md</option>
+          <option value="remote">Remote</option>
         </lm-select>
       </div>
       <div style="margin-block-start: var(--lm-space-3); max-inline-size: 22rem">
@@ -2200,6 +2363,14 @@ const demos = `
         <lm-select id="table-sticky" label="Sticky header" value="no">
           <option value="no">No</option>
           <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="table-state" label="State" value="rows">
+          <option value="rows">Rows</option>
+          <option value="empty">Empty state</option>
+        </lm-select>
+        <lm-select id="table-render" label="Name cell" value="plain">
+          <option value="plain">Plain text</option>
+          <option value="strong">Bold renderer</option>
         </lm-select>
       </div>
       <div style="margin-block-start: var(--lm-space-3); max-block-size: 14rem">
@@ -2255,6 +2426,11 @@ const demos = `
           <option value="yes">Button</option>
           <option value="none">None</option>
         </lm-select>
+        <lm-select id="empty-icon" label="Icon slot" value="none">
+          <option value="none">None</option>
+          <option value="search">search</option>
+          <option value="info">info</option>
+        </lm-select>
       </div>
       <div style="margin-block-start: var(--lm-space-3)">
         <lm-empty-state
@@ -2296,6 +2472,16 @@ const demos = `
           <option value="none">None (decorative)</option>
           <option value="Loading content">Loading content</option>
         </lm-select>
+        <lm-select id="skeleton-radius" label="Radius" value="">
+          <option value="">Default</option>
+          <option value="1rem">1 rem</option>
+          <option value="999px">Full</option>
+        </lm-select>
+        <lm-select id="skeleton-aspect" label="Aspect ratio" value="">
+          <option value="">None</option>
+          <option value="16 / 9">16 / 9</option>
+          <option value="1 / 1">1 / 1</option>
+        </lm-select>
       </div>
       <div style="margin-block-start: var(--lm-space-3)">
         <lm-skeleton id="skeleton-demo" lines="3"></lm-skeleton>
@@ -2329,6 +2515,12 @@ const demos = `
         <lm-select id="alert-actions" label="Actions slot" value="none">
           <option value="none">None</option>
           <option value="button">Button</option>
+        </lm-select>
+        <lm-select id="alert-icon" label="Icon slot" value="none">
+          <option value="none">None</option>
+          <option value="check">check</option>
+          <option value="info">info</option>
+          <option value="triangle-alert">triangle-alert</option>
         </lm-select>
       </div>
       <div style="margin-block-start: var(--lm-space-3)">
@@ -2366,6 +2558,11 @@ const demos = `
         <lm-select id="progress-show-value" label="Show value" value="no">
           <option value="no">No</option>
           <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="progress-label" label="Accessible name" value="Upload">
+          <option value="Upload">Upload</option>
+          <option value="Saving changes">Saving changes</option>
+          <option value="Storage">Storage</option>
         </lm-select>
       </div>
       <div style="margin-block-start: var(--lm-space-3); max-inline-size: 20rem">
@@ -2414,6 +2611,11 @@ const demos = `
           <option value="en-US">en-US</option>
           <option value="es-ES">es-ES</option>
           <option value="de-DE">de-DE</option>
+        </lm-select>
+        <lm-select id="number-min-integer" label="Min integer digits" value="">
+          <option value="">Locale default</option>
+          <option value="2">2</option>
+          <option value="4">4</option>
         </lm-select>
       </div>
       <p id="number-status" class="muted" style="margin-block-start: var(--lm-space-3)"></p>
@@ -2500,6 +2702,16 @@ const demos = `
           <option value="">None</option>
           <option value="numeric">Numeric</option>
           <option value="2-digit">2-digit</option>
+        </lm-select>
+        <lm-select id="date-second" label="Second" value="">
+          <option value="">None</option>
+          <option value="numeric">Numeric</option>
+          <option value="2-digit">2-digit</option>
+        </lm-select>
+        <lm-select id="date-era" label="Era" value="">
+          <option value="">None</option>
+          <option value="short">Short</option>
+          <option value="long">Long</option>
         </lm-select>
         <lm-select id="date-hour-format" label="Hour format" value="auto">
           <option value="auto">Auto</option>
@@ -2893,6 +3105,15 @@ const demos = `
           <option value="8px">8 px</option>
           <option value="12px">12 px</option>
         </lm-select>
+        <lm-select id="panel-size" label="Left zone size" value="50">
+          <option value="30">30 %</option>
+          <option value="50">50 %</option>
+          <option value="70">70 %</option>
+        </lm-select>
+        <lm-select id="panel-relocatable" label="Group relocatable" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
       </div>
       <div style="margin-block-start: var(--lm-space-3); block-size: 16rem">
         <lm-panel-group
@@ -2958,6 +3179,9 @@ const demos = `
             <lm-button size="sm">Apply</lm-button>
           </div>
         </lm-popover>
+      </div>
+      <div class="row" style="margin-block-start: var(--lm-space-3)">
+        <button id="popover-toggle" type="button">Toggle popover</button>
       </div>
       <p id="popover-status" class="muted"></p>
     </section>
@@ -3163,6 +3387,9 @@ const demos = `
           <option value="yes">Yes</option>
         </lm-select>
       </div>
+      <div class="row" style="margin-block-start: var(--lm-space-3)">
+        <button id="window-center" type="button">Center window</button>
+      </div>
       <p id="window-status" class="muted"></p>
       <lm-window id="window-config-demo" heading="Inspector" width="360" height="240">
         <p>Drag the header to move this window. Resize it from any edge or corner.</p>
@@ -3194,8 +3421,21 @@ const demos = `
         </lm-select>
         <lm-select id="date-picker-state" label="State" value="normal">
           <option value="normal">Normal</option>
+          <option value="required">Required</option>
           <option value="disabled">Disabled</option>
           <option value="invalid">Invalid</option>
+        </lm-select>
+        <lm-select id="date-picker-constraints" label="Constraints" value="none">
+          <option value="none">None</option>
+          <option value="2026-12-01|2027-01-31">2026-12-01 → 2027-01-31</option>
+        </lm-select>
+        <lm-select id="date-picker-placeholder" label="Placeholder" value="">
+          <option value="">None</option>
+          <option value="Choose a date">Choose a date</option>
+        </lm-select>
+        <lm-select id="date-picker-help" label="Help text" value="">
+          <option value="">None</option>
+          <option value="Reports must be submitted before this date.">Help text</option>
         </lm-select>
       </div>
       <div class="fields" style="margin-block-start: var(--lm-space-3)">
@@ -3227,8 +3467,21 @@ const demos = `
         </lm-select>
         <lm-select id="range-picker-state" label="State" value="normal">
           <option value="normal">Normal</option>
+          <option value="required">Required</option>
           <option value="disabled">Disabled</option>
           <option value="invalid">Invalid</option>
+        </lm-select>
+        <lm-select id="range-picker-constraints" label="Constraints" value="none">
+          <option value="none">None</option>
+          <option value="2026-01-01|2026-12-31">2026-01-01 → 2026-12-31</option>
+        </lm-select>
+        <lm-select id="range-picker-placeholder" label="Placeholder" value="">
+          <option value="">None</option>
+          <option value="Choose a period">Choose a period</option>
+        </lm-select>
+        <lm-select id="range-picker-help" label="Help text" value="">
+          <option value="">None</option>
+          <option value="Billing runs once a month.">Help text</option>
         </lm-select>
       </div>
       <div class="fields" style="margin-block-start: var(--lm-space-3)">
@@ -3269,8 +3522,21 @@ const demos = `
         </lm-select>
         <lm-select id="time-picker-state" label="State" value="normal">
           <option value="normal">Normal</option>
+          <option value="required">Required</option>
           <option value="disabled">Disabled</option>
           <option value="invalid">Invalid</option>
+        </lm-select>
+        <lm-select id="time-picker-constraints" label="Constraints" value="none">
+          <option value="none">None</option>
+          <option value="08:00|17:30">08:00 → 17:30</option>
+        </lm-select>
+        <lm-select id="time-picker-placeholder" label="Placeholder" value="">
+          <option value="">None</option>
+          <option value="Choose a time">Choose a time</option>
+        </lm-select>
+        <lm-select id="time-picker-help" label="Help text" value="">
+          <option value="">None</option>
+          <option value="Office hours are 9 to 17.">Help text</option>
         </lm-select>
       </div>
       <div class="fields" style="margin-block-start: var(--lm-space-3)">
@@ -3306,8 +3572,17 @@ const demos = `
         </lm-select>
         <lm-select id="zone-picker-state" label="State" value="normal">
           <option value="normal">Normal</option>
+          <option value="required">Required</option>
           <option value="disabled">Disabled</option>
           <option value="invalid">Invalid</option>
+        </lm-select>
+        <lm-select id="zone-picker-placeholder" label="Placeholder" value="">
+          <option value="">None</option>
+          <option value="Choose a zone">Choose a zone</option>
+        </lm-select>
+        <lm-select id="zone-picker-help" label="Help text" value="">
+          <option value="">None</option>
+          <option value="Used to schedule meetings across teams.">Help text</option>
         </lm-select>
       </div>
       <div class="fields" style="margin-block-start: var(--lm-space-3)">
@@ -3347,8 +3622,17 @@ const demos = `
         </lm-select>
         <lm-select id="color-picker-state" label="State" value="normal">
           <option value="normal">Normal</option>
+          <option value="required">Required</option>
           <option value="disabled">Disabled</option>
           <option value="invalid">Invalid</option>
+        </lm-select>
+        <lm-select id="color-picker-placeholder" label="Placeholder" value="">
+          <option value="">None</option>
+          <option value="Choose a color">Choose a color</option>
+        </lm-select>
+        <lm-select id="color-picker-help" label="Help text" value="">
+          <option value="">None</option>
+          <option value="Used for primary actions and links.">Help text</option>
         </lm-select>
       </div>
       <div class="fields" style="margin-block-start: var(--lm-space-3)">
@@ -3514,6 +3798,7 @@ const dropzoneAccept = document.querySelector<LmSelect>('#dropzone-accept');
 const dropzoneMultiple = document.querySelector<LmSelect>('#dropzone-multiple');
 const dropzoneMaxFiles = document.querySelector<LmSelect>('#dropzone-max-files');
 const dropzoneMaxSize = document.querySelector<LmSelect>('#dropzone-max-size');
+const dropzoneMinSize = document.querySelector<LmSelect>('#dropzone-min-size');
 const dropzonePaste = document.querySelector<LmSelect>('#dropzone-paste');
 const dropzoneDirectories = document.querySelector<LmSelect>('#dropzone-directories');
 const dropzoneMaxDepth = document.querySelector<LmSelect>('#dropzone-max-depth');
@@ -3527,6 +3812,7 @@ function updateDropzoneDemo(): void {
   dropzoneDemo.multiple = dropzoneMultiple?.value === 'yes';
   dropzoneDemo.maxFiles = dropzoneMaxFiles?.value ? Number(dropzoneMaxFiles.value) : undefined;
   dropzoneDemo.maxSize = dropzoneMaxSize?.value ? Number(dropzoneMaxSize.value) : undefined;
+  dropzoneDemo.minSize = dropzoneMinSize?.value ? Number(dropzoneMinSize.value) : undefined;
   dropzoneDemo.paste = dropzonePaste?.value === 'yes';
   dropzoneDemo.directories = dropzoneDirectories?.value === 'yes';
   dropzoneDemo.maxDepth = dropzoneMaxDepth?.value ? Number(dropzoneMaxDepth.value) : undefined;
@@ -3537,7 +3823,9 @@ function updateDropzoneDemo(): void {
       dropzoneDemo.multiple ? 'multiple' : 'single'
     } · max ${dropzoneDemo.maxFiles ?? '∞'} files · ${
       dropzoneDemo.maxSize ?? '∞'
-    } bytes · ${dropzoneDemo.paste ? 'paste on' : 'paste off'} · ${
+    } bytes · min ${dropzoneDemo.minSize ?? '0'} bytes · ${
+      dropzoneDemo.paste ? 'paste on' : 'paste off'
+    } · ${
       dropzoneDemo.directories
         ? `directories to depth ${dropzoneDemo.maxDepth ?? 4}`
         : 'no directories'
@@ -3550,6 +3838,7 @@ for (const select of [
   dropzoneMultiple,
   dropzoneMaxFiles,
   dropzoneMaxSize,
+  dropzoneMinSize,
   dropzonePaste,
   dropzoneDirectories,
   dropzoneMaxDepth,
@@ -3585,6 +3874,9 @@ const pickerMultiple = document.querySelector<LmSelect>('#picker-multiple');
 const pickerMaxFiles = document.querySelector<LmSelect>('#picker-max-files');
 const pickerMaxSize = document.querySelector<LmSelect>('#picker-max-size');
 const pickerMaxTotal = document.querySelector<LmSelect>('#picker-max-total');
+const pickerMinSize = document.querySelector<LmSelect>('#picker-min-size');
+const pickerHelp = document.querySelector<LmSelect>('#picker-help');
+const pickerError = document.querySelector<LmSelect>('#picker-error');
 const pickerDropzone = document.querySelector<LmSelect>('#picker-dropzone');
 const pickerDirectory = document.querySelector<LmSelect>('#picker-directory');
 const pickerCapture = document.querySelector<LmSelect>('#picker-capture');
@@ -3599,6 +3891,9 @@ function updatePickerDemo(): void {
   pickerDemo.maxFiles = pickerMaxFiles?.value ? Number(pickerMaxFiles.value) : undefined;
   pickerDemo.maxSize = pickerMaxSize?.value ? Number(pickerMaxSize.value) : undefined;
   pickerDemo.maxTotalSize = pickerMaxTotal?.value ? Number(pickerMaxTotal.value) : undefined;
+  pickerDemo.minSize = pickerMinSize?.value ? Number(pickerMinSize.value) : undefined;
+  pickerDemo.helpText = pickerHelp?.value === 'none' ? '' : pickerHelp?.value || '';
+  pickerDemo.errorMessage = pickerError?.value === 'none' ? '' : pickerError?.value || '';
   pickerDemo.dropzone = pickerDropzone?.value === 'yes';
   pickerDemo.directory = pickerDirectory?.value === 'yes';
   pickerDemo.capture = (pickerCapture?.value ?? '') as LmFilePicker['capture'];
@@ -3608,11 +3903,13 @@ function updatePickerDemo(): void {
   if (pickerStatus) {
     pickerStatus.textContent = `${pickerDemo.accept || 'any file'} · ${
       pickerDemo.multiple ? 'multiple' : 'single'
-    } · max ${pickerDemo.maxFiles ?? '∞'} files · ${pickerDemo.maxSize ?? '∞'} bytes each · ${
-      pickerDemo.dropzone ? 'dropzone' : 'button only'
-    } · ${pickerDemo.directory ? 'directory' : 'files'} · ${
-      pickerDemo.capture || 'no capture'
-    } · ${state} · ${pickerDemo.files.length} selected`;
+    } · max ${pickerDemo.maxFiles ?? '∞'} files · ${pickerDemo.maxSize ?? '∞'} bytes each · min ${
+      pickerDemo.minSize ?? '0'
+    } bytes · ${pickerDemo.helpText ? 'help' : 'no help'} · ${
+      pickerDemo.errorMessage || 'no custom error'
+    } · ${pickerDemo.dropzone ? 'dropzone' : 'button only'} · ${
+      pickerDemo.directory ? 'directory' : 'files'
+    } · ${pickerDemo.capture || 'no capture'} · ${state} · ${pickerDemo.files.length} selected`;
   }
 }
 
@@ -3622,6 +3919,9 @@ for (const select of [
   pickerMaxFiles,
   pickerMaxSize,
   pickerMaxTotal,
+  pickerMinSize,
+  pickerHelp,
+  pickerError,
   pickerDropzone,
   pickerDirectory,
   pickerCapture,
@@ -3648,6 +3948,7 @@ const fileIconColor = document.querySelector<LmSelect>('#file-icon-color');
 const fileIconExtensionColor = document.querySelector<LmSelect>('#file-icon-extension-color');
 const fileIconExtension = document.querySelector<LmSelect>('#file-icon-extension');
 const fileIconLabel = document.querySelector<LmSelect>('#file-icon-label');
+const fileIconSource = document.querySelector<LmSelect>('#file-icon-source');
 const fileIconStatus = document.querySelector<HTMLElement>('#file-icon-status');
 
 function updateFileIconDemo(): void {
@@ -3662,10 +3963,16 @@ function updateFileIconDemo(): void {
   fileIconDemo.extensionColor = fileIconExtensionColor?.value ?? '';
   fileIconDemo.extension = fileIconExtension?.value ?? '';
   fileIconDemo.label = fileIconLabel?.value === 'none' ? '' : fileIconLabel?.value || '';
+  fileIconDemo.file =
+    fileIconSource?.value === 'file' && kind === 'file'
+      ? new File([], fileIconDemo.name, { type: fileIconDemo.mimeType })
+      : undefined;
   if (fileIconStatus) {
     fileIconStatus.textContent = `${fileIconDemo.category} · ${fileIconDemo.name} · ${
       fileIconDemo.extension || 'auto extension'
-    } · ${fileIconDemo.label ? `label: ${fileIconDemo.label}` : 'decorative'}`;
+    } · ${fileIconSource?.value === 'file' ? 'File object' : 'name + MIME'} · ${
+      fileIconDemo.label ? `label: ${fileIconDemo.label}` : 'decorative'
+    }`;
   }
 }
 
@@ -3677,6 +3984,7 @@ for (const select of [
   fileIconExtensionColor,
   fileIconExtension,
   fileIconLabel,
+  fileIconSource,
 ]) {
   select?.addEventListener('lm-change', updateFileIconDemo);
 }
@@ -3720,6 +4028,12 @@ const previewSamples: Record<string, File> = {
   }),
 };
 
+const customTextRenderer: FilePreviewRenderer = {
+  id: 'custom-text',
+  test: () => true,
+  render: (context) => `Custom preview: ${context.name}`,
+};
+
 const filePreviewDemo = document.querySelector<LmFilePreview>('#file-preview-demo');
 const filePreviewSample = document.querySelector<LmSelect>('#file-preview-sample');
 const filePreviewRenderer = document.querySelector<LmSelect>('#file-preview-renderer');
@@ -3733,7 +4047,10 @@ let previewFile: File | null = previewSamples.diagram ?? null;
 function updateFilePreviewDemo(): void {
   if (!filePreviewDemo) return;
   filePreviewDemo.file = previewFile;
-  filePreviewDemo.renderer = filePreviewRenderer?.value ?? '';
+  filePreviewDemo.renderers =
+    filePreviewRenderer?.value === 'custom-text' ? [customTextRenderer] : [];
+  filePreviewDemo.renderer =
+    filePreviewRenderer?.value === 'custom-text' ? 'custom-text' : filePreviewRenderer?.value ?? '';
   filePreviewDemo.maxTextLength = Number(filePreviewLength?.value || 20000);
   filePreviewDemo.name = filePreviewName?.value ?? '';
   filePreviewDemo.alt = filePreviewAlt?.value ?? '';
@@ -4187,6 +4504,7 @@ updateFieldDemo();
 const formDemo = document.querySelector<LmForm>('#form-demo');
 const formNovalidate = document.querySelector<LmSelect>('#form-novalidate');
 const formMethod = document.querySelector<LmSelect>('#form-method');
+const formAction = document.querySelector<LmSelect>('#form-action');
 const formStatus = document.querySelector<HTMLElement>('#form-status');
 
 function updateFormDemo(): void {
@@ -4194,14 +4512,16 @@ function updateFormDemo(): void {
   formDemo.noValidate = formNovalidate?.value === 'yes';
   if (formMethod?.value) formDemo.setAttribute('method', formMethod.value);
   else formDemo.removeAttribute('method');
+  if (formAction?.value === '/save') formDemo.setAttribute('action', '/save');
+  else formDemo.removeAttribute('action');
   if (formStatus) {
     formStatus.textContent = `${formDemo.noValidate ? 'novalidate' : 'validated'} · ${
       formDemo.getAttribute('method') ?? 'GET'
-    } · submit is prevented so the page stays in place.`;
+    } · action ${formDemo.getAttribute('action') ?? 'none'} · submit is prevented so the page stays in place.`;
   }
 }
 
-for (const select of [formNovalidate, formMethod]) {
+for (const select of [formNovalidate, formMethod, formAction]) {
   select?.addEventListener('lm-change', updateFormDemo);
 }
 updateFormDemo();
@@ -4227,6 +4547,12 @@ const inputState = document.querySelector<LmSelect>('#input-state');
 const inputRequired = document.querySelector<LmSelect>('#input-required');
 const inputHelp = document.querySelector<LmSelect>('#input-help');
 const inputPlaceholder = document.querySelector<LmSelect>('#input-placeholder');
+const inputValue = document.querySelector<LmSelect>('#input-value');
+const inputAutocomplete = document.querySelector<LmSelect>('#input-autocomplete');
+const inputInputmode = document.querySelector<LmSelect>('#input-inputmode');
+const inputPattern = document.querySelector<LmSelect>('#input-pattern');
+const inputNumeric = document.querySelector<LmSelect>('#input-numeric');
+const inputLength = document.querySelector<LmSelect>('#input-length');
 const inputStatus = document.querySelector<HTMLElement>('#input-status');
 
 function updateInputDemo(): void {
@@ -4240,10 +4566,30 @@ function updateInputDemo(): void {
   inputDemo.required = inputRequired?.value === 'yes';
   inputDemo.helpText = inputHelp?.value === 'none' ? '' : inputHelp?.value || '';
   inputDemo.placeholder = inputPlaceholder?.value || '';
+  inputDemo.autocomplete = inputAutocomplete?.value || '';
+  inputDemo.inputmode = inputInputmode?.value || '';
+  inputDemo.pattern = inputPattern?.value || '';
+  const numeric = (inputNumeric?.value ?? 'none').split('-');
+  inputDemo.min = numeric.length === 3 ? numeric[0]! : '';
+  inputDemo.max = numeric.length === 3 ? numeric[1]! : '';
+  inputDemo.step = numeric.length === 3 ? numeric[2]! : '';
+  const length = (inputLength?.value ?? 'none').split('-');
+  inputDemo.minlength = length.length === 2 ? Number(length[0]) : undefined;
+  inputDemo.maxlength = length.length === 2 ? Number(length[1]) : undefined;
   if (inputStatus) {
     inputStatus.textContent = `${inputDemo.type} · ${inputDemo.size} · ${state} · ${
       inputDemo.required ? 'required' : 'optional'
-    } · ${inputDemo.helpText ? 'help' : 'no help'}`;
+    } · autocomplete ${inputDemo.autocomplete || 'none'} · inputmode ${
+      inputDemo.inputmode || 'none'
+    } · pattern ${inputDemo.pattern || 'none'} · min/max/step ${
+      inputDemo.min || inputDemo.max || inputDemo.step
+        ? `${inputDemo.min || '—'}/${inputDemo.max || '—'}/${inputDemo.step || '—'}`
+        : 'none'
+    } · length ${
+      inputDemo.minlength !== undefined || inputDemo.maxlength !== undefined
+        ? `${inputDemo.minlength ?? '—'}–${inputDemo.maxlength ?? '—'}`
+        : 'none'
+    }`;
   }
 }
 
@@ -4254,10 +4600,20 @@ for (const select of [
   inputRequired,
   inputHelp,
   inputPlaceholder,
+  inputAutocomplete,
+  inputInputmode,
+  inputPattern,
+  inputNumeric,
+  inputLength,
 ]) {
   select?.addEventListener('lm-change', updateInputDemo);
 }
 updateInputDemo();
+
+inputValue?.addEventListener('lm-change', () => {
+  if (inputDemo) inputDemo.value = inputValue.value;
+});
+if (inputDemo) inputDemo.value = inputValue?.value ?? '';
 
 inputDemo?.addEventListener('lm-change', (event) => {
   if (inputStatus) {
@@ -4271,6 +4627,11 @@ const phoneFormat = document.querySelector<LmSelect>('#phone-format');
 const phoneSize = document.querySelector<LmSelect>('#phone-size');
 const phoneState = document.querySelector<LmSelect>('#phone-state');
 const phoneRequired = document.querySelector<LmSelect>('#phone-required');
+const phoneValue = document.querySelector<LmSelect>('#phone-value');
+const phoneHelp = document.querySelector<LmSelect>('#phone-help');
+const phonePlaceholder = document.querySelector<LmSelect>('#phone-placeholder');
+const phoneAutocomplete = document.querySelector<LmSelect>('#phone-autocomplete');
+const phoneError = document.querySelector<LmSelect>('#phone-error');
 const phoneStatus = document.querySelector<HTMLElement>('#phone-status');
 
 function updatePhoneDemo(): void {
@@ -4283,17 +4644,38 @@ function updatePhoneDemo(): void {
   phoneDemo.readonly = state === 'readonly';
   phoneDemo.invalid = state === 'invalid';
   phoneDemo.required = phoneRequired?.value === 'yes';
+  phoneDemo.helpText = phoneHelp?.value === 'none' ? '' : phoneHelp?.value || '';
+  phoneDemo.placeholder = phonePlaceholder?.value || '';
+  phoneDemo.autocomplete = phoneAutocomplete?.value || 'tel';
+  phoneDemo.errorMessage = phoneError?.value === 'none' ? '' : phoneError?.value || '';
   if (phoneStatus) {
     phoneStatus.textContent = `${phoneDemo.country} · ${phoneDemo.format} · ${phoneDemo.size} · ${state} · ${
       phoneDemo.required ? 'required' : 'optional'
+    } · ${phoneDemo.helpText ? 'help' : 'no help'} · autocomplete ${
+      phoneDemo.autocomplete || 'none'
     } · ${phoneDemo.value || 'no value'}`;
   }
 }
 
-for (const select of [phoneCountry, phoneFormat, phoneSize, phoneState, phoneRequired]) {
+for (const select of [
+  phoneCountry,
+  phoneFormat,
+  phoneSize,
+  phoneState,
+  phoneRequired,
+  phoneHelp,
+  phonePlaceholder,
+  phoneAutocomplete,
+  phoneError,
+]) {
   select?.addEventListener('lm-change', updatePhoneDemo);
 }
 updatePhoneDemo();
+
+phoneValue?.addEventListener('lm-change', () => {
+  if (phoneDemo) phoneDemo.value = phoneValue.value;
+});
+if (phoneDemo) phoneDemo.value = phoneValue?.value ?? '';
 
 phoneDemo?.addEventListener('lm-change', (event) => {
   if (phoneStatus) {
@@ -4309,6 +4691,9 @@ const textareaRows = document.querySelector<LmSelect>('#textarea-rows');
 const textareaState = document.querySelector<LmSelect>('#textarea-state');
 const textareaRequired = document.querySelector<LmSelect>('#textarea-required');
 const textareaHelp = document.querySelector<LmSelect>('#textarea-help');
+const textareaPlaceholder = document.querySelector<LmSelect>('#textarea-placeholder');
+const textareaAutocomplete = document.querySelector<LmSelect>('#textarea-autocomplete');
+const textareaLength = document.querySelector<LmSelect>('#textarea-length');
 const textareaStatus = document.querySelector<HTMLElement>('#textarea-status');
 
 function updateTextareaDemo(): void {
@@ -4322,10 +4707,21 @@ function updateTextareaDemo(): void {
   textareaDemo.invalid = state === 'invalid';
   textareaDemo.required = textareaRequired?.value === 'yes';
   textareaDemo.helpText = textareaHelp?.value === 'none' ? '' : textareaHelp?.value || '';
+  textareaDemo.placeholder = textareaPlaceholder?.value || '';
+  textareaDemo.autocomplete = textareaAutocomplete?.value || '';
+  const length = (textareaLength?.value ?? 'none').split('-');
+  textareaDemo.minlength = length.length === 2 ? Number(length[0]) : undefined;
+  textareaDemo.maxlength = length.length === 2 ? Number(length[1]) : undefined;
   if (textareaStatus) {
     textareaStatus.textContent = `${textareaDemo.size} · resize ${textareaDemo.resize} · ${
       textareaDemo.rows
-    } rows · ${state} · ${textareaDemo.required ? 'required' : 'optional'}`;
+    } rows · ${state} · ${textareaDemo.required ? 'required' : 'optional'} · autocomplete ${
+      textareaDemo.autocomplete || 'none'
+    } · length ${
+      textareaDemo.minlength !== undefined || textareaDemo.maxlength !== undefined
+        ? `${textareaDemo.minlength ?? '—'}–${textareaDemo.maxlength ?? '—'}`
+        : 'none'
+    }`;
   }
 }
 
@@ -4336,6 +4732,9 @@ for (const select of [
   textareaState,
   textareaRequired,
   textareaHelp,
+  textareaPlaceholder,
+  textareaAutocomplete,
+  textareaLength,
 ]) {
   select?.addEventListener('lm-change', updateTextareaDemo);
 }
@@ -4353,6 +4752,7 @@ const checkboxState = document.querySelector<LmSelect>('#checkbox-state');
 const checkboxChecked = document.querySelector<LmSelect>('#checkbox-checked');
 const checkboxRequired = document.querySelector<LmSelect>('#checkbox-required');
 const checkboxHelp = document.querySelector<LmSelect>('#checkbox-help');
+const checkboxValue = document.querySelector<LmSelect>('#checkbox-value');
 const checkboxStatus = document.querySelector<HTMLElement>('#checkbox-status');
 
 function updateCheckboxDemo(): void {
@@ -4365,10 +4765,11 @@ function updateCheckboxDemo(): void {
   checkboxDemo.checked = checkboxChecked?.value === 'yes';
   checkboxDemo.required = checkboxRequired?.value === 'yes';
   checkboxDemo.helpText = checkboxHelp?.value === 'none' ? '' : checkboxHelp?.value || '';
+  checkboxDemo.value = checkboxValue?.value || 'on';
   if (checkboxStatus) {
     checkboxStatus.textContent = `${checkboxDemo.size} · ${state} · ${
       checkboxDemo.checked ? 'checked' : 'unchecked'
-    } · ${checkboxDemo.required ? 'required' : 'optional'} · ${
+    } · ${checkboxDemo.required ? 'required' : 'optional'} · value ${checkboxDemo.value} · ${
       checkboxDemo.helpText ? 'help' : 'no help'
     }`;
   }
@@ -4380,6 +4781,7 @@ for (const select of [
   checkboxChecked,
   checkboxRequired,
   checkboxHelp,
+  checkboxValue,
 ]) {
   select?.addEventListener('lm-change', updateCheckboxDemo);
 }
@@ -4397,6 +4799,7 @@ const switchState = document.querySelector<LmSelect>('#switch-state');
 const switchChecked = document.querySelector<LmSelect>('#switch-checked');
 const switchRequired = document.querySelector<LmSelect>('#switch-required');
 const switchHelp = document.querySelector<LmSelect>('#switch-help');
+const switchValue = document.querySelector<LmSelect>('#switch-value');
 const switchStatus = document.querySelector<HTMLElement>('#switch-status');
 
 function updateSwitchDemo(): void {
@@ -4408,16 +4811,24 @@ function updateSwitchDemo(): void {
   switchDemo.checked = switchChecked?.value === 'yes';
   switchDemo.required = switchRequired?.value === 'yes';
   switchDemo.helpText = switchHelp?.value === 'none' ? '' : switchHelp?.value || '';
+  switchDemo.value = switchValue?.value || 'on';
   if (switchStatus) {
     switchStatus.textContent = `${switchDemo.size} · ${state} · ${
       switchDemo.checked ? 'on' : 'off'
-    } · ${switchDemo.required ? 'required' : 'optional'} · ${
+    } · ${switchDemo.required ? 'required' : 'optional'} · value ${switchDemo.value} · ${
       switchDemo.helpText ? 'help' : 'no help'
     }`;
   }
 }
 
-for (const select of [switchSize, switchState, switchChecked, switchRequired, switchHelp]) {
+for (const select of [
+  switchSize,
+  switchState,
+  switchChecked,
+  switchRequired,
+  switchHelp,
+  switchValue,
+]) {
   select?.addEventListener('lm-change', updateSwitchDemo);
 }
 updateSwitchDemo();
@@ -4435,6 +4846,8 @@ const radioState = document.querySelector<LmSelect>('#radio-state');
 const radioRequired = document.querySelector<LmSelect>('#radio-required');
 const radioValue = document.querySelector<LmSelect>('#radio-value');
 const radioHelp = document.querySelector<LmSelect>('#radio-help');
+const radioDisabledOption = document.querySelector<LmSelect>('#radio-disabled-option');
+const radioError = document.querySelector<LmSelect>('#radio-error');
 const radioStatus = document.querySelector<HTMLElement>('#radio-status');
 
 function updateRadioDemo(): void {
@@ -4447,10 +4860,18 @@ function updateRadioDemo(): void {
   radioDemo.required = radioRequired?.value === 'yes';
   radioDemo.value = radioValue?.value || '';
   radioDemo.helpText = radioHelp?.value === 'none' ? '' : radioHelp?.value || '';
+  radioDemo.errorMessage = radioError?.value === 'none' ? '' : radioError?.value || '';
+  for (const radio of radioDemo.querySelectorAll<HTMLElement & { value: string; disabled: boolean }>(
+    ':scope > lm-radio',
+  )) {
+    radio.disabled = radio.value === radioDisabledOption?.value;
+  }
   if (radioStatus) {
     radioStatus.textContent = `${radioDemo.orientation} · ${radioDemo.size} · ${state} · value ${
       radioDemo.value || 'none'
-    } · ${radioDemo.required ? 'required' : 'optional'}`;
+    } · ${radioDemo.required ? 'required' : 'optional'} · ${
+      radioDisabledOption?.value ? `${radioDisabledOption.value} disabled` : 'no disabled option'
+    } · ${radioDemo.errorMessage || 'no custom error'}`;
   }
 }
 
@@ -4461,6 +4882,8 @@ for (const select of [
   radioRequired,
   radioValue,
   radioHelp,
+  radioDisabledOption,
+  radioError,
 ]) {
   select?.addEventListener('lm-change', updateRadioDemo);
 }
@@ -4479,6 +4902,9 @@ const selectState = document.querySelector<LmSelect>('#select-state');
 const selectRequired = document.querySelector<LmSelect>('#select-required');
 const selectValue = document.querySelector<LmSelect>('#select-value');
 const selectPlaceholder = document.querySelector<LmSelect>('#select-placeholder');
+const selectHelp = document.querySelector<LmSelect>('#select-help');
+const selectError = document.querySelector<LmSelect>('#select-error');
+const selectOpen = document.querySelector<LmSelect>('#select-open');
 const selectStatus = document.querySelector<HTMLElement>('#select-status');
 
 function updateSelectDemo(): void {
@@ -4491,10 +4917,17 @@ function updateSelectDemo(): void {
   selectDemo.required = selectRequired?.value === 'yes';
   selectDemo.value = selectValue?.value || '';
   selectDemo.placeholder = selectPlaceholder?.value || '';
+  selectDemo.helpText = selectHelp?.value === 'none' ? '' : selectHelp?.value || '';
+  selectDemo.errorMessage = selectError?.value === 'none' ? '' : selectError?.value || '';
+  const shouldOpen = selectOpen?.value === 'yes';
+  if (shouldOpen && !selectDemo.open) selectDemo.open = true;
+  else if (!shouldOpen && selectDemo.open) selectDemo.open = false;
   if (selectStatus) {
     selectStatus.textContent = `${selectDemo.size} · ${selectDemo.presentation} · ${state} · value ${
       selectDemo.value || 'none'
-    } · ${selectDemo.required ? 'required' : 'optional'}`;
+    } · ${selectDemo.required ? 'required' : 'optional'} · ${
+      selectDemo.helpText ? 'help' : 'no help'
+    } · ${selectDemo.errorMessage || 'no custom error'} · ${selectDemo.open ? 'open' : 'closed'}`;
   }
 }
 
@@ -4505,6 +4938,9 @@ for (const select of [
   selectRequired,
   selectValue,
   selectPlaceholder,
+  selectHelp,
+  selectError,
+  selectOpen,
 ]) {
   select?.addEventListener('lm-change', updateSelectDemo);
 }
@@ -4516,9 +4952,13 @@ selectDemo?.addEventListener('lm-change', (event) => {
   }
 });
 selectDemo?.addEventListener('lm-open', (event) => {
+  if (selectOpen) selectOpen.value = 'yes';
   if (selectStatus) {
     selectStatus.textContent = `open · ${(event as CustomEvent<{ presentation: string }>).detail.presentation}`;
   }
+});
+selectDemo?.addEventListener('lm-close', () => {
+  if (selectOpen) selectOpen.value = 'no';
 });
 
 const sliderDemo = document.querySelector<LmSlider>('#slider-demo');
@@ -4529,6 +4969,10 @@ const sliderLevels = document.querySelector<LmSelect>('#slider-levels');
 const sliderSticky = document.querySelector<LmSelect>('#slider-sticky');
 const sliderShowValue = document.querySelector<LmSelect>('#slider-show-value');
 const sliderState = document.querySelector<LmSelect>('#slider-state');
+const sliderSize = document.querySelector<LmSelect>('#slider-size');
+const sliderValue = document.querySelector<LmSelect>('#slider-value');
+const sliderHelp = document.querySelector<LmSelect>('#slider-help');
+const sliderError = document.querySelector<LmSelect>('#slider-error');
 const sliderStatus = document.querySelector<HTMLElement>('#slider-status');
 
 function updateSliderDemo(): void {
@@ -4548,13 +4992,17 @@ function updateSliderDemo(): void {
   sliderDemo.showValue = sliderShowValue?.value === 'yes';
   sliderDemo.disabled = state === 'disabled';
   sliderDemo.invalid = state === 'invalid';
-  sliderDemo.value = String(Math.round((min + max) / 2));
+  sliderDemo.size = (sliderSize?.value ?? 'md') as LmSlider['size'];
+  sliderDemo.helpText = sliderHelp?.value === 'none' ? '' : sliderHelp?.value || '';
+  sliderDemo.errorMessage = sliderError?.value === 'none' ? '' : sliderError?.value || '';
   if (sliderStatus) {
     sliderStatus.textContent = `${min}–${max} · step ${sliderDemo.step} · ${
       sliderDemo.levels ? `${sliderDemo.levels} levels` : 'no levels'
     } · ${sliderSticky?.value === 'none' ? 'no sticky points' : 'sticky points'} · ${
       sliderDemo.showValue ? 'value shown' : 'value hidden'
-    } · ${state} · value ${sliderDemo.value}`;
+    } · ${state} · ${sliderDemo.size} · ${sliderDemo.helpText ? 'help' : 'no help'} · ${
+      sliderDemo.errorMessage || 'no custom error'
+    } · value ${sliderDemo.value}`;
   }
 }
 
@@ -4566,10 +5014,18 @@ for (const select of [
   sliderSticky,
   sliderShowValue,
   sliderState,
+  sliderSize,
+  sliderHelp,
+  sliderError,
 ]) {
   select?.addEventListener('lm-change', updateSliderDemo);
 }
 updateSliderDemo();
+
+sliderValue?.addEventListener('lm-change', () => {
+  if (sliderDemo) sliderDemo.value = sliderValue.value;
+});
+if (sliderDemo) sliderDemo.value = sliderValue?.value ?? '50';
 
 sliderDemo?.addEventListener('lm-change', (event) => {
   if (sliderStatus) {
@@ -4582,24 +5038,57 @@ const listMode = document.querySelector<LmSelect>('#list-mode');
 const listValue = document.querySelector<LmSelect>('#list-value');
 const listLabel = document.querySelector<LmSelect>('#list-label');
 const listDisabled = document.querySelector<LmSelect>('#list-disabled');
+const listContent = document.querySelector<LmSelect>('#list-content');
 const listStatus = document.querySelector<HTMLElement>('#list-status');
+
+function renderListOptions(): void {
+  if (!listDemo) return;
+  const rich = listContent?.value === 'rich';
+  const options = [
+    { value: 'inbox', label: 'Inbox', description: 'Unread messages', icon: 'file-text' },
+    { value: 'sent', label: 'Sent', description: 'Outgoing messages', icon: 'check' },
+    { value: 'archive', label: 'Archive', description: 'Stored items', icon: 'archive' },
+  ];
+  listDemo.replaceChildren();
+  for (const item of options) {
+    const option = document.createElement('lm-option') as LmOption;
+    option.value = item.value;
+    option.label = item.label;
+    if (rich) {
+      const icon = document.createElement('lm-icon') as LmIcon;
+      icon.slot = 'media';
+      icon.name = item.icon;
+      const label = document.createElement('span');
+      label.slot = 'label';
+      label.textContent = item.label;
+      const description = document.createElement('span');
+      description.slot = 'description';
+      description.textContent = item.description;
+      option.append(icon, label, description);
+    } else {
+      option.textContent = item.label;
+    }
+    option.disabled = option.value === listDisabled?.value;
+    listDemo.append(option);
+  }
+}
 
 function updateListDemo(): void {
   if (!listDemo) return;
   listDemo.selectionMode = (listMode?.value ?? 'none') as LmList['selectionMode'];
+  renderListOptions();
   listDemo.value = listValue?.value || '';
   listDemo.label = listLabel?.value || 'Folders';
-  for (const option of listDemo.querySelectorAll<LmOption>('lm-option')) {
-    option.disabled = option.value === listDisabled?.value;
-  }
   if (listStatus) {
     listStatus.textContent = `${listDemo.selectionMode} · value ${listDemo.value || 'none'} · ${
       listDemo.label
-    } · ${listDisabled?.value ? `${listDisabled.value} disabled` : 'no disabled item'}`;
+    } · ${listContent?.value === 'rich' ? 'rich options' : 'plain options'} · ${
+      listDisabled?.value ? `${listDisabled.value} disabled` : 'no disabled item'
+    }`;
   }
 }
 
-for (const select of [listMode, listValue, listLabel, listDisabled]) {
+for (const select of [listMode, listValue, listLabel, listDisabled, listContent]) {
   select?.addEventListener('lm-change', updateListDemo);
 }
 updateListDemo();
@@ -4618,6 +5107,7 @@ const treeMode = document.querySelector<LmSelect>('#tree-mode');
 const treeValue = document.querySelector<LmSelect>('#tree-value');
 const treeLabel = document.querySelector<LmSelect>('#tree-label');
 const treeExpanded = document.querySelector<LmSelect>('#tree-expanded');
+const treeDisabled = document.querySelector<LmSelect>('#tree-disabled');
 const treeStatus = document.querySelector<HTMLElement>('#tree-status');
 let lazyTreeLoaded = false;
 
@@ -4627,16 +5117,19 @@ function updateTreeDemo(): void {
   treeDemo.value = treeValue?.value || '';
   treeDemo.label = treeLabel?.value || 'Files';
   if (treeSrc) treeSrc.expanded = treeExpanded?.value === 'yes';
+  for (const item of treeDemo.querySelectorAll<LmTreeItem>(':scope > lm-tree-item')) {
+    item.disabled = item.value === treeDisabled?.value;
+  }
   if (treeStatus) {
     treeStatus.textContent = `${treeDemo.selectionMode} · value ${treeDemo.value || 'none'} · ${
       treeDemo.label
-    } · src ${treeSrc?.expanded ? 'expanded' : 'collapsed'}${
-      lazyTreeLoaded ? ' · lazy children loaded' : ' · expand Remote to load children'
-    }`;
+    } · src ${treeSrc?.expanded ? 'expanded' : 'collapsed'} · ${
+      treeDisabled?.value ? `${treeDisabled.value} disabled` : 'no disabled node'
+    }${lazyTreeLoaded ? ' · lazy children loaded' : ' · expand Remote to load children'}`;
   }
 }
 
-for (const select of [treeMode, treeValue, treeLabel, treeExpanded]) {
+for (const select of [treeMode, treeValue, treeLabel, treeExpanded, treeDisabled]) {
   select?.addEventListener('lm-change', updateTreeDemo);
 }
 updateTreeDemo();
@@ -4676,6 +5169,8 @@ const tableSort = document.querySelector<LmSelect>('#table-sort');
 const tableStriped = document.querySelector<LmSelect>('#table-striped');
 const tableDense = document.querySelector<LmSelect>('#table-dense');
 const tableSticky = document.querySelector<LmSelect>('#table-sticky');
+const tableState = document.querySelector<LmSelect>('#table-state');
+const tableRender = document.querySelector<LmSelect>('#table-render');
 const tableStatus = document.querySelector<HTMLElement>('#table-status');
 
 function updateTableDemo(): void {
@@ -4684,32 +5179,57 @@ function updateTableDemo(): void {
   const sort = (tableSort?.value || '').split(':');
   const key = sort[0] as 'name' | 'role' | undefined;
   const direction = (sort[1] ?? '') as 'asc' | 'desc' | '';
-  const rows = TABLE_PEOPLE.slice(0, Number(tableRows?.value || 5)).map((person) => ({
-    ...person,
-  }));
+  const empty = tableState?.value === 'empty';
+  const rows = empty
+    ? []
+    : TABLE_PEOPLE.slice(0, Number(tableRows?.value || 5)).map((person) => ({ ...person }));
   if (key && direction) {
     rows.sort((a, b) => a[key].localeCompare(b[key]) * (direction === 'desc' ? -1 : 1));
   }
   tableDemo.columns = [
-    { key: 'name', label: 'Name', sortable },
+    {
+      key: 'name',
+      label: 'Name',
+      sortable,
+      render:
+        tableRender?.value === 'strong'
+          ? (value: unknown) => {
+              const strong = document.createElement('strong');
+              strong.textContent = String(value ?? '');
+              return strong;
+            }
+          : undefined,
+    },
     { key: 'role', label: 'Role', sortable },
   ];
   tableDemo.rows = rows;
+  tableDemo.emptyText = 'No members';
   tableDemo.sortKey = key ?? '';
   tableDemo.sortDirection = direction;
   tableDemo.striped = tableStriped?.value === 'yes';
   tableDemo.dense = tableDense?.value === 'yes';
   tableDemo.stickyHeader = tableSticky?.value === 'yes';
   if (tableStatus) {
-    tableStatus.textContent = `${rows.length} rows · ${
+    tableStatus.textContent = `${empty ? 'empty state' : `${rows.length} rows`} · ${
       sortable ? 'sortable headers' : 'static headers'
     } · ${key ? `${key} ${direction}` : 'unsorted'} · ${tableDemo.striped ? 'striped' : 'plain'} · ${
       tableDemo.dense ? 'dense' : 'comfortable'
-    } · ${tableDemo.stickyHeader ? 'sticky header' : 'normal header'}`;
+    } · ${tableDemo.stickyHeader ? 'sticky header' : 'normal header'} · ${
+      tableRender?.value === 'strong' ? 'bold name cells' : 'plain name cells'
+    }`;
   }
 }
 
-for (const select of [tableRows, tableSortable, tableSort, tableStriped, tableDense, tableSticky]) {
+for (const select of [
+  tableRows,
+  tableSortable,
+  tableSort,
+  tableStriped,
+  tableDense,
+  tableSticky,
+  tableState,
+  tableRender,
+]) {
   select?.addEventListener('lm-change', updateTableDemo);
 }
 updateTableDemo();
@@ -4768,6 +5288,7 @@ const emptyHeading = document.querySelector<LmSelect>('#empty-heading');
 const emptyDescription = document.querySelector<LmSelect>('#empty-description');
 const emptyCompact = document.querySelector<LmSelect>('#empty-compact');
 const emptyActions = document.querySelector<LmSelect>('#empty-actions');
+const emptyIcon = document.querySelector<LmSelect>('#empty-icon');
 const emptyStatus = document.querySelector<HTMLElement>('#empty-status');
 
 function updateEmptyDemo(): void {
@@ -4776,6 +5297,7 @@ function updateEmptyDemo(): void {
   emptyDemo.description = emptyDescription?.value === 'none' ? '' : emptyDescription?.value || '';
   emptyDemo.compact = emptyCompact?.value === 'yes';
   emptyDemo.querySelector(':scope > [slot="actions"]')?.remove();
+  emptyDemo.querySelector(':scope > [slot="icon"]')?.remove();
   if (emptyActions?.value === 'yes') {
     const button = document.createElement('lm-button');
     button.slot = 'actions';
@@ -4783,16 +5305,22 @@ function updateEmptyDemo(): void {
     button.textContent = 'Clear filters';
     emptyDemo.append(button);
   }
+  if (emptyIcon?.value && emptyIcon.value !== 'none') {
+    const icon = document.createElement('lm-icon');
+    icon.slot = 'icon';
+    icon.name = emptyIcon.value;
+    emptyDemo.append(icon);
+  }
   if (emptyStatus) {
     emptyStatus.textContent = `${emptyDemo.heading || 'no heading'} · ${
       emptyDemo.description ? 'description' : 'no description'
     } · ${emptyDemo.compact ? 'compact' : 'comfortable'} · ${
       emptyActions?.value === 'yes' ? 'actions' : 'no actions'
-    }`;
+    } · ${emptyIcon?.value && emptyIcon.value !== 'none' ? `${emptyIcon.value} icon` : 'no icon'}`;
   }
 }
 
-for (const select of [emptyHeading, emptyDescription, emptyCompact, emptyActions]) {
+for (const select of [emptyHeading, emptyDescription, emptyCompact, emptyActions, emptyIcon]) {
   select?.addEventListener('lm-change', updateEmptyDemo);
 }
 updateEmptyDemo();
@@ -4804,6 +5332,8 @@ const skeletonDirection = document.querySelector<LmSelect>('#skeleton-direction'
 const skeletonCount = document.querySelector<LmSelect>('#skeleton-count');
 const skeletonSize = document.querySelector<LmSelect>('#skeleton-size');
 const skeletonLabel = document.querySelector<LmSelect>('#skeleton-label');
+const skeletonRadius = document.querySelector<LmSelect>('#skeleton-radius');
+const skeletonAspect = document.querySelector<LmSelect>('#skeleton-aspect');
 const skeletonStatus = document.querySelector<HTMLElement>('#skeleton-status');
 
 function updateSkeletonDemo(): void {
@@ -4819,11 +5349,15 @@ function updateSkeletonDemo(): void {
   skeletonDemo.lines = 1;
   skeletonDemo.width = variant === 'text' ? '' : skeletonSize?.value || '';
   skeletonDemo.height = variant === 'circle' ? skeletonSize?.value || '' : '';
+  skeletonDemo.radius = skeletonRadius?.value || '';
+  skeletonDemo.aspectRatio = skeletonAspect?.value || '';
   skeletonDemo.label = skeletonLabel?.value === 'none' ? '' : skeletonLabel?.value || '';
   if (skeletonStatus) {
     skeletonStatus.textContent = `${variant} · ${animation} · ${skeletonDemo.direction} · ${
       count
-    } shapes · ${skeletonDemo.label ? `label: ${skeletonDemo.label}` : 'decorative'}`;
+    } shapes · radius ${skeletonDemo.radius || 'default'} · aspect ${
+      skeletonDemo.aspectRatio || 'none'
+    } · ${skeletonDemo.label ? `label: ${skeletonDemo.label}` : 'decorative'}`;
   }
 }
 
@@ -4834,6 +5368,8 @@ for (const select of [
   skeletonCount,
   skeletonSize,
   skeletonLabel,
+  skeletonRadius,
+  skeletonAspect,
 ]) {
   select?.addEventListener('lm-change', updateSkeletonDemo);
 }
@@ -4845,6 +5381,7 @@ const alertHeading = document.querySelector<LmSelect>('#alert-heading');
 const alertDismissible = document.querySelector<LmSelect>('#alert-dismissible');
 const alertOpen = document.querySelector<LmSelect>('#alert-open');
 const alertActions = document.querySelector<LmSelect>('#alert-actions');
+const alertIcon = document.querySelector<LmSelect>('#alert-icon');
 const alertStatus = document.querySelector<HTMLElement>('#alert-status');
 
 function updateAlertDemo(): void {
@@ -4854,6 +5391,7 @@ function updateAlertDemo(): void {
   alertDemo.dismissible = alertDismissible?.value === 'yes';
   alertDemo.open = alertOpen?.value === 'yes';
   alertDemo.querySelector(':scope > [slot="actions"]')?.remove();
+  alertDemo.querySelector(':scope > [slot="icon"]')?.remove();
   if (alertActions?.value === 'button') {
     const button = document.createElement('lm-button');
     button.slot = 'actions';
@@ -4862,16 +5400,22 @@ function updateAlertDemo(): void {
     button.textContent = 'Upgrade';
     alertDemo.append(button);
   }
+  if (alertIcon?.value && alertIcon.value !== 'none') {
+    const icon = document.createElement('lm-icon');
+    icon.slot = 'icon';
+    icon.name = alertIcon.value;
+    alertDemo.append(icon);
+  }
   if (alertStatus) {
     alertStatus.textContent = `${alertDemo.tone} · ${alertDemo.heading || 'no heading'} · ${
       alertDemo.dismissible ? 'dismissible' : 'fixed'
     } · ${alertDemo.open ? 'open' : 'closed'} · ${
       alertActions?.value === 'button' ? 'actions' : 'no actions'
-    }`;
+    } · ${alertIcon?.value && alertIcon.value !== 'none' ? `${alertIcon.value} icon` : 'no icon'}`;
   }
 }
 
-for (const select of [alertTone, alertHeading, alertDismissible, alertOpen, alertActions]) {
+for (const select of [alertTone, alertHeading, alertDismissible, alertOpen, alertActions, alertIcon]) {
   select?.addEventListener('lm-change', updateAlertDemo);
 }
 updateAlertDemo();
@@ -4888,6 +5432,7 @@ const progressValue = document.querySelector<LmSelect>('#progress-value');
 const progressMax = document.querySelector<LmSelect>('#progress-max');
 const progressIndeterminate = document.querySelector<LmSelect>('#progress-indeterminate');
 const progressShowValue = document.querySelector<LmSelect>('#progress-show-value');
+const progressLabel = document.querySelector<LmSelect>('#progress-label');
 const progressStatus = document.querySelector<HTMLElement>('#progress-status');
 
 function updateProgressDemo(): void {
@@ -4898,10 +5443,11 @@ function updateProgressDemo(): void {
   progressDemo.value = Number(progressValue?.value || 0);
   progressDemo.indeterminate = progressIndeterminate?.value === 'yes';
   progressDemo.showValue = progressShowValue?.value === 'yes';
+  progressDemo.label = progressLabel?.value || 'Upload';
   if (progressStatus) {
     progressStatus.textContent = `${progressDemo.type} · ${progressDemo.tone} · ${
       progressDemo.indeterminate ? 'indeterminate' : `${progressDemo.value}/${progressDemo.max}`
-    } · ${progressDemo.showValue ? 'value shown' : 'value hidden'}`;
+    } · ${progressDemo.showValue ? 'value shown' : 'value hidden'} · ${progressDemo.label}`;
   }
 }
 
@@ -4912,6 +5458,7 @@ for (const select of [
   progressMax,
   progressIndeterminate,
   progressShowValue,
+  progressLabel,
 ]) {
   select?.addEventListener('lm-change', updateProgressDemo);
 }
@@ -4925,6 +5472,7 @@ const numberCurrencyDisplay = document.querySelector<LmSelect>('#number-currency
 const numberFraction = document.querySelector<LmSelect>('#number-fraction');
 const numberGrouping = document.querySelector<LmSelect>('#number-grouping');
 const numberLocale = document.querySelector<LmSelect>('#number-locale');
+const numberMinInteger = document.querySelector<LmSelect>('#number-min-integer');
 const numberStatus = document.querySelector<HTMLElement>('#number-status');
 
 function updateNumberDemo(): void {
@@ -4938,6 +5486,9 @@ function updateNumberDemo(): void {
     'symbol') as LmFormatNumber['currencyDisplay'];
   numberDemo.minimumFractionDigits = fraction;
   numberDemo.maximumFractionDigits = fraction;
+  numberDemo.minimumIntegerDigits = numberMinInteger?.value
+    ? Number(numberMinInteger.value)
+    : Number.NaN;
   numberDemo.noGrouping = numberGrouping?.value === 'no';
   numberDemo.locale = numberLocale?.value || '';
   if (numberStatus) {
@@ -4945,9 +5496,9 @@ function updateNumberDemo(): void {
       numberDemo.currency || 'no currency'
     } · ${numberDemo.currencyDisplay} · ${
       Number.isFinite(fraction) ? `${fraction} fraction digits` : 'locale fraction digits'
-    } · ${numberDemo.noGrouping ? 'no grouping' : 'grouped'} · ${
-      numberDemo.locale || 'active locale'
-    }`;
+    } · min integer ${Number.isFinite(numberDemo.minimumIntegerDigits) ? numberDemo.minimumIntegerDigits : 'locale'} · ${
+      numberDemo.noGrouping ? 'no grouping' : 'grouped'
+    } · ${numberDemo.locale || 'active locale'}`;
   }
 }
 
@@ -4959,6 +5510,7 @@ for (const select of [
   numberFraction,
   numberGrouping,
   numberLocale,
+  numberMinInteger,
 ]) {
   select?.addEventListener('lm-change', updateNumberDemo);
 }
@@ -5001,6 +5553,8 @@ const dateDay = document.querySelector<LmSelect>('#date-day');
 const dateYear = document.querySelector<LmSelect>('#date-year');
 const dateHour = document.querySelector<LmSelect>('#date-hour');
 const dateMinute = document.querySelector<LmSelect>('#date-minute');
+const dateSecond = document.querySelector<LmSelect>('#date-second');
+const dateEra = document.querySelector<LmSelect>('#date-era');
 const dateHourFormat = document.querySelector<LmSelect>('#date-hour-format');
 const dateZoneName = document.querySelector<LmSelect>('#date-zone-name');
 const dateStatus = document.querySelector<HTMLElement>('#date-status');
@@ -5016,13 +5570,17 @@ function updateDateDemo(): void {
   dateDemo.year = (dateYear?.value ?? 'numeric') as LmFormatDate['year'];
   dateDemo.hour = (dateHour?.value ?? '') as LmFormatDate['hour'];
   dateDemo.minute = (dateMinute?.value ?? '') as LmFormatDate['minute'];
+  dateDemo.second = (dateSecond?.value ?? '') as LmFormatDate['second'];
+  dateDemo.era = (dateEra?.value ?? '') as LmFormatDate['era'];
   dateDemo.hourFormat = (dateHourFormat?.value ?? 'auto') as LmFormatDate['hourFormat'];
   dateDemo.timeZoneName = (dateZoneName?.value ?? '') as LmFormatDate['timeZoneName'];
   if (dateStatus) {
     dateStatus.textContent = `${dateDemo.date || 'no date'} · ${dateDemo.locale || 'active locale'} · ${
       dateDemo.timeZone || 'local zone'
-    } · weekday ${dateDemo.weekday || 'none'} · month ${dateDemo.month} · ${
-      dateDemo.hour ? `hour ${dateDemo.hour}` : 'no hour'
+    } · weekday ${dateDemo.weekday || 'none'} · era ${dateDemo.era || 'none'} · month ${
+      dateDemo.month
+    } · ${dateDemo.hour ? `hour ${dateDemo.hour}` : 'no hour'} · ${
+      dateDemo.second ? `second ${dateDemo.second}` : 'no second'
     } · ${dateDemo.hourFormat} h · ${dateDemo.timeZoneName || 'no zone name'}`;
   }
 }
@@ -5037,6 +5595,8 @@ for (const select of [
   dateYear,
   dateHour,
   dateMinute,
+  dateSecond,
+  dateEra,
   dateHourFormat,
   dateZoneName,
 ]) {
@@ -5363,6 +5923,8 @@ const panelZoneLayout = document.querySelector<LmSelect>('#panel-zone-layout');
 const panelSelected = document.querySelector<LmSelect>('#panel-selected');
 const panelFlags = document.querySelector<LmSelect>('#panel-flags');
 const panelGap = document.querySelector<LmSelect>('#panel-gap');
+const panelSize = document.querySelector<LmSelect>('#panel-size');
+const panelRelocatable = document.querySelector<LmSelect>('#panel-relocatable');
 const panelsStatus = document.querySelector<HTMLElement>('#panels-status');
 
 function updatePanelsDemo(): void {
@@ -5371,8 +5933,10 @@ function updatePanelsDemo(): void {
     'horizontal') as LmPanelGroup['orientation'];
   panelGroupDemo.resizeModifier = (panelGroupModifier?.value ??
     'alt') as LmPanelGroup['resizeModifier'];
+  panelGroupDemo.relocatable = panelRelocatable?.value === 'yes';
   panelGroupDemo.style.setProperty('--lm-panel-divider-size', panelGap?.value || '8px');
   panelZoneDemo.layout = (panelZoneLayout?.value ?? 'tabs') as LmPanelZone['layout'];
+  panelZoneDemo.size = Number(panelSize?.value || 50);
   panelZoneDemo.select(panelSelected?.value || 'one');
   for (const panel of [panelOne, panelTwo]) {
     if (!panel) continue;
@@ -5390,7 +5954,11 @@ function updatePanelsDemo(): void {
         : panelZoneDemo.layout === 'stack'
           ? 'all panels visible'
           : 'no selection'
-    } · ${panelFlags?.value || 'no panel controls'} · gap ${panelGap?.value || '8px'}`;
+    } · ${panelFlags?.value || 'no panel controls'} · gap ${
+      panelGap?.value || '8px'
+    } · left size ${panelZoneDemo.size ?? 50}% · ${
+      panelGroupDemo.relocatable ? 'relocatable' : 'fixed panels'
+    }`;
   }
 }
 
@@ -5401,6 +5969,8 @@ for (const select of [
   panelSelected,
   panelFlags,
   panelGap,
+  panelSize,
+  panelRelocatable,
 ]) {
   select?.addEventListener('lm-change', updatePanelsDemo);
 }
@@ -5447,6 +6017,10 @@ for (const select of [
   select?.addEventListener('lm-change', updatePopoverDemo);
 }
 updatePopoverDemo();
+
+document.querySelector('#popover-toggle')?.addEventListener('click', () => {
+  popoverDemo?.toggle();
+});
 
 popoverDemo?.addEventListener('lm-open', (event) => {
   if (popoverStatus) {
@@ -5697,6 +6271,20 @@ for (const select of [
 }
 updateWindowDemo();
 
+document.querySelector('#window-center')?.addEventListener('click', () => {
+  windowDemo?.center();
+});
+windowDemo?.addEventListener('lm-move', () => {
+  if (windowStatus) {
+    windowStatus.textContent = `moved · ${Math.round(windowDemo.x)} / ${Math.round(windowDemo.y)}`;
+  }
+});
+windowDemo?.addEventListener('lm-resize', (event) => {
+  if (windowStatus) {
+    const detail = (event as CustomEvent<{ width: number; height: number }>).detail;
+    windowStatus.textContent = `resized · ${Math.round(detail.width)}×${Math.round(detail.height)}`;
+  }
+});
 windowDemo?.addEventListener('lm-close', () => {
   if (windowOpen) windowOpen.value = 'no';
   updateWindowDemo();
@@ -5708,21 +6296,36 @@ const datePickerConfirmation = document.querySelector<LmSelect>('#date-picker-co
 const datePickerValue = document.querySelector<LmSelect>('#date-picker-value');
 const datePickerLocale = document.querySelector<LmSelect>('#date-picker-locale');
 const datePickerState = document.querySelector<LmSelect>('#date-picker-state');
+const datePickerConstraints = document.querySelector<LmSelect>('#date-picker-constraints');
+const datePickerPlaceholder = document.querySelector<LmSelect>('#date-picker-placeholder');
+const datePickerHelp = document.querySelector<LmSelect>('#date-picker-help');
 const datePickerStatus = document.querySelector<HTMLElement>('#date-picker-status');
 
 function updateDatePickerDemo(): void {
   if (!datePickerDemo) return;
   const state = datePickerState?.value ?? 'normal';
+  const constraints = (datePickerConstraints?.value ?? 'none').split('|');
   datePickerDemo.presentation = (datePickerPresentation?.value ?? 'auto') as LmDatePicker['presentation'];
   datePickerDemo.confirmation = (datePickerConfirmation?.value ?? 'auto') as LmDatePicker['confirmation'];
   datePickerDemo.value = datePickerValue?.value || '';
   datePickerDemo.locale = datePickerLocale?.value || '';
+  datePickerDemo.min = constraints.length === 2 ? constraints[0]! : '';
+  datePickerDemo.max = constraints.length === 2 ? constraints[1]! : '';
+  datePickerDemo.placeholder = datePickerPlaceholder?.value || '';
+  datePickerDemo.helpText = datePickerHelp?.value || '';
+  datePickerDemo.required = state === 'required';
   datePickerDemo.disabled = state === 'disabled';
   datePickerDemo.invalid = state === 'invalid';
   if (datePickerStatus) {
     datePickerStatus.textContent = `${datePickerDemo.presentation} · ${datePickerDemo.confirmation} · ${
       datePickerDemo.value || 'no value'
-    } · ${datePickerDemo.locale || 'active locale'} · ${state}`;
+    } · ${datePickerDemo.locale || 'active locale'} · ${
+      datePickerDemo.min || datePickerDemo.max
+        ? `${datePickerDemo.min || '—'} → ${datePickerDemo.max || '—'}`
+        : 'no constraints'
+    } · ${datePickerDemo.placeholder || 'no placeholder'} · ${
+      datePickerDemo.helpText ? 'help' : 'no help'
+    } · ${state}`;
   }
 }
 
@@ -5732,6 +6335,9 @@ for (const select of [
   datePickerValue,
   datePickerLocale,
   datePickerState,
+  datePickerConstraints,
+  datePickerPlaceholder,
+  datePickerHelp,
 ]) {
   select?.addEventListener('lm-change', updateDatePickerDemo);
 }
@@ -5743,21 +6349,36 @@ const rangePickerConfirmation = document.querySelector<LmSelect>('#range-picker-
 const rangePickerStart = document.querySelector<LmSelect>('#range-picker-start');
 const rangePickerEnd = document.querySelector<LmSelect>('#range-picker-end');
 const rangePickerState = document.querySelector<LmSelect>('#range-picker-state');
+const rangePickerConstraints = document.querySelector<LmSelect>('#range-picker-constraints');
+const rangePickerPlaceholder = document.querySelector<LmSelect>('#range-picker-placeholder');
+const rangePickerHelp = document.querySelector<LmSelect>('#range-picker-help');
 const rangePickerStatus = document.querySelector<HTMLElement>('#range-picker-status');
 
 function updateRangePickerDemo(): void {
   if (!rangePickerDemo) return;
   const state = rangePickerState?.value ?? 'normal';
+  const constraints = (rangePickerConstraints?.value ?? 'none').split('|');
   rangePickerDemo.presentation = (rangePickerPresentation?.value ?? 'auto') as LmDateRangePicker['presentation'];
   rangePickerDemo.confirmation = (rangePickerConfirmation?.value ?? 'auto') as LmDateRangePicker['confirmation'];
   rangePickerDemo.start = rangePickerStart?.value || '';
   rangePickerDemo.end = rangePickerEnd?.value || '';
+  rangePickerDemo.min = constraints.length === 2 ? constraints[0]! : '';
+  rangePickerDemo.max = constraints.length === 2 ? constraints[1]! : '';
+  rangePickerDemo.placeholder = rangePickerPlaceholder?.value || '';
+  rangePickerDemo.helpText = rangePickerHelp?.value || '';
+  rangePickerDemo.required = state === 'required';
   rangePickerDemo.disabled = state === 'disabled';
   rangePickerDemo.invalid = state === 'invalid';
   if (rangePickerStatus) {
     rangePickerStatus.textContent = `${rangePickerDemo.presentation} · ${
       rangePickerDemo.confirmation
-    } · ${rangePickerDemo.start || '—'} → ${rangePickerDemo.end || '—'} · ${state}`;
+    } · ${rangePickerDemo.start || '—'} → ${rangePickerDemo.end || '—'} · ${
+      rangePickerDemo.min || rangePickerDemo.max
+        ? `${rangePickerDemo.min || '—'} → ${rangePickerDemo.max || '—'}`
+        : 'no constraints'
+    } · ${rangePickerDemo.placeholder || 'no placeholder'} · ${
+      rangePickerDemo.helpText ? 'help' : 'no help'
+    } · ${state}`;
   }
 }
 
@@ -5767,6 +6388,9 @@ for (const select of [
   rangePickerStart,
   rangePickerEnd,
   rangePickerState,
+  rangePickerConstraints,
+  rangePickerPlaceholder,
+  rangePickerHelp,
 ]) {
   select?.addEventListener('lm-change', updateRangePickerDemo);
 }
@@ -5779,18 +6403,29 @@ const timePickerPrecision = document.querySelector<LmSelect>('#time-picker-preci
 const timePickerStep = document.querySelector<LmSelect>('#time-picker-step');
 const timePickerHourFormat = document.querySelector<LmSelect>('#time-picker-hour-format');
 const timePickerState = document.querySelector<LmSelect>('#time-picker-state');
+const timePickerConstraints = document.querySelector<LmSelect>('#time-picker-constraints');
+const timePickerPlaceholder = document.querySelector<LmSelect>('#time-picker-placeholder');
+const timePickerHelp = document.querySelector<LmSelect>('#time-picker-help');
 const timePickerStatus = document.querySelector<HTMLElement>('#time-picker-status');
 
 function updateTimePickerDemo(): void {
   if (!timePickerDemo) return;
   const state = timePickerState?.value ?? 'normal';
   const precision = (timePickerPrecision?.value ?? 'minute') as LmTimePicker['precision'];
+  const constraints = (timePickerConstraints?.value ?? 'none').split('|');
   timePickerDemo.presentation = (timePickerPresentation?.value ?? 'auto') as LmTimePicker['presentation'];
   timePickerDemo.confirmation = (timePickerConfirmation?.value ?? 'auto') as LmTimePicker['confirmation'];
   timePickerDemo.precision = precision;
   timePickerDemo.step = Number(timePickerStep?.value || 15);
   timePickerDemo.hourFormat = (timePickerHourFormat?.value ?? 'auto') as LmTimePicker['hourFormat'];
-  timePickerDemo.value = precision === 'second' ? '09:30:00' : '09:30';
+  timePickerDemo.min = constraints.length === 2 ? constraints[0]! : '';
+  timePickerDemo.max = constraints.length === 2 ? constraints[1]! : '';
+  timePickerDemo.placeholder = timePickerPlaceholder?.value || '';
+  timePickerDemo.helpText = timePickerHelp?.value || '';
+  if (!timePickerDemo.value) {
+    timePickerDemo.value = precision === 'second' ? '09:30:00' : '09:30';
+  }
+  timePickerDemo.required = state === 'required';
   timePickerDemo.disabled = state === 'disabled';
   timePickerDemo.invalid = state === 'invalid';
   if (timePickerStatus) {
@@ -5798,7 +6433,9 @@ function updateTimePickerDemo(): void {
       timePickerDemo.confirmation
     } · ${precision} · step ${timePickerDemo.step} · ${
       timePickerDemo.hourFormat
-    } h · ${timePickerDemo.value} · ${state}`;
+    } h · ${timePickerDemo.min || timePickerDemo.max ? `${timePickerDemo.min || '—'} → ${timePickerDemo.max || '—'}` : 'no constraints'} · ${
+      timePickerDemo.placeholder || 'no placeholder'
+    } · ${timePickerDemo.helpText ? 'help' : 'no help'} · ${timePickerDemo.value} · ${state}`;
   }
 }
 
@@ -5809,6 +6446,9 @@ for (const select of [
   timePickerStep,
   timePickerHourFormat,
   timePickerState,
+  timePickerConstraints,
+  timePickerPlaceholder,
+  timePickerHelp,
 ]) {
   select?.addEventListener('lm-change', updateTimePickerDemo);
 }
@@ -5821,6 +6461,8 @@ const zonePickerValue = document.querySelector<LmSelect>('#zone-picker-value');
 const zonePickerLabelFormat = document.querySelector<LmSelect>('#zone-picker-label-format');
 const zonePickerShowOffset = document.querySelector<LmSelect>('#zone-picker-show-offset');
 const zonePickerState = document.querySelector<LmSelect>('#zone-picker-state');
+const zonePickerPlaceholder = document.querySelector<LmSelect>('#zone-picker-placeholder');
+const zonePickerHelp = document.querySelector<LmSelect>('#zone-picker-help');
 const zonePickerStatus = document.querySelector<HTMLElement>('#zone-picker-status');
 
 function updateZonePickerDemo(): void {
@@ -5831,6 +6473,9 @@ function updateZonePickerDemo(): void {
   zonePickerDemo.value = zonePickerValue?.value || '';
   zonePickerDemo.labelFormat = (zonePickerLabelFormat?.value ?? 'full') as LmTimeZonePicker['labelFormat'];
   zonePickerDemo.showOffset = zonePickerShowOffset?.value === 'yes';
+  zonePickerDemo.placeholder = zonePickerPlaceholder?.value || '';
+  zonePickerDemo.helpText = zonePickerHelp?.value || '';
+  zonePickerDemo.required = state === 'required';
   zonePickerDemo.disabled = state === 'disabled';
   zonePickerDemo.invalid = state === 'invalid';
   if (zonePickerStatus) {
@@ -5838,6 +6483,8 @@ function updateZonePickerDemo(): void {
       zonePickerDemo.confirmation
     } · ${zonePickerDemo.value || 'no zone'} · ${zonePickerDemo.labelFormat} · ${
       zonePickerDemo.showOffset ? 'offset shown' : 'no offset'
+    } · ${zonePickerDemo.placeholder || 'no placeholder'} · ${
+      zonePickerDemo.helpText ? 'help' : 'no help'
     } · ${state}`;
   }
 }
@@ -5849,6 +6496,8 @@ for (const select of [
   zonePickerLabelFormat,
   zonePickerShowOffset,
   zonePickerState,
+  zonePickerPlaceholder,
+  zonePickerHelp,
 ]) {
   select?.addEventListener('lm-change', updateZonePickerDemo);
 }
@@ -5861,6 +6510,8 @@ const colorPickerFormat = document.querySelector<LmSelect>('#color-picker-format
 const colorPickerAlpha = document.querySelector<LmSelect>('#color-picker-alpha');
 const colorPickerValue = document.querySelector<LmSelect>('#color-picker-value');
 const colorPickerState = document.querySelector<LmSelect>('#color-picker-state');
+const colorPickerPlaceholder = document.querySelector<LmSelect>('#color-picker-placeholder');
+const colorPickerHelp = document.querySelector<LmSelect>('#color-picker-help');
 const colorPickerStatus = document.querySelector<HTMLElement>('#color-picker-status');
 let colorStatusVersion = 0;
 
@@ -5873,6 +6524,9 @@ function updateColorPickerDemo(): void {
   colorPickerDemo.alpha = colorPickerAlpha?.value === 'yes';
   colorPickerDemo.value = colorPickerValue?.value || '';
   colorPickerDemo.presets = ['#16181d', '#4666e0', '#16a34a', '#dc2626'];
+  colorPickerDemo.placeholder = colorPickerPlaceholder?.value || '';
+  colorPickerDemo.helpText = colorPickerHelp?.value || '';
+  colorPickerDemo.required = state === 'required';
   colorPickerDemo.disabled = state === 'disabled';
   colorPickerDemo.invalid = state === 'invalid';
   const version = ++colorStatusVersion;
@@ -5882,6 +6536,8 @@ function updateColorPickerDemo(): void {
       colorPickerDemo.confirmation
     } · ${colorPickerDemo.format} · ${colorPickerDemo.alpha ? 'alpha' : 'opaque'} · ${
       colorPickerDemo.value || 'no color'
+    } · ${colorPickerDemo.placeholder || 'no placeholder'} · ${
+      colorPickerDemo.helpText ? 'help' : 'no help'
     } · ${state}`;
   });
 }
@@ -5893,6 +6549,8 @@ for (const select of [
   colorPickerAlpha,
   colorPickerValue,
   colorPickerState,
+  colorPickerPlaceholder,
+  colorPickerHelp,
 ]) {
   select?.addEventListener('lm-change', updateColorPickerDemo);
 }
