@@ -342,6 +342,23 @@ body {
   inline-size: min(100%, 19rem);
 }
 
+.divider-stage {
+  display: grid;
+  gap: var(--lm-space-2);
+  align-items: center;
+  min-block-size: 3rem;
+  margin-block-start: var(--lm-space-3);
+}
+
+.divider-stage[data-orientation='vertical'] {
+  display: flex;
+  gap: var(--lm-space-3);
+}
+
+.divider-stage[data-orientation='vertical'] lm-divider {
+  align-self: stretch;
+}
+
 .muted {
   color: var(--lm-color-text-muted);
   font-size: var(--lm-text-sm-size);

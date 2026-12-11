@@ -1,10 +1,15 @@
 import { ReorderGesture, resolveViewport, type ViewportMode } from '@lumbre-ui/core';
 import type {
+  LmBadge,
+  LmDivider,
   LmFileIcon,
   LmFilePreview,
   LmFlag,
+  LmIcon,
   LmMenu,
+  LmScrollbar,
   LmSelect,
+  LmSpinner,
   LmTab,
   LmPanel,
   LmPanelGroup,
@@ -707,6 +712,12 @@ const demos = `
           <option value="au">Australia</option>
           <option value="ca">Canada</option>
           <option value="eu">European Union</option>
+          <option value="zz">Unknown (zz)</option>
+        </lm-select>
+        <lm-select id="flag-label" label="Accessible name" value="auto">
+          <option value="auto">Country name</option>
+          <option value="none">None (decorative)</option>
+          <option value="custom">Custom label</option>
         </lm-select>
         <lm-select id="flag-shape" label="Shape" value="rect">
           <option value="rect">Rect</option>
@@ -740,7 +751,38 @@ const demos = `
 
     <section class="section" data-page="scrollbar">
       <h2>Scrollbar</h2>
-      <lm-scrollbar label="Scrollable activity" class="scroll-demo" style="max-block-size: 10rem">
+      <div class="demo-controls">
+        <lm-select id="scrollbar-label" label="Label" value="Activity log">
+          <option value="Activity log">Activity log</option>
+          <option value="none">None (decorative region)</option>
+        </lm-select>
+        <lm-select id="scrollbar-focusable" label="Focusable" value="yes">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </lm-select>
+        <lm-select id="scrollbar-width" label="Firefox width" value="auto">
+          <option value="auto">Auto</option>
+          <option value="thin">Thin</option>
+          <option value="none">None</option>
+        </lm-select>
+        <lm-select id="scrollbar-gutter" label="Gutter" value="stable">
+          <option value="auto">Auto</option>
+          <option value="stable">Stable</option>
+          <option value="both-edges">Both edges</option>
+        </lm-select>
+        <lm-select id="scrollbar-size" label="Chromium/WebKit size" value="0.5rem">
+          <option value="0.25rem">Small</option>
+          <option value="0.5rem">Medium</option>
+          <option value="0.75rem">Large</option>
+        </lm-select>
+        <lm-select id="scrollbar-overscroll" label="Overscroll" value="auto">
+          <option value="auto">Auto</option>
+          <option value="contain">Contain</option>
+          <option value="none">None</option>
+        </lm-select>
+      </div>
+      <p id="scrollbar-status" class="muted" style="margin-block-start: var(--lm-space-3)"></p>
+      <lm-scrollbar id="scrollbar-demo" label="Activity log" class="scroll-demo" style="max-block-size: 10rem">
         <p>Entry 1 · Build finished</p>
         <p>Entry 2 · Deployment queued</p>
         <p>Entry 3 · Tests passed</p>
@@ -1021,7 +1063,40 @@ const demos = `
 
     <section class="section" data-page="badge">
       <h2>Badge</h2>
-      <div class="row">
+      <div class="demo-controls">
+        <lm-select id="badge-tone" label="Tone" value="success">
+          <option value="neutral">Neutral</option>
+          <option value="primary">Primary</option>
+          <option value="success">Success</option>
+          <option value="warning">Warning</option>
+          <option value="danger">Danger</option>
+        </lm-select>
+        <lm-select id="badge-variant" label="Variant" value="soft">
+          <option value="solid">Solid</option>
+          <option value="soft">Soft</option>
+          <option value="outline">Outline</option>
+        </lm-select>
+        <lm-select id="badge-size" label="Size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="badge-pill" label="Pill" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="badge-content" label="Content" value="Active">
+          <option value="New">New</option>
+          <option value="Active">Active</option>
+          <option value="3 failed">3 failed</option>
+          <option value="Long status label">Long status label</option>
+        </lm-select>
+      </div>
+      <div class="row" style="margin-block-start: var(--lm-space-3)">
+        <lm-badge id="badge-demo" tone="success">Active</lm-badge>
+        <span id="badge-status" class="muted"></span>
+      </div>
+      <div class="row" style="margin-block-start: var(--lm-space-4)">
         <lm-badge>Neutral</lm-badge>
         <lm-badge tone="primary">Primary</lm-badge>
         <lm-badge tone="success">Active</lm-badge>
@@ -1038,6 +1113,27 @@ const demos = `
 
     <section class="section" data-page="divider">
       <h2>Divider</h2>
+      <div class="demo-controls">
+        <lm-select id="divider-orientation" label="Orientation" value="horizontal">
+          <option value="horizontal">Horizontal</option>
+          <option value="vertical">Vertical</option>
+        </lm-select>
+        <lm-select id="divider-decorative" label="Decorative" value="no">
+          <option value="no">No (separator)</option>
+          <option value="yes">Yes (presentation)</option>
+        </lm-select>
+        <lm-select id="divider-thickness" label="Thickness" value="1px">
+          <option value="1px">1 px</option>
+          <option value="2px">2 px</option>
+          <option value="4px">4 px</option>
+        </lm-select>
+      </div>
+      <div class="divider-stage" id="divider-stage" data-orientation="horizontal">
+        <span>Section above</span>
+        <lm-divider id="divider-demo"></lm-divider>
+        <span>Section below</span>
+      </div>
+      <p id="divider-status" class="muted" style="margin-block-start: var(--lm-space-3)"></p>
       <lm-column gap="md">
         <span>Section above</span>
         <lm-divider></lm-divider>
@@ -1304,7 +1400,60 @@ const demos = `
       <router-demo></router-demo>
     </section>
 
-    <section class="section" data-page="icon spinner primitives">
+    <section class="section" data-page="icon">
+      <h2>Icon</h2>
+      <div class="demo-controls">
+        <lm-select id="icon-name" label="Name" value="search">
+          <option value="search">search</option>
+          <option value="check">check</option>
+          <option value="chevron-down">chevron-down</option>
+          <option value="chevron-left">chevron-left</option>
+          <option value="chevron-right">chevron-right</option>
+          <option value="plus">plus</option>
+          <option value="x">x</option>
+        </lm-select>
+        <lm-select id="icon-size" label="Size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="icon-flip" label="Flip" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="icon-label" label="Accessible name" value="auto">
+          <option value="auto">Icon name</option>
+          <option value="none">None (decorative)</option>
+          <option value="custom">Custom: Search</option>
+        </lm-select>
+      </div>
+      <div class="row" style="margin-block-start: var(--lm-space-3)">
+        <lm-icon id="icon-demo" name="search" size="md" label="Search"></lm-icon>
+        <span id="icon-status" class="muted"></span>
+      </div>
+    </section>
+
+    <section class="section" data-page="spinner">
+      <h2>Spinner</h2>
+      <div class="demo-controls">
+        <lm-select id="spinner-size" label="Size" value="md">
+          <option value="sm">Small</option>
+          <option value="md">Medium</option>
+          <option value="lg">Large</option>
+        </lm-select>
+        <lm-select id="spinner-label" label="Status message" value="default">
+          <option value="default">Default (localized Loading)</option>
+          <option value="Loading accounts">Loading accounts</option>
+          <option value="Saving changes">Saving changes</option>
+        </lm-select>
+      </div>
+      <div class="row" style="margin-block-start: var(--lm-space-3)">
+        <lm-spinner id="spinner-demo"></lm-spinner>
+        <span id="spinner-status" class="muted"></span>
+      </div>
+    </section>
+
+    <section class="section" data-page="primitives">
       <h2>Primitives</h2>
       <div class="row">
         <lm-icon name="search" label="Search"></lm-icon>
@@ -1516,6 +1665,150 @@ filePreviewPicker?.addEventListener('lm-change', (event) => {
 
 updateFilePreviewDemo();
 
+const badgeDemo = document.querySelector<LmBadge>('#badge-demo');
+const badgeTone = document.querySelector<LmSelect>('#badge-tone');
+const badgeVariant = document.querySelector<LmSelect>('#badge-variant');
+const badgeSize = document.querySelector<LmSelect>('#badge-size');
+const badgePill = document.querySelector<LmSelect>('#badge-pill');
+const badgeContent = document.querySelector<LmSelect>('#badge-content');
+const badgeStatus = document.querySelector<HTMLElement>('#badge-status');
+
+function updateBadgeDemo(): void {
+  if (!badgeDemo) return;
+  badgeDemo.tone = (badgeTone?.value ?? 'neutral') as LmBadge['tone'];
+  badgeDemo.variant = (badgeVariant?.value ?? 'soft') as LmBadge['variant'];
+  badgeDemo.size = (badgeSize?.value ?? 'md') as LmBadge['size'];
+  badgeDemo.pill = badgePill?.value === 'yes';
+  badgeDemo.textContent = badgeContent?.value || 'New';
+  if (badgeStatus) {
+    badgeStatus.textContent = `${badgeDemo.tone} · ${badgeDemo.variant} · ${badgeDemo.size} · ${
+      badgeDemo.pill ? 'pill' : 'rect'
+    }`;
+  }
+}
+
+for (const select of [badgeTone, badgeVariant, badgeSize, badgePill, badgeContent]) {
+  select?.addEventListener('lm-change', updateBadgeDemo);
+}
+updateBadgeDemo();
+
+const dividerDemo = document.querySelector<LmDivider>('#divider-demo');
+const dividerStage = document.querySelector<HTMLElement>('#divider-stage');
+const dividerOrientation = document.querySelector<LmSelect>('#divider-orientation');
+const dividerDecorative = document.querySelector<LmSelect>('#divider-decorative');
+const dividerThickness = document.querySelector<LmSelect>('#divider-thickness');
+const dividerStatus = document.querySelector<HTMLElement>('#divider-status');
+
+function updateDividerDemo(): void {
+  if (!dividerDemo) return;
+  const orientation = dividerOrientation?.value === 'vertical' ? 'vertical' : 'horizontal';
+  const decorative = dividerDecorative?.value === 'yes';
+  const thickness = dividerThickness?.value || '1px';
+  dividerDemo.vertical = orientation === 'vertical';
+  dividerDemo.decorative = decorative;
+  dividerDemo.style.setProperty('--lm-divider-thickness', thickness);
+  if (dividerStage) dividerStage.dataset.orientation = orientation;
+  if (dividerStatus) {
+    dividerStatus.textContent = `${orientation} · ${
+      decorative ? 'presentation (decorative)' : 'separator'
+    } · ${thickness}`;
+  }
+}
+
+for (const select of [dividerOrientation, dividerDecorative, dividerThickness]) {
+  select?.addEventListener('lm-change', updateDividerDemo);
+}
+updateDividerDemo();
+
+const iconDemo = document.querySelector<LmIcon>('#icon-demo');
+const iconName = document.querySelector<LmSelect>('#icon-name');
+const iconSize = document.querySelector<LmSelect>('#icon-size');
+const iconFlip = document.querySelector<LmSelect>('#icon-flip');
+const iconLabel = document.querySelector<LmSelect>('#icon-label');
+const iconStatus = document.querySelector<HTMLElement>('#icon-status');
+
+function updateIconDemo(): void {
+  if (!iconDemo) return;
+  const name = iconName?.value || 'search';
+  const labelMode = iconLabel?.value ?? 'auto';
+  iconDemo.name = name;
+  iconDemo.size = (iconSize?.value ?? 'md') as LmIcon['size'];
+  iconDemo.flip = iconFlip?.value === 'yes';
+  iconDemo.label = labelMode === 'none' ? '' : labelMode === 'custom' ? 'Search' : name;
+  if (iconStatus) {
+    iconStatus.textContent = `${name} · ${iconDemo.size} · ${
+      iconDemo.flip ? 'flipped' : 'normal'
+    } · ${iconDemo.label ? `label: ${iconDemo.label}` : 'decorative'}`;
+  }
+}
+
+for (const select of [iconName, iconSize, iconFlip, iconLabel]) {
+  select?.addEventListener('lm-change', updateIconDemo);
+}
+updateIconDemo();
+
+const scrollDemo = document.querySelector<LmScrollbar>('#scrollbar-demo');
+const scrollLabel = document.querySelector<LmSelect>('#scrollbar-label');
+const scrollFocusable = document.querySelector<LmSelect>('#scrollbar-focusable');
+const scrollWidth = document.querySelector<LmSelect>('#scrollbar-width');
+const scrollGutter = document.querySelector<LmSelect>('#scrollbar-gutter');
+const scrollSize = document.querySelector<LmSelect>('#scrollbar-size');
+const scrollOverscroll = document.querySelector<LmSelect>('#scrollbar-overscroll');
+const scrollStatus = document.querySelector<HTMLElement>('#scrollbar-status');
+
+function updateScrollbarDemo(): void {
+  if (!scrollDemo) return;
+  const label = scrollLabel?.value && scrollLabel.value !== 'none' ? scrollLabel.value : '';
+  const focusable = scrollFocusable?.value !== 'no';
+  const width = scrollWidth?.value || 'auto';
+  const gutter = scrollGutter?.value || 'auto';
+  const size = scrollSize?.value || '0.5rem';
+  const overscroll = scrollOverscroll?.value || 'auto';
+  scrollDemo.label = label;
+  scrollDemo.focusable = focusable;
+  scrollDemo.style.setProperty('--lm-scrollbar-width', width);
+  scrollDemo.style.setProperty('--lm-scrollbar-gutter', gutter);
+  scrollDemo.style.setProperty('--lm-scrollbar-size', size);
+  scrollDemo.style.setProperty('--lm-scrollbar-overscroll', overscroll);
+  if (scrollStatus) {
+    scrollStatus.textContent = `${label || 'no label'} · ${
+      focusable ? 'focusable' : 'not focusable'
+    } · width ${width} · gutter ${gutter} · size ${size} · overscroll ${overscroll}`;
+  }
+}
+
+for (const select of [
+  scrollLabel,
+  scrollFocusable,
+  scrollWidth,
+  scrollGutter,
+  scrollSize,
+  scrollOverscroll,
+]) {
+  select?.addEventListener('lm-change', updateScrollbarDemo);
+}
+updateScrollbarDemo();
+
+const spinnerDemo = document.querySelector<LmSpinner>('#spinner-demo');
+const spinnerSize = document.querySelector<LmSelect>('#spinner-size');
+const spinnerLabel = document.querySelector<LmSelect>('#spinner-label');
+const spinnerStatus = document.querySelector<HTMLElement>('#spinner-status');
+
+function updateSpinnerDemo(): void {
+  if (!spinnerDemo) return;
+  const label = spinnerLabel?.value === 'default' ? '' : spinnerLabel?.value || '';
+  spinnerDemo.size = (spinnerSize?.value ?? 'md') as LmSpinner['size'];
+  spinnerDemo.label = label;
+  if (spinnerStatus) {
+    spinnerStatus.textContent = `${spinnerDemo.size} · ${label || 'default Loading message'}`;
+  }
+}
+
+for (const select of [spinnerSize, spinnerLabel]) {
+  select?.addEventListener('lm-change', updateSpinnerDemo);
+}
+updateSpinnerDemo();
+
 const FLAG_NAMES: Record<string, string> = {
   es: 'Spain',
   fr: 'France',
@@ -1533,10 +1826,12 @@ const FLAG_NAMES: Record<string, string> = {
   au: 'Australia',
   ca: 'Canada',
   eu: 'European Union',
+  zz: 'Unknown country',
 };
 
 const flagDemo = document.querySelector<LmFlag>('#flag-demo');
 const flagCountry = document.querySelector<LmSelect>('#flag-country');
+const flagLabel = document.querySelector<LmSelect>('#flag-label');
 const flagShape = document.querySelector<LmSelect>('#flag-shape');
 const flagSize = document.querySelector<LmSelect>('#flag-size');
 const flagStatus = document.querySelector<HTMLElement>('#flag-status');
@@ -1544,16 +1839,24 @@ const flagStatus = document.querySelector<HTMLElement>('#flag-status');
 function updateFlagDemo(): void {
   if (!flagDemo) return;
   const country = flagCountry?.value || 'es';
+  const labelMode = flagLabel?.value ?? 'auto';
   flagDemo.country = country;
-  flagDemo.label = FLAG_NAMES[country] ?? country;
+  flagDemo.label =
+    labelMode === 'none'
+      ? ''
+      : labelMode === 'custom'
+        ? 'Country flag'
+        : (FLAG_NAMES[country] ?? country);
   flagDemo.shape = (flagShape?.value ?? 'rect') as LmFlag['shape'];
   flagDemo.size = (flagSize?.value ?? 'md') as LmFlag['size'];
   if (flagStatus) {
-    flagStatus.textContent = `${country} · ${flagDemo.shape} · ${flagDemo.size}`;
+    flagStatus.textContent = `${country} · ${flagDemo.shape} · ${flagDemo.size} · ${
+      flagDemo.label ? `label: ${flagDemo.label}` : 'decorative'
+    }`;
   }
 }
 
-for (const select of [flagCountry, flagShape, flagSize]) {
+for (const select of [flagCountry, flagLabel, flagShape, flagSize]) {
   select?.addEventListener('lm-change', updateFlagDemo);
 }
 updateFlagDemo();
