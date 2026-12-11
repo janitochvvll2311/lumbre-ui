@@ -80,8 +80,17 @@ every public component with `@lit-labs/ssr`. It checks:
   client-only;
 - no render path touches `window` or `document`.
 
-Hydration tests remain a separate step; the smoke test catches browser globals
-in constructors, module scope and the render path.
+The smoke test catches browser globals in constructors, module scope and the
+render path.
+
+## Hydration tests
+
+`packages/components/src/ssr-hydration.browser.test.ts` hydrates markup produced
+by `@lit-labs/ssr`. Fixtures live in `test-utils/ssr-fixtures.ts` and are rendered
+in the Vite Node process at `/__ssr-fixture`; the browser only receives finished
+declarative-shadow-DOM HTML. The test covers initial form values, server-node
+preservation, focus preservation and client-only overlay surfaces. It runs when
+the browser supports `setHTMLUnsafe` and is skipped otherwise.
 
 ## Size budget
 

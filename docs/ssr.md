@@ -89,7 +89,9 @@ Nuxt is validated after the Vue wrapper exists.
 
 - SSR smoke test for every component in `packages/components/src/ssr.test.ts` (Node + `@lit-labs/ssr`).
 - Markup snapshot for stable components.
-- Hydration test: no mismatch warnings, no duplicated nodes, no lost focus.
+- Hydration test: no mismatch warnings, no duplicated nodes, no lost focus. The
+  browser suite in `packages/components/src/ssr-hydration.browser.test.ts` covers
+  initial form values, server-node preservation and focus.
 - Overlay test: trigger renders on the server, surface mounts on the client.
 - Viewport test: correct `data-viewport` in the initial HTML.
 
