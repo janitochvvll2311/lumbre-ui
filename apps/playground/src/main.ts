@@ -3063,7 +3063,7 @@ const demos = `
           <option value="yes">Yes</option>
           <option value="no">No</option>
         </lm-select>
-        <lm-select id="toast-action" label="Action" value="no">
+        <lm-select id="toast-config-action" label="Action" value="no">
           <option value="no">None</option>
           <option value="yes">Undo button</option>
         </lm-select>
@@ -5487,9 +5487,11 @@ for (const select of [dialogLayout, dialogLabel, dialogDismissible, dialogOpen])
 updateDialogDemo();
 
 dialogDemo?.addEventListener('lm-open', (event) => {
+  if (dialogOpen) dialogOpen.value = 'yes';
   if (dialogStatus) dialogStatus.textContent = `open · ${(event as CustomEvent).detail.layout}`;
 });
 dialogDemo?.addEventListener('lm-close', (event) => {
+  if (dialogOpen) dialogOpen.value = 'no';
   if (dialogStatus) dialogStatus.textContent = `close · ${(event as CustomEvent).detail.reason}`;
 });
 document.querySelector('#dialog-config-cancel')?.addEventListener('click', () => dialogDemo?.hide());
@@ -5525,12 +5527,14 @@ for (const select of [drawerPlacement, drawerSize, drawerLabel, drawerDismissibl
 updateDrawerDemo();
 
 drawerDemo?.addEventListener('lm-open', (event) => {
+  if (drawerOpen) drawerOpen.value = 'yes';
   if (drawerStatus) {
     const detail = (event as CustomEvent<{ placement: string; size: string }>).detail;
     drawerStatus.textContent = `open · ${detail.placement} · ${detail.size}`;
   }
 });
 drawerDemo?.addEventListener('lm-close', (event) => {
+  if (drawerOpen) drawerOpen.value = 'no';
   if (drawerStatus) drawerStatus.textContent = `close · ${(event as CustomEvent).detail.reason}`;
 });
 document.querySelector('#drawer-config-close')?.addEventListener('click', () => drawerDemo?.hide());
@@ -5541,7 +5545,7 @@ const toastMax = document.querySelector<LmSelect>('#toast-max');
 const toastDuration = document.querySelector<LmSelect>('#toast-duration');
 const toastTone = document.querySelector<LmSelect>('#toast-tone');
 const toastDismissible = document.querySelector<LmSelect>('#toast-dismissible');
-const toastAction = document.querySelector<LmSelect>('#toast-action');
+const toastAction = document.querySelector<LmSelect>('#toast-config-action');
 const toastConfigStatus = document.querySelector<HTMLElement>('#toast-config-status');
 
 function updateToastDemo(): void {
@@ -5629,9 +5633,11 @@ for (const select of [
 updateTooltipDemo();
 
 tooltipDemo?.addEventListener('lm-open', () => {
+  if (tooltipOpen) tooltipOpen.value = 'yes';
   if (tooltipStatus) tooltipStatus.textContent = `open · ${tooltipDemo.content}`;
 });
 tooltipDemo?.addEventListener('lm-close', () => {
+  if (tooltipOpen) tooltipOpen.value = 'no';
   if (tooltipStatus) tooltipStatus.textContent = `close · ${tooltipDemo.content}`;
 });
 
@@ -5690,6 +5696,11 @@ for (const select of [
   select?.addEventListener('lm-change', updateWindowDemo);
 }
 updateWindowDemo();
+
+windowDemo?.addEventListener('lm-close', () => {
+  if (windowOpen) windowOpen.value = 'no';
+  updateWindowDemo();
+});
 
 const datePickerDemo = document.querySelector<LmDatePicker>('#date-picker-demo');
 const datePickerPresentation = document.querySelector<LmSelect>('#date-picker-presentation');
@@ -5884,14 +5895,23 @@ for (const select of [
 }
 updateColorPickerDemo();
 
+const routerDemo = document.querySelector('router-demo');
 const routerPath = document.querySelector<LmSelect>('#router-path');
 const routerStatus = document.querySelector<HTMLElement>('#router-status');
 
+function keepPlaygroundRoute(): void {
+  if (window.location.hash === '#/router') return;
+  const target = `${window.location.pathname}${window.location.search}#/router`;
+  window.history.replaceState(window.history.state, '', target);
+}
+
+routerDemo?.addEventListener('click', () => {
+  window.setTimeout(keepPlaygroundRoute, 0);
+});
+
 routerPath?.addEventListener('lm-change', () => {
   const path = routerPath?.value || '/';
-  const link = document
-    .querySelector('router-demo')
-    ?.shadowRoot?.querySelector<HTMLAnchorElement>(`a[href="${path}"]`);
+  const link = routerDemo?.shadowRoot?.querySelector<HTMLAnchorElement>(`a[href="${path}"]`);
   link?.click();
   if (routerStatus) routerStatus.textContent = `navigating to ${path}`;
 });
