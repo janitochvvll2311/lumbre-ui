@@ -4512,7 +4512,7 @@ function updateFormDemo(): void {
   formDemo.noValidate = formNovalidate?.value === 'yes';
   if (formMethod?.value) formDemo.setAttribute('method', formMethod.value);
   else formDemo.removeAttribute('method');
-  if (formAction?.value) formDemo.setAttribute('action', formAction.value);
+  if (formAction?.value === '/save') formDemo.setAttribute('action', '/save');
   else formDemo.removeAttribute('action');
   if (formStatus) {
     formStatus.textContent = `${formDemo.noValidate ? 'novalidate' : 'validated'} · ${
