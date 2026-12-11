@@ -33042,7 +33042,13 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the node shows an expand control.",
+              "description": "Whether the node shows an expand control.\n\nThe first render ignores nested light-DOM children so the server and the\nclient agree during hydration. `firstUpdated` requests a second render\nwhen nested items are present.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
               "readonly": true
             },
             {

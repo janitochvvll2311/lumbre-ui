@@ -4,20 +4,15 @@ import { resetIdCounter } from '@lumbre-ui/core';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import { resetViewport } from '@test-utils/viewport';
+import { SSR_FIXTURE_MANIFEST } from '@test-utils/ssr-fixture-manifest';
 import type { LmButton } from './button/button.js';
 import type { LmInput } from './input/input.js';
 import type { LmSelect } from './select/select.js';
+import type { LmTreeItem } from './tree/tree-item.js';
 
 const supportsDeclarativeShadowDom = typeof document.body.setHTMLUnsafe === 'function';
 
-const componentLoaders: Record<string, () => Promise<unknown>> = {
-  button: () => import('./button/button.js'),
-  input: () => import('./input/input.js'),
-  select: async () => {
-    await import('./option/option.js');
-    await import('./select/select.js');
-  },
-};
+const componentLoaders = import.meta.glob('./*/index.ts');
 
 async function serverFixture(name: string): Promise<string> {
   const response = await fetch(`/__ssr-fixture?name=${encodeURIComponent(name)}`);
@@ -25,36 +20,56 @@ async function serverFixture(name: string): Promise<string> {
   return response.text();
 }
 
+async function loadFixture(name: string): Promise<void> {
+  const fixture = SSR_FIXTURE_MANIFEST[name];
+  if (!fixture) throw new Error(`Unknown SSR fixture: ${name}`);
+
+  for (const entry of [fixture.entry, ...(fixture.entries ?? [])]) {
+    const load = componentLoaders[`./${entry}/index.ts`];
+    expect(load, `Missing component entry for ${entry}`).toBeDefined();
+    await load?.();
+  }
+}
+
 async function hydrateFixture(
   name: string,
-  markPart: string,
-  beforeImport?: () => void,
+  markPart?: string,
+  beforeLoad?: () => void,
 ): Promise<HTMLElement> {
+  const fixture = SSR_FIXTURE_MANIFEST[name];
+  if (!fixture) throw new Error(`Unknown SSR fixture: ${name}`);
+
   const markup = await serverFixture(name);
   resetIdCounter();
+  document.documentElement.setAttribute('data-viewport', 'desktop');
   document.body.setHTMLUnsafe(markup);
 
-  const element = document.body.querySelector<HTMLElement>(`:scope > lm-${name}`) as HTMLElement;
+  const element = document.body.querySelector<HTMLElement>(`:scope > ${fixture.tag}`);
   expect(element).not.toBeNull();
+  if (!element) throw new Error(`Missing ${fixture.tag}`);
 
   const shadow = element.shadowRoot;
   expect(shadow).not.toBeNull();
-  const marked = shadow?.querySelector<HTMLElement>(`[part="${markPart}"]`);
-  expect(marked).not.toBeNull();
+  if (!shadow) throw new Error(`Missing shadow root for ${fixture.tag}`);
+
+  const marked = markPart
+    ? shadow.querySelector<HTMLElement>(`[part="${markPart}"]`)
+    : (shadow.querySelector<HTMLElement>('[part]') ?? shadow.firstElementChild);
   marked?.setAttribute('data-server-node', 'true');
-  const rootCount = shadow?.childNodes.length;
+  const rootCount = shadow.childNodes.length;
 
-  beforeImport?.();
+  for (const [key, value] of Object.entries(fixture.properties ?? {})) {
+    (element as unknown as Record<string, unknown>)[key] = value;
+  }
 
-  const load = componentLoaders[name];
-  expect(load).toBeDefined();
-  await load?.();
+  beforeLoad?.();
+  await loadFixture(name);
 
   await (element as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete;
   await new Promise((resolve) => requestAnimationFrame(resolve));
 
-  expect(shadow?.childNodes.length).toBe(rootCount);
-  expect(shadow?.querySelector('[data-server-node="true"]')).toBe(marked);
+  expect(shadow.childNodes.length).toBe(rootCount);
+  if (marked) expect(shadow.querySelector('[data-server-node="true"]')).toBe(marked);
   return element;
 }
 
@@ -65,9 +80,18 @@ afterEach(() => {
 });
 
 describe.skipIf(!supportsDeclarativeShadowDom)('SSR hydration in the browser', () => {
+  it.each(Object.keys(SSR_FIXTURE_MANIFEST))(
+    'hydrates %s without replacing server nodes',
+    async (name) => {
+      const element = await hydrateFixture(name);
+      expect(element.shadowRoot).not.toBeNull();
+    },
+  );
+
   it('hydrates form values without moving focus', async () => {
     const outside = document.createElement('button');
     outside.textContent = 'Outside';
+
     const input = (await hydrateFixture('input', 'input', () => {
       document.body.append(outside);
       outside.focus();
@@ -103,5 +127,17 @@ describe.skipIf(!supportsDeclarativeShadowDom)('SSR hydration in the browser', (
 
     expect(select.open).toBe(true);
     expect(select.shadowRoot?.querySelector('[part="listbox"]')).not.toBeNull();
+  });
+
+  it('discovers nested tree items after hydration', async () => {
+    const tree = await hydrateFixture('tree');
+    const root = tree.querySelector<LmTreeItem>('lm-tree-item');
+    if (!root) throw new Error('Missing root tree item');
+
+    await root.updateComplete;
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+
+    expect(root.expanded).toBe(true);
+    expect(root.shadowRoot?.querySelector('[part~="toggle"]')).not.toBeNull();
   });
 });

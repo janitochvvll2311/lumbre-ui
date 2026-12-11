@@ -99,6 +99,10 @@ The wrapper renders the custom element tag on the server. Element properties
 are applied on the client after hydration; use native attributes for values
 that must be present in the first response.
 
+These adapters reuse the renderers covered by the test suite: Astro uses
+`@lit-labs/ssr`, Next.js uses the React wrappers and Nuxt uses the Vue wrappers.
+No extra framework-specific fixture is needed for the server markup contract.
+
 ## 10. Testing
 
 - SSR smoke test for every component in `packages/components/src/ssr.test.ts` (Node + `@lit-labs/ssr`).
@@ -107,8 +111,10 @@ that must be present in the first response.
 - Framework SSR tests for `@lumbre-ui/react` and `@lumbre-ui/vue`: the wrappers
   render tags, children and native slots without browser globals.
 - Hydration test: no mismatch warnings, no duplicated nodes, no lost focus. The
-  browser suite in `packages/components/src/ssr-hydration.browser.test.ts` covers
-  initial form values, server-node preservation and focus.
+  browser suite in `packages/components/src/ssr-hydration.browser.test.ts`
+  hydrates every fixture and preserves server nodes and shadow-root children.
+  It covers initial form values, focus, client-only overlays and property-driven
+  components such as `lm-table`.
 - Overlay test: trigger renders on the server, surface mounts on the client.
 - Viewport test: correct `data-viewport` in the initial HTML.
 

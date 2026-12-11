@@ -2,25 +2,176 @@ import { html, type TemplateResult } from 'lit';
 import { render } from '@lit-labs/ssr';
 import { collectResultSync } from '@lit-labs/ssr/lib/render-result.js';
 import { resetIdCounter } from '@lumbre-ui/core';
+import { SSR_FIXTURE_MANIFEST, type SsrFixtureManifest } from './ssr-fixture-manifest.js';
 
-import '../packages/components/src/button/button.js';
-import '../packages/components/src/input/input.js';
-import '../packages/components/src/option/option.js';
-import '../packages/components/src/select/select.js';
+import '../packages/components/src/index.js';
 
-const fixtures: Record<string, TemplateResult> = {
-  button: html`<lm-button variant="solid">Save</lm-button>`,
-  input: html`<lm-input label="Name" name="name" value="Ada"></lm-input>`,
-  select: html`<lm-select label="Plan" name="plan" value="pro"
-    ><option value="free">Free</option>
-    <option value="pro">Pro</option></lm-select
+export interface SsrFixture extends SsrFixtureManifest {
+  /** Server-rendered template. */
+  template: TemplateResult;
+}
+
+const templates: Record<string, TemplateResult> = {
+  button: html`<lm-button>Save</lm-button>`,
+  badge: html`<lm-badge tone="success">Active</lm-badge>`,
+  accordion: html`<lm-accordion><lm-details label="First" open>Body</lm-details></lm-accordion>`,
+  details: html`<lm-details label="Details" open>Body</lm-details>`,
+  card: html`<lm-card
+    ><span slot="header">Account</span>
+    <p>Body</p></lm-card
   >`,
+  checkbox: html`<lm-checkbox>Accept</lm-checkbox>`,
+  breadcrumb: html`<lm-breadcrumb
+    ><lm-breadcrumb-item href="/">Home</lm-breadcrumb-item
+    ><lm-breadcrumb-item current>Data</lm-breadcrumb-item></lm-breadcrumb
+  >`,
+  'breadcrumb-item': html`<lm-breadcrumb-item href="/" current>Data</lm-breadcrumb-item>`,
+  calendar: html`<lm-calendar value="2026-12-09" locale="en-US"></lm-calendar>`,
+  'color-swatch': html`<lm-color-swatch color="#112233" label="Brand blue"></lm-color-swatch>`,
+  'color-picker': html`<lm-color-picker
+    label="Brand color"
+    name="brand"
+    value="#112233"
+  ></lm-color-picker>`,
+  'date-picker': html`<lm-date-picker
+    label="Start date"
+    name="start"
+    value="2026-12-09"
+  ></lm-date-picker>`,
+  'date-range-picker': html`<lm-date-range-picker
+    label="Period"
+    name="period"
+    start="2026-12-01"
+    end="2026-12-15"
+  ></lm-date-range-picker>`,
+  row: html`<lm-row><span>A</span></lm-row>`,
+  divider: html`<lm-divider></lm-divider>`,
+  dropzone: html`<lm-dropzone label="Uploads">Drop here</lm-dropzone>`,
+  dialog: html`<lm-dialog label="Confirm"
+    ><p>Body</p>
+    <button slot="footer">OK</button></lm-dialog
+  >`,
+  drawer: html`<lm-drawer label="Filters" placement="end"><p>Body</p></lm-drawer>`,
+  'empty-state': html`<lm-empty-state heading="Nothing here"></lm-empty-state>`,
+  field: html`<lm-field label="Name"><input /></lm-field>`,
+  'file-picker': html`<lm-file-picker
+    label="Attachments"
+    name="attachments"
+    accept="image/*"
+    multiple
+  ></lm-file-picker>`,
+  'file-icon': html`<lm-file-icon name="photo.png"></lm-file-icon>`,
+  'file-preview': html`<lm-file-preview name="photo.png"></lm-file-preview>`,
+  flag: html`<lm-flag country="es" label="Spain"></lm-flag>`,
+  form: html`<lm-form><input name="name" /></lm-form>`,
+  'format-bytes': html`<lm-format-bytes value="1536" display="long"></lm-format-bytes>`,
+  'format-date': html`<lm-format-date
+    date="2024-03-05T12:00:00Z"
+    time-zone="UTC"
+  ></lm-format-date>`,
+  'format-number': html`<lm-format-number value="1234.5" locale="en-US"></lm-format-number>`,
+  'format-phone': html`<lm-format-phone value="+34 600 123 456"></lm-format-phone>`,
+  alert: html`<lm-alert tone="success" heading="Saved">Changes saved.</lm-alert>`,
+  grid: html`<lm-grid><span>A</span></lm-grid>`,
+  icon: html`<lm-icon name="check"></lm-icon>`,
+  input: html`<lm-input label="Name" name="name" value="Ada"></lm-input>`,
+  list: html`<lm-list selection-mode="single"
+    ><lm-option value="a">A</lm-option><lm-option value="b">B</lm-option></lm-list
+  >`,
+  menu: html`<lm-menu
+    ><button slot="trigger">Menu</button><lm-menu-item>Profile</lm-menu-item></lm-menu
+  >`,
+  'menu-item': html`<lm-menu-item value="profile">Profile</lm-menu-item>`,
+  option: html`<lm-option value="a" label="A"></lm-option>`,
+  'phone-input': html`<lm-phone-input label="Phone" country="ES"></lm-phone-input>`,
+  'page-grid': html`<lm-page-grid><div>A</div></lm-page-grid>`,
+  panel: html`<lm-panel heading="Inspector" closable><p>Body</p></lm-panel>`,
+  'panel-zone': html`<lm-panel-zone name="zone" label="Panels"
+    ><lm-panel name="one" heading="One">Body</lm-panel></lm-panel-zone
+  >`,
+  'panel-group': html`<lm-panel-group
+    ><lm-panel-zone name="zone" label="Panels"
+      ><lm-panel name="one" heading="One">Body</lm-panel></lm-panel-zone
+    ></lm-panel-group
+  >`,
+  progress: html`<lm-progress label="Upload" value="40"></lm-progress>`,
+  popover: html`<lm-popover
+    ><button slot="trigger">Filters</button>
+    <div>Content</div></lm-popover
+  >`,
+  pagination: html`<lm-pagination total="12" page="6"></lm-pagination>`,
+  radio: html`<lm-radio value="a">A</lm-radio>`,
+  'radio-group': html`<lm-radio-group label="Plan"
+    ><lm-radio value="a">A</lm-radio><lm-radio value="b">B</lm-radio></lm-radio-group
+  >`,
+  'relative-time': html`<lm-relative-time date="2024-01-01T00:00:00Z"></lm-relative-time>`,
+  scrollbar: html`<lm-scrollbar label="Log"><p>Entry</p></lm-scrollbar>`,
+  select: html`<lm-select label="Plan" name="plan"
+    ><option value="a">A</option>
+    <option value="b">B</option></lm-select
+  >`,
+  skeleton: html`<lm-skeleton animated lines="3"></lm-skeleton>`,
+  slider: html`<lm-slider label="Volume" value="40"></lm-slider>`,
+  spinner: html`<lm-spinner></lm-spinner>`,
+  column: html`<lm-column><span>A</span></lm-column>`,
+  switch: html`<lm-switch>Notify</lm-switch>`,
+  table: html`<lm-table
+    .columns=${[
+      { key: 'name', label: 'Name' },
+      { key: 'role', label: 'Role' },
+    ]}
+    .rows=${[{ name: 'Ada', role: 'Engineer' }]}
+  ></lm-table>`,
+  tabs: html`<lm-tabs selected="one"
+    ><lm-tab name="one">One</lm-tab><lm-panel slot="panel" name="one">First</lm-panel
+    ><lm-tab name="two">Two</lm-tab></lm-tabs
+  >`,
+  tab: html`<lm-tab name="one">One</lm-tab>`,
+  textarea: html`<lm-textarea label="Note" name="note"></lm-textarea>`,
+  'time-list': html`<lm-time-list value="09:30" locale="en-US"></lm-time-list>`,
+  'time-picker': html`<lm-time-picker
+    label="Start time"
+    name="start"
+    value="09:30"
+  ></lm-time-picker>`,
+  'timezone-list': html`<lm-timezone-list value="Europe/Madrid" locale="en-US"></lm-timezone-list>`,
+  'timezone-picker': html`<lm-timezone-picker
+    label="Time zone"
+    name="zone"
+    value="Europe/Madrid"
+  ></lm-timezone-picker>`,
+  toast: html`<lm-toast label="Notifications"></lm-toast>`,
+  tooltip: html`<lm-tooltip content="Helpful text"><button>Trigger</button></lm-tooltip>`,
+  tree: html`<lm-tree label="Files">
+    <lm-tree-item value="src" label="src" expanded
+      ><lm-tree-item value="index" label="index.ts"></lm-tree-item
+    ></lm-tree-item>
+  </lm-tree>`,
+  'tree-item': html`<lm-tree-item value="src" label="src" expanded
+    ><lm-tree-item value="index" label="index.ts"></lm-tree-item
+  ></lm-tree-item>`,
+  window: html`<lm-window open heading="Inspector"><p>Body</p></lm-window>`,
 };
+
+/**
+ * Fixtures shared by the Node smoke test and the browser hydration test.
+ *
+ * Keep the markup representative: slotted content, form values and open
+ * surfaces should be present in the server response when the component
+ * supports them.
+ */
+export const SSR_FIXTURES: Record<string, SsrFixture> = Object.fromEntries(
+  Object.entries(SSR_FIXTURE_MANIFEST).map(([name, fixture]) => {
+    const template = templates[name];
+    if (!template) throw new Error(`Missing SSR template for ${name}`);
+    return [name, { ...fixture, template }];
+  }),
+);
 
 /** Renders a named fixture to declarative-shadow-DOM HTML for hydration tests. */
 export function renderSsrFixture(name: string): string {
-  const fixture = fixtures[name];
+  const fixture = SSR_FIXTURES[name];
   if (!fixture) throw new Error(`Unknown SSR fixture: ${name}`);
   resetIdCounter();
-  return collectResultSync(render(fixture));
+  return collectResultSync(render(fixture.template));
 }

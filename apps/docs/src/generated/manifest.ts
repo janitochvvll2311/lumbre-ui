@@ -11959,7 +11959,7 @@ export const components: ComponentDoc[] = [
         "name": "hasNestedItems",
         "type": "boolean",
         "default": "",
-        "description": "Whether the node shows an expand control."
+        "description": "Whether the node shows an expand control.\n\nThe first render ignores nested light-DOM children so the server and the\nclient agree during hydration. `firstUpdated` requests a second render\nwhen nested items are present."
       },
       {
         "name": "selected",

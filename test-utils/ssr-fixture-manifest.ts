@@ -1,0 +1,97 @@
+export interface SsrFixtureManifest {
+  /** Custom element tag rendered by the fixture. */
+  tag: string;
+  /** Component entry used to upgrade the element in the browser. */
+  entry: string;
+  /** Extra entries required by composed fixtures. */
+  entries?: string[];
+  /** Properties that a framework must apply before hydration. */
+  properties?: Record<string, unknown>;
+}
+
+/**
+ * Fixture metadata shared by the Node renderer and the browser hydration test.
+ *
+ * Keep this module free of Lit and SSR imports so the browser can load it
+ * without pulling the server renderer into the test bundle.
+ */
+export const SSR_FIXTURE_MANIFEST: Record<string, SsrFixtureManifest> = {
+  button: { tag: 'lm-button', entry: 'button' },
+  badge: { tag: 'lm-badge', entry: 'badge' },
+  accordion: { tag: 'lm-accordion', entry: 'accordion', entries: ['details'] },
+  details: { tag: 'lm-details', entry: 'details' },
+  card: { tag: 'lm-card', entry: 'card' },
+  checkbox: { tag: 'lm-checkbox', entry: 'checkbox' },
+  breadcrumb: { tag: 'lm-breadcrumb', entry: 'breadcrumb' },
+  'breadcrumb-item': { tag: 'lm-breadcrumb-item', entry: 'breadcrumb' },
+  calendar: { tag: 'lm-calendar', entry: 'calendar' },
+  'color-swatch': { tag: 'lm-color-swatch', entry: 'color-swatch' },
+  'color-picker': { tag: 'lm-color-picker', entry: 'color-picker' },
+  'date-picker': { tag: 'lm-date-picker', entry: 'date-picker' },
+  'date-range-picker': { tag: 'lm-date-range-picker', entry: 'date-range-picker' },
+  row: { tag: 'lm-row', entry: 'row' },
+  divider: { tag: 'lm-divider', entry: 'divider' },
+  dropzone: { tag: 'lm-dropzone', entry: 'dropzone' },
+  dialog: { tag: 'lm-dialog', entry: 'dialog' },
+  drawer: { tag: 'lm-drawer', entry: 'drawer' },
+  'empty-state': { tag: 'lm-empty-state', entry: 'empty-state' },
+  field: { tag: 'lm-field', entry: 'field' },
+  'file-picker': { tag: 'lm-file-picker', entry: 'file-picker' },
+  'file-icon': { tag: 'lm-file-icon', entry: 'file-icon' },
+  'file-preview': { tag: 'lm-file-preview', entry: 'file-preview' },
+  flag: { tag: 'lm-flag', entry: 'flag' },
+  form: { tag: 'lm-form', entry: 'form' },
+  'format-bytes': { tag: 'lm-format-bytes', entry: 'format-bytes' },
+  'format-date': { tag: 'lm-format-date', entry: 'format-date' },
+  'format-number': { tag: 'lm-format-number', entry: 'format-number' },
+  'format-phone': { tag: 'lm-format-phone', entry: 'format-phone' },
+  alert: { tag: 'lm-alert', entry: 'alert' },
+  grid: { tag: 'lm-grid', entry: 'grid' },
+  icon: { tag: 'lm-icon', entry: 'icon' },
+  input: { tag: 'lm-input', entry: 'input' },
+  list: { tag: 'lm-list', entry: 'list', entries: ['option'] },
+  menu: { tag: 'lm-menu', entry: 'menu' },
+  'menu-item': { tag: 'lm-menu-item', entry: 'menu' },
+  option: { tag: 'lm-option', entry: 'option' },
+  'phone-input': { tag: 'lm-phone-input', entry: 'phone-input' },
+  'page-grid': { tag: 'lm-page-grid', entry: 'page-grid' },
+  panel: { tag: 'lm-panel', entry: 'panel' },
+  'panel-zone': { tag: 'lm-panel-zone', entry: 'panel-zone', entries: ['panel'] },
+  'panel-group': { tag: 'lm-panel-group', entry: 'panel-group', entries: ['panel-zone', 'panel'] },
+  progress: { tag: 'lm-progress', entry: 'progress' },
+  popover: { tag: 'lm-popover', entry: 'popover' },
+  pagination: { tag: 'lm-pagination', entry: 'pagination' },
+  radio: { tag: 'lm-radio', entry: 'radio' },
+  'radio-group': { tag: 'lm-radio-group', entry: 'radio-group' },
+  'relative-time': { tag: 'lm-relative-time', entry: 'relative-time' },
+  scrollbar: { tag: 'lm-scrollbar', entry: 'scrollbar' },
+  select: { tag: 'lm-select', entry: 'select', entries: ['option'] },
+  skeleton: { tag: 'lm-skeleton', entry: 'skeleton' },
+  slider: { tag: 'lm-slider', entry: 'slider' },
+  spinner: { tag: 'lm-spinner', entry: 'spinner' },
+  column: { tag: 'lm-column', entry: 'column' },
+  switch: { tag: 'lm-switch', entry: 'switch' },
+  table: {
+    tag: 'lm-table',
+    entry: 'table',
+    properties: {
+      columns: [
+        { key: 'name', label: 'Name' },
+        { key: 'role', label: 'Role' },
+      ],
+      rows: [{ name: 'Ada', role: 'Engineer' }],
+    },
+  },
+  tabs: { tag: 'lm-tabs', entry: 'tabs' },
+  tab: { tag: 'lm-tab', entry: 'tabs' },
+  textarea: { tag: 'lm-textarea', entry: 'textarea' },
+  'time-list': { tag: 'lm-time-list', entry: 'time-list' },
+  'time-picker': { tag: 'lm-time-picker', entry: 'time-picker' },
+  'timezone-list': { tag: 'lm-timezone-list', entry: 'timezone-list' },
+  'timezone-picker': { tag: 'lm-timezone-picker', entry: 'timezone-picker' },
+  toast: { tag: 'lm-toast', entry: 'toast' },
+  tooltip: { tag: 'lm-tooltip', entry: 'tooltip' },
+  tree: { tag: 'lm-tree', entry: 'tree' },
+  'tree-item': { tag: 'lm-tree-item', entry: 'tree' },
+  window: { tag: 'lm-window', entry: 'window' },
+};
