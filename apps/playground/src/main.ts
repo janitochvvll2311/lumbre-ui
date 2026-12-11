@@ -233,10 +233,10 @@ const demos = `
       <h2>Field &amp; form</h2>
       <lm-form class="fields">
         <lm-field label="Nickname" help-text="Visible to your team." required>
-          <input name="nickname" placeholder="ada" />
+          <input name="nickname" placeholder="ada" aria-label="Nickname" />
         </lm-field>
         <lm-field label="Invalid example" invalid error-message="This value is not allowed.">
-          <input name="invalid-field" value="blocked" />
+          <input name="invalid-field" value="blocked" aria-label="Invalid example" />
         </lm-field>
         <lm-input label="Email" name="form-email" type="email"></lm-input>
         <div class="row">
@@ -1755,7 +1755,7 @@ const demos = `
       </div>
       <div class="fields" style="margin-block-start: var(--lm-space-3)">
         <lm-field id="field-demo" label="Email" help-text="We never share it." required>
-          <input type="email" name="email-field" />
+          <input type="email" name="email-field" aria-label="Email" />
         </lm-field>
       </div>
       <p id="field-status" class="muted"></p>
@@ -1773,7 +1773,7 @@ const demos = `
       </div>
       <lm-form id="form-demo" class="fields" style="margin-block-start: var(--lm-space-3)">
         <lm-field label="Nickname" help-text="Required for the submit test.">
-          <input id="form-nickname" name="nickname" required value="ada" />
+          <input id="form-nickname" name="nickname" required value="ada" aria-label="Nickname" />
         </lm-field>
         <div class="row">
           <button type="submit">Submit</button>
@@ -5862,6 +5862,7 @@ const colorPickerAlpha = document.querySelector<LmSelect>('#color-picker-alpha')
 const colorPickerValue = document.querySelector<LmSelect>('#color-picker-value');
 const colorPickerState = document.querySelector<LmSelect>('#color-picker-state');
 const colorPickerStatus = document.querySelector<HTMLElement>('#color-picker-status');
+let colorStatusVersion = 0;
 
 function updateColorPickerDemo(): void {
   if (!colorPickerDemo) return;
@@ -5874,13 +5875,15 @@ function updateColorPickerDemo(): void {
   colorPickerDemo.presets = ['#16181d', '#4666e0', '#16a34a', '#dc2626'];
   colorPickerDemo.disabled = state === 'disabled';
   colorPickerDemo.invalid = state === 'invalid';
-  if (colorPickerStatus) {
+  const version = ++colorStatusVersion;
+  void colorPickerDemo.updateComplete.then(() => {
+    if (!colorPickerStatus || version !== colorStatusVersion) return;
     colorPickerStatus.textContent = `${colorPickerDemo.presentation} · ${
       colorPickerDemo.confirmation
     } · ${colorPickerDemo.format} · ${colorPickerDemo.alpha ? 'alpha' : 'opaque'} · ${
       colorPickerDemo.value || 'no color'
     } · ${state}`;
-  }
+  });
 }
 
 for (const select of [
