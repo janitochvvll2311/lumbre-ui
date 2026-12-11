@@ -71,6 +71,8 @@ Do not edit these by hand; regenerate and commit them with the source change:
 - `packages/vue/src/*` (`bun run build:cem && bun run vue:generate`)
 - `apps/docs/src/generated/manifest.ts`
   (`bun run build:cem && bun run --cwd apps/docs generate`)
+- `apps/docs/src/generated/docs.ts`
+  (`bun run --cwd apps/docs generate`; renders `docs/` into the documentation site)
 
 `check:cem`, `check:docs`, `check:i18n`, `check:react`, `check:vue`, `check:icons`
 and `check:flags` regenerate and fail on drift.

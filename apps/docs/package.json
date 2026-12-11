@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "generate": "bun scripts/generate-manifest.mjs",
+    "generate": "bun scripts/generate-manifest.mjs && bun scripts/generate-docs.mjs",
     "predev": "bun run --cwd ../.. build:cem && bun run generate",
     "dev": "vite",
     "prebuild": "bun run --cwd ../.. build:cem && bun run generate",
@@ -11,6 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "lit": "^3.0.0"
+    "lit": "^3.0.0",
+    "marked": "^15"
   }
 }

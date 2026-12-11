@@ -20,7 +20,7 @@
     "build:cem": "cem analyze --config custom-elements-manifest.config.mjs",
     "build:docs": "cd apps/docs && bun run build",
     "check:cem": "bun run build:cem && bun scripts/check-cem.mjs",
-    "check:docs": "bun run build:cem && cd apps/docs && bun run generate && cd ../.. && git diff --exit-code -- apps/docs/src/generated/manifest.ts",
+    "check:docs": "bun run build:cem && cd apps/docs && bun run generate && cd ../.. && git diff --exit-code -- apps/docs/src/generated/manifest.ts apps/docs/src/generated/docs.ts",
     "i18n:extract": "lit-localize extract",
     "i18n:build": "lit-localize build",
     "check:i18n": "bun run i18n:extract && bun run i18n:build && git diff --exit-code -- xliff packages/core/src/generated",
