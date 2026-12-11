@@ -14,7 +14,6 @@ export const panelGroupStyles = css`
   .base {
     display: flex;
     flex: 1;
-    gap: var(--lm-panel-divider-size);
     min-inline-size: 0;
     min-block-size: 0;
     overflow: hidden;
@@ -28,6 +27,16 @@ export const panelGroupStyles = css`
   ::slotted(lm-panel-group) {
     min-inline-size: 0;
     min-block-size: 0;
+  }
+
+  :host(:not([orientation='vertical'])) ::slotted(lm-panel-zone:not(:last-child)),
+  :host(:not([orientation='vertical'])) ::slotted(lm-panel-group:not(:last-child)) {
+    margin-inline-end: var(--lm-panel-divider-size);
+  }
+
+  :host([orientation='vertical']) ::slotted(lm-panel-zone:not(:last-child)),
+  :host([orientation='vertical']) ::slotted(lm-panel-group:not(:last-child)) {
+    margin-block-end: var(--lm-panel-divider-size);
   }
 
   .drag-ghost {

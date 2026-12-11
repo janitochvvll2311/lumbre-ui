@@ -74,9 +74,7 @@ describe('lm-panel-group in the browser', () => {
     expect(right.panels).toHaveLength(2);
     expect(right.selected).toBe('one');
 
-    const base = group.shadowRoot?.querySelector<HTMLElement>('.base');
-    if (!base) throw new Error('Missing group base');
-    const gap = parseFloat(getComputedStyle(base).columnGap);
+    const gap = parseFloat(getComputedStyle(left).marginInlineEnd);
     const leftRect = left.getBoundingClientRect();
     const rightRect = right.getBoundingClientRect();
     expect(gap).toBeGreaterThan(8);
@@ -141,10 +139,8 @@ describe('lm-panel-group in the browser', () => {
     await new Promise((resolve) => setTimeout(resolve, 50));
     await group.updateComplete;
 
-    const base = group.shadowRoot?.querySelector<HTMLElement>('.base');
-    if (!base) throw new Error('Missing group base');
-    const gap = parseFloat(getComputedStyle(base).columnGap);
     const children = group.layoutChildren;
+    const gap = parseFloat(getComputedStyle(children[0]!).marginInlineEnd);
     expect(gap).toBeGreaterThan(8);
     expect(children.length).toBeGreaterThan(1);
     for (let index = 0; index < children.length; index += 1) {
@@ -556,6 +552,50 @@ describe('lm-panel-group in the browser', () => {
     expect(c.size).toBeCloseTo(sizes[2]!, 5);
   });
 
+  it('spaces zones and nested groups with the same layout gap', async () => {
+    const group = document.createElement('lm-panel-group') as LmPanelGroup;
+    group.style.inlineSize = '900px';
+    group.style.blockSize = '300px';
+    group.innerHTML = `
+      <lm-panel-zone name="zone" label="Zone">
+        <lm-panel name="one" heading="One"><p>One</p></lm-panel>
+      </lm-panel-zone>
+      <lm-panel-group orientation="vertical">
+        <lm-panel-zone name="nested" label="Nested">
+          <lm-panel name="two" heading="Two"><p>Two</p></lm-panel>
+        </lm-panel-zone>
+      </lm-panel-group>
+      <lm-panel-zone name="last" label="Last">
+        <lm-panel name="three" heading="Three"><p>Three</p></lm-panel>
+      </lm-panel-zone>
+    `;
+    document.body.append(group);
+    await group.updateComplete;
+    const children = group.layoutChildren;
+    await Promise.all(
+      children.flatMap((child) => [
+        child.updateComplete,
+        ...(child instanceof HTMLElement
+          ? [...child.querySelectorAll('lm-panel-zone')].map((zone) => zone.updateComplete)
+          : []),
+      ]),
+    );
+
+    const [zone, nested, last] = children as [LmPanelZone, LmPanelGroup, LmPanelZone];
+    const gap = parseFloat(getComputedStyle(zone).marginInlineEnd);
+    expect(gap).toBeGreaterThan(8);
+    expect(parseFloat(getComputedStyle(nested).marginInlineEnd)).toBeCloseTo(gap, 0);
+    expect(parseFloat(getComputedStyle(last).marginInlineEnd)).toBe(0);
+    expect(nested.getBoundingClientRect().left - zone.getBoundingClientRect().right).toBeCloseTo(
+      gap,
+      0,
+    );
+    expect(last.getBoundingClientRect().left - nested.getBoundingClientRect().right).toBeCloseTo(
+      gap,
+      0,
+    );
+  });
+
   it('resizes vertically through the gap handle', async () => {
     const group = document.createElement('lm-panel-group') as LmPanelGroup;
     group.orientation = 'vertical';
@@ -661,10 +701,9 @@ describe('lm-panel-group in the browser', () => {
 
     const [top, bottom] = zones;
     const handle = top.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
-    const base = group.shadowRoot?.querySelector<HTMLElement>('.base');
-    if (!handle || !base) throw new Error('Missing resize elements');
+    if (!handle) throw new Error('Missing resize elements');
 
-    const gap = parseFloat(getComputedStyle(base).rowGap);
+    const gap = parseFloat(getComputedStyle(top).marginBlockEnd);
     const handleRect = handle.getBoundingClientRect();
     const topRect = top.getBoundingClientRect();
     const bottomRect = bottom.getBoundingClientRect();
@@ -683,11 +722,10 @@ describe('lm-panel-group in the browser', () => {
     const [left, right] = zones as [LmPanelZone, LmPanelZone];
     const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
     const grip = left.shadowRoot?.querySelector<HTMLElement>('[part~="resize-grip"]');
-    const base = group.shadowRoot?.querySelector<HTMLElement>('.base');
     const scroller = left.shadowRoot?.querySelector<HTMLElement>('lm-scrollbar');
-    if (!handle || !grip || !base || !scroller) throw new Error('Missing resize elements');
+    if (!handle || !grip || !scroller) throw new Error('Missing resize elements');
 
-    const gap = parseFloat(getComputedStyle(base).columnGap);
+    const gap = parseFloat(getComputedStyle(left).marginInlineEnd);
     const handleRect = handle.getBoundingClientRect();
     const leftRect = left.getBoundingClientRect();
     const rightRect = right.getBoundingClientRect();
