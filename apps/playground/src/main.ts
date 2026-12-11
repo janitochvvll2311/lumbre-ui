@@ -1,9 +1,12 @@
 import { ReorderGesture, resolveViewport, type ViewportMode } from '@lumbre-ui/core';
 import type {
+  LmAlert,
   LmBadge,
   LmButton,
+  LmCard,
   LmCheckbox,
   LmDivider,
+  LmEmptyState,
   LmField,
   LmFileIcon,
   LmFilePreview,
@@ -11,12 +14,16 @@ import type {
   LmForm,
   LmIcon,
   LmInput,
+  LmList,
   LmMenu,
   LmMenuItem,
+  LmOption,
   LmPhoneInput,
+  LmProgress,
   LmRadioGroup,
   LmScrollbar,
   LmSelect,
+  LmSkeleton,
   LmSlider,
   LmSpinner,
   LmSwitch,
@@ -27,6 +34,8 @@ import type {
   LmTable,
   LmTabs,
   LmTextarea,
+  LmTree,
+  LmTreeItem,
   LmToast,
   LmWindow,
 } from '@lumbre-ui/components';
@@ -1955,6 +1964,279 @@ const demos = `
       </div>
       <p id="slider-status" class="muted"></p>
     </section>
+
+    <section class="section" data-page="list">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="list-mode" label="Selection" value="single">
+          <option value="none">None</option>
+          <option value="single">Single</option>
+          <option value="multiple">Multiple</option>
+        </lm-select>
+        <lm-select id="list-value" label="Value" value="inbox">
+          <option value="">None</option>
+          <option value="inbox">Inbox</option>
+          <option value="sent">Sent</option>
+          <option value="archive">Archive</option>
+        </lm-select>
+        <lm-select id="list-label" label="Accessible name" value="Folders">
+          <option value="Folders">Folders</option>
+          <option value="Recent files">Recent files</option>
+        </lm-select>
+        <lm-select id="list-disabled" label="Disabled item" value="archive">
+          <option value="">None</option>
+          <option value="archive">Archive</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3); max-inline-size: 22rem">
+        <lm-list id="list-demo" selection-mode="single" value="inbox" label="Folders">
+          <lm-option value="inbox">Inbox</lm-option>
+          <lm-option value="sent">Sent</lm-option>
+          <lm-option value="archive">Archive</lm-option>
+        </lm-list>
+      </div>
+      <p id="list-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="tree">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="tree-mode" label="Selection" value="single">
+          <option value="none">None</option>
+          <option value="single">Single</option>
+          <option value="multiple">Multiple</option>
+        </lm-select>
+        <lm-select id="tree-value" label="Value" value="index">
+          <option value="">None</option>
+          <option value="src">src</option>
+          <option value="index">index.ts</option>
+          <option value="readme">README.md</option>
+          <option value="remote">Remote (lazy)</option>
+        </lm-select>
+        <lm-select id="tree-label" label="Accessible name" value="Files">
+          <option value="Files">Files</option>
+          <option value="Permissions">Permissions</option>
+        </lm-select>
+        <lm-select id="tree-expanded" label="Expand src" value="yes">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3); max-inline-size: 22rem">
+        <lm-tree id="tree-demo" selection-mode="single" value="index" label="Files">
+          <lm-tree-item id="tree-src" value="src" label="src" expanded>
+            <lm-tree-item value="index" label="index.ts"></lm-tree-item>
+            <lm-tree-item value="styles" label="styles.css"></lm-tree-item>
+          </lm-tree-item>
+          <lm-tree-item value="readme" label="README.md"></lm-tree-item>
+          <lm-tree-item id="tree-lazy" value="remote" label="Remote" has-children></lm-tree-item>
+        </lm-tree>
+      </div>
+      <p id="tree-status" class="muted">Expand Remote once to append lazy children.</p>
+    </section>
+
+    <section class="section" data-page="table">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="table-rows" label="Rows" value="5">
+          <option value="2">2 rows</option>
+          <option value="5">5 rows</option>
+        </lm-select>
+        <lm-select id="table-sortable" label="Sortable headers" value="yes">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="table-sort" label="Sort" value="">
+          <option value="">None</option>
+          <option value="name:asc">Name ↑</option>
+          <option value="name:desc">Name ↓</option>
+          <option value="role:asc">Role ↑</option>
+          <option value="role:desc">Role ↓</option>
+        </lm-select>
+        <lm-select id="table-striped" label="Striped" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="table-dense" label="Dense" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="table-sticky" label="Sticky header" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3); max-block-size: 14rem">
+        <lm-table id="table-demo" caption="Team"></lm-table>
+      </div>
+      <p id="table-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="card">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="card-variant" label="Variant" value="default">
+          <option value="default">Default</option>
+          <option value="elevated">Elevated</option>
+          <option value="filled">Filled</option>
+        </lm-select>
+        <lm-select id="card-media" label="Media slot" value="none">
+          <option value="none">None</option>
+          <option value="image">Gradient</option>
+        </lm-select>
+        <lm-select id="card-header" label="Header slot" value="Account">
+          <option value="Account">Account</option>
+          <option value="none">None</option>
+        </lm-select>
+        <lm-select id="card-footer" label="Footer slot" value="Active badge">
+          <option value="Active badge">Badge</option>
+          <option value="none">None</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3); max-inline-size: 24rem">
+        <lm-card id="card-demo"><p>Signed in as Ada Lovelace.</p></lm-card>
+      </div>
+      <p id="card-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="empty-state">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="empty-heading" label="Heading" value="No results">
+          <option value="No results">No results</option>
+          <option value="No items">No items</option>
+          <option value="none">None</option>
+        </lm-select>
+        <lm-select id="empty-description" label="Description" value="Try another search.">
+          <option value="Try another search.">Description</option>
+          <option value="none">None</option>
+        </lm-select>
+        <lm-select id="empty-compact" label="Compact" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="empty-actions" label="Actions slot" value="yes">
+          <option value="yes">Button</option>
+          <option value="none">None</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3)">
+        <lm-empty-state
+          id="empty-demo"
+          heading="No results"
+          description="Try another search."
+        ></lm-empty-state>
+      </div>
+      <p id="empty-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="skeleton">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="skeleton-variant" label="Variant" value="text">
+          <option value="text">Text</option>
+          <option value="rect">Rect</option>
+          <option value="circle">Circle</option>
+        </lm-select>
+        <lm-select id="skeleton-animation" label="Animation" value="none">
+          <option value="none">None</option>
+          <option value="shimmer">Shimmer</option>
+          <option value="pulse">Pulse</option>
+        </lm-select>
+        <lm-select id="skeleton-direction" label="Direction" value="column">
+          <option value="column">Column</option>
+          <option value="row">Row</option>
+        </lm-select>
+        <lm-select id="skeleton-count" label="Count" value="3">
+          <option value="1">1</option>
+          <option value="3">3</option>
+          <option value="5">5</option>
+        </lm-select>
+        <lm-select id="skeleton-size" label="Shape size" value="3rem">
+          <option value="3rem">3 rem</option>
+          <option value="5rem">5 rem</option>
+        </lm-select>
+        <lm-select id="skeleton-label" label="Accessible name" value="none">
+          <option value="none">None (decorative)</option>
+          <option value="Loading content">Loading content</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3)">
+        <lm-skeleton id="skeleton-demo" lines="3"></lm-skeleton>
+      </div>
+      <p id="skeleton-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="alert">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="alert-tone" label="Tone" value="success">
+          <option value="neutral">Neutral</option>
+          <option value="primary">Primary</option>
+          <option value="success">Success</option>
+          <option value="warning">Warning</option>
+          <option value="danger">Danger</option>
+        </lm-select>
+        <lm-select id="alert-heading" label="Heading" value="Saved">
+          <option value="Saved">Saved</option>
+          <option value="Quota almost reached">Quota</option>
+          <option value="none">None</option>
+        </lm-select>
+        <lm-select id="alert-dismissible" label="Dismissible" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="alert-open" label="Open" value="yes">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </lm-select>
+        <lm-select id="alert-actions" label="Actions slot" value="none">
+          <option value="none">None</option>
+          <option value="button">Button</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3)">
+        <lm-alert id="alert-demo" tone="success" heading="Saved">Your changes are live.</lm-alert>
+      </div>
+      <p id="alert-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="progress">
+      <h2>Configuration</h2>
+      <div class="demo-controls">
+        <lm-select id="progress-type" label="Type" value="linear">
+          <option value="linear">Linear</option>
+          <option value="circular">Circular</option>
+        </lm-select>
+        <lm-select id="progress-tone" label="Tone" value="primary">
+          <option value="primary">Primary</option>
+          <option value="success">Success</option>
+          <option value="warning">Warning</option>
+          <option value="danger">Danger</option>
+        </lm-select>
+        <lm-select id="progress-value" label="Value" value="40">
+          <option value="0">0</option>
+          <option value="40">40</option>
+          <option value="100">100</option>
+        </lm-select>
+        <lm-select id="progress-max" label="Max" value="100">
+          <option value="100">100</option>
+          <option value="200">200</option>
+        </lm-select>
+        <lm-select id="progress-indeterminate" label="Indeterminate" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+        <lm-select id="progress-show-value" label="Show value" value="no">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </lm-select>
+      </div>
+      <div style="margin-block-start: var(--lm-space-3); max-inline-size: 20rem">
+        <lm-progress id="progress-demo" label="Upload" value="40"></lm-progress>
+      </div>
+      <p id="progress-status" class="muted"></p>
+    </section>
 `;
 
 app.innerHTML = renderShell(demos);
@@ -2945,6 +3227,344 @@ sliderDemo?.addEventListener('lm-change', (event) => {
     sliderStatus.textContent = `committed value: ${(event as CustomEvent<{ value: string }>).detail.value}`;
   }
 });
+
+const listDemo = document.querySelector<LmList>('#list-demo');
+const listMode = document.querySelector<LmSelect>('#list-mode');
+const listValue = document.querySelector<LmSelect>('#list-value');
+const listLabel = document.querySelector<LmSelect>('#list-label');
+const listDisabled = document.querySelector<LmSelect>('#list-disabled');
+const listStatus = document.querySelector<HTMLElement>('#list-status');
+
+function updateListDemo(): void {
+  if (!listDemo) return;
+  listDemo.selectionMode = (listMode?.value ?? 'none') as LmList['selectionMode'];
+  listDemo.value = listValue?.value || '';
+  listDemo.label = listLabel?.value || 'Folders';
+  for (const option of listDemo.querySelectorAll<LmOption>('lm-option')) {
+    option.disabled = option.value === listDisabled?.value;
+  }
+  if (listStatus) {
+    listStatus.textContent = `${listDemo.selectionMode} · value ${listDemo.value || 'none'} · ${
+      listDemo.label
+    } · ${listDisabled?.value ? `${listDisabled.value} disabled` : 'no disabled item'}`;
+  }
+}
+
+for (const select of [listMode, listValue, listLabel, listDisabled]) {
+  select?.addEventListener('lm-change', updateListDemo);
+}
+updateListDemo();
+
+listDemo?.addEventListener('lm-change', (event) => {
+  if (listStatus) {
+    const detail = (event as CustomEvent<{ values: string[] }>).detail;
+    listStatus.textContent = `selected: ${detail.values.join(', ') || 'none'}`;
+  }
+});
+
+const treeDemo = document.querySelector<LmTree>('#tree-demo');
+const treeSrc = document.querySelector<LmTreeItem>('#tree-src');
+const treeLazy = document.querySelector<LmTreeItem>('#tree-lazy');
+const treeMode = document.querySelector<LmSelect>('#tree-mode');
+const treeValue = document.querySelector<LmSelect>('#tree-value');
+const treeLabel = document.querySelector<LmSelect>('#tree-label');
+const treeExpanded = document.querySelector<LmSelect>('#tree-expanded');
+const treeStatus = document.querySelector<HTMLElement>('#tree-status');
+let lazyTreeLoaded = false;
+
+function updateTreeDemo(): void {
+  if (!treeDemo) return;
+  treeDemo.selectionMode = (treeMode?.value ?? 'none') as LmTree['selectionMode'];
+  treeDemo.value = treeValue?.value || '';
+  treeDemo.label = treeLabel?.value || 'Files';
+  if (treeSrc) treeSrc.expanded = treeExpanded?.value === 'yes';
+  if (treeStatus) {
+    treeStatus.textContent = `${treeDemo.selectionMode} · value ${treeDemo.value || 'none'} · ${
+      treeDemo.label
+    } · src ${treeSrc?.expanded ? 'expanded' : 'collapsed'}${
+      lazyTreeLoaded ? ' · lazy children loaded' : ' · expand Remote to load children'
+    }`;
+  }
+}
+
+for (const select of [treeMode, treeValue, treeLabel, treeExpanded]) {
+  select?.addEventListener('lm-change', updateTreeDemo);
+}
+updateTreeDemo();
+
+treeDemo?.addEventListener('lm-change', (event) => {
+  if (treeStatus) {
+    const detail = (event as CustomEvent<{ values: string[] }>).detail;
+    treeStatus.textContent = `selected: ${detail.values.join(', ') || 'none'}`;
+  }
+});
+
+treeDemo?.addEventListener('lm-expand', (event) => {
+  const item = (event as CustomEvent<{ item: LmTreeItem; value: string }>).detail.item;
+  if (item !== treeLazy || lazyTreeLoaded) return;
+  for (const label of ['report.pdf', 'notes.txt']) {
+    const child = document.createElement('lm-tree-item') as LmTreeItem;
+    child.value = label;
+    child.label = label;
+    item.append(child);
+  }
+  lazyTreeLoaded = true;
+  updateTreeDemo();
+});
+
+const TABLE_PEOPLE: ReadonlyArray<{ name: string; role: string }> = [
+  { name: 'Ada Lovelace', role: 'Engineer' },
+  { name: 'Grace Hopper', role: 'Admiral' },
+  { name: 'Alan Turing', role: 'Engineer' },
+  { name: 'Katherine Johnson', role: 'Mathematician' },
+  { name: 'Radia Perlman', role: 'Engineer' },
+];
+
+const tableDemo = document.querySelector<LmTable>('#table-demo');
+const tableRows = document.querySelector<LmSelect>('#table-rows');
+const tableSortable = document.querySelector<LmSelect>('#table-sortable');
+const tableSort = document.querySelector<LmSelect>('#table-sort');
+const tableStriped = document.querySelector<LmSelect>('#table-striped');
+const tableDense = document.querySelector<LmSelect>('#table-dense');
+const tableSticky = document.querySelector<LmSelect>('#table-sticky');
+const tableStatus = document.querySelector<HTMLElement>('#table-status');
+
+function updateTableDemo(): void {
+  if (!tableDemo) return;
+  const sortable = tableSortable?.value === 'yes';
+  const sort = (tableSort?.value || '').split(':');
+  const key = sort[0] as 'name' | 'role' | undefined;
+  const direction = (sort[1] ?? '') as 'asc' | 'desc' | '';
+  const rows = TABLE_PEOPLE.slice(0, Number(tableRows?.value ?? 5)).map((person) => ({ ...person }));
+  if (key && direction) {
+    rows.sort((a, b) => a[key].localeCompare(b[key]) * (direction === 'desc' ? -1 : 1));
+  }
+  tableDemo.columns = [
+    { key: 'name', label: 'Name', sortable },
+    { key: 'role', label: 'Role', sortable },
+  ];
+  tableDemo.rows = rows;
+  tableDemo.sortKey = key ?? '';
+  tableDemo.sortDirection = direction;
+  tableDemo.striped = tableStriped?.value === 'yes';
+  tableDemo.dense = tableDense?.value === 'yes';
+  tableDemo.stickyHeader = tableSticky?.value === 'yes';
+  if (tableStatus) {
+    tableStatus.textContent = `${rows.length} rows · ${
+      sortable ? 'sortable headers' : 'static headers'
+    } · ${key ? `${key} ${direction}` : 'unsorted'} · ${tableDemo.striped ? 'striped' : 'plain'} · ${
+      tableDemo.dense ? 'dense' : 'comfortable'
+    } · ${tableDemo.stickyHeader ? 'sticky header' : 'normal header'}`;
+  }
+}
+
+for (const select of [tableRows, tableSortable, tableSort, tableStriped, tableDense, tableSticky]) {
+  select?.addEventListener('lm-change', updateTableDemo);
+}
+updateTableDemo();
+
+tableDemo?.addEventListener('lm-sort', (event) => {
+  const detail = (event as CustomEvent<{ key: string; direction: string }>).detail;
+  if (tableSort) {
+    tableSort.value = detail.direction ? `${detail.key}:${detail.direction}` : '';
+  }
+  updateTableDemo();
+});
+
+const cardDemo = document.querySelector<LmCard>('#card-demo');
+const cardVariant = document.querySelector<LmSelect>('#card-variant');
+const cardMedia = document.querySelector<LmSelect>('#card-media');
+const cardHeader = document.querySelector<LmSelect>('#card-header');
+const cardFooter = document.querySelector<LmSelect>('#card-footer');
+const cardStatus = document.querySelector<HTMLElement>('#card-status');
+
+function updateCardDemo(): void {
+  if (!cardDemo) return;
+  cardDemo.variant = (cardVariant?.value ?? 'default') as LmCard['variant'];
+  cardDemo.querySelectorAll(':scope > [slot]').forEach((node) => node.remove());
+  if (cardMedia?.value === 'image') {
+    const media = document.createElement('div');
+    media.slot = 'media';
+    media.className = 'card-media';
+    cardDemo.append(media);
+  }
+  if (cardHeader?.value && cardHeader.value !== 'none') {
+    const heading = document.createElement('h3');
+    heading.slot = 'header';
+    heading.textContent = cardHeader.value;
+    cardDemo.append(heading);
+  }
+  if (cardFooter?.value && cardFooter.value !== 'none') {
+    const badge = document.createElement('lm-badge');
+    badge.slot = 'footer';
+    badge.textContent = cardFooter.value;
+    cardDemo.append(badge);
+  }
+  if (cardStatus) {
+    cardStatus.textContent = `${cardDemo.variant} · ${cardMedia?.value === 'image' ? 'media' : 'no media'} · ${
+      cardHeader?.value && cardHeader.value !== 'none' ? 'header' : 'no header'
+    } · ${cardFooter?.value && cardFooter.value !== 'none' ? 'footer' : 'no footer'}`;
+  }
+}
+
+for (const select of [cardVariant, cardMedia, cardHeader, cardFooter]) {
+  select?.addEventListener('lm-change', updateCardDemo);
+}
+updateCardDemo();
+
+const emptyDemo = document.querySelector<LmEmptyState>('#empty-demo');
+const emptyHeading = document.querySelector<LmSelect>('#empty-heading');
+const emptyDescription = document.querySelector<LmSelect>('#empty-description');
+const emptyCompact = document.querySelector<LmSelect>('#empty-compact');
+const emptyActions = document.querySelector<LmSelect>('#empty-actions');
+const emptyStatus = document.querySelector<HTMLElement>('#empty-status');
+
+function updateEmptyDemo(): void {
+  if (!emptyDemo) return;
+  emptyDemo.heading = emptyHeading?.value === 'none' ? '' : emptyHeading?.value || '';
+  emptyDemo.description = emptyDescription?.value === 'none' ? '' : emptyDescription?.value || '';
+  emptyDemo.compact = emptyCompact?.value === 'yes';
+  emptyDemo.querySelector(':scope > [slot="actions"]')?.remove();
+  if (emptyActions?.value === 'yes') {
+    const button = document.createElement('lm-button');
+    button.slot = 'actions';
+    button.variant = 'outline';
+    button.textContent = 'Clear filters';
+    emptyDemo.append(button);
+  }
+  if (emptyStatus) {
+    emptyStatus.textContent = `${emptyDemo.heading || 'no heading'} · ${
+      emptyDemo.description ? 'description' : 'no description'
+    } · ${emptyDemo.compact ? 'compact' : 'comfortable'} · ${
+      emptyActions?.value === 'yes' ? 'actions' : 'no actions'
+    }`;
+  }
+}
+
+for (const select of [emptyHeading, emptyDescription, emptyCompact, emptyActions]) {
+  select?.addEventListener('lm-change', updateEmptyDemo);
+}
+updateEmptyDemo();
+
+const skeletonDemo = document.querySelector<LmSkeleton>('#skeleton-demo');
+const skeletonVariant = document.querySelector<LmSelect>('#skeleton-variant');
+const skeletonAnimation = document.querySelector<LmSelect>('#skeleton-animation');
+const skeletonDirection = document.querySelector<LmSelect>('#skeleton-direction');
+const skeletonCount = document.querySelector<LmSelect>('#skeleton-count');
+const skeletonSize = document.querySelector<LmSelect>('#skeleton-size');
+const skeletonLabel = document.querySelector<LmSelect>('#skeleton-label');
+const skeletonStatus = document.querySelector<HTMLElement>('#skeleton-status');
+
+function updateSkeletonDemo(): void {
+  if (!skeletonDemo) return;
+  const variant = (skeletonVariant?.value ?? 'text') as LmSkeleton['variant'];
+  const animation = (skeletonAnimation?.value ?? 'none') as LmSkeleton['animation'];
+  const count = Number(skeletonCount?.value ?? 1);
+  skeletonDemo.variant = variant;
+  skeletonDemo.animation = animation;
+  skeletonDemo.animated = animation === 'shimmer';
+  skeletonDemo.direction = (skeletonDirection?.value ?? 'column') as LmSkeleton['direction'];
+  skeletonDemo.count = count;
+  skeletonDemo.lines = 1;
+  skeletonDemo.width = variant === 'text' ? '' : skeletonSize?.value || '';
+  skeletonDemo.height = variant === 'circle' ? skeletonSize?.value || '' : '';
+  skeletonDemo.label = skeletonLabel?.value === 'none' ? '' : skeletonLabel?.value || '';
+  if (skeletonStatus) {
+    skeletonStatus.textContent = `${variant} · ${animation} · ${skeletonDemo.direction} · ${
+      count
+    } shapes · ${skeletonDemo.label ? `label: ${skeletonDemo.label}` : 'decorative'}`;
+  }
+}
+
+for (const select of [
+  skeletonVariant,
+  skeletonAnimation,
+  skeletonDirection,
+  skeletonCount,
+  skeletonSize,
+  skeletonLabel,
+]) {
+  select?.addEventListener('lm-change', updateSkeletonDemo);
+}
+updateSkeletonDemo();
+
+const alertDemo = document.querySelector<LmAlert>('#alert-demo');
+const alertTone = document.querySelector<LmSelect>('#alert-tone');
+const alertHeading = document.querySelector<LmSelect>('#alert-heading');
+const alertDismissible = document.querySelector<LmSelect>('#alert-dismissible');
+const alertOpen = document.querySelector<LmSelect>('#alert-open');
+const alertActions = document.querySelector<LmSelect>('#alert-actions');
+const alertStatus = document.querySelector<HTMLElement>('#alert-status');
+
+function updateAlertDemo(): void {
+  if (!alertDemo) return;
+  alertDemo.tone = (alertTone?.value ?? 'neutral') as LmAlert['tone'];
+  alertDemo.heading = alertHeading?.value === 'none' ? '' : alertHeading?.value || '';
+  alertDemo.dismissible = alertDismissible?.value === 'yes';
+  alertDemo.open = alertOpen?.value === 'yes';
+  alertDemo.querySelector(':scope > [slot="actions"]')?.remove();
+  if (alertActions?.value === 'button') {
+    const button = document.createElement('lm-button');
+    button.slot = 'actions';
+    button.size = 'sm';
+    button.variant = 'outline';
+    button.textContent = 'Upgrade';
+    alertDemo.append(button);
+  }
+  if (alertStatus) {
+    alertStatus.textContent = `${alertDemo.tone} · ${alertDemo.heading || 'no heading'} · ${
+      alertDemo.dismissible ? 'dismissible' : 'fixed'
+    } · ${alertDemo.open ? 'open' : 'closed'} · ${
+      alertActions?.value === 'button' ? 'actions' : 'no actions'
+    }`;
+  }
+}
+
+for (const select of [alertTone, alertHeading, alertDismissible, alertOpen, alertActions]) {
+  select?.addEventListener('lm-change', updateAlertDemo);
+}
+updateAlertDemo();
+
+alertDemo?.addEventListener('lm-close', () => {
+  if (alertOpen) alertOpen.value = 'no';
+  updateAlertDemo();
+});
+
+const progressDemo = document.querySelector<LmProgress>('#progress-demo');
+const progressType = document.querySelector<LmSelect>('#progress-type');
+const progressTone = document.querySelector<LmSelect>('#progress-tone');
+const progressValue = document.querySelector<LmSelect>('#progress-value');
+const progressMax = document.querySelector<LmSelect>('#progress-max');
+const progressIndeterminate = document.querySelector<LmSelect>('#progress-indeterminate');
+const progressShowValue = document.querySelector<LmSelect>('#progress-show-value');
+const progressStatus = document.querySelector<HTMLElement>('#progress-status');
+
+function updateProgressDemo(): void {
+  if (!progressDemo) return;
+  progressDemo.type = (progressType?.value ?? 'linear') as LmProgress['type'];
+  progressDemo.tone = (progressTone?.value ?? 'primary') as LmProgress['tone'];
+  progressDemo.max = Number(progressMax?.value ?? 100);
+  progressDemo.value = Number(progressValue?.value ?? 0);
+  progressDemo.indeterminate = progressIndeterminate?.value === 'yes';
+  progressDemo.showValue = progressShowValue?.value === 'yes';
+  if (progressStatus) {
+    progressStatus.textContent = `${progressDemo.type} · ${progressDemo.tone} · ${
+      progressDemo.indeterminate ? 'indeterminate' : `${progressDemo.value}/${progressDemo.max}`
+    } · ${progressDemo.showValue ? 'value shown' : 'value hidden'}`;
+  }
+}
+
+for (const select of [
+  progressType,
+  progressTone,
+  progressValue,
+  progressMax,
+  progressIndeterminate,
+  progressShowValue,
+]) {
+  select?.addEventListener('lm-change', updateProgressDemo);
+}
+updateProgressDemo();
 
 const dynamicTabs = document.querySelector<LmTabs>('#dynamic-tabs');
 let dynamicTabCount = 2;
