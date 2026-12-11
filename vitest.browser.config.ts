@@ -1,7 +1,31 @@
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { playwright } from '@vitest/browser-playwright';
-import { defineConfig } from 'vitest/config';
+import { defineConfig, type Plugin } from 'vitest/config';
+
+/**
+ * Serves server-rendered fixtures to the hydrate tests. Rendering runs in the
+ * Vite Node process so the browser test only receives the finished markup.
+ */
+function ssrFixturePlugin(): Plugin {
+  return {
+    name: 'lumbre-ssr-fixtures',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const url = new URL(req.url ?? '/', 'http://localhost');
+        if (url.pathname !== '/__ssr-fixture') return next();
+        server
+          .ssrLoadModule('/test-utils/ssr-fixtures.ts')
+          .then((module) => {
+            const renderFixture = module.renderSsrFixture as (name: string) => string;
+            res.setHeader('Content-Type', 'text/html; charset=utf-8');
+            res.end(renderFixture(url.searchParams.get('name') ?? ''));
+          })
+          .catch(next);
+      });
+    },
+  };
+}
 
 // In CI always use Playwright's pinned Chromium so the matrix checks the
 // expected engine. Locally, allow an explicit CHROMIUM_PATH or a system
@@ -24,6 +48,7 @@ function resolve(path: string): string {
 }
 
 export default defineConfig({
+  plugins: [ssrFixturePlugin()],
   optimizeDeps: {
     include: [
       'axe-core',
