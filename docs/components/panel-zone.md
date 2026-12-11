@@ -7,8 +7,9 @@ tabs or as a stack and coordinates selection, tab focus and close handling. Tab
 layout renders an internal `lm-tabs` and generates each `lm-tab` from the
 panel's `heading`, `icon` and `closable` attributes.
 
-It does not resize, move panels between regions or detach windows. Those
-behaviours belong to the parent panel group.
+It does not resize its own allocated area, move panels between regions or
+detach windows; those behaviours belong to the parent panel group. It does
+coordinate vertical resizing between expanded stack panels.
 
 ## Installation
 
@@ -60,6 +61,9 @@ Stack:
 | `resize-handle` | `resizeHandle` | `horizontal \| vertical` | assigned | Divider orientation from the group          |
 | `relocatable`   | `relocatable`  | `boolean`                | `false`  | Shows relocation handles on panels and tabs |
 | `auto-created`  | `autoCreated`  | `boolean`                | `false`  | Removes the zone when it becomes empty      |
+| `multiple`      | `multiple`     | `boolean`                | `false`  | Allows several expanded panels in stack     |
+| `min-size`      | `minSize`      | `number`                 | `10`     | Minimum percentage size in the group        |
+| `max-size`      | `maxSize`      | `number`                 | `100`    | Maximum percentage size in the group        |
 
 ### Methods
 
@@ -75,15 +79,15 @@ Stack:
 
 ### Parts
 
-| Part            | Description                                  |
-| --------------- | -------------------------------------------- |
-| `base`          | The zone container                           |
-| `tablist`       | The internal tab strip                       |
-| `tab`           | Forwarded base of the generated tab          |
-| `tab-close`     | Forwarded close control of the tab           |
-| `panels`        | The themed panel scroller                    |
-| `resize-handle` | Divider handle assigned by the group         |
-| `resize-grip`   | Grip shown on hover, focus or while resizing |
+| Part            | Description                                      |
+| --------------- | ------------------------------------------------ |
+| `base`          | The zone container                               |
+| `tablist`       | The internal tab strip                           |
+| `tab`           | Forwarded base of the generated tab              |
+| `tab-close`     | Forwarded close control of the tab               |
+| `panels`        | Themed scroller in tabs; flex container in stack |
+| `resize-handle` | Divider handle assigned by the group             |
+| `resize-grip`   | Grip shown on hover, focus or while resizing     |
 
 The handle fills the gap reserved by the parent group. The gap keeps a subtle
 divider tint so vertical and horizontal gaps stay visible. Hovering the handle
@@ -91,23 +95,25 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 
 ### Events
 
-| Event            | Detail               | Description                     |
-| ---------------- | -------------------- | ------------------------------- |
-| `lm-zone-select` | `{ name, previous }` | Selected panel changed          |
-| `lm-panel-close` | `{ name }`           | A panel was removed by the zone |
+| Event                   | Detail                                                     | Description                               |
+| ----------------------- | ---------------------------------------------------------- | ----------------------------------------- |
+| `lm-zone-select`        | `{ name, previous }`                                       | Selected panel changed                    |
+| `lm-panel-close`        | `{ name }`                                                 | A panel was removed by the zone           |
+| `lm-panel-resize`       | `{ orientation, sizes }`                                   | Expanded stack panels changed size        |
+| `lm-panel-resize-limit` | `{ target, kind, orientation, requested, min, max, size }` | A panel or zone resize reached its limits |
 
 ### CSS custom properties
 
-| Property                        | Description                             |
-| ------------------------------- | --------------------------------------- |
-| `--lm-panel-zone-bg`            | Zone background                         |
-| `--lm-panel-zone-border`        | Tab strip and divider border            |
-| `--lm-panel-divider-size`       | Gap between children and divider handle |
-| `--lm-panel-divider-color`      | Grip border color                       |
-| `--lm-panel-zone-tab-gap`       | Space between tabs                      |
-| `--lm-panel-zone-tab-height`    | Tab strip minimum height                |
-| `--lm-panel-zone-stack-gap`     | Space between panels                    |
-| `--lm-panel-zone-stack-padding` | Stack padding                           |
+| Property                        | Description                                        |
+| ------------------------------- | -------------------------------------------------- |
+| `--lm-panel-zone-bg`            | Zone background                                    |
+| `--lm-panel-zone-border`        | Tab strip and divider border                       |
+| `--lm-panel-divider-size`       | Gap between children and divider handle            |
+| `--lm-panel-divider-color`      | Grip border color                                  |
+| `--lm-panel-zone-tab-gap`       | Space between tabs                                 |
+| `--lm-panel-zone-tab-height`    | Tab strip minimum height                           |
+| `--lm-panel-zone-stack-gap`     | Space between panels; defaults to the divider size |
+| `--lm-panel-zone-stack-padding` | Stack padding                                      |
 
 ## Behavior
 
@@ -117,7 +123,15 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 - Being a real `lm-tabs`, it provides roving tabindex, Arrow/Home/End navigation
   and the same FLIP reorder animation.
 - Panels receive `panel-mode="tab"`, `selected` and `labelled-by`.
-- Stack layout uses `panel-mode="stack"` and keeps every panel visible.
+- Stack layout uses `panel-mode="stack"` and keeps every header visible. By
+  default only one panel is expanded; add `multiple` to keep several open.
+- Stack panels use the shared `lm-details` disclosure. Content scrolls inside
+  each expanded panel instead of the zone.
+- Expanded stack panels get percentage `size` values and a resize divider
+  between them. The zone owns the vertical gesture, the min/max clamps and the
+  `lm-panel-resize` event.
+- When a panel resize is clamped, `lm-panel-resize-limit` bubbles from the
+  panel so an ancestor can hide or relocate it.
 - Closing a closable tab emits a pure `lm-panel-close` and then removes the
   panel. A panel that emits `lm-panel-close` is removed by its zone.
 - Closing the selected tab selects the next available panel and moves focus.
@@ -136,7 +150,8 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
   the zone does not use cross-root `aria-controls`; panels expose their heading
   as an accessible name instead.
 - Panels use `role="tabpanel"` in tab mode.
-- Stacked panels are labelled regions with their own collapse controls.
+- Stacked panels are native disclosures with their own summary and content.
+- Stack summaries support Arrow Up/Down, Home and End focus movement.
 
 ## Related
 

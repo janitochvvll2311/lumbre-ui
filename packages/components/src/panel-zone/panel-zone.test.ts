@@ -23,6 +23,49 @@ function createZone(layout: 'tabs' | 'stack' = 'tabs'): {
   };
 }
 
+function createStackZone(multiple = false): {
+  zone: LmPanelZone;
+  panels: LmPanel[];
+} {
+  const zone = document.createElement('lm-panel-zone') as LmPanelZone;
+  zone.name = 'stack';
+  zone.layout = 'stack';
+  zone.multiple = multiple;
+  zone.innerHTML = `
+    <lm-panel name="properties" heading="Properties" collapsible><p>Props</p></lm-panel>
+    <lm-panel name="styles" heading="Styles" collapsible><p>Styles</p></lm-panel>
+    <lm-panel name="history" heading="History" collapsible><p>History</p></lm-panel>
+  `;
+  document.body.append(zone);
+  return {
+    zone,
+    panels: [...zone.querySelectorAll('lm-panel')],
+  };
+}
+
+function createTwoPanelStackZone(): {
+  zone: LmPanelZone;
+  panels: LmPanel[];
+} {
+  const zone = document.createElement('lm-panel-zone') as LmPanelZone;
+  zone.name = 'resizable-stack';
+  zone.layout = 'stack';
+  zone.multiple = true;
+  zone.innerHTML = `
+    <lm-panel name="first" heading="First" collapsible><p>First</p></lm-panel>
+    <lm-panel name="second" heading="Second" collapsible><p>Second</p></lm-panel>
+  `;
+  document.body.append(zone);
+  return { zone, panels: [...zone.querySelectorAll('lm-panel')] };
+}
+
+async function settle(zone: LmPanelZone, panels: LmPanel[]): Promise<void> {
+  await zone.updateComplete;
+  await Promise.all(panels.map((panel) => panel.updateComplete));
+  await Promise.resolve();
+  await Promise.all(panels.map((panel) => panel.updateComplete));
+}
+
 afterEach(() => {
   document.body.replaceChildren();
 });
@@ -166,5 +209,98 @@ describe('lm-panel-zone', () => {
     await Promise.resolve();
 
     expect(zone.isConnected).toBe(true);
+  });
+
+  it('opens one stack panel at a time by default', async () => {
+    const { zone, panels } = createStackZone();
+    await settle(zone, panels);
+
+    expect(panels.map((panel) => panel.collapsed)).toEqual([false, true, true]);
+    for (const panel of panels) {
+      expect(panel.shadowRoot?.querySelector('lm-details')).not.toBeNull();
+    }
+  });
+
+  it('keeps several stack panels expanded with multiple', async () => {
+    const { zone, panels } = createStackZone(true);
+    await settle(zone, panels);
+
+    expect(panels.map((panel) => panel.collapsed)).toEqual([false, false, false]);
+  });
+
+  it('collapses the previous stack panel when another expands', async () => {
+    const { zone, panels } = createStackZone();
+    await settle(zone, panels);
+    const details = panels[1]?.shadowRoot?.querySelector<HTMLElement>('lm-details');
+    if (!details) throw new Error('Missing disclosure');
+
+    details.dispatchEvent(
+      new CustomEvent('lm-toggle', { detail: { open: true }, bubbles: true, composed: true }),
+    );
+    await settle(zone, panels);
+
+    expect(panels.map((panel) => panel.collapsed)).toEqual([true, false, true]);
+    expect(zone.panels.map((panel) => panel.name)).toEqual(['properties', 'styles', 'history']);
+  });
+
+  it('moves focus between stack summaries with the keyboard', async () => {
+    const { zone, panels } = createStackZone();
+    await settle(zone, panels);
+    const details = panels[0]?.shadowRoot?.querySelector<HTMLElement>('lm-details');
+    const summary = details?.shadowRoot?.querySelector<HTMLElement>('summary');
+    if (!summary) throw new Error('Missing summary');
+    const focusNext = vi.spyOn(panels[1]!, 'focusSummary');
+
+    summary.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }),
+    );
+
+    expect(focusNext).toHaveBeenCalledOnce();
+  });
+
+  it('resizes expanded stack panels and reports min/max limits', async () => {
+    const { zone, panels } = createTwoPanelStackZone();
+    await settle(zone, panels);
+    panels[0]!.minSize = 40;
+    panels[0]!.maxSize = 60;
+    panels[1]!.minSize = 40;
+    panels[1]!.maxSize = 60;
+    await settle(zone, panels);
+
+    expect(panels.map((panel) => panel.size)).toEqual([50, 50]);
+    expect(panels[0]?.resizeHandle).toBe('vertical');
+    expect(panels[1]?.resizeHandle).toBe('');
+
+    const handle = panels[0]?.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
+    if (!handle) throw new Error('Missing panel resize handle');
+    const onLimit = vi.fn();
+    zone.addEventListener('lm-panel-resize-limit', onLimit);
+
+    for (let step = 0; step < 3; step += 1) {
+      handle.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key: 'ArrowDown',
+          shiftKey: true,
+          bubbles: true,
+          composed: true,
+          cancelable: true,
+        }),
+      );
+    }
+
+    expect(panels[0]?.size).toBe(60);
+    expect(panels[1]?.size).toBe(40);
+    expect(onLimit).toHaveBeenCalled();
+    const details = onLimit.mock.calls.map((call) => (call[0] as CustomEvent).detail);
+    const detail = details.find((candidate) => candidate.target === panels[0]);
+    expect(detail).toMatchObject({
+      target: panels[0],
+      kind: 'panel',
+      orientation: 'vertical',
+      min: 40,
+      max: 60,
+      size: 60,
+    });
+    expect(detail.requested).toBeGreaterThan(60);
   });
 });

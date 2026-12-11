@@ -79,6 +79,49 @@ describe('lm-panel', () => {
     expect(panel.collapsed).toBe(true);
   });
 
+  it('renders stack disclosures through lm-details', async () => {
+    const panel = createPanel();
+    panel.panelMode = 'stack';
+    panel.collapsible = true;
+    await panel.updateComplete;
+
+    const details = panel.shadowRoot?.querySelector<HTMLElement & { open: boolean }>('lm-details');
+    expect(details).not.toBeNull();
+    expect(details?.open).toBe(true);
+    expect(panel.shadowRoot?.querySelector('[part~="collapse"]')).toBeNull();
+  });
+
+  it('emits a cancelable collapse request from the stack disclosure', async () => {
+    const panel = createPanel();
+    panel.panelMode = 'stack';
+    panel.collapsible = true;
+    await panel.updateComplete;
+    const details = panel.shadowRoot?.querySelector<HTMLElement>('lm-details');
+    const onRequest = vi.fn();
+    panel.addEventListener('lm-panel-collapse-request', onRequest);
+
+    details?.dispatchEvent(
+      new CustomEvent('lm-toggle', { detail: { open: false }, bubbles: true, composed: true }),
+    );
+    await panel.updateComplete;
+
+    expect(onRequest).toHaveBeenCalledOnce();
+    expect((onRequest.mock.calls[0]?.[0] as CustomEvent).detail).toEqual({
+      name: '',
+      collapsed: true,
+    });
+    expect(panel.collapsed).toBe(true);
+
+    panel.collapsed = false;
+    panel.addEventListener('lm-panel-collapse-request', (event) => event.preventDefault());
+    details?.dispatchEvent(
+      new CustomEvent('lm-toggle', { detail: { open: false }, bubbles: true, composed: true }),
+    );
+    await panel.updateComplete;
+
+    expect(panel.collapsed).toBe(false);
+  });
+
   it('becomes a tabpanel controlled by a parent coordinator', async () => {
     const panel = createPanel();
     panel.panelMode = 'tab';

@@ -49,7 +49,7 @@ Methods: `focusSummary(options?)`.
 
 Slots: default, `summary`.
 
-Parts: `base`, `summary`, `indicator`, `panel`.
+Parts: `base`, `summary`, `label`, `indicator`, `panel`.
 
 CSS custom properties: `--lm-details-padding`, `--lm-details-border`.
 

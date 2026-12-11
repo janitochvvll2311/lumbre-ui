@@ -10,6 +10,7 @@ export const PanelGroup = createComponent({
   displayName: 'PanelGroup',
   events: {
     onLmPanelResize: 'lm-panel-resize',
+    onLmPanelResizeLimit: 'lm-panel-resize-limit',
     onLmPanelMove: 'lm-panel-move',
     onLmPanelReorder: 'lm-panel-reorder',
     onLmPanelSplit: 'lm-panel-split',

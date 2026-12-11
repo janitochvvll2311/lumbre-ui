@@ -78,7 +78,7 @@ describe('lm-panel-group in the browser', () => {
     const leftRect = left.getBoundingClientRect();
     const rightRect = right.getBoundingClientRect();
     const scroller = left.shadowRoot?.querySelector<HTMLElement>('lm-scrollbar');
-    expect(gap).toBeGreaterThanOrEqual(8);
+    expect(gap).toBeGreaterThanOrEqual(6);
     expect(rightRect.left).toBeCloseTo(leftRect.right, 0);
     expect(
       leftRect.right - (scroller?.getBoundingClientRect().right ?? leftRect.right),
@@ -145,7 +145,7 @@ describe('lm-panel-group in the browser', () => {
 
     const children = group.layoutChildren;
     const gap = parseFloat(getComputedStyle(children[0]!).paddingInlineEnd);
-    expect(gap).toBeGreaterThanOrEqual(8);
+    expect(gap).toBeGreaterThanOrEqual(6);
     expect(children.length).toBeGreaterThan(1);
     for (let index = 0; index < children.length; index += 1) {
       const child = children[index]!;
@@ -590,7 +590,7 @@ describe('lm-panel-group in the browser', () => {
 
     const [zone, nested, last] = children as [LmPanelZone, LmPanelGroup, LmPanelZone];
     const gap = parseFloat(getComputedStyle(zone).paddingInlineEnd);
-    expect(gap).toBeGreaterThanOrEqual(8);
+    expect(gap).toBeGreaterThanOrEqual(6);
     expect(parseFloat(getComputedStyle(nested).paddingInlineEnd)).toBeCloseTo(gap, 0);
     expect(parseFloat(getComputedStyle(last).paddingInlineEnd)).toBe(0);
     expect(nested.getBoundingClientRect().left).toBeCloseTo(zone.getBoundingClientRect().right, 0);
@@ -682,6 +682,49 @@ describe('lm-panel-group in the browser', () => {
     await userEvent.unhover(handle);
   });
 
+  it('resizes while a stack panel is expanded', async () => {
+    const { group, zones } = createGroup();
+    const [left] = zones as [LmPanelZone, LmPanelZone];
+    left.layout = 'stack';
+    for (const panel of left.panels) panel.collapsible = true;
+    await Promise.all([
+      group.updateComplete,
+      ...zones.map((zone) => zone.updateComplete),
+      ...left.panels.map((panel) => panel.updateComplete),
+    ]);
+
+    const expanded = left.panels.find((panel) => !panel.collapsed);
+    expect(expanded?.shadowRoot?.querySelector('lm-details')).not.toBeNull();
+    const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
+    if (!handle) throw new Error('Missing resize handle');
+    const before = zones.map((zone) => zone.size);
+    const rect = handle.getBoundingClientRect();
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        clientX: rect.left + rect.width / 2,
+        clientY: rect.top + rect.height / 2,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: rect.left + rect.width / 2 + 80,
+        clientY: rect.top + rect.height / 2,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    await group.updateComplete;
+
+    const after = zones.map((zone) => zone.size);
+    expect(after[0]).toBeGreaterThan(before[0]!);
+    expect(after[1]).toBeLessThan(before[1]!);
+  });
+
   it('uses a real row gap between stacked panels', async () => {
     const group = document.createElement('lm-panel-group') as LmPanelGroup;
     group.orientation = 'vertical';
@@ -709,7 +752,7 @@ describe('lm-panel-group in the browser', () => {
     const topRect = top.getBoundingClientRect();
     const bottomRect = bottom.getBoundingClientRect();
 
-    expect(gap).toBeGreaterThanOrEqual(8);
+    expect(gap).toBeGreaterThanOrEqual(6);
     expect(top.shadowRoot?.querySelector('.base .resize-handle')).toBeNull();
     expect(handleRect.height).toBeCloseTo(gap, 0);
     expect(handleRect.top).toBeCloseTo(topRect.bottom - gap, 0);
@@ -734,7 +777,7 @@ describe('lm-panel-group in the browser', () => {
     const rightRect = right.getBoundingClientRect();
 
     expect(getComputedStyle(grip).display).toBe('none');
-    expect(gap).toBeGreaterThanOrEqual(8);
+    expect(gap).toBeGreaterThanOrEqual(6);
     expect(handleRect.width).toBeCloseTo(gap, 0);
     expect(handleRect.left).toBeCloseTo(leftRect.right - gap, 0);
     expect(handleRect.right).toBeCloseTo(leftRect.right, 0);

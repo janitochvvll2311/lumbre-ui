@@ -45,7 +45,11 @@ function normalize(value, parentKey) {
 }
 
 const committed = JSON.parse(
-  execSync(`git show HEAD:${MANIFEST}`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }),
+  execSync(`git show HEAD:${MANIFEST}`, {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+    maxBuffer: 16 * 1024 * 1024,
+  }),
 );
 const generated = JSON.parse(await readFile(MANIFEST, 'utf8'));
 

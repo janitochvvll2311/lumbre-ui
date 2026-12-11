@@ -236,19 +236,19 @@
   {
     "name": "lm-panel",
     "path": "packages/components/dist/panel/index.js",
-    "limit": "2.5 kB",
+    "limit": "3.9 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-panel-zone",
     "path": "packages/components/dist/panel-zone/index.js",
-    "limit": "3.8 kB",
+    "limit": "5.8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-panel-group",
     "path": "packages/components/dist/panel-group/index.js",
-    "limit": "6 kB",
+    "limit": "6.8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -332,7 +332,7 @@
   {
     "name": "lm-tabs",
     "path": "packages/components/dist/tabs/index.js",
-    "limit": "4 kB",
+    "limit": "5.6 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

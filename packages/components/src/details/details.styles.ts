@@ -44,12 +44,12 @@ export const detailsStyles = css`
     block-size: 0.5rem;
     border-inline-end: 2px solid currentcolor;
     border-block-end: 2px solid currentcolor;
-    transform: rotate(45deg);
+    transform: rotate(-45deg);
     transition: transform var(--lm-details-duration) var(--lm-details-easing);
   }
 
   .base[open] .indicator {
-    transform: rotate(225deg);
+    transform: rotate(45deg);
   }
 
   .panel {

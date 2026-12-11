@@ -78,7 +78,7 @@ export class LmDetails extends LumbreElement {
       @keydown=${this.handleKeydown}
     >
       <summary part="summary" class="summary" tabindex=${this.disabled ? '-1' : nothing}>
-        <span class="label"><slot name="summary">${this.label}</slot></span>
+        <span part="label" class="label"><slot name="summary">${this.label}</slot></span>
         <span part="indicator" class="indicator" aria-hidden="true"></span>
       </summary>
       <div part="panel" class="panel"><slot></slot></div>
