@@ -180,6 +180,7 @@ export const panelZoneStyles = css`
     display: flex;
     flex: 1;
     flex-direction: column;
+    position: relative;
     min-inline-size: 0;
     min-block-size: 0;
 
@@ -196,6 +197,18 @@ export const panelZoneStyles = css`
 
   .panels[hidden] {
     display: none;
+  }
+
+  .empty {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    block-size: clamp(1.5rem, 30%, 4rem);
+    inline-size: auto;
+    aspect-ratio: 1;
+    color: var(--lm-color-text-muted, #5b6472);
+    opacity: 0.45;
+    pointer-events: none;
   }
 
   ::slotted(lm-panel) {

@@ -18423,6 +18423,10 @@
               "name": "panels"
             },
             {
+              "description": "Empty-state indicator shown when the zone has no panels.",
+              "name": "empty"
+            },
+            {
               "description": "The divider handle assigned by the group.",
               "name": "resize-handle"
             },

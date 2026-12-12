@@ -80,18 +80,19 @@ exists, the row is hidden.
 
 ### Parts
 
-| Part            | Description                                       |
-| --------------- | ------------------------------------------------- |
-| `base`          | The zone container                                |
-| `chrome`        | The tab strip row, including the collapse control |
-| `heading`       | The zone heading row                              |
-| `collapse`      | The section collapse control                      |
-| `tablist`       | The internal tab strip                            |
-| `tab`           | Forwarded base of the generated tab               |
-| `tab-close`     | Forwarded close control of the tab                |
-| `panels`        | Themed panel scroller                             |
-| `resize-handle` | Divider handle assigned by the group              |
-| `resize-grip`   | Grip shown on hover, focus or while resizing      |
+| Part            | Description                                        |
+| --------------- | -------------------------------------------------- |
+| `base`          | The zone container                                 |
+| `chrome`        | The tab strip row, including the collapse control  |
+| `heading`       | The zone heading row                               |
+| `collapse`      | The section collapse control                       |
+| `tablist`       | The internal tab strip                             |
+| `tab`           | Forwarded base of the generated tab                |
+| `tab-close`     | Forwarded close control of the tab                 |
+| `panels`        | Themed panel scroller                              |
+| `empty`         | Empty-state indicator shown when the zone is empty |
+| `resize-handle` | Divider handle assigned by the group               |
+| `resize-grip`   | Grip shown on hover, focus or while resizing       |
 
 The handle fills the gap reserved by the parent group. The gap keeps a subtle
 divider tint so vertical and horizontal gaps stay visible. Hovering the handle
@@ -157,7 +158,8 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 - `reorderAt` and `reorderTo` expose the same DOM moves for host code.
 - `lm-zone-panels-change` fires whenever the panel count changes. An ancestor
   can listen for `count === 0` and remove the zone from a non-auto-created
-  section.
+  section. An empty zone shows a muted indicator centered in the panel area; it
+  scales with the available space between `1.5rem` and `4rem`.
 - `auto-created` removes the zone when its last panel disappears. This allows
   dynamic layouts to cascade empty nested groups upwards.
 
