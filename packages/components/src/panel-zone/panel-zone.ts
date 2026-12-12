@@ -50,6 +50,7 @@ import type { LmTab } from '../tabs/tab.js';
  * @fires lm-zone-select - Emitted when the selected panel changes. `detail` has `name` and `previous`.
  * @fires lm-zone-collapse-request - Cancelable section collapse request. `detail` has `name` and `collapsed`.
  * @fires lm-zone-collapse - Emitted after the section collapse state changes. `detail` has `name` and `collapsed`.
+ * @fires lm-zone-panels-change - Emitted when the panel count changes. `detail` has `name`, `count` and `previous`.
  * @fires lm-panel-close - Emitted when a tab close control removes a panel.
  * @fires lm-panel-reorder - Emitted after reordering a panel inside the zone.
  */
@@ -100,6 +101,7 @@ export class LmPanelZone extends LumbreElement {
   declare maxSize: number;
 
   private readonly panelsId: string;
+  private previousPanelCount: number | null = null;
   private readonly tabsController = new TabsController<LmTab, LmPanel>({
     host: this,
     tabs: () => this.tabElements,
@@ -200,6 +202,7 @@ export class LmPanelZone extends LumbreElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
+    if (this.previousPanelCount === null) this.previousPanelCount = this.panels.length;
     this.addEventListener('lm-panel-close', this.handleClose);
     this.addEventListener('lm-close', this.handleTabClose);
     this.addEventListener('click', this.handleTabClick);
@@ -687,9 +690,18 @@ export class LmPanelZone extends LumbreElement {
     this.select(tab.name);
   };
 
+  private reportPanelCount(): void {
+    const count = this.panels.length;
+    const previous = this.previousPanelCount;
+    this.previousPanelCount = count;
+    if (previous === null || previous === count) return;
+    this.emit('lm-zone-panels-change', { name: this.name, count, previous });
+  }
+
   private readonly handleSlotChange = (): void => {
     this.sync();
     this.requestUpdate();
+    this.reportPanelCount();
     this.scheduleAutoRemove();
   };
 

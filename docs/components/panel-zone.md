@@ -85,13 +85,14 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 
 ### Events
 
-| Event                      | Detail                     | Description                           |
-| -------------------------- | -------------------------- | ------------------------------------- |
-| `lm-zone-select`           | `{ name, previous }`       | Selected panel changed                |
-| `lm-zone-collapse-request` | `{ name, collapsed }`      | Cancelable section collapse request   |
-| `lm-zone-collapse`         | `{ name, collapsed }`      | Section collapse state changed        |
-| `lm-panel-close`           | `{ name }`                 | A panel was removed by the zone       |
-| `lm-panel-reorder`         | `{ name, zone, from, to }` | A panel was reordered inside the zone |
+| Event                      | Detail                      | Description                              |
+| -------------------------- | --------------------------- | ---------------------------------------- |
+| `lm-zone-select`           | `{ name, previous }`        | Selected panel changed                   |
+| `lm-zone-collapse-request` | `{ name, collapsed }`       | Cancelable section collapse request      |
+| `lm-zone-collapse`         | `{ name, collapsed }`       | Section collapse state changed           |
+| `lm-zone-panels-change`    | `{ name, count, previous }` | The number of panels in the zone changed |
+| `lm-panel-close`           | `{ name }`                  | A panel was removed by the zone          |
+| `lm-panel-reorder`         | `{ name, zone, from, to }`  | A panel was reordered inside the zone    |
 
 ### CSS custom properties
 
@@ -136,6 +137,9 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 - `Alt+Arrow` reorders the focused tab inside the zone when `reorderable` is
   enabled and the zone is not already relocation-owned by an `lm-panel-group`.
 - `reorderAt` and `reorderTo` expose the same DOM moves for host code.
+- `lm-zone-panels-change` fires whenever the panel count changes. An ancestor
+  can listen for `count === 0` and remove the zone from a non-auto-created
+  section.
 - `auto-created` removes the zone when its last panel disappears. This allows
   dynamic layouts to cascade empty nested groups upwards.
 

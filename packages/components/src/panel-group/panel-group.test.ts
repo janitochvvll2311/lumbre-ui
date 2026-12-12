@@ -764,6 +764,62 @@ describe('lm-panel-group', () => {
     expect(document.querySelector('lm-window')).toBeNull();
   });
 
+  it('lets an ancestor remove an empty zone and keeps the tree flattened', async () => {
+    const root = document.createElement('lm-panel-group') as LmPanelGroup;
+    root.innerHTML = `
+      <lm-panel-group orientation="vertical" auto-created>
+        <lm-panel-zone name="a" label="A">
+          <lm-panel name="a1" heading="A1">A</lm-panel>
+        </lm-panel-zone>
+        <lm-panel-zone name="b" label="B">
+          <lm-panel name="b1" heading="B1">B</lm-panel>
+        </lm-panel-zone>
+      </lm-panel-group>
+    `;
+    document.body.append(root);
+    const zones = [...root.querySelectorAll<LmPanelZone>('lm-panel-zone')];
+    await Promise.all([root.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+    root.addEventListener('lm-zone-panels-change', (event) => {
+      const detail = (event as CustomEvent<{ count?: number }>).detail;
+      if (detail?.count === 0) (event.target as Element).remove();
+    });
+
+    zones[0]?.querySelector('lm-panel')?.remove();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await root.updateComplete;
+
+    expect(root.querySelector('lm-panel-zone[name="a"]')).toBeNull();
+    expect(root.querySelector('lm-panel-group')).toBeNull();
+    expect(root.querySelector('lm-panel-zone[name="b"]')?.parentElement).toBe(root);
+  });
+
+  it('lets an ancestor remove an empty stack section and renormalizes sizes', async () => {
+    const group = document.createElement('lm-panel-group') as LmPanelGroup;
+    group.layout = 'stack';
+    group.innerHTML = `
+      <lm-panel-zone name="a" label="A">
+        <lm-panel name="a1" heading="A1">A</lm-panel>
+      </lm-panel-zone>
+      <lm-panel-zone name="b" label="B">
+        <lm-panel name="b1" heading="B1">B</lm-panel>
+      </lm-panel-zone>
+    `;
+    document.body.append(group);
+    const zones = [...group.querySelectorAll<LmPanelZone>('lm-panel-zone')];
+    await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+    group.addEventListener('lm-zone-panels-change', (event) => {
+      const detail = (event as CustomEvent<{ count?: number }>).detail;
+      if (detail?.count === 0) (event.target as Element).remove();
+    });
+
+    zones[0]?.querySelector('lm-panel')?.remove();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await group.updateComplete;
+
+    expect(group.stackSections.map((zone) => zone.name)).toEqual(['b']);
+    expect(zones[1]?.size).toBe(100);
+  });
+
   it('stacks direct zones as collapsible sections', async () => {
     const group = document.createElement('lm-panel-group') as LmPanelGroup;
     group.layout = 'stack';

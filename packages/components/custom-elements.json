@@ -18584,6 +18584,15 @@
             },
             {
               "kind": "field",
+              "name": "previousPanelCount",
+              "type": {
+                "text": "number | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
               "name": "tabsController",
               "privacy": "private",
               "readonly": true,
@@ -19010,6 +19019,16 @@
               "readonly": true
             },
             {
+              "kind": "method",
+              "name": "reportPanelCount",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
               "kind": "field",
               "name": "handleSlotChange",
               "privacy": "private",
@@ -19050,6 +19069,10 @@
             {
               "description": "Emitted after the section collapse state changes. `detail` has `name` and `collapsed`.",
               "name": "lm-zone-collapse"
+            },
+            {
+              "description": "Emitted when the panel count changes. `detail` has `name`, `count` and `previous`.",
+              "name": "lm-zone-panels-change"
             },
             {
               "description": "Emitted when a tab close control removes a panel.",
