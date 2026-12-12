@@ -1,10 +1,10 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { createId, defineElement, LazyContentController, LumbreElement } from '@lumbre-ui/core';
+import { defineElement, LazyContentController, LumbreElement } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { gripIcon } from '../shared/grip-icon.js';
 import { panelStyles } from './panel.styles.js';
 
-export type PanelMode = 'standalone' | 'tab' | 'stack' | 'window';
+export type PanelMode = 'standalone' | 'tab' | 'window';
 
 /**
  * A neutral content panel with an optional header and composable actions.
@@ -25,7 +25,6 @@ export type PanelMode = 'standalone' | 'tab' | 'stack' | 'window';
  *
  * @part base - The panel surface.
  * @part header - The panel header.
- * @part disclosure-trigger - The stack disclosure trigger button.
  * @part drag-handle - The relocation or reorder grip handle.
  * @part icon - The icon wrapper.
  * @part title - The default title.
@@ -34,8 +33,6 @@ export type PanelMode = 'standalone' | 'tab' | 'stack' | 'window';
  * @part detach - Detach control.
  * @part close - Close control.
  * @part content - The content wrapper.
- * @part resize-handle - Divider segment in stack mode.
- * @part resize-grip - Grip shown while resizing.
  *
  * @cssprop --lm-panel-bg - Panel background.
  * @cssprop --lm-panel-fg - Text color.
@@ -49,7 +46,6 @@ export type PanelMode = 'standalone' | 'tab' | 'stack' | 'window';
  * @fires lm-panel-close - Pure close notification. `detail` has `name`.
  * @fires lm-panel-detach - Pure detach notification. `detail` has `name`.
  * @fires lm-panel-collapse-request - Cancelable local collapse request. `detail` has `name` and `collapsed`.
- * @fires lm-panel-resize-limit - A stack resize crossed the panel limits.
  */
 export class LmPanel extends LumbreElement {
   static styles = panelStyles;
@@ -69,11 +65,6 @@ export class LmPanel extends LumbreElement {
     collapsible: { type: Boolean, reflect: true },
     collapsed: { type: Boolean, reflect: true },
     noHeader: { attribute: 'no-header', type: Boolean, reflect: true },
-    size: { type: Number },
-    minSize: { attribute: 'min-size', type: Number },
-    maxSize: { attribute: 'max-size', type: Number },
-    resizeHandle: { attribute: 'resize-handle', type: String, reflect: true },
-    stackAnimating: { type: Boolean, state: true },
   };
 
   /** Identifier used by tabs, zones and persistence. */
@@ -104,19 +95,6 @@ export class LmPanel extends LumbreElement {
   declare collapsed: boolean;
   /** Hides the header entirely. */
   declare noHeader: boolean;
-  /** Percentage size assigned by a stack zone. */
-  declare size: number;
-  /** Minimum percentage size when resized inside a stack zone. */
-  declare minSize: number;
-  /** Maximum percentage size when resized inside a stack zone. */
-  declare maxSize: number;
-  /** Divider orientation assigned by a stack zone. @internal */
-  declare resizeHandle: 'vertical' | '';
-  /** Keeps collapsed content mounted while the zone animates the panel box. @internal */
-  declare stackAnimating: boolean;
-
-  private hydrated = false;
-  private readonly contentId = createId('lm-panel-content');
 
   private readonly lazyContent = new LazyContentController(this, {
     active: () => this.lazy && this.selected,
@@ -138,17 +116,7 @@ export class LmPanel extends LumbreElement {
     this.collapsible = false;
     this.collapsed = false;
     this.noHeader = false;
-    this.size = Number.NaN;
-    this.minSize = 10;
-    this.maxSize = 100;
-    this.resizeHandle = '';
-    this.stackAnimating = false;
     enableLocaleUpdates(this);
-  }
-
-  protected override firstUpdated(): void {
-    this.hydrated = true;
-    this.requestUpdate();
   }
 
   protected override updated(changed: PropertyValues<this>): void {
@@ -184,56 +152,23 @@ export class LmPanel extends LumbreElement {
     if (this.lazy && this.selected) this.lazyContent.hydrate();
   }
 
-  /** Focuses the disclosure trigger when the panel is rendered in stack mode. */
-  focusSummary(options?: FocusOptions): void {
-    this.triggerElement?.focus(options);
-  }
-
   protected render() {
-    const disclosure = this.hasDisclosure;
     // Keep the template shape stable for hydration: `panelMode` is coordinated
     // by the parent after upgrade, so it must not switch branches. Tab mode
     // hides the header in CSS instead.
     const showHeader =
-      disclosure ||
-      (!this.noHeader &&
-        (this.heading !== '' ||
-          this.icon !== '' ||
-          this.closable ||
-          this.detachable ||
-          this.relocatable ||
-          this.reorderable ||
-          this.collapsible ||
-          this.hasSlottedHeader()));
+      !this.noHeader &&
+      (this.heading !== '' ||
+        this.icon !== '' ||
+        this.closable ||
+        this.detachable ||
+        this.relocatable ||
+        this.reorderable ||
+        this.collapsible ||
+        this.hasSlottedHeader());
 
     return html`<div part="base" class="base">
-        ${
-          disclosure
-            ? html`${this.renderDisclosureHeader()}
-              ${this.renderContent(
-                !this.collapsed || this.stackAnimating,
-                this.collapsed && !this.stackAnimating,
-              )}`
-            : html`${showHeader ? this.renderHeader() : nothing}
-              ${this.renderContent(!this.collapsed)}`
-        }
-      </div>
-      ${this.renderResizeHandle()}`;
-  }
-
-  private renderResizeHandle() {
-    return html`<div
-      part="resize-handle"
-      class="resize-handle"
-      role="separator"
-      tabindex=${this.resizeHandle ? 0 : -1}
-      aria-orientation="vertical"
-      aria-valuemin=${Math.round(this.minSize)}
-      aria-valuemax=${Math.round(this.maxSize)}
-      aria-valuenow=${Math.round(Number.isFinite(this.size) ? this.size : 0)}
-      aria-label=${msg('Resize panel', { id: 'panel.resize' })}
-    >
-      <span part="resize-grip" class="resize-grip" aria-hidden="true"></span>
+      ${showHeader ? this.renderHeader() : nothing} ${this.renderContent(!this.collapsed)}
     </div>`;
   }
 
@@ -264,29 +199,6 @@ export class LmPanel extends LumbreElement {
         >
       </span>
       <slot name="header"><span part="title" class="title">${this.heading}</span></slot>
-      ${this.renderActions()}
-    </header>`;
-  }
-
-  private renderDisclosureHeader() {
-    return html`<header part="header" class="header disclosure-header">
-      ${this.renderDragHandle()}
-      <button
-        part="disclosure-trigger"
-        class="disclosure-trigger"
-        type="button"
-        aria-expanded=${this.collapsed ? 'false' : 'true'}
-        aria-controls=${this.contentId}
-        @click=${this.requestCollapse}
-      >
-        <span class="chevron" aria-hidden="true"></span>
-        <span part="icon" class="icon">
-          <slot name="icon"
-            >${this.icon ? html`<lm-icon name=${this.icon}></lm-icon>` : nothing}</slot
-          >
-        </span>
-        <slot name="header"><span part="title" class="title">${this.heading}</span></slot>
-      </button>
       ${this.renderActions()}
     </header>`;
   }
@@ -325,24 +237,10 @@ export class LmPanel extends LumbreElement {
       }`;
   }
 
-  private renderContent(open: boolean, inert = false) {
-    return html`<div
-      part="content"
-      class="content"
-      id=${this.contentId}
-      ?hidden=${!open}
-      ?inert=${inert}
-    >
+  private renderContent(open: boolean) {
+    return html`<div part="content" class="content" ?hidden=${!open}>
       <slot></slot>
     </div>`;
-  }
-
-  private get hasDisclosure(): boolean {
-    return this.hydrated && this.panelMode === 'stack' && this.collapsible && !this.noHeader;
-  }
-
-  private get triggerElement(): HTMLElement | null {
-    return this.renderRoot?.querySelector<HTMLElement>('[part~="disclosure-trigger"]') ?? null;
   }
 
   private hasSlottedHeader(): boolean {

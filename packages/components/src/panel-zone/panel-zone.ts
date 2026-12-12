@@ -3,12 +3,8 @@ import {
   animateFlip,
   createId,
   defineElement,
-  DisclosureGroupController,
   LumbreElement,
-  parseDuration,
-  prefersReducedMotion,
   ReorderGesture,
-  ResizeGesture,
   TabsController,
   type ResizeOrientation,
 } from '@lumbre-ui/core';
@@ -18,18 +14,16 @@ import '../scrollbar/scrollbar.js';
 import type { LmPanel } from '../panel/panel.js';
 import '../tabs/tab.js';
 import type { LmTab } from '../tabs/tab.js';
-import { emitResizeLimit, fitSizes, limitsOf, type ResizablePanelNode } from '../panel/resize.js';
-
-export type PanelZoneLayout = 'tabs' | 'stack';
 
 /**
- * A leaf region that arranges its `lm-panel` children as tabs or as a stack.
+ * A leaf tab group for `lm-panel` children.
  *
  * The zone owns selection, tab roving focus and close handling for its direct
  * panels. It does not move panels between zones; that is the parent
- * `lm-panel-group`'s responsibility.
+ * `lm-panel-group`'s responsibility. A zone can also be a collapsible section
+ * inside an `lm-panel-group[layout="stack"]`.
  *
- * @summary Leaf panel zone with tabs or stacked panels.
+ * @summary Leaf tab group and stack section.
  *
  * @customElement lm-panel-zone
  *
@@ -52,15 +46,11 @@ export type PanelZoneLayout = 'tabs' | 'stack';
  * @cssprop --lm-panel-zone-tab-gap - Space between tabs.
  * @cssprop --lm-panel-zone-tab-height - Tab strip minimum height.
  * @cssprop --lm-panel-zone-tab-inset - Inline inset of the tab strip and tab content.
- * @cssprop --lm-panel-zone-stack-gap - Space between stacked panels.
- * @cssprop --lm-panel-zone-stack-padding - Stack padding.
  *
  * @fires lm-zone-select - Emitted when the selected panel changes. `detail` has `name` and `previous`.
  * @fires lm-zone-collapse-request - Cancelable section collapse request. `detail` has `name` and `collapsed`.
  * @fires lm-zone-collapse - Emitted after the section collapse state changes. `detail` has `name` and `collapsed`.
  * @fires lm-panel-close - Emitted when a tab close control removes a panel.
- * @fires lm-panel-resize - Emitted after resizing expanded stack panels.
- * @fires lm-panel-resize-limit - Emitted when a panel or zone resize crosses its limits.
  * @fires lm-panel-reorder - Emitted after reordering a panel inside the zone.
  */
 export class LmPanelZone extends LumbreElement {
@@ -68,14 +58,12 @@ export class LmPanelZone extends LumbreElement {
 
   static properties = {
     name: { type: String, reflect: true },
-    layout: { type: String, reflect: true },
     selected: { type: String, reflect: true },
     label: { type: String },
     size: { type: Number },
     resizeHandle: { attribute: 'resize-handle', type: String, reflect: true },
     relocatable: { type: Boolean, reflect: true },
     reorderable: { type: Boolean, reflect: true },
-    single: { type: Boolean, reflect: true },
     collapsible: { type: Boolean, reflect: true },
     collapsed: { type: Boolean, reflect: true },
     stackAnimating: { state: true },
@@ -86,9 +74,7 @@ export class LmPanelZone extends LumbreElement {
 
   /** Identifier used by the parent group. */
   declare name: string;
-  /** Tabbed or stacked arrangement. */
-  declare layout: PanelZoneLayout;
-  /** Selected panel name in tab layout. */
+  /** Selected panel name. */
   declare selected: string;
   /** Accessible name for the tab list. */
   declare label: string;
@@ -100,8 +86,6 @@ export class LmPanelZone extends LumbreElement {
   declare relocatable: boolean;
   /** Enables pointer and keyboard reordering inside the zone. */
   declare reorderable: boolean;
-  /** Restricts stack layout to one expanded panel at a time. */
-  declare single: boolean;
   /** Shows the section collapse control in the tab strip. */
   declare collapsible: boolean;
   /** Collapses the section, hiding its tab panels. */
@@ -136,11 +120,11 @@ export class LmPanelZone extends LumbreElement {
   });
   private reorderPanelOrder: string[] = [];
   private readonly reorder = new ReorderGesture<HTMLElement>(this, {
-    items: () => (this.layout === 'tabs' ? this.tabElements : this.panels),
+    items: () => this.tabElements,
     enabled: () => this.reorderable && !(this.relocatable && this.closest('lm-panel-group')),
-    handle: (item) => this.reorderHandle(item),
+    handle: (item) => item,
     canStart: (event) => !this.interactiveEvent(event),
-    axis: () => (this.layout === 'tabs' ? 'x' : 'y'),
+    axis: () => 'x',
     insert: (item, target, after) => this.insertReordered(item, target, after),
     scrollContainer: () => this.reorderScrollContainer(),
     onDragStart: () => {
@@ -148,46 +132,18 @@ export class LmPanelZone extends LumbreElement {
       this.setAttribute('data-reordering', '');
     },
     onDragEnd: () => this.removeAttribute('data-reordering'),
-    onReorder: ({ item, from, to }) => this.finishReorder(item, from, to),
+    onReorder: ({ item }) => this.finishReorder(item),
   });
-  private readonly stackDisclosure = new DisclosureGroupController<LmPanel>({
-    items: () => this.panels.filter((panel) => panel.collapsible),
-    single: () => this.single,
-    isOpen: (panel) => !panel.collapsed,
-    setOpen: (panel, open) => {
-      panel.collapsed = !open;
-    },
-    focus: (panel) => panel.focusSummary(),
-  });
-  private readonly panelExpanded = new Map<LmPanel, boolean>();
-  private readonly panelGrow = new Map<LmPanel, number>();
-  private stackAnimations: Animation[] = [];
-  private stackAnimationToken = 0;
-  private readonly resizable = new ResizeGesture(this, {
-    orientation: () => 'vertical',
-    origin: () => this,
-    onStart: () => {
-      this.cancelStackAnimation();
-      this.capturePanelSizes();
-    },
-    onResize: (index, delta) => this.resizePanelPair(index, delta),
-    onEnd: () => this.endPanelResize(),
-  });
-  private panelDragSizes: number[] = [];
-  private resizingPanel: LmPanel | null = null;
-  private readonly limitedPanels = new Set<HTMLElement>();
 
   constructor() {
     super();
     this.name = '';
-    this.layout = 'tabs';
     this.selected = '';
     this.label = '';
     this.size = Number.NaN;
     this.resizeHandle = '';
     this.relocatable = false;
     this.reorderable = false;
-    this.single = false;
     this.collapsible = false;
     this.collapsed = false;
     this.stackAnimating = false;
@@ -245,21 +201,16 @@ export class LmPanelZone extends LumbreElement {
   override connectedCallback(): void {
     super.connectedCallback();
     this.addEventListener('lm-panel-close', this.handleClose);
-    this.addEventListener('lm-panel-collapse-request', this.handlePanelCollapse);
     this.addEventListener('lm-close', this.handleTabClose);
     this.addEventListener('click', this.handleTabClick);
     this.addEventListener('keydown', this.handleKeydown);
-    this.addEventListener('pointerdown', this.handlePointerDown);
   }
 
   override disconnectedCallback(): void {
     this.removeEventListener('lm-panel-close', this.handleClose);
-    this.removeEventListener('lm-panel-collapse-request', this.handlePanelCollapse);
     this.removeEventListener('lm-close', this.handleTabClose);
     this.removeEventListener('click', this.handleTabClick);
     this.removeEventListener('keydown', this.handleKeydown);
-    this.removeEventListener('pointerdown', this.handlePointerDown);
-    this.resizable.destroy();
     this.reorder.destroy();
     super.disconnectedCallback();
   }
@@ -288,41 +239,29 @@ export class LmPanelZone extends LumbreElement {
   }
 
   protected render() {
-    const tabs = this.layout === 'tabs';
-
     return html`<div part="base" class="base">
-        ${
-          tabs
-            ? html`<div part="chrome" class="chrome">
-                ${this.renderCollapseControl()}
-                <lm-scrollbar part="tablist" class="tablist" .focusable=${false}>
-                  <div
-                    part="tablist-track"
-                    class="tablist-track"
-                    role="tablist"
-                    aria-orientation="horizontal"
-                    aria-label=${this.label || msg('Panels', { id: 'panelZone.label' })}
-                  ></div>
-                </lm-scrollbar>
-              </div>`
-            : nothing
-        }
-        ${
-          tabs
-            ? html`<lm-scrollbar
-                part="panels"
-                class="panels"
-                id=${this.panelsId}
-                .focusable=${false}
-                ?hidden=${this.collapsed && !this.stackAnimating}
-                ?inert=${this.collapsed && !this.stackAnimating}
-              >
-                <slot @slotchange=${this.handleSlotChange}></slot>
-              </lm-scrollbar>`
-            : html`<div part="panels" class="panels stack">
-                <slot @slotchange=${this.handleSlotChange}></slot>
-              </div>`
-        }
+        <div part="chrome" class="chrome">
+          ${this.renderCollapseControl()}
+          <lm-scrollbar part="tablist" class="tablist" .focusable=${false}>
+            <div
+              part="tablist-track"
+              class="tablist-track"
+              role="tablist"
+              aria-orientation="horizontal"
+              aria-label=${this.label || msg('Panels', { id: 'panelZone.label' })}
+            ></div>
+          </lm-scrollbar>
+        </div>
+        <lm-scrollbar
+          part="panels"
+          class="panels"
+          id=${this.panelsId}
+          .focusable=${false}
+          ?hidden=${this.collapsed && !this.stackAnimating}
+          ?inert=${this.collapsed && !this.stackAnimating}
+        >
+          <slot @slotchange=${this.handleSlotChange}></slot>
+        </lm-scrollbar>
       </div>
       <div
         part="resize-handle"
@@ -379,7 +318,6 @@ export class LmPanelZone extends LumbreElement {
   }
 
   private syncTabs(): void {
-    if (this.layout !== 'tabs') return;
     const track = this.shadowRoot?.querySelector<HTMLElement>('[part~="tablist-track"]');
     if (!track) return;
 
@@ -451,7 +389,6 @@ export class LmPanelZone extends LumbreElement {
   }
 
   private adoptPanelHeader(panel: LmPanel, tab: LmTab): void {
-    if (this.layout !== 'tabs') return;
     for (const node of Array.from(panel.children)) {
       if (!(node instanceof HTMLElement)) continue;
       const slot = node.getAttribute('slot');
@@ -467,7 +404,6 @@ export class LmPanelZone extends LumbreElement {
   releasePanel(name: string): void {
     const panel = this.panels.find((candidate) => candidate.name === name);
     if (!panel) return;
-    this.resetStackStyles(panel);
 
     const tab = this.tabElements.find((candidate) => candidate.name === name);
     if (!tab) return;
@@ -487,16 +423,9 @@ export class LmPanelZone extends LumbreElement {
     tab.removeAttribute('data-has-actions');
   }
 
-  private releaseAllPanelHeaders(): void {
-    for (const panel of this.panels) this.releasePanel(panel.name);
-  }
-
-  /** Focuses the tab trigger or stack summary for a panel name. */
+  /** Focuses the tab trigger for a panel name. */
   focusPanel(name: string): void {
-    const panel = this.panels.find((candidate) => candidate.name === name);
-    if (!panel) return;
-    if (this.layout === 'stack') panel.focusSummary();
-    else this.focusTab(name);
+    this.focusTab(name);
   }
 
   /** Reorders a panel to an absolute index. @internal */
@@ -508,14 +437,10 @@ export class LmPanelZone extends LumbreElement {
     const targetIndex = Math.min(Math.max(0, index), remaining.length);
     if (targetIndex === from) return { from, to: from };
 
-    const elements =
-      this.layout === 'tabs'
-        ? [...(this.shadowRoot?.querySelectorAll<HTMLElement>('[data-lm-panel-tab]') ?? [])]
-        : this.panels;
-    const track =
-      this.layout === 'tabs'
-        ? this.shadowRoot?.querySelector<HTMLElement>('[part~="tablist-track"]')
-        : null;
+    const elements = [
+      ...(this.shadowRoot?.querySelectorAll<HTMLElement>('[data-lm-panel-tab]') ?? []),
+    ];
+    const track = this.shadowRoot?.querySelector<HTMLElement>('[part~="tablist-track"]');
     const tabByName = new Map(
       [...(track?.querySelectorAll<HTMLElement>('lm-tab') ?? [])].map((tab) => [
         tab.getAttribute('name') ?? '',
@@ -549,57 +474,50 @@ export class LmPanelZone extends LumbreElement {
     if (!panel) return null;
     const from = this.panels.indexOf(panel);
     const remaining = this.panels.filter((candidate) => candidate !== panel);
+
+    const allTabs = [
+      ...(this.shadowRoot?.querySelectorAll<HTMLElement>('[data-lm-panel-tab]') ?? []),
+    ];
+    const dragged = allTabs.find((tab) => tab.dataset.panelName === name);
+    if (dragged) {
+      const rect = this.layoutRect(dragged);
+      if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+        return { from, to: from };
+      }
+    }
+    const tabs = allTabs.filter((button) => button.dataset.panelName !== name);
+    const entries = tabs.map((button) => ({ button, rect: this.layoutRect(button) }));
+    const arranged = entries.some(({ rect }) => rect.width > 0 || rect.height > 0);
+
     let index: number;
-
-    if (this.layout === 'tabs') {
-      const allTabs = [
-        ...(this.shadowRoot?.querySelectorAll<HTMLElement>('[data-lm-panel-tab]') ?? []),
-      ];
-      const dragged = allTabs.find((tab) => tab.dataset.panelName === name);
-      if (dragged) {
-        const rect = this.layoutRect(dragged);
-        if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
-          return { from, to: from };
-        }
-      }
-      const tabs = allTabs.filter((button) => button.dataset.panelName !== name);
-      const entries = tabs.map((button) => ({ button, rect: this.layoutRect(button) }));
-      const arranged = entries.some(({ rect }) => rect.width > 0 || rect.height > 0);
-
-      if (!arranged) {
-        index = entries.filter(({ rect }) => x > rect.left + rect.width / 2).length;
-      } else {
-        let nearest = entries[0];
-        let nearestDistance = Number.POSITIVE_INFINITY;
-        for (const entry of entries) {
-          const { rect } = entry;
-          if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
-            nearest = entry;
-            break;
-          }
-          const dx = Math.max(rect.left - x, 0, x - rect.right);
-          const dy = Math.max(rect.top - y, 0, y - rect.bottom);
-          const distance = Math.hypot(dx, dy);
-          if (distance < nearestDistance) {
-            nearest = entry;
-            nearestDistance = distance;
-          }
-        }
-        if (!nearest) {
-          index = 0;
-        } else {
-          const after = x > nearest.rect.left + nearest.rect.width / 2;
-          const target = remaining.findIndex(
-            (candidate) => candidate.name === nearest.button.dataset.panelName,
-          );
-          index = target < 0 ? remaining.length : after ? target + 1 : target;
-        }
-      }
+    if (!arranged) {
+      index = entries.filter(({ rect }) => x > rect.left + rect.width / 2).length;
     } else {
-      index = remaining.filter((candidate) => {
-        const rect = this.layoutRect(candidate);
-        return y > rect.top + rect.height / 2;
-      }).length;
+      let nearest = entries[0];
+      let nearestDistance = Number.POSITIVE_INFINITY;
+      for (const entry of entries) {
+        const { rect } = entry;
+        if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+          nearest = entry;
+          break;
+        }
+        const dx = Math.max(rect.left - x, 0, x - rect.right);
+        const dy = Math.max(rect.top - y, 0, y - rect.bottom);
+        const distance = Math.hypot(dx, dy);
+        if (distance < nearestDistance) {
+          nearest = entry;
+          nearestDistance = distance;
+        }
+      }
+      if (!nearest) {
+        index = 0;
+      } else {
+        const after = x > nearest.rect.left + nearest.rect.width / 2;
+        const target = remaining.findIndex(
+          (candidate) => candidate.name === nearest.button.dataset.panelName,
+        );
+        index = target < 0 ? remaining.length : after ? target + 1 : target;
+      }
     }
 
     return this.reorderTo(name, index);
@@ -611,16 +529,6 @@ export class LmPanelZone extends LumbreElement {
     const left = (parentRect?.left ?? 0) + element.offsetLeft;
     const top = (parentRect?.top ?? 0) + element.offsetTop;
     return new DOMRect(left, top, element.offsetWidth, element.offsetHeight);
-  }
-
-  private reorderHandle(item: HTMLElement): Element | null {
-    if (item.localName === 'lm-tab') return item;
-    const panel = item as LmPanel;
-    return (
-      panel.shadowRoot?.querySelector('[part~="header"]') ??
-      panel.shadowRoot?.querySelector('[part~="drag-handle"]') ??
-      panel
-    );
   }
 
   private interactiveEvent(event: Event): boolean {
@@ -636,50 +544,37 @@ export class LmPanelZone extends LumbreElement {
   }
 
   private insertReordered(item: HTMLElement, target: HTMLElement | null, after: boolean): void {
-    if (this.layout !== 'tabs') {
-      this.insertBefore(item, target ? (after ? target.nextSibling : target) : null);
-      return;
-    }
     const track = this.tabTrack;
     if (!track || !target) return;
     track.insertBefore(item, after ? target.nextSibling : target);
   }
 
   private reorderScrollContainer(): HTMLElement | null {
-    if (this.layout !== 'tabs') return null;
     const scrollbar = this.shadowRoot?.querySelector<HTMLElement>('[part~="tablist"]');
     return scrollbar?.shadowRoot?.querySelector<HTMLElement>('[part="viewport"]') ?? null;
   }
 
-  private finishReorder(item: HTMLElement, from: number, to: number): void {
-    if (this.layout === 'tabs') {
-      const order = this.tabElements.map((tab) => tab.name);
-      const byName = new Map(this.panels.map((panel) => [panel.name, panel]));
-      for (const name of order) {
-        const panel = byName.get(name);
-        if (panel) this.append(panel);
-      }
-      this.sync();
-      const name = item.getAttribute('name') ?? '';
-      const panelName = this.panels.find((panel) => panel.name === name)?.name ?? name;
-      const previous = this.reorderPanelOrder.indexOf(panelName);
-      const next = this.panels.findIndex((panel) => panel.name === panelName);
-      if (previous >= 0 && next >= 0) {
-        this.emit('lm-panel-reorder', {
-          name: panelName,
-          zone: this.name,
-          from: previous,
-          to: next,
-        });
-      }
-      this.requestUpdate();
-      return;
+  private finishReorder(item: HTMLElement): void {
+    const order = this.tabElements.map((tab) => tab.name);
+    const byName = new Map(this.panels.map((panel) => [panel.name, panel]));
+    for (const name of order) {
+      const panel = byName.get(name);
+      if (panel) this.append(panel);
     }
-
-    const panel = item as LmPanel;
     this.sync();
+    const name = item.getAttribute('name') ?? '';
+    const panelName = this.panels.find((panel) => panel.name === name)?.name ?? name;
+    const previous = this.reorderPanelOrder.indexOf(panelName);
+    const next = this.panels.findIndex((panel) => panel.name === panelName);
+    if (previous >= 0 && next >= 0) {
+      this.emit('lm-panel-reorder', {
+        name: panelName,
+        zone: this.name,
+        from: previous,
+        to: next,
+      });
+    }
     this.requestUpdate();
-    this.emit('lm-panel-reorder', { name: panel.name, zone: this.name, from, to });
   }
 
   private scheduleAutoRemove(): void {
@@ -692,213 +587,18 @@ export class LmPanelZone extends LumbreElement {
 
   private sync(): void {
     const panels = this.panels;
-    const tabs = this.layout === 'tabs';
     const names = panels.map((panel) => panel.name);
 
-    if (tabs && !names.includes(this.selected)) {
-      this.selected = names[0] ?? '';
-    }
-    if (!tabs && this.selected !== '') this.selected = '';
-    if (!tabs) this.releaseAllPanelHeaders();
+    if (!names.includes(this.selected)) this.selected = names[0] ?? '';
 
     for (const panel of panels) {
       if (!panel.id) panel.id = createId('lm-panel');
       panel.relocatable = this.relocatable;
       panel.reorderable = this.reorderable;
-      if (tabs) {
-        panel.panelMode = 'tab';
-        panel.labelledBy = '';
-        panel.selected = panel.name === this.selected;
-      } else {
-        panel.panelMode = 'stack';
-        panel.labelledBy = '';
-        panel.selected = true;
-      }
+      panel.panelMode = 'tab';
+      panel.labelledBy = '';
+      panel.selected = panel.name === this.selected;
     }
-
-    if (!tabs) this.syncStackDisclosure();
-    this.syncStackPanels(panels);
-  }
-
-  private syncStackPanels(panels: LmPanel[]): void {
-    if (this.layout !== 'stack') {
-      this.cancelStackAnimation();
-      this.panelExpanded.clear();
-      this.panelGrow.clear();
-      for (const panel of panels) this.resetStackStyles(panel);
-      return;
-    }
-
-    const previousExpanded = new Map(this.panelExpanded);
-    const fromGrow = new Map<LmPanel, number>();
-    let changed = false;
-    for (const panel of panels) {
-      const next = !panel.collapsed;
-      const previous = previousExpanded.get(panel);
-      const grow = this.panelGrow.get(panel);
-      fromGrow.set(
-        panel,
-        typeof grow === 'number' ? grow : previous === true ? Math.max(0, panel.size) : 0,
-      );
-      if (previous === undefined) this.panelExpanded.set(panel, next);
-      else if (previous !== next) {
-        changed = true;
-        this.panelExpanded.set(panel, next);
-      }
-    }
-    for (const panel of [...this.panelExpanded.keys()]) {
-      if (panels.includes(panel)) continue;
-      this.panelExpanded.delete(panel);
-      this.panelGrow.delete(panel);
-      this.resetStackStyles(panel);
-    }
-
-    const expanded = panels.filter((panel) => !panel.collapsed);
-    const known = expanded.filter((panel) => Number.isFinite(panel.size));
-    const total = known.reduce((sum, panel) => sum + panel.size, 0);
-
-    if (expanded.length > 0) {
-      if (known.length !== expanded.length || total <= 0) {
-        const each = 100 / expanded.length;
-        for (const panel of expanded) panel.size = each;
-      } else if (expanded.length === panels.length && Math.abs(total - 100) > 0.01) {
-        // Keep the stored ratios while some panels are collapsed so reopening
-        // restores the previous distribution instead of compressing it.
-        const scale = 100 / total;
-        for (const panel of expanded) panel.size = Math.max(0, panel.size) * scale;
-      }
-    }
-
-    this.cancelStackAnimation();
-    if (changed && this.hasUpdated && this.canAnimateStack(panels)) {
-      this.animateStackPanels(panels, expanded, previousExpanded, fromGrow);
-      return;
-    }
-    this.applyStackPanels(panels, expanded);
-  }
-
-  private canAnimateStack(panels: LmPanel[]): boolean {
-    if (prefersReducedMotion()) return false;
-    const first = panels[0];
-    return Boolean(first && typeof first.animate === 'function');
-  }
-
-  private resetStackStyles(panel: LmPanel): void {
-    panel.style.removeProperty('flex');
-    panel.style.removeProperty('min-block-size');
-    panel.style.removeProperty('block-size');
-    panel.resizeHandle = '';
-    panel.stackAnimating = false;
-  }
-
-  private applyStackPanels(panels: LmPanel[], expanded: LmPanel[]): void {
-    const expandedSet = new Set(expanded);
-    for (const panel of panels) {
-      const grow = panel.collapsed ? 0 : Math.max(0, panel.size);
-      panel.stackAnimating = false;
-      panel.style.removeProperty('min-block-size');
-      panel.resizeHandle = '';
-      if (panel.collapsed) {
-        const header = panel.shadowRoot?.querySelector<HTMLElement>('[part~="header"]');
-        panel.style.flex = '0 0 auto';
-        panel.style.blockSize = `${header?.offsetHeight ?? 0}px`;
-      } else {
-        panel.style.removeProperty('block-size');
-        panel.style.flex = `${grow} 1 0%`;
-      }
-      this.panelGrow.set(panel, grow);
-    }
-    expanded.forEach((panel, index) => {
-      panel.resizeHandle = index < expanded.length - 1 ? 'vertical' : '';
-    });
-    for (const panel of panels) {
-      if (!expandedSet.has(panel)) panel.resizeHandle = '';
-    }
-  }
-
-  private animateStackPanels(
-    panels: LmPanel[],
-    expanded: LmPanel[],
-    previousExpanded: Map<LmPanel, boolean>,
-    fromGrow: Map<LmPanel, number>,
-  ): void {
-    const styles = getComputedStyle(this);
-    const duration = parseDuration(styles.getPropertyValue('--lm-panel-stack-duration'), 160);
-    const easing = styles.getPropertyValue('--lm-panel-stack-easing').trim() || 'ease';
-    if (duration <= 0) {
-      this.applyStackPanels(panels, expanded);
-      return;
-    }
-
-    const token = ++this.stackAnimationToken;
-    const targetGrow = new Map<LmPanel, number>();
-    for (const panel of panels) {
-      targetGrow.set(panel, panel.collapsed ? 0 : Math.max(0, panel.size));
-    }
-
-    for (const panel of panels) {
-      const from = fromGrow.get(panel) ?? targetGrow.get(panel) ?? 0;
-      const target = targetGrow.get(panel) ?? 0;
-      const wasExpanded = previousExpanded.get(panel);
-      const opening = wasExpanded !== true && !panel.collapsed;
-      const closing = wasExpanded === true && panel.collapsed;
-      const header = panel.shadowRoot?.querySelector<HTMLElement>('[part~="header"]');
-      const minHeight = header?.offsetHeight ?? 0;
-
-      panel.stackAnimating = closing;
-      if (!closing && panel.collapsed) {
-        panel.style.removeProperty('min-block-size');
-        panel.style.flex = '0 0 auto';
-        panel.resizeHandle = '';
-        this.panelGrow.set(panel, 0);
-        continue;
-      }
-      if (closing || opening) {
-        panel.style.minBlockSize = `${minHeight}px`;
-      } else {
-        panel.style.removeProperty('min-block-size');
-      }
-      panel.resizeHandle = '';
-      panel.style.removeProperty('block-size');
-      panel.style.flex = `${from} 1 0%`;
-
-      if (Math.abs(from - target) < 0.01) {
-        this.panelGrow.set(panel, target);
-        continue;
-      }
-      const animation = panel.animate([{ flexGrow: from }, { flexGrow: target }], {
-        duration,
-        easing,
-        fill: 'none',
-      });
-      this.stackAnimations.push(animation);
-    }
-
-    expanded.forEach((panel, index) => {
-      panel.resizeHandle = index < expanded.length - 1 ? 'vertical' : '';
-    });
-
-    const animations = this.stackAnimations;
-    Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
-      if (token !== this.stackAnimationToken) return;
-      this.stackAnimations = [];
-      this.applyStackPanels(panels, expanded);
-    });
-  }
-
-  private cancelStackAnimation(): void {
-    if (this.stackAnimations.length === 0) return;
-    this.stackAnimationToken += 1;
-    for (const animation of this.stackAnimations) animation.cancel();
-    this.stackAnimations = [];
-    for (const panel of this.panels) {
-      panel.stackAnimating = false;
-      panel.style.removeProperty('min-block-size');
-    }
-  }
-
-  private syncStackDisclosure(): void {
-    this.stackDisclosure.sync();
   }
 
   private labelOf(panel: LmPanel): string {
@@ -933,129 +633,24 @@ export class LmPanelZone extends LumbreElement {
     queueMicrotask(() => this.removePanel(panel.name, wasSelected));
   }
 
-  private capturePanelSizes(): void {
-    this.panelDragSizes = this.panels
-      .filter((panel) => !panel.collapsed)
-      .map((panel) => panel.size);
-    this.limitedPanels.clear();
-  }
-
-  private endPanelResize(): void {
-    const expanded = this.panels.filter((panel) => !panel.collapsed);
-    this.emit('lm-panel-resize', {
-      orientation: 'vertical',
-      sizes: expanded.map((panel) => panel.size),
-    });
-    this.panelDragSizes = [];
-    this.limitedPanels.clear();
-    this.resizingPanel?.removeAttribute('data-resizing');
-    this.resizingPanel = null;
-  }
-
-  private resizePanelPair(index: number, delta: number): void {
-    const expanded = this.panels.filter((panel) => !panel.collapsed);
-    if (index < 0 || index >= expanded.length - 1) return;
-    const start =
-      this.panelDragSizes.length === expanded.length
-        ? this.panelDragSizes
-        : expanded.map((panel) => panel.size);
-    const pairTotal = (start[index] ?? 0) + (start[index + 1] ?? 0);
-    const desired = start.slice();
-    desired[index] = (start[index] ?? 0) + delta;
-    desired[index + 1] = pairTotal - (desired[index] ?? 0);
-
-    const { sizes, limited } = fitSizes(desired, expanded as ResizablePanelNode[], 100);
-    expanded.forEach((panel, panelIndex) => {
-      panel.size = sizes[panelIndex] ?? panel.size;
-    });
-    this.syncStackPanels(this.panels);
-
-    for (const { index: limitedIndex, requested, size } of limited) {
-      const panel = expanded[limitedIndex];
-      if (!panel || this.limitedPanels.has(panel)) continue;
-      this.limitedPanels.add(panel);
-      emitResizeLimit(panel, 'panel', 'vertical', requested, limitsOf(panel), size);
-    }
-  }
-
-  private panelResizeHandle(event: Event): { panel: LmPanel; index: number } | null {
-    if (this.layout !== 'stack') return null;
-    const path = event.composedPath();
-    const handle = path.find(
-      (node): node is HTMLElement =>
-        node instanceof HTMLElement && node.classList.contains('resize-handle'),
-    );
-    if (!handle) return null;
-    const owner = handle.getRootNode();
-    if (!(owner instanceof ShadowRoot)) return null;
-
-    const panel = this.panelFromEvent(event);
-    if (!panel || owner.host !== panel) return null;
-    const expanded = this.panels.filter((candidate) => !candidate.collapsed);
-    const index = expanded.indexOf(panel);
-    return index >= 0 && index < expanded.length - 1 ? { panel, index } : null;
-  }
-
-  private readonly handlePointerDown = (event: PointerEvent): void => {
-    const result = this.panelResizeHandle(event);
-    if (!result) return;
-    event.preventDefault();
-    event.stopPropagation();
-    this.resizingPanel = result.panel;
-    result.panel.setAttribute('data-resizing', '');
-    this.resizable.start(result.index, event);
-  };
-
-  private readonly handlePanelCollapse = (event: Event): void => {
-    if (this.layout !== 'stack') return;
-    if (!this.single) {
-      queueMicrotask(() => this.requestUpdate());
-      return;
-    }
-    const detail = (event as CustomEvent<{ collapsed?: boolean }>).detail;
-    if (detail?.collapsed) {
-      queueMicrotask(() => this.requestUpdate());
-      return;
-    }
-    const panel = this.panelFromEvent(event);
-    if (!panel) return;
-
-    queueMicrotask(() => {
-      if (event.defaultPrevented) return;
-      this.stackDisclosure.request(panel, true);
-      this.requestUpdate();
-      void panel.updateComplete.then(() => panel.scrollIntoView({ block: 'nearest' }));
-    });
-  };
-
   private readonly handleKeydown = (event: KeyboardEvent): void => {
     if (this.handleReorderKeydown(event)) return;
-    if (this.layout !== 'tabs') {
-      this.handleStackKeydown(event);
-      return;
-    }
     const tab = this.tabFromEvent(event);
     if (tab) this.tabsController.handleKeydown(event, tab);
   };
 
   private handleReorderKeydown(event: KeyboardEvent): boolean {
     if (!this.reorderable || this.relocatable || !event.altKey) return false;
-    const keys = this.layout === 'tabs' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
+    const keys = ['ArrowLeft', 'ArrowRight'];
     if (!keys.includes(event.key)) return false;
 
-    const name =
-      this.layout === 'tabs' ? this.tabFromEvent(event)?.name : this.panelFromEvent(event)?.name;
+    const name = this.tabFromEvent(event)?.name;
     if (!name) return false;
     const index = this.panels.findIndex((panel) => panel.name === name);
     if (index < 0) return false;
 
-    const rtl = this.layout === 'tabs' && getComputedStyle(this).direction === 'rtl';
-    const forward =
-      event.key === 'ArrowRight'
-        ? !rtl
-        : event.key === 'ArrowLeft'
-          ? rtl
-          : event.key === 'ArrowDown';
+    const rtl = getComputedStyle(this).direction === 'rtl';
+    const forward = event.key === 'ArrowRight' ? !rtl : rtl;
     const result = this.reorderTo(name, index + (forward ? 1 : -1));
     if (!result) return false;
 
@@ -1086,57 +681,10 @@ export class LmPanelZone extends LumbreElement {
   }
 
   private readonly handleTabClick = (event: Event): void => {
-    if (this.layout !== 'tabs') return;
     const tab = this.tabFromEvent(event);
     if (!tab || tab.disabled) return;
     this.select(tab.name);
   };
-
-  private readonly handleStackKeydown = (event: KeyboardEvent): void => {
-    if (this.layout !== 'stack') return;
-
-    const resize = this.panelResizeHandle(event);
-    if (resize) {
-      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
-      event.preventDefault();
-      event.stopPropagation();
-      this.resizingPanel = resize.panel;
-      resize.panel.setAttribute('data-resizing', '');
-      this.capturePanelSizes();
-      this.resizePanelPair(
-        resize.index,
-        (event.key === 'ArrowDown' ? 1 : -1) * (event.shiftKey ? 10 : 2),
-      );
-      this.endPanelResize();
-      return;
-    }
-
-    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
-
-    const trigger = event
-      .composedPath()
-      .find(
-        (node): node is HTMLElement =>
-          node instanceof HTMLElement && node.matches('[part~="disclosure-trigger"]'),
-      );
-    if (!trigger) return;
-
-    const panel = this.panelFromEvent(event);
-    if (!panel) return;
-
-    this.stackDisclosure.handleKeydown(event, panel);
-  };
-
-  private panelFromEvent(event: Event): LmPanel | undefined {
-    return event
-      .composedPath()
-      .find(
-        (node): node is LmPanel =>
-          node instanceof HTMLElement &&
-          node.localName === 'lm-panel' &&
-          node.parentElement === this,
-      );
-  }
 
   private readonly handleSlotChange = (): void => {
     this.sync();

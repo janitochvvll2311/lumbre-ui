@@ -257,16 +257,13 @@ describe('lm-panel-group in the browser', () => {
     expect(document.activeElement).toBe(outside);
   });
 
-  it('splits the target zone when dragging a panel header near an edge', async () => {
+  it('splits the target zone when dragging a tab near an edge', async () => {
     const { group, zones } = createGroup();
     group.relocatable = true;
-    zones[1]!.layout = 'stack';
     await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
     const left = zones[0]!;
     const right = zones[1]!;
-    const panel = right.querySelector('lm-panel');
-    const handle = panel?.shadowRoot?.querySelector<HTMLElement>('[part~="drag-handle"]');
-    if (!handle) throw new Error('Missing drag handle');
+    const handle = zoneDragHandle(right);
     const handleRect = handle.getBoundingClientRect();
     const leftRect = left.getBoundingClientRect();
 
@@ -287,6 +284,7 @@ describe('lm-panel-group in the browser', () => {
         clientY: leftRect.top + leftRect.height / 2,
       }),
     );
+    await new Promise((resolve) => setTimeout(resolve, 60));
     document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
     await Promise.resolve();
     await group.updateComplete;
@@ -715,49 +713,6 @@ describe('lm-panel-group in the browser', () => {
     expect(hovered.boxShadow).not.toBe('none');
     expect(getComputedStyle(grip!).color).toBe('rgb(70, 102, 224)');
     await userEvent.unhover(handle);
-  });
-
-  it('resizes while a stack panel is expanded', async () => {
-    const { group, zones } = createGroup();
-    const [left] = zones as [LmPanelZone, LmPanelZone];
-    left.layout = 'stack';
-    for (const panel of left.panels) panel.collapsible = true;
-    await Promise.all([
-      group.updateComplete,
-      ...zones.map((zone) => zone.updateComplete),
-      ...left.panels.map((panel) => panel.updateComplete),
-    ]);
-
-    const expanded = left.panels.find((panel) => !panel.collapsed);
-    expect(expanded?.shadowRoot?.querySelector('[part~="disclosure-trigger"]')).not.toBeNull();
-    const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
-    if (!handle) throw new Error('Missing resize handle');
-    const before = zones.map((zone) => zone.size);
-    const rect = handle.getBoundingClientRect();
-
-    handle.dispatchEvent(
-      new PointerEvent('pointerdown', {
-        bubbles: true,
-        composed: true,
-        button: 0,
-        isPrimary: true,
-        clientX: rect.left + rect.width / 2,
-        clientY: rect.top + rect.height / 2,
-      }),
-    );
-    document.dispatchEvent(
-      new PointerEvent('pointermove', {
-        bubbles: true,
-        clientX: rect.left + rect.width / 2 + 80,
-        clientY: rect.top + rect.height / 2,
-      }),
-    );
-    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
-    await group.updateComplete;
-
-    const after = zones.map((zone) => zone.size);
-    expect(after[0]).toBeGreaterThan(before[0]!);
-    expect(after[1]).toBeLessThan(before[1]!);
   });
 
   it('uses a real row gap between stacked panels', async () => {

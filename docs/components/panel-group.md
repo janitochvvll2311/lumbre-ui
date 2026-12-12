@@ -171,7 +171,7 @@ collapsing a section animates the zone box without covering its siblings.
   those limits clamp the layout and emit `lm-panel-resize-limit` from the
   constrained child, so an ancestor can hide or relocate it.
 - The same 6 px divider and straight-ended grip are used between zones and
-  between expanded panels in a stack zone.
+  between expanded sections in a stack group.
 - Keyboard resizing: Left/Right on horizontal dividers, Up/Down on vertical
   dividers; Shift increases the step from 2% to 10%.
 - By default, resizing splits the children into two sides at the dragged divider.
@@ -187,8 +187,8 @@ collapsing a section animates the zone box without covering its siblings.
 - `lm-panel-resize` is emitted after pointer and keyboard resizing.
 - With `relocatable`, panel and tab drag handles move a panel between descendant
   zones. The target zone highlights during the gesture.
-- With `reorderable`, dragging a panel header or a tab reorders it inside its
-  zone. Interactive controls in the header never start a drag.
+- With `reorderable`, dragging a tab reorders it inside its zone. Interactive
+  controls in the tab never start a drag.
 - The grip icon is the visible affordance; `lm-tabs` and zones share it.
 - Escape or pointercancel cancels a relocation.
 - `Alt+Arrow` moves a focused tab's panel to the nearest zone in that direction.

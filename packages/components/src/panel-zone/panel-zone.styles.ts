@@ -117,17 +117,6 @@ export const panelZoneStyles = css`
       transform var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
   }
 
-  .drag-handle {
-    flex: none;
-    color: var(--lm-color-text-muted, #5b6472);
-    font-size: 1rem;
-    line-height: 1;
-    cursor: grab;
-    opacity: 0.55;
-    touch-action: none;
-    user-select: none;
-  }
-
   .collapse {
     display: inline-flex;
     flex: none;
@@ -166,10 +155,6 @@ export const panelZoneStyles = css`
     transform: rotate(-45deg);
   }
 
-  .drag-handle:hover {
-    opacity: 0.9;
-  }
-
   .panels {
     display: flex;
     flex: 1;
@@ -192,24 +177,9 @@ export const panelZoneStyles = css`
     display: none;
   }
 
-  .panels.stack {
-    overflow: hidden;
-    gap: var(--lm-panel-zone-stack-gap, var(--lm-panel-divider-size, 0.375rem));
-    padding: var(--lm-panel-zone-stack-padding, var(--lm-space-2, 0.5rem));
-  }
-
   ::slotted(lm-panel) {
     min-inline-size: 0;
     --lm-panel-tab-padding-inline: var(--lm-panel-zone-tab-inset, var(--lm-space-2, 0.5rem));
-  }
-
-  :host([layout='stack']) ::slotted(lm-panel) {
-    flex: 0 0 auto;
-    min-block-size: 0;
-  }
-
-  :host([layout='stack']) ::slotted(lm-panel:not([collapsed])) {
-    flex: 1 1 0;
   }
 
   ${panelResizeStyles}

@@ -430,10 +430,6 @@
   <source>Country</source>
   <target state="translated">País</target>
 </trans-unit>
-<trans-unit id="panel.resize">
-  <source>Resize panel</source>
-  <target state="translated">Redimensionar panel</target>
-</trans-unit>
 </body>
 </file>
 </xliff>

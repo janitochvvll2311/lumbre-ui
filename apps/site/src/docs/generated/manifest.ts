@@ -6515,18 +6515,6 @@ export const components: ComponentDoc[] = [
         "description": "Defers content until the panel is first selected."
       },
       {
-        "name": "max-size",
-        "type": "number",
-        "default": "100",
-        "description": "Maximum percentage size when resized inside a stack zone."
-      },
-      {
-        "name": "min-size",
-        "type": "number",
-        "default": "10",
-        "description": "Minimum percentage size when resized inside a stack zone."
-      },
-      {
         "name": "name",
         "type": "string",
         "default": "''",
@@ -6557,28 +6545,10 @@ export const components: ComponentDoc[] = [
         "description": "Shows the reorder drag handle inside a panel zone."
       },
       {
-        "name": "resize-handle",
-        "type": "string",
-        "default": "''",
-        "description": ""
-      },
-      {
         "name": "selected",
         "type": "boolean",
         "default": "false",
         "description": "Whether the panel is selected in tab mode."
-      },
-      {
-        "name": "size",
-        "type": "number",
-        "default": "",
-        "description": "Percentage size assigned by a stack zone."
-      },
-      {
-        "name": "stackAnimating",
-        "type": "boolean",
-        "default": "false",
-        "description": ""
       }
     ],
     "properties": [
@@ -6631,18 +6601,6 @@ export const components: ComponentDoc[] = [
         "description": "Defers content until the panel is first selected."
       },
       {
-        "name": "maxSize",
-        "type": "number",
-        "default": "100",
-        "description": "Maximum percentage size when resized inside a stack zone."
-      },
-      {
-        "name": "minSize",
-        "type": "number",
-        "default": "10",
-        "description": "Minimum percentage size when resized inside a stack zone."
-      },
-      {
         "name": "name",
         "type": "string",
         "default": "''",
@@ -6673,28 +6631,10 @@ export const components: ComponentDoc[] = [
         "description": "Shows the reorder drag handle inside a panel zone."
       },
       {
-        "name": "resizeHandle",
-        "type": "string",
-        "default": "''",
-        "description": ""
-      },
-      {
         "name": "selected",
         "type": "boolean",
         "default": "false",
         "description": "Whether the panel is selected in tab mode."
-      },
-      {
-        "name": "size",
-        "type": "number",
-        "default": "",
-        "description": "Percentage size assigned by a stack zone."
-      },
-      {
-        "name": "stackAnimating",
-        "type": "boolean",
-        "default": "false",
-        "description": ""
       }
     ],
     "events": [
@@ -6715,12 +6655,6 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Pure detach notification. `detail` has `name`."
-      },
-      {
-        "name": "lm-panel-resize-limit",
-        "type": "",
-        "default": "",
-        "description": "A stack resize crossed the panel limits."
       }
     ],
     "slots": [
@@ -6787,12 +6721,6 @@ export const components: ComponentDoc[] = [
         "description": "Detach control."
       },
       {
-        "name": "disclosure-trigger",
-        "type": "",
-        "default": "",
-        "description": "The stack disclosure trigger button."
-      },
-      {
         "name": "drag-handle",
         "type": "",
         "default": "",
@@ -6809,18 +6737,6 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The icon wrapper."
-      },
-      {
-        "name": "resize-grip",
-        "type": "",
-        "default": "",
-        "description": "Grip shown while resizing."
-      },
-      {
-        "name": "resize-handle",
-        "type": "",
-        "default": "",
-        "description": "Divider segment in stack mode."
       },
       {
         "name": "title",
@@ -7135,8 +7051,8 @@ export const components: ComponentDoc[] = [
   {
     "tagName": "lm-panel-zone",
     "name": "LmPanelZone",
-    "summary": "Leaf panel zone with tabs or stacked panels.",
-    "description": "A leaf region that arranges its `lm-panel` children as tabs or as a stack.\n\nThe zone owns selection, tab roving focus and close handling for its direct\npanels. It does not move panels between zones; that is the parent\n`lm-panel-group`'s responsibility.",
+    "summary": "Leaf tab group and stack section.",
+    "description": "A leaf tab group for `lm-panel` children.\n\nThe zone owns selection, tab roving focus and close handling for its direct\npanels. It does not move panels between zones; that is the parent\n`lm-panel-group`'s responsibility. A zone can also be a collapsible section\ninside an `lm-panel-group[layout=\"stack\"]`.",
     "attributes": [
       {
         "name": "auto-created",
@@ -7161,12 +7077,6 @@ export const components: ComponentDoc[] = [
         "type": "string",
         "default": "''",
         "description": "Accessible name for the tab list."
-      },
-      {
-        "name": "layout",
-        "type": "PanelZoneLayout",
-        "default": "'tabs'",
-        "description": "Tabbed or stacked arrangement."
       },
       {
         "name": "max-size",
@@ -7208,13 +7118,7 @@ export const components: ComponentDoc[] = [
         "name": "selected",
         "type": "string",
         "default": "''",
-        "description": "Selected panel name in tab layout."
-      },
-      {
-        "name": "single",
-        "type": "boolean",
-        "default": "false",
-        "description": "Restricts stack layout to one expanded panel at a time."
+        "description": "Selected panel name."
       },
       {
         "name": "size",
@@ -7259,12 +7163,6 @@ export const components: ComponentDoc[] = [
         "type": "string",
         "default": "''",
         "description": "Accessible name for the tab list."
-      },
-      {
-        "name": "layout",
-        "type": "PanelZoneLayout",
-        "default": "'tabs'",
-        "description": "Tabbed or stacked arrangement."
       },
       {
         "name": "maxSize",
@@ -7312,13 +7210,7 @@ export const components: ComponentDoc[] = [
         "name": "selected",
         "type": "string",
         "default": "''",
-        "description": "Selected panel name in tab layout."
-      },
-      {
-        "name": "single",
-        "type": "boolean",
-        "default": "false",
-        "description": "Restricts stack layout to one expanded panel at a time."
+        "description": "Selected panel name."
       },
       {
         "name": "size",
@@ -7351,18 +7243,6 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Emitted after reordering a panel inside the zone."
-      },
-      {
-        "name": "lm-panel-resize",
-        "type": "",
-        "default": "",
-        "description": "Emitted after resizing expanded stack panels."
-      },
-      {
-        "name": "lm-panel-resize-limit",
-        "type": "",
-        "default": "",
-        "description": "Emitted when a panel or zone resize crosses its limits."
       },
       {
         "name": "lm-zone-collapse",
@@ -7471,18 +7351,6 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Tab strip and divider border."
-      },
-      {
-        "name": "--lm-panel-zone-stack-gap",
-        "type": "",
-        "default": "",
-        "description": "Space between stacked panels."
-      },
-      {
-        "name": "--lm-panel-zone-stack-padding",
-        "type": "",
-        "default": "",
-        "description": "Stack padding."
       },
       {
         "name": "--lm-panel-zone-tab-gap",

@@ -1,6 +1,4 @@
 import { css } from 'lit';
-import { panelResizeStyles } from '../panel-group/panel-resize.styles.js';
-
 export const panelStyles = css`
   :host {
     display: block;
@@ -58,59 +56,6 @@ export const panelStyles = css`
   .header[hidden],
   :host([panel-mode='tab']) .header {
     display: none;
-  }
-
-  .disclosure-header {
-    border-block-end: 0;
-  }
-
-  .disclosure-trigger {
-    display: flex;
-    flex: 1;
-    box-sizing: border-box;
-    align-items: center;
-    gap: var(--lm-space-2, 0.5rem);
-    min-inline-size: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-  }
-
-  .disclosure-trigger:focus-visible {
-    outline: 2px solid var(--lm-color-focus, #4666e0);
-    outline-offset: 1px;
-  }
-
-  :host([panel-mode='stack']) {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-block-size: 0;
-    overflow: hidden;
-  }
-
-  :host([panel-mode='stack']) .resize-handle {
-    inset-block-end: calc(
-      -1 * var(--lm-panel-zone-stack-gap, var(--lm-panel-divider-size, 0.375rem))
-    );
-    inset-inline: 0;
-  }
-
-  :host([panel-mode='stack']) .base {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-block-size: 0;
-  }
-
-  :host([panel-mode='stack']) .content {
-    flex: 1;
-    min-block-size: 0;
-    overflow: auto;
   }
 
   :host([collapsed]) .header {
@@ -197,8 +142,7 @@ export const panelStyles = css`
     transition: transform var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
   }
 
-  .control[aria-expanded='true'] .chevron,
-  .disclosure-trigger[aria-expanded='true'] .chevron {
+  .control[aria-expanded='true'] .chevron {
     transform: rotate(45deg);
   }
 
@@ -229,6 +173,4 @@ export const panelStyles = css`
       border-block-end-color: CanvasText;
     }
   }
-
-  ${panelResizeStyles}
 `;
