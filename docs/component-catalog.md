@@ -17,6 +17,7 @@ Decision values:
 | `lm-icon`          | Icon from the original Lumbre UI set           | Buttons, fields, lists, menus | Keep                |
 | `lm-file-icon`     | MIME-aware file icon with extension badge      | File preview, lists, tables   | Keep (experimental) |
 | `lm-file-preview`  | Extensible preview with an icon fallback       | File picker, galleries        | Keep (experimental) |
+| `lm-code`          | Read-only code block with opt-in highlighting  | Docs, file preview, editors   | Keep (experimental) |
 | `lm-flag`          | Offline country flag by ISO code               | Phone input, lists, tables    | Keep (experimental) |
 | `lm-spinner`       | Indeterminate loading indicator                | Buttons, empty states, tables | Keep                |
 | `lm-badge`         | Small status or count label                    | Cards, list items, tabs       | Keep                |

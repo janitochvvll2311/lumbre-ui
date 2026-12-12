@@ -430,6 +430,18 @@
   <source>Country</source>
   <target state="translated">País</target>
 </trans-unit>
+<trans-unit id="code.copied">
+  <source>Copied</source>
+  <target state="translated">Copiado</target>
+</trans-unit>
+<trans-unit id="code.copy">
+  <source>Copy code</source>
+  <target state="translated">Copiar código</target>
+</trans-unit>
+<trans-unit id="code.copyButton">
+  <source>Copy</source>
+  <target state="translated">Copiar</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

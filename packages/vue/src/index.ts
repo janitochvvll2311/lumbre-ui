@@ -7,6 +7,7 @@ export { Button, type ButtonElement } from './button.js';
 export { Calendar, type CalendarElement } from './calendar.js';
 export { Card, type CardElement } from './card.js';
 export { Checkbox, type CheckboxElement } from './checkbox.js';
+export { Code, type CodeElement } from './code.js';
 export { ColorPicker, type ColorPickerElement } from './color-picker.js';
 export { ColorSwatch, type ColorSwatchElement } from './color-swatch.js';
 export { Column, type ColumnElement } from './column.js';

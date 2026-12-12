@@ -21,6 +21,7 @@ const templates: Record<string, TemplateResult> = {
     <p>Body</p></lm-card
   >`,
   checkbox: html`<lm-checkbox>Accept</lm-checkbox>`,
+  code: html`<lm-code .code=${'const answer = 42;'} language="typescript"></lm-code>`,
   breadcrumb: html`<lm-breadcrumb
     ><lm-breadcrumb-item href="/">Home</lm-breadcrumb-item
     ><lm-breadcrumb-item current>Data</lm-breadcrumb-item></lm-breadcrumb

@@ -39,6 +39,7 @@ The same pages are published by `apps/site` (`bun run dev`, route `/docs`), whic
 - [Calendar](./components/calendar.md)
 - [Card](./components/card.md)
 - [Checkbox](./components/checkbox.md)
+- [Code](./components/code.md)
 - [Color picker](./components/color-picker.md)
 - [Color swatch](./components/color-swatch.md)
 - [Column](./components/column.md)
