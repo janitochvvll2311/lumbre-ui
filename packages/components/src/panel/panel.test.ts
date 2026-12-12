@@ -79,33 +79,35 @@ describe('lm-panel', () => {
     expect(panel.collapsed).toBe(true);
   });
 
-  it('renders stack disclosures through lm-details', async () => {
+  it('renders stack disclosures through a separate trigger', async () => {
     const panel = createPanel();
     panel.panelMode = 'stack';
     panel.collapsible = true;
     await panel.updateComplete;
     await panel.updateComplete;
 
-    const details = panel.shadowRoot?.querySelector<HTMLElement & { open: boolean }>('lm-details');
-    expect(details).not.toBeNull();
-    expect(details?.open).toBe(true);
+    const trigger = panel.shadowRoot?.querySelector<HTMLButtonElement>(
+      '[part~="disclosure-trigger"]',
+    );
+    expect(trigger).not.toBeNull();
+    expect(trigger?.getAttribute('aria-expanded')).toBe('true');
     expect(panel.shadowRoot?.querySelector('[part~="collapse"]')).toBeNull();
+    expect(panel.shadowRoot?.querySelector('[part~="content"]')?.id).toBeTruthy();
   });
 
-  it('emits a cancelable collapse request from the stack disclosure', async () => {
+  it('emits a cancelable collapse request from the stack trigger', async () => {
     const panel = createPanel();
     panel.panelMode = 'stack';
     panel.collapsible = true;
     await panel.updateComplete;
     await panel.updateComplete;
-    const details = panel.shadowRoot?.querySelector<HTMLElement>('lm-details');
+    const trigger = panel.shadowRoot?.querySelector<HTMLButtonElement>(
+      '[part~="disclosure-trigger"]',
+    );
     const onRequest = vi.fn();
     panel.addEventListener('lm-panel-collapse-request', onRequest);
 
-    details?.dispatchEvent(
-      new CustomEvent('lm-toggle', { detail: { open: false }, bubbles: true, composed: true }),
-    );
-    await panel.updateComplete;
+    trigger?.click();
     await panel.updateComplete;
 
     expect(onRequest).toHaveBeenCalledOnce();
@@ -117,9 +119,7 @@ describe('lm-panel', () => {
 
     panel.collapsed = false;
     panel.addEventListener('lm-panel-collapse-request', (event) => event.preventDefault());
-    details?.dispatchEvent(
-      new CustomEvent('lm-toggle', { detail: { open: false }, bubbles: true, composed: true }),
-    );
+    trigger?.click();
     await panel.updateComplete;
 
     expect(panel.collapsed).toBe(false);

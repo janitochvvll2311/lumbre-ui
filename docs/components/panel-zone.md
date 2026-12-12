@@ -127,8 +127,9 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
   from the heading instead of `aria-labelledby`, because tabs live in the zone
   shadow root and panels are light-DOM children.
 - Stack layout uses `panel-mode="stack"` and keeps every header visible. Several panels can stay expanded; set `single` to restrict the stack to one active panel.
-- Stack panels use the shared `lm-details` disclosure. Content scrolls inside
-  each expanded panel instead of the zone.
+- Stack panels use the shared `DisclosureController` from core and a dedicated
+  trigger button. Actions and close controls stay outside the trigger. Content
+  scrolls inside each expanded panel instead of the zone.
 - Expanded stack panels get percentage `size` values and a resize divider
   between them. The zone owns the vertical gesture, the min/max clamps and the
   `lm-panel-resize` event.
@@ -152,8 +153,9 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
   the zone does not use cross-root `aria-controls`; panels expose their heading
   as an accessible name instead.
 - Panels use `role="tabpanel"` in tab mode.
-- Stacked panels are native disclosures with their own summary and content.
-- Stack summaries support Arrow Up/Down, Home and End focus movement.
+- Stacked panels expose a disclosure trigger with `aria-expanded` and
+  `aria-controls`; actions are siblings, not descendants.
+- Stack triggers support Arrow Up/Down, Home and End focus movement.
 
 ## Related
 

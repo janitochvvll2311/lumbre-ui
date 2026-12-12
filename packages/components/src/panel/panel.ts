@@ -1,8 +1,12 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { defineElement, LazyContentController, LumbreElement } from '@lumbre-ui/core';
+import {
+  createId,
+  defineElement,
+  DisclosureController,
+  LazyContentController,
+  LumbreElement,
+} from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
-import '../details/details.js';
-import type { LmDetails } from '../details/details.js';
 import { panelStyles } from './panel.styles.js';
 
 export type PanelMode = 'standalone' | 'tab' | 'stack' | 'window';
@@ -26,6 +30,7 @@ export type PanelMode = 'standalone' | 'tab' | 'stack' | 'window';
  *
  * @part base - The panel surface.
  * @part header - The panel header.
+ * @part disclosure-trigger - The stack disclosure trigger button.
  * @part drag-handle - The relocation drag handle.
  * @part icon - The icon wrapper.
  * @part title - The default title.
@@ -109,9 +114,16 @@ export class LmPanel extends LumbreElement {
   declare resizeHandle: 'vertical' | '';
 
   private hydrated = false;
+  private readonly contentId = createId('lm-panel-content');
 
   private readonly lazyContent = new LazyContentController(this, {
     active: () => this.lazy && this.selected,
+  });
+
+  private readonly disclosure = new DisclosureController({
+    host: this,
+    open: () => !this.hasDisclosure || !this.collapsed,
+    panel: () => (this.hasDisclosure ? this.contentElement : null),
   });
 
   constructor() {
@@ -172,20 +184,15 @@ export class LmPanel extends LumbreElement {
     }
 
     if (this.lazy && this.selected) this.lazyContent.hydrate();
-
-    if (this.disclosure) {
-      const details = this.detailsElement;
-      if (details && details.open !== !this.collapsed) details.open = !this.collapsed;
-    }
   }
 
-  /** Focuses the disclosure summary when the panel is rendered in stack mode. */
+  /** Focuses the disclosure trigger when the panel is rendered in stack mode. */
   focusSummary(options?: FocusOptions): void {
-    this.detailsElement?.focusSummary(options);
+    this.triggerElement?.focus(options);
   }
 
   protected render() {
-    const disclosure = this.disclosure;
+    const disclosure = this.hasDisclosure;
     // Keep the template shape stable for hydration: `panelMode` is coordinated
     // by the parent after upgrade, so it must not switch branches. Tab mode
     // hides the header in CSS instead.
@@ -203,15 +210,10 @@ export class LmPanel extends LumbreElement {
     return html`<div part="base" class="base">
         ${
           disclosure
-            ? html`<lm-details
-                class="disclosure"
-                indicator-position="start"
-                .open=${!this.collapsed}
-                @lm-toggle=${this.handleDisclosureToggle}
-              >
-                ${this.renderHeader(true)} ${this.renderContent()}
-              </lm-details>`
-            : html`${showHeader ? this.renderHeader(false) : nothing} ${this.renderContent()}`
+            ? html`${this.renderDisclosureHeader()}
+              ${this.renderContent(this.disclosure.displayedOpen)}`
+            : html`${showHeader ? this.renderHeader() : nothing}
+              ${this.renderContent(!this.collapsed)}`
         }
       </div>
       ${this.renderResizeHandle()}`;
@@ -233,26 +235,11 @@ export class LmPanel extends LumbreElement {
     </div>`;
   }
 
-  private renderHeader(inDisclosure: boolean) {
-    return html`<header
-      part="header"
-      class="header"
-      slot=${inDisclosure ? 'summary' : nothing}
-      ?hidden=${!inDisclosure && this.panelMode === 'tab'}
-    >
+  private renderHeader() {
+    return html`<header part="header" class="header" ?hidden=${this.panelMode === 'tab'}>
+      ${this.renderDragHandle()}
       ${
-        this.relocatable
-          ? html`<span
-              part="drag-handle"
-              class="drag-handle"
-              aria-hidden="true"
-              @click=${this.stopDisclosureToggle}
-              >⠿</span
-            >`
-          : nothing
-      }
-      ${
-        this.collapsible && !inDisclosure
+        this.collapsible
           ? html`<button
               part="collapse"
               class="control"
@@ -275,8 +262,40 @@ export class LmPanel extends LumbreElement {
         >
       </span>
       <slot name="header"><span part="title" class="title">${this.heading}</span></slot>
-      <span part="actions" class="actions"><slot name="actions"></slot></span>
-      ${
+      ${this.renderActions()}
+    </header>`;
+  }
+
+  private renderDisclosureHeader() {
+    return html`<header part="header" class="header disclosure-header">
+      ${this.renderDragHandle()}
+      <button
+        part="disclosure-trigger"
+        class="disclosure-trigger"
+        type="button"
+        aria-expanded=${this.collapsed ? 'false' : 'true'}
+        aria-controls=${this.contentId}
+        @click=${this.requestCollapse}
+      >
+        <span class="chevron" aria-hidden="true"></span>
+        <span part="icon" class="icon">
+          <slot name="icon"
+            >${this.icon ? html`<lm-icon name=${this.icon}></lm-icon>` : nothing}</slot
+          >
+        </span>
+        <slot name="header"><span part="title" class="title">${this.heading}</span></slot>
+      </button>
+      ${this.renderActions()}
+    </header>`;
+  }
+
+  private renderDragHandle() {
+    if (!this.relocatable) return nothing;
+    return html`<span part="drag-handle" class="drag-handle" aria-hidden="true">⠿</span>`;
+  }
+
+  private renderActions() {
+    return html`<span part="actions" class="actions"><slot name="actions"></slot></span> ${
         this.detachable
           ? html`<button
               part="detach"
@@ -301,47 +320,30 @@ export class LmPanel extends LumbreElement {
               ×
             </button>`
           : nothing
-      }
-    </header>`;
+      }`;
   }
 
-  private renderContent() {
-    return html`<div part="content" class="content" ?hidden=${this.collapsed}>
+  private renderContent(open: boolean) {
+    return html`<div part="content" class="content" id=${this.contentId} ?hidden=${!open}>
       <slot></slot>
     </div>`;
   }
 
-  private get disclosure(): boolean {
+  private get hasDisclosure(): boolean {
     return this.hydrated && this.panelMode === 'stack' && this.collapsible && !this.noHeader;
   }
 
-  private get detailsElement(): LmDetails | null {
-    return this.renderRoot?.querySelector<LmDetails>('lm-details') ?? null;
+  private get contentElement(): HTMLElement | null {
+    return this.renderRoot?.querySelector<HTMLElement>('[part~="content"]') ?? null;
+  }
+
+  private get triggerElement(): HTMLElement | null {
+    return this.renderRoot?.querySelector<HTMLElement>('[part~="disclosure-trigger"]') ?? null;
   }
 
   private hasSlottedHeader(): boolean {
     return this.querySelector?.('[slot="header"], [slot="icon"], [slot="actions"]') != null;
   }
-
-  private readonly handleDisclosureToggle = (event: CustomEvent<{ open: boolean }>): void => {
-    if (event.target !== this.detailsElement) return;
-    const collapsed = !event.detail.open;
-    const request = this.emit(
-      'lm-panel-collapse-request',
-      { name: this.name, collapsed },
-      { cancelable: true },
-    );
-    if (request.defaultPrevented) {
-      const details = this.detailsElement;
-      if (details) details.open = !this.collapsed;
-      return;
-    }
-    this.collapsed = collapsed;
-  };
-
-  private readonly stopDisclosureToggle = (event: Event): void => {
-    event.stopPropagation();
-  };
 
   private readonly requestClose = (): void => {
     this.emit('lm-panel-close', { name: this.name });

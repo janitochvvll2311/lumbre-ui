@@ -57,37 +57,28 @@ export const panelStyles = css`
     display: none;
   }
 
-  .disclosure {
-    display: block;
-
-    --lm-details-padding: 0;
-    --lm-details-border: var(--lm-panel-border);
-  }
-
-  .disclosure .header {
+  .disclosure-header {
     border-block-end: 0;
   }
 
-  .disclosure::part(summary) {
-    padding: 0;
-  }
-
-  .disclosure::part(label) {
-    flex: 1;
-    min-inline-size: 0;
-  }
-
-  .disclosure::part(panel) {
-    flex: 1;
-    min-block-size: 0;
-    padding: 0;
-    overflow: auto;
-  }
-
-  .disclosure::part(base) {
+  .disclosure-trigger {
     display: flex;
-    flex-direction: column;
-    min-block-size: 0;
+    flex: 1;
+    align-items: center;
+    gap: var(--lm-space-2, 0.5rem);
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .disclosure-trigger:focus-visible {
+    outline: 2px solid var(--lm-color-focus, #4666e0);
+    outline-offset: 1px;
   }
 
   :host([panel-mode='stack']) {
@@ -111,20 +102,10 @@ export const panelStyles = css`
     min-block-size: 0;
   }
 
-  :host([panel-mode='stack']) .disclosure {
-    flex: 1;
-    min-block-size: 0;
-  }
-
-  :host([panel-mode='stack']:not([collapsible])) .content,
-  :host([panel-mode='stack'][no-header]) .content {
+  :host([panel-mode='stack']) .content {
     flex: 1;
     min-block-size: 0;
     overflow: auto;
-  }
-
-  .disclosure::part(indicator) {
-    margin-inline-end: var(--lm-space-2, 0.5rem);
   }
 
   :host([collapsed]) .header {
@@ -203,7 +184,8 @@ export const panelStyles = css`
     transition: transform var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
   }
 
-  .control[aria-expanded='true'] .chevron {
+  .control[aria-expanded='true'] .chevron,
+  .disclosure-trigger[aria-expanded='true'] .chevron {
     transform: rotate(45deg);
   }
 

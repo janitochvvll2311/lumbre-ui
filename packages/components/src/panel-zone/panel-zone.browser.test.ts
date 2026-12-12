@@ -20,7 +20,10 @@ describe('lm-panel-zone in the browser', () => {
         <lm-panel name="two" heading="Two"><p>Two</p></lm-panel>
       </lm-panel-zone>
       <lm-panel-zone name="stack" label="Stack zone" layout="stack" style="block-size: 12rem">
-        <lm-panel name="three" heading="Three" collapsible><p>Three</p></lm-panel>
+        <lm-panel name="three" heading="Three" collapsible closable detachable>
+          <button slot="actions" type="button">Pin</button>
+          <p>Three</p>
+        </lm-panel>
       </lm-panel-zone>
     `;
     document.body.append(main);

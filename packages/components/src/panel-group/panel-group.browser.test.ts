@@ -694,7 +694,7 @@ describe('lm-panel-group in the browser', () => {
     ]);
 
     const expanded = left.panels.find((panel) => !panel.collapsed);
-    expect(expanded?.shadowRoot?.querySelector('lm-details')).not.toBeNull();
+    expect(expanded?.shadowRoot?.querySelector('[part~="disclosure-trigger"]')).not.toBeNull();
     const handle = left.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
     if (!handle) throw new Error('Missing resize handle');
     const before = zones.map((zone) => zone.size);
