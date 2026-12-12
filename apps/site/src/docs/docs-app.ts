@@ -195,11 +195,13 @@ function homePage(): TemplateResult {
 
       <p>Import the tokens once and then only the components you use:</p>
 
-      <pre><code class="language-ts">import '@lumbre-ui/tokens/tokens.css';
+      <pre><code class="language-lit">import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/button';
 
-&lt;lm-button variant="outline"&gt;Save&lt;/lm-button&gt;</code></pre>
+import { html } from 'lit';
+
+html\`&lt;lm-button variant="outline"&gt;Save&lt;/lm-button&gt;\`;</code></pre>
 
       <h2>Where to go next</h2>
       <div class="cards">
