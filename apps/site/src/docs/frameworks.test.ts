@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generateVariants, isComponentUsage } from './frameworks.js';
+import { generateVariants, isComponentUsage, isTabbedExample } from './frameworks.js';
 
 function variant(source: string, id: 'html' | 'lit' | 'react' | 'vue'): string {
   return generateVariants(source).find((item) => item.id === id)?.code ?? '';
@@ -122,8 +122,27 @@ describe('generateVariants', () => {
     expect(vue).toContain('value=""');
   });
 
+  it('uses camelCase component properties in React and Vue', () => {
+    const source = '<lm-input help-text="Hint" error-message="Required"></lm-input>';
+
+    expect(variant(source, 'react')).toContain('<Input helpText="Hint" errorMessage="Required" />');
+    expect(variant(source, 'vue')).toContain('<Input helpText="Hint" errorMessage="Required" />');
+  });
+
+  it('keeps ARIA attributes verbatim', () => {
+    const react = variant('<lm-button aria-label="Close"></lm-button>', 'react');
+
+    expect(react).toContain('aria-label="Close"');
+  });
+
   it('detects component usage and ignores API-only HTML', () => {
     expect(isComponentUsage('<lm-button>Save</lm-button>')).toBe(true);
     expect(isComponentUsage('<div class="demo"></div>')).toBe(false);
+  });
+
+  it('leaves usage fences with inline scripts as HTML-only', () => {
+    expect(isTabbedExample('<lm-button>Save</lm-button>')).toBe(true);
+    expect(isTabbedExample('<lm-dialog><script>open()</script></lm-dialog>')).toBe(false);
+    expect(isTabbedExample('<div>Static</div>')).toBe(false);
   });
 });

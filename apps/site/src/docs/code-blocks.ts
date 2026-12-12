@@ -14,7 +14,7 @@ import {
 } from '@lumbre-ui/components/code/highlighters';
 import type { LmCode } from '@lumbre-ui/components/code';
 import { createCodeGroup, isTabbedPage } from './code-tabs.js';
-import { isComponentUsage } from './frameworks.js';
+import { isTabbedExample } from './frameworks.js';
 
 /**
  * The documentation site loads the opt-in catalog once. Registration is
@@ -66,7 +66,7 @@ export function hydrateCodeBlocks(root: ParentNode, options: { page?: string } =
     const language = languageClass?.slice('language-'.length) ?? '';
     const source = (code.textContent ?? '').replace(/\n$/, '');
 
-    if (language === 'html' && isTabbedPage(options.page) && isComponentUsage(source)) {
+    if (language === 'html' && isTabbedPage(options.page) && isTabbedExample(source)) {
       pre.replaceWith(createCodeGroup(source, groups));
       groups += 1;
       upgraded += 1;
