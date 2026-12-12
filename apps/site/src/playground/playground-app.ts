@@ -1167,32 +1167,6 @@ const demos = `
     </section>
 
     <section class="section" data-page="panels">
-      <h2>Stacked panels</h2>
-      <p class="muted">
-        Stack mode keeps every header visible and several panels can stay open at once.
-        Arrow Up/Down, Home and End move focus between summaries. Add <code>single</code> to
-        restrict the stack to one expanded panel. Drag a header or its grip to reorder.
-      </p>
-      <lm-panel-zone
-        name="stack-demo"
-        label="Inspector sections"
-        layout="stack"
-        reorderable
-        style="block-size: 22rem; --lm-panel-zone-stack-padding: var(--lm-space-3)"
-      >
-        <lm-panel name="outline" heading="Outline" icon="book-open" collapsible>
-          <p>Files, symbols and bookmarks for the current workspace.</p>
-        </lm-panel>
-        <lm-panel name="appearance" heading="Appearance" icon="palette" collapsible>
-          <p>Theme, density and accent color. Collapse this section to focus on the outline.</p>
-        </lm-panel>
-        <lm-panel name="activity" heading="Activity" icon="info" collapsible>
-          <p>Recent edits, comments and review requests appear here.</p>
-        </lm-panel>
-      </lm-panel-zone>
-    </section>
-
-    <section class="section" data-page="panels">
       <h2>Stack of tabs</h2>
       <p class="muted">
         A panel group in stack mode turns each zone into a collapsible section. Every section keeps
@@ -1223,34 +1197,42 @@ const demos = `
     <section class="section" data-page="panels">
       <h2>Resizable stack + accordion</h2>
       <p class="muted">
-        The group divider keeps resizing while a stack panel is expanded. The left stack gets a
-        vertical divider between its panels; the right stack hosts an <code>lm-accordion</code>
-        inside one of its panels.
+        Each side is a stack group. The outer divider resizes the groups and each group resizes its
+        own sections. Tabs stay available inside every section.
       </p>
       <lm-panel-group style="block-size: 20rem">
-        <lm-panel-zone name="stack-inspector" label="Inspector" layout="stack">
-          <lm-panel name="stack-files" heading="Files" icon="book-open" collapsible>
-            <p>Open files and recent locations.</p>
-          </lm-panel>
-          <lm-panel name="stack-settings" heading="Settings" icon="palette" collapsible>
-            <p>Workspace preferences and theme overrides.</p>
-          </lm-panel>
-        </lm-panel-zone>
-        <lm-panel-zone name="stack-reference" label="Reference" layout="stack">
-          <lm-panel name="stack-shortcuts" heading="Shortcuts" icon="info" collapsible>
-            <lm-accordion>
-              <lm-details label="Navigate stack panels">
-                <p>Arrow Up and Arrow Down move focus between panel summaries.</p>
-              </lm-details>
-              <lm-details label="Resize while expanded">
-                <p>The divider stays available and the expanded content scrolls inside its zone.</p>
-              </lm-details>
-            </lm-accordion>
-          </lm-panel>
-          <lm-panel name="stack-about" heading="About" icon="search" collapsible>
-            <p>Compose stack panels with any disclosure or arbitrary content.</p>
-          </lm-panel>
-        </lm-panel-zone>
+        <lm-panel-group layout="stack">
+          <lm-panel-zone name="stack-inspector" label="Inspector" collapsible>
+            <lm-panel name="stack-files" heading="Files" icon="book-open">
+              <p>Open files and recent locations.</p>
+            </lm-panel>
+            <lm-panel name="stack-settings" heading="Settings" icon="palette">
+              <p>Workspace preferences and theme overrides.</p>
+            </lm-panel>
+          </lm-panel-zone>
+          <lm-panel-zone name="stack-outline" label="Outline" collapsible>
+            <lm-panel name="stack-symbols" heading="Symbols" icon="info">
+              <p>Symbols for the active editor.</p>
+            </lm-panel>
+          </lm-panel-zone>
+        </lm-panel-group>
+        <lm-panel-group layout="stack">
+          <lm-panel-zone name="stack-reference" label="Reference" collapsible>
+            <lm-panel name="stack-shortcuts" heading="Shortcuts" icon="info">
+              <lm-accordion>
+                <lm-details label="Navigate stack sections">
+                  <p>Arrow Up and Arrow Down move focus between section controls.</p>
+                </lm-details>
+                <lm-details label="Resize while expanded">
+                  <p>The divider stays available and the expanded content scrolls inside its zone.</p>
+                </lm-details>
+              </lm-accordion>
+            </lm-panel>
+            <lm-panel name="stack-about" heading="About" icon="search">
+              <p>Compose stack sections with any disclosure or arbitrary content.</p>
+            </lm-panel>
+          </lm-panel-zone>
+        </lm-panel-group>
       </lm-panel-group>
     </section>
 
@@ -3173,10 +3155,6 @@ const demos = `
           <option value="shift">Shift</option>
           <option value="none">None</option>
         </lm-select>
-        <lm-select id="panel-zone-layout" label="Zone layout" value="tabs">
-          <option value="tabs">Tabs</option>
-          <option value="stack">Stack</option>
-        </lm-select>
         <lm-select id="panel-selected" label="Selected panel" value="one">
           <option value="one">One</option>
           <option value="two">Two</option>
@@ -3210,11 +3188,11 @@ const demos = `
           resize-modifier="alt"
           style="--lm-panel-divider-size: 8px"
         >
-          <lm-panel-zone id="panel-zone-demo" name="left" label="Explorer" layout="tabs" selected="one">
+          <lm-panel-zone id="panel-zone-demo" name="left" label="Explorer" selected="one">
             <lm-panel id="panel-one" name="one" heading="One"><p>First panel.</p></lm-panel>
             <lm-panel id="panel-two" name="two" heading="Two"><p>Second panel.</p></lm-panel>
           </lm-panel-zone>
-          <lm-panel-zone name="right" label="Preview" layout="tabs">
+          <lm-panel-zone name="right" label="Preview">
             <lm-panel name="preview" heading="Preview"><p>Preview panel.</p></lm-panel>
           </lm-panel-zone>
         </lm-panel-group>
@@ -6016,7 +5994,6 @@ const panelOne = document.querySelector<LmPanel>('#panel-one');
 const panelTwo = document.querySelector<LmPanel>('#panel-two');
 const panelGroupOrientation = document.querySelector<LmSelect>('#panel-group-orientation');
 const panelGroupModifier = document.querySelector<LmSelect>('#panel-group-modifier');
-const panelZoneLayout = document.querySelector<LmSelect>('#panel-zone-layout');
 const panelSelected = document.querySelector<LmSelect>('#panel-selected');
 const panelFlags = document.querySelector<LmSelect>('#panel-flags');
 const panelGap = document.querySelector<LmSelect>('#panel-gap');
@@ -6032,7 +6009,6 @@ function updatePanelsDemo(): void {
     'alt') as LmPanelGroup['resizeModifier'];
   panelGroupDemo.relocatable = panelRelocatable?.value === 'yes';
   panelGroupDemo.style.setProperty('--lm-panel-divider-size', panelGap?.value || '8px');
-  panelZoneDemo.layout = (panelZoneLayout?.value ?? 'tabs') as LmPanelZone['layout'];
   panelZoneDemo.size = Number(panelSize?.value || 50);
   panelZoneDemo.select(panelSelected?.value || 'one');
   for (const panel of [panelOne, panelTwo]) {
@@ -6045,13 +6021,7 @@ function updatePanelsDemo(): void {
   if (panelsStatus) {
     panelsStatus.textContent = `${panelGroupDemo.orientation} group · modifier ${
       panelGroupDemo.resizeModifier
-    } · ${panelZoneDemo.layout} zone · ${
-      panelZoneDemo.selected
-        ? `selected ${panelZoneDemo.selected}`
-        : panelZoneDemo.layout === 'stack'
-          ? 'all panels visible'
-          : 'no selection'
-    } · ${panelFlags?.value || 'no panel controls'} · gap ${
+    } · ${panelZoneDemo.selected ? `selected ${panelZoneDemo.selected}` : 'no selection'} · ${panelFlags?.value || 'no panel controls'} · gap ${
       panelGap?.value || '8px'
     } · left size ${panelZoneDemo.size ?? 50}% · ${
       panelGroupDemo.relocatable ? 'relocatable' : 'fixed panels'
@@ -6062,7 +6032,6 @@ function updatePanelsDemo(): void {
 for (const select of [
   panelGroupOrientation,
   panelGroupModifier,
-  panelZoneLayout,
   panelSelected,
   panelFlags,
   panelGap,

@@ -13,8 +13,6 @@ export const PanelZone = createComponent({
     onLmZoneCollapseRequest: 'lm-zone-collapse-request',
     onLmZoneCollapse: 'lm-zone-collapse',
     onLmPanelClose: 'lm-panel-close',
-    onLmPanelResize: 'lm-panel-resize',
-    onLmPanelResizeLimit: 'lm-panel-resize-limit',
     onLmPanelReorder: 'lm-panel-reorder',
   },
 });

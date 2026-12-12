@@ -1198,13 +1198,11 @@ export class LmPanelGroup extends LumbreElement {
       arrowKeys.includes(event.key) &&
       target
     ) {
-      const keys =
-        target.zone.layout === 'tabs' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
-      if (keys.includes(event.key)) {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         event.stopPropagation();
         const index = target.zone.panels.indexOf(target.panel);
-        const delta = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1;
+        const delta = event.key === 'ArrowRight' ? 1 : -1;
         const result = target.zone.reorderTo(target.panel.name, index + delta);
         if (result && result.from !== result.to) {
           this.emit('lm-panel-reorder', {

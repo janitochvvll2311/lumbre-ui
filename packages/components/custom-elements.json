@@ -18343,14 +18343,6 @@
         },
         {
           "kind": "js",
-          "name": "PanelZoneLayout",
-          "declaration": {
-            "name": "PanelZoneLayout",
-            "module": "./panel-zone.js"
-          }
-        },
-        {
-          "kind": "js",
           "name": "PanelResizeLimitDetail",
           "declaration": {
             "name": "PanelResizeLimitDetail",
@@ -18365,7 +18357,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A leaf region that arranges its `lm-panel` children as tabs or as a stack.\n\nThe zone owns selection, tab roving focus and close handling for its direct\npanels. It does not move panels between zones; that is the parent\n`lm-panel-group`'s responsibility.",
+          "description": "A leaf tab group for `lm-panel` children.\n\nThe zone owns selection, tab roving focus and close handling for its direct\npanels. It does not move panels between zones; that is the parent\n`lm-panel-group`'s responsibility. A zone can also be a collapsible section\ninside an `lm-panel-group[layout=\"stack\"]`.",
           "name": "LmPanelZone",
           "cssProperties": [
             {
@@ -18395,14 +18387,6 @@
             {
               "description": "Inline inset of the tab strip and tab content.",
               "name": "--lm-panel-zone-tab-inset"
-            },
-            {
-              "description": "Space between stacked panels.",
-              "name": "--lm-panel-zone-stack-gap"
-            },
-            {
-              "description": "Stack padding.",
-              "name": "--lm-panel-zone-stack-padding"
             }
           ],
           "cssParts": [
@@ -18464,24 +18448,12 @@
             },
             {
               "kind": "field",
-              "name": "layout",
-              "privacy": "public",
-              "type": {
-                "text": "PanelZoneLayout"
-              },
-              "description": "Tabbed or stacked arrangement.",
-              "default": "'tabs'",
-              "attribute": "layout",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "selected",
               "privacy": "public",
               "type": {
                 "text": "string"
               },
-              "description": "Selected panel name in tab layout.",
+              "description": "Selected panel name.",
               "default": "''",
               "attribute": "selected",
               "reflects": true
@@ -18541,18 +18513,6 @@
               "description": "Enables pointer and keyboard reordering inside the zone.",
               "default": "false",
               "attribute": "reorderable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "single",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Restricts stack layout to one expanded panel at a time.",
-              "default": "false",
-              "attribute": "single",
               "reflects": true
             },
             {
@@ -18643,78 +18603,7 @@
               "name": "reorder",
               "privacy": "private",
               "readonly": true,
-              "default": "new ReorderGesture<HTMLElement>(this, { items: () => (this.layout === 'tabs' ? this.tabElements : this.panels), enabled: () => this.reorderable && !(this.relocatable && this.closest('lm-panel-group')), handle: (item) => this.reorderHandle(item), canStart: (event) => !this.interactiveEvent(event), axis: () => (this.layout === 'tabs' ? 'x' : 'y'), insert: (item, target, after) => this.insertReordered(item, target, after), scrollContainer: () => this.reorderScrollContainer(), onDragStart: () => { this.reorderPanelOrder = this.panels.map((panel) => panel.name); this.setAttribute('data-reordering', ''); }, onDragEnd: () => this.removeAttribute('data-reordering'), onReorder: ({ item, from, to }) => this.finishReorder(item, from, to), })"
-            },
-            {
-              "kind": "field",
-              "name": "stackDisclosure",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new DisclosureGroupController<LmPanel>({ items: () => this.panels.filter((panel) => panel.collapsible), single: () => this.single, isOpen: (panel) => !panel.collapsed, setOpen: (panel, open) => { panel.collapsed = !open; }, focus: (panel) => panel.focusSummary(), })"
-            },
-            {
-              "kind": "field",
-              "name": "panelExpanded",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new Map<LmPanel, boolean>()"
-            },
-            {
-              "kind": "field",
-              "name": "panelGrow",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new Map<LmPanel, number>()"
-            },
-            {
-              "kind": "field",
-              "name": "stackAnimations",
-              "type": {
-                "text": "Animation[]"
-              },
-              "privacy": "private",
-              "default": "[]"
-            },
-            {
-              "kind": "field",
-              "name": "stackAnimationToken",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "resizable",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ResizeGesture(this, { orientation: () => 'vertical', origin: () => this, onStart: () => { this.cancelStackAnimation(); this.capturePanelSizes(); }, onResize: (index, delta) => this.resizePanelPair(index, delta), onEnd: () => this.endPanelResize(), })"
-            },
-            {
-              "kind": "field",
-              "name": "panelDragSizes",
-              "type": {
-                "text": "number[]"
-              },
-              "privacy": "private",
-              "default": "[]"
-            },
-            {
-              "kind": "field",
-              "name": "resizingPanel",
-              "type": {
-                "text": "LmPanel | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "limitedPanels",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new Set<HTMLElement>()"
+              "default": "new ReorderGesture<HTMLElement>(this, { items: () => this.tabElements, enabled: () => this.reorderable && !(this.relocatable && this.closest('lm-panel-group')), handle: (item) => item, canStart: (event) => !this.interactiveEvent(event), axis: () => 'x', insert: (item, target, after) => this.insertReordered(item, target, after), scrollContainer: () => this.reorderScrollContainer(), onDragStart: () => { this.reorderPanelOrder = this.panels.map((panel) => panel.name); this.setAttribute('data-reordering', ''); }, onDragEnd: () => this.removeAttribute('data-reordering'), onReorder: ({ item }) => this.finishReorder(item), })"
             },
             {
               "kind": "field",
@@ -18864,16 +18753,6 @@
             },
             {
               "kind": "method",
-              "name": "releaseAllPanelHeaders",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
               "name": "focusPanel",
               "return": {
                 "type": {
@@ -18888,7 +18767,7 @@
                   }
                 }
               ],
-              "description": "Focuses the tab trigger or stack summary for a panel name."
+              "description": "Focuses the tab trigger for a panel name."
             },
             {
               "kind": "method",
@@ -18902,24 +18781,6 @@
               "parameters": [
                 {
                   "name": "element",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "reorderHandle",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "Element | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "item",
                   "type": {
                     "text": "HTMLElement"
                   }
@@ -18999,18 +18860,6 @@
                   "type": {
                     "text": "HTMLElement"
                   }
-                },
-                {
-                  "name": "from",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "to",
-                  "type": {
-                    "text": "number"
-                  }
                 }
               ]
             },
@@ -19027,140 +18876,6 @@
             {
               "kind": "method",
               "name": "sync",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncStackPanels",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "panels",
-                  "type": {
-                    "text": "LmPanel[]"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "canAnimateStack",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "panels",
-                  "type": {
-                    "text": "LmPanel[]"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "resetStackStyles",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "panel",
-                  "type": {
-                    "text": "LmPanel"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "applyStackPanels",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "panels",
-                  "type": {
-                    "text": "LmPanel[]"
-                  }
-                },
-                {
-                  "name": "expanded",
-                  "type": {
-                    "text": "LmPanel[]"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "animateStackPanels",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "panels",
-                  "type": {
-                    "text": "LmPanel[]"
-                  }
-                },
-                {
-                  "name": "expanded",
-                  "type": {
-                    "text": "LmPanel[]"
-                  }
-                },
-                {
-                  "name": "previousExpanded",
-                  "type": {
-                    "text": "Map<LmPanel, boolean>"
-                  }
-                },
-                {
-                  "name": "fromGrow",
-                  "type": {
-                    "text": "Map<LmPanel, number>"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "cancelStackAnimation",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncStackDisclosure",
               "privacy": "private",
               "return": {
                 "type": {
@@ -19247,80 +18962,6 @@
               ]
             },
             {
-              "kind": "method",
-              "name": "capturePanelSizes",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "endPanelResize",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "resizePanelPair",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "delta",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "panelResizeHandle",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "{ panel: LmPanel; index: number } | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handlePointerDown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handlePanelCollapse",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
               "kind": "field",
               "name": "handleKeydown",
               "privacy": "private",
@@ -19370,30 +19011,6 @@
             },
             {
               "kind": "field",
-              "name": "handleStackKeydown",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "panelFromEvent",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "LmPanel | undefined"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
               "name": "handleSlotChange",
               "privacy": "private",
               "readonly": true
@@ -19439,14 +19056,6 @@
               "name": "lm-panel-close"
             },
             {
-              "description": "Emitted after resizing expanded stack panels.",
-              "name": "lm-panel-resize"
-            },
-            {
-              "description": "Emitted when a panel or zone resize crosses its limits.",
-              "name": "lm-panel-resize-limit"
-            },
-            {
               "description": "Emitted after reordering a panel inside the zone.",
               "name": "lm-panel-reorder"
             }
@@ -19462,20 +19071,11 @@
               "fieldName": "name"
             },
             {
-              "name": "layout",
-              "type": {
-                "text": "PanelZoneLayout"
-              },
-              "description": "Tabbed or stacked arrangement.",
-              "default": "'tabs'",
-              "fieldName": "layout"
-            },
-            {
               "name": "selected",
               "type": {
                 "text": "string"
               },
-              "description": "Selected panel name in tab layout.",
+              "description": "Selected panel name.",
               "default": "''",
               "fieldName": "selected"
             },
@@ -19522,15 +19122,6 @@
               "description": "Enables pointer and keyboard reordering inside the zone.",
               "default": "false",
               "fieldName": "reorderable"
-            },
-            {
-              "name": "single",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Restricts stack layout to one expanded panel at a time.",
-              "default": "false",
-              "fieldName": "single"
             },
             {
               "name": "collapsible",
@@ -19592,7 +19183,7 @@
           },
           "tagName": "lm-panel-zone",
           "customElement": true,
-          "summary": "Leaf panel zone with tabs or stacked panels."
+          "summary": "Leaf tab group and stack section."
         }
       ],
       "exports": [
@@ -19697,10 +19288,6 @@
               "name": "header"
             },
             {
-              "description": "The stack disclosure trigger button.",
-              "name": "disclosure-trigger"
-            },
-            {
               "description": "The relocation or reorder grip handle.",
               "name": "drag-handle"
             },
@@ -19731,14 +19318,6 @@
             {
               "description": "The content wrapper.",
               "name": "content"
-            },
-            {
-              "description": "Divider segment in stack mode.",
-              "name": "resize-handle"
-            },
-            {
-              "description": "Grip shown while resizing.",
-              "name": "resize-grip"
             }
           ],
           "slots": [
@@ -19927,53 +19506,6 @@
             },
             {
               "kind": "field",
-              "name": "size",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Percentage size assigned by a stack zone.",
-              "attribute": "size"
-            },
-            {
-              "kind": "field",
-              "name": "minSize",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Minimum percentage size when resized inside a stack zone.",
-              "default": "10",
-              "attribute": "min-size"
-            },
-            {
-              "kind": "field",
-              "name": "maxSize",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum percentage size when resized inside a stack zone.",
-              "default": "100",
-              "attribute": "max-size"
-            },
-            {
-              "kind": "field",
-              "name": "hydrated",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "contentId",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
               "name": "lazyContent",
               "privacy": "private",
               "readonly": true,
@@ -19981,36 +19513,7 @@
             },
             {
               "kind": "method",
-              "name": "focusSummary",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ],
-              "description": "Focuses the disclosure trigger when the panel is rendered in stack mode."
-            },
-            {
-              "kind": "method",
-              "name": "renderResizeHandle",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
               "name": "renderHeader",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "renderDisclosureHeader",
               "privacy": "private"
             },
             {
@@ -20033,30 +19536,8 @@
                   "type": {
                     "text": "boolean"
                   }
-                },
-                {
-                  "name": "inert",
-                  "default": "false"
                 }
               ]
-            },
-            {
-              "kind": "field",
-              "name": "hasDisclosure",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "triggerElement",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "privacy": "private",
-              "readonly": true
             },
             {
               "kind": "method",
@@ -20085,27 +19566,6 @@
               "name": "requestCollapse",
               "privacy": "private",
               "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "resizeHandle",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "resize-handle",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "stackAnimating",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "stackAnimating"
             }
           ],
           "events": [
@@ -20120,10 +19580,6 @@
             {
               "description": "Cancelable local collapse request. `detail` has `name` and `collapsed`.",
               "name": "lm-panel-collapse-request"
-            },
-            {
-              "description": "A stack resize crossed the panel limits.",
-              "name": "lm-panel-resize-limit"
             }
           ],
           "attributes": [
@@ -20252,48 +19708,6 @@
               "description": "Hides the header entirely.",
               "default": "false",
               "fieldName": "noHeader"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "number"
-              },
-              "description": "Percentage size assigned by a stack zone.",
-              "fieldName": "size"
-            },
-            {
-              "name": "min-size",
-              "type": {
-                "text": "number"
-              },
-              "description": "Minimum percentage size when resized inside a stack zone.",
-              "default": "10",
-              "fieldName": "minSize"
-            },
-            {
-              "name": "max-size",
-              "type": {
-                "text": "number"
-              },
-              "description": "Maximum percentage size when resized inside a stack zone.",
-              "default": "100",
-              "fieldName": "maxSize"
-            },
-            {
-              "name": "resize-handle",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "resizeHandle"
-            },
-            {
-              "name": "stackAnimating",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "stackAnimating"
             }
           ],
           "superclass": {
