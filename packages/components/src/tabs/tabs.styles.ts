@@ -94,6 +94,19 @@ export const tabStyles = css`
     padding: var(--lm-tab-padding, var(--lm-space-3, 0.75rem) var(--lm-space-4, 1rem));
   }
 
+  .icon,
+  .actions {
+    display: none;
+    flex: none;
+    align-items: center;
+    gap: var(--lm-tab-gap, var(--lm-space-1, 0.25rem));
+  }
+
+  :host([data-has-icon]) .icon,
+  :host([data-has-actions]) .actions {
+    display: inline-flex;
+  }
+
   .close {
     display: inline-flex;
     align-items: center;

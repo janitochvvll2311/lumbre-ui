@@ -9860,6 +9860,12 @@ export const components: ComponentDoc[] = [
         "description": "Shows the drag handle used by `lm-tabs[reorderable]`."
       },
       {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Default label used when the default slot is empty."
+      },
+      {
         "name": "name",
         "type": "string",
         "default": "''",
@@ -9898,6 +9904,12 @@ export const components: ComponentDoc[] = [
         "description": "Shows the drag handle used by `lm-tabs[reorderable]`."
       },
       {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Default label used when the default slot is empty."
+      },
+      {
         "name": "name",
         "type": "string",
         "default": "''",
@@ -9924,9 +9936,27 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Arbitrary tab content: text, media, badges or other inline elements."
+      },
+      {
+        "name": "actions",
+        "type": "",
+        "default": "",
+        "description": "Badges or controls placed after the label."
+      },
+      {
+        "name": "icon",
+        "type": "",
+        "default": "",
+        "description": "Icon or media placed before the label."
       }
     ],
     "parts": [
+      {
+        "name": "actions",
+        "type": "",
+        "default": "",
+        "description": "The actions wrapper."
+      },
       {
         "name": "base",
         "type": "",
@@ -9944,6 +9974,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The reorder handle shown by `lm-tabs[reorderable]`."
+      },
+      {
+        "name": "icon",
+        "type": "",
+        "default": "",
+        "description": "The icon wrapper."
       }
     ],
     "cssProperties": [

@@ -343,20 +343,64 @@ export class LmPanelZone extends LumbreElement {
 
   private updateTabContent(tab: LmTab, panel: LmPanel): void {
     const label = this.labelOf(panel);
-    const signature = `${panel.icon}\u0000${label}`;
-    if (tab.dataset.content === signature) return;
-    tab.dataset.content = signature;
+    tab.label = label;
+    this.adoptPanelHeader(panel, tab);
 
-    const children: Node[] = [];
-    if (panel.icon) {
-      const icon = document.createElement('lm-icon');
+    let icon = tab.querySelector<HTMLElement>(':scope > lm-icon[data-lm-tab-icon]');
+    const hasSlottedIcon = tab.querySelector(':scope > [slot="icon"]') != null;
+    if (panel.icon && !hasSlottedIcon) {
+      if (!icon) {
+        icon = document.createElement('lm-icon');
+        icon.setAttribute('data-lm-tab-icon', '');
+        icon.setAttribute('slot', 'icon');
+        tab.prepend(icon);
+      }
       icon.setAttribute('name', panel.icon);
-      children.push(icon);
+    } else if (icon) {
+      icon.remove();
     }
-    const text = document.createElement('span');
-    text.textContent = label;
-    children.push(text);
-    tab.replaceChildren(...children);
+
+    tab.toggleAttribute('data-has-icon', Boolean(panel.icon) || hasSlottedIcon);
+    tab.toggleAttribute('data-has-actions', tab.querySelector(':scope > [slot="actions"]') != null);
+  }
+
+  private adoptPanelHeader(panel: LmPanel, tab: LmTab): void {
+    if (this.layout !== 'tabs') return;
+    for (const node of Array.from(panel.children)) {
+      if (!(node instanceof HTMLElement)) continue;
+      const slot = node.getAttribute('slot');
+      if (slot !== 'header' && slot !== 'icon' && slot !== 'actions') continue;
+      node.dataset.lmTabSlot = slot;
+      if (slot === 'header') node.removeAttribute('slot');
+      else node.setAttribute('slot', slot);
+      tab.append(node);
+    }
+  }
+
+  /** Restores header nodes adopted by the zone tab. @internal */
+  releasePanel(name: string): void {
+    const panel = this.panels.find((candidate) => candidate.name === name);
+    if (!panel) return;
+    const tab = this.tabElements.find((candidate) => candidate.name === name);
+    if (!tab) return;
+
+    for (const node of Array.from(
+      tab.querySelectorAll<HTMLElement>(':scope > [data-lm-tab-slot]'),
+    )) {
+      const slot = node.dataset.lmTabSlot;
+      delete node.dataset.lmTabSlot;
+      if (slot) node.setAttribute('slot', slot);
+      else node.removeAttribute('slot');
+      panel.append(node);
+    }
+
+    tab.querySelector(':scope > lm-icon[data-lm-tab-icon]')?.remove();
+    tab.removeAttribute('data-has-icon');
+    tab.removeAttribute('data-has-actions');
+  }
+
+  private releaseAllPanelHeaders(): void {
+    for (const panel of this.panels) this.releasePanel(panel.name);
   }
 
   /** Focuses the tab trigger or stack summary for a panel name. */
@@ -567,6 +611,7 @@ export class LmPanelZone extends LumbreElement {
       this.selected = names[0] ?? '';
     }
     if (!tabs && this.selected !== '') this.selected = '';
+    if (!tabs) this.releaseAllPanelHeaders();
 
     for (const panel of panels) {
       if (!panel.id) panel.id = createId('lm-panel');

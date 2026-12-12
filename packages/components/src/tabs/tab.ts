@@ -15,9 +15,13 @@ import { tabStyles } from './tabs.styles.js';
  * @customElement lm-tab
  *
  * @slot - Arbitrary tab content: text, media, badges or other inline elements.
+ * @slot icon - Icon or media placed before the label.
+ * @slot actions - Badges or controls placed after the label.
  *
  * @part base - The tab surface.
  * @part drag-handle - The reorder handle shown by `lm-tabs[reorderable]`.
+ * @part icon - The icon wrapper.
+ * @part actions - The actions wrapper.
  * @part close - The close affordance when `closable`.
  *
  * @cssprop --lm-tab-gap - Space between the content and the close affordance.
@@ -38,6 +42,7 @@ export class LmTab extends LumbreElement {
     closable: { type: Boolean, reflect: true },
     dragHandle: { type: Boolean },
     controls: { type: String },
+    label: { type: String },
   };
 
   /** Identifier matched with an `lm-panel` name. */
@@ -52,10 +57,13 @@ export class LmTab extends LumbreElement {
   declare dragHandle: boolean;
   /** ID of the controlled panel, managed by `lm-tabs`. */
   declare controls: string;
+  /** Default label used when the default slot is empty. */
+  declare label: string;
 
   constructor() {
     super();
     this.name = '';
+    this.label = '';
     this.selected = false;
     this.disabled = false;
     this.closable = false;
@@ -103,7 +111,9 @@ export class LmTab extends LumbreElement {
           ? html`<span part="drag-handle" class="drag-handle" aria-hidden="true">${gripIcon}</span>`
           : nothing
       }
-      <slot></slot>
+      <span part="icon" class="icon"><slot name="icon"></slot></span>
+      <slot>${this.label}</slot>
+      <span part="actions" class="actions"><slot name="actions"></slot></span>
       ${
         this.closable
           ? html`<span
