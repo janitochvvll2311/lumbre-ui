@@ -86,7 +86,7 @@ export default defineConfig({
     ],
   },
   test: {
-    include: ['packages/**/*.browser.test.ts'],
+    include: ['packages/**/*.browser.test.ts', 'apps/site/src/docs/*.browser.test.ts'],
     browser: {
       enabled: true,
       headless: true,

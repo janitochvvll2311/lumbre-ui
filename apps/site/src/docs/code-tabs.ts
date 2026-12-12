@@ -1,0 +1,138 @@
+import type { LmCode } from '@lumbre-ui/components/code';
+import { generateVariants } from './frameworks.js';
+
+/**
+ * Pages that show framework code groups. Rollout is intentional: every batch
+ * reviews the generated Lit/React/Vue variants before adding its slugs here.
+ */
+export const TABBED_PAGE_SLUGS: ReadonlySet<string> = new Set(['components/button']);
+
+/** Returns true when a page has opted into framework code groups. */
+export function isTabbedPage(slug: string | undefined): boolean {
+  return slug !== undefined && TABBED_PAGE_SLUGS.has(slug);
+}
+
+/**
+ * Builds an accessible tab list around the framework variants of one example.
+ *
+ * The first variant (HTML) is selected. Tabs use roving tabindex and automatic
+ * activation: arrow keys, Home and End move both focus and the visible panel.
+ */
+export function createCodeGroup(source: string, sequence: number): HTMLElement {
+  const variants = generateVariants(source);
+  const group = document.createElement('div');
+  group.className = 'code-group';
+
+  const tablist = document.createElement('div');
+  tablist.className = 'code-group-tabs';
+  tablist.setAttribute('role', 'tablist');
+  tablist.setAttribute('aria-label', 'Framework');
+
+  const panels = document.createElement('div');
+  panels.className = 'code-group-panels';
+
+  variants.forEach((variant, index) => {
+    const tabId = `code-tab-${sequence}-${variant.id}`;
+    const panelId = `code-panel-${sequence}-${variant.id}`;
+    const selected = index === 0;
+
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.id = tabId;
+    tab.className = 'code-group-tab';
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panelId);
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    tab.textContent = variant.label;
+
+    const panel = document.createElement('div');
+    panel.id = panelId;
+    panel.className = 'code-group-panel';
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tabId);
+    panel.hidden = !selected;
+
+    const code = document.createElement('lm-code') as LmCode;
+    code.code = variant.code;
+    code.language = variant.id === 'react' ? 'tsx' : variant.id;
+    code.copy = true;
+    code.lineNumbers = true;
+
+    panel.append(code);
+    tablist.append(tab);
+    panels.append(panel);
+  });
+
+  group.append(tablist, panels);
+  bindTabs(group);
+
+  return group;
+}
+
+function bindTabs(group: HTMLElement): void {
+  group.addEventListener('click', (event) => {
+    const tab = tabFromEvent(event);
+    if (!tab) return;
+    activate(group, tabsOf(group).indexOf(tab));
+  });
+
+  group.addEventListener('keydown', (event) => {
+    const tab = tabFromEvent(event);
+    if (!tab) return;
+
+    const tabs = tabsOf(group);
+    const current = tabs.indexOf(tab);
+    if (current === -1) return;
+
+    const rtl = getComputedStyle(group).direction === 'rtl';
+    let next: number;
+
+    switch (event.key) {
+      case 'ArrowRight':
+        next = current + (rtl ? -1 : 1);
+        break;
+      case 'ArrowLeft':
+        next = current + (rtl ? 1 : -1);
+        break;
+      case 'Home':
+        next = 0;
+        break;
+      case 'End':
+        next = tabs.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    activate(group, (next + tabs.length) % tabs.length, true);
+  });
+}
+
+function tabFromEvent(event: Event): HTMLButtonElement | null {
+  const target = event.target;
+  if (!(target instanceof Element)) return null;
+
+  const tab = target.closest<HTMLButtonElement>('[role="tab"]');
+  return tab?.closest('.code-group') ? tab : null;
+}
+
+function tabsOf(group: HTMLElement): HTMLButtonElement[] {
+  return [...group.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+}
+
+function activate(group: HTMLElement, index: number, focus = false): void {
+  const tabs = tabsOf(group);
+  const panels = [...group.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+
+  tabs.forEach((tab, position) => {
+    const selected = position === index;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    const panel = panels[position];
+    if (panel) panel.hidden = !selected;
+  });
+
+  if (focus) tabs[index]?.focus();
+}

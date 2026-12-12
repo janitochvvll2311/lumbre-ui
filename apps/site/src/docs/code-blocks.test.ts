@@ -82,4 +82,35 @@ describe('hydrateCodeBlocks', () => {
     expect(container.querySelector('p code')?.textContent).toBe('code');
     expect(container.querySelector('lm-code')).toBeNull();
   });
+
+  it('creates framework code groups on opted-in pages', () => {
+    const container = renderInto('```html\n<lm-button>Save</lm-button>\n```');
+
+    hydrateCodeBlocks(container, { page: 'components/button' });
+
+    const group = container.querySelector('.code-group');
+    expect(group).not.toBeNull();
+    expect(container.querySelector('pre')).toBeNull();
+    expect(group?.querySelectorAll('[role="tab"]')).toHaveLength(4);
+    expect(group?.querySelectorAll('[role="tabpanel"]')).toHaveLength(4);
+    expect(group?.querySelectorAll('lm-code')).toHaveLength(4);
+  });
+
+  it('keeps single blocks outside the rollout allowlist', () => {
+    const container = renderInto('```html\n<lm-button>Save</lm-button>\n```');
+
+    hydrateCodeBlocks(container, { page: 'components/dialog' });
+
+    expect(container.querySelector('.code-group')).toBeNull();
+    expect(container.querySelectorAll('lm-code')).toHaveLength(1);
+  });
+
+  it('keeps HTML fences without component usage as single blocks', () => {
+    const container = renderInto('```html\n<div class="demo">Static</div>\n```');
+
+    hydrateCodeBlocks(container, { page: 'components/button' });
+
+    expect(container.querySelector('.code-group')).toBeNull();
+    expect(container.querySelector('lm-code')?.language).toBe('html');
+  });
 });

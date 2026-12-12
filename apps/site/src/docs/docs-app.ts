@@ -362,7 +362,7 @@ function renderApp(): void {
   );
 
   const main = app.querySelector('main');
-  if (main) hydrateCodeBlocks(main);
+  if (main) hydrateCodeBlocks(main, { page: route.slug });
 
   if (route.anchor) {
     requestAnimationFrame(() => {

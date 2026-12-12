@@ -17,6 +17,7 @@
     "@lumbre-ui/router": "workspace:*",
     "@lumbre-ui/tokens": "workspace:*",
     "lit": "^3.0.0",
-    "marked": "^15"
+    "marked": "^15",
+    "parse5": "^8.1.1"
   }
 }
