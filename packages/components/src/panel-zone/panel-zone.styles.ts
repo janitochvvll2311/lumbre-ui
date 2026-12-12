@@ -72,11 +72,28 @@ export const panelZoneStyles = css`
     min-inline-size: 0;
   }
 
+  .heading {
+    display: flex;
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+    max-inline-size: 50%;
+    min-block-size: var(--lm-panel-zone-tab-height, var(--lm-panel-header-height, 2.5rem));
+    padding-inline: var(--lm-panel-zone-tab-inset, var(--lm-space-2, 0.5rem));
+    border-block-end: 1px solid var(--lm-panel-zone-border, var(--lm-color-border, #dfe3ea));
+    overflow: hidden;
+    color: var(--lm-color-text, #16181d);
+    font-size: var(--lm-text-sm-size, 0.875rem);
+    font-weight: var(--lm-weight-semibold, 600);
+    letter-spacing: 0.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .tablist {
     display: block;
     flex: 1;
     min-inline-size: 0;
-
     --lm-scrollbar-size: 0.5rem;
     --lm-scrollbar-track: transparent;
     --lm-scrollbar-thumb: var(--lm-color-border-strong, #c9cfda);
@@ -147,12 +164,12 @@ export const panelZoneStyles = css`
     block-size: 0.5rem;
     border-inline-end: 2px solid currentColor;
     border-block-end: 2px solid currentColor;
-    transform: rotate(45deg);
+    transform: rotate(-45deg);
     transition: transform var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
   }
 
   .collapse[aria-expanded='true'] .chevron {
-    transform: rotate(-45deg);
+    transform: rotate(45deg);
   }
 
   .panels {

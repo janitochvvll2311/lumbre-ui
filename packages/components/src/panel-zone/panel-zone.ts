@@ -31,6 +31,7 @@ import type { LmTab } from '../tabs/tab.js';
  *
  * @part base - The zone container.
  * @part chrome - The tab strip row that holds the collapse control.
+ * @part heading - Optional visible zone title.
  * @part collapse - The section collapse control.
  * @part tablist - The tab strip.
  * @part tab - The tab trigger.
@@ -61,6 +62,7 @@ export class LmPanelZone extends LumbreElement {
     name: { type: String, reflect: true },
     selected: { type: String, reflect: true },
     label: { type: String },
+    heading: { type: String },
     size: { type: Number },
     resizeHandle: { attribute: 'resize-handle', type: String, reflect: true },
     relocatable: { type: Boolean, reflect: true },
@@ -79,6 +81,8 @@ export class LmPanelZone extends LumbreElement {
   declare selected: string;
   /** Accessible name for the tab list. */
   declare label: string;
+  /** Optional visible title shown before the tabs, for zones that stay in the layout. */
+  declare heading: string;
   /** Percentage size assigned by the parent group. */
   declare size: number;
   /** Divider orientation assigned by the parent group. */
@@ -142,6 +146,7 @@ export class LmPanelZone extends LumbreElement {
     this.name = '';
     this.selected = '';
     this.label = '';
+    this.heading = '';
     this.size = Number.NaN;
     this.resizeHandle = '';
     this.relocatable = false;
@@ -245,13 +250,18 @@ export class LmPanelZone extends LumbreElement {
     return html`<div part="base" class="base">
         <div part="chrome" class="chrome">
           ${this.renderCollapseControl()}
+          ${
+            this.heading
+              ? html`<span part="heading" class="heading">${this.heading}</span>`
+              : nothing
+          }
           <lm-scrollbar part="tablist" class="tablist" .focusable=${false}>
             <div
               part="tablist-track"
               class="tablist-track"
               role="tablist"
               aria-orientation="horizontal"
-              aria-label=${this.label || msg('Panels', { id: 'panelZone.label' })}
+              aria-label=${this.label || this.heading || msg('Panels', { id: 'panelZone.label' })}
             ></div>
           </lm-scrollbar>
         </div>

@@ -7073,6 +7073,12 @@ export const components: ComponentDoc[] = [
         "description": "Shows the section collapse control in the tab strip."
       },
       {
+        "name": "heading",
+        "type": "string",
+        "default": "''",
+        "description": "Optional visible title shown before the tabs, for zones that stay in the layout."
+      },
+      {
         "name": "label",
         "type": "string",
         "default": "''",
@@ -7157,6 +7163,12 @@ export const components: ComponentDoc[] = [
         "type": "DOMRect | null",
         "default": "",
         "description": "Bounding rectangle of the content area that holds the panels."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "default": "''",
+        "description": "Optional visible title shown before the tabs, for zones that stay in the layout."
       },
       {
         "name": "label",
@@ -7295,6 +7307,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The section collapse control."
+      },
+      {
+        "name": "heading",
+        "type": "",
+        "default": "",
+        "description": "Optional visible zone title."
       },
       {
         "name": "panels",
