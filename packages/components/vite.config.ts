@@ -29,6 +29,7 @@ export default defineConfig({
         'code/highlighters/index': fileURLToPath(
           new URL('./src/code/highlighters/index.ts', import.meta.url),
         ),
+        'code-editor/index': fileURLToPath(new URL('./src/code-editor/index.ts', import.meta.url)),
         'color-picker/index': fileURLToPath(
           new URL('./src/color-picker/index.ts', import.meta.url),
         ),
@@ -46,6 +47,7 @@ export default defineConfig({
         'drawer/index': fileURLToPath(new URL('./src/drawer/index.ts', import.meta.url)),
         'dropzone/index': fileURLToPath(new URL('./src/dropzone/index.ts', import.meta.url)),
         'empty-state/index': fileURLToPath(new URL('./src/empty-state/index.ts', import.meta.url)),
+        'editor/index': fileURLToPath(new URL('./src/editor/index.ts', import.meta.url)),
         'field/index': fileURLToPath(new URL('./src/field/index.ts', import.meta.url)),
         'file-icon/index': fileURLToPath(new URL('./src/file-icon/index.ts', import.meta.url)),
         'file-picker/index': fileURLToPath(new URL('./src/file-picker/index.ts', import.meta.url)),

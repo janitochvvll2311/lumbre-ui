@@ -124,6 +124,11 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
         title: 'Code',
         description: 'Bloque de código con detección de lenguaje y resaltado opt-in.',
       },
+      {
+        id: 'editors',
+        title: 'Editors',
+        description: 'Host de edición y editor de código con motores enchufables.',
+      },
     ],
   },
   {

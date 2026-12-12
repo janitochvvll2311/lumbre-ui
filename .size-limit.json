@@ -114,6 +114,18 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-editor",
+    "path": "packages/components/dist/editor/index.js",
+    "limit": "2.25 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-code-editor",
+    "path": "packages/components/dist/code-editor/index.js",
+    "limit": "7.3 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-color-picker",
     "path": "packages/components/dist/color-picker/index.js",
     "limit": "7.5 kB",

@@ -64,13 +64,13 @@ badge, line numbers and copy. See [Code](./components/code.md).
 
 A thin host: header, toolbar, surface, status, `readonly`, `dirty`, `loading`,
 `error` and `lm-save`. It has no `value` and no engine. The consumer mounts the
-surface and persists on save.
+surface and persists on save. See [Editor](./components/editor.md).
 
 ### `lm-code-editor`
 
 A text/code editor with `value`, language, selection, dirty state and engine
 adapters. The built-in textarea adapter is the fallback; external engines are
-registered by the application.
+registered by the application. See [Code editor](./components/code-editor.md).
 
 ### `lm-markdown`
 

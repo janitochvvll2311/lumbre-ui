@@ -6,6 +6,7 @@ import { getCodeLanguageLabel, resolveCodeLanguage, type CodeLanguageSource } fr
 import { renderCodeSurface, tokenizeCode } from './surface.js';
 import { resolveCodeHighlighter, type CodeHighlighter, type CodeLine } from './tokens.js';
 import { codeStyles } from './code.styles.js';
+import { codeTokenStyles } from './token.styles.js';
 
 /**
  * A read-only code block with language detection, optional highlighting and
@@ -67,7 +68,7 @@ import { codeStyles } from './code.styles.js';
  * @fires lm-copy-error - Emitted when copying fails. `detail.text` is the source.
  */
 export class LmCode extends LumbreElement {
-  static styles = codeStyles;
+  static styles = [codeTokenStyles, codeStyles];
 
   static properties = {
     code: { attribute: false },

@@ -3409,6 +3409,1338 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/code-editor/adapters.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "getCodeEditorAdapters",
+          "return": {
+            "type": {
+              "text": "readonly CodeEditorAdapter[]"
+            }
+          },
+          "description": "Globally registered adapters, highest priority and most recent first."
+        },
+        {
+          "kind": "function",
+          "name": "registerCodeEditorAdapter",
+          "return": {
+            "type": {
+              "text": ""
+            }
+          },
+          "parameters": [
+            {
+              "name": "adapter",
+              "type": {
+                "text": "CodeEditorAdapter"
+              },
+              "description": "Adapter to register."
+            }
+          ],
+          "description": "Registers an editor adapter for every `lm-code-editor` instance.\n\nRegistering another adapter with the same id replaces it. Instance adapters\nalways win. The built-in textarea engine is not part of the registry; it is\nselected with an empty `adapter` or `adapter=\"textarea\"`."
+        },
+        {
+          "kind": "function",
+          "name": "resolveCodeEditorAdapter",
+          "return": {
+            "type": {
+              "text": "CodeEditorAdapter | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "id",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "instanceAdapters",
+              "default": "[]",
+              "type": {
+                "text": "readonly CodeEditorAdapter[]"
+              }
+            }
+          ],
+          "description": "Resolves an adapter by id, checking instance adapters before the registry."
+        },
+        {
+          "kind": "function",
+          "name": "unregisterCodeEditorAdapter",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "id",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Removes a globally registered adapter by id."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "registerCodeEditorAdapter",
+          "declaration": {
+            "name": "registerCodeEditorAdapter",
+            "module": "packages/components/src/code-editor/adapters.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "unregisterCodeEditorAdapter",
+          "declaration": {
+            "name": "unregisterCodeEditorAdapter",
+            "module": "packages/components/src/code-editor/adapters.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getCodeEditorAdapters",
+          "declaration": {
+            "name": "getCodeEditorAdapters",
+            "module": "packages/components/src/code-editor/adapters.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveCodeEditorAdapter",
+          "declaration": {
+            "name": "resolveCodeEditorAdapter",
+            "module": "packages/components/src/code-editor/adapters.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code-editor/code-editor.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A text and code editor with a built-in textarea engine and pluggable engine\nadapters.\n\nThe built-in engine renders a highlighted overlay when a highlighter is\nregistered; without one it remains a plain textarea with an optional gutter.\nExternal engines are registered by the application and never bundled. The\ncomponent never persists anything: it emits `lm-save` and the application\nwrites the value, then clears `dirty`.",
+          "name": "LmCodeEditor",
+          "cssProperties": [
+            {
+              "description": "Minimum editing height.",
+              "name": "--lm-code-editor-min-block"
+            },
+            {
+              "description": "Editor background.",
+              "name": "--lm-editor-bg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-editor-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-editor-radius"
+            },
+            {
+              "description": "Code font family.",
+              "name": "--lm-code-font"
+            },
+            {
+              "description": "Code font size.",
+              "name": "--lm-code-font-size"
+            },
+            {
+              "description": "Code line height.",
+              "name": "--lm-code-line-height"
+            },
+            {
+              "description": "Editor padding.",
+              "name": "--lm-code-padding"
+            },
+            {
+              "description": "Gutter background.",
+              "name": "--lm-code-gutter-bg"
+            },
+            {
+              "description": "Gutter text color.",
+              "name": "--lm-code-gutter-fg"
+            },
+            {
+              "description": "Keyword color.",
+              "name": "--lm-code-keyword"
+            },
+            {
+              "description": "String color.",
+              "name": "--lm-code-string"
+            },
+            {
+              "description": "Comment color.",
+              "name": "--lm-code-comment"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The editor wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "Header row.",
+              "name": "header"
+            },
+            {
+              "description": "Toolbar row.",
+              "name": "toolbar"
+            },
+            {
+              "description": "The editing surface.",
+              "name": "surface"
+            },
+            {
+              "description": "Line-number gutter.",
+              "name": "gutter"
+            },
+            {
+              "description": "Scrollable gutter content.",
+              "name": "gutter-track"
+            },
+            {
+              "description": "The textarea and highlight wrapper.",
+              "name": "editor"
+            },
+            {
+              "description": "The highlighted overlay.",
+              "name": "highlight"
+            },
+            {
+              "description": "The native textarea.",
+              "name": "textarea"
+            },
+            {
+              "description": "Host for an external engine.",
+              "name": "engine"
+            },
+            {
+              "description": "Loading overlay.",
+              "name": "loading"
+            },
+            {
+              "description": "Error message.",
+              "name": "message"
+            },
+            {
+              "description": "Status row.",
+              "name": "status"
+            },
+            {
+              "description": "Resolved language label.",
+              "name": "status-language"
+            },
+            {
+              "description": "Line and column.",
+              "name": "status-position"
+            },
+            {
+              "description": "Unsaved-changes indicator.",
+              "name": "dirty"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Optional title or heading content.",
+              "name": "header"
+            },
+            {
+              "description": "Optional actions above the editor.",
+              "name": "toolbar"
+            },
+            {
+              "description": "Extra status content.",
+              "name": "status"
+            },
+            {
+              "description": "Optional actions aligned to the end of the header.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current source value.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "language",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit language id or alias.",
+              "default": "''",
+              "attribute": "language"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "File name used for language detection.",
+              "default": "''",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "mimeType",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "MIME type used for language detection.",
+              "default": "''",
+              "attribute": "mime-type"
+            },
+            {
+              "kind": "field",
+              "name": "file",
+              "privacy": "public",
+              "type": {
+                "text": "File | undefined"
+              },
+              "description": "File used for name and MIME detection only. Its contents are never read.",
+              "default": "undefined"
+            },
+            {
+              "kind": "field",
+              "name": "lineNumbers",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a logical line-number gutter.",
+              "default": "false",
+              "attribute": "line-numbers",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "wrap",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Wraps long lines. Disables the highlighted overlay and gutter.",
+              "default": "false",
+              "attribute": "wrap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "indentSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of spaces inserted by Tab.",
+              "default": "2",
+              "attribute": "indent-size"
+            },
+            {
+              "kind": "field",
+              "name": "tabBehavior",
+              "privacy": "public",
+              "type": {
+                "text": "CodeEditorTabBehavior"
+              },
+              "description": "Whether Tab indents or moves focus.",
+              "default": "'indent'",
+              "attribute": "tab-behavior"
+            },
+            {
+              "kind": "field",
+              "name": "highlighter",
+              "privacy": "public",
+              "type": {
+                "text": "CodeHighlighter | undefined"
+              },
+              "description": "Instance highlighter override.",
+              "default": "undefined"
+            },
+            {
+              "kind": "field",
+              "name": "adapter",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit engine adapter id. Empty or `textarea` uses the built-in engine.",
+              "default": "''",
+              "attribute": "adapter"
+            },
+            {
+              "kind": "field",
+              "name": "adapters",
+              "privacy": "public",
+              "type": {
+                "text": "readonly CodeEditorAdapter[]"
+              },
+              "description": "Instance engine adapters.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "selectionState",
+              "type": {
+                "text": "CodeEditorSelection"
+              },
+              "privacy": "private",
+              "default": "{ start: 0, end: 0, line: 1, column: 1 }"
+            },
+            {
+              "kind": "field",
+              "name": "initialValue",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "baselineValue",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "initialized",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "composing",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "engineStatus",
+              "type": {
+                "text": "Partial<CodeEditorStatus>"
+              },
+              "privacy": "private",
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "engineError",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "engineLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "failedAdapter",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "session",
+              "type": {
+                "text": "CodeEditorSession | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "sessionAdapterId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "sessionHost",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "pendingAdapterId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "adapterToken",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "disconnectToken",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLanguage",
+              "type": {
+                "text": "string"
+              },
+              "description": "Resolved canonical language id.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "selection",
+              "type": {
+                "text": "CodeEditorSelection"
+              },
+              "description": "Latest selection information.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "busy",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the loading overlay is visible.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "message",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "Error message rendered below the surface.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Focuses the built-in textarea or the mounted engine."
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restores the initial value and clears the dirty state."
+            },
+            {
+              "kind": "field",
+              "name": "textarea",
+              "type": {
+                "text": "HTMLTextAreaElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "highlight",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "gutterTrack",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "externalAdapter",
+              "type": {
+                "text": "CodeEditorAdapter | undefined"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "currentStatus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "CodeEditorStatus"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "shouldRenderStatus",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether the status row has content. Specialized editors may force it.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "requestSave",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Emits the save intent. Specialized editors add their value to the detail.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderStatusContent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "Renders the status content.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderSurface",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "Renders the editing surface. The host forwards a `surface` slot.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleInput",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleSelect",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCompositionStart",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCompositionEnd",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleScroll",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleEditorKeyDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "updateSelectionFromTextarea",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setSelection",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "start",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "end",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "indentSelection",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "outdentSelection",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "afterProgrammaticEdit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "textarea",
+                  "type": {
+                    "text": "HTMLTextAreaElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncScroll",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "createAdapterContext",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "CodeEditorAdapterContext"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "host",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setupExternal",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "destroySession",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the editor region.",
+              "default": "''",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the content visible.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dirty",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the editor has unsaved changes.",
+              "default": "false",
+              "attribute": "dirty",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the loading overlay.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown below the surface.",
+              "default": "''",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "saveShortcut",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether Ctrl/Cmd+S emits `lm-save`. Defaults to `true`.",
+              "default": "true",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slotState",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<string, boolean>()",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hasSlot",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "refreshSlots",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted on every user edit. Detail: `{ value, dirty }`.",
+              "name": "lm-input"
+            },
+            {
+              "description": "Emitted when the textarea commits a value. Detail: `{ value }`.",
+              "name": "lm-change"
+            },
+            {
+              "description": "Emitted on Ctrl/Cmd+S. Detail: `{ value }`.",
+              "name": "lm-save"
+            },
+            {
+              "description": "Emitted when the selection changes.",
+              "name": "lm-selection-change"
+            },
+            {
+              "description": "Emitted when a requested adapter cannot mount.",
+              "name": "lm-error"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current source value.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "language",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit language id or alias.",
+              "default": "''",
+              "fieldName": "language"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "File name used for language detection.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "mime-type",
+              "type": {
+                "text": "string"
+              },
+              "description": "MIME type used for language detection.",
+              "default": "''",
+              "fieldName": "mimeType"
+            },
+            {
+              "name": "line-numbers",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a logical line-number gutter.",
+              "default": "false",
+              "fieldName": "lineNumbers"
+            },
+            {
+              "name": "wrap",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Wraps long lines. Disables the highlighted overlay and gutter.",
+              "default": "false",
+              "fieldName": "wrap"
+            },
+            {
+              "name": "indent-size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of spaces inserted by Tab.",
+              "default": "2",
+              "fieldName": "indentSize"
+            },
+            {
+              "name": "tab-behavior",
+              "type": {
+                "text": "CodeEditorTabBehavior"
+              },
+              "description": "Whether Tab indents or moves focus.",
+              "default": "'indent'",
+              "fieldName": "tabBehavior"
+            },
+            {
+              "name": "adapter",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit engine adapter id. Empty or `textarea` uses the built-in engine.",
+              "default": "''",
+              "fieldName": "adapter"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the editor region.",
+              "default": "''",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the content visible.",
+              "default": "false",
+              "fieldName": "readonly",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "dirty",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the editor has unsaved changes.",
+              "default": "false",
+              "fieldName": "dirty",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the loading overlay.",
+              "default": "false",
+              "fieldName": "loading",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown below the surface.",
+              "default": "''",
+              "fieldName": "error",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "EditorShellElement",
+            "module": "/packages/components/src/editor/editor-shell.js"
+          },
+          "tagName": "lm-code-editor",
+          "customElement": true,
+          "summary": "Text and code editor with pluggable engines."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCodeEditor",
+          "declaration": {
+            "name": "LmCodeEditor",
+            "module": "packages/components/src/code-editor/code-editor.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code-editor/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "getCodeEditorAdapters",
+          "declaration": {
+            "name": "getCodeEditorAdapters",
+            "module": "./adapters.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerCodeEditorAdapter",
+          "declaration": {
+            "name": "registerCodeEditorAdapter",
+            "module": "./adapters.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveCodeEditorAdapter",
+          "declaration": {
+            "name": "resolveCodeEditorAdapter",
+            "module": "./adapters.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "unregisterCodeEditorAdapter",
+          "declaration": {
+            "name": "unregisterCodeEditorAdapter",
+            "module": "./adapters.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeEditorAdapter",
+          "declaration": {
+            "name": "CodeEditorAdapter",
+            "module": "./adapters.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeEditorAdapterContext",
+          "declaration": {
+            "name": "CodeEditorAdapterContext",
+            "module": "./adapters.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeEditorSelection",
+          "declaration": {
+            "name": "CodeEditorSelection",
+            "module": "./adapters.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeEditorSession",
+          "declaration": {
+            "name": "CodeEditorSession",
+            "module": "./adapters.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeEditorStatus",
+          "declaration": {
+            "name": "CodeEditorStatus",
+            "module": "./adapters.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmCodeEditor",
+          "declaration": {
+            "name": "LmCodeEditor",
+            "module": "./code-editor.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeEditorChangeDetail",
+          "declaration": {
+            "name": "CodeEditorChangeDetail",
+            "module": "./code-editor.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeEditorInputDetail",
+          "declaration": {
+            "name": "CodeEditorInputDetail",
+            "module": "./code-editor.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeEditorSaveDetail",
+          "declaration": {
+            "name": "CodeEditorSaveDetail",
+            "module": "./code-editor.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeEditorTabBehavior",
+          "declaration": {
+            "name": "CodeEditorTabBehavior",
+            "module": "./code-editor.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/code/code.ts",
       "declarations": [
         {
@@ -10415,6 +11747,722 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/editor/editor-shell.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Private chrome and state shared by the editor elements.\n\nIt owns header, toolbar, surface, status, loading, error, read-only and dirty\npresentation, plus the save shortcut. It deliberately has no value model: the\nspecialized editor owns its own data and overrides the surface.",
+          "name": "EditorShellElement",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the editor region.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the content visible.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dirty",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the editor has unsaved changes.",
+              "default": "false",
+              "attribute": "dirty",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the loading overlay.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown below the surface.",
+              "default": "''",
+              "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "saveShortcut",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether Ctrl/Cmd+S emits `lm-save`. Defaults to `true`.",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "slotState",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<string, boolean>()"
+            },
+            {
+              "kind": "method",
+              "name": "renderSurface",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "Renders the editing surface. The host forwards a `surface` slot."
+            },
+            {
+              "kind": "method",
+              "name": "renderStatusContent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "Renders the status content."
+            },
+            {
+              "kind": "method",
+              "name": "shouldRenderStatus",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether the status row has content. Specialized editors may force it."
+            },
+            {
+              "kind": "method",
+              "name": "requestSave",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Emits the save intent. Specialized editors add their value to the detail."
+            },
+            {
+              "kind": "field",
+              "name": "busy",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the loading overlay is visible.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "message",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "Error message rendered below the surface.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "hasSlot",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "refreshSlots",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the editor region.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the content visible.",
+              "default": "false",
+              "fieldName": "readonly"
+            },
+            {
+              "name": "dirty",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the editor has unsaved changes.",
+              "default": "false",
+              "fieldName": "dirty"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the loading overlay.",
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown below the surface.",
+              "default": "''",
+              "fieldName": "error"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "EditorShellElement",
+          "declaration": {
+            "name": "EditorShellElement",
+            "module": "packages/components/src/editor/editor-shell.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/editor/editor.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A thin editor host that provides chrome, state and a save intent without a\nvalue model or an editing engine.\n\nUse it to embed a custom surface such as Monaco, CodeMirror or a canvas. For\ntext and code editing use `lm-code-editor`; for image editing a future\nspecialized editor will share the same shell. The element does not read,\npersist or serialize anything: the application mounts the surface, updates\n`dirty`, and persists on `lm-save`.",
+          "name": "LmEditor",
+          "cssProperties": [
+            {
+              "description": "Editor background.",
+              "name": "--lm-editor-bg"
+            },
+            {
+              "description": "Editor text color.",
+              "name": "--lm-editor-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-editor-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-editor-radius"
+            },
+            {
+              "description": "Font family.",
+              "name": "--lm-editor-font"
+            },
+            {
+              "description": "Minimum editor height.",
+              "name": "--lm-editor-min-block"
+            },
+            {
+              "description": "Header background.",
+              "name": "--lm-editor-header-bg"
+            },
+            {
+              "description": "Toolbar background.",
+              "name": "--lm-editor-toolbar-bg"
+            },
+            {
+              "description": "Status background.",
+              "name": "--lm-editor-status-bg"
+            },
+            {
+              "description": "Status text color.",
+              "name": "--lm-editor-status-fg"
+            },
+            {
+              "description": "Padding around the custom surface.",
+              "name": "--lm-editor-padding"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The editor surface and chrome wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "Header row.",
+              "name": "header"
+            },
+            {
+              "description": "Toolbar row.",
+              "name": "toolbar"
+            },
+            {
+              "description": "The editing surface.",
+              "name": "surface"
+            },
+            {
+              "description": "Loading overlay.",
+              "name": "loading"
+            },
+            {
+              "description": "Error message.",
+              "name": "message"
+            },
+            {
+              "description": "Status row.",
+              "name": "status"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Optional title or heading content.",
+              "name": "header"
+            },
+            {
+              "description": "Optional actions above the surface.",
+              "name": "toolbar"
+            },
+            {
+              "description": "The custom editing surface.",
+              "name": "surface"
+            },
+            {
+              "description": "Optional status text.",
+              "name": "status"
+            },
+            {
+              "description": "Optional actions aligned to the end of the header.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the editor region.",
+              "default": "''",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the content visible.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dirty",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the editor has unsaved changes.",
+              "default": "false",
+              "attribute": "dirty",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the loading overlay.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown below the surface.",
+              "default": "''",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "saveShortcut",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether Ctrl/Cmd+S emits `lm-save`. Defaults to `true`.",
+              "default": "true",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slotState",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<string, boolean>()",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderSurface",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "Renders the editing surface. The host forwards a `surface` slot.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderStatusContent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "Renders the status content.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "shouldRenderStatus",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether the status row has content. Specialized editors may force it.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "requestSave",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Emits the save intent. Specialized editors add their value to the detail.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "busy",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the loading overlay is visible.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "message",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "Error message rendered below the surface.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hasSlot",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "refreshSlots",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted on Ctrl/Cmd+S when `saveShortcut` is enabled.",
+              "name": "lm-save"
+            }
+          ],
+          "superclass": {
+            "name": "EditorShellElement",
+            "module": "/packages/components/src/editor/editor-shell.js"
+          },
+          "tagName": "lm-editor",
+          "customElement": true,
+          "summary": "Thin editor host for custom surfaces.",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the editor region.",
+              "default": "''",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the content visible.",
+              "default": "false",
+              "fieldName": "readonly",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "dirty",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the editor has unsaved changes.",
+              "default": "false",
+              "fieldName": "dirty",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the loading overlay.",
+              "default": "false",
+              "fieldName": "loading",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown below the surface.",
+              "default": "''",
+              "fieldName": "error",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmEditor",
+          "declaration": {
+            "name": "LmEditor",
+            "module": "packages/components/src/editor/editor.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/editor/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmEditor",
+          "declaration": {
+            "name": "LmEditor",
+            "module": "./editor.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/empty-state/empty-state.ts",
       "declarations": [
         {
@@ -14906,6 +16954,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/code-editor/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/color-picker/index.js"
           }
         },
@@ -14987,6 +17043,14 @@
           "declaration": {
             "name": "*",
             "module": "packages/components/src/empty-state/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/editor/index.js"
           }
         },
         {
