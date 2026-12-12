@@ -47,6 +47,13 @@ const LANGUAGE_DEFINITIONS: readonly CodeLanguageDefinition[] = [
     mimeTypes: ['text/typescript', 'application/typescript', 'text/x-typescript'],
   },
   {
+    id: 'lit',
+    label: 'Lit',
+    aliases: ['lit-html', 'lit-element'],
+    extensions: ['lit'],
+    mimeTypes: [],
+  },
+  {
     id: 'json',
     label: 'JSON',
     aliases: ['jsonc', 'json5', 'geojson'],

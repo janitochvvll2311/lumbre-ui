@@ -4,6 +4,7 @@ export {
   htmlHighlighter,
   javascriptHighlighter,
   jsonHighlighter,
+  litHighlighter,
   scssHighlighter,
   shellHighlighter,
   sqlHighlighter,

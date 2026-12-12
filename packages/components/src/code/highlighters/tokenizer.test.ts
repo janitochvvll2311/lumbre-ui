@@ -7,6 +7,7 @@ import {
   htmlHighlighter,
   javascriptHighlighter,
   jsonHighlighter,
+  litHighlighter,
   scssHighlighter,
   shellHighlighter,
   sqlHighlighter,
@@ -102,6 +103,18 @@ SELECT 'it''s';`,
 +new
 --- a/file
 +++ b/file`,
+  ],
+  [
+    'lit',
+    litHighlighter,
+    'lit',
+    `const view = html\`
+  <div class="card">\${name}</div>
+\`;
+
+const styles = css\`
+  :host { color: red; }
+\`;`,
   ],
 ];
 
@@ -216,6 +229,64 @@ describe('built-in highlighters', () => {
     expect(has(lines, 'inserted', '+new')).toBe(true);
     expect(has(lines, 'meta', '--- a/file')).toBe(true);
     expect(has(lines, 'meta', '+++ b/file')).toBe(true);
+  });
+
+  it('enriches JavaScript globals, constants and typed arrays', () => {
+    const lines = javascriptHighlighter.tokenize(
+      'const data = new Uint8Array(4); const empty = null; const nav = navigator.clipboard;',
+      'javascript',
+    );
+
+    expect(has(lines, 'type', 'Uint8Array')).toBe(true);
+    expect(has(lines, 'constant', 'null')).toBe(true);
+    expect(has(lines, 'type', 'navigator')).toBe(true);
+    expect(has(lines, 'property', 'clipboard')).toBe(true);
+  });
+
+  it('enriches CSS values with constants', () => {
+    const lines = cssHighlighter.tokenize(
+      'a { display: grid; color: currentColor; position: sticky; }',
+      'css',
+    );
+
+    expect(has(lines, 'property', 'display')).toBe(true);
+    expect(has(lines, 'constant', 'grid')).toBe(true);
+    expect(has(lines, 'constant', 'currentColor')).toBe(true);
+    expect(has(lines, 'constant', 'sticky')).toBe(true);
+  });
+
+  it('highlights HTML entities as constants', () => {
+    const lines = htmlHighlighter.tokenize('<p>A &amp; B &copy; 2026</p>', 'html');
+
+    expect(has(lines, 'constant', '&amp;')).toBe(true);
+    expect(has(lines, 'constant', '&copy;')).toBe(true);
+    expect(has(lines, 'tag', 'p')).toBe(true);
+  });
+
+  it('enriches shell builtins and SQL functions and types', () => {
+    const shellLines = shellHighlighter.tokenize('printf "%s\\n" $name', 'shell');
+    expect(has(shellLines, 'keyword', 'printf')).toBe(true);
+    expect(has(shellLines, 'variable', '$name')).toBe(true);
+
+    const sqlLines = sqlHighlighter.tokenize('SELECT count(*), jsonb, tsvector FROM users;', 'sql');
+    expect(has(sqlLines, 'function', 'count')).toBe(true);
+    expect(has(sqlLines, 'type', 'jsonb')).toBe(true);
+    expect(has(sqlLines, 'type', 'tsvector')).toBe(true);
+  });
+
+  it('tokenizes Lit html, css and expressions', () => {
+    const code =
+      'const view = html`<div class="card">${name}</div>`;\n' +
+      'const styles = css`:host { color: red; }`;';
+    const lines = litHighlighter.tokenize(code, 'lit');
+    const tokens = lines.flat();
+
+    expect(text(lines)).toBe(code);
+    expect(tokens.some((token) => token.type === 'keyword' && token.value === 'const')).toBe(true);
+    expect(tokens.some((token) => token.type === 'tag' && token.value === 'div')).toBe(true);
+    expect(tokens.some((token) => token.type === 'string' && token.value === '"card"')).toBe(true);
+    expect(tokens.some((token) => token.type === 'operator' && token.value === '${')).toBe(true);
+    expect(tokens.some((token) => token.type === 'property' && token.value === 'color')).toBe(true);
   });
 
   it('lets the HTML highlighter cover Vue and Astro markup', () => {
