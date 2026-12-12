@@ -3,7 +3,11 @@ import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './code.js';
+import { registerCodeHighlighter } from './tokens.js';
+import { typescriptHighlighter } from './highlighters/index.js';
 import type { LmCode } from './code.js';
+
+registerCodeHighlighter(typescriptHighlighter);
 
 function createCode(options: Partial<LmCode> = {}): LmCode {
   const main = document.createElement('main');
@@ -54,6 +58,22 @@ describe('lm-code in the browser', () => {
     await code.updateComplete;
 
     await expectAxeClean();
+  });
+
+  it('keeps highlighted tokens at AA contrast in light and dark themes', async () => {
+    const code = createCode({
+      code: "interface User {\n  name: string;\n}\n\nconst user: User = { name: 'Ada' };\nconsole.log(user.name);",
+      language: 'typescript',
+      lineNumbers: true,
+      copy: true,
+    });
+    await code.updateComplete;
+
+    for (const theme of ['light', 'dark'] as const) {
+      document.documentElement.dataset.lmTheme = theme;
+      await code.updateComplete;
+      await expectAxeClean();
+    }
   });
 
   it('aligns the gutter with code lines', async () => {
