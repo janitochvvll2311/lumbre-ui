@@ -92,9 +92,20 @@ describe('createCodeGroup', () => {
 
 describe('tabbed page rollout', () => {
   it('enables pages from the reviewed allowlist only', () => {
-    expect(isTabbedPage('components/button')).toBe(true);
-    expect(isTabbedPage('components/input')).toBe(true);
-    expect(isTabbedPage('components/dialog')).toBe(true);
+    for (const slug of [
+      'components/alert',
+      'components/badge',
+      'components/breadcrumb',
+      'components/button',
+      'components/dialog',
+      'components/divider',
+      'components/icon',
+      'components/input',
+      'components/menu',
+    ]) {
+      expect(isTabbedPage(slug)).toBe(true);
+    }
+
     expect(isTabbedPage('components/select')).toBe(false);
     expect(isTabbedPage(undefined)).toBe(false);
   });

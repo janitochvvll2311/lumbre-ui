@@ -6,9 +6,15 @@ import { generateVariants } from './frameworks.js';
  * reviews the generated Lit/React/Vue variants before adding its slugs here.
  */
 export const TABBED_PAGE_SLUGS: ReadonlySet<string> = new Set([
+  'components/alert',
+  'components/badge',
+  'components/breadcrumb',
   'components/button',
   'components/dialog',
+  'components/divider',
+  'components/icon',
   'components/input',
+  'components/menu',
 ]);
 
 /** Returns true when a page has opted into framework code groups. */
