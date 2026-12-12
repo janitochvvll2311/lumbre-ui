@@ -1,11 +1,5 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import {
-  createId,
-  defineElement,
-  DisclosureController,
-  LazyContentController,
-  LumbreElement,
-} from '@lumbre-ui/core';
+import { createId, defineElement, LazyContentController, LumbreElement } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { gripIcon } from '../shared/grip-icon.js';
 import { panelStyles } from './panel.styles.js';
@@ -78,6 +72,7 @@ export class LmPanel extends LumbreElement {
     minSize: { attribute: 'min-size', type: Number },
     maxSize: { attribute: 'max-size', type: Number },
     resizeHandle: { attribute: 'resize-handle', type: String, reflect: true },
+    stackAnimating: { type: Boolean, state: true },
   };
 
   /** Identifier used by tabs, zones and persistence. */
@@ -116,18 +111,14 @@ export class LmPanel extends LumbreElement {
   declare maxSize: number;
   /** Divider orientation assigned by a stack zone. @internal */
   declare resizeHandle: 'vertical' | '';
+  /** Keeps collapsed content mounted while the zone animates the panel box. @internal */
+  declare stackAnimating: boolean;
 
   private hydrated = false;
   private readonly contentId = createId('lm-panel-content');
 
   private readonly lazyContent = new LazyContentController(this, {
     active: () => this.lazy && this.selected,
-  });
-
-  private readonly disclosure = new DisclosureController({
-    host: this,
-    open: () => !this.hasDisclosure || !this.collapsed,
-    panel: () => (this.hasDisclosure ? this.contentElement : null),
   });
 
   constructor() {
@@ -150,6 +141,7 @@ export class LmPanel extends LumbreElement {
     this.minSize = 10;
     this.maxSize = 100;
     this.resizeHandle = '';
+    this.stackAnimating = false;
     enableLocaleUpdates(this);
   }
 
@@ -217,7 +209,10 @@ export class LmPanel extends LumbreElement {
         ${
           disclosure
             ? html`${this.renderDisclosureHeader()}
-              ${this.renderContent(this.disclosure.displayedOpen)}`
+              ${this.renderContent(
+                !this.collapsed || this.stackAnimating,
+                this.collapsed && !this.stackAnimating,
+              )}`
             : html`${showHeader ? this.renderHeader() : nothing}
               ${this.renderContent(!this.collapsed)}`
         }
@@ -297,9 +292,7 @@ export class LmPanel extends LumbreElement {
 
   private renderDragHandle() {
     if (!this.relocatable && !this.reorderable) return nothing;
-    return html`<span part="drag-handle" class="drag-handle" aria-hidden="true"
-      >${gripIcon}</span
-    >`;
+    return html`<span part="drag-handle" class="drag-handle" aria-hidden="true">${gripIcon}</span>`;
   }
 
   private renderActions() {
@@ -331,18 +324,20 @@ export class LmPanel extends LumbreElement {
       }`;
   }
 
-  private renderContent(open: boolean) {
-    return html`<div part="content" class="content" id=${this.contentId} ?hidden=${!open}>
+  private renderContent(open: boolean, inert = false) {
+    return html`<div
+      part="content"
+      class="content"
+      id=${this.contentId}
+      ?hidden=${!open}
+      ?inert=${inert}
+    >
       <slot></slot>
     </div>`;
   }
 
   private get hasDisclosure(): boolean {
     return this.hydrated && this.panelMode === 'stack' && this.collapsible && !this.noHeader;
-  }
-
-  private get contentElement(): HTMLElement | null {
-    return this.renderRoot?.querySelector<HTMLElement>('[part~="content"]') ?? null;
   }
 
   private get triggerElement(): HTMLElement | null {
