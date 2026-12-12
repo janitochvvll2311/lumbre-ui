@@ -230,6 +230,10 @@ collapsing a section animates the zone box without covering its siblings.
 - `auto-created` marks a group for automatic removal when it has no layout
   children. Marking empty auto-created zones as well cascades the cleanup from
   the leaf to the parent groups. Explicitly authored groups are never removed.
+- Authored zones are never removed either. Listen to `lm-zone-panels-change` on
+  the group and remove zones whose `count` reaches `0`, or keep them as fixed
+  sections. A fixed section keeps a visible title from its `label`, or from the
+  `heading` slot when it needs richer content.
 - Auto-created groups with the same orientation as their parent are flattened,
   and an auto-created group with a single layout child is replaced by that child.
   Repeated splits therefore stay a flat sequence of zones instead of chaining

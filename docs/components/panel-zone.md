@@ -24,7 +24,7 @@ import '@lumbre-ui/components/panel-zone';
 Tabs:
 
 ```html
-<lm-panel-zone name="inspector" label="Inspector">
+<lm-panel-zone name="inspector" label="Inspector" heading="Inspector">
   <lm-panel name="properties" heading="Properties" closable>
     <p>Properties content.</p>
   </lm-panel>
@@ -45,6 +45,14 @@ Zone heading with custom content:
 
 Without a `heading` slot the row renders `label` as small text. When neither
 exists, the row is hidden.
+
+A fixed section keeps its title while it has no panels:
+
+```html
+<lm-panel-zone name="sidebar" label="Explorer">
+  <!-- Panels come and go; the zone stays in the layout. -->
+</lm-panel-zone>
+```
 
 ## API
 
