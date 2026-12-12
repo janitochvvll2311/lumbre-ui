@@ -7257,6 +7257,12 @@ export const components: ComponentDoc[] = [
         "description": "Cancelable section collapse request. `detail` has `name` and `collapsed`."
       },
       {
+        "name": "lm-zone-panels-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the panel count changes. `detail` has `name`, `count` and `previous`."
+      },
+      {
         "name": "lm-zone-select",
         "type": "",
         "default": "",

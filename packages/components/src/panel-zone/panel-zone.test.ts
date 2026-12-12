@@ -229,6 +229,34 @@ describe('lm-panel-zone', () => {
     expect(icon.getAttribute('name')).toBe('folder');
   });
 
+  it('emits when the panel count changes', async () => {
+    const { zone, panels } = createZone();
+    await settle(zone, panels);
+    const onChange = vi.fn();
+    zone.addEventListener('lm-zone-panels-change', onChange);
+
+    panels[2]!.remove();
+    await settle(zone, zone.panels);
+
+    expect(onChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        detail: { name: 'inspector', count: 2, previous: 3 },
+      }),
+    );
+
+    const added = document.createElement('lm-panel');
+    added.name = 'extra';
+    added.heading = 'Extra';
+    zone.append(added);
+    await settle(zone, zone.panels);
+
+    expect(onChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        detail: { name: 'inspector', count: 3, previous: 2 },
+      }),
+    );
+  });
+
   it('reorders tabs with Alt+Arrow when reorderable', async () => {
     const { zone, panels } = createZone();
     zone.reorderable = true;

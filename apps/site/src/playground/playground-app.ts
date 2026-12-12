@@ -6911,10 +6911,75 @@ if (demoTable) {
   ];
 }
 
-const detachedPanels = new WeakMap<
-  LmWindow,
-  { panel: LmPanel; noHeader: boolean; panelMode: LmPanel['panelMode'] }
->();
+interface DetachedHeadingNode {
+  node: Element;
+  slot: string | null;
+  temporary?: boolean;
+}
+
+interface DetachedPanelInfo {
+  panel: LmPanel;
+  noHeader: boolean;
+  panelMode: LmPanel['panelMode'];
+  heading: DetachedHeadingNode[];
+  wrapper: HTMLElement | null;
+}
+
+const detachedPanels = new WeakMap<LmWindow, DetachedPanelInfo>();
+
+function releasePanelHeading(panel: LmPanel, returnTo?: Element | null): void {
+  const zone =
+    returnTo?.localName === 'lm-panel-zone'
+      ? (returnTo as LmPanelZone)
+      : panel.parentElement?.localName === 'lm-panel-zone'
+        ? (panel.parentElement as LmPanelZone)
+        : null;
+  zone?.releasePanel(panel.name);
+}
+
+function adoptPanelHeading(
+  windowElement: LmWindow,
+  panel: LmPanel,
+): { heading: DetachedHeadingNode[]; wrapper: HTMLElement | null } {
+  const nodes = Array.from(panel.children).filter(
+    (node): node is HTMLElement =>
+      node instanceof HTMLElement &&
+      (node.getAttribute('slot') === 'header' ||
+        node.getAttribute('slot') === 'icon' ||
+        node.getAttribute('slot') === 'actions'),
+  );
+  const records: DetachedHeadingNode[] = nodes.map((node) => ({
+    node,
+    slot: node.getAttribute('slot'),
+  }));
+  const headingNodes = nodes.filter((node) => node.getAttribute('slot') !== 'actions');
+
+  if (panel.icon && !headingNodes.some((node) => node.getAttribute('slot') === 'icon')) {
+    const icon = document.createElement('lm-icon') as LmIcon;
+    icon.setAttribute('name', panel.icon);
+    headingNodes.unshift(icon);
+    records.push({ node: icon, slot: null, temporary: true });
+  }
+
+  let wrapper: HTMLElement | null = null;
+  if (headingNodes.length > 0) {
+    wrapper = document.createElement('span');
+    wrapper.className = 'window-panel-heading';
+    wrapper.setAttribute('slot', 'header');
+    for (const node of headingNodes) {
+      node.removeAttribute('slot');
+      wrapper.append(node);
+    }
+    windowElement.append(wrapper);
+  }
+
+  for (const node of nodes) {
+    if (node.getAttribute('slot') !== 'actions') continue;
+    windowElement.append(node);
+  }
+
+  return { heading: records, wrapper };
+}
 
 function openDetachedWindow(
   panel: LmPanel,
@@ -6934,15 +6999,17 @@ function openDetachedWindow(
     windowElement.x = clientX + 12;
     windowElement.y = clientY + 12;
   }
+
+  releasePanelHeading(panel, returnTo);
+  const { heading, wrapper } = adoptPanelHeading(windowElement, panel);
   panel.noHeader = true;
   panel.panelMode = 'window';
   panel.selected = true;
   windowElement.append(panel);
   document.body.append(windowElement);
-  detachedPanels.set(windowElement, { panel, noHeader, panelMode });
+  detachedPanels.set(windowElement, { panel, noHeader, panelMode, heading, wrapper });
   windowElement.addEventListener('lm-close', () => {
-    panel.noHeader = noHeader;
-    panel.panelMode = panelMode;
+    restoreDetachedState(windowElement, [panel]);
     const destination = returnTo?.isConnected ? returnTo : parent?.isConnected ? parent : null;
     if (destination) destination.append(panel);
     else panel.remove();
@@ -7034,11 +7101,21 @@ function showDockPreview(windowElement: LmWindow, action: DockAction | null): vo
 
 function restoreDetachedState(windowElement: LmWindow, panels: LmPanel[]): void {
   const info = detachedPanels.get(windowElement);
-  for (const panel of panels) {
-    if (info?.panel !== panel) continue;
-    panel.noHeader = info.noHeader;
-    panel.panelMode = info.panelMode;
+  if (!info || !panels.includes(info.panel)) return;
+
+  for (const { node, slot, temporary } of info.heading) {
+    if (temporary) {
+      node.remove();
+      continue;
+    }
+    if (slot) node.setAttribute('slot', slot);
+    else node.removeAttribute('slot');
+    info.panel.append(node);
   }
+  info.wrapper?.remove();
+  info.panel.noHeader = info.noHeader;
+  info.panel.panelMode = info.panelMode;
+  detachedPanels.delete(windowElement);
 }
 
 function splitZoneForPanels(

@@ -12,6 +12,7 @@ export const PanelZone = createComponent({
     onLmZoneSelect: 'lm-zone-select',
     onLmZoneCollapseRequest: 'lm-zone-collapse-request',
     onLmZoneCollapse: 'lm-zone-collapse',
+    onLmZonePanelsChange: 'lm-zone-panels-change',
     onLmPanelClose: 'lm-panel-close',
     onLmPanelReorder: 'lm-panel-reorder',
   },
