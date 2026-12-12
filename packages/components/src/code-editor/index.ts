@@ -16,3 +16,15 @@ export {
   type CodeEditorSaveDetail,
   type CodeEditorTabBehavior,
 } from './code-editor.js';
+export {
+  completionPrefix,
+  completionRange,
+  filterCodeCompletions,
+  normalizeCodeCompletions,
+  type CodeCompletionContext,
+  type CodeCompletionInsertDetail,
+  type CodeCompletionItem,
+  type CodeCompletionKind,
+  type CodeCompletionProvider,
+  type CodeCompletionRange,
+} from './completion.js';

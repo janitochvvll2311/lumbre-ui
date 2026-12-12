@@ -67,6 +67,23 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+const wait = (ms = 110) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function typeInto(editor: LmCodeEditor, value: string, caret = value.length): Promise<void> {
+  const textarea = textareaOf(editor);
+  textarea.value = value;
+  textarea.selectionStart = caret;
+  textarea.selectionEnd = caret;
+  textarea.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+  await editor.updateComplete;
+  await wait();
+  await editor.updateComplete;
+}
+
+function optionsOf(editor: LmCodeEditor): HTMLElement[] {
+  return [...shadow(editor).querySelectorAll<HTMLElement>('[role="option"]')];
+}
+
 describe('lm-code-editor', () => {
   it('renders a textarea, language and status', async () => {
     const editor = createEditor({ value: 'const answer = 42;', language: 'typescript' });
@@ -354,5 +371,194 @@ describe('lm-code-editor', () => {
 
     expect(editor.value).toBe('b');
     expect(textareaOf(editor).value).toBe('b');
+  });
+
+  it('opens completions while typing and filters by the prefix', async () => {
+    const completions = vi.fn(() => [
+      { label: 'const', detail: 'keyword' },
+      { label: 'continue' },
+      { label: 'array' },
+    ]);
+    const editor = createEditor({ completions });
+    await editor.updateComplete;
+
+    await typeInto(editor, 'con');
+
+    expect(completions).toHaveBeenCalledWith(
+      expect.objectContaining({ value: 'con', position: 3, prefix: 'con' }),
+    );
+    expect(
+      optionsOf(editor).map(
+        (option) => option.querySelector('[part~="completion-label"]')?.textContent,
+      ),
+    ).toEqual(['const', 'continue']);
+    const textarea = textareaOf(editor);
+    const combobox = shadow(editor).querySelector('.editor');
+    expect(combobox?.getAttribute('role')).toBe('combobox');
+    expect(combobox?.getAttribute('aria-expanded')).toBe('true');
+    expect(textarea.getAttribute('aria-autocomplete')).toBe('list');
+    expect(textarea.getAttribute('aria-activedescendant')).toBeTruthy();
+    expect(shadow(editor).querySelector('[part~="completion"]')?.hasAttribute('hidden')).toBe(
+      false,
+    );
+  });
+
+  it('opens with Ctrl+Space even after punctuation', async () => {
+    const completions = vi.fn(() => [{ label: 'map' }, { label: 'filter' }]);
+    const editor = createEditor({ completions });
+    await editor.updateComplete;
+    editor.value = 'items.';
+    await editor.updateComplete;
+    const textarea = textareaOf(editor);
+    textarea.selectionStart = 6;
+    textarea.selectionEnd = 6;
+
+    textarea.dispatchEvent(
+      new KeyboardEvent('keydown', { key: ' ', ctrlKey: true, bubbles: true, composed: true }),
+    );
+    await editor.updateComplete;
+    await vi.waitFor(() => expect(optionsOf(editor)).toHaveLength(2));
+
+    expect(completions).toHaveBeenCalledWith(
+      expect.objectContaining({ value: 'items.', position: 6, prefix: '' }),
+    );
+  });
+
+  it('accepts with Enter, emits the insert event and stays undo-friendly', async () => {
+    const completions = vi.fn(() => [{ label: 'const' }, { label: 'continue' }]);
+    const editor = createEditor({ completions });
+    await editor.updateComplete;
+    await typeInto(editor, 'con');
+    const input = vi.fn();
+    const inserted = vi.fn();
+    editor.addEventListener('lm-input', input);
+    editor.addEventListener('lm-completion-insert', inserted);
+
+    textareaOf(editor).dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, composed: true }),
+    );
+    await editor.updateComplete;
+
+    expect(editor.value).toBe('const');
+    expect(editor.dirty).toBe(true);
+    expect(textareaOf(editor).selectionStart).toBe(5);
+    expect(optionsOf(editor)).toHaveLength(0);
+    expect(input).toHaveBeenCalledWith(
+      expect.objectContaining({ detail: { value: 'const', dirty: true } }),
+    );
+    expect(inserted).toHaveBeenCalledWith(
+      expect.objectContaining({
+        detail: { item: { label: 'const' }, value: 'const', position: 5 },
+      }),
+    );
+  });
+
+  it('navigates with arrows, exposes aria-activedescendant and closes with Escape', async () => {
+    const editor = createEditor({
+      completions: () => [{ label: 'const' }, { label: 'continue' }],
+    });
+    await editor.updateComplete;
+    await typeInto(editor, 'con');
+    const textarea = textareaOf(editor);
+    const first = textarea.getAttribute('aria-activedescendant');
+    expect(first).toBeTruthy();
+
+    textarea.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }),
+    );
+    await editor.updateComplete;
+    expect(textarea.getAttribute('aria-activedescendant')).not.toBe(first);
+    expect(optionsOf(editor)[1]?.getAttribute('aria-selected')).toBe('true');
+
+    textarea.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true }),
+    );
+    await editor.updateComplete;
+
+    expect(editor.value).toBe('con');
+    expect(shadow(editor).querySelector('.editor')?.getAttribute('aria-expanded')).toBe('false');
+    expect(optionsOf(editor)).toHaveLength(0);
+  });
+
+  it('opens automatically after a trigger character with an empty prefix', async () => {
+    const completions = vi.fn(() => [{ label: 'map' }]);
+    const editor = createEditor({ completions });
+    await editor.updateComplete;
+
+    await typeInto(editor, 'items.');
+
+    expect(completions).toHaveBeenCalledWith(expect.objectContaining({ prefix: '' }));
+    expect(optionsOf(editor)).toHaveLength(1);
+  });
+
+  it('replaces an explicit range on accept', async () => {
+    const editor = createEditor({
+      completions: () => [{ label: 'abc', insertText: 'fn', range: { start: 0, end: 3 } }],
+    });
+    await editor.updateComplete;
+    await typeInto(editor, 'abc');
+
+    textareaOf(editor).dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, composed: true }),
+    );
+    await editor.updateComplete;
+
+    expect(editor.value).toBe('fn');
+  });
+
+  it('ignores stale async responses', async () => {
+    const pending: Array<{ prefix: string; resolve: (items: { label: string }[]) => void }> = [];
+    const completions = vi.fn(
+      (context: { prefix: string }) =>
+        new Promise<{ label: string }[]>((resolve) => {
+          pending.push({ prefix: context.prefix, resolve });
+        }),
+    );
+    const editor = createEditor({ completions });
+    await editor.updateComplete;
+
+    await typeInto(editor, 'a');
+    await typeInto(editor, 'ab');
+    expect(pending.map((entry) => entry.prefix)).toEqual(['a', 'ab']);
+
+    pending[1]!.resolve([{ label: 'abstract' }]);
+    await vi.waitFor(() => expect(optionsOf(editor)).toHaveLength(1));
+    pending[0]!.resolve([{ label: 'alpha' }]);
+    await wait(0);
+    await editor.updateComplete;
+
+    expect(optionsOf(editor).map((option) => option.textContent?.trim())).toEqual(['abstract']);
+  });
+
+  it('does not request completions when read-only', async () => {
+    const completions = vi.fn(() => [{ label: 'const' }]);
+    const editor = createEditor({ completions, readonly: true });
+    await editor.updateComplete;
+    const textarea = textareaOf(editor);
+    textarea.value = 'con';
+    textarea.selectionStart = 3;
+    textarea.selectionEnd = 3;
+    textarea.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    await wait();
+    textarea.dispatchEvent(
+      new KeyboardEvent('keydown', { key: ' ', ctrlKey: true, bubbles: true, composed: true }),
+    );
+    await editor.updateComplete;
+
+    expect(completions).not.toHaveBeenCalled();
+    expect(optionsOf(editor)).toHaveLength(0);
+  });
+
+  it('closes completions when the provider is removed', async () => {
+    const editor = createEditor({ completions: () => [{ label: 'const' }] });
+    await editor.updateComplete;
+    await typeInto(editor, 'con');
+    expect(optionsOf(editor)).toHaveLength(1);
+
+    editor.completions = undefined;
+    await editor.updateComplete;
+
+    expect(optionsOf(editor)).toHaveLength(0);
+    expect(shadow(editor).querySelector('.editor')?.hasAttribute('role')).toBe(false);
   });
 });

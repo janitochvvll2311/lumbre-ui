@@ -3631,6 +3631,26 @@
               "name": "message"
             },
             {
+              "description": "Completion popup wrapper.",
+              "name": "completion"
+            },
+            {
+              "description": "Completion listbox.",
+              "name": "completion-list"
+            },
+            {
+              "description": "One completion option.",
+              "name": "completion-option"
+            },
+            {
+              "description": "Option label.",
+              "name": "completion-label"
+            },
+            {
+              "description": "Option detail.",
+              "name": "completion-detail"
+            },
+            {
               "description": "Status row.",
               "name": "status"
             },
@@ -3799,6 +3819,27 @@
             },
             {
               "kind": "field",
+              "name": "completions",
+              "privacy": "public",
+              "type": {
+                "text": "CodeCompletionProvider | undefined"
+              },
+              "description": "Optional completion provider for the built-in textarea engine. External\nadapters own their completions.",
+              "default": "undefined"
+            },
+            {
+              "kind": "field",
+              "name": "completionTriggers",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Characters that open completions even without a word prefix, besides\nidentifiers. Defaults to `.`.",
+              "default": "'.'",
+              "attribute": "completion-triggers"
+            },
+            {
+              "kind": "field",
               "name": "selectionState",
               "type": {
                 "text": "CodeEditorSelection"
@@ -3929,6 +3970,110 @@
               },
               "privacy": "private",
               "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "completionOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "completionPending",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "completionItems",
+              "type": {
+                "text": "CodeCompletionItem[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "completionIndex",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "completionStart",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "completionEnd",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "completionLeft",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "completionTop",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "completionAbove",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "completionToken",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "completionTimer",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "completionListId",
+              "privacy": "private",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -4122,6 +4267,24 @@
             },
             {
               "kind": "field",
+              "name": "handleKeyup",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleBlur",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "handleCompositionStart",
               "privacy": "private",
               "readonly": true
@@ -4143,6 +4306,188 @@
               "name": "handleEditorKeyDown",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "completionOptionId",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "scheduleCompletions",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "requestCompletions",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "explicit",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "closeCompletions",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetCompletions",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCompletionIndex",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "moveCompletion",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "delta",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "handleCompletionPointer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "acceptCompletion",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "default": "this.completionIndex"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "positionCompletions",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "caretCoordinates",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ left: number; top: number; lineHeight: number }"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "textarea",
+                  "type": {
+                    "text": "HTMLTextAreaElement"
+                  }
+                },
+                {
+                  "name": "position",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "editor",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",
@@ -4448,6 +4793,10 @@
               "name": "lm-selection-change"
             },
             {
+              "description": "Emitted when a completion is accepted. Detail: `{ item, value, position }`.",
+              "name": "lm-completion-insert"
+            },
+            {
               "description": "Emitted when a requested adapter cannot mount.",
               "name": "lm-error"
             }
@@ -4535,6 +4884,15 @@
               "fieldName": "adapter"
             },
             {
+              "name": "completion-triggers",
+              "type": {
+                "text": "string"
+              },
+              "description": "Characters that open completions even without a word prefix, besides\nidentifiers. Defaults to `.`.",
+              "default": "'.'",
+              "fieldName": "completionTriggers"
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string"
@@ -4607,6 +4965,14 @@
           "tagName": "lm-code-editor",
           "customElement": true,
           "summary": "Text and code editor with pluggable engines."
+        },
+        {
+          "kind": "variable",
+          "name": "position"
+        },
+        {
+          "kind": "variable",
+          "name": "value"
         }
       ],
       "exports": [
@@ -4616,6 +4982,144 @@
           "declaration": {
             "name": "LmCodeEditor",
             "module": "packages/components/src/code-editor/code-editor.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code-editor/completion.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "completionPrefix",
+          "return": {
+            "type": {
+              "text": "{ prefix: string; start: number }"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Source value."
+            },
+            {
+              "name": "position",
+              "type": {
+                "text": "number"
+              },
+              "description": "Caret offset."
+            }
+          ],
+          "description": "Finds the word prefix immediately before `position`."
+        },
+        {
+          "kind": "function",
+          "name": "completionRange",
+          "return": {
+            "type": {
+              "text": "CodeCompletionRange"
+            }
+          },
+          "parameters": [
+            {
+              "name": "range",
+              "type": {
+                "text": "CodeCompletionRange | undefined"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "fallback",
+              "type": {
+                "text": "CodeCompletionRange"
+              }
+            }
+          ],
+          "description": "Clamps a provider range, or the fallback range, to the current value.\nInvalid ranges collapse to the fallback start."
+        },
+        {
+          "kind": "function",
+          "name": "filterCodeCompletions",
+          "return": {
+            "type": {
+              "text": "CodeCompletionItem[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "items",
+              "type": {
+                "text": "readonly CodeCompletionItem[]"
+              }
+            },
+            {
+              "name": "prefix",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Filters items by the prefix, matching `label` or `insertText` from the start.\nAn empty prefix keeps every item."
+        },
+        {
+          "kind": "function",
+          "name": "normalizeCodeCompletions",
+          "return": {
+            "type": {
+              "text": "CodeCompletionItem[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "items",
+              "type": {
+                "text": "readonly CodeCompletionItem[]"
+              }
+            }
+          ],
+          "description": "Drops malformed and duplicate items and caps the list so a large provider\ncannot flood the popup."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "completionPrefix",
+          "declaration": {
+            "name": "completionPrefix",
+            "module": "packages/components/src/code-editor/completion.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "filterCodeCompletions",
+          "declaration": {
+            "name": "filterCodeCompletions",
+            "module": "packages/components/src/code-editor/completion.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeCodeCompletions",
+          "declaration": {
+            "name": "normalizeCodeCompletions",
+            "module": "packages/components/src/code-editor/completion.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "completionRange",
+          "declaration": {
+            "name": "completionRange",
+            "module": "packages/components/src/code-editor/completion.ts"
           }
         }
       ]
@@ -4735,6 +5239,86 @@
           "declaration": {
             "name": "CodeEditorTabBehavior",
             "module": "./code-editor.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "completionPrefix",
+          "declaration": {
+            "name": "completionPrefix",
+            "module": "./completion.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "completionRange",
+          "declaration": {
+            "name": "completionRange",
+            "module": "./completion.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "filterCodeCompletions",
+          "declaration": {
+            "name": "filterCodeCompletions",
+            "module": "./completion.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeCodeCompletions",
+          "declaration": {
+            "name": "normalizeCodeCompletions",
+            "module": "./completion.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeCompletionContext",
+          "declaration": {
+            "name": "CodeCompletionContext",
+            "module": "./completion.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeCompletionInsertDetail",
+          "declaration": {
+            "name": "CodeCompletionInsertDetail",
+            "module": "./completion.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeCompletionItem",
+          "declaration": {
+            "name": "CodeCompletionItem",
+            "module": "./completion.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeCompletionKind",
+          "declaration": {
+            "name": "CodeCompletionKind",
+            "module": "./completion.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeCompletionProvider",
+          "declaration": {
+            "name": "CodeCompletionProvider",
+            "module": "./completion.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeCompletionRange",
+          "declaration": {
+            "name": "CodeCompletionRange",
+            "module": "./completion.js"
           }
         }
       ]

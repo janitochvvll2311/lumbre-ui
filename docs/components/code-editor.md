@@ -110,7 +110,48 @@ registerCodeEditorAdapter(adapter);
 ```
 
 If the adapter is not registered or fails to mount, the editor falls back to the
-textarea engine, emits `lm-error` and shows a message.
+textarea engine, emits `lm-error` and shows a message. Adapters own their own
+completion UI; `completions` only applies to the built-in textarea engine.
+
+### Autocomplete
+
+Autocomplete is opt-in and runs on the built-in textarea engine. Assign a
+`completions` provider; it receives the current value, caret position, word
+prefix and canonical language, and returns items synchronously or as a
+`Promise`:
+
+```ts
+editor.completions = ({ prefix, language }) => [
+  { label: 'const', kind: 'keyword', detail: 'keyword' },
+  { label: 'console', kind: 'variable', insertText: 'console.log' },
+];
+```
+
+Async providers are supported; stale responses are discarded when the caret or
+the value moves on:
+
+```ts
+editor.completions = async ({ prefix, language }) => {
+  const query = new URLSearchParams({ prefix, language });
+  const response = await fetch(`/api/completions?${query}`);
+  return response.json();
+};
+```
+
+The list opens while typing a word, after a character in
+`completion-triggers` (default `.`) and with Ctrl/Cmd+Space. The editor filters
+the returned items by `label` or `insertText` from the start of the prefix.
+Accepting replaces the word under the caret, the current selection or the item
+`range`; the edit keeps native undo, marks `dirty` and emits `lm-input` and
+`lm-completion-insert`.
+
+| Key             | Action                      |
+| --------------- | --------------------------- |
+| Ctrl/Cmd+Space  | Open or refresh suggestions |
+| ArrowUp/Down    | Move the active option      |
+| Enter or Tab    | Accept the active option    |
+| Escape          | Close without editing       |
+| Left/Right/Home | Close and move the caret    |
 
 ### Status and selection
 
@@ -131,20 +172,22 @@ textarea engine, emits `lm-error` and shows a message.
 
 `lm-code-editor` also supports the [editor host properties](./editor.md#attributes-and-properties).
 
-| Attribute      | Property      | Type                  | Default    | Description                                      |
-| -------------- | ------------- | --------------------- | ---------- | ------------------------------------------------ |
-| `value`        | `value`       | `string`              | `""`       | Current source value                             |
-| `language`     | `language`    | `string`              | `""`       | Explicit language id or alias                    |
-| `name`         | `name`        | `string`              | `""`       | File name used for detection                     |
-| `mime-type`    | `mimeType`    | `string`              | `""`       | MIME type used for detection                     |
-| `file`         | `file`        | `File`                | none       | Metadata only; contents are not read             |
-| `line-numbers` | `lineNumbers` | `boolean`             | `false`    | Shows the line-number gutter                     |
-| `wrap`         | `wrap`        | `boolean`             | `false`    | Wraps lines and disables overlay and gutter      |
-| `indent-size`  | `indentSize`  | `number`              | `2`        | Spaces inserted by Tab                           |
-| `tab-behavior` | `tabBehavior` | `"indent" \| "focus"` | `"indent"` | Whether Tab indents or moves focus               |
-| —              | `highlighter` | `CodeHighlighter`     | none       | Instance highlighter override                    |
-| `adapter`      | `adapter`     | `string`              | `""`       | Engine id; empty or `textarea` uses the built-in |
-| —              | `adapters`    | `CodeEditorAdapter[]` | `[]`       | Instance engine adapters                         |
+| Attribute             | Property             | Type                     | Default    | Description                                       |
+| --------------------- | -------------------- | ------------------------ | ---------- | ------------------------------------------------- |
+| `value`               | `value`              | `string`                 | `""`       | Current source value                              |
+| `language`            | `language`           | `string`                 | `""`       | Explicit language id or alias                     |
+| `name`                | `name`               | `string`                 | `""`       | File name used for detection                      |
+| `mime-type`           | `mimeType`           | `string`                 | `""`       | MIME type used for detection                      |
+| `file`                | `file`               | `File`                   | none       | Metadata only; contents are not read              |
+| `line-numbers`        | `lineNumbers`        | `boolean`                | `false`    | Shows the line-number gutter                      |
+| `wrap`                | `wrap`               | `boolean`                | `false`    | Wraps lines and disables overlay and gutter       |
+| `indent-size`         | `indentSize`         | `number`                 | `2`        | Spaces inserted by Tab                            |
+| `tab-behavior`        | `tabBehavior`        | `"indent" \| "focus"`    | `"indent"` | Whether Tab indents or moves focus                |
+| —                     | `highlighter`        | `CodeHighlighter`        | none       | Instance highlighter override                     |
+| `adapter`             | `adapter`            | `string`                 | `""`       | Engine id; empty or `textarea` uses the built-in  |
+| —                     | `adapters`           | `CodeEditorAdapter[]`    | `[]`       | Instance engine adapters                          |
+| —                     | `completions`        | `CodeCompletionProvider` | none       | Opt-in provider for the textarea engine           |
+| `completion-triggers` | `completionTriggers` | `string`                 | `"."`      | Characters that open completions without a prefix |
 
 ### Methods
 
@@ -157,6 +200,7 @@ textarea engine, emits `lm-error` and shows a message.
 - `lm-change`: committed textarea value. Detail `{ value }`.
 - `lm-save`: Ctrl/Cmd+S. Detail `{ value }`.
 - `lm-selection-change`: selection changed. Detail `{ start, end, line, column }`.
+- `lm-completion-insert`: a completion was accepted. Detail `{ item, value, position }`.
 - `lm-error`: a requested adapter could not mount. Detail `{ adapter }`.
 
 ### Adapter contract
@@ -188,24 +232,29 @@ adapters win over the global registry.
 
 ### Parts
 
-| Part              | Description                    |
-| ----------------- | ------------------------------ |
-| `base`            | Editor wrapper                 |
-| `header`          | Header row                     |
-| `toolbar`         | Toolbar row                    |
-| `surface`         | Editing surface                |
-| `gutter`          | Line-number gutter             |
-| `gutter-track`    | Scrollable gutter content      |
-| `editor`          | Textarea and highlight wrapper |
-| `highlight`       | Highlighted overlay            |
-| `textarea`        | Native textarea                |
-| `engine`          | External engine host           |
-| `loading`         | Loading overlay                |
-| `message`         | Error message                  |
-| `status`          | Status row                     |
-| `status-language` | Language label                 |
-| `status-position` | Line and column                |
-| `dirty`           | Unsaved-changes indicator      |
+| Part                | Description                    |
+| ------------------- | ------------------------------ |
+| `base`              | Editor wrapper                 |
+| `header`            | Header row                     |
+| `toolbar`           | Toolbar row                    |
+| `surface`           | Editing surface                |
+| `gutter`            | Line-number gutter             |
+| `gutter-track`      | Scrollable gutter content      |
+| `editor`            | Textarea and highlight wrapper |
+| `highlight`         | Highlighted overlay            |
+| `textarea`          | Native textarea                |
+| `engine`            | External engine host           |
+| `loading`           | Loading overlay                |
+| `message`           | Error message                  |
+| `completion`        | Completion popup wrapper       |
+| `completion-list`   | Completion listbox             |
+| `completion-option` | One completion option          |
+| `completion-label`  | Option label                   |
+| `completion-detail` | Option detail                  |
+| `status`            | Status row                     |
+| `status-language`   | Language label                 |
+| `status-position`   | Line and column                |
+| `dirty`             | Unsaved-changes indicator      |
 
 ### CSS custom properties
 
@@ -231,6 +280,9 @@ adapters win over the global registry.
   behavior.
 - The editor is a labelled group when `label` is set.
 - Loading is announced through a status region and errors use `role="alert"`.
+- With `completions`, the editing surface is an editable combobox that controls
+  a labelled listbox. The active option is exposed through
+  `aria-activedescendant`, and caret movement closes the list.
 
 ## Related
 
