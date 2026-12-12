@@ -76,6 +76,7 @@ Explicit sizes:
 | `resize-handle`   | `resizeHandle`   | `horizontal \| vertical`               | assigned     | Divider orientation from parent                  |
 | `resize-modifier` | `resizeModifier` | `alt \| ctrl \| meta \| shift \| none` | `alt`        | Modifier for adjacent-pair resizing              |
 | `relocatable`     | `relocatable`    | `boolean`                              | `false`      | Moves panels between descendant zones            |
+| `reorderable`     | `reorderable`    | `boolean`                              | `false`      | Enables reordering panels inside their zone      |
 | `auto-created`    | `autoCreated`    | `boolean`                              | `false`      | Removes the group when it has no layout children |
 | `min-size`        | `minSize`        | `number`                               | `10`         | Minimum percentage size in the parent            |
 | `max-size`        | `maxSize`        | `number`                               | `100`        | Maximum percentage size in the parent            |
@@ -103,7 +104,7 @@ Explicit sizes:
 | `lm-panel-move`         | `{ name, from, to }`                                       | Panel moved between zones         |
 | `lm-panel-reorder`      | `{ name, zone, from, to }`                                 | Panel reordered inside a zone     |
 | `lm-panel-split`        | `{ target, zone, orientation, side }`                      | A split zone was created          |
-| `lm-panel-detach`       | `{ name, from, panel }`                                    | Panel dropped outside zones       |
+| `lm-panel-detach`       | `{ name, from, panel, clientX, clientY }`                  | Panel dropped outside zones       |
 
 ### CSS custom properties
 
@@ -152,6 +153,9 @@ Explicit sizes:
 - `lm-panel-resize` is emitted after pointer and keyboard resizing.
 - With `relocatable`, panel and tab drag handles move a panel between descendant
   zones. The target zone highlights during the gesture.
+- With `reorderable`, dragging a panel header or a tab reorders it inside its
+  zone. Interactive controls in the header never start a drag.
+- The grip icon is the visible affordance; `lm-tabs` and zones share it.
 - Escape or pointercancel cancels a relocation.
 - `Alt+Arrow` moves a focused tab's panel to the nearest zone in that direction.
 - `Alt+Shift+Arrow` reorders the focused tab within its zone; horizontal zones
@@ -175,10 +179,11 @@ Explicit sizes:
   `lm-tabs`, including the dragged tab. Reduced motion disables it.
 - Panel header drags animate from the threshold and use the edge preview.
 - While dragging, focus outlines are suppressed for the gesture.
-- Dropping outside every zone emits a pure `lm-panel-detach` event with the panel
-  and its source zone. The group does not create a window by default.
+- Dropping outside every zone emits a pure `lm-panel-detach` event with the panel,
+  its source zone and the drop coordinates. The group does not create a window.
 - Hosts can listen to `lm-panel-detach` and compose their own behavior, for
-  example moving the panel into an `lm-window`.
+  example moving the panel into an `lm-window` appended to the document body so
+  it stays outside the group bounds.
 - Moves append the same panel to the target zone, select it and focus its tab.
 - `auto-created` marks a group for automatic removal when it has no layout
   children. Marking empty auto-created zones as well cascades the cleanup from

@@ -60,6 +60,7 @@ Stack:
 | `size`          | `size`         | `number`                 | equal    | Percentage size in the group                |
 | `resize-handle` | `resizeHandle` | `horizontal \| vertical` | assigned | Divider orientation from the group          |
 | `relocatable`   | `relocatable`  | `boolean`                | `false`  | Shows relocation handles on panels and tabs |
+| `reorderable`   | `reorderable`  | `boolean`                | `false`  | Enables reordering inside the zone          |
 | `auto-created`  | `autoCreated`  | `boolean`                | `false`  | Removes the zone when it becomes empty      |
 | `single`        | `single`       | `boolean`                | `false`  | Restricts stack to one expanded panel       |
 | `min-size`      | `minSize`      | `number`                 | `10`     | Minimum percentage size in the group        |
@@ -101,6 +102,7 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 | `lm-panel-close`        | `{ name }`                                                 | A panel was removed by the zone           |
 | `lm-panel-resize`       | `{ orientation, sizes }`                                   | Expanded stack panels changed size        |
 | `lm-panel-resize-limit` | `{ target, kind, orientation, requested, min, max, size }` | A panel or zone resize reached its limits |
+| `lm-panel-reorder`      | `{ name, zone, from, to }`                                 | A panel was reordered inside the zone     |
 
 ### CSS custom properties
 
@@ -139,9 +141,13 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
   panel. A panel that emits `lm-panel-close` is removed by its zone.
 - Closing the selected tab selects the next available panel and moves focus.
 - Panels are direct light DOM children; order follows DOM order.
-- `reorderAt` and `reorderTo` move panels inside the zone for pointer and
-  keyboard reordering; the group owns the gesture and emits `lm-panel-reorder`.
-  Tab-layout reordering animates with the shared FLIP helper from core.
+- With `reorderable`, dragging a stack header or a tab reorders the panel inside
+  the zone. Tab-layout reordering animates with the shared FLIP helper from core
+  and emits `lm-panel-reorder`.
+- `Alt+Arrow` reorders the focused tab or stack summary inside the zone when
+  `reorderable` is enabled and the zone is not already relocation-owned by an
+  `lm-panel-group`.
+- `reorderAt` and `reorderTo` expose the same DOM moves for host code.
 - `auto-created` removes the zone when its last panel disappears. This allows
   dynamic layouts to cascade empty nested groups upwards.
 

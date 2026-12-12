@@ -5,6 +5,7 @@ import {
   defineElement,
   DisclosureGroupController,
   LumbreElement,
+  ReorderGesture,
   ResizeGesture,
   TabsController,
   type ResizeOrientation,
@@ -53,6 +54,7 @@ export type PanelZoneLayout = 'tabs' | 'stack';
  * @fires lm-panel-close - Emitted when a tab close control removes a panel.
  * @fires lm-panel-resize - Emitted after resizing expanded stack panels.
  * @fires lm-panel-resize-limit - Emitted when a panel or zone resize crosses its limits.
+ * @fires lm-panel-reorder - Emitted after reordering a panel inside the zone.
  */
 export class LmPanelZone extends LumbreElement {
   static styles = panelZoneStyles;
@@ -65,6 +67,7 @@ export class LmPanelZone extends LumbreElement {
     size: { type: Number },
     resizeHandle: { attribute: 'resize-handle', type: String, reflect: true },
     relocatable: { type: Boolean, reflect: true },
+    reorderable: { type: Boolean, reflect: true },
     single: { type: Boolean, reflect: true },
     autoCreated: { attribute: 'auto-created', type: Boolean, reflect: true },
     minSize: { attribute: 'min-size', type: Number },
@@ -85,6 +88,8 @@ export class LmPanelZone extends LumbreElement {
   declare resizeHandle: ResizeOrientation | '';
   /** Enables relocation handles on panels and tabs. */
   declare relocatable: boolean;
+  /** Enables pointer and keyboard reordering inside the zone. */
+  declare reorderable: boolean;
   /** Restricts stack layout to one expanded panel at a time. */
   declare single: boolean;
   /** Removes the zone automatically when it becomes empty. */
@@ -111,6 +116,22 @@ export class LmPanelZone extends LumbreElement {
       panel.labelledBy = '';
       panel.selected = selected;
     },
+  });
+  private reorderPanelOrder: string[] = [];
+  private readonly reorder = new ReorderGesture<HTMLElement>(this, {
+    items: () => (this.layout === 'tabs' ? this.tabElements : this.panels),
+    enabled: () => this.reorderable && !(this.relocatable && this.closest('lm-panel-group')),
+    handle: (item) => this.reorderHandle(item),
+    canStart: (event) => !this.interactiveEvent(event),
+    axis: () => (this.layout === 'tabs' ? 'x' : 'y'),
+    insert: (item, target, after) => this.insertReordered(item, target, after),
+    scrollContainer: () => this.reorderScrollContainer(),
+    onDragStart: () => {
+      this.reorderPanelOrder = this.panels.map((panel) => panel.name);
+      this.setAttribute('data-reordering', '');
+    },
+    onDragEnd: () => this.removeAttribute('data-reordering'),
+    onReorder: ({ item, from, to }) => this.finishReorder(item, from, to),
   });
   private readonly stackDisclosure = new DisclosureGroupController<LmPanel>({
     items: () => this.panels.filter((panel) => panel.collapsible),
@@ -141,6 +162,7 @@ export class LmPanelZone extends LumbreElement {
     this.size = Number.NaN;
     this.resizeHandle = '';
     this.relocatable = false;
+    this.reorderable = false;
     this.single = false;
     this.autoCreated = false;
     this.minSize = 10;
@@ -158,6 +180,11 @@ export class LmPanelZone extends LumbreElement {
   /** Tab triggers created by the zone, in DOM order. @internal */
   get tabElements(): LmTab[] {
     return Array.from(this.shadowRoot?.querySelectorAll<LmTab>('lm-tab') ?? []);
+  }
+
+  /** Container that holds the zone tab triggers. @internal */
+  get tabTrack(): HTMLElement | null {
+    return this.shadowRoot?.querySelector<HTMLElement>('[part~="tablist-track"]') ?? null;
   }
 
   /** Bounding rectangle of the tab strip, or null when stacked. */
@@ -199,6 +226,7 @@ export class LmPanelZone extends LumbreElement {
     this.removeEventListener('keydown', this.handleKeydown);
     this.removeEventListener('pointerdown', this.handlePointerDown);
     this.resizable.destroy();
+    this.reorder.destroy();
     super.disconnectedCallback();
   }
 
@@ -285,6 +313,7 @@ export class LmPanelZone extends LumbreElement {
       }
       tab.dataset.panelName = panel.name;
       tab.closable = panel.closable;
+      tab.dragHandle = this.relocatable || this.reorderable;
       this.updateTabContent(tab, panel);
     }
 
@@ -314,7 +343,7 @@ export class LmPanelZone extends LumbreElement {
 
   private updateTabContent(tab: LmTab, panel: LmPanel): void {
     const label = this.labelOf(panel);
-    const signature = `${panel.icon}\u0000${label}\u0000${this.relocatable}`;
+    const signature = `${panel.icon}\u0000${label}`;
     if (tab.dataset.content === signature) return;
     tab.dataset.content = signature;
 
@@ -323,14 +352,6 @@ export class LmPanelZone extends LumbreElement {
       const icon = document.createElement('lm-icon');
       icon.setAttribute('name', panel.icon);
       children.push(icon);
-    }
-    if (this.relocatable) {
-      const handle = document.createElement('span');
-      handle.className = 'drag-handle';
-      handle.setAttribute('part', 'drag-handle');
-      handle.setAttribute('aria-hidden', 'true');
-      handle.textContent = '⠿';
-      children.push(handle);
     }
     const text = document.createElement('span');
     text.textContent = label;
@@ -460,6 +481,75 @@ export class LmPanelZone extends LumbreElement {
     return new DOMRect(left, top, element.offsetWidth, element.offsetHeight);
   }
 
+  private reorderHandle(item: HTMLElement): Element | null {
+    if (item.localName === 'lm-tab') return item;
+    const panel = item as LmPanel;
+    return (
+      panel.shadowRoot?.querySelector('[part~="header"]') ??
+      panel.shadowRoot?.querySelector('[part~="drag-handle"]') ??
+      panel
+    );
+  }
+
+  private interactiveEvent(event: Event): boolean {
+    return event
+      .composedPath()
+      .some(
+        (node): boolean =>
+          node instanceof HTMLElement &&
+          node.matches(
+            'button, a, input, select, textarea, [part~="close"], [part~="actions"], [slot="actions"], [part~="control"]',
+          ),
+      );
+  }
+
+  private insertReordered(item: HTMLElement, target: HTMLElement | null, after: boolean): void {
+    if (this.layout !== 'tabs') {
+      this.insertBefore(item, target ? (after ? target.nextSibling : target) : null);
+      return;
+    }
+    const track = this.tabTrack;
+    if (!track || !target) return;
+    track.insertBefore(item, after ? target.nextSibling : target);
+  }
+
+  private reorderScrollContainer(): HTMLElement | null {
+    if (this.layout !== 'tabs') return null;
+    const scrollbar = this.shadowRoot?.querySelector<HTMLElement>('[part~="tablist"]');
+    return scrollbar?.shadowRoot?.querySelector<HTMLElement>('[part="viewport"]') ?? null;
+  }
+
+  private finishReorder(item: HTMLElement, from: number, to: number): void {
+    if (this.layout === 'tabs') {
+      const order = this.tabElements.map((tab) => tab.name);
+      const byName = new Map(this.panels.map((panel) => [panel.name, panel]));
+      for (const name of order) {
+        const panel = byName.get(name);
+        if (panel) this.append(panel);
+      }
+      this.sync();
+      const name = item.getAttribute('name') ?? '';
+      const panelName = this.panels.find((panel) => panel.name === name)?.name ?? name;
+      const previous = this.reorderPanelOrder.indexOf(panelName);
+      const next = this.panels.findIndex((panel) => panel.name === panelName);
+      if (previous >= 0 && next >= 0) {
+        this.emit('lm-panel-reorder', {
+          name: panelName,
+          zone: this.name,
+          from: previous,
+          to: next,
+        });
+      }
+      this.requestUpdate();
+      return;
+    }
+
+    const panel = item as LmPanel;
+    this.sync();
+    this.requestUpdate();
+    this.emit('lm-panel-reorder', { name: panel.name, zone: this.name, from, to });
+  }
+
   private scheduleAutoRemove(): void {
     if (!this.autoCreated || !this.isConnected || !this.hasUpdated) return;
     queueMicrotask(() => {
@@ -481,6 +571,7 @@ export class LmPanelZone extends LumbreElement {
     for (const panel of panels) {
       if (!panel.id) panel.id = createId('lm-panel');
       panel.relocatable = this.relocatable;
+      panel.reorderable = this.reorderable;
       if (tabs) {
         panel.panelMode = 'tab';
         panel.labelledBy = '';
@@ -663,6 +754,7 @@ export class LmPanelZone extends LumbreElement {
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
+    if (this.handleReorderKeydown(event)) return;
     if (this.layout !== 'tabs') {
       this.handleStackKeydown(event);
       return;
@@ -670,6 +762,41 @@ export class LmPanelZone extends LumbreElement {
     const tab = this.tabFromEvent(event);
     if (tab) this.tabsController.handleKeydown(event, tab);
   };
+
+  private handleReorderKeydown(event: KeyboardEvent): boolean {
+    if (!this.reorderable || this.relocatable || !event.altKey) return false;
+    const keys = this.layout === 'tabs' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
+    if (!keys.includes(event.key)) return false;
+
+    const name =
+      this.layout === 'tabs' ? this.tabFromEvent(event)?.name : this.panelFromEvent(event)?.name;
+    if (!name) return false;
+    const index = this.panels.findIndex((panel) => panel.name === name);
+    if (index < 0) return false;
+
+    const rtl = this.layout === 'tabs' && getComputedStyle(this).direction === 'rtl';
+    const forward =
+      event.key === 'ArrowRight'
+        ? !rtl
+        : event.key === 'ArrowLeft'
+          ? rtl
+          : event.key === 'ArrowDown';
+    const result = this.reorderTo(name, index + (forward ? 1 : -1));
+    if (!result) return false;
+
+    event.preventDefault();
+    event.stopPropagation();
+    if (result.from !== result.to) {
+      this.emit('lm-panel-reorder', {
+        name,
+        zone: this.name,
+        from: result.from,
+        to: result.to,
+      });
+    }
+    void this.updateComplete.then(() => this.focusPanel(name));
+    return true;
+  }
 
   private tabFromEvent(event: Event): LmTab | null {
     const tab = event

@@ -30,7 +30,14 @@ export interface ReorderGestureOptions<T extends HTMLElement = HTMLElement> {
   /** Pixels before a pointer drag starts. Defaults to 4. */
   threshold?: number;
   /** Primary reorder axis. Defaults to `x`. */
-  axis?: 'x' | 'y';
+  axis?: 'x' | 'y' | (() => 'x' | 'y');
+  /** Extra guard to reject a drag before it starts. */
+  canStart?: (event: PointerEvent) => boolean;
+  /**
+   * Inserts the dragged item. Defaults to inserting it in the host. Use it when
+   * items live in a shadow root or a different container than the gesture host.
+   */
+  insert?: (item: T, target: T | null, after: boolean) => void;
   /**
    * Resolves the item under a point. Defaults to `document.elementFromPoint`.
    * Provide a layout-based resolver when items are animated and hit testing
@@ -122,7 +129,8 @@ export class ReorderGesture<T extends HTMLElement = HTMLElement> implements Gest
     animateFlip(
       this.options.items(),
       () => {
-        if (after) this.host.insertBefore(item, target.nextSibling);
+        if (this.options.insert) this.options.insert(item, target, after);
+        else if (after) this.host.insertBefore(item, target.nextSibling);
         else this.host.insertBefore(item, target);
         this.moveCompanions(item, target, after);
       },
@@ -168,9 +176,16 @@ export class ReorderGesture<T extends HTMLElement = HTMLElement> implements Gest
     return null;
   }
 
+  private get axis(): 'x' | 'y' {
+    return typeof this.options.axis === 'function'
+      ? this.options.axis()
+      : (this.options.axis ?? 'x');
+  }
+
   private readonly handlePointerDown = (event: PointerEvent): void => {
     if (event.button !== 0) return;
     if (this.options.enabled && !this.options.enabled()) return;
+    if (this.options.canStart && !this.options.canStart(event)) return;
 
     const item = this.findItem(
       event.composedPath().find((node): node is Element => node instanceof Element) ?? null,
@@ -233,7 +248,7 @@ export class ReorderGesture<T extends HTMLElement = HTMLElement> implements Gest
 
     const rect = this.options.rectOf?.(target) ?? layoutRect(target);
     const after =
-      this.options.axis === 'y' ? y > rect.top + rect.height / 2 : x > rect.left + rect.width / 2;
+      this.axis === 'y' ? y > rect.top + rect.height / 2 : x > rect.left + rect.width / 2;
     this.move(drag.item, target, after, this.options.animateDragged ? undefined : drag.item);
   }
 
@@ -300,7 +315,7 @@ export class ReorderGesture<T extends HTMLElement = HTMLElement> implements Gest
       const edge = this.options.scrollEdge ?? 48;
       const speed = this.options.scrollSpeed ?? 16;
 
-      if ((this.options.axis ?? 'x') === 'y') {
+      if (this.axis === 'y') {
         const delta = this.edgeScroll(drag.lastY, rect.top, rect.bottom, edge, speed);
         if (delta !== 0) {
           const before = container.scrollTop;

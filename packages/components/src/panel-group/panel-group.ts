@@ -59,6 +59,7 @@ export class LmPanelGroup extends LumbreElement {
     resizeHandle: { attribute: 'resize-handle', type: String, reflect: true },
     resizeModifier: { attribute: 'resize-modifier', type: String, reflect: true },
     relocatable: { type: Boolean, reflect: true },
+    reorderable: { type: Boolean, reflect: true },
     autoCreated: { attribute: 'auto-created', type: Boolean, reflect: true },
     minSize: { attribute: 'min-size', type: Number },
     maxSize: { attribute: 'max-size', type: Number },
@@ -77,6 +78,8 @@ export class LmPanelGroup extends LumbreElement {
   declare resizeModifier: ResizeModifier;
   /** Enables moving panels between descendant zones. */
   declare relocatable: boolean;
+  /** Enables reordering panels inside their zone. */
+  declare reorderable: boolean;
   /** Removes the group automatically when it has no layout children. */
   declare autoCreated: boolean;
   /** Minimum percentage size assigned by the parent group. */
@@ -162,6 +165,7 @@ export class LmPanelGroup extends LumbreElement {
     this.resizeHandle = '';
     this.resizeModifier = 'alt';
     this.relocatable = false;
+    this.reorderable = false;
     this.autoCreated = false;
     this.minSize = 10;
     this.maxSize = 100;
@@ -250,8 +254,10 @@ export class LmPanelGroup extends LumbreElement {
 
     this.applySizes();
     const relocatable = this.relocationRoot.relocatable;
+    const reorderable = this.relocationRoot.reorderable;
     this.querySelectorAll<LmPanelZone>('lm-panel-zone').forEach((zone) => {
       zone.relocatable = relocatable;
+      zone.reorderable = reorderable;
     });
     children.forEach((child, index) => {
       child.resizeHandle = index === children.length - 1 ? '' : this.orientation;
@@ -432,12 +438,30 @@ export class LmPanelGroup extends LumbreElement {
     return { panel, zone };
   }
 
+  private interactiveEvent(event: Event): boolean {
+    return event
+      .composedPath()
+      .some(
+        (node): boolean =>
+          node instanceof HTMLElement &&
+          node.matches(
+            'button, a, input, select, textarea, [part~="close"], [part~="actions"], [slot="actions"], [part~="control"]',
+          ),
+      );
+  }
+
   private startRelocation(event: PointerEvent): boolean {
     if (!this.relocatable || this !== this.relocationRoot) return false;
+    if (this.interactiveEvent(event)) return false;
     const path = event.composedPath();
     const handle = path.find(
       (node): node is HTMLElement =>
-        node instanceof HTMLElement && node.classList.contains('drag-handle'),
+        node instanceof HTMLElement &&
+        (node.classList.contains('drag-handle') ||
+          (this.reorderable &&
+            (node.localName === 'summary' ||
+              node.localName === 'lm-tab' ||
+              node.matches('[part~="header"]')))),
     );
     if (!handle) return false;
 
@@ -661,7 +685,15 @@ export class LmPanelGroup extends LumbreElement {
 
     if (!panel || !source) return;
     if (!target) {
-      if (event) this.emit('lm-panel-detach', { name: panel.name, from: source.name, panel });
+      if (event) {
+        this.emit('lm-panel-detach', {
+          name: panel.name,
+          from: source.name,
+          panel,
+          clientX: event.clientX,
+          clientY: event.clientY,
+        });
+      }
       return;
     }
     if (splitTarget && splitSide) {

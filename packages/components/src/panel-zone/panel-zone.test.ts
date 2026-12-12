@@ -75,9 +75,8 @@ describe('lm-panel-zone', () => {
     await zone.updateComplete;
 
     expect(zone.selected).toBe('properties');
-    expect(
-      zone.shadowRoot?.querySelector('lm-tabs')?.shadowRoot?.querySelector('[role="tablist"]'),
-    ).not.toBeNull();
+    expect(zone.shadowRoot?.querySelector('[part~="tablist-track"]')).not.toBeNull();
+    expect(zone.tabElements).toHaveLength(3);
     expect(panels[0]?.panelMode).toBe('tab');
     expect(panels[0]?.selected).toBe(true);
     expect(panels[1]?.selected).toBe(false);
@@ -317,5 +316,63 @@ describe('lm-panel-zone', () => {
       size: 60,
     });
     expect(detail.requested).toBeGreaterThan(60);
+  });
+
+  it('reorders stack panels with Alt+Arrow when reorderable', async () => {
+    const { zone, panels } = createStackZone();
+    zone.reorderable = true;
+    await settle(zone, panels);
+    const onReorder = vi.fn();
+    zone.addEventListener('lm-panel-reorder', onReorder);
+    const trigger = panels[1]?.shadowRoot?.querySelector<HTMLElement>(
+      '[part~="disclosure-trigger"]',
+    );
+    if (!trigger) throw new Error('Missing disclosure trigger');
+
+    trigger.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'ArrowUp',
+        altKey: true,
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      }),
+    );
+    await settle(zone, panels);
+
+    expect(zone.panels.map((panel) => panel.name)).toEqual(['styles', 'properties', 'history']);
+    expect(onReorder).toHaveBeenCalledWith(
+      expect.objectContaining({
+        detail: { name: 'styles', zone: 'stack', from: 1, to: 0 },
+      }),
+    );
+  });
+
+  it('reorders tabs with Alt+Arrow when reorderable', async () => {
+    const { zone, panels } = createZone('tabs');
+    zone.reorderable = true;
+    await settle(zone, panels);
+    const onReorder = vi.fn();
+    zone.addEventListener('lm-panel-reorder', onReorder);
+    const tab = zone.tabElements[0];
+    if (!tab) throw new Error('Missing tab');
+
+    tab.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'ArrowRight',
+        altKey: true,
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      }),
+    );
+    await settle(zone, panels);
+
+    expect(zone.panels.map((panel) => panel.name)).toEqual(['styles', 'properties', 'history']);
+    expect(onReorder).toHaveBeenCalledWith(
+      expect.objectContaining({
+        detail: { name: 'properties', zone: 'inspector', from: 0, to: 1 },
+      }),
+    );
   });
 });
