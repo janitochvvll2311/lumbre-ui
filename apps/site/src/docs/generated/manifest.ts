@@ -7073,16 +7073,10 @@ export const components: ComponentDoc[] = [
         "description": "Shows the section collapse control in the tab strip."
       },
       {
-        "name": "heading",
-        "type": "string",
-        "default": "''",
-        "description": "Optional visible title shown before the tabs, for zones that stay in the layout."
-      },
-      {
         "name": "label",
         "type": "string",
         "default": "''",
-        "description": "Accessible name for the tab list."
+        "description": "Accessible name for the tab list; also the default visible heading."
       },
       {
         "name": "max-size",
@@ -7165,16 +7159,10 @@ export const components: ComponentDoc[] = [
         "description": "Bounding rectangle of the content area that holds the panels."
       },
       {
-        "name": "heading",
-        "type": "string",
-        "default": "''",
-        "description": "Optional visible title shown before the tabs, for zones that stay in the layout."
-      },
-      {
         "name": "label",
         "type": "string",
         "default": "''",
-        "description": "Accessible name for the tab list."
+        "description": "Accessible name for the tab list; also the default visible heading."
       },
       {
         "name": "maxSize",
@@ -7287,6 +7275,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "`lm-panel` elements."
+      },
+      {
+        "name": "heading",
+        "type": "",
+        "default": "",
+        "description": "Optional title content above the tab strip. Defaults to `label`."
       }
     ],
     "parts": [

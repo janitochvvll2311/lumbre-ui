@@ -28,6 +28,7 @@ import type { LmTab } from '../tabs/tab.js';
  * @customElement lm-panel-zone
  *
  * @slot - `lm-panel` elements.
+ * @slot heading - Optional title content above the tab strip. Defaults to `label`.
  *
  * @part base - The zone container.
  * @part chrome - The tab strip row that holds the collapse control.
@@ -62,7 +63,6 @@ export class LmPanelZone extends LumbreElement {
     name: { type: String, reflect: true },
     selected: { type: String, reflect: true },
     label: { type: String },
-    heading: { type: String },
     size: { type: Number },
     resizeHandle: { attribute: 'resize-handle', type: String, reflect: true },
     relocatable: { type: Boolean, reflect: true },
@@ -79,10 +79,8 @@ export class LmPanelZone extends LumbreElement {
   declare name: string;
   /** Selected panel name. */
   declare selected: string;
-  /** Accessible name for the tab list. */
+  /** Accessible name for the tab list; also the default visible heading. */
   declare label: string;
-  /** Optional visible title shown before the tabs, for zones that stay in the layout. */
-  declare heading: string;
   /** Percentage size assigned by the parent group. */
   declare size: number;
   /** Divider orientation assigned by the parent group. */
@@ -106,6 +104,7 @@ export class LmPanelZone extends LumbreElement {
 
   private readonly panelsId: string;
   private previousPanelCount: number | null = null;
+  private headingSlotHasContent = false;
   private readonly tabsController = new TabsController<LmTab, LmPanel>({
     host: this,
     tabs: () => this.tabElements,
@@ -146,7 +145,6 @@ export class LmPanelZone extends LumbreElement {
     this.name = '';
     this.selected = '';
     this.label = '';
-    this.heading = '';
     this.size = Number.NaN;
     this.resizeHandle = '';
     this.relocatable = false;
@@ -243,25 +241,24 @@ export class LmPanelZone extends LumbreElement {
       this.emit('lm-zone-collapse', { name: this.name, collapsed: this.collapsed });
     }
     this.syncTabs();
+    this.syncHeadingSlot();
     this.scheduleAutoRemove();
   }
 
   protected render() {
     return html`<div part="base" class="base">
+        <div part="heading" class="heading" ?hidden=${!this.label && !this.headingSlotHasContent}>
+          <slot name="heading" @slotchange=${this.handleHeadingSlotChange}>${this.label}</slot>
+        </div>
         <div part="chrome" class="chrome">
           ${this.renderCollapseControl()}
-          ${
-            this.heading
-              ? html`<span part="heading" class="heading">${this.heading}</span>`
-              : nothing
-          }
           <lm-scrollbar part="tablist" class="tablist" .focusable=${false}>
             <div
               part="tablist-track"
               class="tablist-track"
               role="tablist"
               aria-orientation="horizontal"
-              aria-label=${this.label || this.heading || msg('Panels', { id: 'panelZone.label' })}
+              aria-label=${this.label || msg('Panels', { id: 'panelZone.label' })}
             ></div>
           </lm-scrollbar>
         </div>
@@ -714,6 +711,18 @@ export class LmPanelZone extends LumbreElement {
     this.reportPanelCount();
     this.scheduleAutoRemove();
   };
+
+  private readonly handleHeadingSlotChange = (): void => {
+    this.syncHeadingSlot();
+  };
+
+  private syncHeadingSlot(): void {
+    const slot = this.renderRoot?.querySelector<HTMLSlotElement>('slot[name="heading"]');
+    const hasContent = slot ? slot.assignedNodes({ flatten: true }).length > 0 : false;
+    if (hasContent === this.headingSlotHasContent) return;
+    this.headingSlotHasContent = hasContent;
+    this.requestUpdate();
+  }
 
   private readonly handleClose = (event: Event): void => {
     if (event.target === this) return;

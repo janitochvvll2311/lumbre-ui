@@ -18435,6 +18435,10 @@
             {
               "description": "`lm-panel` elements.",
               "name": ""
+            },
+            {
+              "description": "Optional title content above the tab strip. Defaults to `label`.",
+              "name": "heading"
             }
           ],
           "members": [
@@ -18469,20 +18473,9 @@
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name for the tab list.",
+              "description": "Accessible name for the tab list; also the default visible heading.",
               "default": "''",
               "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "heading",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Optional visible title shown before the tabs, for zones that stay in the layout.",
-              "default": "''",
-              "attribute": "heading"
             },
             {
               "kind": "field",
@@ -18605,6 +18598,15 @@
               },
               "privacy": "private",
               "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "headingSlotHasContent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
             },
             {
               "kind": "field",
@@ -19051,6 +19053,22 @@
             },
             {
               "kind": "field",
+              "name": "handleHeadingSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncHeadingSlot",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
               "name": "handleClose",
               "privacy": "private",
               "readonly": true
@@ -19122,18 +19140,9 @@
               "type": {
                 "text": "string"
               },
-              "description": "Accessible name for the tab list.",
+              "description": "Accessible name for the tab list; also the default visible heading.",
               "default": "''",
               "fieldName": "label"
-            },
-            {
-              "name": "heading",
-              "type": {
-                "text": "string"
-              },
-              "description": "Optional visible title shown before the tabs, for zones that stay in the layout.",
-              "default": "''",
-              "fieldName": "heading"
             },
             {
               "name": "size",

@@ -1153,12 +1153,12 @@ const demos = `
 
     <section class="section" data-page="panels">
       <h2>Panel zone</h2>
-      <lm-panel-zone
-        name="demo-zone"
-        label="Panel zone"
-        heading="Inspector"
-        style="block-size: 12rem"
-      >
+      <lm-panel-zone name="demo-zone" label="Explorer" style="block-size: 12rem">
+        <span slot="heading" class="zone-heading">
+          <lm-icon name="search"></lm-icon>
+          <span>Explorer</span>
+          <lm-badge tone="primary" pill>3</lm-badge>
+        </span>
         <lm-panel name="properties" heading="Properties" closable>
           <p>Properties content.</p>
         </lm-panel>

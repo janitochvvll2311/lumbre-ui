@@ -52,6 +52,27 @@ Inside tabs:
 role. The panel header is hidden in tab mode; the tab trigger is owned by
 `lm-tabs`.
 
+Inside a panel zone with rich tab content:
+
+```html
+<lm-panel-zone label="Files">
+  <lm-panel name="index" heading="index.ts">
+    <span slot="header">
+      <strong>index.ts</strong>
+      <small>edited</small>
+    </span>
+    <lm-icon slot="icon" name="code"></lm-icon>
+    <lm-badge slot="actions" tone="primary" pill>3</lm-badge>
+    <p>Panel body.</p>
+  </lm-panel>
+</lm-panel-zone>
+```
+
+A zone generates each tab from the panel. The `header` slot accepts arbitrary
+content and replaces the default tab label, which is the panel `heading`. The
+`icon` and `actions` slots wrap that content with media and trailing controls.
+When the panel leaves the zone, the nodes move back to the panel.
+
 ## API
 
 ### Attributes and properties

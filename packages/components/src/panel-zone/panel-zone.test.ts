@@ -48,25 +48,48 @@ describe('lm-panel-zone', () => {
     expect(panels[1]?.hasAttribute('hidden')).toBe(true);
   });
 
-  it('renders an optional heading before the tabs and names the tab list with it', async () => {
+  it('renders the label as the default heading and accepts arbitrary slot content', async () => {
     const { zone, panels } = createZone();
+    const heading = () => zone.shadowRoot?.querySelector<HTMLElement>('[part~="heading"]');
+    const slot = () => zone.shadowRoot?.querySelector<HTMLSlotElement>('slot[name="heading"]');
+
     await settle(zone, panels);
-    expect(zone.shadowRoot?.querySelector('[part~="heading"]')).toBeNull();
+    expect(heading()?.hasAttribute('hidden')).toBe(true);
 
-    zone.heading = 'Explorer';
+    zone.label = 'Explorer';
+    await settle(zone, panels);
+
+    expect(heading()?.hasAttribute('hidden')).toBe(false);
+    expect(heading()?.textContent?.trim()).toBe('Explorer');
+    expect(slot()?.assignedNodes({ flatten: true })).toHaveLength(0);
+    expect(heading()?.nextElementSibling?.getAttribute('part')).toBe('chrome');
+    expect(zone.shadowRoot?.querySelector('[role="tablist"]')?.getAttribute('aria-label')).toBe(
+      'Explorer',
+    );
+
+    const custom = document.createElement('span');
+    custom.setAttribute('slot', 'heading');
+    custom.textContent = 'Custom';
+    zone.append(custom);
+    await settle(zone, panels);
     await zone.updateComplete;
 
-    const heading = zone.shadowRoot?.querySelector('[part~="heading"]');
-    const tablist = zone.shadowRoot?.querySelector('[role="tablist"]');
-    expect(heading?.textContent).toBe('Explorer');
-    expect(heading?.nextElementSibling?.localName).toBe('lm-scrollbar');
-    expect(tablist?.getAttribute('aria-label')).toBe('Explorer');
+    expect(slot()?.assignedNodes({ flatten: true })).toEqual([custom]);
+    expect(heading()?.textContent?.trim()).toBe('Explorer');
+  });
 
-    zone.label = 'Sections';
-    zone.heading = '';
+  it('shows a slotted heading when the zone has no label', async () => {
+    const { zone, panels } = createZone();
+    const custom = document.createElement('span');
+    custom.setAttribute('slot', 'heading');
+    custom.textContent = 'Custom';
+    zone.append(custom);
+    await settle(zone, panels);
+    await new Promise((resolve) => setTimeout(resolve, 0));
     await zone.updateComplete;
-    expect(zone.shadowRoot?.querySelector('[part~="heading"]')).toBeNull();
-    expect(tablist?.getAttribute('aria-label')).toBe('Sections');
+
+    const heading = zone.shadowRoot?.querySelector<HTMLElement>('[part~="heading"]');
+    expect(heading?.hasAttribute('hidden')).toBe(false);
   });
 
   it('selects with click and keyboard roving focus', async () => {
