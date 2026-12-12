@@ -36,6 +36,8 @@ describe('resolveCodeLanguage', () => {
     ['app.js', 'javascript'],
     ['package.json', 'json'],
     ['index.html', 'html'],
+    ['App.vue', 'vue'],
+    ['Page.astro', 'astro'],
     ['styles.scss', 'scss'],
     ['theme.css', 'css'],
     ['feed.xml', 'xml'],
@@ -88,6 +90,8 @@ describe('code language labels', () => {
   it('labels canonical ids and aliases', () => {
     expect(getCodeLanguageLabel('typescript')).toBe('TypeScript');
     expect(getCodeLanguageLabel('ts')).toBe('TypeScript');
+    expect(getCodeLanguageLabel('vue')).toBe('Vue');
+    expect(getCodeLanguageLabel('astro')).toBe('Astro');
     expect(getCodeLanguageLabel('plaintext')).toBe('Plain text');
     expect(getCodeLanguageLabel('lumbre')).toBe('lumbre');
   });

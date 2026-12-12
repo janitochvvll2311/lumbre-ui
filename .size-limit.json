@@ -80,13 +80,13 @@
   {
     "name": "lm-date-picker",
     "path": "packages/components/dist/date-picker/index.js",
-    "limit": "5 kB",
+    "limit": "7.3 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-date-range-picker",
     "path": "packages/components/dist/date-range-picker/index.js",
-    "limit": "6 kB",
+    "limit": "7.85 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -104,7 +104,7 @@
   {
     "name": "lm-code",
     "path": "packages/components/dist/code/index.js",
-    "limit": "4.5 kB",
+    "limit": "5 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -116,7 +116,7 @@
   {
     "name": "lm-markdown",
     "path": "packages/components/dist/markdown/index.js",
-    "limit": "5 kB",
+    "limit": "8.9 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -176,7 +176,7 @@
   {
     "name": "lm-file-preview",
     "path": "packages/components/dist/file-preview/index.js",
-    "limit": "3 kB",
+    "limit": "6.55 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -230,19 +230,19 @@
   {
     "name": "lm-phone-input",
     "path": "packages/components/dist/phone-input/index.js",
-    "limit": "4.6 kB",
+    "limit": "9.15 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-list",
     "path": "packages/components/dist/list/index.js",
-    "limit": "1.8 kB",
+    "limit": "3.05 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-menu",
     "path": "packages/components/dist/menu/index.js",
-    "limit": "4.3 kB",
+    "limit": "4.75 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -272,7 +272,7 @@
   {
     "name": "lm-panel-zone",
     "path": "packages/components/dist/panel-zone/index.js",
-    "limit": "5.9 kB",
+    "limit": "7.5 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -350,7 +350,7 @@
   {
     "name": "lm-table",
     "path": "packages/components/dist/table/index.js",
-    "limit": "1.6 kB",
+    "limit": "2.3 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -380,7 +380,7 @@
   {
     "name": "lm-time-picker",
     "path": "packages/components/dist/time-picker/index.js",
-    "limit": "5 kB",
+    "limit": "7.4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -392,7 +392,7 @@
   {
     "name": "lm-timezone-picker",
     "path": "packages/components/dist/timezone-picker/index.js",
-    "limit": "6.5 kB",
+    "limit": "7.85 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

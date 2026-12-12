@@ -82,6 +82,9 @@ extensions disabled.
 - Raw HTML is escaped, never executed.
 - Links and images accept `http`, `https`, `mailto`, `tel`, `#` and relative
   destinations. `javascript:` and `data:` are rejected.
+- The renderer revalidates every link and image destination before emitting a
+  node, including ASTs produced by a custom parser. A parser cannot widen the
+  allowlist.
 - The component does not add `target` or `rel`; consumers keep control of
   navigation.
 - Images are URLs. The browser loads them; the component does not fetch them.
@@ -97,7 +100,8 @@ export interface MarkdownParser {
 
 `lm-markdown` uses the built-in L1 parser when `parser` is not set. A custom
 parser produces the same `MarkdownBlock` AST and is rendered by the same safe
-renderer.
+renderer. The renderer revalidates links, images and raw text for every AST, so
+a custom parser cannot bypass the URL allowlist or the escaping boundary.
 
 ## Roadmap
 

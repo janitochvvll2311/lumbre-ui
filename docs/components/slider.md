@@ -63,30 +63,28 @@ import '@lumbre-ui/components/slider';
 
 Sticky points do not force a grid. With `step="any"`, the slider stays continuous and only snaps while the value is inside a point's threshold.
 
-````
-
 ## API
 
 ### Attributes and properties
 
-| Attribute       | Property       | Type             | Default | Description                                   |
-| --------------- | -------------- | ---------------- | ------- | --------------------------------------------- |
-| `size`          | `size`         | `sm \| md \| lg` | `md`    | Control size                                  |
-| `name`          | `name`         | `string`         | `""`    | Form field name                               |
-| `value`         | `value`        | `string`         | `"50"`  | Current value                                 |
-| `min`           | `min`          | `string`         | `"0"`   | Minimum value                                 |
-| `max`           | `max`          | `string`         | `"100"` | Maximum value                                 |
-| `step`          | `step`         | `string`         | `"1"`   | Step increment, or `any`                      |
-| `levels`        | `levels`       | `number`         | `0`     | Equal intervals between min/max; 0 disables    |
-| `sticky-points` | `stickyPoints` | `(number \| StickyPoint)[]` | `[]` | Sticky values with optional per-point thresholds |
-| `sticky-threshold` | `stickyThreshold` | `number` | `0` | Default sticky capture distance in value units |
-| `label`         | `label`        | `string`         | `""`    | Visible label                                 |
-| `help-text`     | `helpText`     | `string`         | `""`    | Help text below the slider                    |
-| `error-message` | `errorMessage` | `string`         | `""`    | Message used when invalid                     |
-| `show-value`    | `showValue`    | `boolean`        | `true`  | Shows the numeric value                       |
-| `disabled`      | `disabled`     | `boolean`        | `false` | Disables interaction                          |
-| `invalid`       | `invalid`      | `boolean`        | `false` | Forces the invalid state                      |
-| `aria-label`    | `ariaLabel`    | `string`         | `""`    | Accessible name when no visible label is used |
+| Attribute          | Property          | Type                        | Default | Description                                      |
+| ------------------ | ----------------- | --------------------------- | ------- | ------------------------------------------------ |
+| `size`             | `size`            | `sm \| md \| lg`            | `md`    | Control size                                     |
+| `name`             | `name`            | `string`                    | `""`    | Form field name                                  |
+| `value`            | `value`           | `string`                    | `"50"`  | Current value                                    |
+| `min`              | `min`             | `string`                    | `"0"`   | Minimum value                                    |
+| `max`              | `max`             | `string`                    | `"100"` | Maximum value                                    |
+| `step`             | `step`            | `string`                    | `"1"`   | Step increment, or `any`                         |
+| `levels`           | `levels`          | `number`                    | `0`     | Equal intervals between min/max; 0 disables      |
+| `sticky-points`    | `stickyPoints`    | `(number \| StickyPoint)[]` | `[]`    | Sticky values with optional per-point thresholds |
+| `sticky-threshold` | `stickyThreshold` | `number`                    | `0`     | Default sticky capture distance in value units   |
+| `label`            | `label`           | `string`                    | `""`    | Visible label                                    |
+| `help-text`        | `helpText`        | `string`                    | `""`    | Help text below the slider                       |
+| `error-message`    | `errorMessage`    | `string`                    | `""`    | Message used when invalid                        |
+| `show-value`       | `showValue`       | `boolean`                   | `true`  | Shows the numeric value                          |
+| `disabled`         | `disabled`        | `boolean`                   | `false` | Disables interaction                             |
+| `invalid`          | `invalid`         | `boolean`                   | `false` | Forces the invalid state                         |
+| `aria-label`       | `ariaLabel`       | `string`                    | `""`    | Accessible name when no visible label is used    |
 
 `valueAsNumber` is available as a convenience property. Because `show-value` is a presence boolean, set `showValue = false` from JavaScript to hide the value; `show-value="false"` still counts as present.
 
@@ -153,7 +151,7 @@ slider.stickyPoints = [
   { value: 100, threshold: 3 },
 ];
 slider.stickyThreshold = 2;
-````
+```
 
 The same resolution is available in `@lumbre-ui/core` for panels, drag handles and any position-based surface:
 

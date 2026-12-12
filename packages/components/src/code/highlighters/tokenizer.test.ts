@@ -218,6 +218,14 @@ describe('built-in highlighters', () => {
     expect(has(lines, 'meta', '+++ b/file')).toBe(true);
   });
 
+  it('lets the HTML highlighter cover Vue and Astro markup', () => {
+    expect(htmlHighlighter.languages).toEqual(expect.arrayContaining(['vue', 'astro']));
+
+    const lines = htmlHighlighter.tokenize('<template><div>Hi</div></template>', 'vue');
+    expect(text(lines)).toBe('<template><div>Hi</div></template>');
+    expect(has(lines, 'tag', 'template')).toBe(true);
+  });
+
   it('creates a highlighter from a custom definition', () => {
     const custom = createCodeHighlighter({
       id: 'lumbre',

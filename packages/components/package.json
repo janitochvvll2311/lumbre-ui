@@ -10,6 +10,8 @@
     "THIRD_PARTY_NOTICES.md"
   ],
   "sideEffects": [
+    "./src/**/*.ts",
+    "./dist/**/*.js",
     "./dist/index.js",
     "./dist/accordion/index.js",
     "./dist/alert/index.js",
