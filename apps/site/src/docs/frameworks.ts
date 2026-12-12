@@ -136,6 +136,8 @@ export function generateVariants(source: string): FrameworkVariant[] {
 
 function parseFragment(source: string): DocumentFragment {
   const template = document.createElement('template');
+  // codeql[js/xss-through-dom] Documentation fences are authored in this repo;
+  // the parsed tree is only serialized into lm-code text, never rendered as HTML.
   template.innerHTML = source;
   return template.content;
 }
