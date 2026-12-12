@@ -93,6 +93,7 @@ describe('createCodeGroup', () => {
 describe('tabbed page rollout', () => {
   it('enables pages from the reviewed allowlist only', () => {
     for (const slug of [
+      'components/accordion',
       'components/alert',
       'components/badge',
       'components/breadcrumb',
@@ -103,10 +104,13 @@ describe('tabbed page rollout', () => {
       'components/code-editor',
       'components/color-picker',
       'components/color-swatch',
+      'components/column',
       'components/date-picker',
       'components/date-range-picker',
+      'components/details',
       'components/dialog',
       'components/divider',
+      'components/drawer',
       'components/dropzone',
       'components/empty-state',
       'components/field',
@@ -115,30 +119,43 @@ describe('tabbed page rollout', () => {
       'components/file-preview',
       'components/flag',
       'components/form',
+      'components/grid',
       'components/icon',
       'components/input',
       'components/list',
       'components/markdown',
       'components/menu',
+      'components/page-grid',
+      'components/pagination',
+      'components/panel',
+      'components/panel-group',
+      'components/panel-zone',
       'components/phone-input',
+      'components/popover',
       'components/progress',
       'components/radio',
       'components/radio-group',
+      'components/row',
+      'components/scrollbar',
       'components/select',
       'components/skeleton',
       'components/slider',
       'components/spinner',
       'components/switch',
       'components/table',
+      'components/tabs',
       'components/textarea',
       'components/time-picker',
       'components/timezone-picker',
+      'components/toast',
+      'components/tooltip',
       'components/tree',
+      'components/window',
     ]) {
       expect(isTabbedPage(slug)).toBe(true);
     }
 
-    expect(isTabbedPage('components/accordion')).toBe(false);
+    expect(isTabbedPage('components/calendar')).toBe(false);
     expect(isTabbedPage(undefined)).toBe(false);
   });
 });
