@@ -1027,12 +1027,11 @@ export class LmPanelGroup extends LumbreElement {
     panel: LmPanel,
     source: LmPanelZone,
   ): void {
-    if (this.layout === 'stack' && target.parentElement === this) {
-      this.splitStackSection(target, side, panel, source);
+    const parent = target.parentElement;
+    if (parent instanceof LmPanelGroup && parent.layout === 'stack') {
+      parent.splitStackSection(target, side, panel, source);
       return;
     }
-
-    const parent = target.parentElement;
     if (!(parent instanceof HTMLElement)) return;
 
     const group = document.createElement('lm-panel-group') as LmPanelGroup;

@@ -924,6 +924,122 @@ describe('lm-panel-group in the browser', () => {
     expect(zones[1]?.shadowRoot?.activeElement).toBe(second);
   });
 
+  it('inserts a new stack section when a tab drops on another section edge', async () => {
+    const root = document.createElement('lm-panel-group') as LmPanelGroup;
+    root.relocatable = true;
+    root.style.inlineSize = '600px';
+    root.style.blockSize = '400px';
+    root.innerHTML = `
+      <lm-panel-group layout="stack">
+        <lm-panel-zone name="a" label="A" collapsible>
+          <lm-panel name="a1" heading="A1"><p>A1</p></lm-panel>
+        </lm-panel-zone>
+        <lm-panel-zone name="b" label="B" collapsible>
+          <lm-panel name="b1" heading="B1"><p>B1</p></lm-panel>
+        </lm-panel-zone>
+      </lm-panel-group>
+    `;
+    document.body.append(root);
+    const group = root.querySelector<LmPanelGroup>('lm-panel-group')!;
+    const zones = [...group.querySelectorAll<LmPanelZone>('lm-panel-zone')];
+    await Promise.all([
+      root.updateComplete,
+      group.updateComplete,
+      ...zones.map((zone) => zone.updateComplete),
+    ]);
+    const [source, target] = zones as [LmPanelZone, LmPanelZone];
+    const handle = zoneDragHandle(source);
+    const handleRect = handle.getBoundingClientRect();
+    const contentRect = target.contentRect;
+    if (!contentRect) throw new Error('Missing target content');
+    const onSplit = vi.fn();
+    root.addEventListener('lm-panel-split', onSplit);
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        clientX: handleRect.left + 4,
+        clientY: handleRect.top + 8,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: contentRect.left + contentRect.width / 2,
+        clientY: contentRect.top + 5,
+      }),
+    );
+    await sleep(60);
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    await group.updateComplete;
+    await root.updateComplete;
+
+    expect(root.querySelectorAll('lm-panel-group')).toHaveLength(1);
+    expect([...group.children].filter((child) => child.localName === 'lm-panel-zone')).toHaveLength(
+      3,
+    );
+    const created = [...group.querySelectorAll<LmPanelZone>('lm-panel-zone')].find(
+      (zone) => zone !== source && zone !== target,
+    );
+    expect(created?.panels.map((panel) => panel.name)).toEqual(['a1']);
+    expect(created?.nextElementSibling).toBe(target);
+    expect(onSplit).toHaveBeenCalledWith(
+      expect.objectContaining({
+        detail: expect.objectContaining({ target: 'b', side: 'top', orientation: 'vertical' }),
+      }),
+    );
+  });
+
+  it('expands a collapsed stack section when a panel is dropped into it', async () => {
+    const group = document.createElement('lm-panel-group') as LmPanelGroup;
+    group.layout = 'stack';
+    group.relocatable = true;
+    group.style.inlineSize = '600px';
+    group.style.blockSize = '400px';
+    group.innerHTML = `
+      <lm-panel-zone name="a" label="A" collapsible>
+        <lm-panel name="a1" heading="A1"><p>A1</p></lm-panel>
+      </lm-panel-zone>
+      <lm-panel-zone name="b" label="B" collapsible collapsed>
+        <lm-panel name="b1" heading="B1"><p>B1</p></lm-panel>
+      </lm-panel-zone>
+    `;
+    document.body.append(group);
+    const zones = [...group.querySelectorAll<LmPanelZone>('lm-panel-zone')];
+    await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+    const [source, target] = zones as [LmPanelZone, LmPanelZone];
+    const handle = zoneDragHandle(source);
+    const handleRect = handle.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        clientX: handleRect.left + 4,
+        clientY: handleRect.top + 8,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: targetRect.left + targetRect.width / 2,
+        clientY: targetRect.top + targetRect.height / 2,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    await group.updateComplete;
+    await target.updateComplete;
+
+    expect(target.collapsed).toBe(false);
+    expect(target.panels.map((panel) => panel.name)).toEqual(['b1', 'a1']);
+  });
+
   it('has no axe violations in stack layout', async () => {
     const { group, zones } = createStackGroup();
     await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
