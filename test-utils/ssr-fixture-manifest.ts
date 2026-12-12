@@ -62,6 +62,12 @@ export const SSR_FIXTURE_MANIFEST: Record<string, SsrFixtureManifest> = {
   icon: { tag: 'lm-icon', entry: 'icon' },
   input: { tag: 'lm-input', entry: 'input' },
   list: { tag: 'lm-list', entry: 'list', entries: ['option'] },
+  markdown: {
+    tag: 'lm-markdown',
+    entry: 'markdown',
+    entries: ['code'],
+    properties: { markdown: '# Markdown\n\nHello **world**' },
+  },
   menu: { tag: 'lm-menu', entry: 'menu' },
   'menu-item': { tag: 'lm-menu-item', entry: 'menu' },
   option: { tag: 'lm-option', entry: 'option' },

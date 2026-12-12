@@ -47,6 +47,7 @@
     "./dist/icon/index.js",
     "./dist/input/index.js",
     "./dist/list/index.js",
+    "./dist/markdown/index.js",
     "./dist/menu/index.js",
     "./dist/option/index.js",
     "./dist/phone-input/index.js",
@@ -232,6 +233,10 @@
     "./list": {
       "types": "./dist/list/index.d.ts",
       "import": "./dist/list/index.js"
+    },
+    "./markdown": {
+      "types": "./dist/markdown/index.d.ts",
+      "import": "./dist/markdown/index.js"
     },
     "./menu": {
       "types": "./dist/menu/index.d.ts",

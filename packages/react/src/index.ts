@@ -35,6 +35,7 @@ export { Grid } from './grid.js';
 export { Icon } from './icon.js';
 export { Input } from './input.js';
 export { List } from './list.js';
+export { Markdown } from './markdown.js';
 export { Menu } from './menu.js';
 export { MenuItem } from './menu-item.js';
 export { Option } from './option.js';

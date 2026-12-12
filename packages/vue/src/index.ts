@@ -35,6 +35,7 @@ export { Grid, type GridElement } from './grid.js';
 export { Icon, type IconElement } from './icon.js';
 export { Input, type InputElement } from './input.js';
 export { List, type ListElement } from './list.js';
+export { Markdown, type MarkdownElement } from './markdown.js';
 export { Menu, type MenuElement } from './menu.js';
 export { MenuItem, type MenuItemElement } from './menu-item.js';
 export { Option, type OptionElement } from './option.js';

@@ -6885,6 +6885,113 @@ export const components: ComponentDoc[] = [
     "cssProperties": []
   },
   {
+    "tagName": "lm-markdown",
+    "name": "LmMarkdown",
+    "summary": "Safe Markdown preview with a pluggable parser.",
+    "description": "A safe Markdown preview rendered from a neutral AST.\n\nL1 supports paragraphs, ATX headings, fenced code, nested blockquotes,\nordered and unordered lists, thematic breaks, inline code, emphasis, links,\nimages, autolinks, entities and hard/soft breaks. Raw HTML is rendered as\ntext; links and images use a protocol allowlist. Fenced code uses `lm-code`.\nSet `parser` to replace the built-in L1 parser with another AST producer.",
+    "attributes": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the preview region."
+      },
+      {
+        "name": "markdown",
+        "type": "string",
+        "default": "''",
+        "description": "Markdown source."
+      }
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the preview region."
+      },
+      {
+        "name": "markdown",
+        "type": "string",
+        "default": "''",
+        "description": "Markdown source."
+      },
+      {
+        "name": "parser",
+        "type": "MarkdownParser | undefined",
+        "default": "markdownParser",
+        "description": "Parser override. Defaults to the built-in L1 parser."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-error",
+        "type": "",
+        "default": "",
+        "description": "Emitted when a custom parser throws. The source is shown as a safe fallback."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The preview wrapper."
+      },
+      {
+        "name": "code",
+        "type": "",
+        "default": "",
+        "description": "A fenced code block rendered with `lm-code`."
+      },
+      {
+        "name": "content",
+        "type": "",
+        "default": "",
+        "description": "The rendered document."
+      },
+      {
+        "name": "fallback",
+        "type": "",
+        "default": "",
+        "description": "Raw source shown when a custom parser throws."
+      },
+      {
+        "name": "inline-code",
+        "type": "",
+        "default": "",
+        "description": "An inline code span."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-markdown-code-bg",
+        "type": "",
+        "default": "",
+        "description": "Inline and fenced code background."
+      },
+      {
+        "name": "--lm-markdown-gap",
+        "type": "",
+        "default": "",
+        "description": "Paragraph and block spacing."
+      },
+      {
+        "name": "--lm-markdown-heading-gap",
+        "type": "",
+        "default": "",
+        "description": "Space above headings."
+      },
+      {
+        "name": "--lm-markdown-quote-border",
+        "type": "",
+        "default": "",
+        "description": "Blockquote accent border."
+      }
+    ]
+  },
+  {
     "tagName": "lm-menu",
     "name": "LmMenu",
     "summary": "Navigation menu with adaptive presentation and nested submenus.",
