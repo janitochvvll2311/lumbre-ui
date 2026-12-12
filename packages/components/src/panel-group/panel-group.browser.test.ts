@@ -840,9 +840,16 @@ describe('lm-panel-group in the browser', () => {
     const gap = parseFloat(getComputedStyle(first).paddingBlockEnd);
 
     trigger.click();
-    await sleep(80);
+    await sleep(30);
 
-    expect(first.getAnimations().length).toBeGreaterThan(0);
+    const animations = first.getAnimations();
+    expect(animations.length).toBeGreaterThan(0);
+    for (const animation of animations) {
+      animation.pause();
+      await animation.ready;
+      animation.currentTime = 100;
+    }
+    await new Promise((resolve) => requestAnimationFrame(resolve));
     const mid = first.getBoundingClientRect();
     expect(mid.height).toBeGreaterThan(chromeHeight + gap);
     expect(mid.height).toBeLessThan(fullHeight);
@@ -850,6 +857,7 @@ describe('lm-panel-group in the browser', () => {
       second.getBoundingClientRect().top + 1,
     );
 
+    for (const animation of animations) animation.play();
     await sleep(560);
     expect(first.getBoundingClientRect().height).toBeCloseTo(chromeHeight + gap, 0);
     expect(first.shadowRoot?.querySelector('[part~="panels"]')?.hasAttribute('hidden')).toBe(true);

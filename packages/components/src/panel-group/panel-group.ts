@@ -1158,21 +1158,12 @@ export class LmPanelGroup extends LumbreElement {
   private readonly handleZoneCollapse = (event: Event): void => {
     if (this.layout !== 'stack') return;
     const detail = (event as CustomEvent<{ name?: string; collapsed?: boolean }>).detail;
-    if (!detail) return;
-    if (detail.collapsed) {
-      queueMicrotask(() => this.requestUpdate());
-      return;
-    }
+    if (!detail || detail.collapsed || !this.single) return;
     const section = this.stackSections.find((candidate) => candidate.name === detail.name);
     if (!section) return;
     queueMicrotask(() => {
       if (event.defaultPrevented) return;
-      if (!this.single) {
-        this.requestUpdate();
-        return;
-      }
       this.stackDisclosure.request(section, true);
-      this.requestUpdate();
       void section.updateComplete.then(() => section.scrollIntoView({ block: 'nearest' }));
     });
   };
