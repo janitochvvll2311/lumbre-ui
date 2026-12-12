@@ -86,6 +86,7 @@ export const panelStyles = css`
     display: flex;
     flex-direction: column;
     min-block-size: 0;
+    overflow: hidden;
   }
 
   :host([panel-mode='stack']) .resize-handle {

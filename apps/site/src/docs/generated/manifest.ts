@@ -6573,6 +6573,12 @@ export const components: ComponentDoc[] = [
         "type": "number",
         "default": "",
         "description": "Percentage size assigned by a stack zone."
+      },
+      {
+        "name": "stackAnimating",
+        "type": "boolean",
+        "default": "false",
+        "description": ""
       }
     ],
     "properties": [
@@ -6683,6 +6689,12 @@ export const components: ComponentDoc[] = [
         "type": "number",
         "default": "",
         "description": "Percentage size assigned by a stack zone."
+      },
+      {
+        "name": "stackAnimating",
+        "type": "boolean",
+        "default": "false",
+        "description": ""
       }
     ],
     "events": [

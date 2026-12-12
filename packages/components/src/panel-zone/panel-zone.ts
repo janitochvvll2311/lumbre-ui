@@ -5,6 +5,8 @@ import {
   defineElement,
   DisclosureGroupController,
   LumbreElement,
+  parseDuration,
+  prefersReducedMotion,
   ReorderGesture,
   ResizeGesture,
   TabsController,
@@ -142,10 +144,17 @@ export class LmPanelZone extends LumbreElement {
     },
     focus: (panel) => panel.focusSummary(),
   });
+  private readonly panelExpanded = new Map<LmPanel, boolean>();
+  private readonly panelGrow = new Map<LmPanel, number>();
+  private stackAnimations: Animation[] = [];
+  private stackAnimationToken = 0;
   private readonly resizable = new ResizeGesture(this, {
     orientation: () => 'vertical',
     origin: () => this,
-    onStart: () => this.capturePanelSizes(),
+    onStart: () => {
+      this.cancelStackAnimation();
+      this.capturePanelSizes();
+    },
     onResize: (index, delta) => this.resizePanelPair(index, delta),
     onEnd: () => this.endPanelResize(),
   });
@@ -381,6 +390,8 @@ export class LmPanelZone extends LumbreElement {
   releasePanel(name: string): void {
     const panel = this.panels.find((candidate) => candidate.name === name);
     if (!panel) return;
+    this.resetStackStyles(panel);
+
     const tab = this.tabElements.find((candidate) => candidate.name === name);
     if (!tab) return;
 
@@ -634,11 +645,35 @@ export class LmPanelZone extends LumbreElement {
 
   private syncStackPanels(panels: LmPanel[]): void {
     if (this.layout !== 'stack') {
-      for (const panel of panels) {
-        panel.style.removeProperty('flex');
-        panel.resizeHandle = '';
-      }
+      this.cancelStackAnimation();
+      this.panelExpanded.clear();
+      this.panelGrow.clear();
+      for (const panel of panels) this.resetStackStyles(panel);
       return;
+    }
+
+    const previousExpanded = new Map(this.panelExpanded);
+    const fromGrow = new Map<LmPanel, number>();
+    let changed = false;
+    for (const panel of panels) {
+      const next = !panel.collapsed;
+      const previous = previousExpanded.get(panel);
+      const grow = this.panelGrow.get(panel);
+      fromGrow.set(
+        panel,
+        typeof grow === 'number' ? grow : previous === true ? Math.max(0, panel.size) : 0,
+      );
+      if (previous === undefined) this.panelExpanded.set(panel, next);
+      else if (previous !== next) {
+        changed = true;
+        this.panelExpanded.set(panel, next);
+      }
+    }
+    for (const panel of [...this.panelExpanded.keys()]) {
+      if (panels.includes(panel)) continue;
+      this.panelExpanded.delete(panel);
+      this.panelGrow.delete(panel);
+      this.resetStackStyles(panel);
     }
 
     const expanded = panels.filter((panel) => !panel.collapsed);
@@ -649,21 +684,139 @@ export class LmPanelZone extends LumbreElement {
       if (known.length !== expanded.length || total <= 0) {
         const each = 100 / expanded.length;
         for (const panel of expanded) panel.size = each;
-      } else if (Math.abs(total - 100) > 0.01) {
+      } else if (expanded.length === panels.length && Math.abs(total - 100) > 0.01) {
+        // Keep the stored ratios while some panels are collapsed so reopening
+        // restores the previous distribution instead of compressing it.
         const scale = 100 / total;
         for (const panel of expanded) panel.size = Math.max(0, panel.size) * scale;
       }
     }
 
+    this.cancelStackAnimation();
+    if (changed && this.hasUpdated && this.canAnimateStack(panels)) {
+      this.animateStackPanels(panels, expanded, previousExpanded, fromGrow);
+      return;
+    }
+    this.applyStackPanels(panels, expanded);
+  }
+
+  private canAnimateStack(panels: LmPanel[]): boolean {
+    if (prefersReducedMotion()) return false;
+    const first = panels[0];
+    return Boolean(first && typeof first.animate === 'function');
+  }
+
+  private resetStackStyles(panel: LmPanel): void {
+    panel.style.removeProperty('flex');
+    panel.style.removeProperty('min-block-size');
+    panel.style.removeProperty('block-size');
+    panel.resizeHandle = '';
+    panel.stackAnimating = false;
+  }
+
+  private applyStackPanels(panels: LmPanel[], expanded: LmPanel[]): void {
+    const expandedSet = new Set(expanded);
+    for (const panel of panels) {
+      const grow = panel.collapsed ? 0 : Math.max(0, panel.size);
+      panel.stackAnimating = false;
+      panel.style.removeProperty('min-block-size');
+      panel.resizeHandle = '';
+      if (panel.collapsed) {
+        const header = panel.shadowRoot?.querySelector<HTMLElement>('[part~="header"]');
+        panel.style.flex = '0 0 auto';
+        panel.style.blockSize = `${header?.offsetHeight ?? 0}px`;
+      } else {
+        panel.style.removeProperty('block-size');
+        panel.style.flex = `${grow} 1 0%`;
+      }
+      this.panelGrow.set(panel, grow);
+    }
     expanded.forEach((panel, index) => {
-      panel.style.flex = `${Math.max(0, panel.size)} 1 0%`;
       panel.resizeHandle = index < expanded.length - 1 ? 'vertical' : '';
     });
     for (const panel of panels) {
-      if (panel.collapsed) {
+      if (!expandedSet.has(panel)) panel.resizeHandle = '';
+    }
+  }
+
+  private animateStackPanels(
+    panels: LmPanel[],
+    expanded: LmPanel[],
+    previousExpanded: Map<LmPanel, boolean>,
+    fromGrow: Map<LmPanel, number>,
+  ): void {
+    const styles = getComputedStyle(this);
+    const duration = parseDuration(styles.getPropertyValue('--lm-panel-stack-duration'), 160);
+    const easing = styles.getPropertyValue('--lm-panel-stack-easing').trim() || 'ease';
+    if (duration <= 0) {
+      this.applyStackPanels(panels, expanded);
+      return;
+    }
+
+    const token = ++this.stackAnimationToken;
+    const targetGrow = new Map<LmPanel, number>();
+    for (const panel of panels) {
+      targetGrow.set(panel, panel.collapsed ? 0 : Math.max(0, panel.size));
+    }
+
+    for (const panel of panels) {
+      const from = fromGrow.get(panel) ?? targetGrow.get(panel) ?? 0;
+      const target = targetGrow.get(panel) ?? 0;
+      const wasExpanded = previousExpanded.get(panel);
+      const opening = wasExpanded !== true && !panel.collapsed;
+      const closing = wasExpanded === true && panel.collapsed;
+      const header = panel.shadowRoot?.querySelector<HTMLElement>('[part~="header"]');
+      const minHeight = header?.offsetHeight ?? 0;
+
+      panel.stackAnimating = closing;
+      if (!closing && panel.collapsed) {
+        panel.style.removeProperty('min-block-size');
         panel.style.flex = '0 0 auto';
         panel.resizeHandle = '';
+        this.panelGrow.set(panel, 0);
+        continue;
       }
+      if (closing || opening) {
+        panel.style.minBlockSize = `${minHeight}px`;
+      } else {
+        panel.style.removeProperty('min-block-size');
+      }
+      panel.resizeHandle = '';
+      panel.style.removeProperty('block-size');
+      panel.style.flex = `${from} 1 0%`;
+
+      if (Math.abs(from - target) < 0.01) {
+        this.panelGrow.set(panel, target);
+        continue;
+      }
+      const animation = panel.animate([{ flexGrow: from }, { flexGrow: target }], {
+        duration,
+        easing,
+        fill: 'none',
+      });
+      this.stackAnimations.push(animation);
+    }
+
+    expanded.forEach((panel, index) => {
+      panel.resizeHandle = index < expanded.length - 1 ? 'vertical' : '';
+    });
+
+    const animations = this.stackAnimations;
+    Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+      if (token !== this.stackAnimationToken) return;
+      this.stackAnimations = [];
+      this.applyStackPanels(panels, expanded);
+    });
+  }
+
+  private cancelStackAnimation(): void {
+    if (this.stackAnimations.length === 0) return;
+    this.stackAnimationToken += 1;
+    for (const animation of this.stackAnimations) animation.cancel();
+    this.stackAnimations = [];
+    for (const panel of this.panels) {
+      panel.stackAnimating = false;
+      panel.style.removeProperty('min-block-size');
     }
   }
 

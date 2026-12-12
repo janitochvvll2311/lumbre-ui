@@ -148,7 +148,8 @@ Collapse is self-contained: the panel toggles locally unless a parent cancels
   button. Close, detach and `actions` stay outside the trigger, so focusable
   controls are never nested inside an interactive summary. The content scrolls
   inside the panel, not in the zone.
-- Stack disclosure animation uses the shared `DisclosureController` from core.
+- The zone animates the panel box with `flex-grow`; the panel keeps its content
+  mounted and marks it `inert` once the collapsed animation finishes.
 - The panel header is hidden in tab mode.
 - `lazy` defers light DOM content until `selected` becomes true.
 - Close and detach controls are only shown when explicitly enabled.

@@ -18302,10 +18302,42 @@
             },
             {
               "kind": "field",
+              "name": "panelExpanded",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<LmPanel, boolean>()"
+            },
+            {
+              "kind": "field",
+              "name": "panelGrow",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<LmPanel, number>()"
+            },
+            {
+              "kind": "field",
+              "name": "stackAnimations",
+              "type": {
+                "text": "Animation[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "stackAnimationToken",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
               "name": "resizable",
               "privacy": "private",
               "readonly": true,
-              "default": "new ResizeGesture(this, { orientation: () => 'vertical', origin: () => this, onStart: () => this.capturePanelSizes(), onResize: (index, delta) => this.resizePanelPair(index, delta), onEnd: () => this.endPanelResize(), })"
+              "default": "new ResizeGesture(this, { orientation: () => 'vertical', origin: () => this, onStart: () => { this.cancelStackAnimation(); this.capturePanelSizes(); }, onResize: (index, delta) => this.resizePanelPair(index, delta), onEnd: () => this.endPanelResize(), })"
             },
             {
               "kind": "field",
@@ -18646,6 +18678,112 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "canAnimateStack",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "panels",
+                  "type": {
+                    "text": "LmPanel[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "resetStackStyles",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "panel",
+                  "type": {
+                    "text": "LmPanel"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "applyStackPanels",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "panels",
+                  "type": {
+                    "text": "LmPanel[]"
+                  }
+                },
+                {
+                  "name": "expanded",
+                  "type": {
+                    "text": "LmPanel[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "animateStackPanels",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "panels",
+                  "type": {
+                    "text": "LmPanel[]"
+                  }
+                },
+                {
+                  "name": "expanded",
+                  "type": {
+                    "text": "LmPanel[]"
+                  }
+                },
+                {
+                  "name": "previousExpanded",
+                  "type": {
+                    "text": "Map<LmPanel, boolean>"
+                  }
+                },
+                {
+                  "name": "fromGrow",
+                  "type": {
+                    "text": "Map<LmPanel, number>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "cancelStackAnimation",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
@@ -19421,13 +19559,6 @@
               "default": "new LazyContentController(this, { active: () => this.lazy && this.selected, })"
             },
             {
-              "kind": "field",
-              "name": "disclosure",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new DisclosureController({ host: this, open: () => !this.hasDisclosure || !this.collapsed, panel: () => (this.hasDisclosure ? this.contentElement : null), })"
-            },
-            {
               "kind": "method",
               "name": "focusSummary",
               "return": {
@@ -19481,6 +19612,10 @@
                   "type": {
                     "text": "boolean"
                   }
+                },
+                {
+                  "name": "inert",
+                  "default": "false"
                 }
               ]
             },
@@ -19489,15 +19624,6 @@
               "name": "hasDisclosure",
               "type": {
                 "text": "boolean"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "contentElement",
-              "type": {
-                "text": "HTMLElement | null"
               },
               "privacy": "private",
               "readonly": true
@@ -19549,6 +19675,16 @@
               "default": "''",
               "attribute": "resize-handle",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "stackAnimating",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "stackAnimating"
             }
           ],
           "events": [
@@ -19729,6 +19865,14 @@
               },
               "default": "''",
               "fieldName": "resizeHandle"
+            },
+            {
+              "name": "stackAnimating",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "stackAnimating"
             }
           ],
           "superclass": {

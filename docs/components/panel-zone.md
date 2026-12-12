@@ -116,6 +116,8 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 | `--lm-panel-zone-tab-height`    | Tab strip minimum height                           |
 | `--lm-panel-zone-stack-gap`     | Space between panels; defaults to the divider size |
 | `--lm-panel-zone-stack-padding` | Stack padding                                      |
+| `--lm-panel-stack-duration`     | Stack collapse/expand duration (default 160ms)     |
+| `--lm-panel-stack-easing`       | Stack collapse/expand easing                       |
 
 ## Behavior
 
@@ -132,9 +134,12 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
   from the heading instead of `aria-labelledby`, because tabs live in the zone
   shadow root and panels are light-DOM children.
 - Stack layout uses `panel-mode="stack"` and keeps every header visible. Several panels can stay expanded; set `single` to restrict the stack to one active panel.
-- Stack panels use the shared `DisclosureController` from core and a dedicated
-  trigger button. Actions and close controls stay outside the trigger. Content
-  scrolls inside each expanded panel instead of the zone.
+- Stack panels use a dedicated trigger button. Actions and close controls stay
+  outside the trigger. Content scrolls inside each expanded panel instead of the
+  zone.
+- The zone animates the panel box with `flex-grow`, so the remaining panels grow
+  or shrink in place. Collapsed content stays mounted during the transition and
+  becomes `inert` when the animation finishes.
 - Expanded stack panels get percentage `size` values and a resize divider
   between them. The zone owns the vertical gesture, the min/max clamps and the
   `lm-panel-resize` event.

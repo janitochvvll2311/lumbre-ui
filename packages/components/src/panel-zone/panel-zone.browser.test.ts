@@ -78,6 +78,56 @@ describe('lm-panel-zone in the browser', () => {
     expect(panels[1]?.size).toBeLessThan(50);
   });
 
+  it('animates stack collapse without overflowing and restores the split', async () => {
+    const zone = document.createElement('lm-panel-zone') as LmPanelZone;
+    zone.name = 'stack';
+    zone.label = 'Stack';
+    zone.layout = 'stack';
+    zone.style.cssText = 'inline-size: 320px; block-size: 320px; --lm-panel-stack-duration: 800ms';
+    zone.innerHTML = `
+      <lm-panel name="one" heading="One" collapsible><p style="height: 400px">One</p></lm-panel>
+      <lm-panel name="two" heading="Two" collapsible><p style="height: 400px">Two</p></lm-panel>
+    `;
+    document.body.append(zone);
+    const panels = [...zone.querySelectorAll<LmPanel>('lm-panel')];
+    const [first, second] = panels;
+    await Promise.all([zone.updateComplete, ...panels.map((panel) => panel.updateComplete)]);
+    const header = first?.shadowRoot?.querySelector<HTMLElement>('[part~="header"]');
+    const trigger = first?.shadowRoot?.querySelector<HTMLButtonElement>(
+      '[part~="disclosure-trigger"]',
+    );
+    if (!first || !second || !header || !trigger) throw new Error('Missing stack elements');
+    const headerHeight = header.getBoundingClientRect().height;
+    const fullHeight = first.getBoundingClientRect().height;
+    const zoneRect = zone.getBoundingClientRect();
+
+    trigger.click();
+    await new Promise((resolve) => setTimeout(resolve, 100));
+
+    expect(first.getAnimations().length).toBeGreaterThan(0);
+    const middle = first.getBoundingClientRect();
+    expect(middle.height).toBeGreaterThan(headerHeight);
+    expect(middle.height).toBeLessThan(fullHeight);
+    expect(middle.bottom).toBeLessThanOrEqual(zoneRect.bottom + 1);
+    expect(first.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      second.getBoundingClientRect().top,
+    );
+
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    expect(first.getBoundingClientRect().height).toBeCloseTo(headerHeight, 0);
+    expect(first.shadowRoot?.querySelector('[part~="content"]')?.hasAttribute('hidden')).toBe(true);
+
+    trigger.click();
+    await new Promise((resolve) => setTimeout(resolve, 900));
+
+    expect(first.size).toBeCloseTo(50, 1);
+    expect(second.size).toBeCloseTo(50, 1);
+    expect(first.getBoundingClientRect().height).toBeCloseTo(
+      second.getBoundingClientRect().height,
+      0,
+    );
+  });
+
   it('reorders stack panels by dragging a header', async () => {
     const zone = document.createElement('lm-panel-zone') as LmPanelZone;
     zone.name = 'stack';

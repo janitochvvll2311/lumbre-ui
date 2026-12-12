@@ -219,6 +219,29 @@ describe('lm-panel-zone', () => {
     }
   });
 
+  it('clears stack sizing when a panel leaves the zone', async () => {
+    const { zone, panels } = createTwoPanelStackZone();
+    await settle(zone, panels);
+    const panel = panels[0]!;
+    expect(panel.style.flex).not.toBe('');
+
+    zone.releasePanel(panel.name);
+
+    expect(panel.style.flex).toBe('');
+    expect(panel.style.blockSize).toBe('');
+    expect(panel.resizeHandle).toBe('');
+
+    zone.append(panel);
+    await settle(zone, panels);
+    panel.remove();
+    await settle(zone, panels);
+
+    expect(panel.style.flex).toBe('');
+    expect(panel.style.minBlockSize).toBe('');
+    expect(panel.style.blockSize).toBe('');
+    expect(panel.resizeHandle).toBe('');
+  });
+
   it('clears stack sizing when switching to tabs', async () => {
     const { zone, panels } = createTwoPanelStackZone();
     await settle(zone, panels);
