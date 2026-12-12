@@ -4,6 +4,7 @@ import './styles.css';
 import { components, type ApiRow, type ComponentDoc } from './generated/manifest.js';
 import { groups, pages, type DocPage } from './generated/docs.js';
 import { renderMarkdown } from './markdown.js';
+import { hydrateCodeBlocks } from './code-blocks.js';
 
 const REPOSITORY = 'https://github.com/janitochvvll2311/lumbre-ui';
 const root = document.querySelector<HTMLElement>('#app');
@@ -359,6 +360,9 @@ function renderApp(): void {
     `,
     app,
   );
+
+  const main = app.querySelector('main');
+  if (main) hydrateCodeBlocks(main);
 
   if (route.anchor) {
     requestAnimationFrame(() => {
