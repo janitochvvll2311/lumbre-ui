@@ -88,6 +88,9 @@ describe('lm-timezone-list in the browser', () => {
 
   it('has no axe violations', async () => {
     const list = createList({ value: 'Europe/Madrid', label: 'Time zone' });
+    // Theme changes animate the option background. Disable the transition so
+    // axe never samples the intermediate color pair.
+    list.style.setProperty('--lm-duration-fast', '0ms');
     await list.updateComplete;
     await nextFrame();
 
