@@ -1,3 +1,4 @@
+import { parseFragment as parseHtmlFragment } from 'parse5';
 import { components } from './generated/manifest.js';
 
 /** Framework variants shown in a documentation code group. */
@@ -12,6 +13,36 @@ export interface FrameworkVariant {
   /** Source shown in the `lm-code` panel. */
   code: string;
 }
+
+interface HtmlAttribute {
+  name: string;
+  value: string;
+}
+
+interface HtmlText {
+  nodeName: '#text';
+  value: string;
+}
+
+interface HtmlComment {
+  nodeName: '#comment';
+  data: string;
+}
+
+interface HtmlFragment {
+  nodeName: string;
+  childNodes: HtmlNode[];
+}
+
+interface HtmlElement {
+  nodeName: string;
+  tagName: string;
+  attrs?: HtmlAttribute[];
+  childNodes?: HtmlNode[];
+  content?: HtmlFragment;
+}
+
+type HtmlNode = HtmlElement | HtmlText | HtmlComment;
 
 const COMPONENT_NAMES = new Map(
   components.map((component) => [component.tagName, component.name.replace(/^Lm/, '')]),
@@ -119,8 +150,8 @@ export function isComponentUsage(source: string): boolean {
 /**
  * Creates the HTML, Lit, React and Vue variants of a markup example.
  *
- * HTML and Lit keep the authored source verbatim. React and Vue are parsed with
- * the DOM, so nesting, attributes and text follow the browser's normalization
+ * HTML and Lit keep the authored source verbatim. React and Vue are parsed into
+ * a small HTML tree, so nesting, attributes and text follow HTML normalization
  * while custom elements become their generated wrapper components.
  */
 export function generateVariants(source: string): FrameworkVariant[] {
@@ -134,14 +165,20 @@ export function generateVariants(source: string): FrameworkVariant[] {
   ];
 }
 
-function parseFragment(source: string): DocumentFragment {
-  // The source is a documentation fence authored in this repository; parsing it
-  // only produces text variants for lm-code and is never rendered as page HTML.
-  // codeql[js/xss-through-dom]
-  const parsed = new DOMParser().parseFromString(source, 'text/html');
-  const fragment = document.createDocumentFragment();
-  fragment.append(...parsed.body.childNodes);
-  return fragment;
+function parseFragment(source: string): HtmlFragment {
+  return parseHtmlFragment(source) as unknown as HtmlFragment;
+}
+
+function isElement(node: HtmlNode): node is HtmlElement {
+  return 'tagName' in node;
+}
+
+function isText(node: HtmlNode): node is HtmlText {
+  return node.nodeName === '#text';
+}
+
+function isCustomElement(element: HtmlElement): boolean {
+  return element.tagName.toLowerCase().startsWith('lm-');
 }
 
 function wrapperName(tagName: string): string {
@@ -156,15 +193,26 @@ function wrapperName(tagName: string): string {
     .join('');
 }
 
-function isCustomElement(element: Element): boolean {
-  return element.tagName.toLowerCase().startsWith('lm-');
+function allElements(fragment: HtmlFragment): HtmlElement[] {
+  const result: HtmlElement[] = [];
+
+  const visit = (node: HtmlNode): void => {
+    if (!isElement(node)) return;
+    result.push(node);
+    for (const child of nodeChildren(node)) visit(child);
+  };
+
+  for (const child of fragment.childNodes) visit(child);
+  return result;
 }
 
-function componentNames(fragment: DocumentFragment): string[] {
+function componentNames(fragment: HtmlFragment): string[] {
   const names = new Set<string>();
-  for (const element of fragment.querySelectorAll('*')) {
+
+  for (const element of allElements(fragment)) {
     if (isCustomElement(element)) names.add(wrapperName(element.tagName.toLowerCase()));
   }
+
   return [...names].sort((a, b) => a.localeCompare(b));
 }
 
@@ -222,57 +270,82 @@ function vueVariant(html: string): string {
  * native `slot` attribute, so the generator groups siblings by slot name and
  * moves them into one template per name.
  */
-function groupVueSlots(fragment: DocumentFragment): void {
-  for (const parent of fragment.querySelectorAll('*')) {
-    const groups = new Map<string, Element[]>();
+function groupVueSlots(fragment: HtmlFragment): void {
+  for (const parent of allElements(fragment)) {
+    const groups = new Map<string, HtmlElement[]>();
 
-    for (const child of [...parent.children]) {
-      const slot = child.getAttribute('slot');
+    for (const child of nodeChildren(parent)) {
+      if (!isElement(child)) continue;
+      const slot = attributeOf(child, 'slot');
       if (!slot) continue;
-      child.removeAttribute('slot');
+
+      child.attrs = (child.attrs ?? []).filter((attribute) => attribute.name !== 'slot');
       const elements = groups.get(slot);
       if (elements) elements.push(child);
       else groups.set(slot, [child]);
     }
 
     for (const [slot, elements] of groups) {
-      const marker = document.createComment('');
-      elements[0]?.before(marker);
+      const siblings = nodeChildren(parent);
+      const index = siblings.indexOf(elements[0]!);
+      const template: HtmlElement = {
+        nodeName: 'template',
+        tagName: 'template',
+        attrs: [{ name: `v-slot:${slot}`, value: '' }],
+        childNodes: [],
+        content: { nodeName: '#document-fragment', childNodes: elements },
+      };
 
-      const template = document.createElement('template');
-      template.setAttribute(`v-slot:${slot}`, '');
-      for (const element of elements) template.content.append(element);
-      marker.replaceWith(template);
+      replaceChildren(
+        parent,
+        siblings.filter((sibling) => !elements.includes(sibling as HtmlElement)),
+      );
+      nodeChildren(parent).splice(index, 0, template);
     }
   }
 }
 
-function childElements(parent: ParentNode): Element[] {
-  return [...parent.childNodes].filter((node): node is Element => node.nodeType === 1);
+function nodeChildren(element: HtmlElement): HtmlNode[] {
+  if (element.tagName.toLowerCase() === 'template' && element.content) {
+    return element.content.childNodes;
+  }
+
+  return element.childNodes ?? [];
 }
 
-function childrenOf(element: Element): Node[] {
-  const children =
-    element.tagName === 'TEMPLATE'
-      ? [...(element as HTMLTemplateElement).content.childNodes]
-      : [...element.childNodes];
+function replaceChildren(element: HtmlElement, children: HtmlNode[]): void {
+  if (element.tagName.toLowerCase() === 'template' && element.content) {
+    element.content.childNodes = children;
+    return;
+  }
 
-  return children.filter(
-    (node) =>
-      node.nodeType === 1 || (node.nodeType === 3 && (node.textContent ?? '').trim() !== ''),
+  element.childNodes = children;
+}
+
+function childElements(fragment: HtmlFragment): HtmlElement[] {
+  return fragment.childNodes.filter(isElement);
+}
+
+function childrenOf(element: HtmlElement): HtmlNode[] {
+  return nodeChildren(element).filter(
+    (node) => isElement(node) || (isText(node) && node.value.trim() !== ''),
   );
 }
 
-function serializeNode(node: Node, target: 'react' | 'vue', depth: number): string {
+function attributeOf(element: HtmlElement, name: string): string | undefined {
+  return element.attrs?.find((attribute) => attribute.name === name)?.value;
+}
+
+function serializeNode(node: HtmlNode, target: 'react' | 'vue', depth: number): string {
   const pad = '  '.repeat(depth);
 
-  if (node.nodeType === 3) {
-    return `${pad}${escapeText(collapseWhitespace(node.textContent ?? ''), target)}`;
+  if (isText(node)) {
+    return `${pad}${escapeText(collapseWhitespace(node.value), target)}`;
   }
 
-  if (node.nodeType !== 1) return '';
+  if (!isElement(node)) return '';
 
-  const element = node as Element;
+  const element = node;
   const tag = target === 'react' ? reactTag(element) : vueTag(element);
   const attributes = serializeAttributes(element, target);
   const children = childrenOf(element);
@@ -283,9 +356,9 @@ function serializeNode(node: Node, target: 'react' | 'vue', depth: number): stri
     return `${pad}${selfClosing ? `${open} />` : `${open}></${tag}>`}`;
   }
 
-  if (children.every((child) => child.nodeType === 3)) {
+  if (children.every(isText)) {
     const text = escapeText(
-      collapseWhitespace(children.map((child) => child.textContent ?? '').join(' ')),
+      collapseWhitespace(children.map((child) => child.value).join(' ')),
       target,
     );
     return `${pad}${open}>${text}</${tag}>`;
@@ -299,30 +372,30 @@ function serializeNode(node: Node, target: 'react' | 'vue', depth: number): stri
   return `${pad}${open}>\n${inner}\n${pad}</${tag}>`;
 }
 
-function reactTag(element: Element): string {
+function reactTag(element: HtmlElement): string {
   return isCustomElement(element)
     ? wrapperName(element.tagName.toLowerCase())
     : element.tagName.toLowerCase();
 }
 
-function vueTag(element: Element): string {
+function vueTag(element: HtmlElement): string {
   return isCustomElement(element)
     ? wrapperName(element.tagName.toLowerCase())
     : element.tagName.toLowerCase();
 }
 
-function isSelfClosingInVue(element: Element): boolean {
+function isSelfClosingInVue(element: HtmlElement): boolean {
   return isCustomElement(element) || VOID_ELEMENTS.has(element.tagName.toLowerCase());
 }
 
-function serializeAttributes(element: Element, target: 'react' | 'vue'): string {
-  return [...element.attributes]
+function serializeAttributes(element: HtmlElement, target: 'react' | 'vue'): string {
+  return (element.attrs ?? [])
     .map((attribute) => serializeAttribute(attribute, target))
     .filter(Boolean)
     .join('');
 }
 
-function serializeAttribute(attribute: Attr, target: 'react' | 'vue'): string {
+function serializeAttribute(attribute: HtmlAttribute, target: 'react' | 'vue'): string {
   const name =
     target === 'react' ? reactAttributeName(attribute.name) : vueAttributeName(attribute.name);
   const value = attribute.value;
