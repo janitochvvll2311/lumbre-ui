@@ -1748,6 +1748,456 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-code-editor",
+    "name": "LmCodeEditor",
+    "summary": "Text and code editor with pluggable engines.",
+    "description": "A text and code editor with a built-in textarea engine and pluggable engine\nadapters.\n\nThe built-in engine renders a highlighted overlay when a highlighter is\nregistered; without one it remains a plain textarea with an optional gutter.\nExternal engines are registered by the application and never bundled. The\ncomponent never persists anything: it emits `lm-save` and the application\nwrites the value, then clears `dirty`.",
+    "attributes": [
+      {
+        "name": "adapter",
+        "type": "string",
+        "default": "''",
+        "description": "Explicit engine adapter id. Empty or `textarea` uses the built-in engine."
+      },
+      {
+        "name": "dirty",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the editor has unsaved changes."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown below the surface."
+      },
+      {
+        "name": "indent-size",
+        "type": "number",
+        "default": "2",
+        "description": "Number of spaces inserted by Tab."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the editor region."
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "default": "''",
+        "description": "Explicit language id or alias."
+      },
+      {
+        "name": "line-numbers",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows a logical line-number gutter."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the loading overlay."
+      },
+      {
+        "name": "mime-type",
+        "type": "string",
+        "default": "''",
+        "description": "MIME type used for language detection."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "File name used for language detection."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the content visible."
+      },
+      {
+        "name": "tab-behavior",
+        "type": "CodeEditorTabBehavior",
+        "default": "'indent'",
+        "description": "Whether Tab indents or moves focus."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Current source value."
+      },
+      {
+        "name": "wrap",
+        "type": "boolean",
+        "default": "false",
+        "description": "Wraps long lines. Disables the highlighted overlay and gutter."
+      }
+    ],
+    "properties": [
+      {
+        "name": "adapter",
+        "type": "string",
+        "default": "''",
+        "description": "Explicit engine adapter id. Empty or `textarea` uses the built-in engine."
+      },
+      {
+        "name": "adapters",
+        "type": "readonly CodeEditorAdapter[]",
+        "default": "[]",
+        "description": "Instance engine adapters."
+      },
+      {
+        "name": "dirty",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the editor has unsaved changes."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown below the surface."
+      },
+      {
+        "name": "file",
+        "type": "File | undefined",
+        "default": "undefined",
+        "description": "File used for name and MIME detection only. Its contents are never read."
+      },
+      {
+        "name": "highlighter",
+        "type": "CodeHighlighter | undefined",
+        "default": "undefined",
+        "description": "Instance highlighter override."
+      },
+      {
+        "name": "indentSize",
+        "type": "number",
+        "default": "2",
+        "description": "Number of spaces inserted by Tab."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the editor region."
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "default": "''",
+        "description": "Explicit language id or alias."
+      },
+      {
+        "name": "lineNumbers",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows a logical line-number gutter."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the loading overlay."
+      },
+      {
+        "name": "mimeType",
+        "type": "string",
+        "default": "''",
+        "description": "MIME type used for language detection."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "File name used for language detection."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the content visible."
+      },
+      {
+        "name": "resolvedLanguage",
+        "type": "string",
+        "default": "",
+        "description": "Resolved canonical language id."
+      },
+      {
+        "name": "saveShortcut",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether Ctrl/Cmd+S emits `lm-save`. Defaults to `true`."
+      },
+      {
+        "name": "selection",
+        "type": "CodeEditorSelection",
+        "default": "",
+        "description": "Latest selection information."
+      },
+      {
+        "name": "tabBehavior",
+        "type": "CodeEditorTabBehavior",
+        "default": "'indent'",
+        "description": "Whether Tab indents or moves focus."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Current source value."
+      },
+      {
+        "name": "wrap",
+        "type": "boolean",
+        "default": "false",
+        "description": "Wraps long lines. Disables the highlighted overlay and gutter."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the textarea commits a value. Detail: `{ value }`."
+      },
+      {
+        "name": "lm-error",
+        "type": "",
+        "default": "",
+        "description": "Emitted when a requested adapter cannot mount."
+      },
+      {
+        "name": "lm-input",
+        "type": "",
+        "default": "",
+        "description": "Emitted on every user edit. Detail: `{ value, dirty }`."
+      },
+      {
+        "name": "lm-save",
+        "type": "",
+        "default": "",
+        "description": "Emitted on Ctrl/Cmd+S. Detail: `{ value }`."
+      },
+      {
+        "name": "lm-selection-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the selection changes."
+      }
+    ],
+    "slots": [
+      {
+        "name": "actions",
+        "type": "",
+        "default": "",
+        "description": "Optional actions aligned to the end of the header."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "Optional title or heading content."
+      },
+      {
+        "name": "status",
+        "type": "",
+        "default": "",
+        "description": "Extra status content."
+      },
+      {
+        "name": "toolbar",
+        "type": "",
+        "default": "",
+        "description": "Optional actions above the editor."
+      }
+    ],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The editor wrapper."
+      },
+      {
+        "name": "dirty",
+        "type": "",
+        "default": "",
+        "description": "Unsaved-changes indicator."
+      },
+      {
+        "name": "editor",
+        "type": "",
+        "default": "",
+        "description": "The textarea and highlight wrapper."
+      },
+      {
+        "name": "engine",
+        "type": "",
+        "default": "",
+        "description": "Host for an external engine."
+      },
+      {
+        "name": "gutter",
+        "type": "",
+        "default": "",
+        "description": "Line-number gutter."
+      },
+      {
+        "name": "gutter-track",
+        "type": "",
+        "default": "",
+        "description": "Scrollable gutter content."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "Header row."
+      },
+      {
+        "name": "highlight",
+        "type": "",
+        "default": "",
+        "description": "The highlighted overlay."
+      },
+      {
+        "name": "loading",
+        "type": "",
+        "default": "",
+        "description": "Loading overlay."
+      },
+      {
+        "name": "message",
+        "type": "",
+        "default": "",
+        "description": "Error message."
+      },
+      {
+        "name": "status",
+        "type": "",
+        "default": "",
+        "description": "Status row."
+      },
+      {
+        "name": "status-language",
+        "type": "",
+        "default": "",
+        "description": "Resolved language label."
+      },
+      {
+        "name": "status-position",
+        "type": "",
+        "default": "",
+        "description": "Line and column."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "The editing surface."
+      },
+      {
+        "name": "textarea",
+        "type": "",
+        "default": "",
+        "description": "The native textarea."
+      },
+      {
+        "name": "toolbar",
+        "type": "",
+        "default": "",
+        "description": "Toolbar row."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-code-comment",
+        "type": "",
+        "default": "",
+        "description": "Comment color."
+      },
+      {
+        "name": "--lm-code-editor-min-block",
+        "type": "",
+        "default": "",
+        "description": "Minimum editing height."
+      },
+      {
+        "name": "--lm-code-font",
+        "type": "",
+        "default": "",
+        "description": "Code font family."
+      },
+      {
+        "name": "--lm-code-font-size",
+        "type": "",
+        "default": "",
+        "description": "Code font size."
+      },
+      {
+        "name": "--lm-code-gutter-bg",
+        "type": "",
+        "default": "",
+        "description": "Gutter background."
+      },
+      {
+        "name": "--lm-code-gutter-fg",
+        "type": "",
+        "default": "",
+        "description": "Gutter text color."
+      },
+      {
+        "name": "--lm-code-keyword",
+        "type": "",
+        "default": "",
+        "description": "Keyword color."
+      },
+      {
+        "name": "--lm-code-line-height",
+        "type": "",
+        "default": "",
+        "description": "Code line height."
+      },
+      {
+        "name": "--lm-code-padding",
+        "type": "",
+        "default": "",
+        "description": "Editor padding."
+      },
+      {
+        "name": "--lm-code-string",
+        "type": "",
+        "default": "",
+        "description": "String color."
+      },
+      {
+        "name": "--lm-editor-bg",
+        "type": "",
+        "default": "",
+        "description": "Editor background."
+      },
+      {
+        "name": "--lm-editor-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-editor-radius",
+        "type": "",
+        "default": "",
+        "description": "Corner radius."
+      }
+    ]
+  },
+  {
     "tagName": "lm-color-picker",
     "name": "LmColorPicker",
     "summary": "Form-associated color picker with popover or sheet controls.",
@@ -3952,6 +4402,234 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Surface radius."
+      }
+    ]
+  },
+  {
+    "tagName": "lm-editor",
+    "name": "LmEditor",
+    "summary": "Thin editor host for custom surfaces.",
+    "description": "A thin editor host that provides chrome, state and a save intent without a\nvalue model or an editing engine.\n\nUse it to embed a custom surface such as Monaco, CodeMirror or a canvas. For\ntext and code editing use `lm-code-editor`; for image editing a future\nspecialized editor will share the same shell. The element does not read,\npersist or serialize anything: the application mounts the surface, updates\n`dirty`, and persists on `lm-save`.",
+    "attributes": [
+      {
+        "name": "dirty",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the editor has unsaved changes."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown below the surface."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the editor region."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the loading overlay."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the content visible."
+      }
+    ],
+    "properties": [
+      {
+        "name": "dirty",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the editor has unsaved changes."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown below the surface."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the editor region."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the loading overlay."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the content visible."
+      },
+      {
+        "name": "saveShortcut",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether Ctrl/Cmd+S emits `lm-save`. Defaults to `true`."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-save",
+        "type": "",
+        "default": "",
+        "description": "Emitted on Ctrl/Cmd+S when `saveShortcut` is enabled."
+      }
+    ],
+    "slots": [
+      {
+        "name": "actions",
+        "type": "",
+        "default": "",
+        "description": "Optional actions aligned to the end of the header."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "Optional title or heading content."
+      },
+      {
+        "name": "status",
+        "type": "",
+        "default": "",
+        "description": "Optional status text."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "The custom editing surface."
+      },
+      {
+        "name": "toolbar",
+        "type": "",
+        "default": "",
+        "description": "Optional actions above the surface."
+      }
+    ],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The editor surface and chrome wrapper."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "Header row."
+      },
+      {
+        "name": "loading",
+        "type": "",
+        "default": "",
+        "description": "Loading overlay."
+      },
+      {
+        "name": "message",
+        "type": "",
+        "default": "",
+        "description": "Error message."
+      },
+      {
+        "name": "status",
+        "type": "",
+        "default": "",
+        "description": "Status row."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "The editing surface."
+      },
+      {
+        "name": "toolbar",
+        "type": "",
+        "default": "",
+        "description": "Toolbar row."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-editor-bg",
+        "type": "",
+        "default": "",
+        "description": "Editor background."
+      },
+      {
+        "name": "--lm-editor-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-editor-fg",
+        "type": "",
+        "default": "",
+        "description": "Editor text color."
+      },
+      {
+        "name": "--lm-editor-font",
+        "type": "",
+        "default": "",
+        "description": "Font family."
+      },
+      {
+        "name": "--lm-editor-header-bg",
+        "type": "",
+        "default": "",
+        "description": "Header background."
+      },
+      {
+        "name": "--lm-editor-min-block",
+        "type": "",
+        "default": "",
+        "description": "Minimum editor height."
+      },
+      {
+        "name": "--lm-editor-padding",
+        "type": "",
+        "default": "",
+        "description": "Padding around the custom surface."
+      },
+      {
+        "name": "--lm-editor-radius",
+        "type": "",
+        "default": "",
+        "description": "Corner radius."
+      },
+      {
+        "name": "--lm-editor-status-bg",
+        "type": "",
+        "default": "",
+        "description": "Status background."
+      },
+      {
+        "name": "--lm-editor-status-fg",
+        "type": "",
+        "default": "",
+        "description": "Status text color."
+      },
+      {
+        "name": "--lm-editor-toolbar-bg",
+        "type": "",
+        "default": "",
+        "description": "Toolbar background."
       }
     ]
   },

@@ -9,6 +9,7 @@ import type {
   LmCard,
   LmCheckbox,
   LmCode,
+  LmCodeEditor,
   LmColorPicker,
   LmColumn,
   LmDatePicker,
@@ -18,6 +19,7 @@ import type {
   LmDivider,
   LmDrawer,
   LmDropzone,
+  LmEditor,
   LmEmptyState,
   LmField,
   LmFileIcon,
@@ -88,7 +90,9 @@ import {
   typescriptHighlighter,
 } from '@lumbre-ui/components/code/highlighters';
 import '@lumbre-ui/components/code';
+import '@lumbre-ui/components/code-editor';
 import '@lumbre-ui/components/color-picker';
+import '@lumbre-ui/components/editor';
 import '@lumbre-ui/components/color-swatch';
 import '@lumbre-ui/components/date-picker';
 import '@lumbre-ui/components/date-range-picker';
@@ -1054,6 +1058,50 @@ const demos = `
         style="margin-block-start: var(--lm-space-4)"
       ></lm-code>
       <p id="code-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="editors">
+      <h2>Editors</h2>
+      <div class="demo-controls">
+        <lm-select id="editor-sample" label="Sample" value="typescript">
+          <option value="typescript">TypeScript · main.ts</option>
+          <option value="javascript">JavaScript · app.js</option>
+          <option value="json">JSON · package.json</option>
+          <option value="css">CSS · styles.css</option>
+        </lm-select>
+        <lm-select id="editor-mode" label="Mode" value="edit">
+          <option value="edit">Editable</option>
+          <option value="readonly">Read-only</option>
+          <option value="loading">Loading</option>
+        </lm-select>
+        <lm-select id="editor-layout" label="Layout" value="gutter">
+          <option value="gutter">Line numbers</option>
+          <option value="plain">Plain</option>
+          <option value="wrap">Wrap</option>
+        </lm-select>
+      </div>
+      <lm-code-editor
+        id="editor-demo"
+        language="typescript"
+        line-numbers
+        label="Code editor demo"
+        style="margin-block-start: var(--lm-space-4)"
+      ></lm-code-editor>
+      <p id="editor-status" class="muted">Type into the editor or press Ctrl/Cmd+S.</p>
+
+      <h3 style="margin-block-start: var(--lm-space-6)">Thin host</h3>
+      <lm-editor id="editor-host" label="Custom editor demo">
+        <span slot="header">Custom surface</span>
+        <div
+          slot="surface"
+          contenteditable="true"
+          style="min-block-size: 6rem; outline: none"
+        >Editable content for a custom engine.</div>
+        <span slot="status">lm-editor · not persisted</span>
+        <lm-button slot="actions" size="sm" variant="outline" id="editor-host-save"
+          >Save</lm-button
+        >
+      </lm-editor>
     </section>
 
     <section class="section" data-page="flag">
@@ -4238,6 +4286,73 @@ for (const select of [codeSample, codeLayout]) {
   select?.addEventListener('lm-change', updateCodeDemo);
 }
 updateCodeDemo();
+
+const editorDemo = document.querySelector<LmCodeEditor>('#editor-demo');
+const editorSample = document.querySelector<LmSelect>('#editor-sample');
+const editorMode = document.querySelector<LmSelect>('#editor-mode');
+const editorLayout = document.querySelector<LmSelect>('#editor-layout');
+const editorStatus = document.querySelector<HTMLElement>('#editor-status');
+const editorHost = document.querySelector<LmEditor>('#editor-host');
+const editorHostSave = document.querySelector<LmButton>('#editor-host-save');
+
+function updateEditorDemo(): void {
+  if (!editorDemo || !editorSample || !editorMode || !editorLayout) return;
+  const sample = CODE_SAMPLES[editorSample.value as keyof typeof CODE_SAMPLES];
+  if (!sample) return;
+
+  editorDemo.language = '';
+  editorDemo.name = sample.name;
+  editorDemo.value = sample.code;
+  editorDemo.readonly = editorMode.value === 'readonly';
+  editorDemo.loading = editorMode.value === 'loading';
+  editorDemo.lineNumbers = editorLayout.value !== 'wrap';
+  editorDemo.wrap = editorLayout.value === 'wrap';
+  if (editorStatus) {
+    editorStatus.textContent = `${editorDemo.resolvedLanguage} · ${editorMode.value} · ${
+      editorLayout.value
+    }`;
+  }
+}
+
+for (const select of [editorSample, editorMode, editorLayout]) {
+  select?.addEventListener('lm-change', updateEditorDemo);
+}
+
+editorDemo?.addEventListener('lm-input', () => {
+  if (editorStatus)
+    editorStatus.textContent = `edited · ${editorDemo.value.length} characters · ${
+      editorDemo.dirty ? 'dirty' : 'clean'
+    }`;
+});
+editorDemo?.addEventListener('lm-selection-change', (event) => {
+  const detail = (event as CustomEvent<{ line: number; column: number }>).detail;
+  if (editorStatus) editorStatus.textContent = `Ln ${detail.line}, Col ${detail.column}`;
+});
+editorDemo?.addEventListener('lm-save', () => {
+  if (editorDemo) editorDemo.dirty = false;
+  if (editorStatus) editorStatus.textContent = 'Saved locally (demo only).';
+});
+updateEditorDemo();
+
+const editorHostSurface = editorHost?.querySelector<HTMLElement>('[slot="surface"]');
+
+editorHost?.addEventListener('lm-save', () => {
+  editorHost.dirty = false;
+  if (editorStatus) editorStatus.textContent = 'Custom host saved.';
+});
+editorHostSurface?.addEventListener('input', () => {
+  if (editorHost) editorHost.dirty = true;
+});
+editorHostSave?.addEventListener('click', () => {
+  editorHostSurface?.dispatchEvent(
+    new KeyboardEvent('keydown', {
+      key: 's',
+      ctrlKey: true,
+      bubbles: true,
+      composed: true,
+    }),
+  );
+});
 
 const SVG_SAMPLE = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
   <rect width="320" height="200" rx="16" fill="#1d2433" />

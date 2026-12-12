@@ -442,6 +442,22 @@
   <source>Copy</source>
   <target state="translated">Copiar</target>
 </trans-unit>
+<trans-unit id="codeEditor.dirty">
+  <source>Unsaved changes</source>
+  <target state="translated">Cambios sin guardar</target>
+</trans-unit>
+<trans-unit id="codeEditor.label">
+  <source>Code editor</source>
+  <target state="translated">Editor de código</target>
+</trans-unit>
+<trans-unit id="codeEditor.engineUnavailable">
+  <source>Editor engine unavailable</source>
+  <target state="translated">Motor de edición no disponible</target>
+</trans-unit>
+<trans-unit id="editor.loading">
+  <source>Loading</source>
+  <target state="translated">Cargando</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

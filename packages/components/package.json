@@ -20,7 +20,9 @@
     "./dist/card/index.js",
     "./dist/checkbox/index.js",
     "./dist/code/index.js",
+    "./dist/code-editor/index.js",
     "./dist/color-picker/index.js",
+    "./dist/editor/index.js",
     "./dist/color-swatch/index.js",
     "./dist/column/index.js",
     "./dist/date-picker/index.js",
@@ -123,6 +125,10 @@
       "types": "./dist/code/highlighters/index.d.ts",
       "import": "./dist/code/highlighters/index.js"
     },
+    "./code-editor": {
+      "types": "./dist/code-editor/index.d.ts",
+      "import": "./dist/code-editor/index.js"
+    },
     "./color-picker": {
       "types": "./dist/color-picker/index.d.ts",
       "import": "./dist/color-picker/index.js"
@@ -166,6 +172,10 @@
     "./empty-state": {
       "types": "./dist/empty-state/index.d.ts",
       "import": "./dist/empty-state/index.js"
+    },
+    "./editor": {
+      "types": "./dist/editor/index.d.ts",
+      "import": "./dist/editor/index.js"
     },
     "./field": {
       "types": "./dist/field/index.d.ts",

@@ -54,6 +54,12 @@ const templates: Record<string, TemplateResult> = {
   >`,
   drawer: html`<lm-drawer label="Filters" placement="end"><p>Body</p></lm-drawer>`,
   'empty-state': html`<lm-empty-state heading="Nothing here"></lm-empty-state>`,
+  editor: html`<lm-editor label="Editor"><div slot="surface">Custom surface</div></lm-editor>`,
+  'code-editor': html`<lm-code-editor
+    .value=${'const answer = 42;'}
+    language="typescript"
+    label="Code editor"
+  ></lm-code-editor>`,
   field: html`<lm-field label="Name"><input /></lm-field>`,
   'file-picker': html`<lm-file-picker
     label="Attachments"

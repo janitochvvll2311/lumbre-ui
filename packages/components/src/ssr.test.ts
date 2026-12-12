@@ -33,6 +33,15 @@ describe('SSR smoke test', () => {
     expect(second).toBe(first);
   });
 
+  it('renders the code editor value in the server markup', () => {
+    const fixture = SSR_FIXTURES['code-editor'];
+    if (!fixture) throw new Error('Missing code-editor fixture');
+    const output = collectResultSync(render(fixture.template));
+
+    expect(output).toContain('const answer = 42;');
+    expect(output).toContain('<textarea');
+  });
+
   it('keeps the inherited viewport in the initial markup', () => {
     const output = collectResultSync(
       render(

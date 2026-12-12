@@ -629,9 +629,9 @@ Estado: **en curso**.
 - [x] `lm-file-picker` — control asociativo con dropzone opcional, selección nativa, validación por tipo/tamaño/cantidad y lista de rechazados.
 - [x] `lm-file-icon` — categorías inspiradas en anthracite-panel (datos, web, shell, binario, carpeta y enlace), iconos diferenciados, extensión con 5 letras antes de elipsis, color separado y tamaño ampliable desde el consumidor.
 - [x] `lm-file-preview` — vista previa presentacional con renderers extensibles y fallback a `lm-file-icon`.
-- [ ] `lm-code` — presentación de código de solo lectura con resolución de lenguaje, modelo de tokens, highlighters opt-in y fallback a texto plano.
-- [ ] `lm-editor` — host fino de edición (chrome, estados y `lm-save`) sin modelo de valor.
-- [ ] `lm-code-editor` — edición de texto y código con `value`, selección, dirty y adapters de motor.
+- [x] `lm-code` — presentación de código de solo lectura con resolución de lenguaje, modelo de tokens, highlighters opt-in y fallback a texto plano.
+- [x] `lm-editor` — host fino de edición (chrome, estados y `lm-save`) sin modelo de valor.
+- [x] `lm-code-editor` — edición de texto y código con `value`, selección, dirty y adapters de motor.
 - [ ] `lm-markdown` — preview con AST neutral y parser propio L1; L2 (CommonMark) y L3 (enriquecimiento) quedan como roadmap.
 - [ ] `lm-image-editor` — futuro consumidor de `EditorShell`; no entra en esta versión.
 - [x] `lm-flag` — bandera offline por ISO 3166-1, forma rectangular o circular, placeholder para códigos desconocidos.
