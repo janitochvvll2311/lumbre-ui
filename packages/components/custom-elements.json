@@ -18399,6 +18399,10 @@
               "name": "chrome"
             },
             {
+              "description": "Optional visible zone title.",
+              "name": "heading"
+            },
+            {
               "description": "The section collapse control.",
               "name": "collapse"
             },
@@ -18468,6 +18472,17 @@
               "description": "Accessible name for the tab list.",
               "default": "''",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional visible title shown before the tabs, for zones that stay in the layout.",
+              "default": "''",
+              "attribute": "heading"
             },
             {
               "kind": "field",
@@ -19110,6 +19125,15 @@
               "description": "Accessible name for the tab list.",
               "default": "''",
               "fieldName": "label"
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional visible title shown before the tabs, for zones that stay in the layout.",
+              "default": "''",
+              "fieldName": "heading"
             },
             {
               "name": "size",

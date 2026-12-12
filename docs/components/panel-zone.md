@@ -43,6 +43,7 @@ Tabs:
 | `name`          | `name`         | `string`                 | `""`     | Identifier used by the group                |
 | `selected`      | `selected`     | `string`                 | `""`     | Selected panel in tab layout                |
 | `label`         | `label`        | `string`                 | `""`     | Accessible tab-list name                    |
+| `heading`       | `heading`      | `string`                 | `""`     | Optional visible zone title                 |
 | `size`          | `size`         | `number`                 | equal    | Percentage size in the group                |
 | `resize-handle` | `resizeHandle` | `horizontal \| vertical` | assigned | Divider orientation from the group          |
 | `relocatable`   | `relocatable`  | `boolean`                | `false`  | Shows relocation handles on panels and tabs |
@@ -71,6 +72,7 @@ Tabs:
 | --------------- | ------------------------------------------------- |
 | `base`          | The zone container                                |
 | `chrome`        | The tab strip row, including the collapse control |
+| `heading`       | Optional visible zone title                       |
 | `collapse`      | The section collapse control                      |
 | `tablist`       | The internal tab strip                            |
 | `tab`           | Forwarded base of the generated tab               |
@@ -109,6 +111,10 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 ## Behavior
 
 - The zone selects the first panel when no valid selection exists.
+- `heading` renders a visible title at the start of the tab strip. Use it on a
+  zone that stays in the layout, including one that can be empty, so the zone
+  keeps a readable name. `label` still names the tab list for assistive tech and
+  falls back to `heading`.
 - A zone inside an `lm-panel-group[layout="stack"]` is a section. Set
   `collapsible` to render the collapse control at the start of the tab strip;
   `collapsed` hides the panels and leaves the tab strip visible. The group owns

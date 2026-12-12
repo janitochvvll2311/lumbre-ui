@@ -72,6 +72,44 @@ describe('lm-panel-zone in the browser', () => {
     expect(contentRect.right).toBeLessThanOrEqual(zoneRect.right - 8);
   });
 
+  it('renders the heading on the chrome row beside the tab strip', async () => {
+    const { zone, panels } = createZone();
+    zone.heading = 'Explorer';
+    await settle(zone, panels);
+    const heading = zone.shadowRoot?.querySelector<HTMLElement>('[part~="heading"]');
+    const tabStrip = zone.shadowRoot?.querySelector<HTMLElement>('[part~="tablist"]');
+    if (!heading || !tabStrip) throw new Error('Missing heading or tab strip');
+
+    const headingRect = heading.getBoundingClientRect();
+    const stripRect = tabStrip.getBoundingClientRect();
+    const zoneRect = zone.getBoundingClientRect();
+
+    expect(headingRect.left).toBeCloseTo(zoneRect.left, 0);
+    expect(headingRect.width).toBeGreaterThan(0);
+    expect(stripRect.left).toBeCloseTo(headingRect.right, 0);
+    expect(headingRect.height).toBeCloseTo(stripRect.height, 0);
+  });
+
+  it('points the section chevron right when collapsed and down when expanded', async () => {
+    const { zone, panels } = createZone();
+    zone.collapsible = true;
+    zone.style.setProperty('--lm-duration-fast', '0s');
+    await settle(zone, panels);
+    const chevron = zone.shadowRoot?.querySelector<HTMLElement>('.chevron');
+    if (!chevron) throw new Error('Missing chevron');
+
+    const angle = (): number => {
+      const values = getComputedStyle(chevron).transform.match(/matrix\(([^)]+)\)/)?.[1];
+      const [a = 1, b = 0] = (values ?? '').split(',').map(Number);
+      return Math.round((Math.atan2(b, a) * 180) / Math.PI);
+    };
+
+    expect(angle()).toBe(45);
+    zone.collapsed = true;
+    await settle(zone, panels);
+    expect(angle()).toBe(-45);
+  });
+
   it('toggles the section collapse control and emits both events', async () => {
     const { zone, panels } = createZone();
     zone.collapsible = true;

@@ -48,6 +48,27 @@ describe('lm-panel-zone', () => {
     expect(panels[1]?.hasAttribute('hidden')).toBe(true);
   });
 
+  it('renders an optional heading before the tabs and names the tab list with it', async () => {
+    const { zone, panels } = createZone();
+    await settle(zone, panels);
+    expect(zone.shadowRoot?.querySelector('[part~="heading"]')).toBeNull();
+
+    zone.heading = 'Explorer';
+    await zone.updateComplete;
+
+    const heading = zone.shadowRoot?.querySelector('[part~="heading"]');
+    const tablist = zone.shadowRoot?.querySelector('[role="tablist"]');
+    expect(heading?.textContent).toBe('Explorer');
+    expect(heading?.nextElementSibling?.localName).toBe('lm-scrollbar');
+    expect(tablist?.getAttribute('aria-label')).toBe('Explorer');
+
+    zone.label = 'Sections';
+    zone.heading = '';
+    await zone.updateComplete;
+    expect(zone.shadowRoot?.querySelector('[part~="heading"]')).toBeNull();
+    expect(tablist?.getAttribute('aria-label')).toBe('Sections');
+  });
+
   it('selects with click and keyboard roving focus', async () => {
     const { zone } = createZone();
     await zone.updateComplete;
