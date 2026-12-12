@@ -135,6 +135,9 @@ export function generateVariants(source: string): FrameworkVariant[] {
 }
 
 function parseFragment(source: string): DocumentFragment {
+  // The source is a documentation fence authored in this repository; parsing it
+  // only produces text variants for lm-code and is never rendered as page HTML.
+  // codeql[js/xss-through-dom]
   const parsed = new DOMParser().parseFromString(source, 'text/html');
   const fragment = document.createDocumentFragment();
   fragment.append(...parsed.body.childNodes);
