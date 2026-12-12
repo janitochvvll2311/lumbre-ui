@@ -34,6 +34,48 @@ describe('lm-panel-zone in the browser', () => {
     await expectAxeClean();
   });
 
+  it('uses the same chrome height and content inset in tabs and stack', async () => {
+    const createZone = (layout: 'tabs' | 'stack', name: string) => {
+      const zone = document.createElement('lm-panel-zone') as LmPanelZone;
+      zone.name = name;
+      zone.label = name;
+      zone.layout = layout;
+      zone.style.cssText = 'inline-size: 360px; block-size: 320px';
+      zone.innerHTML = `
+        <lm-panel name="one" heading="One" closable>
+          <div class="content-probe">One content</div>
+        </lm-panel>
+      `;
+      return zone;
+    };
+
+    const tabs = createZone('tabs', 'tabs');
+    const stack = createZone('stack', 'stack');
+    document.body.append(tabs, stack);
+    const tabPanel = tabs.querySelector<LmPanel>('lm-panel');
+    const stackPanel = stack.querySelector<LmPanel>('lm-panel');
+    if (!tabPanel || !stackPanel) throw new Error('Missing panels');
+    await Promise.all([tabs.updateComplete, stack.updateComplete]);
+    await Promise.all([tabPanel.updateComplete, stackPanel.updateComplete]);
+
+    const tabStrip = tabs.shadowRoot?.querySelector<HTMLElement>('[part~="tablist"]');
+    const tabContent = tabPanel.querySelector<HTMLElement>('.content-probe');
+    const stackHeader = stackPanel.shadowRoot?.querySelector<HTMLElement>('[part~="header"]');
+    const stackContent = stackPanel.querySelector<HTMLElement>('.content-probe');
+    if (!tabStrip || !tabContent || !stackHeader || !stackContent) {
+      throw new Error('Missing chrome elements');
+    }
+
+    const stripRect = tabStrip.getBoundingClientRect();
+    const tabContentRect = tabContent.getBoundingClientRect();
+    const stackHeaderRect = stackHeader.getBoundingClientRect();
+    const stackContentRect = stackContent.getBoundingClientRect();
+
+    expect(stripRect.height).toBeCloseTo(stackHeaderRect.height, 0);
+    expect(tabContentRect.left).toBeCloseTo(stackContentRect.left, 0);
+    expect(tabContentRect.right).toBeCloseTo(stackContentRect.right, 0);
+  });
+
   it('resizes expanded stack panels with the pointer', async () => {
     const zone = document.createElement('lm-panel-zone') as LmPanelZone;
     zone.name = 'stack';

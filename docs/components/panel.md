@@ -129,21 +129,26 @@ Collapse is self-contained: the panel toggles locally unless a parent cancels
 
 ### CSS custom properties
 
-| Property                    | Description           |
-| --------------------------- | --------------------- |
-| `--lm-panel-bg`             | Panel background      |
-| `--lm-panel-fg`             | Text color            |
-| `--lm-panel-border`         | Border color          |
-| `--lm-panel-header-bg`      | Header background     |
-| `--lm-panel-header-height`  | Header minimum height |
-| `--lm-panel-header-padding` | Header padding        |
-| `--lm-panel-padding`        | Content padding       |
+| Property                        | Description                        |
+| ------------------------------- | ---------------------------------- |
+| `--lm-panel-bg`                 | Panel background                   |
+| `--lm-panel-fg`                 | Text color                         |
+| `--lm-panel-border`             | Border color                       |
+| `--lm-panel-header-bg`          | Header background                  |
+| `--lm-panel-header-height`      | Header box height                  |
+| `--lm-panel-header-padding`     | Header padding                     |
+| `--lm-panel-padding`            | Content padding                    |
+| `--lm-panel-tab-padding-inline` | Content inline inset in tab layout |
 
 ## Behavior
 
 - Standalone panels render a `region` when they have a visible `heading`.
 - `panel-mode="tab"` renders a `tabpanel` with the parent-provided
   `aria-labelledby` and `hidden` state.
+- `--lm-panel-header-height` sets the complete header box; controls are
+  centered inside it and do not add extra block size. The zone sets
+  `--lm-panel-tab-padding-inline` to match its tab strip inset, so tab content
+  starts on the same line as the tab surface.
 - `panel-mode="stack"` with `collapsible` renders a dedicated disclosure trigger
   button. Close, detach and `actions` stay outside the trigger, so focusable
   controls are never nested inside an interactive summary. The content scrolls

@@ -49,6 +49,7 @@ export type PanelZoneLayout = 'tabs' | 'stack';
  * @cssprop --lm-panel-divider-color - Grip border color.
  * @cssprop --lm-panel-zone-tab-gap - Space between tabs.
  * @cssprop --lm-panel-zone-tab-height - Tab strip minimum height.
+ * @cssprop --lm-panel-zone-tab-inset - Inline inset of the tab strip and tab content.
  * @cssprop --lm-panel-zone-stack-gap - Space between stacked panels.
  * @cssprop --lm-panel-zone-stack-padding - Stack padding.
  *

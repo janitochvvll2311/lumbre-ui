@@ -87,9 +87,9 @@ export const panelZoneStyles = css`
     gap: var(--lm-panel-zone-tab-gap, var(--lm-space-1, 0.25rem));
     inline-size: max-content;
     min-inline-size: 100%;
-    min-block-size: var(--lm-panel-zone-tab-height, 2.5rem);
+    min-block-size: var(--lm-panel-zone-tab-height, var(--lm-panel-header-height, 2.5rem));
     box-sizing: border-box;
-    padding-inline: var(--lm-space-2, 0.5rem);
+    padding-inline: var(--lm-panel-zone-tab-inset, var(--lm-space-2, 0.5rem));
     border-block-end: 1px solid var(--lm-panel-zone-border, var(--lm-color-border, #dfe3ea));
   }
 
@@ -150,6 +150,7 @@ export const panelZoneStyles = css`
 
   ::slotted(lm-panel) {
     min-inline-size: 0;
+    --lm-panel-tab-padding-inline: var(--lm-panel-zone-tab-inset, var(--lm-space-2, 0.5rem));
   }
 
   :host([layout='stack']) ::slotted(lm-panel) {

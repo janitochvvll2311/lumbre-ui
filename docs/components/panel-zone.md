@@ -106,18 +106,19 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 
 ### CSS custom properties
 
-| Property                        | Description                                        |
-| ------------------------------- | -------------------------------------------------- |
-| `--lm-panel-zone-bg`            | Zone background                                    |
-| `--lm-panel-zone-border`        | Tab strip and divider border                       |
-| `--lm-panel-divider-size`       | Gap between children and divider handle            |
-| `--lm-panel-divider-color`      | Grip border color                                  |
-| `--lm-panel-zone-tab-gap`       | Space between tabs                                 |
-| `--lm-panel-zone-tab-height`    | Tab strip minimum height                           |
-| `--lm-panel-zone-stack-gap`     | Space between panels; defaults to the divider size |
-| `--lm-panel-zone-stack-padding` | Stack padding                                      |
-| `--lm-panel-stack-duration`     | Stack collapse/expand duration (default 160ms)     |
-| `--lm-panel-stack-easing`       | Stack collapse/expand easing                       |
+| Property                        | Description                                                   |
+| ------------------------------- | ------------------------------------------------------------- |
+| `--lm-panel-zone-bg`            | Zone background                                               |
+| `--lm-panel-zone-border`        | Tab strip and divider border                                  |
+| `--lm-panel-divider-size`       | Gap between children and divider handle                       |
+| `--lm-panel-divider-color`      | Grip border color                                             |
+| `--lm-panel-zone-tab-gap`       | Space between tabs                                            |
+| `--lm-panel-zone-tab-height`    | Tab strip minimum height; defaults to the panel header height |
+| `--lm-panel-zone-tab-inset`     | Inline inset of the tab strip and tab content                 |
+| `--lm-panel-zone-stack-gap`     | Space between panels; defaults to the divider size            |
+| `--lm-panel-zone-stack-padding` | Stack padding                                                 |
+| `--lm-panel-stack-duration`     | Stack collapse/expand duration (default 160ms)                |
+| `--lm-panel-stack-easing`       | Stack collapse/expand easing                                  |
 
 ## Behavior
 
@@ -134,6 +135,10 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
   from the heading instead of `aria-labelledby`, because tabs live in the zone
   shadow root and panels are light-DOM children.
 - Stack layout uses `panel-mode="stack"` and keeps every header visible. Several panels can stay expanded; set `single` to restrict the stack to one active panel.
+- The tab strip and stack headers share `--lm-panel-header-height` as their
+  complete box height. `--lm-panel-zone-tab-inset` sets the tab strip inline
+  inset and the matching tab content inset, so the chrome height and the content
+  edge stay aligned when the layout changes.
 - Stack panels use a dedicated trigger button. Actions and close controls stay
   outside the trigger. Content scrolls inside each expanded panel instead of the
   zone.
