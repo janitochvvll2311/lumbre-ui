@@ -35,6 +35,7 @@ const GUIDE_ORDER = [
   'react.md',
   'vue.md',
   'form-controls.md',
+  'framework-tabs.md',
   'component-catalog.md',
   'visual-direction.md',
 ];

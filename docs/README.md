@@ -28,6 +28,7 @@ The same pages are published by `apps/site` (`bun run dev`, route `/docs`), whic
 - [React](./react.md)
 - [Vue](./vue.md)
 - [Form controls](./form-controls.md)
+- [Framework tabs](./framework-tabs.md)
 
 ## Components
 

@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createCodeGroup, isTabbedPage } from './code-tabs.js';
 
@@ -91,71 +92,24 @@ describe('createCodeGroup', () => {
 });
 
 describe('tabbed page rollout', () => {
-  it('enables pages from the reviewed allowlist only', () => {
-    for (const slug of [
-      'components/accordion',
-      'components/alert',
-      'components/badge',
-      'components/breadcrumb',
-      'components/button',
-      'components/card',
-      'components/checkbox',
-      'components/code',
-      'components/code-editor',
-      'components/color-picker',
-      'components/color-swatch',
-      'components/column',
-      'components/date-picker',
-      'components/date-range-picker',
-      'components/details',
-      'components/dialog',
-      'components/divider',
-      'components/drawer',
-      'components/dropzone',
-      'components/empty-state',
-      'components/field',
-      'components/file-icon',
-      'components/file-picker',
-      'components/file-preview',
-      'components/flag',
-      'components/form',
-      'components/grid',
-      'components/icon',
-      'components/input',
-      'components/list',
-      'components/markdown',
-      'components/menu',
-      'components/page-grid',
-      'components/pagination',
-      'components/panel',
-      'components/panel-group',
-      'components/panel-zone',
-      'components/phone-input',
-      'components/popover',
-      'components/progress',
-      'components/radio',
-      'components/radio-group',
-      'components/row',
-      'components/scrollbar',
-      'components/select',
-      'components/skeleton',
-      'components/slider',
-      'components/spinner',
-      'components/switch',
-      'components/table',
-      'components/tabs',
-      'components/textarea',
-      'components/time-picker',
-      'components/timezone-picker',
-      'components/toast',
-      'components/tooltip',
-      'components/tree',
-      'components/window',
-    ]) {
-      expect(isTabbedPage(slug)).toBe(true);
-    }
+  it('enables every component guide with HTML usage fences', () => {
+    const files = readdirSync('docs/components').filter((file) => file.endsWith('.md'));
 
-    expect(isTabbedPage('components/calendar')).toBe(false);
+    for (const file of files) {
+      const markdown = readFileSync(`docs/components/${file}`, 'utf8');
+      const fences = [...markdown.matchAll(/```html\n([\s\S]*?)```/g)].map(
+        (match) => match[1] ?? '',
+      );
+      const usage = fences.some((fence) => /<lm-[a-z0-9-]+(?:\s|\/?>)/i.test(fence));
+      if (!usage) continue;
+
+      const slug = `components/${file.replace(/\.md$/, '')}`;
+      expect(isTabbedPage(slug), slug).toBe(true);
+    }
+  });
+
+  it('keeps non-component pages out of the rollout', () => {
+    expect(isTabbedPage('guides/router')).toBe(false);
     expect(isTabbedPage(undefined)).toBe(false);
   });
 });
