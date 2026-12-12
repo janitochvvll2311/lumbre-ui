@@ -85,6 +85,10 @@ const templates: Record<string, TemplateResult> = {
   list: html`<lm-list selection-mode="single"
     ><lm-option value="a">A</lm-option><lm-option value="b">B</lm-option></lm-list
   >`,
+  markdown: html`<lm-markdown
+    .markdown=${'# Markdown\n\nHello **world**'}
+    label="Markdown"
+  ></lm-markdown>`,
   menu: html`<lm-menu
     ><button slot="trigger">Menu</button><lm-menu-item>Profile</lm-menu-item></lm-menu
   >`,

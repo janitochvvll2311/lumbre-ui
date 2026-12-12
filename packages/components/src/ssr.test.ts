@@ -33,6 +33,17 @@ describe('SSR smoke test', () => {
     expect(second).toBe(first);
   });
 
+  it('renders Markdown on the server', () => {
+    const fixture = SSR_FIXTURES.markdown;
+    if (!fixture) throw new Error('Missing markdown fixture');
+    const output = collectResultSync(render(fixture.template));
+
+    expect(output).toContain('<h1');
+    expect(output).toContain('Markdown');
+    expect(output).toContain('<strong');
+    expect(output).toContain('world');
+  });
+
   it('renders the code editor value in the server markup', () => {
     const fixture = SSR_FIXTURES['code-editor'];
     if (!fixture) throw new Error('Missing code-editor fixture');

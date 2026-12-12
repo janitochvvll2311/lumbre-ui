@@ -114,6 +114,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-markdown",
+    "path": "packages/components/dist/markdown/index.js",
+    "limit": "5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-editor",
     "path": "packages/components/dist/editor/index.js",
     "limit": "2.25 kB",

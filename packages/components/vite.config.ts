@@ -70,6 +70,7 @@ export default defineConfig({
         'icon/index': fileURLToPath(new URL('./src/icon/index.ts', import.meta.url)),
         'input/index': fileURLToPath(new URL('./src/input/index.ts', import.meta.url)),
         'list/index': fileURLToPath(new URL('./src/list/index.ts', import.meta.url)),
+        'markdown/index': fileURLToPath(new URL('./src/markdown/index.ts', import.meta.url)),
         'menu/index': fileURLToPath(new URL('./src/menu/index.ts', import.meta.url)),
         'option/index': fileURLToPath(new URL('./src/option/index.ts', import.meta.url)),
         'phone-input/index': fileURLToPath(new URL('./src/phone-input/index.ts', import.meta.url)),

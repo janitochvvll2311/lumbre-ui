@@ -76,7 +76,8 @@ registered by the application. See [Code editor](./components/code-editor.md).
 
 A neutral AST plus a parser contract. The built-in L1 parser covers a documented
 subset; a custom parser targets the same AST. Raw HTML is escaped and links and
-images use an allowlist. See [Markdown conformance](./markdown-conformance.md).
+images use an allowlist. See [Markdown](./components/markdown.md) and
+[Markdown conformance](./markdown-conformance.md).
 
 ## Dependency layout
 

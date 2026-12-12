@@ -17170,6 +17170,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/markdown/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/menu/index.js"
           }
         },
@@ -18881,6 +18889,332 @@
           "declaration": {
             "name": "LmList",
             "module": "packages/components/src/list/list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/markdown/ast.ts",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/markdown/file-preview.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "createMarkdownFilePreviewRenderer",
+          "return": {
+            "type": {
+              "text": "FilePreviewRenderer"
+            }
+          },
+          "description": "Creates a file-preview renderer for Markdown files.\n\nThe renderer uses the host's bounded text read, so large files are truncated\nby `lm-file-preview` before parsing. Register it explicitly:\n\n```ts\nimport { registerFilePreviewRenderer } from '@lumbre-ui/components/file-preview';\nimport { createMarkdownFilePreviewRenderer } from '@lumbre-ui/components/markdown';\n\nregisterFilePreviewRenderer(createMarkdownFilePreviewRenderer());\n```"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "createMarkdownFilePreviewRenderer",
+          "declaration": {
+            "name": "createMarkdownFilePreviewRenderer",
+            "module": "packages/components/src/markdown/file-preview.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/markdown/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MarkdownBlock",
+          "declaration": {
+            "name": "MarkdownBlock",
+            "module": "./ast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MarkdownInline",
+          "declaration": {
+            "name": "MarkdownInline",
+            "module": "./ast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MarkdownParser",
+          "declaration": {
+            "name": "MarkdownParser",
+            "module": "./ast.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmMarkdown",
+          "declaration": {
+            "name": "LmMarkdown",
+            "module": "./markdown.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "markdownParser",
+          "declaration": {
+            "name": "markdownParser",
+            "module": "./parser.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "parseMarkdown",
+          "declaration": {
+            "name": "parseMarkdown",
+            "module": "./parser.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createMarkdownFilePreviewRenderer",
+          "declaration": {
+            "name": "createMarkdownFilePreviewRenderer",
+            "module": "./file-preview.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/markdown/markdown.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A safe Markdown preview rendered from a neutral AST.\n\nL1 supports paragraphs, ATX headings, fenced code, nested blockquotes,\nordered and unordered lists, thematic breaks, inline code, emphasis, links,\nimages, autolinks, entities and hard/soft breaks. Raw HTML is rendered as\ntext; links and images use a protocol allowlist. Fenced code uses `lm-code`.\nSet `parser` to replace the built-in L1 parser with another AST producer.",
+          "name": "LmMarkdown",
+          "cssProperties": [
+            {
+              "description": "Paragraph and block spacing.",
+              "name": "--lm-markdown-gap"
+            },
+            {
+              "description": "Space above headings.",
+              "name": "--lm-markdown-heading-gap"
+            },
+            {
+              "description": "Inline and fenced code background.",
+              "name": "--lm-markdown-code-bg"
+            },
+            {
+              "description": "Blockquote accent border.",
+              "name": "--lm-markdown-quote-border"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The preview wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The rendered document.",
+              "name": "content"
+            },
+            {
+              "description": "A fenced code block rendered with `lm-code`.",
+              "name": "code"
+            },
+            {
+              "description": "An inline code span.",
+              "name": "inline-code"
+            },
+            {
+              "description": "Raw source shown when a custom parser throws.",
+              "name": "fallback"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "markdown",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Markdown source.",
+              "default": "''",
+              "attribute": "markdown"
+            },
+            {
+              "kind": "field",
+              "name": "parser",
+              "privacy": "public",
+              "type": {
+                "text": "MarkdownParser | undefined"
+              },
+              "description": "Parser override. Defaults to the built-in L1 parser.",
+              "default": "markdownParser"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the preview region.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "blocks",
+              "type": {
+                "text": "MarkdownBlock[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "parseError",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when a custom parser throws. The source is shown as a safe fallback.",
+              "name": "lm-error"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "markdown",
+              "type": {
+                "text": "string"
+              },
+              "description": "Markdown source.",
+              "default": "''",
+              "fieldName": "markdown"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the preview region.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-markdown",
+          "customElement": true,
+          "summary": "Safe Markdown preview with a pluggable parser."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmMarkdown",
+          "declaration": {
+            "name": "LmMarkdown",
+            "module": "packages/components/src/markdown/markdown.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/markdown/parser.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "markdownParser",
+          "type": {
+            "text": "MarkdownParser"
+          },
+          "default": "{ id: 'lumbre-l1', parse: parseMarkdown, }",
+          "description": "Built-in L1 parser."
+        },
+        {
+          "kind": "function",
+          "name": "parseMarkdown",
+          "return": {
+            "type": {
+              "text": "MarkdownBlock[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "source",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Parses Markdown L1 into the neutral AST."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "parseMarkdown",
+          "declaration": {
+            "name": "parseMarkdown",
+            "module": "packages/components/src/markdown/parser.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "markdownParser",
+          "declaration": {
+            "name": "markdownParser",
+            "module": "packages/components/src/markdown/parser.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/markdown/render.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "renderMarkdown",
+          "return": {
+            "type": {
+              "text": "TemplateResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "blocks",
+              "type": {
+                "text": "readonly MarkdownBlock[]"
+              }
+            }
+          ],
+          "description": "Renders the neutral AST to semantic Lit templates."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "renderMarkdown",
+          "declaration": {
+            "name": "renderMarkdown",
+            "module": "packages/components/src/markdown/render.ts"
           }
         }
       ]

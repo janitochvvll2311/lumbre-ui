@@ -36,6 +36,7 @@ import type {
   LmIcon,
   LmInput,
   LmList,
+  LmMarkdown,
   LmMenu,
   LmMenuItem,
   LmOption,
@@ -117,6 +118,7 @@ import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
 import '@lumbre-ui/components/phone-input';
 import '@lumbre-ui/components/list';
+import '@lumbre-ui/components/markdown';
 import '@lumbre-ui/components/menu';
 import '@lumbre-ui/components/option';
 import '@lumbre-ui/components/page-grid';
@@ -237,6 +239,45 @@ const CODE_SAMPLES = {
       '\n',
     ),
   },
+} as const;
+
+const MARKDOWN_SAMPLES = {
+  readme: [
+    '# Lumbre UI',
+    '',
+    'A **safe** Markdown preview with *semantic* output.',
+    '',
+    '> The parser is built in and DOM-free.',
+    '',
+    '- Headings',
+    '- Lists',
+    '- Links and images',
+    '',
+    '3. Ordered lists',
+    '4. Keep their start number',
+    '',
+    '[Documentation](https://example.com "Lumbre")',
+  ].join('\n'),
+  code: [
+    '## Fenced code',
+    '',
+    '```ts',
+    'export function greet(name: string): string {',
+    '  return `Hello ${name}`;',
+    '}',
+    '```',
+    '',
+    'Inline `code` and a [link](https://example.com).',
+  ].join('\n'),
+  safety: [
+    '## Safety',
+    '',
+    'Raw HTML stays text: <script>alert(1)</script>.',
+    '',
+    '[Unsafe link](javascript:alert(1))',
+    '',
+    '![Unsafe image](data:image/png;base64,aaaa)',
+  ].join('\n'),
 } as const;
 
 const demos = `
@@ -1102,6 +1143,22 @@ const demos = `
           >Save</lm-button
         >
       </lm-editor>
+    </section>
+
+    <section class="section" data-page="markdown">
+      <h2>Markdown</h2>
+      <div class="demo-controls">
+        <lm-select id="markdown-sample" label="Sample" value="readme">
+          <option value="readme">Readme</option>
+          <option value="code">Code fence</option>
+          <option value="safety">Safety</option>
+        </lm-select>
+      </div>
+      <lm-markdown
+        id="markdown-demo"
+        label="Markdown preview"
+        style="margin-block-start: var(--lm-space-4); max-inline-size: 44rem"
+      ></lm-markdown>
     </section>
 
     <section class="section" data-page="flag">
@@ -4353,6 +4410,18 @@ editorHostSave?.addEventListener('click', () => {
     }),
   );
 });
+
+const markdownDemo = document.querySelector<LmMarkdown>('#markdown-demo');
+const markdownSample = document.querySelector<LmSelect>('#markdown-sample');
+
+function updateMarkdownDemo(): void {
+  if (!markdownDemo || !markdownSample) return;
+  const sample = MARKDOWN_SAMPLES[markdownSample.value as keyof typeof MARKDOWN_SAMPLES];
+  if (sample) markdownDemo.markdown = sample;
+}
+
+markdownSample?.addEventListener('lm-change', updateMarkdownDemo);
+updateMarkdownDemo();
 
 const SVG_SAMPLE = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
   <rect width="320" height="200" rx="16" fill="#1d2433" />

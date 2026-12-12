@@ -1,0 +1,94 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { expectAxeClean } from '@test-utils/axe';
+import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/tokens/base.css';
+import './markdown.js';
+import type { LmMarkdown } from './markdown.js';
+
+const SOURCE = `# Markdown preview
+
+A paragraph with **strong**, *emphasis*, \`inline code\` and a [link](https://example.com).
+
+> A quote with **content**.
+
+- One
+- Two
+  - Nested
+
+3. Three
+4. Four
+
+\`\`\`ts
+const answer = 42;
+\`\`\`
+
+![Alt](/image.png)
+
+---
+`;
+
+function createMarkdown(markdown = SOURCE): LmMarkdown {
+  const main = document.createElement('main');
+  main.style.inlineSize = '560px';
+  const element = document.createElement('lm-markdown') as LmMarkdown;
+  element.label = 'Markdown preview';
+  element.markdown = markdown;
+  main.append(element);
+  document.body.append(main);
+  return element;
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+  document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+});
+
+describe('lm-markdown in the browser', () => {
+  it('has no axe violations in light and dark themes', async () => {
+    const markdown = createMarkdown();
+    await markdown.updateComplete;
+
+    for (const theme of ['light', 'dark'] as const) {
+      document.documentElement.dataset.lmTheme = theme;
+      await markdown.updateComplete;
+      await expectAxeClean();
+    }
+  });
+
+  it('has no axe violations with raw HTML and unsafe links', async () => {
+    const markdown = createMarkdown(
+      '<script>alert(1)</script>\n\n[bad](javascript:alert(1))\n\n![bad](data:image/png;base64,x)',
+    );
+    await markdown.updateComplete;
+
+    await expectAxeClean();
+    expect(markdown.shadowRoot?.querySelector('script')).toBeNull();
+    expect(markdown.shadowRoot?.querySelector('a')).toBeNull();
+  });
+
+  it('has no axe violations in RTL', async () => {
+    document.documentElement.dir = 'rtl';
+    const markdown = createMarkdown();
+    await markdown.updateComplete;
+
+    await expectAxeClean();
+  });
+
+  it('renders a fenced code block with lm-code', async () => {
+    const markdown = createMarkdown('```ts\nconst answer = 42;\n```');
+    await markdown.updateComplete;
+
+    const code = markdown.shadowRoot?.querySelector('lm-code');
+    expect(code).not.toBeNull();
+    await (code as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete;
+    expect(code?.shadowRoot?.textContent).toContain('const answer = 42;');
+  });
+
+  it('keeps images inside the available width', async () => {
+    const markdown = createMarkdown('![Wide](data:image/png;base64,aaaa)');
+    await markdown.updateComplete;
+
+    expect(markdown.shadowRoot?.querySelector('img')).toBeNull();
+  });
+});

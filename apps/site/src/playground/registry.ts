@@ -129,6 +129,11 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
         title: 'Editors',
         description: 'Host de edición y editor de código con motores enchufables.',
       },
+      {
+        id: 'markdown',
+        title: 'Markdown',
+        description: 'Preview seguro de Markdown con parser propio L1.',
+      },
     ],
   },
   {

@@ -1,10 +1,10 @@
 # Markdown conformance
 
-Status: **plan**.
+Status: **L1**.
 
-`lm-markdown` renders Markdown as Lit templates from a neutral AST. The work is
-split into three documented levels. This release implements **L1 only**; L2 and
-L3 are roadmap.
+[`lm-markdown`](./components/markdown.md) renders Markdown as Lit templates
+from a neutral AST. The work is split into three documented levels. This release
+implements **L1 only** with the `lumbre-l1` parser; L2 and L3 are roadmap.
 
 Levels are documentation and planning, not runtime modes. There is no `level`
 attribute and no `flavor` property in this version.
