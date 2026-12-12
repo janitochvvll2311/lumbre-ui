@@ -7,6 +7,7 @@ The same pages are published by `apps/site` (`bun run dev`, route `/docs`), whic
 ## Contracts
 
 - [API guidelines](./api-guidelines.md) — public surface, naming, state, events, composition, DoD.
+- [Agnostic content](./agnostic-content.md) — plain inputs, pure resolvers, pluggable engines and safe fallbacks.
 - [Accessibility](./accessibility.md) — WCAG 2.2 AA, keyboard, focus, ARIA, testing.
 - [Theming](./theming.md) — token layers, light/dark, scopes, cascade layers.
 - [Responsive](./responsive.md) — viewport modes, controller, container queries, adaptive presentations.
@@ -20,6 +21,7 @@ The same pages are published by `apps/site` (`bun run dev`, route `/docs`), whic
 ## Guides
 
 - [Component catalog](./component-catalog.md) — usage, composition and keep/drop review.
+- [Markdown conformance](./markdown-conformance.md) — L1 scope and the L2/L3 roadmap.
 - [Table ↔ cards recipe](./recipes/table-cards.md) — responsive switch from a table to cards.
 - [Core](./core.md)
 - [Router](./router.md)

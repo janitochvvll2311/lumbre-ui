@@ -629,6 +629,11 @@ Estado: **en curso**.
 - [x] `lm-file-picker` — control asociativo con dropzone opcional, selección nativa, validación por tipo/tamaño/cantidad y lista de rechazados.
 - [x] `lm-file-icon` — categorías inspiradas en anthracite-panel (datos, web, shell, binario, carpeta y enlace), iconos diferenciados, extensión con 5 letras antes de elipsis, color separado y tamaño ampliable desde el consumidor.
 - [x] `lm-file-preview` — vista previa presentacional con renderers extensibles y fallback a `lm-file-icon`.
+- [ ] `lm-code` — presentación de código de solo lectura con resolución de lenguaje, modelo de tokens, highlighters opt-in y fallback a texto plano.
+- [ ] `lm-editor` — host fino de edición (chrome, estados y `lm-save`) sin modelo de valor.
+- [ ] `lm-code-editor` — edición de texto y código con `value`, selección, dirty y adapters de motor.
+- [ ] `lm-markdown` — preview con AST neutral y parser propio L1; L2 (CommonMark) y L3 (enriquecimiento) quedan como roadmap.
+- [ ] `lm-image-editor` — futuro consumidor de `EditorShell`; no entra en esta versión.
 - [x] `lm-flag` — bandera offline por ISO 3166-1, forma rectangular o circular, placeholder para códigos desconocidos.
 - [x] Confirmación común de pickers — `confirmation="auto"`: sheet confirma, popover no; `always`/`never` fuerzan el flujo.
 - [x] `lm-phone-input` — teléfono internacional con selector de país, prefijo, formato y validación.
@@ -636,6 +641,8 @@ Estado: **en curso**.
 - [ ] `lm-chart` — gráficos accesibles con ejes, series, tooltip y leyenda.
 - [ ] Validar la fase con las apps piloto antes de cerrarla.
 - [x] Documentar la receta tabla ↔ tarjetas en [docs/recipes/table-cards.md](./docs/recipes/table-cards.md).
+
+El alcance de esta iteración es **L1 de Markdown**; L2 y L3 no se implementan ahora. `lm-image-editor` tampoco entra en esta versión. El patrón compartido, el reparto de editores y la matriz de conformidad están en [ADR 0007](./docs/adr/0007-contenido-agnostico.md), [docs/agnostic-content.md](./docs/agnostic-content.md) y [docs/markdown-conformance.md](./docs/markdown-conformance.md).
 
 Solo se implementa lo que las apps propias necesiten; son los componentes de mayor coste de accesibilidad y mantenimiento. Combobox y date-picker son adaptativos.
 
@@ -737,6 +744,9 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | Overlays adaptativos | Un componente con `presentation="auto\|popover\|sheet"`. `auto`: mobile o contenedor < 28rem → sheet; resto → popover. Mismo contrato en ambas.                                                                           |
 | Diálogo              | `layout="dialog\|task\|fullscreen"`. `dialog` para decisiones (nunca fullscreen); `task` para formularios/complejo (grande en desktop, fullscreen en mobile). Bottom sheets en `lm-drawer placement="bottom"` (ADR 0004). |
 | Tabs                 | Scroll horizontal en contenedor estrecho; sin conversión automática a dropdown.                                                                                                                                           |
+| Contenido agnóstico  | Datos planos y metadatos, resolvers puros, motores enchufables y fallback seguro. Los motores opcionales viven en subpaths fuera del entry agregado y no se registran solos.                                             |
+| Editores             | `lm-editor` es un host fino sin `value`; `lm-code-editor` y el futuro `lm-image-editor` comparten `EditorShell` privado y cada uno posee su modelo de valor.                                                             |
+| Markdown             | AST neutral y parser propio L1; HTML crudo escapado y allowlist de enlaces e imágenes. L2 (CommonMark) y L3 (enriquecimiento) son roadmap, no API de runtime.                                                             |
 
 ### 15.4 Proceso, calidad y entrega
 
@@ -807,3 +817,4 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-10 | Utilidad de teléfono y `lm-format-phone`                   | `libphonenumber-js/min` en `@lumbre-ui/core/phone`; formatos nacional, internacional, E.164 y RFC 3966       |
 | 2026-12-10 | Playground con shell, rutas y catálogo agrupado            | Sidebar por categorías, búsqueda, deep links, persistencia de tema/viewport y drawer móvil                   |
 | 2026-12-10 | `lm-phone-input` sobre la utilidad de teléfono             | Valor E.164, selector de país localizado, formato nacional/internacional y validación compartida             |
+| 2026-12-12 | Contenido agnóstico, editores y Markdown L1                | Datos y metadatos con resolvers puros, motores opt-in fuera del agregado, `lm-editor` host sin `value`, `lm-code-editor` con adapters y `lm-markdown` con AST neutral y parser propio L1 |
