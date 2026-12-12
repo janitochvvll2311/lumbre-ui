@@ -41,6 +41,17 @@ export const panelGroupStyles = css`
     padding-block-end: var(--lm-panel-divider-size);
   }
 
+  :host([layout='stack']) .base {
+    flex-direction: column;
+  }
+
+  :host([layout='stack']) ::slotted(lm-panel-zone:not(:last-child)),
+  :host([layout='stack']) ::slotted(lm-panel-group:not(:last-child)) {
+    box-sizing: border-box;
+    padding-inline-end: 0;
+    padding-block-end: var(--lm-panel-divider-size);
+  }
+
   .drag-ghost {
     position: fixed;
     z-index: 1000;

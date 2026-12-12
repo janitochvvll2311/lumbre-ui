@@ -65,9 +65,17 @@ export const panelZoneStyles = css`
     display: none;
   }
 
+  .chrome {
+    display: flex;
+    flex: none;
+    align-items: stretch;
+    min-inline-size: 0;
+  }
+
   .tablist {
     display: block;
-    flex: none;
+    flex: 1;
+    min-inline-size: 0;
 
     --lm-scrollbar-size: 0.5rem;
     --lm-scrollbar-track: transparent;
@@ -120,6 +128,44 @@ export const panelZoneStyles = css`
     user-select: none;
   }
 
+  .collapse {
+    display: inline-flex;
+    flex: none;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2rem;
+    padding: 0;
+    border: 0;
+    border-block-end: 1px solid var(--lm-panel-zone-border, var(--lm-color-border, #dfe3ea));
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .collapse:hover {
+    background: var(--lm-color-surface-sunken, #eceff4);
+  }
+
+  .collapse:focus-visible {
+    outline: 2px solid var(--lm-color-focus, #4666e0);
+    outline-offset: -2px;
+  }
+
+  .chevron {
+    box-sizing: border-box;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
+  }
+
+  .collapse[aria-expanded='true'] .chevron {
+    transform: rotate(-45deg);
+  }
+
   .drag-handle:hover {
     opacity: 0.9;
   }
@@ -140,6 +186,10 @@ export const panelZoneStyles = css`
   .panels::part(viewport) {
     display: flex;
     flex-direction: column;
+  }
+
+  .panels[hidden] {
+    display: none;
   }
 
   .panels.stack {

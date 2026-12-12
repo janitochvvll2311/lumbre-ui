@@ -1193,6 +1193,34 @@ const demos = `
     </section>
 
     <section class="section" data-page="panels">
+      <h2>Stack of tabs</h2>
+      <p class="muted">
+        A panel group in stack mode turns each zone into a collapsible section. Every section keeps
+        its own tab strip, so tabs and stacking compose without a second header model.
+      </p>
+      <lm-panel-group layout="stack" style="block-size: 22rem">
+        <lm-panel-zone name="hybrid-explorer" label="Explorer" collapsible>
+          <lm-panel name="hybrid-files" heading="Files" icon="book-open" closable>
+            <p>Files, recent locations and open editors.</p>
+          </lm-panel>
+          <lm-panel name="hybrid-recent" heading="Recent" icon="search">
+            <p>Recently opened files across the workspace.</p>
+          </lm-panel>
+        </lm-panel-zone>
+        <lm-panel-zone name="hybrid-outline" label="Outline" collapsible>
+          <lm-panel name="hybrid-symbols" heading="Symbols" icon="info">
+            <p>Symbols for the active editor.</p>
+          </lm-panel>
+        </lm-panel-zone>
+        <lm-panel-zone name="hybrid-terminal" label="Terminal" collapsible collapsed>
+          <lm-panel name="hybrid-shell" heading="Shell" icon="terminal">
+            <p>Collapsed section with its tab strip still visible.</p>
+          </lm-panel>
+        </lm-panel-zone>
+      </lm-panel-group>
+    </section>
+
+    <section class="section" data-page="panels">
       <h2>Resizable stack + accordion</h2>
       <p class="muted">
         The group divider keeps resizing while a stack panel is expanded. The left stack gets a

@@ -36,6 +36,8 @@ export type PanelZoneLayout = 'tabs' | 'stack';
  * @slot - `lm-panel` elements.
  *
  * @part base - The zone container.
+ * @part chrome - The tab strip row that holds the collapse control.
+ * @part collapse - The section collapse control.
  * @part tablist - The tab strip.
  * @part tab - The tab trigger.
  * @part tab-close - The tab close control.
@@ -54,6 +56,8 @@ export type PanelZoneLayout = 'tabs' | 'stack';
  * @cssprop --lm-panel-zone-stack-padding - Stack padding.
  *
  * @fires lm-zone-select - Emitted when the selected panel changes. `detail` has `name` and `previous`.
+ * @fires lm-zone-collapse-request - Cancelable section collapse request. `detail` has `name` and `collapsed`.
+ * @fires lm-zone-collapse - Emitted after the section collapse state changes. `detail` has `name` and `collapsed`.
  * @fires lm-panel-close - Emitted when a tab close control removes a panel.
  * @fires lm-panel-resize - Emitted after resizing expanded stack panels.
  * @fires lm-panel-resize-limit - Emitted when a panel or zone resize crosses its limits.
@@ -72,6 +76,9 @@ export class LmPanelZone extends LumbreElement {
     relocatable: { type: Boolean, reflect: true },
     reorderable: { type: Boolean, reflect: true },
     single: { type: Boolean, reflect: true },
+    collapsible: { type: Boolean, reflect: true },
+    collapsed: { type: Boolean, reflect: true },
+    stackAnimating: { state: true },
     autoCreated: { attribute: 'auto-created', type: Boolean, reflect: true },
     minSize: { attribute: 'min-size', type: Number },
     maxSize: { attribute: 'max-size', type: Number },
@@ -95,6 +102,12 @@ export class LmPanelZone extends LumbreElement {
   declare reorderable: boolean;
   /** Restricts stack layout to one expanded panel at a time. */
   declare single: boolean;
+  /** Shows the section collapse control in the tab strip. */
+  declare collapsible: boolean;
+  /** Collapses the section, hiding its tab panels. */
+  declare collapsed: boolean;
+  /** Keeps the tab panels mounted while a stack group animates the section. @internal */
+  declare stackAnimating: boolean;
   /** Removes the zone automatically when it becomes empty. */
   declare autoCreated: boolean;
   /** Minimum percentage size assigned by the parent group. */
@@ -102,6 +115,7 @@ export class LmPanelZone extends LumbreElement {
   /** Maximum percentage size assigned by the parent group. */
   declare maxSize: number;
 
+  private readonly panelsId: string;
   private readonly tabsController = new TabsController<LmTab, LmPanel>({
     host: this,
     tabs: () => this.tabElements,
@@ -174,9 +188,13 @@ export class LmPanelZone extends LumbreElement {
     this.relocatable = false;
     this.reorderable = false;
     this.single = false;
+    this.collapsible = false;
+    this.collapsed = false;
+    this.stackAnimating = false;
     this.autoCreated = false;
     this.minSize = 10;
     this.maxSize = 100;
+    this.panelsId = createId('lm-panel-zone-panels');
     enableLocaleUpdates(this);
   }
 
@@ -201,6 +219,12 @@ export class LmPanelZone extends LumbreElement {
   get tabStripRect(): DOMRect | null {
     const strip = this.shadowRoot?.querySelector<HTMLElement>('[part~="tablist"]');
     return strip ? strip.getBoundingClientRect() : null;
+  }
+
+  /** Bounding rectangle of the tab strip row, including the collapse control. @internal */
+  get chromeRect(): DOMRect | null {
+    const chrome = this.shadowRoot?.querySelector<HTMLElement>('[part~="chrome"]');
+    return chrome ? chrome.getBoundingClientRect() : null;
   }
 
   /** Bounding rectangle of the content area that holds the panels. */
@@ -256,6 +280,9 @@ export class LmPanelZone extends LumbreElement {
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated(changed);
+    if (changed.has('collapsed')) {
+      this.emit('lm-zone-collapse', { name: this.name, collapsed: this.collapsed });
+    }
     this.syncTabs();
     this.scheduleAutoRemove();
   }
@@ -266,20 +293,30 @@ export class LmPanelZone extends LumbreElement {
     return html`<div part="base" class="base">
         ${
           tabs
-            ? html`<lm-scrollbar part="tablist" class="tablist" .focusable=${false}>
-                <div
-                  part="tablist-track"
-                  class="tablist-track"
-                  role="tablist"
-                  aria-orientation="horizontal"
-                  aria-label=${this.label || msg('Panels', { id: 'panelZone.label' })}
-                ></div>
-              </lm-scrollbar>`
+            ? html`<div part="chrome" class="chrome">
+                ${this.renderCollapseControl()}
+                <lm-scrollbar part="tablist" class="tablist" .focusable=${false}>
+                  <div
+                    part="tablist-track"
+                    class="tablist-track"
+                    role="tablist"
+                    aria-orientation="horizontal"
+                    aria-label=${this.label || msg('Panels', { id: 'panelZone.label' })}
+                  ></div>
+                </lm-scrollbar>
+              </div>`
             : nothing
         }
         ${
           tabs
-            ? html`<lm-scrollbar part="panels" class="panels" .focusable=${false}>
+            ? html`<lm-scrollbar
+                part="panels"
+                class="panels"
+                id=${this.panelsId}
+                .focusable=${false}
+                ?hidden=${this.collapsed && !this.stackAnimating}
+                ?inert=${this.collapsed && !this.stackAnimating}
+              >
                 <slot @slotchange=${this.handleSlotChange}></slot>
               </lm-scrollbar>`
             : html`<div part="panels" class="panels stack">
@@ -300,6 +337,45 @@ export class LmPanelZone extends LumbreElement {
       >
         <span part="resize-grip" class="resize-grip" aria-hidden="true"></span>
       </div>`;
+  }
+
+  private renderCollapseControl() {
+    if (!this.collapsible) return nothing;
+    return html`<button
+      part="collapse"
+      class="collapse"
+      type="button"
+      aria-expanded=${this.collapsed ? 'false' : 'true'}
+      aria-controls=${this.panelsId}
+      aria-label=${
+        this.collapsed
+          ? msg('Expand', { id: 'panel.expand' })
+          : msg('Collapse', { id: 'panel.collapse' })
+      }
+      @click=${this.requestCollapse}
+    >
+      <span class="chevron" aria-hidden="true"></span>
+    </button>`;
+  }
+
+  private readonly requestCollapse = (): void => {
+    const collapsed = !this.collapsed;
+    const event = this.emit(
+      'lm-zone-collapse-request',
+      { name: this.name, collapsed },
+      { cancelable: true },
+    );
+    if (!event.defaultPrevented) this.collapsed = collapsed;
+  };
+
+  /** Focuses the section collapse control, or the selected tab when absent. */
+  focusChrome(): void {
+    const collapse = this.shadowRoot?.querySelector<HTMLElement>('[part~="collapse"]');
+    if (collapse) {
+      collapse.focus();
+      return;
+    }
+    this.focusTab(this.selected || this.panels[0]?.name || '');
   }
 
   private syncTabs(): void {

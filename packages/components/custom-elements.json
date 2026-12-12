@@ -16815,7 +16815,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A recursive layout node for panel zones and nested panel groups.\n\nChildren are direct `lm-panel-zone` or `lm-panel-group` elements. The group\ndistributes percentage sizes, renders a divider on every child except the\nlast and coordinates pointer and keyboard resizing.",
+          "description": "A recursive layout node for panel zones and nested panel groups.\n\nChildren are direct `lm-panel-zone` or `lm-panel-group` elements. In `split`\nlayout the group distributes percentage sizes, renders a divider on every\nchild except the last and coordinates pointer and keyboard resizing. In\n`stack` layout the direct zones become collapsible sections in DOM order.",
           "name": "LmPanelGroup",
           "cssProperties": [
             {
@@ -16829,6 +16829,14 @@
             {
               "description": "Grip border color.",
               "name": "--lm-panel-divider-color"
+            },
+            {
+              "description": "Stack collapse/expand duration.",
+              "name": "--lm-panel-stack-duration"
+            },
+            {
+              "description": "Stack collapse/expand easing.",
+              "name": "--lm-panel-stack-easing"
             }
           ],
           "cssParts": [
@@ -16862,6 +16870,18 @@
               "description": "Split direction.",
               "default": "'horizontal'",
               "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "layout",
+              "privacy": "public",
+              "type": {
+                "text": "PanelGroupLayout"
+              },
+              "description": "Split layout or a vertical stack of collapsible zones.",
+              "default": "'split'",
+              "attribute": "layout",
               "reflects": true
             },
             {
@@ -16920,6 +16940,18 @@
               "description": "Enables reordering panels inside their zone.",
               "default": "false",
               "attribute": "reorderable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "single",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Restricts a stack layout to one expanded section at a time.",
+              "default": "false",
+              "attribute": "single",
               "reflects": true
             },
             {
@@ -17190,10 +17222,49 @@
             },
             {
               "kind": "field",
+              "name": "sectionExpanded",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<LmPanelZone, boolean>()"
+            },
+            {
+              "kind": "field",
+              "name": "sectionGrow",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<LmPanelZone, number>()"
+            },
+            {
+              "kind": "field",
+              "name": "stackAnimations",
+              "type": {
+                "text": "Animation[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "stackAnimationToken",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "stackDisclosure",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DisclosureGroupController<LmPanelZone>({ items: () => this.stackSections.filter((section) => section.collapsible), single: () => this.single, isOpen: (section) => !section.collapsed, setOpen: (section, open) => { section.collapsed = !open; }, focus: (section) => section.focusChrome(), })"
+            },
+            {
+              "kind": "field",
               "name": "resizable",
               "privacy": "private",
               "readonly": true,
-              "default": "new ResizeGesture(this, { orientation: () => this.orientation, origin: () => this, onStart: (_, event) => { this.dragSizes = this.layoutChildren.map((child) => child.size); this.resizeScale = this.gapResizeScale(); this.resizeMode = this.modifierPressed(event) ? 'pair' : 'proportional'; this.limitedTargets.clear(); }, onResize: (index, delta) => this.applyDelta(index, delta, this.resizeMode), onEnd: () => { this.dragSizes = []; this.resizeScale = 1; this.resizeMode = 'proportional'; this.limitedTargets.clear(); this.clearResizeVisual(); this.emitResize(); }, })"
+              "default": "new ResizeGesture(this, { orientation: () => this.resizeOrientation, origin: () => this, onStart: (_, event) => { this.dragSizes = this.resizableChildren.map((child) => child.size); this.resizeScale = this.gapResizeScale(); this.resizeMode = this.modifierPressed(event) ? 'pair' : 'proportional'; this.limitedTargets.clear(); }, onResize: (index, delta) => this.applyDelta(index, delta, this.resizeMode), onEnd: () => { this.dragSizes = []; this.resizeScale = 1; this.resizeMode = 'proportional'; this.limitedTargets.clear(); this.clearResizeVisual(); this.emitResize(); }, })"
             },
             {
               "kind": "field",
@@ -17233,6 +17304,176 @@
             {
               "kind": "method",
               "name": "applySizes",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncStack",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetStackSizing",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "section",
+                  "type": {
+                    "text": "LmPanelZone | LmPanelGroup"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "resetStackStyles",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "section",
+                  "type": {
+                    "text": "LmPanelZone | LmPanelGroup"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "sectionChromeHeight",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "section",
+                  "type": {
+                    "text": "LmPanelZone"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "sectionCollapsedHeight",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "section",
+                  "type": {
+                    "text": "LmPanelZone"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "canAnimateStack",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "sections",
+                  "type": {
+                    "text": "LmPanelZone[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "applyStackSizes",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "sections",
+                  "type": {
+                    "text": "LmPanelZone[]"
+                  }
+                },
+                {
+                  "name": "expanded",
+                  "type": {
+                    "text": "LmPanelZone[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "animateStackSections",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "sections",
+                  "type": {
+                    "text": "LmPanelZone[]"
+                  }
+                },
+                {
+                  "name": "expanded",
+                  "type": {
+                    "text": "LmPanelZone[]"
+                  }
+                },
+                {
+                  "name": "previousExpanded",
+                  "type": {
+                    "text": "Map<LmPanelZone, boolean>"
+                  }
+                },
+                {
+                  "name": "fromGrow",
+                  "type": {
+                    "text": "Map<LmPanelZone, number>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "cancelStackAnimation",
               "privacy": "private",
               "return": {
                 "type": {
@@ -17752,6 +17993,42 @@
             },
             {
               "kind": "method",
+              "name": "splitStackSection",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "LmPanelZone"
+                  }
+                },
+                {
+                  "name": "side",
+                  "type": {
+                    "text": "'left' | 'right' | 'top' | 'bottom'"
+                  }
+                },
+                {
+                  "name": "panel",
+                  "type": {
+                    "text": "LmPanel"
+                  }
+                },
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "LmPanelZone"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "movePanel",
               "privacy": "private",
               "return": {
@@ -17813,6 +18090,18 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "field",
+              "name": "handleZoneCollapse",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleZoneCollapseChange",
+              "privacy": "private",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -17930,6 +18219,15 @@
               "fieldName": "orientation"
             },
             {
+              "name": "layout",
+              "type": {
+                "text": "PanelGroupLayout"
+              },
+              "description": "Split layout or a vertical stack of collapsible zones.",
+              "default": "'split'",
+              "fieldName": "layout"
+            },
+            {
               "name": "size",
               "type": {
                 "text": "number"
@@ -17974,6 +18272,15 @@
               "fieldName": "reorderable"
             },
             {
+              "name": "single",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Restricts a stack layout to one expanded section at a time.",
+              "default": "false",
+              "fieldName": "single"
+            },
+            {
               "name": "auto-created",
               "type": {
                 "text": "boolean"
@@ -18007,7 +18314,7 @@
           },
           "tagName": "lm-panel-group",
           "customElement": true,
-          "summary": "Recursive, resizable panel layout."
+          "summary": "Recursive panel layout with split and stack modes."
         }
       ],
       "exports": [
@@ -18102,6 +18409,14 @@
             {
               "description": "The zone container.",
               "name": "base"
+            },
+            {
+              "description": "The tab strip row that holds the collapse control.",
+              "name": "chrome"
+            },
+            {
+              "description": "The section collapse control.",
+              "name": "collapse"
             },
             {
               "description": "The tab strip.",
@@ -18242,6 +18557,30 @@
             },
             {
               "kind": "field",
+              "name": "collapsible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the section collapse control in the tab strip.",
+              "default": "false",
+              "attribute": "collapsible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Collapses the section, hiding its tab panels.",
+              "default": "false",
+              "attribute": "collapsed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "autoCreated",
               "privacy": "public",
               "type": {
@@ -18273,6 +18612,15 @@
               "description": "Maximum percentage size assigned by the parent group.",
               "default": "100",
               "attribute": "max-size"
+            },
+            {
+              "kind": "field",
+              "name": "panelsId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -18434,6 +18782,27 @@
                 }
               ],
               "description": "Selects a panel by name and emits `lm-zone-select`."
+            },
+            {
+              "kind": "method",
+              "name": "renderCollapseControl",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "requestCollapse",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focusChrome",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Focuses the section collapse control, or the selected tab when absent."
             },
             {
               "kind": "method",
@@ -19040,12 +19409,30 @@
               "name": "handleTabClose",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "stackAnimating",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "stackAnimating"
             }
           ],
           "events": [
             {
               "description": "Emitted when the selected panel changes. `detail` has `name` and `previous`.",
               "name": "lm-zone-select"
+            },
+            {
+              "description": "Cancelable section collapse request. `detail` has `name` and `collapsed`.",
+              "name": "lm-zone-collapse-request"
+            },
+            {
+              "description": "Emitted after the section collapse state changes. `detail` has `name` and `collapsed`.",
+              "name": "lm-zone-collapse"
             },
             {
               "description": "Emitted when a tab close control removes a panel.",
@@ -19144,6 +19531,32 @@
               "description": "Restricts stack layout to one expanded panel at a time.",
               "default": "false",
               "fieldName": "single"
+            },
+            {
+              "name": "collapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the section collapse control in the tab strip.",
+              "default": "false",
+              "fieldName": "collapsible"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Collapses the section, hiding its tab panels.",
+              "default": "false",
+              "fieldName": "collapsed"
+            },
+            {
+              "name": "stackAnimating",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "stackAnimating"
             },
             {
               "name": "auto-created",

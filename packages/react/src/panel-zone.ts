@@ -10,6 +10,8 @@ export const PanelZone = createComponent({
   displayName: 'PanelZone',
   events: {
     onLmZoneSelect: 'lm-zone-select',
+    onLmZoneCollapseRequest: 'lm-zone-collapse-request',
+    onLmZoneCollapse: 'lm-zone-collapse',
     onLmPanelClose: 'lm-panel-close',
     onLmPanelResize: 'lm-panel-resize',
     onLmPanelResizeLimit: 'lm-panel-resize-limit',

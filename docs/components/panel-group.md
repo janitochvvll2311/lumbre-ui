@@ -65,6 +65,23 @@ Explicit sizes:
 </lm-panel-group>
 ```
 
+Stack of tabbed sections:
+
+```html
+<lm-panel-group layout="stack" relocatable>
+  <lm-panel-zone name="explorer" label="Explorer" collapsible>
+    <lm-panel name="files" heading="Files">…</lm-panel>
+    <lm-panel name="recent" heading="Recent">…</lm-panel>
+  </lm-panel-zone>
+  <lm-panel-zone name="outline" label="Outline" collapsible>
+    <lm-panel name="symbols" heading="Symbols">…</lm-panel>
+  </lm-panel-zone>
+</lm-panel-group>
+```
+
+Each stacked zone keeps its own tab strip as the section header. Expanding and
+collapsing a section animates the zone box without covering its siblings.
+
 ## API
 
 ### Attributes and properties
@@ -72,6 +89,8 @@ Explicit sizes:
 | Attribute         | Property         | Type                                   | Default      | Description                                      |
 | ----------------- | ---------------- | -------------------------------------- | ------------ | ------------------------------------------------ |
 | `orientation`     | `orientation`    | `horizontal \| vertical`               | `horizontal` | Split direction                                  |
+| `layout`          | `layout`         | `split \| stack`                       | `split`      | Split tree or a vertical stack of zones          |
+| `single`          | `single`         | `boolean`                              | `false`      | Restricts a stack to one expanded section        |
 | `size`            | `size`           | `number`                               | distributed  | Percentage size in the parent                    |
 | `resize-handle`   | `resizeHandle`   | `horizontal \| vertical`               | assigned     | Divider orientation from parent                  |
 | `resize-modifier` | `resizeModifier` | `alt \| ctrl \| meta \| shift \| none` | `alt`        | Modifier for adjacent-pair resizing              |
@@ -108,15 +127,30 @@ Explicit sizes:
 
 ### CSS custom properties
 
-| Property                   | Description                             |
-| -------------------------- | --------------------------------------- |
-| `--lm-panel-zone-border`   | Divider color                           |
-| `--lm-panel-divider-size`  | Gap between children and divider handle |
-| `--lm-panel-divider-color` | Grip border color                       |
+| Property                    | Description                             |
+| --------------------------- | --------------------------------------- |
+| `--lm-panel-zone-border`    | Divider color                           |
+| `--lm-panel-divider-size`   | Gap between children and divider handle |
+| `--lm-panel-divider-color`  | Grip border color                       |
+| `--lm-panel-stack-duration` | Stack collapse/expand duration          |
+| `--lm-panel-stack-easing`   | Stack collapse/expand easing            |
 
 ## Behavior
 
 - Children are direct `lm-panel-zone` or nested `lm-panel-group` elements.
+- `layout="split"` distributes sizes across the split tree.
+- `layout="stack"` lays direct zones out vertically. Each zone keeps its own
+  tab strip as the section header; mark zones `collapsible` to show the
+  collapse control. Nested groups are not stack sections; use direct zones.
+- Stack sections keep their percentage size while collapsed. Expanding restores
+  the previous distribution instead of compressing the remaining sections.
+- With `single`, opening a stack section closes the other collapsible sections.
+- Stack collapse and expansion animate the zone with `flex-grow`, so siblings
+  grow or shrink in place. The section content is hidden and inert once the
+  collapse animation finishes.
+- Expanded stack sections get a resize divider; collapsed sections and the last
+  expanded section do not. Stack dividers use the same gap and handle geometry
+  as split dividers.
 - Missing sizes are distributed equally or from the remaining percentage.
 - Direct `lm-panel-zone` and nested `lm-panel-group` children are separated by
   a real gap controlled by `--lm-panel-divider-size` (6 px by default). The gap
@@ -160,11 +194,16 @@ Explicit sizes:
 - `Alt+Arrow` moves a focused tab's panel to the nearest zone in that direction.
 - `Alt+Shift+Arrow` reorders the focused tab within its zone; horizontal zones
   use Left/Right and stacked zones use Up/Down.
+- In a stack group, Arrow Up/Down, Home and End move focus between section
+  collapse controls. Enter or Space toggles the focused section.
+- Dropping a panel on a collapsed stack section expands it before adding the
+  panel.
 - Dragging and dropping inside the same zone reorders the panel. Tabs reorder
   while their bounds stay inside the tab strip; dropping them over the content
   area can split the zone instead.
 - Dropping within 25% of a target zone edge splits that zone. Left/Right create a
-  horizontal nested group; Top/Bottom create a vertical one.
+  horizontal nested group; Top/Bottom create a vertical one. In a stack group,
+  Top/Bottom insert a new section before or after the target zone instead.
 - A tab dragged over the content area for 50 ms also triggers a split, including
   over its own zone. Before that interval the drop only reorders or moves.
 - Splits create an `auto-created` group and zone, so repeated splits support N
