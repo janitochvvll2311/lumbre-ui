@@ -44,6 +44,55 @@ main lm-code {
   --lm-code-max-block: 28rem;
 }
 
+.code-group {
+  margin-block: 1em;
+}
+
+.code-group-tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  border-block-end: 1px solid #dfe3ea;
+}
+
+.code-group-tab {
+  appearance: none;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  padding: 0.5rem 0.75rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.code-group-tab:hover {
+  color: #3d5bd9;
+}
+
+.code-group-tab[aria-selected='true'] {
+  color: #3d5bd9;
+  border-block-end-color: currentColor;
+  font-weight: 600;
+}
+
+.code-group-tab:focus-visible {
+  outline: 2px solid #3d5bd9;
+  outline-offset: -2px;
+  border-radius: 0.25rem;
+}
+
+.code-group-panel[hidden] {
+  display: none;
+}
+
+.code-group-panel lm-code {
+  margin-block: 0.5rem 0;
+}
+
 .skip-link {
   position: absolute;
   inset-block-start: -4rem;
@@ -464,6 +513,19 @@ tbody tr:last-child td {
   .doc hr,
   .page-footer {
     border-color: #2b3240;
+  }
+
+  .code-group-tabs {
+    border-color: #2b3240;
+  }
+
+  .code-group-tab:hover,
+  .code-group-tab[aria-selected='true'] {
+    color: #9db2ff;
+  }
+
+  .code-group-tab:focus-visible {
+    outline-color: #9db2ff;
   }
 
   .nav-group h2 {
