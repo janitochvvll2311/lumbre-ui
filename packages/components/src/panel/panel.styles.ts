@@ -4,6 +4,7 @@ import { panelResizeStyles } from '../panel-group/panel-resize.styles.js';
 export const panelStyles = css`
   :host {
     display: block;
+    box-sizing: border-box;
     min-inline-size: 0;
 
     --lm-panel-bg: transparent;
@@ -20,6 +21,7 @@ export const panelStyles = css`
   .base {
     display: flex;
     flex-direction: column;
+    box-sizing: border-box;
     min-inline-size: 0;
     min-block-size: 0;
     background: var(--lm-panel-bg);
@@ -44,10 +46,11 @@ export const panelStyles = css`
   .header {
     display: flex;
     flex: none;
+    box-sizing: border-box;
     align-items: center;
     gap: var(--lm-space-2, 0.5rem);
     min-block-size: var(--lm-panel-header-height, 2.5rem);
-    padding: var(--lm-panel-header-padding, var(--lm-space-2, 0.5rem) 0);
+    padding: var(--lm-panel-header-padding, 0);
     border-block-end: 1px solid var(--lm-panel-border);
     background: var(--lm-panel-header-bg);
   }
@@ -64,6 +67,7 @@ export const panelStyles = css`
   .disclosure-trigger {
     display: flex;
     flex: 1;
+    box-sizing: border-box;
     align-items: center;
     gap: var(--lm-space-2, 0.5rem);
     min-inline-size: 0;
@@ -160,6 +164,7 @@ export const panelStyles = css`
   .control {
     display: inline-flex;
     flex: none;
+    box-sizing: border-box;
     align-items: center;
     justify-content: center;
     inline-size: 1.5rem;
@@ -198,10 +203,15 @@ export const panelStyles = css`
   }
 
   .content {
+    box-sizing: border-box;
     min-inline-size: 0;
     min-block-size: 0;
     padding: var(--lm-panel-padding);
     overflow-wrap: anywhere;
+  }
+
+  :host([panel-mode='tab']) .content {
+    padding-inline: var(--lm-panel-tab-padding-inline, var(--lm-space-2, 0.5rem));
   }
 
   .content[hidden] {

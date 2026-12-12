@@ -18086,6 +18086,10 @@
               "name": "--lm-panel-zone-tab-height"
             },
             {
+              "description": "Inline inset of the tab strip and tab content.",
+              "name": "--lm-panel-zone-tab-inset"
+            },
+            {
               "description": "Space between stacked panels.",
               "name": "--lm-panel-zone-stack-gap"
             },
@@ -19254,7 +19258,7 @@
               "name": "--lm-panel-header-bg"
             },
             {
-              "description": "Header minimum height.",
+              "description": "Header box height.",
               "name": "--lm-panel-header-height"
             },
             {
@@ -19264,6 +19268,10 @@
             {
               "description": "Content padding.",
               "name": "--lm-panel-padding"
+            },
+            {
+              "description": "Content inline inset in tab layout.",
+              "name": "--lm-panel-tab-padding-inline"
             }
           ],
           "cssParts": [

@@ -41,9 +41,10 @@ export type PanelMode = 'standalone' | 'tab' | 'stack' | 'window';
  * @cssprop --lm-panel-fg - Text color.
  * @cssprop --lm-panel-border - Border color.
  * @cssprop --lm-panel-header-bg - Header background.
- * @cssprop --lm-panel-header-height - Header minimum height.
+ * @cssprop --lm-panel-header-height - Header box height.
  * @cssprop --lm-panel-header-padding - Header padding.
  * @cssprop --lm-panel-padding - Content padding.
+ * @cssprop --lm-panel-tab-padding-inline - Content inline inset in tab layout.
  *
  * @fires lm-panel-close - Pure close notification. `detail` has `name`.
  * @fires lm-panel-detach - Pure detach notification. `detail` has `name`.

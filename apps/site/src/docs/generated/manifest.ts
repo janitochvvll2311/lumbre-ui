@@ -6858,7 +6858,7 @@ export const components: ComponentDoc[] = [
         "name": "--lm-panel-header-height",
         "type": "",
         "default": "",
-        "description": "Header minimum height."
+        "description": "Header box height."
       },
       {
         "name": "--lm-panel-header-padding",
@@ -6871,6 +6871,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Content padding."
+      },
+      {
+        "name": "--lm-panel-tab-padding-inline",
+        "type": "",
+        "default": "",
+        "description": "Content inline inset in tab layout."
       }
     ]
   },
@@ -7393,6 +7399,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Tab strip minimum height."
+      },
+      {
+        "name": "--lm-panel-zone-tab-inset",
+        "type": "",
+        "default": "",
+        "description": "Inline inset of the tab strip and tab content."
       }
     ]
   },
