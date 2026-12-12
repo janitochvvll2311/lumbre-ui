@@ -32,13 +32,13 @@ export const panelGroupStyles = css`
   :host(:not([orientation='vertical'])) ::slotted(lm-panel-zone:not(:last-child)),
   :host(:not([orientation='vertical'])) ::slotted(lm-panel-group:not(:last-child)) {
     box-sizing: border-box;
-    padding-inline-end: var(--lm-panel-divider-size);
+    padding-inline-end: var(--lm-panel-divider-size, 0.375rem);
   }
 
   :host([orientation='vertical']) ::slotted(lm-panel-zone:not(:last-child)),
   :host([orientation='vertical']) ::slotted(lm-panel-group:not(:last-child)) {
     box-sizing: border-box;
-    padding-block-end: var(--lm-panel-divider-size);
+    padding-block-end: var(--lm-panel-divider-size, 0.375rem);
   }
 
   :host([layout='stack']) .base {
@@ -49,7 +49,7 @@ export const panelGroupStyles = css`
   :host([layout='stack']) ::slotted(lm-panel-group:not(:last-child)) {
     box-sizing: border-box;
     padding-inline-end: 0;
-    padding-block-end: var(--lm-panel-divider-size);
+    padding-block-end: var(--lm-panel-divider-size, 0.375rem);
   }
 
   .drag-ghost {

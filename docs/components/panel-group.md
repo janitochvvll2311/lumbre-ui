@@ -162,6 +162,9 @@ collapsing a section animates the zone box without covering its siblings.
   padding area instead of drawing a line over a panel, so scrollbars and content
   stay inside their own panel bounds. The gap has a divider tint so it stays
   visible in both orientations, even when panels share the same background.
+  `--lm-panel-divider-size` and `--lm-panel-divider-color` inherit, so set them
+  on the group or an ancestor to reach every zone; each zone keeps using the
+  inherited value instead of resetting it.
 - Every child except the last receives a divider handle with a slim grip that
   appears on hover, keyboard focus or while a resize gesture is active.
 - The gap focus outline waits 50 ms while the pointer rests over the divider, so
@@ -206,9 +209,11 @@ collapsing a section animates the zone box without covering its siblings.
   area can split the zone instead.
 - Dropping within 25% of a target zone edge splits that zone. Left/Right create a
   horizontal nested group; Top/Bottom create a vertical one. In a stack group,
-  Top/Bottom insert a new section before or after the target zone instead.
+  every split creates a sibling section of the target zone (before for Top/Left,
+  after for Bottom/Right) instead of nesting a new group.
 - A tab dragged over the content area for 50 ms also triggers a split, including
-  over its own zone. Before that interval the drop only reorders or moves.
+  over its own zone and in the middle of another section. Before that interval
+  the drop only reorders or moves.
 - Splits create an `auto-created` group and zone, so repeated splits support N
   divisions and empty branches clean themselves up.
 - The drop preview distinguishes a move (zone outline) from a split (half-zone
