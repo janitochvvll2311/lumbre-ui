@@ -26,8 +26,9 @@ third-party engine. The pattern started with `lm-file-icon` and
    useful: plain text, a generic icon or an escaped document. A missing engine
    never produces a blank surface.
 6. **No untrusted HTML.** Render with Lit templates. Never pass content through
-   `innerHTML` or `unsafeHTML`. Validate links, images and raw HTML at the
-   boundary.
+   `innerHTML` or `unsafeHTML`. Validate links, images and raw HTML at the render
+   boundary, including content produced by custom parsers or engines, so a
+   plugin cannot bypass the allowlist.
 7. **Optional engines stay out of the aggregate entry.** `src/index.ts`
    re-exports every public element, so anything it imports is loaded by every
    consumer of `@lumbre-ui/components`. Engines with a runtime dependency or a

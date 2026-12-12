@@ -191,11 +191,11 @@ function homePage(): TemplateResult {
       </div>
 
       <h2>Install</h2>
-      <pre><code>bun add @lumbre-ui/components @lumbre-ui/core @lumbre-ui/tokens</code></pre>
+      <pre><code class="language-bash">bun add @lumbre-ui/components @lumbre-ui/core @lumbre-ui/tokens</code></pre>
 
       <p>Import the tokens once and then only the components you use:</p>
 
-      <pre><code>import '@lumbre-ui/tokens/tokens.css';
+      <pre><code class="language-ts">import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/button';
 

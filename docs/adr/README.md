@@ -21,7 +21,7 @@ Los ADR son inmutables: no se edita el contenido de uno aceptado; se corrige con
 
 ## Formato
 
-```
+```markdown
 # ADR NNNN — Título
 
 - Fecha: YYYY-MM-DD

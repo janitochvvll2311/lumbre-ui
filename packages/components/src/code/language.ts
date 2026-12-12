@@ -61,6 +61,20 @@ const LANGUAGE_DEFINITIONS: readonly CodeLanguageDefinition[] = [
     mimeTypes: ['text/html', 'application/xhtml+xml'],
   },
   {
+    id: 'vue',
+    label: 'Vue',
+    aliases: ['vue'],
+    extensions: ['vue'],
+    mimeTypes: [],
+  },
+  {
+    id: 'astro',
+    label: 'Astro',
+    aliases: ['astro'],
+    extensions: ['astro'],
+    mimeTypes: [],
+  },
+  {
     id: 'css',
     label: 'CSS',
     aliases: [],

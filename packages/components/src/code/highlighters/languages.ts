@@ -202,7 +202,7 @@ const scss: CodeHighlighterDefinition = {
 
 const html: CodeHighlighterDefinition = {
   id: 'html',
-  languages: ['html'],
+  languages: ['html', 'vue', 'astro'],
   markup: true,
   strings: ['"', "'"],
 };

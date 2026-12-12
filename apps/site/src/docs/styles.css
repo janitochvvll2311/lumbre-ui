@@ -41,6 +41,7 @@ pre code {
 main lm-code {
   display: block;
   margin-block: 1em;
+  --lm-code-max-block: 28rem;
 }
 
 .skip-link {
