@@ -371,7 +371,8 @@ export class LmPanelZone extends LumbreElement {
     this.adoptPanelHeader(panel, tab);
 
     let icon = tab.querySelector<HTMLElement>(':scope > lm-icon[data-lm-tab-icon]');
-    const hasSlottedIcon = tab.querySelector(':scope > [slot="icon"]') != null;
+    const hasSlottedIcon =
+      tab.querySelector(':scope > [slot="icon"]:not([data-lm-tab-icon])') != null;
     if (panel.icon && !hasSlottedIcon) {
       if (!icon) {
         icon = document.createElement('lm-icon');

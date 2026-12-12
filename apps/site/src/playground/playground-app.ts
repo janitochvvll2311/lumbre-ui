@@ -1167,28 +1167,38 @@ const demos = `
     </section>
 
     <section class="section" data-page="panels">
-      <h2>Stack of tabs</h2>
+      <h2>Hybrid stack + tabs</h2>
       <p class="muted">
-        A panel group in stack mode turns each zone into a collapsible section. Every section keeps
-        its own tab strip, so tabs and stacking compose without a second header model.
+        Drag a tab into another section or the editor to relocate it. Drop it outside every zone
+        to open it in a floating window, then drag the window over a zone to dock it again.
       </p>
-      <lm-panel-group layout="stack" style="block-size: 22rem">
-        <lm-panel-zone name="hybrid-explorer" label="Explorer" collapsible>
-          <lm-panel name="hybrid-files" heading="Files" icon="book-open" closable>
-            <p>Files, recent locations and open editors.</p>
+      <lm-panel-group relocatable reorderable style="block-size: 24rem">
+        <lm-panel-group layout="stack" size="34">
+          <lm-panel-zone name="hybrid-explorer" label="Explorer" collapsible>
+            <lm-panel name="hybrid-files" heading="Files" icon="book-open" closable>
+              <p>Files, recent locations and open editors.</p>
+            </lm-panel>
+            <lm-panel name="hybrid-recent" heading="Recent" icon="search">
+              <p>Recently opened files across the workspace.</p>
+            </lm-panel>
+          </lm-panel-zone>
+          <lm-panel-zone name="hybrid-outline" label="Outline" collapsible>
+            <lm-panel name="hybrid-symbols" heading="Symbols" icon="info">
+              <p>Symbols for the active editor.</p>
+            </lm-panel>
+          </lm-panel-zone>
+          <lm-panel-zone name="hybrid-terminal" label="Terminal" collapsible collapsed>
+            <lm-panel name="hybrid-shell" heading="Shell" icon="terminal">
+              <p>Collapsed section with its tab strip still visible.</p>
+            </lm-panel>
+          </lm-panel-zone>
+        </lm-panel-group>
+        <lm-panel-zone name="hybrid-editor" label="Editor" size="66">
+          <lm-panel name="hybrid-index" heading="index.ts" icon="book-open" closable>
+            <p>The editor is a regular tab zone next to a stack of tabbed sections.</p>
           </lm-panel>
-          <lm-panel name="hybrid-recent" heading="Recent" icon="search">
-            <p>Recently opened files across the workspace.</p>
-          </lm-panel>
-        </lm-panel-zone>
-        <lm-panel-zone name="hybrid-outline" label="Outline" collapsible>
-          <lm-panel name="hybrid-symbols" heading="Symbols" icon="info">
-            <p>Symbols for the active editor.</p>
-          </lm-panel>
-        </lm-panel-zone>
-        <lm-panel-zone name="hybrid-terminal" label="Terminal" collapsible collapsed>
-          <lm-panel name="hybrid-shell" heading="Shell" icon="terminal">
-            <p>Collapsed section with its tab strip still visible.</p>
+          <lm-panel name="hybrid-readme" heading="README.md" icon="info">
+            <p>Move a tab here, back to a section, or outside the layout to detach it.</p>
           </lm-panel>
         </lm-panel-zone>
       </lm-panel-group>
@@ -6906,7 +6916,12 @@ const detachedPanels = new WeakMap<
   { panel: LmPanel; noHeader: boolean; panelMode: LmPanel['panelMode'] }
 >();
 
-function openDetachedWindow(panel: LmPanel, returnTo?: Element | null): void {
+function openDetachedWindow(
+  panel: LmPanel,
+  returnTo?: Element | null,
+  clientX?: number,
+  clientY?: number,
+): void {
   const parent = panel.parentElement;
   const noHeader = panel.noHeader;
   const panelMode = panel.panelMode;
@@ -6915,6 +6930,10 @@ function openDetachedWindow(panel: LmPanel, returnTo?: Element | null): void {
   windowElement.heading = panel.heading || panel.name || 'Panel';
   windowElement.width = 360;
   windowElement.height = 260;
+  if (clientX != null && clientY != null) {
+    windowElement.x = clientX + 12;
+    windowElement.y = clientY + 12;
+  }
   panel.noHeader = true;
   panel.panelMode = 'window';
   panel.selected = true;
@@ -7104,7 +7123,15 @@ document.addEventListener('lm-move', (event) => {
 });
 
 document.addEventListener('lm-panel-detach', (event) => {
-  const detail = (event as CustomEvent<{ name?: string; from?: string; panel?: LmPanel }>).detail;
+  const detail = (
+    event as CustomEvent<{
+      name?: string;
+      from?: string;
+      panel?: LmPanel;
+      clientX?: number;
+      clientY?: number;
+    }>
+  ).detail;
   const panel =
     detail?.panel ??
     (event
@@ -7123,7 +7150,7 @@ document.addEventListener('lm-panel-detach', (event) => {
       : panel.parentElement?.localName === 'lm-panel-zone'
         ? panel.parentElement
         : null;
-  openDetachedWindow(panel, sourceZone);
+  openDetachedWindow(panel, sourceZone, detail?.clientX, detail?.clientY);
 });
 
 document.querySelector('#open-window')?.addEventListener('click', () => {
