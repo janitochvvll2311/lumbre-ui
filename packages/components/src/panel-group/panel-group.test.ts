@@ -116,6 +116,52 @@ describe('lm-panel-group', () => {
     expect(zones[1]?.size).toBe(60);
   });
 
+  it('clamps to the child min/max and emits a limit event', async () => {
+    const { group, zones } = createGroup();
+    await group.updateComplete;
+    for (const zone of zones) {
+      zone.minSize = 40;
+      zone.maxSize = 60;
+    }
+    await group.updateComplete;
+    const onLimit = vi.fn();
+    group.addEventListener('lm-panel-resize-limit', onLimit);
+    const handle = zones[0]?.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
+    if (!handle) throw new Error('Missing handle');
+
+    const press = (key: string): void => {
+      handle.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key,
+          shiftKey: true,
+          bubbles: true,
+          composed: true,
+          cancelable: true,
+        }),
+      );
+    };
+    press('ArrowRight');
+    await group.updateComplete;
+    expect(zones.map((zone) => zone.size)).toEqual([60, 40]);
+
+    press('ArrowRight');
+    await group.updateComplete;
+
+    expect(zones.map((zone) => zone.size)).toEqual([60, 40]);
+    expect(onLimit).toHaveBeenCalled();
+    const details = onLimit.mock.calls.map((call) => (call[0] as CustomEvent).detail);
+    const detail = details.find((candidate) => candidate.target === zones[0]);
+    expect(detail).toMatchObject({
+      target: zones[0],
+      kind: 'zone',
+      orientation: 'horizontal',
+      min: 40,
+      max: 60,
+      requested: 70,
+      size: 60,
+    });
+  });
+
   it('resizes only the two children sharing the dragged divider', async () => {
     const root = document.createElement('lm-panel-group') as LmPanelGroup;
     root.innerHTML = `

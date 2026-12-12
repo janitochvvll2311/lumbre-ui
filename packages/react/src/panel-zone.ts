@@ -11,5 +11,7 @@ export const PanelZone = createComponent({
   events: {
     onLmZoneSelect: 'lm-zone-select',
     onLmPanelClose: 'lm-panel-close',
+    onLmPanelResize: 'lm-panel-resize',
+    onLmPanelResizeLimit: 'lm-panel-resize-limit',
   },
 });

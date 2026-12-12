@@ -79,6 +79,52 @@ describe('lm-panel', () => {
     expect(panel.collapsed).toBe(true);
   });
 
+  it('renders stack disclosures through a separate trigger', async () => {
+    const panel = createPanel();
+    panel.panelMode = 'stack';
+    panel.collapsible = true;
+    await panel.updateComplete;
+    await panel.updateComplete;
+
+    const trigger = panel.shadowRoot?.querySelector<HTMLButtonElement>(
+      '[part~="disclosure-trigger"]',
+    );
+    expect(trigger).not.toBeNull();
+    expect(trigger?.getAttribute('aria-expanded')).toBe('true');
+    expect(panel.shadowRoot?.querySelector('[part~="collapse"]')).toBeNull();
+    expect(panel.shadowRoot?.querySelector('[part~="content"]')?.id).toBeTruthy();
+  });
+
+  it('emits a cancelable collapse request from the stack trigger', async () => {
+    const panel = createPanel();
+    panel.panelMode = 'stack';
+    panel.collapsible = true;
+    await panel.updateComplete;
+    await panel.updateComplete;
+    const trigger = panel.shadowRoot?.querySelector<HTMLButtonElement>(
+      '[part~="disclosure-trigger"]',
+    );
+    const onRequest = vi.fn();
+    panel.addEventListener('lm-panel-collapse-request', onRequest);
+
+    trigger?.click();
+    await panel.updateComplete;
+
+    expect(onRequest).toHaveBeenCalledOnce();
+    expect((onRequest.mock.calls[0]?.[0] as CustomEvent).detail).toEqual({
+      name: '',
+      collapsed: true,
+    });
+    expect(panel.collapsed).toBe(true);
+
+    panel.collapsed = false;
+    panel.addEventListener('lm-panel-collapse-request', (event) => event.preventDefault());
+    trigger?.click();
+    await panel.updateComplete;
+
+    expect(panel.collapsed).toBe(false);
+  });
+
   it('becomes a tabpanel controlled by a parent coordinator', async () => {
     const panel = createPanel();
     panel.panelMode = 'tab';
@@ -89,7 +135,7 @@ describe('lm-panel', () => {
     expect(panel.getAttribute('role')).toBe('tabpanel');
     expect(panel.getAttribute('aria-labelledby')).toBe('tab-id');
     expect(panel.hasAttribute('hidden')).toBe(false);
-    expect(panel.shadowRoot?.querySelector('[part~="header"]')).toBeNull();
+    expect(panel.shadowRoot?.querySelector('[part~="header"]')?.hasAttribute('hidden')).toBe(true);
 
     panel.selected = false;
     await panel.updateComplete;

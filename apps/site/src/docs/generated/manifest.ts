@@ -2927,10 +2927,22 @@ export const components: ComponentDoc[] = [
         "description": "Prevents toggling."
       },
       {
+        "name": "indicator-position",
+        "type": "'start' | 'end'",
+        "default": "'end'",
+        "description": "Places the indicator before or after the summary content."
+      },
+      {
         "name": "label",
         "type": "string",
         "default": "''",
         "description": "Summary text fallback."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Identifier used by `lm-accordion` and external coordinators."
       },
       {
         "name": "open",
@@ -2947,10 +2959,22 @@ export const components: ComponentDoc[] = [
         "description": "Prevents toggling."
       },
       {
+        "name": "indicatorPosition",
+        "type": "'start' | 'end'",
+        "default": "'end'",
+        "description": "Places the indicator before or after the summary content."
+      },
+      {
         "name": "label",
         "type": "string",
         "default": "''",
         "description": "Summary text fallback."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Identifier used by `lm-accordion` and external coordinators."
       },
       {
         "name": "open",
@@ -2993,6 +3017,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The disclosure indicator."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "The summary content wrapper."
       },
       {
         "name": "panel",
@@ -6485,6 +6515,18 @@ export const components: ComponentDoc[] = [
         "description": "Defers content until the panel is first selected."
       },
       {
+        "name": "max-size",
+        "type": "number",
+        "default": "100",
+        "description": "Maximum percentage size when resized inside a stack zone."
+      },
+      {
+        "name": "min-size",
+        "type": "number",
+        "default": "10",
+        "description": "Minimum percentage size when resized inside a stack zone."
+      },
+      {
         "name": "name",
         "type": "string",
         "default": "''",
@@ -6509,10 +6551,22 @@ export const components: ComponentDoc[] = [
         "description": "Shows the relocation drag handle."
       },
       {
+        "name": "resize-handle",
+        "type": "string",
+        "default": "''",
+        "description": ""
+      },
+      {
         "name": "selected",
         "type": "boolean",
         "default": "false",
         "description": "Whether the panel is selected in tab mode."
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": "",
+        "description": "Percentage size assigned by a stack zone."
       }
     ],
     "properties": [
@@ -6565,6 +6619,18 @@ export const components: ComponentDoc[] = [
         "description": "Defers content until the panel is first selected."
       },
       {
+        "name": "maxSize",
+        "type": "number",
+        "default": "100",
+        "description": "Maximum percentage size when resized inside a stack zone."
+      },
+      {
+        "name": "minSize",
+        "type": "number",
+        "default": "10",
+        "description": "Minimum percentage size when resized inside a stack zone."
+      },
+      {
         "name": "name",
         "type": "string",
         "default": "''",
@@ -6589,10 +6655,22 @@ export const components: ComponentDoc[] = [
         "description": "Shows the relocation drag handle."
       },
       {
+        "name": "resizeHandle",
+        "type": "string",
+        "default": "''",
+        "description": ""
+      },
+      {
         "name": "selected",
         "type": "boolean",
         "default": "false",
         "description": "Whether the panel is selected in tab mode."
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": "",
+        "description": "Percentage size assigned by a stack zone."
       }
     ],
     "events": [
@@ -6613,6 +6691,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Pure detach notification. `detail` has `name`."
+      },
+      {
+        "name": "lm-panel-resize-limit",
+        "type": "",
+        "default": "",
+        "description": "A stack resize crossed the panel limits."
       }
     ],
     "slots": [
@@ -6679,6 +6763,12 @@ export const components: ComponentDoc[] = [
         "description": "Detach control."
       },
       {
+        "name": "disclosure-trigger",
+        "type": "",
+        "default": "",
+        "description": "The stack disclosure trigger button."
+      },
+      {
         "name": "drag-handle",
         "type": "",
         "default": "",
@@ -6695,6 +6785,18 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The icon wrapper."
+      },
+      {
+        "name": "resize-grip",
+        "type": "",
+        "default": "",
+        "description": "Grip shown while resizing."
+      },
+      {
+        "name": "resize-handle",
+        "type": "",
+        "default": "",
+        "description": "Divider segment in stack mode."
       },
       {
         "name": "title",
@@ -6761,6 +6863,18 @@ export const components: ComponentDoc[] = [
         "description": "Removes the group automatically when it has no layout children."
       },
       {
+        "name": "max-size",
+        "type": "number",
+        "default": "100",
+        "description": "Maximum percentage size assigned by the parent group."
+      },
+      {
+        "name": "min-size",
+        "type": "number",
+        "default": "10",
+        "description": "Minimum percentage size assigned by the parent group."
+      },
+      {
         "name": "orientation",
         "type": "ResizeOrientation",
         "default": "'horizontal'",
@@ -6803,6 +6917,18 @@ export const components: ComponentDoc[] = [
         "type": "Array<LmPanelZone | LmPanelGroup>",
         "default": "",
         "description": "Direct zones and nested groups, in DOM order."
+      },
+      {
+        "name": "maxSize",
+        "type": "number",
+        "default": "100",
+        "description": "Maximum percentage size assigned by the parent group."
+      },
+      {
+        "name": "minSize",
+        "type": "number",
+        "default": "10",
+        "description": "Minimum percentage size assigned by the parent group."
       },
       {
         "name": "orientation",
@@ -6865,6 +6991,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Emitted after resizing. `detail` has `orientation` and `sizes`."
+      },
+      {
+        "name": "lm-panel-resize-limit",
+        "type": "",
+        "default": "",
+        "description": "Emitted when a child resize crosses its min/max limits."
       },
       {
         "name": "lm-panel-split",
@@ -6947,6 +7079,18 @@ export const components: ComponentDoc[] = [
         "description": "Tabbed or stacked arrangement."
       },
       {
+        "name": "max-size",
+        "type": "number",
+        "default": "100",
+        "description": "Maximum percentage size assigned by the parent group."
+      },
+      {
+        "name": "min-size",
+        "type": "number",
+        "default": "10",
+        "description": "Minimum percentage size assigned by the parent group."
+      },
+      {
         "name": "name",
         "type": "string",
         "default": "''",
@@ -6969,6 +7113,12 @@ export const components: ComponentDoc[] = [
         "type": "string",
         "default": "''",
         "description": "Selected panel name in tab layout."
+      },
+      {
+        "name": "single",
+        "type": "boolean",
+        "default": "false",
+        "description": "Restricts stack layout to one expanded panel at a time."
       },
       {
         "name": "size",
@@ -7003,6 +7153,18 @@ export const components: ComponentDoc[] = [
         "description": "Tabbed or stacked arrangement."
       },
       {
+        "name": "maxSize",
+        "type": "number",
+        "default": "100",
+        "description": "Maximum percentage size assigned by the parent group."
+      },
+      {
+        "name": "minSize",
+        "type": "number",
+        "default": "10",
+        "description": "Minimum percentage size assigned by the parent group."
+      },
+      {
         "name": "name",
         "type": "string",
         "default": "''",
@@ -7033,6 +7195,12 @@ export const components: ComponentDoc[] = [
         "description": "Selected panel name in tab layout."
       },
       {
+        "name": "single",
+        "type": "boolean",
+        "default": "false",
+        "description": "Restricts stack layout to one expanded panel at a time."
+      },
+      {
         "name": "size",
         "type": "number",
         "default": "",
@@ -7051,6 +7219,18 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Emitted when a tab close control removes a panel."
+      },
+      {
+        "name": "lm-panel-resize",
+        "type": "",
+        "default": "",
+        "description": "Emitted after resizing expanded stack panels."
+      },
+      {
+        "name": "lm-panel-resize-limit",
+        "type": "",
+        "default": "",
+        "description": "Emitted when a panel or zone resize crosses its limits."
       },
       {
         "name": "lm-zone-select",

@@ -1,6 +1,19 @@
 export { defineElement } from './define-element.js';
 export { emit, type LumbreEventOptions } from './emit.js';
 export { animateFlip, type FlipOptions } from './flip.js';
+export {
+  animateDisclosureHeight,
+  DisclosureController,
+  parseDuration,
+  type DisclosureAnimationOptions,
+  type DisclosureControllerOptions,
+} from './disclosure.js';
+export {
+  DisclosureGroupController,
+  type DisclosureGroupItem,
+  type DisclosureGroupOptions,
+  type DisclosureGroupOrientation,
+} from './disclosure-group.js';
 export { createId, resetIdCounter } from './id.js';
 export { lockBodyScroll } from './scroll-lock.js';
 export { prefersContrast, prefersReducedMotion } from './media.js';

@@ -1169,8 +1169,9 @@ const demos = `
     <section class="section" data-page="panels">
       <h2>Stacked panels</h2>
       <p class="muted">
-        In stack mode the zone keeps every panel visible, so each panel owns its header,
-        collapse control and content instead of exposing a tab.
+        Stack mode keeps every header visible and several panels can stay open at once.
+        Arrow Up/Down, Home and End move focus between summaries. Add <code>single</code> to
+        restrict the stack to one expanded panel.
       </p>
       <lm-panel-zone
         name="stack-demo"
@@ -1188,6 +1189,40 @@ const demos = `
           <p>Recent edits, comments and review requests appear here.</p>
         </lm-panel>
       </lm-panel-zone>
+    </section>
+
+    <section class="section" data-page="panels">
+      <h2>Resizable stack + accordion</h2>
+      <p class="muted">
+        The group divider keeps resizing while a stack panel is expanded. The left stack gets a
+        vertical divider between its panels; the right stack hosts an <code>lm-accordion</code>
+        inside one of its panels.
+      </p>
+      <lm-panel-group style="block-size: 20rem">
+        <lm-panel-zone name="stack-inspector" label="Inspector" layout="stack">
+          <lm-panel name="stack-files" heading="Files" icon="book-open" collapsible>
+            <p>Open files and recent locations.</p>
+          </lm-panel>
+          <lm-panel name="stack-settings" heading="Settings" icon="palette" collapsible>
+            <p>Workspace preferences and theme overrides.</p>
+          </lm-panel>
+        </lm-panel-zone>
+        <lm-panel-zone name="stack-reference" label="Reference" layout="stack">
+          <lm-panel name="stack-shortcuts" heading="Shortcuts" icon="info" collapsible>
+            <lm-accordion>
+              <lm-details label="Navigate stack panels">
+                <p>Arrow Up and Arrow Down move focus between panel summaries.</p>
+              </lm-details>
+              <lm-details label="Resize while expanded">
+                <p>The divider stays available and the expanded content scrolls inside its zone.</p>
+              </lm-details>
+            </lm-accordion>
+          </lm-panel>
+          <lm-panel name="stack-about" heading="About" icon="search" collapsible>
+            <p>Compose stack panels with any disclosure or arbitrary content.</p>
+          </lm-panel>
+        </lm-panel-zone>
+      </lm-panel-group>
     </section>
 
     <section class="section" data-page="panels">

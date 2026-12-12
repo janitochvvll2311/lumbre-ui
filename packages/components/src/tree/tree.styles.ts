@@ -59,12 +59,17 @@ export const treeItemStyles = css`
   }
 
   .toggle::before {
-    content: '▸';
+    content: '';
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: rotate(-45deg);
     transition: transform var(--lm-duration-fast, 120ms) var(--lm-easing, ease);
   }
 
   :host([expanded]) .toggle::before {
-    transform: rotate(90deg);
+    transform: rotate(45deg);
   }
 
   .media {

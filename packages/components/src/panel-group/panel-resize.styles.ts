@@ -9,7 +9,7 @@ import { css } from 'lit';
  */
 export const panelResizeStyles = css`
   :host {
-    --lm-panel-divider-size: 0.5rem;
+    --lm-panel-divider-size: 0.375rem;
     --lm-panel-divider-color: var(--lm-panel-zone-border, var(--lm-color-border, #dfe3ea));
   }
 
@@ -21,7 +21,7 @@ export const panelResizeStyles = css`
     display: none;
     position: absolute;
     z-index: 3;
-    border-radius: var(--lm-radius-sm, 0.375rem);
+    border-radius: 0;
     background: color-mix(in srgb, var(--lm-panel-divider-color) 35%, transparent);
     touch-action: none;
     transition:
@@ -55,7 +55,7 @@ export const panelResizeStyles = css`
     block-size: 1.25rem;
     transform: translate(-50%, -50%);
     border: 1px solid var(--lm-panel-divider-color);
-    border-radius: var(--lm-radius-full, 999px);
+    border-radius: 0;
     background: var(--lm-color-surface-raised, #ffffff);
     box-shadow: 0 1px 3px rgb(16 24 40 / 0.16);
     color: var(--lm-color-text-muted, #5b6472);

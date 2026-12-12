@@ -43,6 +43,13 @@
             },
             {
               "kind": "field",
+              "name": "group",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DisclosureGroupController<LmDetails>({ items: () => this.items, single: () => !this.multiple, isOpen: (item) => item.open, setOpen: (item, open) => { item.open = open; }, isDisabled: (item) => item.disabled, focus: (item) => item.focusSummary(), })"
+            },
+            {
+              "kind": "field",
               "name": "items",
               "type": {
                 "text": "LmDetails[]"
@@ -71,6 +78,24 @@
               "name": "handleKeydown",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "itemFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmDetails | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
             }
           ],
           "attributes": [
@@ -115,6 +140,14 @@
           "declaration": {
             "name": "LmAccordion",
             "module": "./accordion.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmDetails",
+          "declaration": {
+            "name": "LmDetails",
+            "module": "../details/details.js"
           }
         }
       ]
@@ -8018,6 +8051,10 @@
               "name": "summary"
             },
             {
+              "description": "The summary content wrapper.",
+              "name": "label"
+            },
+            {
               "description": "The disclosure indicator.",
               "name": "indicator"
             },
@@ -8037,6 +8074,18 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier used by `lm-accordion` and external coordinators.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
             {
               "kind": "field",
               "name": "open",
@@ -8071,6 +8120,25 @@
               "default": "false",
               "attribute": "disabled",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "indicatorPosition",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Places the indicator before or after the summary content.",
+              "default": "'end'",
+              "attribute": "indicator-position",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disclosure",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DisclosureController({ host: this, open: () => this.open, panel: () => this.panelElement, })"
             },
             {
               "kind": "method",
@@ -8111,13 +8179,22 @@
             },
             {
               "kind": "field",
+              "name": "panelElement",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "handleToggle",
               "privacy": "private",
               "readonly": true
             },
             {
               "kind": "field",
-              "name": "handleClick",
+              "name": "handleSummaryClick",
               "privacy": "private",
               "readonly": true
             },
@@ -8135,6 +8212,15 @@
             }
           ],
           "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier used by `lm-accordion` and external coordinators.",
+              "default": "''",
+              "fieldName": "name"
+            },
             {
               "name": "open",
               "type": {
@@ -8161,6 +8247,15 @@
               "description": "Prevents toggling.",
               "default": "false",
               "fieldName": "disabled"
+            },
+            {
+              "name": "indicator-position",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Places the indicator before or after the summary content.",
+              "default": "'end'",
+              "fieldName": "indicatorPosition"
             }
           ],
           "superclass": {
@@ -16703,6 +16798,14 @@
             "name": "ResizeModifier",
             "module": "./panel-group.js"
           }
+        },
+        {
+          "kind": "js",
+          "name": "PanelResizeLimitDetail",
+          "declaration": {
+            "name": "PanelResizeLimitDetail",
+            "module": "../panel/resize.js"
+          }
         }
       ]
     },
@@ -16818,6 +16921,28 @@
               "default": "false",
               "attribute": "auto-created",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "minSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum percentage size assigned by the parent group.",
+              "default": "10",
+              "attribute": "min-size"
+            },
+            {
+              "kind": "field",
+              "name": "maxSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum percentage size assigned by the parent group.",
+              "default": "100",
+              "attribute": "max-size"
             },
             {
               "kind": "field",
@@ -17046,10 +17171,17 @@
             },
             {
               "kind": "field",
+              "name": "limitedTargets",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Set<HTMLElement>()"
+            },
+            {
+              "kind": "field",
               "name": "resizable",
               "privacy": "private",
               "readonly": true,
-              "default": "new ResizeGesture(this, { orientation: () => this.orientation, origin: () => this, onStart: (_, event) => { this.dragSizes = this.layoutChildren.map((child) => child.size); this.resizeScale = this.gapResizeScale(); this.resizeMode = this.modifierPressed(event) ? 'pair' : 'proportional'; }, onResize: (index, delta) => this.applyDelta(index, delta, this.resizeMode), onEnd: () => { this.dragSizes = []; this.resizeScale = 1; this.resizeMode = 'proportional'; this.clearResizeVisual(); this.emitResize(); }, })"
+              "default": "new ResizeGesture(this, { orientation: () => this.orientation, origin: () => this, onStart: (_, event) => { this.dragSizes = this.layoutChildren.map((child) => child.size); this.resizeScale = this.gapResizeScale(); this.resizeMode = this.modifierPressed(event) ? 'pair' : 'proportional'; this.limitedTargets.clear(); }, onResize: (index, delta) => this.applyDelta(index, delta, this.resizeMode), onEnd: () => { this.dragSizes = []; this.resizeScale = 1; this.resizeMode = 'proportional'; this.limitedTargets.clear(); this.clearResizeVisual(); this.emitResize(); }, })"
             },
             {
               "kind": "field",
@@ -17139,7 +17271,7 @@
             },
             {
               "kind": "method",
-              "name": "applyPairDelta",
+              "name": "reportLimits",
               "privacy": "private",
               "return": {
                 "type": {
@@ -17148,15 +17280,15 @@
               },
               "parameters": [
                 {
-                  "name": "index",
+                  "name": "limited",
                   "type": {
-                    "text": "number"
+                    "text": "Array<{ index: number; requested: number; size: number }>"
                   }
                 },
                 {
-                  "name": "delta",
+                  "name": "children",
                   "type": {
-                    "text": "number"
+                    "text": "ResizablePanelNode[]"
                   }
                 }
               ]
@@ -17737,6 +17869,10 @@
               "name": "lm-panel-resize"
             },
             {
+              "description": "Emitted when a child resize crosses its min/max limits.",
+              "name": "lm-panel-resize-limit"
+            },
+            {
               "description": "Emitted after moving a panel between zones.",
               "name": "lm-panel-move"
             },
@@ -17806,6 +17942,24 @@
               "description": "Removes the group automatically when it has no layout children.",
               "default": "false",
               "fieldName": "autoCreated"
+            },
+            {
+              "name": "min-size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum percentage size assigned by the parent group.",
+              "default": "10",
+              "fieldName": "minSize"
+            },
+            {
+              "name": "max-size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum percentage size assigned by the parent group.",
+              "default": "100",
+              "fieldName": "maxSize"
             }
           ],
           "superclass": {
@@ -17847,6 +18001,14 @@
           "declaration": {
             "name": "PanelZoneLayout",
             "module": "./panel-zone.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PanelResizeLimitDetail",
+          "declaration": {
+            "name": "PanelResizeLimitDetail",
+            "module": "../panel/resize.js"
           }
         }
       ]
@@ -18013,6 +18175,18 @@
             },
             {
               "kind": "field",
+              "name": "single",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Restricts stack layout to one expanded panel at a time.",
+              "default": "false",
+              "attribute": "single",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "autoCreated",
               "privacy": "public",
               "type": {
@@ -18022,6 +18196,67 @@
               "default": "false",
               "attribute": "auto-created",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "minSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum percentage size assigned by the parent group.",
+              "default": "10",
+              "attribute": "min-size"
+            },
+            {
+              "kind": "field",
+              "name": "maxSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum percentage size assigned by the parent group.",
+              "default": "100",
+              "attribute": "max-size"
+            },
+            {
+              "kind": "field",
+              "name": "stackDisclosure",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DisclosureGroupController<LmPanel>({ items: () => this.panels.filter((panel) => panel.collapsible), single: () => this.single, isOpen: (panel) => !panel.collapsed, setOpen: (panel, open) => { panel.collapsed = !open; }, focus: (panel) => panel.focusSummary(), })"
+            },
+            {
+              "kind": "field",
+              "name": "resizable",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizeGesture(this, { orientation: () => 'vertical', origin: () => this, onStart: () => this.capturePanelSizes(), onResize: (index, delta) => this.resizePanelPair(index, delta), onEnd: () => this.endPanelResize(), })"
+            },
+            {
+              "kind": "field",
+              "name": "panelDragSizes",
+              "type": {
+                "text": "number[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "resizingPanel",
+              "type": {
+                "text": "LmPanel | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "limitedPanels",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Set<HTMLElement>()"
             },
             {
               "kind": "field",
@@ -18140,7 +18375,7 @@
                   }
                 }
               ],
-              "description": "Focuses the tab trigger for a panel name."
+              "description": "Focuses the tab trigger or stack summary for a panel name."
             },
             {
               "kind": "method",
@@ -18173,6 +18408,34 @@
             {
               "kind": "method",
               "name": "sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncStackPanels",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "panels",
+                  "type": {
+                    "text": "LmPanel[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncStackDisclosure",
               "privacy": "private",
               "return": {
                 "type": {
@@ -18277,6 +18540,104 @@
               ]
             },
             {
+              "kind": "method",
+              "name": "capturePanelSizes",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "endPanelResize",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resizePanelPair",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "delta",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "panelResizeHandle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ panel: LmPanel; index: number } | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePanelCollapse",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleStackKeydown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "panelFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmPanel | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
               "kind": "field",
               "name": "handleSlotChange",
               "privacy": "private",
@@ -18309,6 +18670,14 @@
             {
               "description": "Emitted when a tab close control removes a panel.",
               "name": "lm-panel-close"
+            },
+            {
+              "description": "Emitted after resizing expanded stack panels.",
+              "name": "lm-panel-resize"
+            },
+            {
+              "description": "Emitted when a panel or zone resize crosses its limits.",
+              "name": "lm-panel-resize-limit"
             }
           ],
           "attributes": [
@@ -18375,6 +18744,15 @@
               "fieldName": "relocatable"
             },
             {
+              "name": "single",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Restricts stack layout to one expanded panel at a time.",
+              "default": "false",
+              "fieldName": "single"
+            },
+            {
               "name": "auto-created",
               "type": {
                 "text": "boolean"
@@ -18382,6 +18760,24 @@
               "description": "Removes the zone automatically when it becomes empty.",
               "default": "false",
               "fieldName": "autoCreated"
+            },
+            {
+              "name": "min-size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum percentage size assigned by the parent group.",
+              "default": "10",
+              "fieldName": "minSize"
+            },
+            {
+              "name": "max-size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum percentage size assigned by the parent group.",
+              "default": "100",
+              "fieldName": "maxSize"
             }
           ],
           "superclass": {
@@ -18423,6 +18819,22 @@
           "declaration": {
             "name": "PanelMode",
             "module": "./panel.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmDetails",
+          "declaration": {
+            "name": "LmDetails",
+            "module": "../details/details.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PanelResizeLimitDetail",
+          "declaration": {
+            "name": "PanelResizeLimitDetail",
+            "module": "./resize.js"
           }
         }
       ]
@@ -18475,6 +18887,10 @@
               "name": "header"
             },
             {
+              "description": "The stack disclosure trigger button.",
+              "name": "disclosure-trigger"
+            },
+            {
               "description": "The relocation drag handle.",
               "name": "drag-handle"
             },
@@ -18505,6 +18921,14 @@
             {
               "description": "The content wrapper.",
               "name": "content"
+            },
+            {
+              "description": "Divider segment in stack mode.",
+              "name": "resize-handle"
+            },
+            {
+              "description": "Grip shown while resizing.",
+              "name": "resize-grip"
             }
           ],
           "slots": [
@@ -18681,10 +19105,148 @@
             },
             {
               "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Percentage size assigned by a stack zone.",
+              "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "minSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum percentage size when resized inside a stack zone.",
+              "default": "10",
+              "attribute": "min-size"
+            },
+            {
+              "kind": "field",
+              "name": "maxSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum percentage size when resized inside a stack zone.",
+              "default": "100",
+              "attribute": "max-size"
+            },
+            {
+              "kind": "field",
+              "name": "hydrated",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "contentId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "lazyContent",
               "privacy": "private",
               "readonly": true,
               "default": "new LazyContentController(this, { active: () => this.lazy && this.selected, })"
+            },
+            {
+              "kind": "field",
+              "name": "disclosure",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DisclosureController({ host: this, open: () => !this.hasDisclosure || !this.collapsed, panel: () => (this.hasDisclosure ? this.contentElement : null), })"
+            },
+            {
+              "kind": "method",
+              "name": "focusSummary",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the disclosure trigger when the panel is rendered in stack mode."
+            },
+            {
+              "kind": "method",
+              "name": "renderResizeHandle",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderHeader",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderDisclosureHeader",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderDragHandle",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderActions",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderContent",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "open",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "hasDisclosure",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "contentElement",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "triggerElement",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
             },
             {
               "kind": "method",
@@ -18713,6 +19275,17 @@
               "name": "requestCollapse",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "resizeHandle",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "resize-handle",
+              "reflects": true
             }
           ],
           "events": [
@@ -18727,6 +19300,10 @@
             {
               "description": "Cancelable local collapse request. `detail` has `name` and `collapsed`.",
               "name": "lm-panel-collapse-request"
+            },
+            {
+              "description": "A stack resize crossed the panel limits.",
+              "name": "lm-panel-resize-limit"
             }
           ],
           "attributes": [
@@ -18846,6 +19423,40 @@
               "description": "Hides the header entirely.",
               "default": "false",
               "fieldName": "noHeader"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Percentage size assigned by a stack zone.",
+              "fieldName": "size"
+            },
+            {
+              "name": "min-size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum percentage size when resized inside a stack zone.",
+              "default": "10",
+              "fieldName": "minSize"
+            },
+            {
+              "name": "max-size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum percentage size when resized inside a stack zone.",
+              "default": "100",
+              "fieldName": "maxSize"
+            },
+            {
+              "name": "resize-handle",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "resizeHandle"
             }
           ],
           "superclass": {
@@ -18864,6 +19475,158 @@
           "declaration": {
             "name": "LmPanel",
             "module": "packages/components/src/panel/panel.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/panel/resize.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "emitResizeLimit",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "target",
+              "type": {
+                "text": "ResizablePanelNode"
+              }
+            },
+            {
+              "name": "kind",
+              "type": {
+                "text": "PanelResizeLimitDetail['kind']"
+              }
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "ResizeOrientation"
+              }
+            },
+            {
+              "name": "requested",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "limits",
+              "type": {
+                "text": "{ min: number; max: number }"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Emits the public limit event from the element whose size was constrained."
+        },
+        {
+          "kind": "function",
+          "name": "fitSizes",
+          "return": {
+            "type": {
+              "text": "{\n  sizes: number[];\n  limited: Array<{ index: number; requested: number; size: number }>;\n}"
+            }
+          },
+          "parameters": [
+            {
+              "name": "desired",
+              "type": {
+                "text": "number[]"
+              }
+            },
+            {
+              "name": "children",
+              "type": {
+                "text": "ResizablePanelNode[]"
+              }
+            },
+            {
+              "name": "total",
+              "default": "100"
+            }
+          ],
+          "description": "Fits desired sizes into each element's min/max limits and a total.\n\nReturns the clamped sizes and the elements that were requested outside their\nallowed range, so the owner can emit `lm-panel-resize-limit`."
+        },
+        {
+          "kind": "function",
+          "name": "limitsOf",
+          "return": {
+            "type": {
+              "text": "{ min: number; max: number }"
+            }
+          },
+          "parameters": [
+            {
+              "name": "element",
+              "type": {
+                "text": "ResizablePanelNode"
+              }
+            }
+          ],
+          "description": "Resolves the effective percentage limits for a resizable element."
+        },
+        {
+          "kind": "function",
+          "name": "resizeKind",
+          "return": {
+            "type": {
+              "text": "PanelResizeLimitDetail['kind']"
+            }
+          },
+          "parameters": [
+            {
+              "name": "element",
+              "type": {
+                "text": "ResizablePanelNode"
+              }
+            }
+          ],
+          "description": "Infers the layout role of a resize target."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "limitsOf",
+          "declaration": {
+            "name": "limitsOf",
+            "module": "packages/components/src/panel/resize.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "fitSizes",
+          "declaration": {
+            "name": "fitSizes",
+            "module": "packages/components/src/panel/resize.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "emitResizeLimit",
+          "declaration": {
+            "name": "emitResizeLimit",
+            "module": "packages/components/src/panel/resize.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resizeKind",
+          "declaration": {
+            "name": "resizeKind",
+            "module": "packages/components/src/panel/resize.ts"
           }
         }
       ]

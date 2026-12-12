@@ -71,6 +71,7 @@
 'panel.collapse': `Contraer`,
 'panel.detach': `Desacoplar`,
 'panel.expand': `Expandir`,
+'panel.resize': `Redimensionar panel`,
 'panelGroup.resize': `Redimensionar paneles`,
 'panelZone.label': `Paneles`,
 'phoneInput.country': `País`,

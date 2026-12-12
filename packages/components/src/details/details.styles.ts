@@ -34,6 +34,11 @@ export const detailsStyles = css`
     display: none;
   }
 
+  .label {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
   .summary:focus-visible {
     outline: 2px solid var(--lm-color-focus, #4666e0);
     outline-offset: -2px;
@@ -44,12 +49,12 @@ export const detailsStyles = css`
     block-size: 0.5rem;
     border-inline-end: 2px solid currentcolor;
     border-block-end: 2px solid currentcolor;
-    transform: rotate(45deg);
+    transform: rotate(-45deg);
     transition: transform var(--lm-details-duration) var(--lm-details-easing);
   }
 
   .base[open] .indicator {
-    transform: rotate(225deg);
+    transform: rotate(45deg);
   }
 
   .panel {

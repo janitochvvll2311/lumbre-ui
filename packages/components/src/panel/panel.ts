@@ -1,5 +1,11 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { defineElement, LazyContentController, LumbreElement } from '@lumbre-ui/core';
+import {
+  createId,
+  defineElement,
+  DisclosureController,
+  LazyContentController,
+  LumbreElement,
+} from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { panelStyles } from './panel.styles.js';
 
@@ -24,6 +30,7 @@ export type PanelMode = 'standalone' | 'tab' | 'stack' | 'window';
  *
  * @part base - The panel surface.
  * @part header - The panel header.
+ * @part disclosure-trigger - The stack disclosure trigger button.
  * @part drag-handle - The relocation drag handle.
  * @part icon - The icon wrapper.
  * @part title - The default title.
@@ -32,6 +39,8 @@ export type PanelMode = 'standalone' | 'tab' | 'stack' | 'window';
  * @part detach - Detach control.
  * @part close - Close control.
  * @part content - The content wrapper.
+ * @part resize-handle - Divider segment in stack mode.
+ * @part resize-grip - Grip shown while resizing.
  *
  * @cssprop --lm-panel-bg - Panel background.
  * @cssprop --lm-panel-fg - Text color.
@@ -44,6 +53,7 @@ export type PanelMode = 'standalone' | 'tab' | 'stack' | 'window';
  * @fires lm-panel-close - Pure close notification. `detail` has `name`.
  * @fires lm-panel-detach - Pure detach notification. `detail` has `name`.
  * @fires lm-panel-collapse-request - Cancelable local collapse request. `detail` has `name` and `collapsed`.
+ * @fires lm-panel-resize-limit - A stack resize crossed the panel limits.
  */
 export class LmPanel extends LumbreElement {
   static styles = panelStyles;
@@ -62,6 +72,10 @@ export class LmPanel extends LumbreElement {
     collapsible: { type: Boolean, reflect: true },
     collapsed: { type: Boolean, reflect: true },
     noHeader: { attribute: 'no-header', type: Boolean, reflect: true },
+    size: { type: Number },
+    minSize: { attribute: 'min-size', type: Number },
+    maxSize: { attribute: 'max-size', type: Number },
+    resizeHandle: { attribute: 'resize-handle', type: String, reflect: true },
   };
 
   /** Identifier used by tabs, zones and persistence. */
@@ -90,9 +104,26 @@ export class LmPanel extends LumbreElement {
   declare collapsed: boolean;
   /** Hides the header entirely. */
   declare noHeader: boolean;
+  /** Percentage size assigned by a stack zone. */
+  declare size: number;
+  /** Minimum percentage size when resized inside a stack zone. */
+  declare minSize: number;
+  /** Maximum percentage size when resized inside a stack zone. */
+  declare maxSize: number;
+  /** Divider orientation assigned by a stack zone. @internal */
+  declare resizeHandle: 'vertical' | '';
+
+  private hydrated = false;
+  private readonly contentId = createId('lm-panel-content');
 
   private readonly lazyContent = new LazyContentController(this, {
     active: () => this.lazy && this.selected,
+  });
+
+  private readonly disclosure = new DisclosureController({
+    host: this,
+    open: () => !this.hasDisclosure || !this.collapsed,
+    panel: () => (this.hasDisclosure ? this.contentElement : null),
   });
 
   constructor() {
@@ -110,7 +141,16 @@ export class LmPanel extends LumbreElement {
     this.collapsible = false;
     this.collapsed = false;
     this.noHeader = false;
+    this.size = Number.NaN;
+    this.minSize = 10;
+    this.maxSize = 100;
+    this.resizeHandle = '';
     enableLocaleUpdates(this);
+  }
+
+  protected override firstUpdated(): void {
+    this.hydrated = true;
+    this.requestUpdate();
   }
 
   protected override updated(changed: PropertyValues<this>): void {
@@ -146,83 +186,159 @@ export class LmPanel extends LumbreElement {
     if (this.lazy && this.selected) this.lazyContent.hydrate();
   }
 
+  /** Focuses the disclosure trigger when the panel is rendered in stack mode. */
+  focusSummary(options?: FocusOptions): void {
+    this.triggerElement?.focus(options);
+  }
+
   protected render() {
+    const disclosure = this.hasDisclosure;
+    // Keep the template shape stable for hydration: `panelMode` is coordinated
+    // by the parent after upgrade, so it must not switch branches. Tab mode
+    // hides the header in CSS instead.
     const showHeader =
-      !this.noHeader &&
-      this.panelMode !== 'tab' &&
-      (this.heading !== '' ||
-        this.icon !== '' ||
-        this.closable ||
-        this.detachable ||
-        this.relocatable ||
-        this.collapsible ||
-        this.hasSlottedHeader());
+      disclosure ||
+      (!this.noHeader &&
+        (this.heading !== '' ||
+          this.icon !== '' ||
+          this.closable ||
+          this.detachable ||
+          this.relocatable ||
+          this.collapsible ||
+          this.hasSlottedHeader()));
 
     return html`<div part="base" class="base">
+        ${
+          disclosure
+            ? html`${this.renderDisclosureHeader()}
+              ${this.renderContent(this.disclosure.displayedOpen)}`
+            : html`${showHeader ? this.renderHeader() : nothing}
+              ${this.renderContent(!this.collapsed)}`
+        }
+      </div>
+      ${this.renderResizeHandle()}`;
+  }
+
+  private renderResizeHandle() {
+    return html`<div
+      part="resize-handle"
+      class="resize-handle"
+      role="separator"
+      tabindex=${this.resizeHandle ? 0 : -1}
+      aria-orientation="vertical"
+      aria-valuemin=${Math.round(this.minSize)}
+      aria-valuemax=${Math.round(this.maxSize)}
+      aria-valuenow=${Math.round(Number.isFinite(this.size) ? this.size : 0)}
+      aria-label=${msg('Resize panel', { id: 'panel.resize' })}
+    >
+      <span part="resize-grip" class="resize-grip" aria-hidden="true"></span>
+    </div>`;
+  }
+
+  private renderHeader() {
+    return html`<header part="header" class="header" ?hidden=${this.panelMode === 'tab'}>
+      ${this.renderDragHandle()}
       ${
-        showHeader
-          ? html`<header part="header" class="header">
-              ${
-                this.relocatable
-                  ? html`<span part="drag-handle" class="drag-handle" aria-hidden="true">⠿</span>`
-                  : nothing
+        this.collapsible
+          ? html`<button
+              part="collapse"
+              class="control"
+              type="button"
+              aria-expanded=${this.collapsed ? 'false' : 'true'}
+              aria-label=${
+                this.collapsed
+                  ? msg('Expand', { id: 'panel.expand' })
+                  : msg('Collapse', { id: 'panel.collapse' })
               }
-              ${
-                this.collapsible
-                  ? html`<button
-                      part="collapse"
-                      class="control"
-                      type="button"
-                      aria-expanded=${this.collapsed ? 'false' : 'true'}
-                      aria-label=${
-                        this.collapsed
-                          ? msg('Expand', { id: 'panel.expand' })
-                          : msg('Collapse', { id: 'panel.collapse' })
-                      }
-                      @click=${this.requestCollapse}
-                    >
-                      ${this.collapsed ? '▸' : '▾'}
-                    </button>`
-                  : nothing
-              }
-              <span part="icon" class="icon">
-                <slot name="icon"
-                  >${this.icon ? html`<lm-icon name=${this.icon}></lm-icon>` : nothing}</slot
-                >
-              </span>
-              <slot name="header"><span part="title" class="title">${this.heading}</span></slot>
-              <span part="actions" class="actions"><slot name="actions"></slot></span>
-              ${
-                this.detachable
-                  ? html`<button
-                      part="detach"
-                      class="control"
-                      type="button"
-                      aria-label=${msg('Detach', { id: 'panel.detach' })}
-                      @click=${this.requestDetach}
-                    >
-                      ⧉
-                    </button>`
-                  : nothing
-              }
-              ${
-                this.closable
-                  ? html`<button
-                      part="close"
-                      class="control"
-                      type="button"
-                      aria-label=${msg('Close', { id: 'panel.close' })}
-                      @click=${this.requestClose}
-                    >
-                      ×
-                    </button>`
-                  : nothing
-              }
-            </header>`
+              @click=${this.requestCollapse}
+            >
+              <span class="chevron" aria-hidden="true"></span>
+            </button>`
           : nothing
       }
-      <div part="content" class="content" ?hidden=${this.collapsed}><slot></slot></div>
+      <span part="icon" class="icon">
+        <slot name="icon"
+          >${this.icon ? html`<lm-icon name=${this.icon}></lm-icon>` : nothing}</slot
+        >
+      </span>
+      <slot name="header"><span part="title" class="title">${this.heading}</span></slot>
+      ${this.renderActions()}
+    </header>`;
+  }
+
+  private renderDisclosureHeader() {
+    return html`<header part="header" class="header disclosure-header">
+      ${this.renderDragHandle()}
+      <button
+        part="disclosure-trigger"
+        class="disclosure-trigger"
+        type="button"
+        aria-expanded=${this.collapsed ? 'false' : 'true'}
+        aria-controls=${this.contentId}
+        @click=${this.requestCollapse}
+      >
+        <span class="chevron" aria-hidden="true"></span>
+        <span part="icon" class="icon">
+          <slot name="icon"
+            >${this.icon ? html`<lm-icon name=${this.icon}></lm-icon>` : nothing}</slot
+          >
+        </span>
+        <slot name="header"><span part="title" class="title">${this.heading}</span></slot>
+      </button>
+      ${this.renderActions()}
+    </header>`;
+  }
+
+  private renderDragHandle() {
+    if (!this.relocatable) return nothing;
+    return html`<span part="drag-handle" class="drag-handle" aria-hidden="true">⠿</span>`;
+  }
+
+  private renderActions() {
+    return html`<span part="actions" class="actions"><slot name="actions"></slot></span> ${
+        this.detachable
+          ? html`<button
+              part="detach"
+              class="control"
+              type="button"
+              aria-label=${msg('Detach', { id: 'panel.detach' })}
+              @click=${this.requestDetach}
+            >
+              ⧉
+            </button>`
+          : nothing
+      }
+      ${
+        this.closable
+          ? html`<button
+              part="close"
+              class="control"
+              type="button"
+              aria-label=${msg('Close', { id: 'panel.close' })}
+              @click=${this.requestClose}
+            >
+              ×
+            </button>`
+          : nothing
+      }`;
+  }
+
+  private renderContent(open: boolean) {
+    return html`<div part="content" class="content" id=${this.contentId} ?hidden=${!open}>
+      <slot></slot>
     </div>`;
+  }
+
+  private get hasDisclosure(): boolean {
+    return this.hydrated && this.panelMode === 'stack' && this.collapsible && !this.noHeader;
+  }
+
+  private get contentElement(): HTMLElement | null {
+    return this.renderRoot?.querySelector<HTMLElement>('[part~="content"]') ?? null;
+  }
+
+  private get triggerElement(): HTMLElement | null {
+    return this.renderRoot?.querySelector<HTMLElement>('[part~="disclosure-trigger"]') ?? null;
   }
 
   private hasSlottedHeader(): boolean {

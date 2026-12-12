@@ -130,13 +130,23 @@ export const panelZoneStyles = css`
     flex-direction: column;
   }
 
-  :host([layout='stack']) .panels::part(viewport) {
-    gap: var(--lm-panel-zone-stack-gap, var(--lm-space-2, 0.5rem));
+  .panels.stack {
+    overflow: hidden;
+    gap: var(--lm-panel-zone-stack-gap, var(--lm-panel-divider-size, 0.375rem));
     padding: var(--lm-panel-zone-stack-padding, var(--lm-space-2, 0.5rem));
   }
 
   ::slotted(lm-panel) {
     min-inline-size: 0;
+  }
+
+  :host([layout='stack']) ::slotted(lm-panel) {
+    flex: 0 0 auto;
+    min-block-size: 0;
+  }
+
+  :host([layout='stack']) ::slotted(lm-panel:not([collapsed])) {
+    flex: 1 1 0;
   }
 
   ${panelResizeStyles}

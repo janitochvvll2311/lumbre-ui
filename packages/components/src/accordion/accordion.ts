@@ -1,5 +1,5 @@
 import { html, type PropertyValues } from 'lit';
-import { defineElement, LumbreElement } from '@lumbre-ui/core';
+import { defineElement, DisclosureGroupController, LumbreElement } from '@lumbre-ui/core';
 import { accordionStyles } from './accordion.styles.js';
 import type { LmDetails } from '../details/details.js';
 import '../details/details.js';
@@ -30,6 +30,17 @@ export class LmAccordion extends LumbreElement {
   /** Allows more than one open item. */
   declare multiple: boolean;
 
+  private readonly group = new DisclosureGroupController<LmDetails>({
+    items: () => this.items,
+    single: () => !this.multiple,
+    isOpen: (item) => item.open,
+    setOpen: (item, open) => {
+      item.open = open;
+    },
+    isDisabled: (item) => item.disabled,
+    focus: (item) => item.focusSummary(),
+  });
+
   constructor() {
     super();
     this.multiple = false;
@@ -57,10 +68,7 @@ export class LmAccordion extends LumbreElement {
   protected override updated(changed: PropertyValues<this>): void {
     super.updated(changed);
     this.sync();
-
-    if (!changed.has('multiple') || this.multiple) return;
-    const [first, ...rest] = this.items.filter((item) => item.open);
-    for (const item of rest) item.open = first ? false : item.open;
+    this.group.sync();
   }
 
   protected render() {
@@ -75,26 +83,19 @@ export class LmAccordion extends LumbreElement {
   }
 
   private readonly handleToggle = (event: Event): void => {
-    if (this.multiple) return;
     const detail = (event as CustomEvent<{ open: boolean }>).detail;
-    if (!detail.open) return;
-    const opened = event
-      .composedPath()
-      .find(
-        (node): node is LmDetails =>
-          node instanceof HTMLElement &&
-          node.localName === 'lm-details' &&
-          node.parentElement === this,
-      );
-    if (!opened) return;
-    for (const item of this.items) {
-      if (item !== opened && item.open) item.open = false;
-    }
+    if (!detail) return;
+    const item = this.itemFromEvent(event);
+    if (!item) return;
+    this.group.request(item, detail.open);
   };
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
-    const current = event
+    this.group.handleKeydown(event, this.itemFromEvent(event));
+  };
+
+  private itemFromEvent(event: Event): LmDetails | null {
+    const item = event
       .composedPath()
       .find(
         (node): node is LmDetails =>
@@ -102,24 +103,8 @@ export class LmAccordion extends LumbreElement {
           node.localName === 'lm-details' &&
           node.parentElement === this,
       );
-    if (!current) return;
-
-    const items = this.items.filter((item) => !item.disabled);
-    if (items.length === 0) return;
-    const index = items.indexOf(current);
-    if (index < 0) return;
-
-    event.preventDefault();
-    const next =
-      event.key === 'Home'
-        ? items[0]
-        : event.key === 'End'
-          ? items[items.length - 1]
-          : event.key === 'ArrowDown'
-            ? items[(index + 1) % items.length]
-            : items[(index - 1 + items.length) % items.length];
-    next?.focusSummary();
-  };
+    return item ?? null;
+  }
 }
 
 defineElement('lm-accordion', LmAccordion);

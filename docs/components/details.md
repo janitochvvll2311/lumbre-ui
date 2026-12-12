@@ -39,17 +39,19 @@ Disabled:
 
 ## API
 
-| Attribute  | Property   | Type      | Default | Description                    |
-| ---------- | ---------- | --------- | ------- | ------------------------------ |
-| `open`     | `open`     | `boolean` | `false` | Whether the disclosure is open |
-| `label`    | `label`    | `string`  | `""`    | Summary fallback when no slot  |
-| `disabled` | `disabled` | `boolean` | `false` | Prevents toggling              |
+| Attribute            | Property            | Type           | Default | Description                           |
+| -------------------- | ------------------- | -------------- | ------- | ------------------------------------- |
+| `name`               | `name`              | `string`       | `""`    | Identifier used by coordinators       |
+| `open`               | `open`              | `boolean`      | `false` | Whether the disclosure is open        |
+| `label`              | `label`             | `string`       | `""`    | Summary fallback when no slot         |
+| `disabled`           | `disabled`          | `boolean`      | `false` | Prevents toggling                     |
+| `indicator-position` | `indicatorPosition` | `start \| end` | `end`   | Indicator before or after the summary |
 
 Methods: `focusSummary(options?)`.
 
 Slots: default, `summary`.
 
-Parts: `base`, `summary`, `indicator`, `panel`.
+Parts: `base`, `summary`, `label`, `indicator`, `panel`.
 
 CSS custom properties: `--lm-details-padding`, `--lm-details-border`.
 

@@ -11,8 +11,13 @@ import { msg } from '@lumbre-ui/core/i18n';
 import { panelGroupStyles } from './panel-group.styles.js';
 import type { LmPanelZone } from '../panel-zone/panel-zone.js';
 import type { LmPanel } from '../panel/panel.js';
-
-const MIN_SIZE = 10;
+import {
+  emitResizeLimit,
+  fitSizes,
+  limitsOf,
+  resizeKind,
+  type ResizablePanelNode,
+} from '../panel/resize.js';
 
 /** Modifier that switches a pointer resize to the adjacent-pair behavior. */
 export type ResizeModifier = 'alt' | 'ctrl' | 'meta' | 'shift' | 'none';
@@ -39,6 +44,7 @@ export type ResizeModifier = 'alt' | 'ctrl' | 'meta' | 'shift' | 'none';
  * @cssprop --lm-panel-divider-color - Grip border color.
  *
  * @fires lm-panel-resize - Emitted after resizing. `detail` has `orientation` and `sizes`.
+ * @fires lm-panel-resize-limit - Emitted when a child resize crosses its min/max limits.
  * @fires lm-panel-move - Emitted after moving a panel between zones.
  * @fires lm-panel-reorder - Emitted after reordering a panel inside a zone.
  * @fires lm-panel-split - Emitted after creating an automatic split zone.
@@ -54,6 +60,8 @@ export class LmPanelGroup extends LumbreElement {
     resizeModifier: { attribute: 'resize-modifier', type: String, reflect: true },
     relocatable: { type: Boolean, reflect: true },
     autoCreated: { attribute: 'auto-created', type: Boolean, reflect: true },
+    minSize: { attribute: 'min-size', type: Number },
+    maxSize: { attribute: 'max-size', type: Number },
   };
 
   /** Split direction. */
@@ -71,6 +79,10 @@ export class LmPanelGroup extends LumbreElement {
   declare relocatable: boolean;
   /** Removes the group automatically when it has no layout children. */
   declare autoCreated: boolean;
+  /** Minimum percentage size assigned by the parent group. */
+  declare minSize: number;
+  /** Maximum percentage size assigned by the parent group. */
+  declare maxSize: number;
 
   private dragSizes: number[] = [];
   private resizeScale = 1;
@@ -97,6 +109,7 @@ export class LmPanelGroup extends LumbreElement {
   private splitTimer: ReturnType<typeof setTimeout> | null = null;
   private splitCandidate: LmPanelZone | null = null;
   private resizingChild: HTMLElement | null = null;
+  private readonly limitedTargets = new Set<HTMLElement>();
 
   private readonly resizable = new ResizeGesture(this, {
     orientation: () => this.orientation,
@@ -105,12 +118,14 @@ export class LmPanelGroup extends LumbreElement {
       this.dragSizes = this.layoutChildren.map((child) => child.size);
       this.resizeScale = this.gapResizeScale();
       this.resizeMode = this.modifierPressed(event) ? 'pair' : 'proportional';
+      this.limitedTargets.clear();
     },
     onResize: (index, delta) => this.applyDelta(index, delta, this.resizeMode),
     onEnd: () => {
       this.dragSizes = [];
       this.resizeScale = 1;
       this.resizeMode = 'proportional';
+      this.limitedTargets.clear();
       this.clearResizeVisual();
       this.emitResize();
     },
@@ -148,6 +163,8 @@ export class LmPanelGroup extends LumbreElement {
     this.resizeModifier = 'alt';
     this.relocatable = false;
     this.autoCreated = false;
+    this.minSize = 10;
+    this.maxSize = 100;
   }
 
   /** Topmost group that enables relocation for the tree. */
@@ -273,10 +290,6 @@ export class LmPanelGroup extends LumbreElement {
     mode: 'proportional' | 'pair' = this.resizeMode,
   ): void {
     delta *= this.resizeScale;
-    if (mode === 'pair') {
-      this.applyPairDelta(index, delta);
-      return;
-    }
     const children = this.layoutChildren;
     if (index < 0 || index >= children.length - 1) return;
 
@@ -284,50 +297,46 @@ export class LmPanelGroup extends LumbreElement {
       const value = this.dragSizes[childIndex];
       return typeof value === 'number' && Number.isFinite(value) ? value : Math.max(0, child.size);
     });
-    const left = start.slice(0, index + 1);
-    const right = start.slice(index + 1);
-    const leftTotal = left.reduce((sum, size) => sum + size, 0);
-    const rightTotal = right.reduce((sum, size) => sum + size, 0);
-    const total = leftTotal + rightTotal;
+    const total = start.reduce((sum, size) => sum + size, 0);
     if (total <= 0) return;
 
-    const minimumFactor = (sizes: number[]): number =>
-      sizes.length === 0 ? 0 : Math.max(...sizes.map((size) => MIN_SIZE / Math.max(size, 0.0001)));
-    const minLeft = leftTotal * minimumFactor(left);
-    const maxLeft = total - rightTotal * minimumFactor(right);
-    const nextLeftTotal =
-      maxLeft <= minLeft
-        ? Math.min(Math.max(leftTotal, minLeft), total)
-        : Math.min(Math.max(leftTotal + delta, minLeft), maxLeft);
-
-    const leftScale = leftTotal > 0 ? nextLeftTotal / leftTotal : 1;
-    const rightScale = rightTotal > 0 ? (total - nextLeftTotal) / rightTotal : 1;
-
-    let cursor = 0;
-    for (const size of left) {
-      children[cursor]!.size = Math.max(0, size) * leftScale;
-      cursor += 1;
+    const desired = start.slice();
+    if (mode === 'pair') {
+      const first = start[index] ?? 0;
+      const second = start[index + 1] ?? 0;
+      const firstTotal = first + second;
+      const nextFirst = first + delta;
+      desired[index] = nextFirst;
+      desired[index + 1] = firstTotal - nextFirst;
+    } else {
+      const leftTotal = start.slice(0, index + 1).reduce((sum, size) => sum + size, 0);
+      const rightTotal = total - leftTotal;
+      const nextLeftTotal = leftTotal + delta;
+      const leftScale = leftTotal > 0 ? nextLeftTotal / leftTotal : 1;
+      const rightScale = rightTotal > 0 ? (total - nextLeftTotal) / rightTotal : 1;
+      for (const [childIndex, size] of start.entries()) {
+        desired[childIndex] = size * (childIndex <= index ? leftScale : rightScale);
+      }
     }
-    for (const size of right) {
-      children[cursor]!.size = Math.max(0, size) * rightScale;
-      cursor += 1;
-    }
+
+    const { sizes, limited } = fitSizes(desired, children, total);
+    children.forEach((child, childIndex) => {
+      child.size = Math.max(0, sizes[childIndex] ?? 0);
+    });
     this.applySizes();
+    this.reportLimits(limited, children);
   }
 
-  private applyPairDelta(index: number, delta: number): void {
-    const children = this.layoutChildren;
-    const first = children[index];
-    const second = children[index + 1];
-    if (!first || !second) return;
-
-    const startFirst = this.dragSizes[index] ?? first.size;
-    const startSecond = this.dragSizes[index + 1] ?? second.size;
-    const total = startFirst + startSecond;
-    const nextFirst = Math.min(Math.max(startFirst + delta, MIN_SIZE), total - MIN_SIZE);
-    first.size = nextFirst;
-    second.size = total - nextFirst;
-    this.applySizes();
+  private reportLimits(
+    limited: Array<{ index: number; requested: number; size: number }>,
+    children: ResizablePanelNode[],
+  ): void {
+    for (const { index, requested, size } of limited) {
+      const child = children[index];
+      if (!child || this.limitedTargets.has(child)) continue;
+      this.limitedTargets.add(child);
+      emitResizeLimit(child, resizeKind(child), this.orientation, requested, limitsOf(child), size);
+    }
   }
 
   private modifierPressed(event: {
@@ -866,6 +875,7 @@ export class LmPanelGroup extends LumbreElement {
     const direction = (positive ? 1 : -1) * (rtl ? -1 : 1);
     this.dragSizes = this.layoutChildren.map((child) => child.size);
     this.resizeScale = this.gapResizeScale();
+    this.limitedTargets.clear();
     result.child.setAttribute('data-resizing', '');
     this.applyDelta(
       result.index,

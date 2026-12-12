@@ -12,5 +12,6 @@ export const Panel = createComponent({
     onLmPanelClose: 'lm-panel-close',
     onLmPanelDetach: 'lm-panel-detach',
     onLmPanelCollapseRequest: 'lm-panel-collapse-request',
+    onLmPanelResizeLimit: 'lm-panel-resize-limit',
   },
 });

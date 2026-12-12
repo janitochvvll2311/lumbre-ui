@@ -77,6 +77,8 @@ Explicit sizes:
 | `resize-modifier` | `resizeModifier` | `alt \| ctrl \| meta \| shift \| none` | `alt`        | Modifier for adjacent-pair resizing              |
 | `relocatable`     | `relocatable`    | `boolean`                              | `false`      | Moves panels between descendant zones            |
 | `auto-created`    | `autoCreated`    | `boolean`                              | `false`      | Removes the group when it has no layout children |
+| `min-size`        | `minSize`        | `number`                               | `10`         | Minimum percentage size in the parent            |
+| `max-size`        | `maxSize`        | `number`                               | `100`        | Maximum percentage size in the parent            |
 
 ### Slots
 
@@ -94,13 +96,14 @@ Explicit sizes:
 
 ### Events
 
-| Event              | Detail                                | Description                   |
-| ------------------ | ------------------------------------- | ----------------------------- |
-| `lm-panel-resize`  | `{ orientation, sizes }`              | Sizes were resized            |
-| `lm-panel-move`    | `{ name, from, to }`                  | Panel moved between zones     |
-| `lm-panel-reorder` | `{ name, zone, from, to }`            | Panel reordered inside a zone |
-| `lm-panel-split`   | `{ target, zone, orientation, side }` | A split zone was created      |
-| `lm-panel-detach`  | `{ name, from, panel }`               | Panel dropped outside zones   |
+| Event                   | Detail                                                     | Description                       |
+| ----------------------- | ---------------------------------------------------------- | --------------------------------- |
+| `lm-panel-resize`       | `{ orientation, sizes }`                                   | Sizes were resized                |
+| `lm-panel-resize-limit` | `{ target, kind, orientation, requested, min, max, size }` | A child resize reached its limits |
+| `lm-panel-move`         | `{ name, from, to }`                                       | Panel moved between zones         |
+| `lm-panel-reorder`      | `{ name, zone, from, to }`                                 | Panel reordered inside a zone     |
+| `lm-panel-split`        | `{ target, zone, orientation, side }`                      | A split zone was created          |
+| `lm-panel-detach`       | `{ name, from, panel }`                                    | Panel dropped outside zones       |
 
 ### CSS custom properties
 
@@ -115,7 +118,7 @@ Explicit sizes:
 - Children are direct `lm-panel-zone` or nested `lm-panel-group` elements.
 - Missing sizes are distributed equally or from the remaining percentage.
 - Direct `lm-panel-zone` and nested `lm-panel-group` children are separated by
-  a real gap controlled by `--lm-panel-divider-size` (8 px by default). The gap
+  a real gap controlled by `--lm-panel-divider-size` (6 px by default). The gap
   is reserved as padding on the layout child itself, so it survives reordering
   and works the same for zones and groups. The resize handle uses the same
   padding area instead of drawing a line over a panel, so scrollbars and content
@@ -129,6 +132,11 @@ Explicit sizes:
 - Moving or reordering panels keeps the gap and reassigns the remaining divider
   handles, including nested vertical groups.
 - Pointer resizing is delegated to `ResizeGesture` in core.
+- Each child can set `min-size` and `max-size` as percentages. Attempts beyond
+  those limits clamp the layout and emit `lm-panel-resize-limit` from the
+  constrained child, so an ancestor can hide or relocate it.
+- The same 6 px divider and straight-ended grip are used between zones and
+  between expanded panels in a stack zone.
 - Keyboard resizing: Left/Right on horizontal dividers, Up/Down on vertical
   dividers; Shift increases the step from 2% to 10%.
 - By default, resizing splits the children into two sides at the dragged divider.
