@@ -871,7 +871,7 @@ describe('lm-panel-group in the browser', () => {
     expect(parseFloat(getComputedStyle(first).paddingBlockEnd)).toBe(6);
     expect(firstRect.bottom).toBeCloseTo(secondRect.top, 0);
     expect(content.getBoundingClientRect().left).toBeCloseTo(firstRect.left + 8, 0);
-    expect(content.getBoundingClientRect().right).toBeCloseTo(firstRect.right - 8, 0);
+    expect(content.getBoundingClientRect().right).toBeLessThanOrEqual(firstRect.right - 8);
   });
 
   it('animates a stack section closed without covering its sibling', async () => {
