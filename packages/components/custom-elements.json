@@ -18610,6 +18610,23 @@
             },
             {
               "kind": "field",
+              "name": "headingObserver",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "lastHeadingHeight",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
               "name": "tabsController",
               "privacy": "private",
               "readonly": true,
@@ -19066,6 +19083,17 @@
                   "text": "void"
                 }
               }
+            },
+            {
+              "kind": "method",
+              "name": "observeHeadingRow",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "The heading row is dynamic: it appears with the label, accepts arbitrary\ncontent and its height can change after paint. A collapsed stack section\nuses the chrome height as its fixed size, so tell the parent group to\nre-apply the stack sizes when the row changes."
             },
             {
               "kind": "field",

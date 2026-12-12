@@ -144,6 +144,9 @@ collapsing a section animates the zone box without covering its siblings.
   collapse control. Nested groups are not stack sections; use direct zones.
 - Stack sections keep their percentage size while collapsed. Expanding restores
   the previous distribution instead of compressing the remaining sections.
+- A zone heading adds a dynamic row above the tab strip. When the heading row
+  changes height, a collapsed section re-applies its fixed height, so the
+  collapse control and the tab strip stay visible.
 - With `single`, opening a stack section closes the other collapsible sections.
 - Stack collapse and expansion animate the zone with `flex-grow`, so siblings
   grow or shrink in place. The section content is hidden and inert once the

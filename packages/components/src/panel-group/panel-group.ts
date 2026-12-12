@@ -340,10 +340,20 @@ export class LmPanelGroup extends LumbreElement {
     });
   }
 
+  /**
+   * Re-applies stack sizing when a section's chrome height changes, for example
+   * when a zone heading appears or grows while its section is collapsed.
+   * @internal
+   */
+  refreshStack(): void {
+    if (this.layout !== 'stack' || this.dragActive || this.resizingChild) return;
+    if (this.stackAnimations.length > 0) return;
+    this.syncStack();
+  }
+
   private syncStack(): void {
     const sections = this.stackSections;
     if (sections.length === 0) return;
-
     if (this.single) this.stackDisclosure.sync();
 
     const previousExpanded = new Map(this.sectionExpanded);
@@ -405,7 +415,8 @@ export class LmPanelGroup extends LumbreElement {
   }
 
   private sectionChromeHeight(section: LmPanelZone): number {
-    return section.chromeRect?.height ?? section.tabStripRect?.height ?? 0;
+    const heading = section.headingRect?.height ?? 0;
+    return heading + (section.chromeRect?.height ?? section.tabStripRect?.height ?? 0);
   }
 
   private sectionCollapsedHeight(section: LmPanelZone): number {

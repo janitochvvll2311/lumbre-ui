@@ -105,6 +105,8 @@ export class LmPanelZone extends LumbreElement {
   private readonly panelsId: string;
   private previousPanelCount: number | null = null;
   private headingSlotHasContent = false;
+  private headingObserver?: ResizeObserver;
+  private lastHeadingHeight = 0;
   private readonly tabsController = new TabsController<LmTab, LmPanel>({
     host: this,
     tabs: () => this.tabElements,
@@ -188,6 +190,13 @@ export class LmPanelZone extends LumbreElement {
     return chrome ? chrome.getBoundingClientRect() : null;
   }
 
+  /** Bounding rectangle of the heading row, or null when it is hidden. @internal */
+  get headingRect(): DOMRect | null {
+    const heading = this.shadowRoot?.querySelector<HTMLElement>('[part~="heading"]');
+    if (!heading || heading.hasAttribute('hidden')) return null;
+    return heading.getBoundingClientRect();
+  }
+
   /** Bounding rectangle of the content area that holds the panels. */
   get contentRect(): DOMRect | null {
     const content = this.shadowRoot?.querySelector<HTMLElement>('[part~="panels"]');
@@ -213,6 +222,8 @@ export class LmPanelZone extends LumbreElement {
   }
 
   override disconnectedCallback(): void {
+    this.headingObserver?.disconnect();
+    this.headingObserver = undefined;
     this.removeEventListener('lm-panel-close', this.handleClose);
     this.removeEventListener('lm-close', this.handleTabClose);
     this.removeEventListener('click', this.handleTabClick);
@@ -242,6 +253,7 @@ export class LmPanelZone extends LumbreElement {
     }
     this.syncTabs();
     this.syncHeadingSlot();
+    this.observeHeadingRow();
     this.scheduleAutoRemove();
   }
 
@@ -722,6 +734,29 @@ export class LmPanelZone extends LumbreElement {
     if (hasContent === this.headingSlotHasContent) return;
     this.headingSlotHasContent = hasContent;
     this.requestUpdate();
+  }
+
+  /**
+   * The heading row is dynamic: it appears with the label, accepts arbitrary
+   * content and its height can change after paint. A collapsed stack section
+   * uses the chrome height as its fixed size, so tell the parent group to
+   * re-apply the stack sizes when the row changes.
+   */
+  private observeHeadingRow(): void {
+    if (this.headingObserver || typeof ResizeObserver === 'undefined') return;
+    const heading = this.renderRoot?.querySelector<HTMLElement>('[part~="heading"]');
+    if (!heading) return;
+
+    this.lastHeadingHeight = heading.getBoundingClientRect().height;
+    this.headingObserver = new ResizeObserver((entries) => {
+      const height = entries[0]?.contentRect.height ?? 0;
+      if (Math.abs(height - this.lastHeadingHeight) < 0.5) return;
+      this.lastHeadingHeight = height;
+      const group = this.closest('lm-panel-group') as
+        (Element & { refreshStack?: () => void }) | null;
+      group?.refreshStack?.();
+    });
+    this.headingObserver.observe(heading);
   }
 
   private readonly handleClose = (event: Event): void => {
