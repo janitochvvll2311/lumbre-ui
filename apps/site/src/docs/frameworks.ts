@@ -404,7 +404,7 @@ function serializeAttribute(attribute: HtmlAttribute, target: 'react' | 'vue'): 
 
   if (target === 'react' && name === 'style') {
     const style = reactStyle(value);
-    if (style) return ` style=${style}`;
+    return style ? ` style=${style}` : '';
   }
 
   if (value === '' && isBooleanAttribute(attribute.name)) return ` ${name}`;
@@ -426,11 +426,7 @@ function isBooleanAttribute(name: string): boolean {
 
 /** Converts a CSS declaration list into a React style object when possible. */
 function reactStyle(value: string): string | null {
-  const declarations = value
-    .split(';')
-    .map((declaration) => declaration.trim())
-    .filter(Boolean);
-
+  const declarations = splitDeclarations(value);
   if (declarations.length === 0) return null;
 
   const entries: string[] = [];
@@ -451,6 +447,42 @@ function reactStyle(value: string): string | null {
   }
 
   return `{{ ${entries.join(', ')} }}`;
+}
+
+/** Splits on top-level semicolons so values such as data URLs stay intact. */
+function splitDeclarations(value: string): string[] {
+  const declarations: string[] = [];
+  let current = '';
+  let quote: string | undefined;
+  let depth = 0;
+
+  for (const character of value) {
+    if (quote) {
+      current += character;
+      if (character === quote) quote = undefined;
+      continue;
+    }
+
+    if (character === '"' || character === "'") {
+      quote = character;
+      current += character;
+      continue;
+    }
+
+    if (character === '(' || character === '[') depth += 1;
+    else if (character === ')' || character === ']') depth = Math.max(0, depth - 1);
+    else if (character === ';' && depth === 0) {
+      declarations.push(current);
+      current = '';
+      continue;
+    }
+
+    current += character;
+  }
+
+  declarations.push(current);
+
+  return declarations.map((declaration) => declaration.trim()).filter(Boolean);
 }
 
 function escapeText(value: string, target: 'react' | 'vue'): string {

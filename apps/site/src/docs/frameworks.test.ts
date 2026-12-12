@@ -70,6 +70,23 @@ describe('generateVariants', () => {
     expect(react).toContain("style={{ color: 'red', '--gap': '1rem' }}");
   });
 
+  it('keeps semicolons inside style values', () => {
+    const react = variant(
+      '<lm-card style="background: url(data:image/png;base64,AAA); color: red"></lm-card>',
+      'react',
+    );
+
+    expect(react).toContain(
+      "style={{ background: 'url(data:image/png;base64,AAA)', color: 'red' }}",
+    );
+  });
+
+  it('omits invalid style values instead of emitting a string prop', () => {
+    const react = variant('<lm-card style="not-a-declaration"></lm-card>', 'react');
+
+    expect(react).not.toContain('style=');
+  });
+
   it('escapes JSX-sensitive text', () => {
     const react = variant('<lm-badge>A &amp; B {x}</lm-badge>', 'react');
 
@@ -95,6 +112,7 @@ describe('generateVariants', () => {
     expect(vue).toContain('<Dialog label="Confirm">');
     expect(vue).toContain('<template #footer>');
     expect(vue).toContain('<Button>Save</Button>');
+    expect(vue).toContain("import { Button, Dialog } from '@lumbre-ui/vue';");
     expect(vue).not.toContain('slot="footer"');
   });
 
