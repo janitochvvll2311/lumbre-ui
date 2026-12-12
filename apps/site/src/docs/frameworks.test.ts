@@ -135,6 +135,20 @@ describe('generateVariants', () => {
     expect(react).toContain('aria-label="Close"');
   });
 
+  it('emits explicit boolean values as bindings', () => {
+    const source = '<lm-file-picker dropzone="false"></lm-file-picker>';
+
+    expect(variant(source, 'react')).toContain('<FilePicker dropzone={false} />');
+    expect(variant(source, 'vue')).toContain('<FilePicker :dropzone="false" />');
+  });
+
+  it('emits numeric properties as bindings', () => {
+    const source = '<lm-file-picker max-files="5" max-size="5242880"></lm-file-picker>';
+
+    expect(variant(source, 'react')).toContain('<FilePicker maxFiles={5} maxSize={5242880} />');
+    expect(variant(source, 'vue')).toContain('<FilePicker :maxFiles="5" :maxSize="5242880" />');
+  });
+
   it('detects component usage and ignores API-only HTML', () => {
     expect(isComponentUsage('<lm-button>Save</lm-button>')).toBe(true);
     expect(isComponentUsage('<div class="demo"></div>')).toBe(false);

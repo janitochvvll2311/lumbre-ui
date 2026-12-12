@@ -97,16 +97,33 @@ describe('tabbed page rollout', () => {
       'components/badge',
       'components/breadcrumb',
       'components/button',
+      'components/checkbox',
+      'components/color-picker',
+      'components/date-picker',
+      'components/date-range-picker',
       'components/dialog',
       'components/divider',
+      'components/dropzone',
+      'components/field',
+      'components/file-picker',
+      'components/form',
       'components/icon',
       'components/input',
       'components/menu',
+      'components/phone-input',
+      'components/radio',
+      'components/radio-group',
+      'components/select',
+      'components/slider',
+      'components/switch',
+      'components/textarea',
+      'components/time-picker',
+      'components/timezone-picker',
     ]) {
       expect(isTabbedPage(slug)).toBe(true);
     }
 
-    expect(isTabbedPage('components/select')).toBe(false);
+    expect(isTabbedPage('components/card')).toBe(false);
     expect(isTabbedPage(undefined)).toBe(false);
   });
 });

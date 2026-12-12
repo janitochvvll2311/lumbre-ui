@@ -84,6 +84,15 @@ const BOOLEAN_ATTRIBUTES = new Set(
   ),
 );
 
+/** Attributes whose manifest type includes a number. */
+const NUMBER_ATTRIBUTES = new Set(
+  components.flatMap((component) =>
+    component.attributes
+      .filter((attribute) => attribute.type?.split('|').some((part) => part.trim() === 'number'))
+      .map((attribute) => attribute.name),
+  ),
+);
+
 const NATIVE_BOOLEAN_ATTRIBUTES = new Set([
   'allowfullscreen',
   'async',
@@ -450,6 +459,14 @@ function serializeAttribute(
 
   if (value === '' && isBooleanAttribute(attribute.name)) return ` ${name}`;
 
+  if (isBooleanAttribute(attribute.name) && (value === 'true' || value === 'false')) {
+    return target === 'react' ? ` ${name}={${value}}` : ` :${name}="${value}"`;
+  }
+
+  if (isNumberAttribute(attribute.name) && /^-?\d+(?:\.\d+)?$/.test(value)) {
+    return target === 'react' ? ` ${name}={${value}}` : ` :${name}="${value}"`;
+  }
+
   return ` ${name}="${escapeAttribute(value)}"`;
 }
 
@@ -463,6 +480,10 @@ function vueAttributeName(name: string): string {
 
 function isBooleanAttribute(name: string): boolean {
   return BOOLEAN_ATTRIBUTES.has(name) || NATIVE_BOOLEAN_ATTRIBUTES.has(name);
+}
+
+function isNumberAttribute(name: string): boolean {
+  return NUMBER_ATTRIBUTES.has(name);
 }
 
 /** Converts a CSS declaration list into a React style object when possible. */
