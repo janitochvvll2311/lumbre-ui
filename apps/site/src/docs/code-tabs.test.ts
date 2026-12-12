@@ -97,33 +97,48 @@ describe('tabbed page rollout', () => {
       'components/badge',
       'components/breadcrumb',
       'components/button',
+      'components/card',
       'components/checkbox',
+      'components/code',
+      'components/code-editor',
       'components/color-picker',
+      'components/color-swatch',
       'components/date-picker',
       'components/date-range-picker',
       'components/dialog',
       'components/divider',
       'components/dropzone',
+      'components/empty-state',
       'components/field',
+      'components/file-icon',
       'components/file-picker',
+      'components/file-preview',
+      'components/flag',
       'components/form',
       'components/icon',
       'components/input',
+      'components/list',
+      'components/markdown',
       'components/menu',
       'components/phone-input',
+      'components/progress',
       'components/radio',
       'components/radio-group',
       'components/select',
+      'components/skeleton',
       'components/slider',
+      'components/spinner',
       'components/switch',
+      'components/table',
       'components/textarea',
       'components/time-picker',
       'components/timezone-picker',
+      'components/tree',
     ]) {
       expect(isTabbedPage(slug)).toBe(true);
     }
 
-    expect(isTabbedPage('components/card')).toBe(false);
+    expect(isTabbedPage('components/accordion')).toBe(false);
     expect(isTabbedPage(undefined)).toBe(false);
   });
 });
