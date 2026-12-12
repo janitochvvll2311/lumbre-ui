@@ -99,7 +99,7 @@ describe('hydrateCodeBlocks', () => {
   it('keeps single blocks outside the rollout allowlist', () => {
     const container = renderInto('```html\n<lm-button>Save</lm-button>\n```');
 
-    hydrateCodeBlocks(container, { page: 'components/calendar' });
+    hydrateCodeBlocks(container, { page: 'guides/router' });
 
     expect(container.querySelector('.code-group')).toBeNull();
     expect(container.querySelectorAll('lm-code')).toHaveLength(1);
