@@ -40,7 +40,7 @@ Empty state:
 
 Custom cell:
 
-```ts
+```lit
 table.columns = [
   {
     key: 'name',

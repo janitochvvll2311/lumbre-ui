@@ -22,7 +22,7 @@ validates the external drag and paste payloads it observes.
 
 ## Base element
 
-```ts
+```lit
 import { LumbreElement } from '@lumbre-ui/core';
 
 export class LmExample extends LumbreElement {
@@ -121,7 +121,7 @@ Use `inline` when the label sits beside the control (checkbox, switch). Use
 `disabled` to add the disabled class to the inline control wrapper; the default
 `LumbreFormControl` render passes it automatically.
 
-```ts
+```lit
 protected render() {
   return renderFormField({
     field: this.field,
@@ -154,7 +154,7 @@ directly and skip `renderFormField`.
 composes `FormControlController` and `FormFieldController`, implements the form
 callbacks and renders the standard field chrome.
 
-```ts
+```lit
 import { html, nothing } from 'lit';
 import { LumbreFormControl } from '@lumbre-ui/core';
 
@@ -213,7 +213,7 @@ Custom validity set with `setCustomValidity()` is reapplied by the base
 Base class for rich option-like elements. It provides the shared `value`,
 `label`, `disabled` contract, a normalized `text` getter and the content slots:
 
-```ts
+```lit
 import { html } from 'lit';
 import { LumbreItemElement } from '@lumbre-ui/core';
 
@@ -271,7 +271,7 @@ Owns the state and behavior of a floating, anchored surface. It adds no ARIA
 semantics: the consumer decides whether it is a listbox, menu, tooltip, dialog
 or drawer.
 
-```ts
+```lit
 import { FloatingController, floatingStyles, renderFloatingSurface } from '@lumbre-ui/core';
 
 class LmTooltip extends LumbreElement {
@@ -322,7 +322,7 @@ maximum size stay aligned.
 Base class for components that render the neutral floating surface. It owns a
 `FloatingController` and exposes the common reactive properties:
 
-```ts
+```lit
 class LmTooltip extends LumbreOverlayElement {
   protected renderSurface() {
     return html`<div role="tooltip"><slot></slot></div>`;

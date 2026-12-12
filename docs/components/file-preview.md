@@ -103,7 +103,7 @@ The context exposes:
 
 Register a renderer globally:
 
-```ts
+```lit
 import { html } from 'lit';
 import { registerFilePreviewRenderer } from '@lumbre-ui/components/file-preview';
 

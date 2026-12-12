@@ -13,7 +13,7 @@ The component must:
 - delegate the form callbacks to the controller;
 - call `sync()` when the value changes and `validate()` when validation runs.
 
-```ts
+```lit
 import { html } from 'lit';
 import { FormControlController, LumbreElement } from '@lumbre-ui/core';
 
@@ -148,7 +148,7 @@ Extend `LumbreFormControl` and implement `renderControl()`. The base handles
 form association, the form callbacks, validity, reset/restore and the standard
 label/help/error chrome.
 
-```ts
+```lit
 import { html, nothing } from 'lit';
 import { LumbreFormControl } from '@lumbre-ui/core';
 
