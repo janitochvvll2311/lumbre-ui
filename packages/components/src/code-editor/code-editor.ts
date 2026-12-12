@@ -1,6 +1,6 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { live } from 'lit/directives/live.js';
-import { defineElement } from '@lumbre-ui/core';
+import { createId, defineElement } from '@lumbre-ui/core';
 import { msg } from '@lumbre-ui/core/i18n';
 import { EditorShellElement } from '../editor/editor-shell.js';
 import { editorShellStyles } from '../editor/editor-shell.styles.js';
@@ -16,6 +16,15 @@ import {
   type CodeEditorSession,
   type CodeEditorStatus,
 } from './adapters.js';
+import {
+  completionPrefix,
+  completionRange,
+  filterCodeCompletions,
+  normalizeCodeCompletions,
+  type CodeCompletionInsertDetail,
+  type CodeCompletionItem,
+  type CodeCompletionProvider,
+} from './completion.js';
 import { codeEditorStyles } from './code-editor.styles.js';
 
 /** Tab behavior when the textarea has focus. */
@@ -72,6 +81,11 @@ export interface CodeEditorSaveDetail {
  * @part engine - Host for an external engine.
  * @part loading - Loading overlay.
  * @part message - Error message.
+ * @part completion - Completion popup wrapper.
+ * @part completion-list - Completion listbox.
+ * @part completion-option - One completion option.
+ * @part completion-label - Option label.
+ * @part completion-detail - Option detail.
  * @part status - Status row.
  * @part status-language - Resolved language label.
  * @part status-position - Line and column.
@@ -95,6 +109,8 @@ export interface CodeEditorSaveDetail {
  * @fires lm-change - Emitted when the textarea commits a value. Detail: `{ value }`.
  * @fires lm-save - Emitted on Ctrl/Cmd+S. Detail: `{ value }`.
  * @fires lm-selection-change - Emitted when the selection changes.
+ * @fires lm-completion-insert - Emitted when a completion is accepted. Detail:
+ * `{ item, value, position }`.
  * @fires lm-error - Emitted when a requested adapter cannot mount.
  */
 export class LmCodeEditor extends EditorShellElement {
@@ -114,6 +130,8 @@ export class LmCodeEditor extends EditorShellElement {
     highlighter: { attribute: false },
     adapter: { type: String },
     adapters: { attribute: false },
+    completions: { attribute: false },
+    completionTriggers: { attribute: 'completion-triggers', type: String },
   };
 
   /** Current source value. */
@@ -140,6 +158,16 @@ export class LmCodeEditor extends EditorShellElement {
   declare adapter: string;
   /** Instance engine adapters. */
   declare adapters: readonly CodeEditorAdapter[];
+  /**
+   * Optional completion provider for the built-in textarea engine. External
+   * adapters own their completions.
+   */
+  declare completions: CodeCompletionProvider | undefined;
+  /**
+   * Characters that open completions even without a word prefix, besides
+   * identifiers. Defaults to `.`.
+   */
+  declare completionTriggers: string;
 
   private selectionState: CodeEditorSelection = { start: 0, end: 0, line: 1, column: 1 };
   private initialValue = '';
@@ -156,6 +184,18 @@ export class LmCodeEditor extends EditorShellElement {
   private pendingAdapterId = '';
   private adapterToken = 0;
   private disconnectToken = 0;
+  private completionOpen = false;
+  private completionPending = false;
+  private completionItems: CodeCompletionItem[] = [];
+  private completionIndex = -1;
+  private completionStart = 0;
+  private completionEnd = 0;
+  private completionLeft = 0;
+  private completionTop = 0;
+  private completionAbove = false;
+  private completionToken = 0;
+  private completionTimer: ReturnType<typeof setTimeout> | undefined;
+  private readonly completionListId = createId('lm-code-editor-completions');
 
   constructor() {
     super();
@@ -171,6 +211,8 @@ export class LmCodeEditor extends EditorShellElement {
     this.highlighter = undefined;
     this.adapter = '';
     this.adapters = [];
+    this.completions = undefined;
+    this.completionTriggers = '.';
   }
 
   /** Resolved canonical language id. */
@@ -300,7 +342,19 @@ export class LmCodeEditor extends EditorShellElement {
               </div>`
             : nothing
         }
-        <div part="editor" class="editor">
+        <div
+          part="editor"
+          class="editor"
+          role=${this.completions ? 'combobox' : nothing}
+          aria-haspopup=${this.completions ? 'listbox' : nothing}
+          aria-expanded=${this.completions ? (this.completionOpen ? 'true' : 'false') : nothing}
+          aria-controls=${this.completions ? this.completionListId : nothing}
+          aria-label=${
+            this.completions
+              ? this.label || msg('Code editor', { id: 'codeEditor.label' })
+              : nothing
+          }
+        >
           ${
             overlay
               ? html`<pre
@@ -321,17 +375,72 @@ export class LmCodeEditor extends EditorShellElement {
             autocomplete="off"
             autocorrect="off"
             wrap=${this.wrap ? 'soft' : 'off'}
+            aria-autocomplete=${this.completions ? 'list' : nothing}
+            aria-activedescendant=${
+              this.completionOpen && this.completionIndex >= 0
+                ? this.completionOptionId(this.completionIndex)
+                : nothing
+            }
             aria-label=${this.label || msg('Code editor', { id: 'codeEditor.label' })}
             @input=${this.handleInput}
             @change=${this.handleChange}
             @select=${this.handleSelect}
-            @keyup=${this.handleSelect}
-            @click=${this.handleSelect}
+            @keyup=${this.handleKeyup}
+            @click=${this.handleClick}
             @keydown=${this.handleEditorKeyDown}
+            @blur=${this.handleBlur}
             @scroll=${this.handleScroll}
             @compositionstart=${this.handleCompositionStart}
             @compositionend=${this.handleCompositionEnd}
           ></textarea>
+          ${
+            this.completions
+              ? html`<div
+                  part="completion"
+                  class="completion"
+                  ?hidden=${!this.completionOpen}
+                  data-placement=${this.completionAbove ? 'above' : 'below'}
+                  style="--lm-completion-left:${this.completionLeft}px;--lm-completion-top:${
+                    this.completionTop
+                  }px"
+                >
+                  <ul
+                    part="completion-list"
+                    class="completion-list"
+                    id=${this.completionListId}
+                    role="listbox"
+                    aria-label=${msg('Completions', { id: 'codeEditor.completions' })}
+                    aria-busy=${this.completionPending ? 'true' : 'false'}
+                  >
+                    ${this.completionItems.map(
+                      (item, index) =>
+                        html`<li
+                          part="completion-option"
+                          class="completion-option"
+                          id=${this.completionOptionId(index)}
+                          role="option"
+                          aria-selected=${index === this.completionIndex ? 'true' : 'false'}
+                          data-active=${index === this.completionIndex ? '' : nothing}
+                          data-kind=${item.kind ?? 'text'}
+                          @mouseenter=${() => this.setCompletionIndex(index)}
+                          @mousedown=${(event: Event) => this.handleCompletionPointer(event, index)}
+                        >
+                          <span part="completion-label" class="completion-label"
+                            >${item.label}</span
+                          >
+                          ${
+                            item.detail
+                              ? html`<span part="completion-detail" class="completion-detail"
+                                  >${item.detail}</span
+                                >`
+                              : nothing
+                          }
+                        </li>`,
+                    )}
+                  </ul>
+                </div>`
+              : nothing
+          }
         </div>
       </div>
     `;
@@ -345,6 +454,7 @@ export class LmCodeEditor extends EditorShellElement {
     this.dirty = true;
     this.emit('lm-input', { value: this.value, dirty: true });
     this.updateSelectionFromTextarea();
+    if (!this.composing && !this.readonly) this.scheduleCompletions();
   };
 
   private readonly handleChange = (): void => {
@@ -356,10 +466,25 @@ export class LmCodeEditor extends EditorShellElement {
 
   private readonly handleSelect = (): void => {
     this.updateSelectionFromTextarea();
+    this.closeCompletions();
+  };
+
+  private readonly handleKeyup = (): void => {
+    this.updateSelectionFromTextarea();
+  };
+
+  private readonly handleClick = (): void => {
+    this.updateSelectionFromTextarea();
+    this.closeCompletions();
+  };
+
+  private readonly handleBlur = (): void => {
+    this.closeCompletions();
   };
 
   private readonly handleCompositionStart = (): void => {
     this.composing = true;
+    this.closeCompletions();
     this.requestUpdate();
   };
 
@@ -371,10 +496,41 @@ export class LmCodeEditor extends EditorShellElement {
 
   private readonly handleScroll = (): void => {
     this.syncScroll();
+    this.closeCompletions();
   };
 
   private readonly handleEditorKeyDown = (event: KeyboardEvent): void => {
     if (event.defaultPrevented || this.readonly) return;
+
+    if (this.completionOpen) {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        this.moveCompletion(event.key === 'ArrowDown' ? 1 : -1);
+        return;
+      }
+      if (event.key === 'Enter' || event.key === 'Tab') {
+        if (!event.altKey && !event.ctrlKey && !event.metaKey) {
+          event.preventDefault();
+          this.acceptCompletion();
+          return;
+        }
+      }
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        this.closeCompletions();
+        return;
+      }
+      if (['ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown'].includes(event.key)) {
+        this.closeCompletions();
+      }
+    }
+
+    if ((event.ctrlKey || event.metaKey) && event.key === ' ') {
+      event.preventDefault();
+      this.requestCompletions(true);
+      return;
+    }
+
     if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
     if (this.tabBehavior === 'focus') return;
 
@@ -382,6 +538,222 @@ export class LmCodeEditor extends EditorShellElement {
     if (event.shiftKey) this.outdentSelection();
     else this.indentSelection();
   };
+
+  private completionOptionId(index: number): string {
+    return `${this.completionListId}-option-${index}`;
+  }
+
+  private scheduleCompletions(): void {
+    if (!this.completions) return;
+    if (this.completionTimer) clearTimeout(this.completionTimer);
+    this.completionTimer = setTimeout(() => {
+      this.completionTimer = undefined;
+      this.requestCompletions(false);
+    }, 80);
+  }
+
+  private requestCompletions(explicit: boolean): void {
+    const provider = this.completions;
+    const textarea = this.textarea;
+    if (!provider || !textarea || this.readonly) return;
+
+    const value = textarea.value;
+    const position = textarea.selectionStart;
+    const selected = textarea.selectionStart !== textarea.selectionEnd;
+    const { prefix, start } = selected
+      ? { prefix: '', start: textarea.selectionStart }
+      : completionPrefix(value, position);
+
+    if (!explicit) {
+      const previous = value.charAt(position - 1);
+      const trigger = previous.length > 0 && this.completionTriggers.includes(previous);
+      if (!prefix && !trigger) {
+        this.closeCompletions();
+        return;
+      }
+    }
+
+    const token = (this.completionToken += 1);
+    const context = { value, position, prefix, language: this.resolvedLanguage };
+    let result: CodeCompletionItem[] | Promise<CodeCompletionItem[]>;
+    try {
+      result = provider(context);
+    } catch {
+      this.closeCompletions();
+      return;
+    }
+
+    if (result && typeof (result as Promise<CodeCompletionItem[]>).then === 'function') {
+      this.completionPending = true;
+      this.requestUpdate();
+    }
+    void Promise.resolve(result)
+      .then((items) => {
+        if (token !== this.completionToken) return;
+        const area = this.textarea;
+        if (!area || area.selectionStart !== position) return;
+
+        const next = normalizeCodeCompletions(filterCodeCompletions(items ?? [], prefix));
+        this.completionPending = false;
+        if (next.length === 0) {
+          this.closeCompletions();
+          return;
+        }
+
+        this.completionItems = next;
+        this.completionIndex = 0;
+        this.completionStart = start;
+        this.completionEnd = area.selectionEnd;
+        this.completionOpen = true;
+        this.requestUpdate();
+        void this.updateComplete.then(() => this.positionCompletions());
+      })
+      .catch(() => {
+        if (token === this.completionToken) this.closeCompletions();
+      });
+  }
+
+  private closeCompletions(): void {
+    const active =
+      this.completionOpen ||
+      this.completionPending ||
+      this.completionItems.length > 0 ||
+      this.completionIndex >= 0 ||
+      this.completionTimer !== undefined;
+    this.resetCompletions();
+    if (active) this.requestUpdate();
+  }
+
+  private resetCompletions(): void {
+    if (this.completionTimer) {
+      clearTimeout(this.completionTimer);
+      this.completionTimer = undefined;
+    }
+    this.completionToken += 1;
+    this.completionOpen = false;
+    this.completionPending = false;
+    this.completionItems = [];
+    this.completionIndex = -1;
+  }
+
+  private setCompletionIndex(index: number): void {
+    if (!this.completionOpen || index === this.completionIndex) return;
+    if (index < 0 || index >= this.completionItems.length) return;
+    this.completionIndex = index;
+    this.requestUpdate();
+  }
+
+  private moveCompletion(delta: number): void {
+    const count = this.completionItems.length;
+    if (count === 0) return;
+    const next = (this.completionIndex + delta + count) % count;
+    this.setCompletionIndex(next);
+  }
+
+  private handleCompletionPointer(event: Event, index: number): void {
+    event.preventDefault();
+    this.acceptCompletion(index);
+  }
+
+  private acceptCompletion(index = this.completionIndex): void {
+    const textarea = this.textarea;
+    const item = this.completionItems[index];
+    if (!textarea || !item) return;
+
+    const fallback = { start: this.completionStart, end: this.completionEnd };
+    const range = completionRange(item.range, textarea.value, fallback);
+    const insert = item.insertText ?? item.label;
+
+    textarea.focus();
+    textarea.setRangeText(insert, range.start, range.end, 'end');
+    this.closeCompletions();
+    this.afterProgrammaticEdit(textarea);
+    this.emit('lm-completion-insert', {
+      item,
+      value: this.value,
+      position: textarea.selectionStart,
+    } satisfies CodeCompletionInsertDetail);
+  }
+
+  private positionCompletions(): void {
+    const textarea = this.textarea;
+    const editor = this.renderRoot.querySelector<HTMLElement>('.editor');
+    const popup = this.renderRoot.querySelector<HTMLElement>('[part~="completion"]');
+    if (!textarea || !editor || !popup || !this.completionOpen) return;
+
+    const coordinates = this.caretCoordinates(textarea, textarea.selectionStart, editor);
+    const width = popup.offsetWidth || 240;
+    const height = popup.offsetHeight || 120;
+    const maxLeft = Math.max(0, editor.clientWidth - width - 4);
+    const above = coordinates.top + height + 8 > editor.clientHeight;
+
+    this.completionLeft = Math.max(0, Math.min(coordinates.left, maxLeft));
+    this.completionTop = above
+      ? Math.max(0, coordinates.top - 6)
+      : coordinates.top + coordinates.lineHeight + 2;
+    this.completionAbove = above;
+    this.requestUpdate();
+  }
+
+  private caretCoordinates(
+    textarea: HTMLTextAreaElement,
+    position: number,
+    editor: HTMLElement,
+  ): { left: number; top: number; lineHeight: number } {
+    const style = getComputedStyle(textarea);
+    const lineHeight = Number.parseFloat(style.lineHeight) || 20;
+    const mirror = document.createElement('div');
+    const copied = [
+      'font-family',
+      'font-size',
+      'font-weight',
+      'font-style',
+      'letter-spacing',
+      'line-height',
+      'text-transform',
+      'word-spacing',
+      'text-indent',
+      'padding-top',
+      'padding-right',
+      'padding-bottom',
+      'padding-left',
+      'border-top-width',
+      'border-right-width',
+      'border-bottom-width',
+      'border-left-width',
+      'box-sizing',
+      'tab-size',
+    ];
+
+    for (const property of copied)
+      mirror.style.setProperty(property, style.getPropertyValue(property));
+    mirror.style.position = 'absolute';
+    mirror.style.insetBlockStart = '0';
+    mirror.style.insetInlineStart = '0';
+    mirror.style.inlineSize = `${textarea.clientWidth}px`;
+    mirror.style.visibility = 'hidden';
+    mirror.style.pointerEvents = 'none';
+    mirror.style.overflow = 'hidden';
+    mirror.style.whiteSpace = this.wrap ? 'pre-wrap' : 'pre';
+    if (this.wrap) mirror.style.overflowWrap = 'anywhere';
+    mirror.textContent = textarea.value.slice(0, position);
+
+    const marker = document.createElement('span');
+    marker.textContent = '\u200b';
+    mirror.append(marker);
+
+    editor.append(mirror);
+    const markerRect = marker.getBoundingClientRect();
+    const editorRect = editor.getBoundingClientRect();
+    mirror.remove();
+
+    return {
+      left: markerRect.left - editorRect.left - textarea.scrollLeft,
+      top: markerRect.top - editorRect.top - textarea.scrollTop,
+      lineHeight:
+        Number.parseFloat(style.lineHeight) || markerRect.bottom - markerRect.top || lineHeight,
+    };
+  }
 
   private updateSelectionFromTextarea(): void {
     const textarea = this.textarea;
@@ -569,6 +941,7 @@ export class LmCodeEditor extends EditorShellElement {
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
+    this.resetCompletions();
     const token = (this.disconnectToken += 1);
     queueMicrotask(() => {
       if (token === this.disconnectToken && !this.isConnected) this.destroySession();
@@ -581,6 +954,12 @@ export class LmCodeEditor extends EditorShellElement {
       this.failedAdapter = '';
       this.engineError = '';
       this.engineStatus = {};
+    }
+    if (
+      (changed.has('completions') && !this.completions) ||
+      (changed.has('adapter') && this.adapter.trim() !== '')
+    ) {
+      this.resetCompletions();
     }
   }
 

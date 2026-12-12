@@ -13,6 +13,7 @@ export const CodeEditor = createComponent({
     onLmChange: 'lm-change',
     onLmSave: 'lm-save',
     onLmSelectionChange: 'lm-selection-change',
+    onLmCompletionInsert: 'lm-completion-insert',
     onLmError: 'lm-error',
   },
 });
