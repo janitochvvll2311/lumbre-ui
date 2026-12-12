@@ -76,18 +76,22 @@ export const panelZoneStyles = css`
     display: flex;
     flex: none;
     align-items: center;
+    gap: var(--lm-space-2, 0.5rem);
     box-sizing: border-box;
-    max-inline-size: 50%;
-    min-block-size: var(--lm-panel-zone-tab-height, var(--lm-panel-header-height, 2.5rem));
-    padding-inline: var(--lm-panel-zone-tab-inset, var(--lm-space-2, 0.5rem));
+    min-block-size: 1.75rem;
+    padding: var(--lm-space-1, 0.25rem) var(--lm-panel-zone-tab-inset, var(--lm-space-2, 0.5rem));
     border-block-end: 1px solid var(--lm-panel-zone-border, var(--lm-color-border, #dfe3ea));
     overflow: hidden;
-    color: var(--lm-color-text, #16181d);
-    font-size: var(--lm-text-sm-size, 0.875rem);
+    color: var(--lm-color-text-muted, #5b6472);
+    font-size: var(--lm-text-xs-size, 0.75rem);
     font-weight: var(--lm-weight-semibold, 600);
     letter-spacing: 0.01em;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .heading[hidden] {
+    display: none;
   }
 
   .tablist {

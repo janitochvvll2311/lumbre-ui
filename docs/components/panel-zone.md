@@ -34,25 +34,36 @@ Tabs:
 </lm-panel-zone>
 ```
 
+Zone heading with custom content:
+
+```html
+<lm-panel-zone name="explorer" label="Explorer">
+  <span slot="heading"><lm-icon name="search"></lm-icon> Explorer</span>
+  <lm-panel name="files" heading="Files">…</lm-panel>
+</lm-panel-zone>
+```
+
+Without a `heading` slot the row renders `label` as small text. When neither
+exists, the row is hidden.
+
 ## API
 
 ### Attributes and properties
 
-| Attribute       | Property       | Type                     | Default  | Description                                 |
-| --------------- | -------------- | ------------------------ | -------- | ------------------------------------------- |
-| `name`          | `name`         | `string`                 | `""`     | Identifier used by the group                |
-| `selected`      | `selected`     | `string`                 | `""`     | Selected panel in tab layout                |
-| `label`         | `label`        | `string`                 | `""`     | Accessible tab-list name                    |
-| `heading`       | `heading`      | `string`                 | `""`     | Optional visible zone title                 |
-| `size`          | `size`         | `number`                 | equal    | Percentage size in the group                |
-| `resize-handle` | `resizeHandle` | `horizontal \| vertical` | assigned | Divider orientation from the group          |
-| `relocatable`   | `relocatable`  | `boolean`                | `false`  | Shows relocation handles on panels and tabs |
-| `reorderable`   | `reorderable`  | `boolean`                | `false`  | Enables reordering inside the zone          |
-| `collapsible`   | `collapsible`  | `boolean`                | `false`  | Shows the section collapse control          |
-| `collapsed`     | `collapsed`    | `boolean`                | `false`  | Hides the tab panels in a stack section     |
-| `auto-created`  | `autoCreated`  | `boolean`                | `false`  | Removes the zone when it becomes empty      |
-| `min-size`      | `minSize`      | `number`                 | `10`     | Minimum percentage size in the group        |
-| `max-size`      | `maxSize`      | `number`                 | `100`    | Maximum percentage size in the group        |
+| Attribute       | Property       | Type                     | Default  | Description                                     |
+| --------------- | -------------- | ------------------------ | -------- | ----------------------------------------------- |
+| `name`          | `name`         | `string`                 | `""`     | Identifier used by the group                    |
+| `selected`      | `selected`     | `string`                 | `""`     | Selected panel in tab layout                    |
+| `label`         | `label`        | `string`                 | `""`     | Accessible tab-list name and default zone title |
+| `size`          | `size`         | `number`                 | equal    | Percentage size in the group                    |
+| `resize-handle` | `resizeHandle` | `horizontal \| vertical` | assigned | Divider orientation from the group              |
+| `relocatable`   | `relocatable`  | `boolean`                | `false`  | Shows relocation handles on panels and tabs     |
+| `reorderable`   | `reorderable`  | `boolean`                | `false`  | Enables reordering inside the zone              |
+| `collapsible`   | `collapsible`  | `boolean`                | `false`  | Shows the section collapse control              |
+| `collapsed`     | `collapsed`    | `boolean`                | `false`  | Hides the tab panels in a stack section         |
+| `auto-created`  | `autoCreated`  | `boolean`                | `false`  | Removes the zone when it becomes empty          |
+| `min-size`      | `minSize`      | `number`                 | `10`     | Minimum percentage size in the group            |
+| `max-size`      | `maxSize`      | `number`                 | `100`    | Maximum percentage size in the group            |
 
 ### Methods
 
@@ -62,9 +73,10 @@ Tabs:
 
 ### Slots
 
-| Slot    | Description         |
-| ------- | ------------------- |
-| default | `lm-panel` elements |
+| Slot      | Description                                                      |
+| --------- | ---------------------------------------------------------------- |
+| default   | `lm-panel` elements                                              |
+| `heading` | Arbitrary title content above the tab strip; defaults to `label` |
 
 ### Parts
 
@@ -72,7 +84,7 @@ Tabs:
 | --------------- | ------------------------------------------------- |
 | `base`          | The zone container                                |
 | `chrome`        | The tab strip row, including the collapse control |
-| `heading`       | Optional visible zone title                       |
+| `heading`       | The zone heading row                              |
 | `collapse`      | The section collapse control                      |
 | `tablist`       | The internal tab strip                            |
 | `tab`           | Forwarded base of the generated tab               |
@@ -111,10 +123,10 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 ## Behavior
 
 - The zone selects the first panel when no valid selection exists.
-- `heading` renders a visible title at the start of the tab strip. Use it on a
-  zone that stays in the layout, including one that can be empty, so the zone
-  keeps a readable name. `label` still names the tab list for assistive tech and
-  falls back to `heading`.
+- The heading row sits above the tab strip. Its `heading` slot accepts arbitrary
+  content and falls back to the zone `label` in small text. Use it on a zone that
+  stays in the layout, including one that can be empty. `label` also names the
+  tab list for assistive tech.
 - A zone inside an `lm-panel-group[layout="stack"]` is a section. Set
   `collapsible` to render the collapse control at the start of the tab strip;
   `collapsed` hides the panels and leaves the tab strip visible. The group owns

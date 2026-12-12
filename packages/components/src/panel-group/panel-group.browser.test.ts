@@ -63,6 +63,10 @@ function stackCollapse(zone: LmPanelZone): HTMLButtonElement {
   return trigger;
 }
 
+function zoneChromeHeight(zone: LmPanelZone): number {
+  return (zone.headingRect?.height ?? 0) + (zone.chromeRect?.height ?? 0);
+}
+
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 afterEach(() => {
@@ -836,7 +840,7 @@ describe('lm-panel-group in the browser', () => {
     const second = zones[1]!;
     const trigger = stackCollapse(first);
     const fullHeight = first.getBoundingClientRect().height;
-    const chromeHeight = first.tabStripRect?.height ?? 0;
+    const chromeHeight = zoneChromeHeight(first);
     const gap = parseFloat(getComputedStyle(first).paddingBlockEnd);
 
     trigger.click();
@@ -873,6 +877,46 @@ describe('lm-panel-group in the browser', () => {
       second.getBoundingClientRect().height,
       0,
     );
+  });
+
+  it('includes the zone heading in the collapsed section height', async () => {
+    const { group, zones } = createStackGroup();
+    await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+    const first = zones[0]!;
+    const headingHeight = first.headingRect?.height ?? 0;
+    const chromeHeight = first.chromeRect?.height ?? 0;
+    const gap = parseFloat(getComputedStyle(first).paddingBlockEnd);
+
+    expect(headingHeight).toBeGreaterThan(0);
+    stackCollapse(first).click();
+    await sleep(30);
+
+    expect(first.getBoundingClientRect().height).toBeCloseTo(headingHeight + chromeHeight + gap, 0);
+  });
+
+  it('reapplies the collapsed height when the zone heading grows', async () => {
+    const { group, zones } = createStackGroup();
+    await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+    const first = zones[0]!;
+    stackCollapse(first).click();
+    await sleep(30);
+    const before = first.getBoundingClientRect().height;
+
+    const custom = document.createElement('div');
+    custom.setAttribute('slot', 'heading');
+    custom.style.blockSize = '40px';
+    custom.textContent = 'Tall heading';
+    first.append(custom);
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await sleep(30);
+
+    const headingHeight = first.headingRect?.height ?? 0;
+    const chromeHeight = first.chromeRect?.height ?? 0;
+    const gap = parseFloat(getComputedStyle(first).paddingBlockEnd);
+    const after = first.getBoundingClientRect().height;
+
+    expect(after).toBeGreaterThan(before);
+    expect(after).toBeCloseTo(headingHeight + chromeHeight + gap, 0);
   });
 
   it('resizes stack sections with the pointer', async () => {

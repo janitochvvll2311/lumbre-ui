@@ -72,9 +72,9 @@ describe('lm-panel-zone in the browser', () => {
     expect(contentRect.right).toBeLessThanOrEqual(zoneRect.right - 8);
   });
 
-  it('renders the heading on the chrome row beside the tab strip', async () => {
+  it('renders the label as a small heading on its own row above the tab strip', async () => {
     const { zone, panels } = createZone();
-    zone.heading = 'Explorer';
+    zone.label = 'Explorer';
     await settle(zone, panels);
     const heading = zone.shadowRoot?.querySelector<HTMLElement>('[part~="heading"]');
     const tabStrip = zone.shadowRoot?.querySelector<HTMLElement>('[part~="tablist"]');
@@ -83,11 +83,14 @@ describe('lm-panel-zone in the browser', () => {
     const headingRect = heading.getBoundingClientRect();
     const stripRect = tabStrip.getBoundingClientRect();
     const zoneRect = zone.getBoundingClientRect();
+    const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
+    expect(heading.textContent?.trim()).toBe('Explorer');
     expect(headingRect.left).toBeCloseTo(zoneRect.left, 0);
-    expect(headingRect.width).toBeGreaterThan(0);
-    expect(stripRect.left).toBeCloseTo(headingRect.right, 0);
-    expect(headingRect.height).toBeCloseTo(stripRect.height, 0);
+    expect(headingRect.width).toBeCloseTo(zoneRect.width, 0);
+    expect(headingRect.height).toBeGreaterThan(0);
+    expect(stripRect.top).toBeCloseTo(headingRect.bottom, 0);
+    expect(parseFloat(getComputedStyle(heading).fontSize)).toBeCloseTo(rootSize * 0.75, 1);
   });
 
   it('points the section chevron right when collapsed and down when expanded', async () => {

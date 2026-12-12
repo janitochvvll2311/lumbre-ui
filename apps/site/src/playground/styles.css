@@ -502,3 +502,10 @@ body {
 .window-panel-heading > * {
   min-inline-size: 0;
 }
+
+.zone-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lm-space-1);
+  min-inline-size: 0;
+}
