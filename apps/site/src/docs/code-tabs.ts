@@ -5,7 +5,11 @@ import { generateVariants } from './frameworks.js';
  * Pages that show framework code groups. Rollout is intentional: every batch
  * reviews the generated Lit/React/Vue variants before adding its slugs here.
  */
-export const TABBED_PAGE_SLUGS: ReadonlySet<string> = new Set(['components/button']);
+export const TABBED_PAGE_SLUGS: ReadonlySet<string> = new Set([
+  'components/button',
+  'components/dialog',
+  'components/input',
+]);
 
 /** Returns true when a page has opted into framework code groups. */
 export function isTabbedPage(slug: string | undefined): boolean {

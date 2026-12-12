@@ -49,6 +49,30 @@ const COMPONENT_NAMES = new Map(
 );
 
 /**
+ * Kebab-case attributes that map to a camelCase element property. React and Vue
+ * examples use the property name, which is the idiomatic form in both wrappers.
+ * ARIA and data attributes stay verbatim.
+ */
+const ATTRIBUTE_PROPERTIES = new Map<string, Map<string, string>>();
+
+for (const component of components) {
+  const propertyNames = new Set(component.properties.map((property) => property.name));
+  const mapping = new Map<string, string>();
+
+  for (const attribute of component.attributes) {
+    if (attribute.name.startsWith('aria-') || attribute.name.startsWith('data-')) continue;
+    const property = attribute.name.replace(/-([a-z])/g, (_match, letter: string) =>
+      letter.toUpperCase(),
+    );
+    if (property !== attribute.name && propertyNames.has(property)) {
+      mapping.set(attribute.name, property);
+    }
+  }
+
+  if (mapping.size > 0) ATTRIBUTE_PROPERTIES.set(component.tagName, mapping);
+}
+
+/**
  * Attributes declared as booleans in the Custom Elements Manifest. React gets
  * a bare prop for them so an empty HTML attribute does not become `''`.
  */
@@ -145,6 +169,15 @@ const REACT_ATTRIBUTE_NAMES: Record<string, string> = {
 /** Returns true when a fence shows real component usage instead of API data. */
 export function isComponentUsage(source: string): boolean {
   return /<lm-[a-z0-9-]+(?:\s|\/?>)/i.test(source);
+}
+
+/**
+ * Returns true when a usage fence can be expressed as framework variants.
+ * Fences with inline scripts keep a single HTML block: React and Vue need
+ * different event/ref code that the generator cannot infer.
+ */
+export function isTabbedExample(source: string): boolean {
+  return isComponentUsage(source) && !/<script(?:\s|>)/i.test(source);
 }
 
 /**
@@ -390,14 +423,22 @@ function isSelfClosingInVue(element: HtmlElement): boolean {
 
 function serializeAttributes(element: HtmlElement, target: 'react' | 'vue'): string {
   return (element.attrs ?? [])
-    .map((attribute) => serializeAttribute(attribute, target))
+    .map((attribute) => serializeAttribute(element, attribute, target))
     .filter(Boolean)
     .join('');
 }
 
-function serializeAttribute(attribute: HtmlAttribute, target: 'react' | 'vue'): string {
+function serializeAttribute(
+  element: HtmlElement,
+  attribute: HtmlAttribute,
+  target: 'react' | 'vue',
+): string {
+  const property = isCustomElement(element)
+    ? ATTRIBUTE_PROPERTIES.get(element.tagName.toLowerCase())?.get(attribute.name)
+    : undefined;
   const name =
-    target === 'react' ? reactAttributeName(attribute.name) : vueAttributeName(attribute.name);
+    property ??
+    (target === 'react' ? reactAttributeName(attribute.name) : vueAttributeName(attribute.name));
   const value = attribute.value;
 
   if (target === 'vue' && name.startsWith('#')) return ` ${name}`;

@@ -99,10 +99,21 @@ describe('hydrateCodeBlocks', () => {
   it('keeps single blocks outside the rollout allowlist', () => {
     const container = renderInto('```html\n<lm-button>Save</lm-button>\n```');
 
-    hydrateCodeBlocks(container, { page: 'components/dialog' });
+    hydrateCodeBlocks(container, { page: 'components/select' });
 
     expect(container.querySelector('.code-group')).toBeNull();
     expect(container.querySelectorAll('lm-code')).toHaveLength(1);
+  });
+
+  it('keeps usage fences with inline scripts as single blocks', () => {
+    const container = renderInto(
+      '```html\n<lm-dialog label="Confirm"></lm-dialog>\n<script>dialog.show();</script>\n```',
+    );
+
+    hydrateCodeBlocks(container, { page: 'components/dialog' });
+
+    expect(container.querySelector('.code-group')).toBeNull();
+    expect(container.querySelector('lm-code')?.language).toBe('html');
   });
 
   it('keeps HTML fences without component usage as single blocks', () => {

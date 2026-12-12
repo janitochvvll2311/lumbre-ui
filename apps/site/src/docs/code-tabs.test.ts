@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { createCodeGroup, isTabbedPage, TABBED_PAGE_SLUGS } from './code-tabs.js';
+import { createCodeGroup, isTabbedPage } from './code-tabs.js';
 
 function setup(source = '<lm-button>Save</lm-button>'): HTMLElement {
   const group = createCodeGroup(source, 1);
@@ -93,8 +93,9 @@ describe('createCodeGroup', () => {
 describe('tabbed page rollout', () => {
   it('enables pages from the reviewed allowlist only', () => {
     expect(isTabbedPage('components/button')).toBe(true);
-    expect(isTabbedPage('components/dialog')).toBe(false);
+    expect(isTabbedPage('components/input')).toBe(true);
+    expect(isTabbedPage('components/dialog')).toBe(true);
+    expect(isTabbedPage('components/select')).toBe(false);
     expect(isTabbedPage(undefined)).toBe(false);
-    expect(TABBED_PAGE_SLUGS.has('components/button')).toBe(true);
   });
 });
