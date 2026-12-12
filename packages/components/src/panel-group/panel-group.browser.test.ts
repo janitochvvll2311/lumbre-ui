@@ -34,6 +34,37 @@ function zoneDragHandle(zone: LmPanelZone): HTMLElement {
   return handle;
 }
 
+function createStackGroup(duration = '0ms'): { group: LmPanelGroup; zones: LmPanelZone[] } {
+  const group = document.createElement('lm-panel-group') as LmPanelGroup;
+  group.layout = 'stack';
+  group.style.inlineSize = '600px';
+  group.style.blockSize = '400px';
+  group.style.setProperty('--lm-panel-stack-duration', duration);
+  group.innerHTML = `
+    <lm-panel-zone name="one" label="One" collapsible>
+      <lm-panel name="a" heading="Alpha" closable><div style="height: 300px">A</div></lm-panel>
+    </lm-panel-zone>
+    <lm-panel-zone name="two" label="Two" collapsible>
+      <lm-panel name="b" heading="Beta" closable><div style="height: 300px">B</div></lm-panel>
+    </lm-panel-zone>
+    <lm-panel-zone name="three" label="Three" collapsible>
+      <lm-panel name="c" heading="Gamma" closable><div style="height: 300px">C</div></lm-panel>
+    </lm-panel-zone>
+  `;
+  const main = document.createElement('main');
+  main.append(group);
+  document.body.append(main);
+  return { group, zones: [...group.querySelectorAll('lm-panel-zone')] };
+}
+
+function stackCollapse(zone: LmPanelZone): HTMLButtonElement {
+  const trigger = zone.shadowRoot?.querySelector<HTMLButtonElement>('[part~="collapse"]');
+  if (!trigger) throw new Error('Missing collapse control');
+  return trigger;
+}
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 afterEach(() => {
   document.body.replaceChildren();
 });
@@ -812,5 +843,136 @@ describe('lm-panel-group in the browser', () => {
 
     expect(left.hasAttribute('data-resizing')).toBe(false);
     expect(getComputedStyle(grip).display).toBe('none');
+  });
+
+  it('stacks sections with aligned chrome and no overlap', async () => {
+    const { group, zones } = createStackGroup();
+    await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+
+    expect(zones.map((zone) => zone.size)).toEqual([
+      expect.closeTo(33.33, 1),
+      expect.closeTo(33.33, 1),
+      expect.closeTo(33.33, 1),
+    ]);
+    expect(zones[0]?.resizeHandle).toBe('vertical');
+    expect(zones[2]?.resizeHandle).toBe('');
+
+    const first = zones[0]!;
+    const second = zones[1]!;
+    const firstRect = first.getBoundingClientRect();
+    const secondRect = second.getBoundingClientRect();
+    const strip = first.tabStripRect;
+    const panel = first.querySelector('lm-panel');
+    const content = panel?.querySelector<HTMLElement>('div');
+    if (!strip || !content) throw new Error('Missing zone chrome');
+
+    expect(strip.height).toBeCloseTo(40, 0);
+    expect(stackCollapse(first).getBoundingClientRect().height).toBeCloseTo(strip.height, 0);
+    expect(parseFloat(getComputedStyle(first).paddingBlockEnd)).toBe(6);
+    expect(firstRect.bottom).toBeCloseTo(secondRect.top, 0);
+    expect(content.getBoundingClientRect().left).toBeCloseTo(firstRect.left + 8, 0);
+    expect(content.getBoundingClientRect().right).toBeLessThanOrEqual(firstRect.right - 8);
+  });
+
+  it('animates a stack section closed without covering its sibling', async () => {
+    const { group, zones } = createStackGroup('500ms');
+    await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+    const first = zones[0]!;
+    const second = zones[1]!;
+    const trigger = stackCollapse(first);
+    const fullHeight = first.getBoundingClientRect().height;
+    const chromeHeight = first.tabStripRect?.height ?? 0;
+    const gap = parseFloat(getComputedStyle(first).paddingBlockEnd);
+
+    trigger.click();
+    await sleep(80);
+
+    expect(first.getAnimations().length).toBeGreaterThan(0);
+    const mid = first.getBoundingClientRect();
+    expect(mid.height).toBeGreaterThan(chromeHeight + gap);
+    expect(mid.height).toBeLessThan(fullHeight);
+    expect(first.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      second.getBoundingClientRect().top + 1,
+    );
+
+    await sleep(560);
+    expect(first.getBoundingClientRect().height).toBeCloseTo(chromeHeight + gap, 0);
+    expect(first.shadowRoot?.querySelector('[part~="panels"]')?.hasAttribute('hidden')).toBe(true);
+    expect(first.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      second.getBoundingClientRect().top + 1,
+    );
+
+    trigger.click();
+    await sleep(560);
+    expect(first.size).toBeCloseTo(33.33, 1);
+    expect(second.size).toBeCloseTo(33.33, 1);
+    expect(first.getBoundingClientRect().height).toBeCloseTo(
+      second.getBoundingClientRect().height,
+      0,
+    );
+  });
+
+  it('resizes stack sections with the pointer', async () => {
+    const { group, zones } = createStackGroup();
+    await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+    const first = zones[0]!;
+    const second = zones[1]!;
+    const onResize = vi.fn();
+    group.addEventListener('lm-panel-resize', onResize);
+    const handle = first.shadowRoot?.querySelector<HTMLElement>('[part~="resize-handle"]');
+    if (!handle) throw new Error('Missing section resize handle');
+    const rect = handle.getBoundingClientRect();
+    const before = first.getBoundingClientRect().height;
+
+    handle.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        button: 0,
+        isPrimary: true,
+        clientX: rect.left + rect.width / 2,
+        clientY: rect.top + rect.height / 2,
+      }),
+    );
+    document.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        clientX: rect.left + rect.width / 2,
+        clientY: rect.top + 4 + 40,
+      }),
+    );
+    document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+
+    expect(first.getBoundingClientRect().height).toBeGreaterThan(before);
+    expect(second.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      first.getBoundingClientRect().bottom - 1,
+    );
+    expect(onResize).toHaveBeenCalledWith(
+      expect.objectContaining({
+        detail: expect.objectContaining({ orientation: 'vertical' }),
+      }),
+    );
+  });
+
+  it('moves focus between section collapse controls', async () => {
+    const { group, zones } = createStackGroup();
+    await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+    const first = stackCollapse(zones[0]!);
+    const second = stackCollapse(zones[1]!);
+    first.focus();
+
+    first.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }),
+    );
+
+    expect(document.activeElement).toBe(zones[1]);
+    expect(zones[1]?.shadowRoot?.activeElement).toBe(second);
+  });
+
+  it('has no axe violations in stack layout', async () => {
+    const { group, zones } = createStackGroup();
+    await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+
+    await expectAxeClean();
   });
 });

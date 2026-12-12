@@ -61,6 +61,8 @@ Stack:
 | `resize-handle` | `resizeHandle` | `horizontal \| vertical` | assigned | Divider orientation from the group          |
 | `relocatable`   | `relocatable`  | `boolean`                | `false`  | Shows relocation handles on panels and tabs |
 | `reorderable`   | `reorderable`  | `boolean`                | `false`  | Enables reordering inside the zone          |
+| `collapsible`   | `collapsible`  | `boolean`                | `false`  | Shows the section collapse control          |
+| `collapsed`     | `collapsed`    | `boolean`                | `false`  | Hides the tab panels in a stack section     |
 | `auto-created`  | `autoCreated`  | `boolean`                | `false`  | Removes the zone when it becomes empty      |
 | `single`        | `single`       | `boolean`                | `false`  | Restricts stack to one expanded panel       |
 | `min-size`      | `minSize`      | `number`                 | `10`     | Minimum percentage size in the group        |
@@ -80,15 +82,17 @@ Stack:
 
 ### Parts
 
-| Part            | Description                                      |
-| --------------- | ------------------------------------------------ |
-| `base`          | The zone container                               |
-| `tablist`       | The internal tab strip                           |
-| `tab`           | Forwarded base of the generated tab              |
-| `tab-close`     | Forwarded close control of the tab               |
-| `panels`        | Themed scroller in tabs; flex container in stack |
-| `resize-handle` | Divider handle assigned by the group             |
-| `resize-grip`   | Grip shown on hover, focus or while resizing     |
+| Part            | Description                                       |
+| --------------- | ------------------------------------------------- |
+| `base`          | The zone container                                |
+| `chrome`        | The tab strip row, including the collapse control |
+| `collapse`      | The section collapse control                      |
+| `tablist`       | The internal tab strip                            |
+| `tab`           | Forwarded base of the generated tab               |
+| `tab-close`     | Forwarded close control of the tab                |
+| `panels`        | Themed scroller in tabs; flex container in stack  |
+| `resize-handle` | Divider handle assigned by the group              |
+| `resize-grip`   | Grip shown on hover, focus or while resizing      |
 
 The handle fills the gap reserved by the parent group. The gap keeps a subtle
 divider tint so vertical and horizontal gaps stay visible. Hovering the handle
@@ -96,13 +100,15 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 
 ### Events
 
-| Event                   | Detail                                                     | Description                               |
-| ----------------------- | ---------------------------------------------------------- | ----------------------------------------- |
-| `lm-zone-select`        | `{ name, previous }`                                       | Selected panel changed                    |
-| `lm-panel-close`        | `{ name }`                                                 | A panel was removed by the zone           |
-| `lm-panel-resize`       | `{ orientation, sizes }`                                   | Expanded stack panels changed size        |
-| `lm-panel-resize-limit` | `{ target, kind, orientation, requested, min, max, size }` | A panel or zone resize reached its limits |
-| `lm-panel-reorder`      | `{ name, zone, from, to }`                                 | A panel was reordered inside the zone     |
+| Event                      | Detail                                                     | Description                               |
+| -------------------------- | ---------------------------------------------------------- | ----------------------------------------- |
+| `lm-zone-select`           | `{ name, previous }`                                       | Selected panel changed                    |
+| `lm-zone-collapse-request` | `{ name, collapsed }`                                      | Cancelable section collapse request       |
+| `lm-zone-collapse`         | `{ name, collapsed }`                                      | Section collapse state changed            |
+| `lm-panel-close`           | `{ name }`                                                 | A panel was removed by the zone           |
+| `lm-panel-resize`          | `{ orientation, sizes }`                                   | Expanded stack panels changed size        |
+| `lm-panel-resize-limit`    | `{ target, kind, orientation, requested, min, max, size }` | A panel or zone resize reached its limits |
+| `lm-panel-reorder`         | `{ name, zone, from, to }`                                 | A panel was reordered inside the zone     |
 
 ### CSS custom properties
 
@@ -123,6 +129,10 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 ## Behavior
 
 - Tab layout selects the first panel when no valid selection exists.
+- A zone inside an `lm-panel-group[layout="stack"]` is a section. Set
+  `collapsible` to render the collapse control at the start of the tab strip;
+  `collapsed` hides the panels and leaves the tab strip visible. The group owns
+  the section size, animation and `single` coordination.
 - Tab layout renders its own tablist inside the zone. Each tab is an `lm-tab`
   generated from the panel's `heading`, `icon` and `closable` attributes.
 - The tablist uses the shared `TabsController` from core, so it provides the

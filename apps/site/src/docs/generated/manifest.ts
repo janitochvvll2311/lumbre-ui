@@ -6883,14 +6883,20 @@ export const components: ComponentDoc[] = [
   {
     "tagName": "lm-panel-group",
     "name": "LmPanelGroup",
-    "summary": "Recursive, resizable panel layout.",
-    "description": "A recursive layout node for panel zones and nested panel groups.\n\nChildren are direct `lm-panel-zone` or `lm-panel-group` elements. The group\ndistributes percentage sizes, renders a divider on every child except the\nlast and coordinates pointer and keyboard resizing.",
+    "summary": "Recursive panel layout with split and stack modes.",
+    "description": "A recursive layout node for panel zones and nested panel groups.\n\nChildren are direct `lm-panel-zone` or `lm-panel-group` elements. In `split`\nlayout the group distributes percentage sizes, renders a divider on every\nchild except the last and coordinates pointer and keyboard resizing. In\n`stack` layout the direct zones become collapsible sections in DOM order.",
     "attributes": [
       {
         "name": "auto-created",
         "type": "boolean",
         "default": "false",
         "description": "Removes the group automatically when it has no layout children."
+      },
+      {
+        "name": "layout",
+        "type": "PanelGroupLayout",
+        "default": "'split'",
+        "description": "Split layout or a vertical stack of collapsible zones."
       },
       {
         "name": "max-size",
@@ -6935,6 +6941,12 @@ export const components: ComponentDoc[] = [
         "description": "Modifier held during pointer resizing to use the adjacent-pair behavior\ninstead of the default proportional two-side behavior."
       },
       {
+        "name": "single",
+        "type": "boolean",
+        "default": "false",
+        "description": "Restricts a stack layout to one expanded section at a time."
+      },
+      {
         "name": "size",
         "type": "number",
         "default": "",
@@ -6947,6 +6959,12 @@ export const components: ComponentDoc[] = [
         "type": "boolean",
         "default": "false",
         "description": "Removes the group automatically when it has no layout children."
+      },
+      {
+        "name": "layout",
+        "type": "PanelGroupLayout",
+        "default": "'split'",
+        "description": "Split layout or a vertical stack of collapsible zones."
       },
       {
         "name": "layoutChildren",
@@ -7001,6 +7019,12 @@ export const components: ComponentDoc[] = [
         "type": "ResizeModifier",
         "default": "'alt'",
         "description": "Modifier held during pointer resizing to use the adjacent-pair behavior\ninstead of the default proportional two-side behavior."
+      },
+      {
+        "name": "single",
+        "type": "boolean",
+        "default": "false",
+        "description": "Restricts a stack layout to one expanded section at a time."
       },
       {
         "name": "size",
@@ -7089,6 +7113,18 @@ export const components: ComponentDoc[] = [
         "description": "Gap between children and divider hit area."
       },
       {
+        "name": "--lm-panel-stack-duration",
+        "type": "",
+        "default": "",
+        "description": "Stack collapse/expand duration."
+      },
+      {
+        "name": "--lm-panel-stack-easing",
+        "type": "",
+        "default": "",
+        "description": "Stack collapse/expand easing."
+      },
+      {
         "name": "--lm-panel-zone-border",
         "type": "",
         "default": "",
@@ -7107,6 +7143,18 @@ export const components: ComponentDoc[] = [
         "type": "boolean",
         "default": "false",
         "description": "Removes the zone automatically when it becomes empty."
+      },
+      {
+        "name": "collapsed",
+        "type": "boolean",
+        "default": "false",
+        "description": "Collapses the section, hiding its tab panels."
+      },
+      {
+        "name": "collapsible",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the section collapse control in the tab strip."
       },
       {
         "name": "label",
@@ -7173,6 +7221,12 @@ export const components: ComponentDoc[] = [
         "type": "number",
         "default": "",
         "description": "Percentage size assigned by the parent group."
+      },
+      {
+        "name": "stackAnimating",
+        "type": "boolean",
+        "default": "false",
+        "description": ""
       }
     ],
     "properties": [
@@ -7181,6 +7235,18 @@ export const components: ComponentDoc[] = [
         "type": "boolean",
         "default": "false",
         "description": "Removes the zone automatically when it becomes empty."
+      },
+      {
+        "name": "collapsed",
+        "type": "boolean",
+        "default": "false",
+        "description": "Collapses the section, hiding its tab panels."
+      },
+      {
+        "name": "collapsible",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the section collapse control in the tab strip."
       },
       {
         "name": "contentRect",
@@ -7261,6 +7327,12 @@ export const components: ComponentDoc[] = [
         "description": "Percentage size assigned by the parent group."
       },
       {
+        "name": "stackAnimating",
+        "type": "boolean",
+        "default": "false",
+        "description": ""
+      },
+      {
         "name": "tabStripRect",
         "type": "DOMRect | null",
         "default": "",
@@ -7293,6 +7365,18 @@ export const components: ComponentDoc[] = [
         "description": "Emitted when a panel or zone resize crosses its limits."
       },
       {
+        "name": "lm-zone-collapse",
+        "type": "",
+        "default": "",
+        "description": "Emitted after the section collapse state changes. `detail` has `name` and `collapsed`."
+      },
+      {
+        "name": "lm-zone-collapse-request",
+        "type": "",
+        "default": "",
+        "description": "Cancelable section collapse request. `detail` has `name` and `collapsed`."
+      },
+      {
         "name": "lm-zone-select",
         "type": "",
         "default": "",
@@ -7313,6 +7397,18 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The zone container."
+      },
+      {
+        "name": "chrome",
+        "type": "",
+        "default": "",
+        "description": "The tab strip row that holds the collapse control."
+      },
+      {
+        "name": "collapse",
+        "type": "",
+        "default": "",
+        "description": "The section collapse control."
       },
       {
         "name": "panels",

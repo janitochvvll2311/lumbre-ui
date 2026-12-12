@@ -831,4 +831,105 @@ describe('lm-panel-group', () => {
       }),
     );
   });
+
+  it('stacks direct zones as collapsible sections', async () => {
+    const group = document.createElement('lm-panel-group') as LmPanelGroup;
+    group.layout = 'stack';
+    group.style.setProperty('--lm-panel-stack-duration', '0ms');
+    group.innerHTML = `
+      <lm-panel-zone name="one" label="One" collapsible>
+        <lm-panel name="a" heading="A">A</lm-panel>
+      </lm-panel-zone>
+      <lm-panel-zone name="two" label="Two" collapsible>
+        <lm-panel name="b" heading="B">B</lm-panel>
+      </lm-panel-zone>
+    `;
+    document.body.append(group);
+    const zones = [...group.querySelectorAll<LmPanelZone>('lm-panel-zone')];
+    await group.updateComplete;
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+
+    expect(zones[0]?.size).toBe(50);
+    expect(zones[1]?.size).toBe(50);
+    expect(zones[0]?.resizeHandle).toBe('vertical');
+    expect(zones[1]?.resizeHandle).toBe('');
+
+    zones[0]!.collapsed = true;
+    await zones[0]!.updateComplete;
+    await group.updateComplete;
+
+    expect(zones[0]?.style.flex).toBe('0 0 auto');
+    expect(zones[0]?.style.blockSize).toBe(`${zones[0]?.tabStripRect?.height ?? 0}px`);
+    expect(zones[1]?.style.flex).toBe('50 1 0%');
+    expect(zones[1]?.resizeHandle).toBe('');
+
+    zones[0]!.collapsed = false;
+    await zones[0]!.updateComplete;
+    await group.updateComplete;
+
+    expect(zones[0]?.size).toBe(50);
+    expect(zones[1]?.size).toBe(50);
+    expect(zones[0]?.style.flex).toBe('50 1 0%');
+  });
+
+  it('keeps one stack section open when single is enabled', async () => {
+    const group = document.createElement('lm-panel-group') as LmPanelGroup;
+    group.layout = 'stack';
+    group.style.setProperty('--lm-panel-stack-duration', '0ms');
+    group.innerHTML = `
+      <lm-panel-zone name="one" label="One" collapsible>
+        <lm-panel name="a" heading="A">A</lm-panel>
+      </lm-panel-zone>
+      <lm-panel-zone name="two" label="Two" collapsible>
+        <lm-panel name="b" heading="B">B</lm-panel>
+      </lm-panel-zone>
+    `;
+    document.body.append(group);
+    const zones = [...group.querySelectorAll<LmPanelZone>('lm-panel-zone')];
+    await group.updateComplete;
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+
+    group.single = true;
+    await group.updateComplete;
+    expect(zones[0]?.collapsed).toBe(false);
+    expect(zones[1]?.collapsed).toBe(true);
+
+    const trigger = zones[1]?.shadowRoot?.querySelector<HTMLButtonElement>('[part~="collapse"]');
+    trigger?.click();
+    await zones[1]!.updateComplete;
+    await group.updateComplete;
+
+    expect(zones[0]?.collapsed).toBe(true);
+    expect(zones[1]?.collapsed).toBe(false);
+  });
+
+  it('clears stack sizing when switching back to split', async () => {
+    const group = document.createElement('lm-panel-group') as LmPanelGroup;
+    group.layout = 'stack';
+    group.style.setProperty('--lm-panel-stack-duration', '0ms');
+    group.innerHTML = `
+      <lm-panel-zone name="one" label="One" collapsible>
+        <lm-panel name="a" heading="A">A</lm-panel>
+      </lm-panel-zone>
+      <lm-panel-zone name="two" label="Two" collapsible>
+        <lm-panel name="b" heading="B">B</lm-panel>
+      </lm-panel-zone>
+    `;
+    document.body.append(group);
+    const zones = [...group.querySelectorAll<LmPanelZone>('lm-panel-zone')];
+    await group.updateComplete;
+    await Promise.all(zones.map((zone) => zone.updateComplete));
+    zones[0]!.collapsed = true;
+    await zones[0]!.updateComplete;
+    await group.updateComplete;
+
+    group.layout = 'split';
+    await group.updateComplete;
+    await zones[0]!.updateComplete;
+
+    expect(zones[0]?.collapsed).toBe(false);
+    expect(zones[0]?.style.blockSize).toBe('');
+    expect(zones[0]?.style.flex).toBe('50 1 0%');
+    expect(zones[0]?.resizeHandle).toBe('horizontal');
+  });
 });
