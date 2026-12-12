@@ -38,6 +38,11 @@ pre code {
   font-size: inherit;
 }
 
+main lm-code {
+  display: block;
+  margin-block: 1em;
+}
+
 .skip-link {
   position: absolute;
   inset-block-start: -4rem;
