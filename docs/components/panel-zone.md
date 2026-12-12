@@ -118,11 +118,14 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 ## Behavior
 
 - Tab layout selects the first panel when no valid selection exists.
-- Tab layout renders an internal `lm-tabs`; each tab is an `lm-tab` generated
-  from the panel's `heading`, `icon` and `closable` attributes.
-- Being a real `lm-tabs`, it provides roving tabindex, Arrow/Home/End navigation
-  and the same FLIP reorder animation.
-- Panels receive `panel-mode="tab"`, `selected` and `labelled-by`.
+- Tab layout renders its own tablist inside the zone. Each tab is an `lm-tab`
+  generated from the panel's `heading`, `icon` and `closable` attributes.
+- The tablist uses the shared `TabsController` from core, so it provides the
+  same roving tabindex, Arrow/Home/End navigation and FLIP reorder animation as
+  standalone `lm-tabs`.
+- Panels receive `panel-mode="tab"` and `selected`. They keep an `aria-label`
+  from the heading instead of `aria-labelledby`, because tabs live in the zone
+  shadow root and panels are light-DOM children.
 - Stack layout uses `panel-mode="stack"` and keeps every header visible. Several panels can stay expanded; set `single` to restrict the stack to one active panel.
 - Stack panels use the shared `DisclosureController` from core and a dedicated
   trigger button. Actions and close controls stay outside the trigger. Content

@@ -65,20 +65,32 @@ export const panelZoneStyles = css`
     display: none;
   }
 
-  lm-tabs {
+  .tablist {
     display: block;
     flex: none;
-    --lm-tabs-gap: var(--lm-panel-zone-tab-gap, var(--lm-space-1, 0.25rem));
+
+    --lm-scrollbar-size: 0.5rem;
+    --lm-scrollbar-track: transparent;
+    --lm-scrollbar-thumb: var(--lm-color-border-strong, #c9cfda);
+    --lm-scrollbar-thumb-hover: var(--lm-color-text-muted, #5b6472);
   }
 
-  lm-tabs::part(tablist) {
+  .tablist::part(viewport) {
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+  }
+
+  .tablist-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--lm-panel-zone-tab-gap, var(--lm-space-1, 0.25rem));
+    inline-size: max-content;
+    min-inline-size: 100%;
     min-block-size: var(--lm-panel-zone-tab-height, 2.5rem);
+    box-sizing: border-box;
     padding-inline: var(--lm-space-2, 0.5rem);
     border-block-end: 1px solid var(--lm-panel-zone-border, var(--lm-color-border, #dfe3ea));
-  }
-
-  lm-tabs::part(panels) {
-    display: none;
   }
 
   lm-tab {

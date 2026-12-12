@@ -1,10 +1,10 @@
 import { html, type PropertyValues } from 'lit';
 import {
-  createId,
   defineElement,
   layoutRect,
   LumbreElement,
   ReorderGesture,
+  TabsController,
 } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import '../scrollbar/scrollbar.js';
@@ -59,6 +59,28 @@ export class LmTabs extends LumbreElement {
   declare label: string;
   /** Enables pointer and Alt+Arrow reordering. */
   declare reorderable: boolean;
+
+  private readonly tabsController = new TabsController<LmTab, LmPanel>({
+    host: this,
+    tabs: () => this.tabs,
+    panels: () => this.panels,
+    selected: () => this.selected,
+    select: (name) => this.select(name),
+    focus: (tab) => tab.focus(),
+    scrollIntoView: (tab) => tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }),
+    syncTab: (tab) => {
+      if (tab.dragHandle !== this.reorderable) tab.dragHandle = this.reorderable;
+    },
+    syncPanel: (panel, tab, selected) => {
+      if (!tab) {
+        panel.selected = false;
+        return;
+      }
+      panel.panelMode = 'tab';
+      panel.labelledBy = tab.id;
+      panel.selected = selected;
+    },
+  });
 
   private readonly reorder = new ReorderGesture<LmTab>(this, {
     items: () => this.tabs,
@@ -146,35 +168,12 @@ export class LmTabs extends LumbreElement {
   }
 
   private sync(): void {
-    const tabs = this.tabs;
-    const panels = this.panels;
-    const selected = this.selected;
-
-    if (tabs.length > 0 && !tabs.some((tab) => tab.name === selected && !tab.disabled)) {
-      const fallback = tabs.find((tab) => !tab.disabled)?.name ?? '';
-      if (fallback !== selected) {
-        this.selected = fallback;
-        return;
-      }
+    const selected = this.tabsController.resolveSelected();
+    if (selected !== this.selected) {
+      this.selected = selected;
+      return;
     }
-
-    for (const tab of tabs) {
-      const panel = panels.find((candidate) => candidate.name === tab.name);
-      if (!tab.id) tab.id = createId('lm-tab');
-      if (panel && !panel.id) panel.id = createId('lm-panel');
-      tab.controls = panel?.id ?? '';
-      tab.selected = tab.name === selected;
-      if (tab.dragHandle !== this.reorderable) tab.dragHandle = this.reorderable;
-      if (panel) {
-        panel.panelMode = 'tab';
-        panel.labelledBy = tab.id;
-        panel.selected = tab.name === selected;
-      }
-    }
-
-    for (const panel of panels) {
-      if (!tabs.some((tab) => tab.name === panel.name)) panel.selected = false;
-    }
+    this.tabsController.sync(selected);
   }
 
   private scrollViewport(): HTMLElement | null {
@@ -221,12 +220,6 @@ export class LmTabs extends LumbreElement {
     const tab = this.tabFromEvent(event);
     if (!tab) return;
 
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      this.select(tab.name);
-      return;
-    }
-
     const rtl = getComputedStyle(this).direction === 'rtl';
 
     if (
@@ -249,28 +242,7 @@ export class LmTabs extends LumbreElement {
       return;
     }
 
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-
-    const enabled = this.tabs.filter((candidate) => !candidate.disabled);
-    if (enabled.length === 0) return;
-    const index = enabled.indexOf(tab);
-    if (index < 0) return;
-
-    const forward = event.key === 'ArrowRight' ? !rtl : event.key === 'ArrowLeft' ? rtl : false;
-    const next =
-      event.key === 'Home'
-        ? enabled[0]
-        : event.key === 'End'
-          ? enabled[enabled.length - 1]
-          : forward
-            ? enabled[(index + 1) % enabled.length]
-            : enabled[(index - 1 + enabled.length) % enabled.length];
-
-    event.preventDefault();
-    if (!next) return;
-    this.select(next.name);
-    next.focus();
-    next.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    this.tabsController.handleKeydown(event, tab);
   };
 }
 
