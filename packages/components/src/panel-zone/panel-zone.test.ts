@@ -197,6 +197,38 @@ describe('lm-panel-zone', () => {
     expect(actions.getAttribute('slot')).toBe('actions');
   });
 
+  it('keeps the generated tab icon stable across updates', async () => {
+    const { zone, panels } = createZone();
+    const panel = panels[0]!;
+    panel.icon = 'search';
+    await settle(zone, panels);
+
+    const icon = zone.tabElements[0]?.querySelector<HTMLElement>(
+      ':scope > lm-icon[data-lm-tab-icon]',
+    );
+    if (!icon) throw new Error('Missing generated icon');
+    expect(icon.getAttribute('name')).toBe('search');
+
+    zone.requestUpdate();
+    await settle(zone, panels);
+
+    const next = zone.tabElements[0]?.querySelector<HTMLElement>(
+      ':scope > lm-icon[data-lm-tab-icon]',
+    );
+    expect(next).toBe(icon);
+    expect(next?.isConnected).toBe(true);
+    expect(next?.getAttribute('name')).toBe('search');
+
+    panel.icon = 'folder';
+    zone.requestUpdate();
+    await settle(zone, panels);
+
+    expect(
+      zone.tabElements[0]?.querySelector<HTMLElement>(':scope > lm-icon[data-lm-tab-icon]'),
+    ).toBe(icon);
+    expect(icon.getAttribute('name')).toBe('folder');
+  });
+
   it('reorders tabs with Alt+Arrow when reorderable', async () => {
     const { zone, panels } = createZone();
     zone.reorderable = true;
