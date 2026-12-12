@@ -1169,6 +1169,14 @@ const demos = `
           <p>History content.</p>
         </lm-panel>
       </lm-panel-zone>
+      <lm-panel-zone
+        name="empty-zone"
+        label="Empty zone"
+        style="block-size: 8rem; margin-block-start: var(--lm-space-3)"
+      ></lm-panel-zone>
+      <p class="muted">
+        An empty fixed zone keeps its title and shows an indicator in the panel area.
+      </p>
     </section>
 
     <section class="section" data-page="panels">

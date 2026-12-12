@@ -38,6 +38,7 @@ import type { LmTab } from '../tabs/tab.js';
  * @part tab - The tab trigger.
  * @part tab-close - The tab close control.
  * @part panels - The themed panel scroller.
+ * @part empty - Empty-state indicator shown when the zone has no panels.
  * @part resize-handle - The divider handle assigned by the group.
  * @part resize-grip - The grip shown on hover, focus or while resizing.
  *
@@ -283,6 +284,24 @@ export class LmPanelZone extends LumbreElement {
           ?inert=${this.collapsed && !this.stackAnimating}
         >
           <slot @slotchange=${this.handleSlotChange}></slot>
+          ${
+            this.panels.length === 0
+              ? html`<svg
+                  part="empty"
+                  class="empty"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <path d="M3 9h18"></path>
+                </svg>`
+              : nothing
+          }
         </lm-scrollbar>
       </div>
       <div

@@ -113,6 +113,46 @@ describe('lm-panel-zone in the browser', () => {
     expect(angle()).toBe(-45);
   });
 
+  it('scales the empty indicator with the panel area and keeps it centered', async () => {
+    const createEmptyZone = (blockSize: number): LmPanelZone => {
+      const zone = document.createElement('lm-panel-zone') as LmPanelZone;
+      zone.name = `empty-${blockSize}`;
+      zone.label = 'Empty';
+      zone.style.cssText = `inline-size: 360px; block-size: ${blockSize}px; margin-block-end: 16px`;
+      document.body.append(zone);
+      return zone;
+    };
+    const small = createEmptyZone(220);
+    const large = createEmptyZone(520);
+    await Promise.all([small.updateComplete, large.updateComplete]);
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+
+    const iconOf = (zone: LmPanelZone): HTMLElement => {
+      const icon = zone.shadowRoot?.querySelector<HTMLElement>('[part~="empty"]');
+      if (!icon) throw new Error('Missing empty indicator');
+      return icon;
+    };
+    const contentOf = (zone: LmPanelZone): HTMLElement => {
+      const content = zone.shadowRoot?.querySelector<HTMLElement>('[part~="panels"]');
+      if (!content) throw new Error('Missing panel area');
+      return content;
+    };
+
+    const smallRect = iconOf(small).getBoundingClientRect();
+    const largeRect = iconOf(large).getBoundingClientRect();
+
+    expect(smallRect.height).toBeGreaterThan(24);
+    expect(largeRect.height).toBeGreaterThan(smallRect.height);
+    expect(largeRect.height).toBeLessThanOrEqual(64.5);
+
+    for (const zone of [small, large]) {
+      const icon = iconOf(zone).getBoundingClientRect();
+      const content = contentOf(zone).getBoundingClientRect();
+      expect(icon.left + icon.width / 2).toBeCloseTo(content.left + content.width / 2, 0);
+      expect(icon.top + icon.height / 2).toBeCloseTo(content.top + content.height / 2, 0);
+    }
+  });
+
   it('toggles the section collapse control and emits both events', async () => {
     const { zone, panels } = createZone();
     zone.collapsible = true;

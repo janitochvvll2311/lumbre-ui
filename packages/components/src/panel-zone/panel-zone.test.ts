@@ -78,6 +78,21 @@ describe('lm-panel-zone', () => {
     expect(heading()?.textContent?.trim()).toBe('Explorer');
   });
 
+  it('shows an empty indicator until the zone has panels', async () => {
+    const { zone, panels } = createZone();
+    await settle(zone, panels);
+    const empty = () => zone.shadowRoot?.querySelector('[part~="empty"]');
+
+    expect(empty()).toBeNull();
+
+    panels.forEach((panel) => panel.remove());
+    await settle(zone, zone.panels);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await zone.updateComplete;
+
+    expect(empty()).not.toBeNull();
+  });
+
   it('shows a slotted heading when the zone has no label', async () => {
     const { zone, panels } = createZone();
     const custom = document.createElement('span');

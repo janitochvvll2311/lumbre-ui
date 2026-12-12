@@ -7303,6 +7303,12 @@ export const components: ComponentDoc[] = [
         "description": "The section collapse control."
       },
       {
+        "name": "empty",
+        "type": "",
+        "default": "",
+        "description": "Empty-state indicator shown when the zone has no panels."
+      },
+      {
         "name": "heading",
         "type": "",
         "default": "",
