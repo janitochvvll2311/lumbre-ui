@@ -8,6 +8,7 @@ import type {
   LmButton,
   LmCard,
   LmCheckbox,
+  LmCode,
   LmColorPicker,
   LmColumn,
   LmDatePicker,
@@ -75,6 +76,18 @@ import '@lumbre-ui/components/button';
 import '@lumbre-ui/components/calendar';
 import '@lumbre-ui/components/card';
 import '@lumbre-ui/components/checkbox';
+import { registerCodeHighlighter } from '@lumbre-ui/components/code';
+import {
+  cssHighlighter,
+  diffHighlighter,
+  htmlHighlighter,
+  javascriptHighlighter,
+  jsonHighlighter,
+  shellHighlighter,
+  sqlHighlighter,
+  typescriptHighlighter,
+} from '@lumbre-ui/components/code/highlighters';
+import '@lumbre-ui/components/code';
 import '@lumbre-ui/components/color-picker';
 import '@lumbre-ui/components/color-swatch';
 import '@lumbre-ui/components/date-picker';
@@ -135,6 +148,92 @@ import './styles.css';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 if (!app) throw new Error('Missing #app');
+
+for (const highlighter of [
+  typescriptHighlighter,
+  javascriptHighlighter,
+  jsonHighlighter,
+  cssHighlighter,
+  htmlHighlighter,
+  shellHighlighter,
+  sqlHighlighter,
+  diffHighlighter,
+]) {
+  registerCodeHighlighter(highlighter);
+}
+
+const CODE_SAMPLES = {
+  typescript: {
+    name: 'main.ts',
+    code: [
+      'interface User {',
+      '  name: string;',
+      '  active?: boolean;',
+      '}',
+      '',
+      'export function greet(user: User): string {',
+      '  return `Hello ${user.name}`;',
+      '}',
+    ].join('\n'),
+  },
+  javascript: {
+    name: 'app.js',
+    code: [
+      'const items = [1, 2, 3];',
+      'const doubled = items.map((value) => value * 2);',
+      '// Log the result',
+      'console.log(doubled);',
+    ].join('\n'),
+  },
+  json: {
+    name: 'package.json',
+    code: ['{', '  "name": "lumbre-ui",', '  "private": true,', '  "version": "0.1.1"', '}'].join(
+      '\n',
+    ),
+  },
+  css: {
+    name: 'styles.css',
+    code: [
+      ':root {',
+      '  --accent: #4666e0;',
+      '}',
+      '',
+      '.button:hover {',
+      '  color: var(--accent);',
+      '  padding: 0.5rem;',
+      '}',
+    ].join('\n'),
+  },
+  html: {
+    name: 'index.html',
+    code: [
+      '<main class="page">',
+      '  <h1>Lumbre UI</h1>',
+      '  <p>Web components for the panel.</p>',
+      '</main>',
+    ].join('\n'),
+  },
+  shell: {
+    name: 'deploy.sh',
+    code: ['#!/bin/sh', 'NAME="lumbre"', 'if [ -n "$NAME" ]; then', '  echo $NAME', 'fi'].join(
+      '\n',
+    ),
+  },
+  sql: {
+    name: 'query.sql',
+    code: ['SELECT name, age', 'FROM users', 'WHERE active = true AND age > 21;'].join('\n'),
+  },
+  diff: {
+    name: 'change.diff',
+    code: ['@@ -1 +1 @@', '-const answer = 41;', '+const answer = 42;'].join('\n'),
+  },
+  plaintext: {
+    name: 'notes.txt',
+    code: ['No highlighter is registered for this sample.', 'It stays readable as text.'].join(
+      '\n',
+    ),
+  },
+} as const;
 
 const demos = `
     <section class="section" data-page="button">
@@ -924,6 +1023,37 @@ const demos = `
         style="block-size: 14rem; max-inline-size: 26rem; margin-block-start: var(--lm-space-4)"
       ></lm-file-preview>
       <p id="file-preview-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="code">
+      <h2>Code</h2>
+      <div class="demo-controls">
+        <lm-select id="code-sample" label="Sample" value="typescript">
+          <option value="typescript">TypeScript · main.ts</option>
+          <option value="javascript">JavaScript · app.js</option>
+          <option value="json">JSON · package.json</option>
+          <option value="css">CSS · styles.css</option>
+          <option value="html">HTML · index.html</option>
+          <option value="shell">Shell · deploy.sh</option>
+          <option value="sql">SQL · query.sql</option>
+          <option value="diff">Diff · change.diff</option>
+          <option value="plaintext">Plain text · notes.txt</option>
+        </lm-select>
+        <lm-select id="code-layout" label="Layout" value="full">
+          <option value="full">Line numbers + copy</option>
+          <option value="plain">Plain</option>
+          <option value="wrap">Wrap + copy</option>
+        </lm-select>
+      </div>
+      <lm-code
+        id="code-demo"
+        language="typescript"
+        line-numbers
+        copy
+        label="Code demo"
+        style="margin-block-start: var(--lm-space-4)"
+      ></lm-code>
+      <p id="code-status" class="muted"></p>
     </section>
 
     <section class="section" data-page="flag">
@@ -4078,6 +4208,36 @@ for (const select of [
   select?.addEventListener('lm-change', updateFileIconDemo);
 }
 updateFileIconDemo();
+
+const codeDemo = document.querySelector<LmCode>('#code-demo');
+const codeSample = document.querySelector<LmSelect>('#code-sample');
+const codeLayout = document.querySelector<LmSelect>('#code-layout');
+const codeStatus = document.querySelector<HTMLElement>('#code-status');
+
+function updateCodeDemo(): void {
+  if (!codeDemo || !codeSample || !codeLayout) return;
+  const sample = CODE_SAMPLES[codeSample.value as keyof typeof CODE_SAMPLES];
+  if (!sample) return;
+
+  codeDemo.language = '';
+  codeDemo.name = sample.name;
+  codeDemo.mimeType = '';
+  codeDemo.code = sample.code;
+  codeDemo.lineNumbers = codeLayout.value === 'full';
+  codeDemo.copy = codeLayout.value !== 'plain';
+  codeDemo.wrap = codeLayout.value === 'wrap';
+
+  if (codeStatus) {
+    codeStatus.textContent = `${codeDemo.resolvedLanguage} · ${
+      codeLayout.value === 'wrap' ? 'wrapped' : codeLayout.value === 'full' ? 'gutter' : 'plain'
+    } · ${codeDemo.lineNumbers ? 'line numbers' : 'no line numbers'}`;
+  }
+}
+
+for (const select of [codeSample, codeLayout]) {
+  select?.addEventListener('lm-change', updateCodeDemo);
+}
+updateCodeDemo();
 
 const SVG_SAMPLE = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
   <rect width="320" height="200" rx="16" fill="#1d2433" />

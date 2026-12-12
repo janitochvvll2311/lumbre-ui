@@ -25,6 +25,10 @@ export default defineConfig({
         'calendar/index': fileURLToPath(new URL('./src/calendar/index.ts', import.meta.url)),
         'card/index': fileURLToPath(new URL('./src/card/index.ts', import.meta.url)),
         'checkbox/index': fileURLToPath(new URL('./src/checkbox/index.ts', import.meta.url)),
+        'code/index': fileURLToPath(new URL('./src/code/index.ts', import.meta.url)),
+        'code/highlighters/index': fileURLToPath(
+          new URL('./src/code/highlighters/index.ts', import.meta.url),
+        ),
         'color-picker/index': fileURLToPath(
           new URL('./src/color-picker/index.ts', import.meta.url),
         ),

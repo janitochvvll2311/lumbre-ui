@@ -22,6 +22,12 @@ export const SSR_FIXTURE_MANIFEST: Record<string, SsrFixtureManifest> = {
   details: { tag: 'lm-details', entry: 'details' },
   card: { tag: 'lm-card', entry: 'card' },
   checkbox: { tag: 'lm-checkbox', entry: 'checkbox' },
+  code: {
+    tag: 'lm-code',
+    entry: 'code',
+    entries: ['scrollbar'],
+    properties: { code: 'const answer = 42;', language: 'typescript' },
+  },
   breadcrumb: { tag: 'lm-breadcrumb', entry: 'breadcrumb' },
   'breadcrumb-item': { tag: 'lm-breadcrumb-item', entry: 'breadcrumb' },
   calendar: { tag: 'lm-calendar', entry: 'calendar' },

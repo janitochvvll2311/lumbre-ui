@@ -102,6 +102,18 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-code",
+    "path": "packages/components/dist/code/index.js",
+    "limit": "4.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-code/highlighters",
+    "path": "packages/components/dist/code/highlighters/index.js",
+    "limit": "3.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-color-picker",
     "path": "packages/components/dist/color-picker/index.js",
     "limit": "7.5 kB",

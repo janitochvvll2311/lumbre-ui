@@ -58,7 +58,7 @@ host owns object URLs, text reads and their cleanup.
 A `code` string plus `language`, `name` or `mimeType`. Exports
 `resolveCodeLanguage()`. Highlighters come from a registry with an opt-in
 catalog. Without a highlighter the component renders plain text, the language
-badge, line numbers and copy.
+badge, line numbers and copy. See [Code](./components/code.md).
 
 ### `lm-editor`
 

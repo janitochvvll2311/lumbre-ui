@@ -3409,6 +3409,1284 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/code/code.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A read-only code block with language detection, optional highlighting and\ncopy support.\n\nIt is presentational: it never reads the file, never executes code and does\nnot load a highlighter by itself. Language metadata resolves from `language`,\n`name`, `mimeType` or `file`; without a registered highlighter the source is\nrendered as plain text. The code itself is a property, not an attribute.",
+          "name": "LmCode",
+          "cssProperties": [
+            {
+              "description": "Surface background.",
+              "name": "--lm-code-bg"
+            },
+            {
+              "description": "Code text color.",
+              "name": "--lm-code-fg"
+            },
+            {
+              "description": "Surface border color.",
+              "name": "--lm-code-border"
+            },
+            {
+              "description": "Surface corner radius.",
+              "name": "--lm-code-radius"
+            },
+            {
+              "description": "Code font family.",
+              "name": "--lm-code-font"
+            },
+            {
+              "description": "Code font size.",
+              "name": "--lm-code-font-size"
+            },
+            {
+              "description": "Code line height.",
+              "name": "--lm-code-line-height"
+            },
+            {
+              "description": "Code padding.",
+              "name": "--lm-code-padding"
+            },
+            {
+              "description": "Tab size.",
+              "name": "--lm-code-tab-size"
+            },
+            {
+              "description": "Line-number color.",
+              "name": "--lm-code-gutter-fg"
+            },
+            {
+              "description": "Line-number background.",
+              "name": "--lm-code-gutter-bg"
+            },
+            {
+              "description": "Header background.",
+              "name": "--lm-code-header-bg"
+            },
+            {
+              "description": "Header text color.",
+              "name": "--lm-code-header-fg"
+            },
+            {
+              "description": "Keyword color.",
+              "name": "--lm-code-keyword"
+            },
+            {
+              "description": "Type color.",
+              "name": "--lm-code-type"
+            },
+            {
+              "description": "String color.",
+              "name": "--lm-code-string"
+            },
+            {
+              "description": "Comment color.",
+              "name": "--lm-code-comment"
+            },
+            {
+              "description": "Number color.",
+              "name": "--lm-code-number"
+            },
+            {
+              "description": "Boolean color.",
+              "name": "--lm-code-boolean"
+            },
+            {
+              "description": "Function color.",
+              "name": "--lm-code-function"
+            },
+            {
+              "description": "Property color.",
+              "name": "--lm-code-property"
+            },
+            {
+              "description": "Operator color.",
+              "name": "--lm-code-operator"
+            },
+            {
+              "description": "Punctuation color.",
+              "name": "--lm-code-punctuation"
+            },
+            {
+              "description": "Tag color.",
+              "name": "--lm-code-tag"
+            },
+            {
+              "description": "Attribute color.",
+              "name": "--lm-code-attribute"
+            },
+            {
+              "description": "Constant color.",
+              "name": "--lm-code-constant"
+            },
+            {
+              "description": "Variable color.",
+              "name": "--lm-code-variable"
+            },
+            {
+              "description": "Regular expression color.",
+              "name": "--lm-code-regex"
+            },
+            {
+              "description": "Inserted diff line color.",
+              "name": "--lm-code-inserted"
+            },
+            {
+              "description": "Deleted diff line color.",
+              "name": "--lm-code-deleted"
+            },
+            {
+              "description": "Metadata color.",
+              "name": "--lm-code-meta"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The code surface and header.",
+              "name": "base"
+            },
+            {
+              "description": "Language and copy controls.",
+              "name": "header"
+            },
+            {
+              "description": "The resolved language label.",
+              "name": "language"
+            },
+            {
+              "description": "The copy button.",
+              "name": "copy"
+            },
+            {
+              "description": "The scroll container.",
+              "name": "scroller"
+            },
+            {
+              "description": "The gutter and code wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "The line-number gutter.",
+              "name": "gutter"
+            },
+            {
+              "description": "One line number.",
+              "name": "line-number"
+            },
+            {
+              "description": "The code preformatted element.",
+              "name": "pre"
+            },
+            {
+              "description": "The code element.",
+              "name": "code"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "code",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Source code to render.",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "language",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit language id or alias.",
+              "default": "''",
+              "attribute": "language"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "File name used for language detection.",
+              "default": "''",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "mimeType",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "MIME type used for language detection.",
+              "default": "''",
+              "attribute": "mime-type"
+            },
+            {
+              "kind": "field",
+              "name": "file",
+              "privacy": "public",
+              "type": {
+                "text": "File | undefined"
+              },
+              "description": "File used for name and MIME detection only. Its contents are never read.",
+              "default": "undefined"
+            },
+            {
+              "kind": "field",
+              "name": "lineNumbers",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a line-number gutter. Hidden automatically when `wrap` is set.",
+              "default": "false",
+              "attribute": "line-numbers",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "wrap",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Wraps long lines. Line numbers are hidden while wrapping.",
+              "default": "false",
+              "attribute": "wrap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "copy",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the copy button.",
+              "default": "false",
+              "attribute": "copy",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the scroll region.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "highlighter",
+              "privacy": "public",
+              "type": {
+                "text": "CodeHighlighter | undefined"
+              },
+              "description": "Instance highlighter override.",
+              "default": "undefined"
+            },
+            {
+              "kind": "field",
+              "name": "copied",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "copyTimer",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLanguage",
+              "type": {
+                "text": "string"
+              },
+              "description": "Resolved canonical language id.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "clearCopyTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleCopy",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "lines",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "CodeLine[]"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted after a successful copy. `detail.text` is the source.",
+              "name": "lm-copy"
+            },
+            {
+              "description": "Emitted when copying fails. `detail.text` is the source.",
+              "name": "lm-copy-error"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "language",
+              "type": {
+                "text": "string"
+              },
+              "description": "Explicit language id or alias.",
+              "default": "''",
+              "fieldName": "language"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "File name used for language detection.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "mime-type",
+              "type": {
+                "text": "string"
+              },
+              "description": "MIME type used for language detection.",
+              "default": "''",
+              "fieldName": "mimeType"
+            },
+            {
+              "name": "line-numbers",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a line-number gutter. Hidden automatically when `wrap` is set.",
+              "default": "false",
+              "fieldName": "lineNumbers"
+            },
+            {
+              "name": "wrap",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Wraps long lines. Line numbers are hidden while wrapping.",
+              "default": "false",
+              "fieldName": "wrap"
+            },
+            {
+              "name": "copy",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the copy button.",
+              "default": "false",
+              "fieldName": "copy"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the scroll region.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-code",
+          "customElement": true,
+          "summary": "Read-only code block with a pluggable highlighter."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmCode",
+          "declaration": {
+            "name": "LmCode",
+            "module": "packages/components/src/code/code.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "cssHighlighter",
+          "declaration": {
+            "name": "cssHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "diffHighlighter",
+          "declaration": {
+            "name": "diffHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "htmlHighlighter",
+          "declaration": {
+            "name": "htmlHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "javascriptHighlighter",
+          "declaration": {
+            "name": "javascriptHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "jsonHighlighter",
+          "declaration": {
+            "name": "jsonHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "scssHighlighter",
+          "declaration": {
+            "name": "scssHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "shellHighlighter",
+          "declaration": {
+            "name": "shellHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "sqlHighlighter",
+          "declaration": {
+            "name": "sqlHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "typescriptHighlighter",
+          "declaration": {
+            "name": "typescriptHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "xmlHighlighter",
+          "declaration": {
+            "name": "xmlHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createCodeHighlighter",
+          "declaration": {
+            "name": "createCodeHighlighter",
+            "module": "./tokenizer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeHighlighterDefinition",
+          "declaration": {
+            "name": "CodeHighlighterDefinition",
+            "module": "./tokenizer.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/languages.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "cssHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "CSS highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "diffHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "Diff and patch highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "htmlHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "HTML highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "javascriptHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "JavaScript highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "jsonHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "JSON and JSONC highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "scssHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "SCSS highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "shellHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "Shell highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "sqlHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "SQL highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "typescriptHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "TypeScript highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "xmlHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "XML highlighter."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "javascriptHighlighter",
+          "declaration": {
+            "name": "javascriptHighlighter",
+            "module": "packages/components/src/code/highlighters/languages.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "typescriptHighlighter",
+          "declaration": {
+            "name": "typescriptHighlighter",
+            "module": "packages/components/src/code/highlighters/languages.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "jsonHighlighter",
+          "declaration": {
+            "name": "jsonHighlighter",
+            "module": "packages/components/src/code/highlighters/languages.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "cssHighlighter",
+          "declaration": {
+            "name": "cssHighlighter",
+            "module": "packages/components/src/code/highlighters/languages.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "scssHighlighter",
+          "declaration": {
+            "name": "scssHighlighter",
+            "module": "packages/components/src/code/highlighters/languages.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "htmlHighlighter",
+          "declaration": {
+            "name": "htmlHighlighter",
+            "module": "packages/components/src/code/highlighters/languages.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "xmlHighlighter",
+          "declaration": {
+            "name": "xmlHighlighter",
+            "module": "packages/components/src/code/highlighters/languages.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "shellHighlighter",
+          "declaration": {
+            "name": "shellHighlighter",
+            "module": "packages/components/src/code/highlighters/languages.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "sqlHighlighter",
+          "declaration": {
+            "name": "sqlHighlighter",
+            "module": "packages/components/src/code/highlighters/languages.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "diffHighlighter",
+          "declaration": {
+            "name": "diffHighlighter",
+            "module": "packages/components/src/code/highlighters/languages.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/tokenizer.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "createCodeHighlighter",
+          "return": {
+            "type": {
+              "text": "CodeHighlighter"
+            }
+          },
+          "parameters": [
+            {
+              "name": "definition",
+              "type": {
+                "text": "CodeHighlighterDefinition"
+              }
+            }
+          ],
+          "description": "Creates a highlighter from a declarative definition.\n\nThe scanner is intentionally small: it understands comments, strings,\nnumbers, identifiers, variables, at-rules and tags. It is not a parser and is\nonly used by the opt-in catalog or by applications that need a custom\nlanguage without a full engine."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "createCodeHighlighter",
+          "declaration": {
+            "name": "createCodeHighlighter",
+            "module": "packages/components/src/code/highlighters/tokenizer.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "getCodeLanguageLabel",
+          "declaration": {
+            "name": "getCodeLanguageLabel",
+            "module": "./language.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getCodeLanguages",
+          "declaration": {
+            "name": "getCodeLanguages",
+            "module": "./language.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveCodeLanguage",
+          "declaration": {
+            "name": "resolveCodeLanguage",
+            "module": "./language.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeLanguageSource",
+          "declaration": {
+            "name": "CodeLanguageSource",
+            "module": "./language.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getCodeHighlighters",
+          "declaration": {
+            "name": "getCodeHighlighters",
+            "module": "./tokens.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerCodeHighlighter",
+          "declaration": {
+            "name": "registerCodeHighlighter",
+            "module": "./tokens.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveCodeHighlighter",
+          "declaration": {
+            "name": "resolveCodeHighlighter",
+            "module": "./tokens.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "unregisterCodeHighlighter",
+          "declaration": {
+            "name": "unregisterCodeHighlighter",
+            "module": "./tokens.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeHighlighter",
+          "declaration": {
+            "name": "CodeHighlighter",
+            "module": "./tokens.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeLine",
+          "declaration": {
+            "name": "CodeLine",
+            "module": "./tokens.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeToken",
+          "declaration": {
+            "name": "CodeToken",
+            "module": "./tokens.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeTokenType",
+          "declaration": {
+            "name": "CodeTokenType",
+            "module": "./tokens.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmCode",
+          "declaration": {
+            "name": "LmCode",
+            "module": "./code.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/language.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "getCodeLanguageLabel",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "language",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns the display label for a canonical language id."
+        },
+        {
+          "kind": "function",
+          "name": "getCodeLanguages",
+          "return": {
+            "type": {
+              "text": "readonly string[]"
+            }
+          },
+          "description": "Canonical ids known to the resolver, in catalog order."
+        },
+        {
+          "kind": "function",
+          "name": "resolveCodeLanguage",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "source",
+              "default": "{}",
+              "type": {
+                "text": "CodeLanguageSource"
+              },
+              "description": "Explicit language, name, MIME type or file metadata."
+            }
+          ],
+          "description": "Resolves the canonical language id from an explicit language, a file name and\na MIME type.\n\nExplicit values always win, including ids that are not in the catalog, so a\ncustom highlighter can use its own language id. Without an explicit value the\nfile extension is tried before the MIME type because generic `text/plain`\nvalues are common. Unknown sources fall back to `plaintext`."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "resolveCodeLanguage",
+          "declaration": {
+            "name": "resolveCodeLanguage",
+            "module": "packages/components/src/code/language.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getCodeLanguageLabel",
+          "declaration": {
+            "name": "getCodeLanguageLabel",
+            "module": "packages/components/src/code/language.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getCodeLanguages",
+          "declaration": {
+            "name": "getCodeLanguages",
+            "module": "packages/components/src/code/language.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/surface.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "displayCode",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "code",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Source shown in the surface.\n\nA single trailing newline is removed so the document does not render an extra\nempty line. Copy actions still use the original source."
+        },
+        {
+          "kind": "function",
+          "name": "normalizeCode",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "code",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Normalizes line endings without changing the source text otherwise."
+        },
+        {
+          "kind": "function",
+          "name": "plainCodeLines",
+          "return": {
+            "type": {
+              "text": "CodeLine[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "code",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Plain token lines without a highlighter."
+        },
+        {
+          "kind": "function",
+          "name": "renderCodeSurface",
+          "return": {
+            "type": {
+              "text": "{ gutter: TemplateResult | typeof nothing; content: TemplateResult }"
+            }
+          },
+          "parameters": [
+            {
+              "name": "lines",
+              "type": {
+                "text": "readonly CodeLine[]"
+              }
+            },
+            {
+              "name": "lineNumbers",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "description": "Renders both gutter and code content for a surface."
+        },
+        {
+          "kind": "function",
+          "name": "renderGutter",
+          "return": {
+            "type": {
+              "text": "TemplateResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Renders the line-number gutter."
+        },
+        {
+          "kind": "function",
+          "name": "renderTokenLines",
+          "return": {
+            "type": {
+              "text": "TemplateResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "lines",
+              "type": {
+                "text": "readonly CodeLine[]"
+              }
+            }
+          ],
+          "description": "Renders token lines inside a `<pre><code>` surface."
+        },
+        {
+          "kind": "function",
+          "name": "splitCodeLines",
+          "return": {
+            "type": {
+              "text": "string[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "code",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Splits the displayed source into logical lines."
+        },
+        {
+          "kind": "function",
+          "name": "tokenizeCode",
+          "return": {
+            "type": {
+              "text": "CodeLine[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "code",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "highlighter",
+              "optional": true,
+              "type": {
+                "text": "CodeHighlighter"
+              }
+            },
+            {
+              "name": "language",
+              "default": "'plaintext'"
+            }
+          ],
+          "description": "Tokenizes the displayed source with an optional highlighter.\n\nInvalid highlighter output, including a mismatched line count or text that\ndoes not round-trip, falls back to plain text instead of corrupting the\nsurface."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "normalizeCode",
+          "declaration": {
+            "name": "normalizeCode",
+            "module": "packages/components/src/code/surface.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "displayCode",
+          "declaration": {
+            "name": "displayCode",
+            "module": "packages/components/src/code/surface.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "splitCodeLines",
+          "declaration": {
+            "name": "splitCodeLines",
+            "module": "packages/components/src/code/surface.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "plainCodeLines",
+          "declaration": {
+            "name": "plainCodeLines",
+            "module": "packages/components/src/code/surface.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "tokenizeCode",
+          "declaration": {
+            "name": "tokenizeCode",
+            "module": "packages/components/src/code/surface.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "renderTokenLines",
+          "declaration": {
+            "name": "renderTokenLines",
+            "module": "packages/components/src/code/surface.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "renderGutter",
+          "declaration": {
+            "name": "renderGutter",
+            "module": "packages/components/src/code/surface.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "renderCodeSurface",
+          "declaration": {
+            "name": "renderCodeSurface",
+            "module": "packages/components/src/code/surface.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/tokens.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "getCodeHighlighters",
+          "return": {
+            "type": {
+              "text": "readonly CodeHighlighter[]"
+            }
+          },
+          "description": "Globally registered highlighters, highest priority and most recent first."
+        },
+        {
+          "kind": "function",
+          "name": "registerCodeHighlighter",
+          "return": {
+            "type": {
+              "text": ""
+            }
+          },
+          "parameters": [
+            {
+              "name": "highlighter",
+              "type": {
+                "text": "CodeHighlighter"
+              },
+              "description": "Highlighter to register."
+            }
+          ],
+          "description": "Registers a code highlighter for every instance.\n\nRegistering another highlighter with the same id replaces it. Instance\nhighlighters always take precedence. Highlighters are never registered\nautomatically: the opt-in catalog is a separate entry point and the\napplication decides which languages to load."
+        },
+        {
+          "kind": "function",
+          "name": "resolveCodeHighlighter",
+          "return": {
+            "type": {
+              "text": "CodeHighlighter | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "language",
+              "type": {
+                "text": "string"
+              },
+              "description": "Canonical language id."
+            },
+            {
+              "name": "instanceHighlighters",
+              "default": "[]",
+              "type": {
+                "text": "readonly CodeHighlighter[]"
+              },
+              "description": "Optional instance-level candidates."
+            }
+          ],
+          "description": "Finds the first highlighter that supports a language.\n\nInstance highlighters are searched before the global registry. A highlighter\nwith `*` in `languages` matches any language."
+        },
+        {
+          "kind": "function",
+          "name": "unregisterCodeHighlighter",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "id",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Removes a globally registered highlighter by id."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "registerCodeHighlighter",
+          "declaration": {
+            "name": "registerCodeHighlighter",
+            "module": "packages/components/src/code/tokens.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "unregisterCodeHighlighter",
+          "declaration": {
+            "name": "unregisterCodeHighlighter",
+            "module": "packages/components/src/code/tokens.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getCodeHighlighters",
+          "declaration": {
+            "name": "getCodeHighlighters",
+            "module": "packages/components/src/code/tokens.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveCodeHighlighter",
+          "declaration": {
+            "name": "resolveCodeHighlighter",
+            "module": "packages/components/src/code/tokens.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/color-picker/color-picker.ts",
       "declarations": [
         {
@@ -13613,6 +14891,14 @@
           "declaration": {
             "name": "*",
             "module": "packages/components/src/checkbox/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/code/index.js"
           }
         },
         {

@@ -19,6 +19,7 @@
     "./dist/calendar/index.js",
     "./dist/card/index.js",
     "./dist/checkbox/index.js",
+    "./dist/code/index.js",
     "./dist/color-picker/index.js",
     "./dist/color-swatch/index.js",
     "./dist/column/index.js",
@@ -113,6 +114,14 @@
     "./checkbox": {
       "types": "./dist/checkbox/index.d.ts",
       "import": "./dist/checkbox/index.js"
+    },
+    "./code": {
+      "types": "./dist/code/index.d.ts",
+      "import": "./dist/code/index.js"
+    },
+    "./code/highlighters": {
+      "types": "./dist/code/highlighters/index.d.ts",
+      "import": "./dist/code/highlighters/index.js"
     },
     "./color-picker": {
       "types": "./dist/color-picker/index.d.ts",

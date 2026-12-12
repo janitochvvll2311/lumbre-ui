@@ -1365,6 +1365,389 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-code",
+    "name": "LmCode",
+    "summary": "Read-only code block with a pluggable highlighter.",
+    "description": "A read-only code block with language detection, optional highlighting and\ncopy support.\n\nIt is presentational: it never reads the file, never executes code and does\nnot load a highlighter by itself. Language metadata resolves from `language`,\n`name`, `mimeType` or `file`; without a registered highlighter the source is\nrendered as plain text. The code itself is a property, not an attribute.",
+    "attributes": [
+      {
+        "name": "copy",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the copy button."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the scroll region."
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "default": "''",
+        "description": "Explicit language id or alias."
+      },
+      {
+        "name": "line-numbers",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows a line-number gutter. Hidden automatically when `wrap` is set."
+      },
+      {
+        "name": "mime-type",
+        "type": "string",
+        "default": "''",
+        "description": "MIME type used for language detection."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "File name used for language detection."
+      },
+      {
+        "name": "wrap",
+        "type": "boolean",
+        "default": "false",
+        "description": "Wraps long lines. Line numbers are hidden while wrapping."
+      }
+    ],
+    "properties": [
+      {
+        "name": "code",
+        "type": "string",
+        "default": "''",
+        "description": "Source code to render."
+      },
+      {
+        "name": "copy",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the copy button."
+      },
+      {
+        "name": "file",
+        "type": "File | undefined",
+        "default": "undefined",
+        "description": "File used for name and MIME detection only. Its contents are never read."
+      },
+      {
+        "name": "highlighter",
+        "type": "CodeHighlighter | undefined",
+        "default": "undefined",
+        "description": "Instance highlighter override."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the scroll region."
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "default": "''",
+        "description": "Explicit language id or alias."
+      },
+      {
+        "name": "lineNumbers",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows a line-number gutter. Hidden automatically when `wrap` is set."
+      },
+      {
+        "name": "mimeType",
+        "type": "string",
+        "default": "''",
+        "description": "MIME type used for language detection."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "File name used for language detection."
+      },
+      {
+        "name": "resolvedLanguage",
+        "type": "string",
+        "default": "",
+        "description": "Resolved canonical language id."
+      },
+      {
+        "name": "wrap",
+        "type": "boolean",
+        "default": "false",
+        "description": "Wraps long lines. Line numbers are hidden while wrapping."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-copy",
+        "type": "",
+        "default": "",
+        "description": "Emitted after a successful copy. `detail.text` is the source."
+      },
+      {
+        "name": "lm-copy-error",
+        "type": "",
+        "default": "",
+        "description": "Emitted when copying fails. `detail.text` is the source."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The code surface and header."
+      },
+      {
+        "name": "body",
+        "type": "",
+        "default": "",
+        "description": "The gutter and code wrapper."
+      },
+      {
+        "name": "code",
+        "type": "",
+        "default": "",
+        "description": "The code element."
+      },
+      {
+        "name": "copy",
+        "type": "",
+        "default": "",
+        "description": "The copy button."
+      },
+      {
+        "name": "gutter",
+        "type": "",
+        "default": "",
+        "description": "The line-number gutter."
+      },
+      {
+        "name": "header",
+        "type": "",
+        "default": "",
+        "description": "Language and copy controls."
+      },
+      {
+        "name": "language",
+        "type": "",
+        "default": "",
+        "description": "The resolved language label."
+      },
+      {
+        "name": "line-number",
+        "type": "",
+        "default": "",
+        "description": "One line number."
+      },
+      {
+        "name": "pre",
+        "type": "",
+        "default": "",
+        "description": "The code preformatted element."
+      },
+      {
+        "name": "scroller",
+        "type": "",
+        "default": "",
+        "description": "The scroll container."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-code-attribute",
+        "type": "",
+        "default": "",
+        "description": "Attribute color."
+      },
+      {
+        "name": "--lm-code-bg",
+        "type": "",
+        "default": "",
+        "description": "Surface background."
+      },
+      {
+        "name": "--lm-code-boolean",
+        "type": "",
+        "default": "",
+        "description": "Boolean color."
+      },
+      {
+        "name": "--lm-code-border",
+        "type": "",
+        "default": "",
+        "description": "Surface border color."
+      },
+      {
+        "name": "--lm-code-comment",
+        "type": "",
+        "default": "",
+        "description": "Comment color."
+      },
+      {
+        "name": "--lm-code-constant",
+        "type": "",
+        "default": "",
+        "description": "Constant color."
+      },
+      {
+        "name": "--lm-code-deleted",
+        "type": "",
+        "default": "",
+        "description": "Deleted diff line color."
+      },
+      {
+        "name": "--lm-code-fg",
+        "type": "",
+        "default": "",
+        "description": "Code text color."
+      },
+      {
+        "name": "--lm-code-font",
+        "type": "",
+        "default": "",
+        "description": "Code font family."
+      },
+      {
+        "name": "--lm-code-font-size",
+        "type": "",
+        "default": "",
+        "description": "Code font size."
+      },
+      {
+        "name": "--lm-code-function",
+        "type": "",
+        "default": "",
+        "description": "Function color."
+      },
+      {
+        "name": "--lm-code-gutter-bg",
+        "type": "",
+        "default": "",
+        "description": "Line-number background."
+      },
+      {
+        "name": "--lm-code-gutter-fg",
+        "type": "",
+        "default": "",
+        "description": "Line-number color."
+      },
+      {
+        "name": "--lm-code-header-bg",
+        "type": "",
+        "default": "",
+        "description": "Header background."
+      },
+      {
+        "name": "--lm-code-header-fg",
+        "type": "",
+        "default": "",
+        "description": "Header text color."
+      },
+      {
+        "name": "--lm-code-inserted",
+        "type": "",
+        "default": "",
+        "description": "Inserted diff line color."
+      },
+      {
+        "name": "--lm-code-keyword",
+        "type": "",
+        "default": "",
+        "description": "Keyword color."
+      },
+      {
+        "name": "--lm-code-line-height",
+        "type": "",
+        "default": "",
+        "description": "Code line height."
+      },
+      {
+        "name": "--lm-code-meta",
+        "type": "",
+        "default": "",
+        "description": "Metadata color."
+      },
+      {
+        "name": "--lm-code-number",
+        "type": "",
+        "default": "",
+        "description": "Number color."
+      },
+      {
+        "name": "--lm-code-operator",
+        "type": "",
+        "default": "",
+        "description": "Operator color."
+      },
+      {
+        "name": "--lm-code-padding",
+        "type": "",
+        "default": "",
+        "description": "Code padding."
+      },
+      {
+        "name": "--lm-code-property",
+        "type": "",
+        "default": "",
+        "description": "Property color."
+      },
+      {
+        "name": "--lm-code-punctuation",
+        "type": "",
+        "default": "",
+        "description": "Punctuation color."
+      },
+      {
+        "name": "--lm-code-radius",
+        "type": "",
+        "default": "",
+        "description": "Surface corner radius."
+      },
+      {
+        "name": "--lm-code-regex",
+        "type": "",
+        "default": "",
+        "description": "Regular expression color."
+      },
+      {
+        "name": "--lm-code-string",
+        "type": "",
+        "default": "",
+        "description": "String color."
+      },
+      {
+        "name": "--lm-code-tab-size",
+        "type": "",
+        "default": "",
+        "description": "Tab size."
+      },
+      {
+        "name": "--lm-code-tag",
+        "type": "",
+        "default": "",
+        "description": "Tag color."
+      },
+      {
+        "name": "--lm-code-type",
+        "type": "",
+        "default": "",
+        "description": "Type color."
+      },
+      {
+        "name": "--lm-code-variable",
+        "type": "",
+        "default": "",
+        "description": "Variable color."
+      }
+    ]
+  },
+  {
     "tagName": "lm-color-picker",
     "name": "LmColorPicker",
     "summary": "Form-associated color picker with popover or sheet controls.",
