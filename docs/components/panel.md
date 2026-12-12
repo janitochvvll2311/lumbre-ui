@@ -80,7 +80,7 @@ role. The panel header is hidden in tab mode; the tab trigger is owned by
 
 | Method                   | Description                                   |
 | ------------------------ | --------------------------------------------- |
-| `focusSummary(options?)` | Focuses the disclosure summary in stack mode. |
+| `focusSummary(options?)` | Focuses the disclosure trigger in stack mode. |
 
 ### Slots
 
@@ -143,9 +143,11 @@ Collapse is self-contained: the panel toggles locally unless a parent cancels
 - Standalone panels render a `region` when they have a visible `heading`.
 - `panel-mode="tab"` renders a `tabpanel` with the parent-provided
   `aria-labelledby` and `hidden` state.
-- `panel-mode="stack"` with `collapsible` renders an internal `lm-details`.
-  The panel header becomes the native summary and the content scrolls inside
-  the panel, not in the zone.
+- `panel-mode="stack"` with `collapsible` renders a dedicated disclosure trigger
+  button. Close, detach and `actions` stay outside the trigger, so focusable
+  controls are never nested inside an interactive summary. The content scrolls
+  inside the panel, not in the zone.
+- Stack disclosure animation uses the shared `DisclosureController` from core.
 - The panel header is hidden in tab mode.
 - `lazy` defers light DOM content until `selected` becomes true.
 - Close and detach controls are only shown when explicitly enabled.
@@ -162,8 +164,10 @@ Collapse is self-contained: the panel toggles locally unless a parent cancels
 
 - Standalone panels with a heading are labelled regions.
 - Tab panels keep `role="tabpanel"` and `aria-labelledby`.
-- Collapse controls expose `aria-expanded` outside stack mode.
-- Stack mode uses the native `<details>`/`<summary>` disclosure.
+- Collapse controls expose `aria-expanded`; stack mode uses a disclosure trigger
+  button with `aria-expanded` and `aria-controls`.
+- The stack trigger contains only the indicator, icon and title. Interactive
+  header content belongs in `actions`, outside the trigger.
 - Close and detach controls have localized accessible labels.
 - Moving focus after a close, detach or collapse is the coordinator's job.
 

@@ -18887,6 +18887,10 @@
               "name": "header"
             },
             {
+              "description": "The stack disclosure trigger button.",
+              "name": "disclosure-trigger"
+            },
+            {
               "description": "The relocation drag handle.",
               "name": "drag-handle"
             },
@@ -19142,10 +19146,23 @@
             },
             {
               "kind": "field",
+              "name": "contentId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "lazyContent",
               "privacy": "private",
               "readonly": true,
               "default": "new LazyContentController(this, { active: () => this.lazy && this.selected, })"
+            },
+            {
+              "kind": "field",
+              "name": "disclosure",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DisclosureController({ host: this, open: () => !this.hasDisclosure || !this.collapsed, panel: () => (this.hasDisclosure ? this.contentElement : null), })"
             },
             {
               "kind": "method",
@@ -19164,7 +19181,7 @@
                   }
                 }
               ],
-              "description": "Focuses the disclosure summary when the panel is rendered in stack mode."
+              "description": "Focuses the disclosure trigger when the panel is rendered in stack mode."
             },
             {
               "kind": "method",
@@ -19174,10 +19191,30 @@
             {
               "kind": "method",
               "name": "renderHeader",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderDisclosureHeader",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderDragHandle",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderActions",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderContent",
               "privacy": "private",
               "parameters": [
                 {
-                  "name": "inDisclosure",
+                  "name": "open",
                   "type": {
                     "text": "boolean"
                   }
@@ -19185,13 +19222,8 @@
               ]
             },
             {
-              "kind": "method",
-              "name": "renderContent",
-              "privacy": "private"
-            },
-            {
               "kind": "field",
-              "name": "disclosure",
+              "name": "hasDisclosure",
               "type": {
                 "text": "boolean"
               },
@@ -19200,9 +19232,18 @@
             },
             {
               "kind": "field",
-              "name": "detailsElement",
+              "name": "contentElement",
               "type": {
-                "text": "LmDetails | null"
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "triggerElement",
+              "type": {
+                "text": "HTMLElement | null"
               },
               "privacy": "private",
               "readonly": true
@@ -19216,18 +19257,6 @@
                   "text": "boolean"
                 }
               }
-            },
-            {
-              "kind": "field",
-              "name": "handleDisclosureToggle",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "stopDisclosureToggle",
-              "privacy": "private",
-              "readonly": true
             },
             {
               "kind": "field",

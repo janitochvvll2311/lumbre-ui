@@ -458,10 +458,8 @@ export class LmPanelZone extends LumbreElement {
       }
     }
 
-    if (!tabs) {
-      this.syncStackDisclosure();
-      this.syncStackPanels(panels);
-    }
+    if (!tabs) this.syncStackDisclosure();
+    this.syncStackPanels(panels);
   }
 
   private syncStackPanels(panels: LmPanel[]): void {
@@ -655,18 +653,16 @@ export class LmPanelZone extends LumbreElement {
 
     if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
 
-    const path = event.composedPath();
-    const summary = path.find(
-      (node): node is HTMLElement => node instanceof HTMLElement && node.localName === 'summary',
-    );
-    if (!summary) return;
+    const trigger = event
+      .composedPath()
+      .find(
+        (node): node is HTMLElement =>
+          node instanceof HTMLElement && node.matches('[part~="disclosure-trigger"]'),
+      );
+    if (!trigger) return;
 
     const panel = this.panelFromEvent(event);
     if (!panel) return;
-
-    const ownDetails = panel.shadowRoot?.querySelector('lm-details');
-    const root = summary.getRootNode();
-    if (!ownDetails || !(root instanceof ShadowRoot) || root.host !== ownDetails) return;
 
     this.stackDisclosure.handleKeydown(event, panel);
   };

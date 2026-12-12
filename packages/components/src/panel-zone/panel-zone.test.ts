@@ -216,7 +216,22 @@ describe('lm-panel-zone', () => {
 
     expect(panels.map((panel) => panel.collapsed)).toEqual([false, false, false]);
     for (const panel of panels) {
-      expect(panel.shadowRoot?.querySelector('lm-details')).not.toBeNull();
+      expect(panel.shadowRoot?.querySelector('[part~="disclosure-trigger"]')).not.toBeNull();
+    }
+  });
+
+  it('clears stack sizing when switching to tabs', async () => {
+    const { zone, panels } = createTwoPanelStackZone();
+    await settle(zone, panels);
+    expect(panels[0]?.resizeHandle).toBe('vertical');
+    expect(panels[0]?.style.flex).not.toBe('');
+
+    zone.layout = 'tabs';
+    await settle(zone, panels);
+
+    for (const panel of panels) {
+      expect(panel.resizeHandle).toBe('');
+      expect(panel.style.flex).toBe('');
     }
   });
 
@@ -230,12 +245,12 @@ describe('lm-panel-zone', () => {
   it('collapses the previous stack panel when single mode expands another', async () => {
     const { zone, panels } = createStackZone(true);
     await settle(zone, panels);
-    const details = panels[1]?.shadowRoot?.querySelector<HTMLElement>('lm-details');
-    if (!details) throw new Error('Missing disclosure');
-
-    details.dispatchEvent(
-      new CustomEvent('lm-toggle', { detail: { open: true }, bubbles: true, composed: true }),
+    const trigger = panels[1]?.shadowRoot?.querySelector<HTMLButtonElement>(
+      '[part~="disclosure-trigger"]',
     );
+    if (!trigger) throw new Error('Missing disclosure trigger');
+
+    trigger.click();
     await settle(zone, panels);
 
     expect(panels.map((panel) => panel.collapsed)).toEqual([true, false, true]);
@@ -245,12 +260,13 @@ describe('lm-panel-zone', () => {
   it('moves focus between stack summaries with the keyboard', async () => {
     const { zone, panels } = createStackZone();
     await settle(zone, panels);
-    const details = panels[0]?.shadowRoot?.querySelector<HTMLElement>('lm-details');
-    const summary = details?.shadowRoot?.querySelector<HTMLElement>('summary');
-    if (!summary) throw new Error('Missing summary');
+    const trigger = panels[0]?.shadowRoot?.querySelector<HTMLElement>(
+      '[part~="disclosure-trigger"]',
+    );
+    if (!trigger) throw new Error('Missing trigger');
     const focusNext = vi.spyOn(panels[1]!, 'focusSummary');
 
-    summary.dispatchEvent(
+    trigger.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true }),
     );
 

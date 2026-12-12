@@ -6763,6 +6763,12 @@ export const components: ComponentDoc[] = [
         "description": "Detach control."
       },
       {
+        "name": "disclosure-trigger",
+        "type": "",
+        "default": "",
+        "description": "The stack disclosure trigger button."
+      },
+      {
         "name": "drag-handle",
         "type": "",
         "default": "",
