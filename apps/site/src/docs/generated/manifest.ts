@@ -1760,6 +1760,12 @@ export const components: ComponentDoc[] = [
         "description": "Explicit engine adapter id. Empty or `textarea` uses the built-in engine."
       },
       {
+        "name": "completion-triggers",
+        "type": "string",
+        "default": "'.'",
+        "description": "Characters that open completions even without a word prefix, besides\nidentifiers. Defaults to `.`."
+      },
+      {
         "name": "dirty",
         "type": "boolean",
         "default": "false",
@@ -1850,6 +1856,18 @@ export const components: ComponentDoc[] = [
         "type": "readonly CodeEditorAdapter[]",
         "default": "[]",
         "description": "Instance engine adapters."
+      },
+      {
+        "name": "completions",
+        "type": "CodeCompletionProvider | undefined",
+        "default": "undefined",
+        "description": "Optional completion provider for the built-in textarea engine. External\nadapters own their completions."
+      },
+      {
+        "name": "completionTriggers",
+        "type": "string",
+        "default": "'.'",
+        "description": "Characters that open completions even without a word prefix, besides\nidentifiers. Defaults to `.`."
       },
       {
         "name": "dirty",
@@ -1968,6 +1986,12 @@ export const components: ComponentDoc[] = [
         "description": "Emitted when the textarea commits a value. Detail: `{ value }`."
       },
       {
+        "name": "lm-completion-insert",
+        "type": "",
+        "default": "",
+        "description": "Emitted when a completion is accepted. Detail: `{ item, value, position }`."
+      },
+      {
         "name": "lm-error",
         "type": "",
         "default": "",
@@ -2024,6 +2048,36 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The editor wrapper."
+      },
+      {
+        "name": "completion",
+        "type": "",
+        "default": "",
+        "description": "Completion popup wrapper."
+      },
+      {
+        "name": "completion-detail",
+        "type": "",
+        "default": "",
+        "description": "Option detail."
+      },
+      {
+        "name": "completion-label",
+        "type": "",
+        "default": "",
+        "description": "Option label."
+      },
+      {
+        "name": "completion-list",
+        "type": "",
+        "default": "",
+        "description": "Completion listbox."
+      },
+      {
+        "name": "completion-option",
+        "type": "",
+        "default": "",
+        "description": "One completion option."
       },
       {
         "name": "dirty",

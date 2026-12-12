@@ -158,6 +158,68 @@ export const codeEditorStyles = css`
     min-block-size: var(--lm-code-editor-min-block);
   }
 
+  .completion {
+    position: absolute;
+    z-index: 5;
+    top: var(--lm-completion-top, 0);
+    left: var(--lm-completion-left, 0);
+    max-inline-size: min(22rem, calc(100% - 0.5rem));
+    overflow: hidden;
+    border: 1px solid var(--lm-color-border, #dfe3ea);
+    border-radius: var(--lm-radius-md, 0.5rem);
+    background: var(--lm-color-surface-raised, #ffffff);
+    box-shadow: var(--lm-shadow-md, 0 8px 24px rgb(16 24 40 / 0.16));
+    color: var(--lm-color-text, #16181d);
+    font-family: var(--lm-font-sans, ui-sans-serif, system-ui, sans-serif);
+    font-size: var(--lm-text-base-size, 0.875rem);
+    line-height: 1.4;
+  }
+
+  .completion[hidden] {
+    display: none;
+  }
+
+  .completion[data-placement='above'] {
+    transform: translateY(-100%);
+  }
+
+  .completion-list {
+    margin: 0;
+    padding: 0.25rem;
+    max-block-size: 12rem;
+    overflow: auto;
+    list-style: none;
+  }
+
+  .completion-option {
+    display: flex;
+    align-items: baseline;
+    gap: var(--lm-space-2, 0.5rem);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--lm-radius-sm, 0.375rem);
+    cursor: pointer;
+  }
+
+  .completion-option[data-active] {
+    background: var(--lm-color-accent-soft, #e8edff);
+  }
+
+  .completion-label {
+    overflow: hidden;
+    font-family: var(--lm-code-font);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .completion-detail {
+    margin-inline-start: auto;
+    overflow: hidden;
+    color: var(--lm-color-text-muted, #5b6472);
+    font-size: 0.75rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   :host([readonly]) .textarea {
     cursor: default;
   }
@@ -198,6 +260,17 @@ export const codeEditorStyles = css`
     .surface,
     .gutter {
       border-color: CanvasText;
+    }
+
+    .completion {
+      border-color: CanvasText;
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    .completion-option[data-active] {
+      background: Highlight;
+      color: HighlightText;
     }
 
     .textarea {

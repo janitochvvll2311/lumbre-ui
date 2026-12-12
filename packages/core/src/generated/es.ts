@@ -19,6 +19,7 @@
 'code.copied': `Copiado`,
 'code.copy': `Copiar código`,
 'code.copyButton': `Copiar`,
+'codeEditor.completions': `Sugerencias`,
 'codeEditor.dirty': `Cambios sin guardar`,
 'codeEditor.engineUnavailable': `Motor de edición no disponible`,
 'codeEditor.label': `Editor de código`,

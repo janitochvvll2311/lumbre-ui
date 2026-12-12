@@ -1,4 +1,5 @@
 import { ReorderGesture, resolveViewport, type ViewportMode } from '@lumbre-ui/core';
+import type { CodeCompletionItem } from '@lumbre-ui/components/code-editor';
 import type {
   LmAccordion,
   LmAlert,
@@ -4351,6 +4352,49 @@ const editorLayout = document.querySelector<LmSelect>('#editor-layout');
 const editorStatus = document.querySelector<HTMLElement>('#editor-status');
 const editorHost = document.querySelector<LmEditor>('#editor-host');
 const editorHostSave = document.querySelector<LmButton>('#editor-host-save');
+
+const EDITOR_COMPLETIONS: Record<string, CodeCompletionItem[]> = {
+  typescript: [
+    { label: 'const', kind: 'keyword', detail: 'keyword' },
+    { label: 'function', kind: 'keyword', detail: 'keyword' },
+    { label: 'return', kind: 'keyword', detail: 'keyword' },
+    { label: 'interface', kind: 'type', detail: 'type' },
+    { label: 'console', kind: 'variable', detail: 'global' },
+    { label: 'document', kind: 'variable', detail: 'global' },
+    { label: 'querySelector', kind: 'function', detail: 'Element' },
+    { label: 'addEventListener', kind: 'function', detail: 'EventTarget' },
+  ],
+  javascript: [
+    { label: 'const', kind: 'keyword', detail: 'keyword' },
+    { label: 'function', kind: 'keyword', detail: 'keyword' },
+    { label: 'return', kind: 'keyword', detail: 'keyword' },
+    { label: 'console', kind: 'variable', detail: 'global' },
+    { label: 'document', kind: 'variable', detail: 'global' },
+    { label: 'addEventListener', kind: 'function', detail: 'EventTarget' },
+  ],
+  json: [
+    { label: 'true', kind: 'constant', detail: 'boolean' },
+    { label: 'false', kind: 'constant', detail: 'boolean' },
+    { label: 'null', kind: 'constant', detail: 'null' },
+  ],
+  css: [
+    { label: 'display', kind: 'property', detail: 'property' },
+    { label: 'grid', kind: 'constant', detail: 'value' },
+    { label: 'flex', kind: 'constant', detail: 'value' },
+    { label: 'color', kind: 'property', detail: 'property' },
+    { label: 'padding', kind: 'property', detail: 'property' },
+  ],
+};
+
+editorDemo?.addEventListener('lm-completion-insert', (event) => {
+  const detail = (event as CustomEvent<{ item: { label: string } }>).detail;
+  if (editorStatus) editorStatus.textContent = `Inserted ${detail.item.label}.`;
+});
+
+if (editorDemo) {
+  editorDemo.completions = ({ language }) =>
+    EDITOR_COMPLETIONS[language]?.map((item) => ({ ...item })) ?? [];
+}
 
 function updateEditorDemo(): void {
   if (!editorDemo || !editorSample || !editorMode || !editorLayout) return;

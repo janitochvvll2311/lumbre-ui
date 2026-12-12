@@ -458,6 +458,10 @@
   <source>Loading</source>
   <target state="translated">Cargando</target>
 </trans-unit>
+<trans-unit id="codeEditor.completions">
+  <source>Completions</source>
+  <target state="translated">Sugerencias</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

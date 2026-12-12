@@ -173,4 +173,83 @@ describe('lm-code-editor in the browser', () => {
     expect(editor.shadowRoot?.querySelector('[part~="gutter"]')).toBeNull();
     expect(textareaOf(editor).scrollWidth).toBeLessThanOrEqual(textareaOf(editor).clientWidth + 2);
   });
+
+  it('anchors the completion listbox to the caret and is axe clean', async () => {
+    const editor = createEditor({
+      value: 'const x\nobj.',
+      completions: () => [{ label: 'map' }, { label: 'filter' }, { label: 'reduce' }],
+    });
+    await editor.updateComplete;
+    const textarea = textareaOf(editor);
+    textarea.focus();
+    textarea.selectionStart = textarea.value.length;
+    textarea.selectionEnd = textarea.value.length;
+
+    textarea.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: ' ',
+        ctrlKey: true,
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      }),
+    );
+    await editor.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    await editor.updateComplete;
+
+    const options = editor.shadowRoot?.querySelectorAll('[role="option"]') ?? [];
+    expect(options).toHaveLength(3);
+    expect(editor.shadowRoot?.querySelector('.editor')?.getAttribute('aria-expanded')).toBe('true');
+
+    const popup = editor.shadowRoot?.querySelector<HTMLElement>('[part~="completion"]');
+    const popupRect = popup?.getBoundingClientRect();
+    const editorRect = editor.getBoundingClientRect();
+    expect(popupRect?.width).toBeGreaterThan(0);
+    expect(popupRect?.left).toBeGreaterThanOrEqual(editorRect.left - 1);
+    expect(popupRect?.right).toBeLessThanOrEqual(editorRect.right + 1);
+
+    for (const theme of ['light', 'dark'] as const) {
+      document.documentElement.dataset.lmTheme = theme;
+      await editor.updateComplete;
+      await expectAxeClean();
+    }
+  });
+
+  it('accepts a completion with the pointer and keeps textarea focus', async () => {
+    const editor = createEditor({
+      value: 'const x\nobj.',
+      completions: () => [{ label: 'map' }, { label: 'filter' }],
+    });
+    await editor.updateComplete;
+    const textarea = textareaOf(editor);
+    textarea.focus();
+    textarea.selectionStart = textarea.value.length;
+    textarea.selectionEnd = textarea.value.length;
+    textarea.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: ' ',
+        ctrlKey: true,
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      }),
+    );
+    await editor.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    await editor.updateComplete;
+
+    const second = editor.shadowRoot?.querySelectorAll<HTMLElement>('[role="option"]')[1];
+    if (!second) throw new Error('Missing completion option');
+    second.dispatchEvent(
+      new MouseEvent('mousedown', { bubbles: true, composed: true, cancelable: true }),
+    );
+    await editor.updateComplete;
+
+    expect(editor.value).toBe('const x\nobj.filter');
+    expect(editor.shadowRoot?.activeElement).toBe(textarea);
+    expect(editor.shadowRoot?.querySelector('.editor')?.getAttribute('aria-expanded')).toBe(
+      'false',
+    );
+  });
 });
