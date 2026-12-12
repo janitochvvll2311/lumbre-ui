@@ -1185,7 +1185,7 @@ const demos = `
         Drag a tab into another section or the editor to relocate it. Drop it outside every zone
         to open it in a floating window, then drag the window over a zone to dock it again.
       </p>
-      <lm-panel-group relocatable reorderable style="block-size: 24rem">
+      <lm-panel-group id="hybrid-group" relocatable reorderable style="block-size: 24rem">
         <lm-panel-group layout="stack" size="34">
           <lm-panel-zone name="hybrid-explorer" label="Explorer" collapsible>
             <lm-panel name="hybrid-files" heading="Files" icon="book-open" closable>
@@ -6999,6 +6999,7 @@ function openDetachedWindow(
   returnTo?: Element | null,
   clientX?: number,
   clientY?: number,
+  group?: Element | null,
 ): void {
   const parent = panel.parentElement;
   const noHeader = panel.noHeader;
@@ -7023,11 +7024,35 @@ function openDetachedWindow(
   detachedPanels.set(windowElement, { panel, noHeader, panelMode, heading, wrapper });
   windowElement.addEventListener('lm-close', () => {
     restoreDetachedState(windowElement, [panel]);
-    const destination = returnTo?.isConnected ? returnTo : parent?.isConnected ? parent : null;
+    const destination = detachedDestination(returnTo, parent, group);
     if (destination) destination.append(panel);
     else panel.remove();
     windowElement.remove();
   });
+}
+
+/**
+ * The source zone may have been removed by the ancestor while the panel lived
+ * in a floating window. Restore into the first live zone of the group, or into
+ * a fresh section when the group has none left.
+ */
+function detachedDestination(
+  returnTo?: Element | null,
+  parent?: Element | null,
+  group?: Element | null,
+): Element | null {
+  for (const element of [returnTo, parent]) {
+    if (element?.isConnected && element.localName === 'lm-panel-zone') return element;
+  }
+  if (!group?.isConnected) return null;
+  const zone = group.querySelector('lm-panel-zone');
+  if (zone) return zone;
+
+  const created = document.createElement('lm-panel-zone') as LmPanelZone;
+  created.name = `restored-${Date.now()}`;
+  created.label = 'Restored';
+  group.append(created);
+  return created;
 }
 
 type ZoneTarget = Element & {
@@ -7240,7 +7265,15 @@ document.addEventListener('lm-panel-detach', (event) => {
       : panel.parentElement?.localName === 'lm-panel-zone'
         ? panel.parentElement
         : null;
-  openDetachedWindow(panel, sourceZone, detail?.clientX, detail?.clientY);
+  openDetachedWindow(panel, sourceZone, detail?.clientX, detail?.clientY, group);
+});
+
+// Authored zones are user markup, so the library never removes them. The app
+// owns the layout: drop a zone as soon as it has no panels left.
+document.querySelector('#hybrid-group')?.addEventListener('lm-zone-panels-change', (event) => {
+  const detail = (event as CustomEvent<{ count?: number }>).detail;
+  if (detail?.count !== 0 || !(event.target instanceof Element)) return;
+  event.target.remove();
 });
 
 document.querySelector('#open-window')?.addEventListener('click', () => {
