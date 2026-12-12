@@ -87,6 +87,7 @@ import {
   htmlHighlighter,
   javascriptHighlighter,
   jsonHighlighter,
+  litHighlighter,
   shellHighlighter,
   sqlHighlighter,
   typescriptHighlighter,
@@ -162,6 +163,7 @@ for (const highlighter of [
   jsonHighlighter,
   cssHighlighter,
   htmlHighlighter,
+  litHighlighter,
   shellHighlighter,
   sqlHighlighter,
   diffHighlighter,
@@ -218,6 +220,20 @@ const CODE_SAMPLES = {
       '  <h1>Lumbre UI</h1>',
       '  <p>Web components for the panel.</p>',
       '</main>',
+    ].join('\n'),
+  },
+  lit: {
+    name: 'greeting.lit',
+    code: [
+      'class Greeting extends LitElement {',
+      '  static styles = css`',
+      '    :host { display: block; }',
+      '  `;',
+      '',
+      '  render() {',
+      '    return html`<p>Hello ${this.name}</p>`;',
+      '  }',
+      '}',
     ].join('\n'),
   },
   shell: {
@@ -1080,6 +1096,7 @@ const demos = `
           <option value="json">JSON · package.json</option>
           <option value="css">CSS · styles.css</option>
           <option value="html">HTML · index.html</option>
+          <option value="lit">Lit · greeting.lit</option>
           <option value="shell">Shell · deploy.sh</option>
           <option value="sql">SQL · query.sql</option>
           <option value="diff">Diff · change.diff</option>

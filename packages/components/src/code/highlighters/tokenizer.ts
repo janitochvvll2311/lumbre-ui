@@ -61,6 +61,7 @@ const DEFAULT_NUMBER =
   /(?:0[xX][\da-fA-F]+|0[bB][01]+|0[oO][0-7]+|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
 const MARKUP_NAME = /[A-Za-z][\w:.-]*/y;
 const MARKUP_ATTRIBUTE = /[A-Za-z_:][\w:.-]*/y;
+const MARKUP_ENTITY = /&(?:[A-Za-z][\w-]*|#\d+|#x[\da-fA-F]+);/g;
 const HASH_COLOR = /#[\da-fA-F]{3,8}\b/y;
 const VARIABLE_NAME = /(?:[A-Za-z_]\w*|\d+|[?@*#!$%-])/y;
 
@@ -138,6 +139,16 @@ function tokenizeDiff(source: string): CodeLine[] {
 function tokenizeMarkup(source: string): CodeLine[] {
   const builder = new TokenBuilder();
   let index = 0;
+
+  function pushText(text: string): void {
+    let last = 0;
+    for (const match of text.matchAll(MARKUP_ENTITY)) {
+      if (match.index > last) builder.pushMultiline('plain', text.slice(last, match.index));
+      builder.push('constant', match[0]);
+      last = match.index + match[0].length;
+    }
+    if (last < text.length) builder.pushMultiline('plain', text.slice(last));
+  }
 
   while (index < source.length) {
     if (source.startsWith('<!--', index)) {
@@ -240,7 +251,7 @@ function tokenizeMarkup(source: string): CodeLine[] {
 
     const nextTag = source.indexOf('<', index + 1);
     const end = nextTag === -1 ? source.length : nextTag;
-    builder.pushMultiline('plain', source.slice(index, end));
+    pushText(source.slice(index, end));
     index = end;
   }
 

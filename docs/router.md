@@ -13,7 +13,7 @@ import { RouterController } from '@lumbre-ui/router';
 
 ## Examples
 
-```ts
+```lit
 import { html, LitElement } from 'lit';
 import { RouterController } from '@lumbre-ui/router';
 
@@ -60,7 +60,7 @@ router.link('/projects/:id', { id: '42' }); // "/projects/42"
 
 Async work before rendering:
 
-```ts
+```lit
 {
   path: '/reports',
   enter: async () => {
@@ -80,7 +80,7 @@ Return `false` from `enter` to skip the route. Redirects use `redirect`:
 
 `children` composes layouts. Child paths are relative to the parent, and all params of the branch are merged into one object; use unique group names across a branch.
 
-```ts
+```lit
 {
   path: '/projects',
   title: 'Projects',
@@ -150,7 +150,7 @@ class AppShell extends LitElement {
 }
 ```
 
-```ts
+```lit
 const markup = collectResultSync(render(html`<app-shell initial-path="/projects/42"></app-shell>`));
 ```
 

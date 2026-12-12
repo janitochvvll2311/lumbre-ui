@@ -5805,6 +5805,14 @@
         },
         {
           "kind": "js",
+          "name": "litHighlighter",
+          "declaration": {
+            "name": "litHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "scssHighlighter",
           "declaration": {
             "name": "scssHighlighter",
@@ -5904,6 +5912,15 @@
             "text": "CodeHighlighter"
           },
           "description": "JSON and JSONC highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "litHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "default": "{ id: 'lit', languages: ['lit'], tokenize: tokenizeLit, }",
+          "description": "Lit `html`/`css` template highlighter."
         },
         {
           "kind": "variable",
@@ -6024,6 +6041,14 @@
           "name": "diffHighlighter",
           "declaration": {
             "name": "diffHighlighter",
+            "module": "packages/components/src/code/highlighters/languages.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "litHighlighter",
+          "declaration": {
+            "name": "litHighlighter",
             "module": "packages/components/src/code/highlighters/languages.ts"
           }
         }

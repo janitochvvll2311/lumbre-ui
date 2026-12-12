@@ -166,6 +166,18 @@ C, C++, PHP, Ruby, Swift, Kotlin, C#, Lua, GraphQL, Dockerfile, INI and HTTP.
 HTML also covers Vue and Astro markup. Languages without a highlighter render as
 plain text.
 
+The nested `lit` highlighter understands Lit templates: TypeScript/JavaScript
+around `html` and `css` tagged templates, HTML markup, `${...}` expressions and
+CSS declarations. It is a router over the existing highlighters — JavaScript to
+TypeScript, markup to HTML, CSS declarations to CSS — not a separate grammar.
+
+```html
+<lm-code language="lit" copy></lm-code>
+<script type="module">
+  document.querySelector('lm-code').code = `const view = html\`<p>\${name}</p>\`;`;
+</script>
+```
+
 ### Events
 
 - `lm-copy` fires after a successful copy. `detail.text` is the source.

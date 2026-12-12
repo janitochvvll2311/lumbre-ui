@@ -114,7 +114,7 @@ default view until the mode is known.
 The table reads `columns` and `rows` as properties. The cards use the same rows
 and the same sort state:
 
-```ts
+```lit
 import { html } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import type { TableColumn } from '@lumbre-ui/components/table';
