@@ -125,6 +125,25 @@ body {
   background: var(--lm-color-surface-sunken);
 }
 
+button.site-button {
+  font: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+button.site-button.primary {
+  background: var(--lm-color-accent);
+}
+
+button.site-button.primary:hover {
+  background: var(--lm-color-accent-hover, var(--lm-color-accent));
+}
+
+.site-page pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .site-button.primary {
   border-color: var(--lm-color-accent);
   background: var(--lm-color-accent);
