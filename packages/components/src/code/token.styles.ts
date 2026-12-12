@@ -18,12 +18,12 @@ export const codeTokenStyles = css`
     --lm-code-header-fg: var(--lm-color-text-muted, #5b6472);
     --lm-code-copy-hover: var(--lm-color-surface-raised, #ffffff);
     --lm-code-keyword: var(--lm-color-accent-text, #2a3f9e);
-    --lm-code-type: var(--lm-color-accent, #4666e0);
+    --lm-code-type: var(--lm-color-accent-text, #2a3f9e);
     --lm-code-string: var(--lm-color-success-text, #0e7a57);
     --lm-code-comment: var(--lm-color-text-muted, #5b6472);
     --lm-code-number: var(--lm-color-warning-text, #8a5a00);
     --lm-code-boolean: var(--lm-color-warning-text, #8a5a00);
-    --lm-code-function: var(--lm-color-accent, #4666e0);
+    --lm-code-function: var(--lm-color-accent-text, #2a3f9e);
     --lm-code-property: var(--lm-color-text, #16181d);
     --lm-code-operator: var(--lm-color-text-muted, #5b6472);
     --lm-code-punctuation: var(--lm-color-text-muted, #5b6472);
