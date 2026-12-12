@@ -127,6 +127,54 @@ function shell(section: Section): TemplateResult {
   `;
 }
 
+const RELOAD_KEY = 'lm-site-chunk-reload';
+
+function readReloadFlag(): boolean {
+  try {
+    return sessionStorage.getItem(RELOAD_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function writeReloadFlag(value: boolean): void {
+  try {
+    if (value) sessionStorage.setItem(RELOAD_KEY, '1');
+    else sessionStorage.removeItem(RELOAD_KEY);
+  } catch {
+    // Session storage can be unavailable; the reload guard is best-effort.
+  }
+}
+
+/**
+ * A chunk request fails when the document outlives the build it was loaded
+ * from (the hashed chunk no longer exists after a deploy) or when the network
+ * drops the request on a flaky mobile connection. Both are fixed by loading
+ * the page again, so recover once before surfacing the error.
+ */
+function isChunkLoadError(error: unknown): boolean {
+  if (!(error instanceof Error) || error.name !== 'TypeError') return false;
+  return /dynamically imported module|importing a module script failed|error loading dynamically imported module/i.test(
+    error.message,
+  );
+}
+
+let reloading = false;
+
+/**
+ * Reloads the page at most once per document and once across documents. Vite
+ * dispatches `vite:preloadError` after a failed import has already settled, so
+ * both paths share the same guard and never start a reload loop.
+ */
+function recoverFromChunkError(): boolean {
+  if (reloading) return true;
+  if (readReloadFlag()) return false;
+  reloading = true;
+  writeReloadFlag(true);
+  window.location.reload();
+  return true;
+}
+
 async function boot(): Promise<void> {
   const path = currentPath();
   if (legacyRedirect(path)) return;
@@ -139,13 +187,38 @@ async function boot(): Promise<void> {
   } else if (section === 'playground') {
     await import('./playground/playground-app.js');
   }
+  writeReloadFlag(false);
 }
 
-void boot().catch((error: unknown) => {
+function showBootError(error: unknown): void {
   const app = document.querySelector<HTMLElement>('#app');
   if (!app) return;
-  app.innerHTML = `<main class="site-page"><h1>Could not start the page</h1><pre></pre></main>`;
+  app.innerHTML = `
+    <main class="site-page">
+      <h1>Could not start the page</h1>
+      <p class="site-lead">
+        The page could not load its code. Check the connection and try again.
+      </p>
+      <div class="site-actions">
+        <button class="site-button primary" type="button">Reload</button>
+      </div>
+      <pre></pre>
+    </main>
+  `;
+  app.querySelector('button')?.addEventListener('click', () => {
+    writeReloadFlag(false);
+    window.location.reload();
+  });
   const pre = app.querySelector('pre');
   if (pre)
     pre.textContent = error instanceof Error ? (error.stack ?? error.message) : String(error);
+}
+
+window.addEventListener('vite:preloadError', () => {
+  recoverFromChunkError();
+});
+
+void boot().catch((error: unknown) => {
+  if (isChunkLoadError(error) && recoverFromChunkError()) return;
+  showBootError(error);
 });
