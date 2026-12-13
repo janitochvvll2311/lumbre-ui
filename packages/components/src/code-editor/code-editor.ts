@@ -414,23 +414,26 @@ export class LmCodeEditor extends EditorShellElement {
           part="status-eol"
           class="status-eol"
           aria-label=${msg('Line endings', { id: 'codeEditor.eol' })}
-          .value=${this.lineEnding}
           ?disabled=${this.readonly || this.busy || Boolean(this.externalAdapter)}
           @change=${this.handleEolChange}
         >
-          <option value="lf">LF</option>
-          <option value="crlf">CRLF</option>
-          <option value="cr">CR</option>
+          <option value="lf" ?selected=${this.lineEnding === 'lf'}>LF</option>
+          <option value="crlf" ?selected=${this.lineEnding === 'crlf'}>CRLF</option>
+          <option value="cr" ?selected=${this.lineEnding === 'cr'}>CR</option>
         </select>
         <select
           part="status-indent"
           class="status-indent"
           aria-label=${msg('Indentation width', { id: 'codeEditor.indentWidth' })}
-          .value=${String(this.indentSize)}
           ?disabled=${Boolean(this.externalAdapter)}
           @change=${this.handleIndentChange}
         >
-          ${widths.map((width) => html`<option value=${String(width)}>${width}</option>`)}
+          ${widths.map(
+            (width) =>
+              html`<option value=${String(width)} ?selected=${width === this.indentSize}>
+                ${width}
+              </option>`,
+          )}
         </select>
         ${
           this.dirty

@@ -843,6 +843,7 @@ describe('lm-code-editor', () => {
     const editor = createEditor({ value: 'a', indentSize: 2 });
     await editor.updateComplete;
     const select = indentSelectOf(editor);
+    expect(select.value).toBe('2');
     expect([...select.options].map((option) => option.value)).toEqual([
       '1',
       '2',
