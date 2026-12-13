@@ -198,9 +198,10 @@ PHP `{$...}`, `${...}` and `$name`, and SCSS `#{...}`. Nested interpolations are
 delegated through the same router with a depth limit.
 
 HTML, Vue and Astro delegate `<script>` and `<style>` bodies to JavaScript or
-TypeScript and CSS, including `lang="ts"`. Astro frontmatter uses TypeScript.
-Markdown fenced blocks delegate to the highlighter registered for their info
-string; without a registration the body stays plain.
+TypeScript and CSS, including `lang="ts"`. Vue `{{...}}` and Astro `{...}`
+template expressions are highlighted as JavaScript or TypeScript, and Astro
+frontmatter uses TypeScript. Markdown fenced blocks delegate to the highlighter
+registered for their info string; without a registration the body stays plain.
 
 `createRoutedHighlighter()` is the opt-in helper for embedded languages. A
 router returns `{ language, start, end }` regions and the helper delegates each

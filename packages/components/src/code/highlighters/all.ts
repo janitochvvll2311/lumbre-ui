@@ -1,4 +1,5 @@
 export {
+  astroHighlighter,
   cssHighlighter,
   diffHighlighter,
   htmlHighlighter,
@@ -9,6 +10,7 @@ export {
   shellHighlighter,
   sqlHighlighter,
   typescriptHighlighter,
+  vueHighlighter,
   xmlHighlighter,
 } from './languages.js';
 export { createCodeHighlighter, type CodeHighlighterDefinition } from './tokenizer.js';
@@ -51,6 +53,7 @@ export { markdownHighlighter } from './markdown.js';
 export { jsxHighlighter, tsxHighlighter } from './jsx.js';
 
 import {
+  astroHighlighter,
   cssHighlighter,
   diffHighlighter,
   htmlHighlighter,
@@ -61,6 +64,7 @@ import {
   shellHighlighter,
   sqlHighlighter,
   typescriptHighlighter,
+  vueHighlighter,
   xmlHighlighter,
 } from './languages.js';
 import { systemsHighlighters } from './systems.js';
@@ -79,6 +83,8 @@ export const allHighlighters = [
   cssHighlighter,
   scssHighlighter,
   htmlHighlighter,
+  vueHighlighter,
+  astroHighlighter,
   xmlHighlighter,
   litHighlighter,
   shellHighlighter,

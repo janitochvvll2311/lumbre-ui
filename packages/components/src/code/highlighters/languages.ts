@@ -306,7 +306,7 @@ const scss: CodeHighlighterDefinition = {
 
 const html: CodeHighlighterDefinition = {
   id: 'html',
-  languages: ['html', 'vue', 'astro'],
+  languages: ['html'],
   markup: true,
   strings: ['"', "'"],
 };
@@ -335,18 +335,73 @@ function markupTagEnd(source: string, index: number): number {
   return -1;
 }
 
+function quotedEnd(source: string, index: number): number {
+  const quote = source.charAt(index);
+  let cursor = index + 1;
+  while (cursor < source.length) {
+    const character = source.charAt(cursor);
+    if (character === '\\') {
+      cursor += 2;
+      continue;
+    }
+    if (character === quote) return cursor + 1;
+    if (quote !== '`' && character === '\n') return cursor;
+    cursor += 1;
+  }
+  return cursor;
+}
+
+function braceEnd(source: string, index: number): number {
+  let depth = 1;
+  let cursor = index + 1;
+  while (cursor < source.length) {
+    const character = source.charAt(cursor);
+    if (character === '"' || character === "'" || character === '`') {
+      cursor = quotedEnd(source, cursor);
+      continue;
+    }
+    if (character === '{') depth += 1;
+    else if (character === '}') {
+      depth -= 1;
+      if (depth === 0) return cursor + 1;
+    }
+    cursor += 1;
+  }
+  return source.length;
+}
+
+function mustacheEnd(source: string, index: number): number {
+  let depth = 0;
+  let cursor = index + 2;
+  while (cursor < source.length) {
+    const character = source.charAt(cursor);
+    if (character === '"' || character === "'" || character === '`') {
+      cursor = quotedEnd(source, cursor);
+      continue;
+    }
+    if (character === '{') depth += 1;
+    else if (character === '}') {
+      if (depth > 0) depth -= 1;
+      else if (source.charAt(cursor + 1) === '}') return cursor + 2;
+    }
+    cursor += 1;
+  }
+  return source.length;
+}
+
+type MarkupMode = 'html' | 'vue' | 'astro';
+
 /**
- * Finds `<script>` and `<style>` bodies in HTML, Vue and Astro documents.
- *
- * The region starts after the opening `>` and ends before the closing tag, so
- * the markup highlighter still owns the tags themselves.
+ * Finds `<script>`/`<style>` bodies plus the template expressions of Vue and
+ * Astro. Region starts after the opening `>` so the markup tokenizer still owns
+ * the tags; Vue `{{...}}` and Astro `{...}` delimiters stay as operators.
  */
-function markupRegions(source: string): CodeRegion[] {
+function markupRegions(source: string, mode: MarkupMode): CodeRegion[] {
   const regions: CodeRegion[] = [];
   let index = 0;
 
   while (index < source.length) {
-    if (index === 0 && source.startsWith('---')) {
+    if (mode === 'astro' && index === 0 && source.startsWith('---')) {
       const end = source.indexOf('\n---', 3);
       if (end !== -1) {
         regions.push({ language: 'typescript', start: 4, end });
@@ -361,29 +416,60 @@ function markupRegions(source: string): CodeRegion[] {
       continue;
     }
 
-    const match = /^<(script|style)\b/i.exec(source.slice(index));
-    if (!match) {
-      index += 1;
+    if (source.charAt(index) === '<') {
+      const match = /^<(script|style)\b/i.exec(source.slice(index));
+      if (match) {
+        const name = match[1]!.toLowerCase();
+        const openEnd = markupTagEnd(source, index + match[0].length);
+        if (openEnd < 0) break;
+
+        const closing = new RegExp(`</${name}\\s*>`, 'i').exec(source.slice(openEnd));
+        const end = closing ? openEnd + closing.index : source.length;
+        if (end > openEnd) {
+          const attributes = source.slice(index, openEnd);
+          const language =
+            name === 'style'
+              ? 'css'
+              : /(?:lang|type)\s*=\s*["'](?:ts|typescript|text\/typescript)/i.test(attributes)
+                ? 'typescript'
+                : 'javascript';
+          regions.push({ language, start: openEnd, end });
+        }
+        index = closing ? end + closing[0].length : source.length;
+        continue;
+      }
+
+      const next = source.charAt(index + 1);
+      if (next === '/' || next === '!' || next === '?' || /[A-Za-z]/.test(next)) {
+        const end = markupTagEnd(source, index + 1);
+        index = end < 0 ? source.length : end;
+        continue;
+      }
+    }
+
+    if (mode === 'vue' && source.startsWith('{{', index)) {
+      const end = mustacheEnd(source, index);
+      if (end > index + 2) {
+        regions.push({ start: index, end: index + 2, token: 'operator' });
+        regions.push({ language: 'javascript', start: index + 2, end: end - 2 });
+        regions.push({ start: end - 2, end, token: 'operator' });
+      }
+      index = end;
       continue;
     }
 
-    const name = match[1]!.toLowerCase();
-    const openEnd = markupTagEnd(source, index + match[0].length);
-    if (openEnd < 0) break;
-
-    const closing = new RegExp(`</${name}\\s*>`, 'i').exec(source.slice(openEnd));
-    const end = closing ? openEnd + closing.index : source.length;
-    if (end > openEnd) {
-      const attributes = source.slice(index, openEnd);
-      const language =
-        name === 'style'
-          ? 'css'
-          : /(?:lang|type)\s*=\s*["'](?:ts|typescript|text\/typescript)/i.test(attributes)
-            ? 'typescript'
-            : 'javascript';
-      regions.push({ language, start: openEnd, end });
+    if (mode === 'astro' && source.charAt(index) === '{') {
+      const end = braceEnd(source, index);
+      if (end > index + 1) {
+        regions.push({ start: index, end: index + 1, token: 'operator' });
+        regions.push({ language: 'typescript', start: index + 1, end: end - 1 });
+        regions.push({ start: end - 1, end, token: 'operator' });
+      }
+      index = end;
+      continue;
     }
-    index = closing ? end + closing[0].length : source.length;
+
+    index += 1;
   }
 
   return regions;
@@ -730,19 +816,44 @@ export const jsonHighlighter: CodeHighlighter = createCodeHighlighter(json);
 export const cssHighlighter: CodeHighlighter = createCodeHighlighter(css);
 /** SCSS highlighter. */
 export const scssHighlighter: CodeHighlighter = createCodeHighlighter(scss);
-/** HTML, Vue and Astro highlighter with embedded script and style regions. */
+const htmlBase = createCodeHighlighter(html);
+
+function resolveMarkupLanguage(language: string): CodeHighlighter {
+  return language === 'css'
+    ? cssHighlighter
+    : language === 'typescript'
+      ? typescriptHighlighter
+      : javascriptHighlighter;
+}
+
+/** HTML highlighter with embedded script and style regions. */
 export const htmlHighlighter: CodeHighlighter = createRoutedHighlighter({
   id: 'html',
-  languages: ['html', 'vue', 'astro'],
-  route: markupRegions,
-  fallback: createCodeHighlighter(html),
+  languages: ['html'],
+  route: (code) => markupRegions(code, 'html'),
+  fallback: htmlBase,
   fallbackLanguage: 'html',
-  resolve: (language) =>
-    language === 'css'
-      ? cssHighlighter
-      : language === 'typescript'
-        ? typescriptHighlighter
-        : javascriptHighlighter,
+  resolve: resolveMarkupLanguage,
+});
+
+/** Vue highlighter with script/style and `{{...}}` template regions. */
+export const vueHighlighter: CodeHighlighter = createRoutedHighlighter({
+  id: 'vue',
+  languages: ['vue'],
+  route: (code) => markupRegions(code, 'vue'),
+  fallback: htmlBase,
+  fallbackLanguage: 'html',
+  resolve: resolveMarkupLanguage,
+});
+
+/** Astro highlighter with frontmatter, script/style and `{...}` regions. */
+export const astroHighlighter: CodeHighlighter = createRoutedHighlighter({
+  id: 'astro',
+  languages: ['astro'],
+  route: (code) => markupRegions(code, 'astro'),
+  fallback: htmlBase,
+  fallbackLanguage: 'html',
+  resolve: resolveMarkupLanguage,
 });
 /** XML highlighter. */
 export const xmlHighlighter: CodeHighlighter = createCodeHighlighter(xml);

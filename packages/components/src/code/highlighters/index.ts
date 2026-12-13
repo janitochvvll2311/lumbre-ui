@@ -1,4 +1,5 @@
 export {
+  astroHighlighter,
   cssHighlighter,
   diffHighlighter,
   htmlHighlighter,
@@ -9,6 +10,7 @@ export {
   shellHighlighter,
   sqlHighlighter,
   typescriptHighlighter,
+  vueHighlighter,
   xmlHighlighter,
 } from './languages.js';
 export {
