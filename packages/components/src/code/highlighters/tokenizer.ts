@@ -413,6 +413,12 @@ function collectInterpolated(
       cursor += 2;
       continue;
     }
+    if (pattern.doubled && source.startsWith(close, cursor)) {
+      if (source.startsWith(close, cursor + close.length)) {
+        cursor += close.length * 2;
+        continue;
+      }
+    }
     if (source.startsWith(close, cursor)) {
       pushRegion(regions, literalStart, cursor, 'string');
       pushRegion(regions, cursor, cursor + close.length, 'punctuation');
