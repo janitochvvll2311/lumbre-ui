@@ -138,6 +138,18 @@ describe('opt-in highlighter catalog', () => {
     ).toBe(true);
   });
 
+  it('starts JSX after return and throw keywords', () => {
+    const code = 'function f() { return <div>{name}</div>; }';
+    const lines = tsxHighlighter.tokenize(code, 'tsx');
+
+    expect(text(lines)).toBe(code);
+    expect(
+      tokens(lines)
+        .filter((token) => token.type === 'tag')
+        .map((token) => token.value),
+    ).toEqual(['div', 'div']);
+  });
+
   it('highlights systems keywords, types and directives', () => {
     const rust = rustHighlighter.tokenize('fn main() -> i32 { 0 }', 'rust');
     expect(tokens(rust).some((token) => token.type === 'keyword' && token.value === 'fn')).toBe(

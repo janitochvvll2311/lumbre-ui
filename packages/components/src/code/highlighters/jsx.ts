@@ -42,7 +42,7 @@ function jsxAllowed(source: string, index: number): boolean {
   const previous = source.charAt(cursor);
   if ('([{,;:=!&|?+-*%^~<>'.includes(previous)) return true;
   if (!/[A-Za-z_$]/.test(previous)) return false;
-  return JSX_PREFIX_WORDS.has(previousWord(source, cursor));
+  return JSX_PREFIX_WORDS.has(previousWord(source, cursor + 1));
 }
 
 function regexAllowed(source: string, index: number): boolean {
