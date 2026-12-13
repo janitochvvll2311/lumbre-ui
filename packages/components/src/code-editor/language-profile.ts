@@ -1,9 +1,9 @@
 /**
  * Shared lexical profiles for the opt-in editor language services.
  *
- * They describe only comments and strings: enough to skip opaque regions
- * without shipping a parser. Diagnostics and document symbols keep their own
- * language-specific rules on top of this table.
+ * They describe only comments, strings and a few opaque regions: enough to
+ * skip lexical constructs without shipping a parser. Diagnostics and document
+ * symbols keep their own language-specific rules on top of this table.
  */
 
 /** String or character literal delimiters. */
@@ -39,15 +39,47 @@ export interface CodeLanguageProfile {
   fences?: boolean;
   /** Scans unified diff hunk headers. */
   diff?: boolean;
+  /** Skips JavaScript and TypeScript regular expression literals. */
+  regex?: boolean;
+  /** Block comments can nest, as in Rust, Swift and Kotlin. */
+  nestedBlockComments?: boolean;
+  /** Heredoc forms supported by the language. */
+  heredocs?: 'shell' | 'php' | 'ruby';
+  /** Skips Lua long bracket strings and long comments. */
+  longBrackets?: boolean;
+  /** Skips raw string forms with a language-specific syntax. */
+  rawStrings?: 'rust' | 'cpp' | 'csharp' | 'swift';
+  /** Skips preprocessor directives, including backslash continuations. */
+  preprocessor?: boolean;
+  /** Treats the contents of `url(...)` as opaque. */
+  cssUrl?: boolean;
+  /** Masks YAML block scalar bodies. */
+  blockScalars?: 'yaml';
+  /** Distinguishes Rust character literals from lifetimes. */
+  charLiterals?: boolean;
+  /** Skips Ruby percent literals such as `%q{}` and `%w[]`. */
+  percentLiterals?: boolean;
+  /** Skips Ruby `=begin`/`=end` comments. */
+  embeddedComments?: boolean;
+  /** Skips PostgreSQL dollar-quoted strings. */
+  dollarStrings?: boolean;
 }
 
 const SINGLE_QUOTE: CodeStringRule = { open: "'", close: "'", escape: true };
 const DOUBLE_QUOTE: CodeStringRule = { open: '"', close: '"', escape: true };
 const SQL_SINGLE_QUOTE: CodeStringRule = { open: "'", close: "'", escape: true, doubled: true };
+const YAML_SINGLE_QUOTE: CodeStringRule = { open: "'", close: "'", doubled: true };
+const LITERAL_SINGLE_QUOTE: CodeStringRule = { open: "'", close: "'" };
 const BACKTICK: CodeStringRule = { open: '`', close: '`', escape: true, multiline: true };
 const RAW_BACKTICK: CodeStringRule = { open: '`', close: '`', multiline: true };
 const TRIPLE_DOUBLE: CodeStringRule = { open: '"""', close: '"""', escape: true, multiline: true };
 const TRIPLE_SINGLE: CodeStringRule = { open: "'''", close: "'''", escape: true, multiline: true };
+const LITERAL_TRIPLE_SINGLE: CodeStringRule = {
+  open: "'''",
+  close: "'''",
+  multiline: true,
+};
+const C_SHARP_RAW: CodeStringRule = { open: '"""', close: '"""', multiline: true };
 
 const C_BLOCK: CodeCommentRule = { open: '/*', close: '*/' };
 
@@ -63,9 +95,9 @@ function cLike(
 }
 
 const PROFILES: Record<string, CodeLanguageProfile> = {
-  javascript: cLike([SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK]),
-  typescript: cLike([SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK]),
-  lit: cLike([SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK]),
+  javascript: { ...cLike([SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK]), regex: true },
+  typescript: { ...cLike([SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK]), regex: true },
+  lit: { ...cLike([SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK]), regex: true },
   json: {
     lineComments: ['//'],
     blockComments: [C_BLOCK],
@@ -76,36 +108,45 @@ const PROFILES: Record<string, CodeLanguageProfile> = {
   xml: { markup: true },
   vue: { markup: true },
   astro: { markup: true },
-  css: { blockComments: [C_BLOCK], strings: [SINGLE_QUOTE, DOUBLE_QUOTE], brackets: true },
+  css: {
+    blockComments: [C_BLOCK],
+    strings: [SINGLE_QUOTE, DOUBLE_QUOTE],
+    brackets: true,
+    cssUrl: true,
+  },
   scss: {
     lineComments: ['//'],
     blockComments: [C_BLOCK],
     strings: [SINGLE_QUOTE, DOUBLE_QUOTE],
     brackets: true,
+    cssUrl: true,
   },
   markdown: { fences: true },
   shell: {
     lineComments: ['#'],
     lineCommentBoundary: true,
-    strings: [SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK],
+    strings: [LITERAL_SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK],
     brackets: true,
+    heredocs: 'shell',
   },
   sql: {
     lineComments: ['--'],
     blockComments: [C_BLOCK],
     strings: [SQL_SINGLE_QUOTE, DOUBLE_QUOTE],
     brackets: true,
+    dollarStrings: true,
   },
   yaml: {
     lineComments: ['#'],
     lineCommentBoundary: true,
-    strings: [SQL_SINGLE_QUOTE, DOUBLE_QUOTE],
+    strings: [YAML_SINGLE_QUOTE, DOUBLE_QUOTE],
     brackets: true,
+    blockScalars: 'yaml',
   },
   toml: {
     lineComments: ['#'],
     lineCommentBoundary: true,
-    strings: [TRIPLE_DOUBLE, TRIPLE_SINGLE, SINGLE_QUOTE, DOUBLE_QUOTE],
+    strings: [TRIPLE_DOUBLE, LITERAL_TRIPLE_SINGLE, LITERAL_SINGLE_QUOTE, DOUBLE_QUOTE],
     brackets: true,
   },
   diff: { diff: true },
@@ -115,7 +156,12 @@ const PROFILES: Record<string, CodeLanguageProfile> = {
     strings: [TRIPLE_DOUBLE, TRIPLE_SINGLE, SINGLE_QUOTE, DOUBLE_QUOTE],
     brackets: true,
   },
-  rust: cLike([DOUBLE_QUOTE]),
+  rust: {
+    ...cLike([DOUBLE_QUOTE]),
+    nestedBlockComments: true,
+    rawStrings: 'rust',
+    charLiterals: true,
+  },
   go: {
     lineComments: ['//'],
     blockComments: [C_BLOCK],
@@ -123,34 +169,46 @@ const PROFILES: Record<string, CodeLanguageProfile> = {
     brackets: true,
   },
   java: cLike(),
-  c: cLike(),
-  cpp: cLike(),
-  csharp: cLike(),
+  c: { ...cLike(), preprocessor: true, rawStrings: 'cpp' },
+  cpp: { ...cLike(), preprocessor: true, rawStrings: 'cpp' },
+  csharp: {
+    ...cLike([C_SHARP_RAW, SINGLE_QUOTE, DOUBLE_QUOTE]),
+    rawStrings: 'csharp',
+  },
   php: {
     lineComments: ['//', '#'],
     lineCommentBoundary: true,
     blockComments: [C_BLOCK],
     strings: [SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK],
     brackets: true,
+    heredocs: 'php',
   },
   ruby: {
     lineComments: ['#'],
     lineCommentBoundary: true,
     strings: [SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK],
     brackets: true,
+    heredocs: 'ruby',
+    percentLiterals: true,
+    embeddedComments: true,
   },
   swift: {
     lineComments: ['//'],
     blockComments: [C_BLOCK],
     strings: [TRIPLE_DOUBLE, DOUBLE_QUOTE],
     brackets: true,
+    nestedBlockComments: true,
+    rawStrings: 'swift',
   },
-  kotlin: cLike([TRIPLE_DOUBLE, SINGLE_QUOTE, DOUBLE_QUOTE]),
+  kotlin: {
+    ...cLike([TRIPLE_DOUBLE, SINGLE_QUOTE, DOUBLE_QUOTE]),
+    nestedBlockComments: true,
+  },
   lua: {
     lineComments: ['--'],
-    blockComments: [{ open: '--[[', close: ']]' }],
     strings: [SINGLE_QUOTE, DOUBLE_QUOTE],
     brackets: true,
+    longBrackets: true,
   },
   graphql: {
     lineComments: ['#'],
@@ -162,7 +220,7 @@ const PROFILES: Record<string, CodeLanguageProfile> = {
     lineComments: ['#'],
     lineCommentBoundary: true,
     strings: [SINGLE_QUOTE, DOUBLE_QUOTE],
-    brackets: true,
+    brackets: false,
   },
   ini: {
     lineComments: [';', '#'],
@@ -174,7 +232,7 @@ const PROFILES: Record<string, CodeLanguageProfile> = {
     lineComments: ['#'],
     lineCommentBoundary: true,
     strings: [SINGLE_QUOTE, DOUBLE_QUOTE],
-    brackets: true,
+    brackets: false,
   },
   plaintext: { brackets: false },
 };

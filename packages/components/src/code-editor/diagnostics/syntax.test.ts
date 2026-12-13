@@ -54,6 +54,55 @@ describe('syntaxDiagnostics', () => {
     expect(errors('go', 'const view = `{ "a": 1 }`')).toBe(0);
   });
 
+  it('skips regular expressions, templates and numeric separators', () => {
+    expect(errors('javascript', 'const re = /\\)/; const ok = (1);')).toBe(0);
+    expect(errors('typescript', 'const re = /[/(]/g; const n = 1_000;')).toBe(0);
+    expect(errors('javascript', 'const view = `x ${value + (1)}`;')).toBe(0);
+    expect(errors('javascript', 'const divisor = total / count / 2;')).toBe(0);
+  });
+
+  it('skips raw, long and heredoc literals', () => {
+    expect(errors('rust', "fn f() { let c = ')'; let label: &'a str = \"x\"; }")).toBe(0);
+    expect(errors('rust', 'let pattern = r#"\\)"#;')).toBe(0);
+    expect(errors('cpp', 'auto text = R"x( )"s;')).toBe(0);
+    expect(errors('csharp', 'var path = @"C:\\";')).toBe(0);
+    expect(errors('lua', 'local text = [[ ( ]]')).toBe(0);
+    expect(errors('lua', '--[==[ ( ]==]\nlocal value = 1')).toBe(0);
+    expect(errors('shell', 'cat <<EOF\n( unbalanced\nEOF\n')).toBe(0);
+    expect(errors('shell', "echo 'C:\\path'")).toBe(0);
+    expect(errors('php', '$x = <<<EOT\n{\nEOT;\n')).toBe(0);
+    expect(errors('ruby', 'text = %q{ ( }\nnote = <<~EOS\n{\nEOS\n')).toBe(0);
+    expect(errors('sql', 'SELECT $$ ( $$;')).toBe(0);
+  });
+
+  it('skips language-specific opaque regions', () => {
+    expect(errors('yaml', 'script: |\n  echo (\n')).toBe(0);
+    expect(errors('yaml', 'script: >-\n  echo {\n')).toBe(0);
+    expect(errors('yaml', 'script: |2-\n  echo (\n')).toBe(0);
+    expect(errors('yaml', 'script: | # note\n  echo (\n')).toBe(0);
+    expect(errors('yaml', 'url: "a#b"\nvalue: key > other\n')).toBe(0);
+    expect(errors('toml', "path = 'C:\\'\n")).toBe(0);
+    expect(errors('ruby', '=begin\n(\n=end\n')).toBe(0);
+    expect(errors('c', '#define OPEN (\nint value = 1;')).toBe(0);
+    expect(errors('c', '#define OPEN ( \\\n  1\nint value = 1;')).toBe(0);
+    expect(errors('css', 'a { background: url(data:image/svg+xml;utf8,<svg>(x)</svg>) }')).toBe(0);
+    expect(errors('makefile', 'build:\n\techo (\n')).toBe(0);
+    expect(errors('dockerfile', 'RUN echo (\n')).toBe(0);
+  });
+
+  it('detects nested comments', () => {
+    expect(messages('rust', '/* a /* b */')).toEqual([
+      expect.stringContaining('Unterminated comment'),
+    ]);
+    expect(messages('swift', '/* a /* b */')).toEqual([
+      expect.stringContaining('Unterminated comment'),
+    ]);
+    expect(messages('kotlin', '/* a /* b */')).toEqual([
+      expect.stringContaining('Unterminated comment'),
+    ]);
+    expect(errors('rust', '/* a /* b */ c */')).toBe(0);
+  });
+
   it('reports unterminated strings and comments', () => {
     expect(messages('typescript', "const text = 'open;")).toEqual([
       expect.stringContaining('Unterminated string'),
@@ -86,6 +135,10 @@ describe('syntaxDiagnostics', () => {
     expect(messages('html', '<div class="open>')).toEqual([
       expect.stringContaining('Unterminated attribute value'),
     ]);
+    expect(messages('html', '<div class="closed"')).toEqual([
+      expect.stringContaining('Unterminated tag'),
+    ]);
+    expect(messages('html', '<div')).toEqual([expect.stringContaining('Unterminated tag')]);
   });
 
   it('validates Markdown fences and diff hunks', () => {

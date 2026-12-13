@@ -171,9 +171,17 @@ catalog: unterminated strings and comments, unbalanced delimiters, unclosed or
 mismatched HTML/XML tags, unclosed Markdown fences and invalid diff hunks. It
 does not perform semantic validation (types, undefined names, imports).
 
-The checks are lexical: delimiters inside JavaScript/TypeScript regex literals or
-Rust character literals are not recognized as opaque, so a delimiter there can be
-reported. Use a parser-backed provider when exact diagnostics are required.
+The lexical scanner skips the opaque regions it can recognize without a parser:
+JavaScript/TypeScript regular expressions, Rust character literals and
+lifetimes, raw and long strings, heredocs, C# verbatim and raw strings, YAML
+block scalars, TOML literal strings, CSS `url(...)`, SQL dollar-quoted strings
+and nested comments in Rust, Swift and Kotlin. Makefile and Dockerfile content
+is line-oriented, so delimiter balance is not checked there.
+
+It is still lexical, not a parser. It does not validate embedded languages
+(HTML `script`/`style` or Markdown fences), JSX/TSX expressions, YAML
+indentation or semantic rules such as types, imports and undefined names. Use a
+parser-backed provider when exact diagnostics are required.
 
 Pass a canonical language id to pin the provider, or provide your own:
 

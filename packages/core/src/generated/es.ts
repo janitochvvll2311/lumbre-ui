@@ -37,6 +37,7 @@
 'codeEditor.syntax.unterminatedAttribute': `Valor de atributo sin cerrar`,
 'codeEditor.syntax.unterminatedComment': `Comentario sin cerrar`,
 'codeEditor.syntax.unterminatedString': `Cadena sin cerrar`,
+'codeEditor.syntax.unterminatedTag': `Etiqueta sin terminar`,
 'codeEditor.warnings': `Advertencias`,
 'colorPicker.alpha': `Alfa`,
 'colorPicker.areaLabel': `Saturación y brillo`,

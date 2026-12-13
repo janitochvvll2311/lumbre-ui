@@ -143,6 +143,34 @@ describe('built-in highlighters', () => {
     expect(has(lines, 'property', 'value')).toBe(true);
   });
 
+  it('highlights JavaScript regex literals and numeric separators', () => {
+    const lines = javascriptHighlighter.tokenize(
+      'const re = /ab+c/gi; const n = 1_000; const hex = 0xFF_FF; const big = 42n;',
+      'javascript',
+    );
+
+    expect(has(lines, 'regex', '/ab+c/gi')).toBe(true);
+    expect(has(lines, 'number', '1_000')).toBe(true);
+    expect(has(lines, 'number', '0xFF_FF')).toBe(true);
+    expect(has(lines, 'number', '42n')).toBe(true);
+    expect(has(lines, 'operator', '/')).toBe(false);
+  });
+
+  it('keeps single and double quoted strings on one line', () => {
+    const lines = javascriptHighlighter.tokenize("const a = 'open\nconst b = 2;", 'javascript');
+
+    expect(has(lines, 'string', "'open")).toBe(true);
+    expect(has(lines, 'keyword', 'const')).toBe(true);
+    expect(lines[1]?.some((token) => token.type === 'string')).toBe(false);
+  });
+
+  it('allows template strings to span lines', () => {
+    const lines = javascriptHighlighter.tokenize('const t = `a\nb`;', 'javascript');
+
+    expect(has(lines, 'string', '`a')).toBe(true);
+    expect(has(lines, 'string', 'b`')).toBe(true);
+  });
+
   it('highlights TypeScript keywords and primitive types', () => {
     const lines = typescriptHighlighter.tokenize(SAMPLES[1]![3], 'typescript');
 

@@ -506,6 +506,10 @@
   <source>Unclosed tag</source>
   <target state="translated">Etiqueta sin cerrar</target>
 </trans-unit>
+<trans-unit id="codeEditor.syntax.unterminatedTag">
+  <source>Unterminated tag</source>
+  <target state="translated">Etiqueta sin terminar</target>
+</trans-unit>
 <trans-unit id="codeEditor.syntax.unclosedFence">
   <source>Unclosed code fence</source>
   <target state="translated">Bloque de código sin cerrar</target>
