@@ -160,7 +160,7 @@ surface.
 ### Language catalog
 
 The built-in highlighter entry ships JavaScript, TypeScript, JSON, CSS, SCSS,
-HTML, XML, Shell, SQL and Diff. The language resolver also recognizes common
+HTML, XML, Shell, SQL, Diff and Lit. The language resolver also recognizes common
 ids, extensions and MIME types for Markdown, YAML, TOML, Python, Rust, Go, Java,
 C, C++, PHP, Ruby, Swift, Kotlin, C#, Lua, GraphQL, Dockerfile, INI and HTTP.
 HTML also covers Vue and Astro markup. Languages without a highlighter render as

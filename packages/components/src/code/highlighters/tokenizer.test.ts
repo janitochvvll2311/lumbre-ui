@@ -289,6 +289,69 @@ describe('built-in highlighters', () => {
     expect(tokens.some((token) => token.type === 'property' && token.value === 'color')).toBe(true);
   });
 
+  it('keeps nested Lit templates inside expressions', () => {
+    const code = 'const view = html`<ul>${items.map((item) => html`<li>${item}</li>`)}</ul>`;';
+    const lines = litHighlighter.tokenize(code, 'lit');
+
+    expect(text(lines)).toBe(code);
+    expect(lines.length).toBe(1);
+    expect(
+      lines
+        .flat()
+        .filter((token) => token.type === 'tag')
+        .map((token) => token.value),
+    ).toEqual(['ul', 'li', 'li', 'ul']);
+  });
+
+  it('ignores template delimiters inside expression strings and comments', () => {
+    const code =
+      'const view = html`<p>${format("}") /* ${notATemplate} */}</p>`;' +
+      '\nconst other = html`<p>${value}</p>`;';
+    const lines = litHighlighter.tokenize(code, 'lit');
+    const tokens = lines.flat();
+
+    expect(text(lines)).toBe(code);
+    expect(tokens.filter((token) => token.type === 'tag').map((token) => token.value)).toEqual([
+      'p',
+      'p',
+      'p',
+      'p',
+    ]);
+    expect(tokens.some((token) => token.type === 'function' && token.value === 'format')).toBe(
+      true,
+    );
+  });
+
+  it('keeps multiline Lit expressions and tags highlighted', () => {
+    const code = [
+      'const view = html`',
+      '  <div',
+      '    class="card"',
+      '  >',
+      '    ${items',
+      '      .map((item) => item.label)}',
+      '  </div>',
+      '`;',
+    ].join('\n');
+    const lines = litHighlighter.tokenize(code, 'lit');
+
+    expect(text(lines)).toBe(code);
+    expect(lines.length).toBe(code.split('\n').length);
+    expect(has(lines, 'attribute', 'class')).toBe(true);
+    expect(has(lines, 'string', '"card"')).toBe(true);
+    expect(has(lines, 'tag', 'div')).toBe(true);
+    expect(has(lines, 'function', 'map')).toBe(true);
+  });
+
+  it('treats untagged templates as JavaScript and keeps them intact', () => {
+    const code = 'const greet = `Hello ${name}`;\nconst note = greeting;';
+    const lines = litHighlighter.tokenize(code, 'lit');
+
+    expect(text(lines)).toBe(code);
+    expect(lines.flat().some((token) => token.type === 'tag')).toBe(false);
+    expect(has(lines, 'keyword', 'const')).toBe(true);
+  });
+
   it('lets the HTML highlighter cover Vue and Astro markup', () => {
     expect(htmlHighlighter.languages).toEqual(expect.arrayContaining(['vue', 'astro']));
 
