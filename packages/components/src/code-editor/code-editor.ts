@@ -5,7 +5,7 @@ import { msg } from '@lumbre-ui/core/i18n';
 import { EditorShellElement } from '../editor/editor-shell.js';
 import { editorShellStyles } from '../editor/editor-shell.styles.js';
 import { getCodeLanguageLabel, resolveCodeLanguage } from '../code/language.js';
-import { renderGutter, renderTokenLines, tokenizeCode } from '../code/surface.js';
+import { renderGutter, tokenizeCode } from '../code/surface.js';
 import { resolveCodeHighlighter, type CodeHighlighter } from '../code/tokens.js';
 import { codeTokenStyles } from '../code/token.styles.js';
 import {
@@ -25,6 +25,15 @@ import {
   type CodeCompletionItem,
   type CodeCompletionProvider,
 } from './completion.js';
+import {
+  decorateCodeLines,
+  normalizeCodeDiagnostics,
+  type CodeDiagnostic,
+  type CodeDiagnosticEventDetail,
+  type CodeDiagnosticProvider,
+  type CodeDiagnosticSeverity,
+  type DecoratedCodeToken,
+} from './diagnostic.js';
 import { codeEditorStyles } from './code-editor.styles.js';
 
 /** Tab behavior when the textarea has focus. */
@@ -89,6 +98,7 @@ export interface CodeEditorSaveDetail {
  * @part status - Status row.
  * @part status-language - Resolved language label.
  * @part status-position - Line and column.
+ * @part diagnostic-count - Error and warning counters in the status row.
  * @part dirty - Unsaved-changes indicator.
  *
  * @cssprop --lm-code-editor-min-block - Minimum editing height.
@@ -111,6 +121,8 @@ export interface CodeEditorSaveDetail {
  * @fires lm-selection-change - Emitted when the selection changes.
  * @fires lm-completion-insert - Emitted when a completion is accepted. Detail:
  * `{ item, value, position }`.
+ * @fires lm-diagnostic - Emitted when diagnostics are recalculated. Detail:
+ * `{ diagnostics }`.
  * @fires lm-error - Emitted when a requested adapter cannot mount.
  */
 export class LmCodeEditor extends EditorShellElement {
@@ -132,6 +144,7 @@ export class LmCodeEditor extends EditorShellElement {
     adapters: { attribute: false },
     completions: { attribute: false },
     completionTriggers: { attribute: 'completion-triggers', type: String },
+    diagnostics: { attribute: false },
   };
 
   /** Current source value. */
@@ -168,6 +181,11 @@ export class LmCodeEditor extends EditorShellElement {
    * identifiers. Defaults to `.`.
    */
   declare completionTriggers: string;
+  /**
+   * Optional diagnostic provider for the built-in textarea engine. External
+   * adapters own their diagnostics.
+   */
+  declare diagnostics: CodeDiagnosticProvider | undefined;
 
   private selectionState: CodeEditorSelection = { start: 0, end: 0, line: 1, column: 1 };
   private initialValue = '';
@@ -196,6 +214,10 @@ export class LmCodeEditor extends EditorShellElement {
   private completionToken = 0;
   private completionTimer: ReturnType<typeof setTimeout> | undefined;
   private readonly completionListId = createId('lm-code-editor-completions');
+  private diagnosticItems: CodeDiagnostic[] = [];
+  private diagnosticToken = 0;
+  private diagnosticTimer: ReturnType<typeof setTimeout> | undefined;
+  private readonly diagnosticSummaryId = createId('lm-code-editor-diagnostics');
 
   constructor() {
     super();
@@ -213,6 +235,7 @@ export class LmCodeEditor extends EditorShellElement {
     this.adapters = [];
     this.completions = undefined;
     this.completionTriggers = '.';
+    this.diagnostics = undefined;
   }
 
   /** Resolved canonical language id. */
@@ -246,6 +269,15 @@ export class LmCodeEditor extends EditorShellElement {
     this.dirty = false;
     this.session?.setValue(this.value);
     this.requestUpdate();
+  }
+
+  /** Runs the diagnostic provider immediately and refreshes the overlay. */
+  refreshDiagnostics(): void {
+    if (this.diagnosticTimer) {
+      clearTimeout(this.diagnosticTimer);
+      this.diagnosticTimer = undefined;
+    }
+    void this.requestDiagnostics();
   }
 
   private get textarea(): HTMLTextAreaElement | null {
@@ -285,6 +317,8 @@ export class LmCodeEditor extends EditorShellElement {
 
   protected override renderStatusContent() {
     const status = this.currentStatus();
+    const errors = this.countDiagnostics('error');
+    const warnings = this.countDiagnostics('warning');
 
     return html`
       <div class="status-content">
@@ -301,6 +335,20 @@ export class LmCodeEditor extends EditorShellElement {
         ${
           status.message
             ? html`<span part="status-message" class="status-message">${status.message}</span>`
+            : nothing
+        }
+        ${
+          errors > 0
+            ? html`<span part="diagnostic-count" class="status-diagnostic" data-severity="error"
+                >${msg('Errors', { id: 'codeEditor.errors' })}: ${errors}</span
+              >`
+            : nothing
+        }
+        ${
+          warnings > 0
+            ? html`<span part="diagnostic-count" class="status-diagnostic" data-severity="warning"
+                >${msg('Warnings', { id: 'codeEditor.warnings' })}: ${warnings}</span
+              >`
             : nothing
         }
         ${
@@ -325,9 +373,13 @@ export class LmCodeEditor extends EditorShellElement {
 
     const language = this.resolvedLanguage;
     const highlighter = this.highlighter ?? resolveCodeHighlighter(language);
-    const overlay = Boolean(highlighter) && !this.wrap;
+    const diagnostics = this.diagnosticItems;
+    const overlay = !this.wrap && (Boolean(highlighter) || diagnostics.length > 0);
     const showGutter = this.lineNumbers && !this.wrap;
     const lines = tokenizeCode(this.value, highlighter, language);
+    const decorated = diagnostics.length > 0 ? decorateCodeLines(lines, diagnostics) : lines;
+    const errors = this.countDiagnostics('error');
+    const summary = this.diagnosticSummary();
 
     return html`
       <div
@@ -361,10 +413,13 @@ export class LmCodeEditor extends EditorShellElement {
                   part="highlight"
                   class="highlight"
                   aria-hidden="true"
-                ><code>${renderTokenLines(lines)}</code></pre>`
+                ><code>${this.renderDecoratedLines(decorated)}</code></pre>`
               : nothing
           }
           <pre class="ssr-fallback" aria-hidden="true">${this.value}</pre>
+          <span id=${this.diagnosticSummaryId} class="sr-only" aria-live="polite" aria-atomic="true"
+            >${summary}</span
+          >
           <textarea
             part="textarea"
             class="textarea"
@@ -375,6 +430,8 @@ export class LmCodeEditor extends EditorShellElement {
             autocomplete="off"
             autocorrect="off"
             wrap=${this.wrap ? 'soft' : 'off'}
+            aria-invalid=${errors > 0 ? 'true' : nothing}
+            aria-describedby=${summary ? this.diagnosticSummaryId : nothing}
             aria-autocomplete=${this.completions ? 'list' : nothing}
             aria-activedescendant=${
               this.completionOpen && this.completionIndex >= 0
@@ -541,6 +598,101 @@ export class LmCodeEditor extends EditorShellElement {
 
   private completionOptionId(index: number): string {
     return `${this.completionListId}-option-${index}`;
+  }
+
+  private countDiagnostics(severity: CodeDiagnosticSeverity): number {
+    return this.diagnosticItems.filter((diagnostic) => diagnostic.severity === severity).length;
+  }
+
+  private diagnosticSummary(): string {
+    if (this.diagnosticItems.length === 0) return '';
+
+    const counts: string[] = [];
+    const errors = this.countDiagnostics('error');
+    const warnings = this.countDiagnostics('warning');
+    const info = this.countDiagnostics('info');
+    if (errors > 0) counts.push(`${msg('Errors', { id: 'codeEditor.errors' })}: ${errors}`);
+    if (warnings > 0) {
+      counts.push(`${msg('Warnings', { id: 'codeEditor.warnings' })}: ${warnings}`);
+    }
+    if (info > 0) counts.push(`${msg('Info', { id: 'codeEditor.info' })}: ${info}`);
+
+    const first = this.diagnosticItems[0];
+    return first ? `${counts.join('. ')}. ${first.message}` : counts.join('. ');
+  }
+
+  private renderDecoratedLines(lines: readonly DecoratedCodeToken[][]) {
+    return html`${lines.map(
+      (line, index) =>
+        html`${line.map(
+          (token) =>
+            html`<span
+              class="token token-${token.type}${
+                token.severity ? ` diagnostic diagnostic-${token.severity}` : ''
+              }"
+              title=${token.severity ? (token.message ?? nothing) : nothing}
+              >${token.value}</span
+            >`,
+        )}${index < lines.length - 1 ? '\n' : ''}`,
+    )}`;
+  }
+
+  private scheduleDiagnostics(): void {
+    if (this.diagnosticTimer) clearTimeout(this.diagnosticTimer);
+
+    if (!this.diagnostics) {
+      this.diagnosticToken += 1;
+      const hadDiagnostics = this.diagnosticItems.length > 0;
+      this.diagnosticItems = [];
+      if (hadDiagnostics) {
+        this.emit('lm-diagnostic', {
+          diagnostics: [],
+        } satisfies CodeDiagnosticEventDetail);
+        this.requestUpdate();
+      }
+      return;
+    }
+
+    this.diagnosticTimer = setTimeout(() => {
+      this.diagnosticTimer = undefined;
+      void this.requestDiagnostics();
+    }, 150);
+  }
+
+  private async requestDiagnostics(): Promise<void> {
+    const provider = this.diagnostics;
+    if (!provider) return;
+
+    const value = this.value;
+    const language = this.resolvedLanguage;
+    const token = (this.diagnosticToken += 1);
+    let result: readonly CodeDiagnostic[] | Promise<readonly CodeDiagnostic[]>;
+
+    try {
+      result = provider({ value, language });
+    } catch {
+      result = [];
+    }
+
+    let items: readonly CodeDiagnostic[];
+    try {
+      items = await Promise.resolve(result);
+    } catch {
+      items = [];
+    }
+
+    if (
+      token !== this.diagnosticToken ||
+      value !== this.value ||
+      language !== this.resolvedLanguage
+    )
+      return;
+
+    this.diagnosticItems = normalizeCodeDiagnostics(items, value);
+    this.emit('lm-diagnostic', {
+      diagnostics: this.diagnosticItems,
+    } satisfies CodeDiagnosticEventDetail);
+    this.requestUpdate();
   }
 
   private scheduleCompletions(): void {
@@ -937,11 +1089,17 @@ export class LmCodeEditor extends EditorShellElement {
   override connectedCallback(): void {
     super.connectedCallback();
     this.disconnectToken += 1;
+    if (this.hasUpdated) this.scheduleDiagnostics();
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.resetCompletions();
+    if (this.diagnosticTimer) {
+      clearTimeout(this.diagnosticTimer);
+      this.diagnosticTimer = undefined;
+    }
+    this.diagnosticToken += 1;
     const token = (this.disconnectToken += 1);
     queueMicrotask(() => {
       if (token === this.disconnectToken && !this.isConnected) this.destroySession();
@@ -1005,6 +1163,17 @@ export class LmCodeEditor extends EditorShellElement {
       void this.setupExternal();
     } else {
       this.destroySession();
+    }
+
+    if (
+      changed.has('value') ||
+      changed.has('diagnostics') ||
+      changed.has('language') ||
+      changed.has('name') ||
+      changed.has('mimeType') ||
+      changed.has('file')
+    ) {
+      this.scheduleDiagnostics();
     }
 
     this.syncScroll();

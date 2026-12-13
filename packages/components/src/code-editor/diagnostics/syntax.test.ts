@@ -1,0 +1,118 @@
+import { describe, expect, it } from 'vitest';
+import {
+  createSyntaxDiagnostics,
+  getSyntaxDiagnosticLanguages,
+  syntaxDiagnostics,
+} from './syntax.js';
+
+function messages(language: string, code: string): string[] {
+  return syntaxDiagnostics(code, language).map((diagnostic) => diagnostic.message);
+}
+
+function errors(language: string, code: string): number {
+  return syntaxDiagnostics(code, language).filter((diagnostic) => diagnostic.severity === 'error')
+    .length;
+}
+
+describe('syntaxDiagnostics', () => {
+  it('covers every resolved language except plaintext', () => {
+    const languages = getSyntaxDiagnosticLanguages();
+    expect(languages).toContain('typescript');
+    expect(languages).toContain('python');
+    expect(languages).toContain('makefile');
+    expect(languages).not.toContain('plaintext');
+    expect(languages).toHaveLength(33);
+  });
+
+  it('returns nothing for unknown and plain text languages', () => {
+    expect(syntaxDiagnostics('const x = ;', 'unknown')).toEqual([]);
+    expect(syntaxDiagnostics('anything (', 'plaintext')).toEqual([]);
+  });
+
+  it('reports unbalanced delimiters', () => {
+    expect(messages('typescript', 'const value = [1, 2;')).toEqual([
+      expect.stringContaining('Unclosed delimiter'),
+    ]);
+    expect(messages('typescript', 'const value = 1)')).toEqual([
+      expect.stringContaining('Unexpected closing delimiter'),
+    ]);
+    expect(errors('typescript', 'const value = { ok: true };')).toBe(0);
+  });
+
+  it('ignores delimiters inside strings and comments', () => {
+    expect(errors('typescript', 'const text = "}"; // )')).toBe(0);
+    expect(errors('typescript', '/* { */ const value = 1;')).toBe(0);
+    expect(errors('css', 'a { content: "}"; }')).toBe(0);
+    expect(errors('sql', "SELECT 'it''s' FROM t;")).toBe(0);
+    expect(errors('rust', "fn find<'a>(value: &'a str) -> &'a str { value }")).toBe(0);
+    expect(errors('go', 'const view = `{ "a": 1 }`')).toBe(0);
+  });
+
+  it('reports unterminated strings and comments', () => {
+    expect(messages('typescript', "const text = 'open;")).toEqual([
+      expect.stringContaining('Unterminated string'),
+    ]);
+    expect(messages('typescript', '/* open')).toEqual([
+      expect.stringContaining('Unterminated comment'),
+    ]);
+    expect(messages('json', '{"name": "open}')).toEqual([
+      expect.stringContaining('Unterminated string'),
+    ]);
+    expect(messages('python', 'text = """open')).toEqual([
+      expect.stringContaining('Unterminated string'),
+    ]);
+  });
+
+  it('balances markup tags and skips raw text content', () => {
+    expect(errors('html', '<div><span>Hi</span></div>')).toBe(0);
+    expect(errors('html', '<img src="a.png"><br>')).toBe(0);
+    expect(errors('html', '<p>Optional end')).toBe(0);
+    expect(errors('html', '<script>if (a < b) {}</script>')).toBe(0);
+    expect(errors('html', '<ul><li>One<li>Two</ul>')).toBe(0);
+
+    expect(messages('html', '<div><span></div>')).toEqual([
+      expect.stringContaining('Mismatched closing tag'),
+    ]);
+    expect(messages('html', '<div>')).toEqual([expect.stringContaining('Unclosed tag')]);
+    expect(messages('xml', '<root><item></root>')).toEqual([
+      expect.stringContaining('Mismatched closing tag'),
+    ]);
+    expect(messages('html', '<div class="open>')).toEqual([
+      expect.stringContaining('Unterminated attribute value'),
+    ]);
+  });
+
+  it('validates Markdown fences and diff hunks', () => {
+    expect(errors('markdown', '```ts\nconst x = 1;\n```')).toBe(0);
+    expect(messages('markdown', '```ts\nconst x = 1;')).toEqual([
+      expect.stringContaining('Unclosed code fence'),
+    ]);
+
+    expect(errors('diff', '@@ -1,2 +1,2 @@\n-old\n+new')).toBe(0);
+    expect(messages('diff', '@@ nope @@\n-old')).toEqual([
+      expect.stringContaining('Invalid diff hunk'),
+    ]);
+  });
+
+  it('scans line-oriented languages without false positives', () => {
+    expect(errors('shell', '#!/bin/sh\necho "hello # not a comment"')).toBe(0);
+    expect(messages('shell', 'echo "open')).toEqual([
+      expect.stringContaining('Unterminated string'),
+    ]);
+    expect(errors('yaml', 'name: "value" # comment')).toBe(0);
+    expect(errors('toml', 'name = "value"\npath = \'a\'\n')).toBe(0);
+    expect(errors('ini', '[section]\nkey=value\n')).toBe(0);
+    expect(errors('dockerfile', 'FROM node:20\nRUN echo "${HOME}"')).toBe(0);
+    expect(errors('makefile', 'build:\n\t@echo "ok"')).toBe(0);
+    expect(errors('http', 'GET / HTTP/1.1')).toBe(0);
+  });
+
+  it('creates a provider for the current or a pinned language', () => {
+    const current = createSyntaxDiagnostics();
+    expect(current({ value: 'const x = (', language: 'typescript' })).toHaveLength(1);
+    expect(current({ value: 'const x = (', language: 'plaintext' })).toEqual([]);
+
+    const pinned = createSyntaxDiagnostics('json');
+    expect(pinned({ value: '{"a": 1', language: 'typescript' })).toHaveLength(1);
+  });
+});

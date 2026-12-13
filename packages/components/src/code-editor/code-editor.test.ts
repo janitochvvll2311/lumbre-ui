@@ -561,4 +561,119 @@ describe('lm-code-editor', () => {
     expect(optionsOf(editor)).toHaveLength(0);
     expect(shadow(editor).querySelector('.editor')?.hasAttribute('role')).toBe(false);
   });
+
+  it('renders diagnostics as underlined tokens and counts them', async () => {
+    const diagnostics = vi.fn(() => [
+      { message: 'Bad token', start: 0, end: 5 },
+      { message: 'Suspicious', severity: 'warning' as const, start: 6, end: 7 },
+    ]);
+    const editor = createEditor({ value: 'const x = ;', language: 'typescript', diagnostics });
+    await editor.updateComplete;
+
+    await vi.waitFor(() =>
+      expect(shadow(editor).querySelector('[part~="diagnostic-count"]')).not.toBeNull(),
+    );
+    const error = shadow(editor).querySelector('.diagnostic-error');
+    expect(error?.textContent).toBe('const');
+    expect(error?.getAttribute('title')).toBe('Bad token');
+    expect(shadow(editor).querySelector('.diagnostic-warning')?.textContent).toBe('x');
+
+    const counts = [...shadow(editor).querySelectorAll('[part~="diagnostic-count"]')].map(
+      (element) => element.textContent?.replace(/\s+/g, ' ').trim(),
+    );
+    expect(counts).toEqual(['Errors: 1', 'Warnings: 1']);
+    expect(textareaOf(editor).getAttribute('aria-invalid')).toBe('true');
+    expect(textareaOf(editor).getAttribute('aria-describedby')).toBeTruthy();
+  });
+
+  it('emits lm-diagnostic with normalized diagnostics', async () => {
+    const listener = vi.fn();
+    const editor = createEditor({
+      value: 'abc',
+      diagnostics: () => [{ message: 'Bad', start: 1, end: 99, severity: 'info' }],
+    });
+    editor.addEventListener('lm-diagnostic', listener);
+    await editor.updateComplete;
+
+    await vi.waitFor(() => expect(listener).toHaveBeenCalled());
+    const detail = listener.mock.lastCall?.[0]?.detail as {
+      diagnostics: Array<{ message: string; start: number; end: number }>;
+    };
+    expect(detail.diagnostics).toEqual([{ message: 'Bad', severity: 'info', start: 1, end: 3 }]);
+  });
+
+  it('ignores stale asynchronous diagnostics', async () => {
+    const pending: Array<(items: Array<{ message: string; start: number; end: number }>) => void> =
+      [];
+    const diagnostics = vi.fn(
+      () =>
+        new Promise<Array<{ message: string; start: number; end: number }>>((resolve) => {
+          pending.push(resolve);
+        }),
+    );
+    const editor = createEditor({ value: 'a', diagnostics });
+    await editor.updateComplete;
+    editor.refreshDiagnostics();
+    await vi.waitFor(() => expect(pending).toHaveLength(1));
+
+    editor.value = 'ab';
+    await editor.updateComplete;
+    editor.refreshDiagnostics();
+    await vi.waitFor(() => expect(pending).toHaveLength(2));
+
+    pending[0]!([{ message: 'stale', start: 0, end: 1 }]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await editor.updateComplete;
+    expect(shadow(editor).querySelector('[part~="diagnostic-count"]')).toBeNull();
+
+    pending[1]!([]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await editor.updateComplete;
+    expect(shadow(editor).querySelector('[part~="diagnostic-count"]')).toBeNull();
+  });
+
+  it('clears diagnostics when the provider is removed and refreshes on demand', async () => {
+    const diagnostics = vi.fn(() => [{ message: 'Bad', start: 0, end: 1 }]);
+    const editor = createEditor({ value: 'abc', diagnostics });
+    await editor.updateComplete;
+    await vi.waitFor(() =>
+      expect(shadow(editor).querySelector('[part~="diagnostic-count"]')).not.toBeNull(),
+    );
+
+    diagnostics.mockReturnValue([]);
+    editor.refreshDiagnostics();
+    await vi.waitFor(() =>
+      expect(shadow(editor).querySelector('[part~="diagnostic-count"]')).toBeNull(),
+    );
+    expect(textareaOf(editor).hasAttribute('aria-invalid')).toBe(false);
+
+    diagnostics.mockReturnValue([{ message: 'Again', start: 0, end: 1 }]);
+    editor.diagnostics = () => [{ message: 'Again', start: 0, end: 1 }];
+    await editor.updateComplete;
+    await vi.waitFor(() =>
+      expect(shadow(editor).querySelector('[part~="diagnostic-count"]')).not.toBeNull(),
+    );
+
+    editor.diagnostics = undefined;
+    await editor.updateComplete;
+    await vi.waitFor(() =>
+      expect(shadow(editor).querySelector('[part~="diagnostic-count"]')).toBeNull(),
+    );
+  });
+
+  it('only reports counts in wrapped mode', async () => {
+    const editor = createEditor({
+      value: 'const x = (',
+      language: 'typescript',
+      wrap: true,
+      diagnostics: () => [{ message: 'Open', start: 9, end: 10 }],
+    });
+    await editor.updateComplete;
+
+    await vi.waitFor(() =>
+      expect(shadow(editor).querySelector('[part~="diagnostic-count"]')).not.toBeNull(),
+    );
+    expect(shadow(editor).querySelector('.diagnostic-error')).toBeNull();
+    expect(shadow(editor).querySelector('[part~="highlight"]')).toBeNull();
+  });
 });

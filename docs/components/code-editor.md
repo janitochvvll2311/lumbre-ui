@@ -153,6 +153,39 @@ Accepting replaces the word under the caret, the current selection or the item
 | Escape          | Close without editing       |
 | Left/Right/Home | Close and move the caret    |
 
+### Diagnostics
+
+Diagnostics are opt-in. Assign a provider that returns ranges over the current
+value; the editor normalizes, sorts and renders them as wavy underlines, counts
+them in the status row and exposes them to assistive technology:
+
+```ts
+import { createSyntaxDiagnostics } from '@lumbre-ui/components/code-editor/diagnostics';
+
+const editor = document.querySelector('lm-code-editor');
+editor.diagnostics = createSyntaxDiagnostics();
+```
+
+`createSyntaxDiagnostics()` covers the structural syntax of all languages in the
+catalog: unterminated strings and comments, unbalanced delimiters, unclosed or
+mismatched HTML/XML tags, unclosed Markdown fences and invalid diff hunks. It
+does not perform semantic validation (types, undefined names, imports).
+
+Pass a canonical language id to pin the provider, or provide your own:
+
+```ts
+editor.diagnostics = ({ value, language }) => [
+  { message: 'Unexpected token', severity: 'error', start: 10, end: 14 },
+];
+```
+
+Async providers are supported and stale responses are discarded. Providers own
+the message text, so applications can localize it or connect a real parser.
+`refreshDiagnostics()` re-runs the provider immediately, and the editor emits
+`lm-diagnostic` with the normalized list. With `wrap`, inline underlines are
+unavailable because the overlay is disabled; errors still appear in the status
+row.
+
 ### Status and selection
 
 ```html
@@ -188,11 +221,13 @@ Accepting replaces the word under the caret, the current selection or the item
 | —                     | `adapters`           | `CodeEditorAdapter[]`    | `[]`       | Instance engine adapters                          |
 | —                     | `completions`        | `CodeCompletionProvider` | none       | Opt-in provider for the textarea engine           |
 | `completion-triggers` | `completionTriggers` | `string`                 | `"."`      | Characters that open completions without a prefix |
+| —                     | `diagnostics`        | `CodeDiagnosticProvider` | none       | Opt-in provider for syntax diagnostics            |
 
 ### Methods
 
 - `focus()` focuses the textarea or the mounted engine.
 - `reset()` restores the initial value and clears `dirty`.
+- `refreshDiagnostics()` re-runs the diagnostic provider immediately.
 
 ### Events
 
@@ -201,6 +236,7 @@ Accepting replaces the word under the caret, the current selection or the item
 - `lm-save`: Ctrl/Cmd+S. Detail `{ value }`.
 - `lm-selection-change`: selection changed. Detail `{ start, end, line, column }`.
 - `lm-completion-insert`: a completion was accepted. Detail `{ item, value, position }`.
+- `lm-diagnostic`: diagnostics recalculated. Detail `{ diagnostics }`.
 - `lm-error`: a requested adapter could not mount. Detail `{ adapter }`.
 
 ### Adapter contract
@@ -254,6 +290,7 @@ adapters win over the global registry.
 | `status`            | Status row                     |
 | `status-language`   | Language label                 |
 | `status-position`   | Line and column                |
+| `diagnostic-count`  | Error and warning counters     |
 | `dirty`             | Unsaved-changes indicator      |
 
 ### CSS custom properties
@@ -283,6 +320,10 @@ adapters win over the global registry.
 - With `completions`, the editing surface is an editable combobox that controls
   a labelled listbox. The active option is exposed through
   `aria-activedescendant`, and caret movement closes the list.
+- With `diagnostics`, the textarea sets `aria-invalid` when errors exist and is
+  described by a polite live region with the counts and the first message.
+  Underlines never rely on color alone: the message is available in the status,
+  the live region and the token title.
 
 ## Related
 

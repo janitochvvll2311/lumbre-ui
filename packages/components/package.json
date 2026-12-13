@@ -23,6 +23,7 @@
     "./dist/checkbox/index.js",
     "./dist/code/index.js",
     "./dist/code-editor/index.js",
+    "./dist/code-editor/diagnostics/index.js",
     "./dist/color-picker/index.js",
     "./dist/editor/index.js",
     "./dist/color-swatch/index.js",
@@ -131,6 +132,10 @@
     "./code-editor": {
       "types": "./dist/code-editor/index.d.ts",
       "import": "./dist/code-editor/index.js"
+    },
+    "./code-editor/diagnostics": {
+      "types": "./dist/code-editor/diagnostics/index.d.ts",
+      "import": "./dist/code-editor/diagnostics/index.js"
     },
     "./color-picker": {
       "types": "./dist/color-picker/index.d.ts",

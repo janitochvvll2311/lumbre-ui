@@ -30,6 +30,9 @@ export default defineConfig({
           new URL('./src/code/highlighters/index.ts', import.meta.url),
         ),
         'code-editor/index': fileURLToPath(new URL('./src/code-editor/index.ts', import.meta.url)),
+        'code-editor/diagnostics/index': fileURLToPath(
+          new URL('./src/code-editor/diagnostics/index.ts', import.meta.url),
+        ),
         'color-picker/index': fileURLToPath(
           new URL('./src/color-picker/index.ts', import.meta.url),
         ),
