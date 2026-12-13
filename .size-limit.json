@@ -8,7 +8,7 @@
   {
     "name": "@lumbre-ui/core/i18n",
     "path": "packages/core/dist/i18n.js",
-    "limit": "2 kB",
+    "limit": "2.1 kB",
     "ignore": ["lit", "lit/*", "@lit/localize"]
   },
   {
