@@ -192,9 +192,15 @@ String literals with interpolation are split by `interpolationRegions()` into
 `CodeRegion`s: literal segments carry a `token` (`string`, `punctuation` or
 `operator`) and the embedded expression carries the language id. Supported
 forms: JavaScript/TypeScript template literals `${...}`, Python f-strings
-`{...}`, Kotlin `${...}`, Swift `\(...)`, C# `$"..."`, Ruby `#{...}`, shell
-`${...}` and `$((...))`, PHP `{$...}` and SCSS `#{...}`. Nested interpolations
-are delegated through the same router with a depth limit.
+`{...}`, Kotlin `${...}` and `$name`, Swift `\(...)`, C# `$"..."` with escaped
+`{{`/`}}`, Ruby `#{...}` and `$name`, shell `${...}`, `$((...))` and `$name`,
+PHP `{$...}`, `${...}` and `$name`, and SCSS `#{...}`. Nested interpolations are
+delegated through the same router with a depth limit.
+
+HTML, Vue and Astro delegate `<script>` and `<style>` bodies to JavaScript or
+TypeScript and CSS, including `lang="ts"`. Astro frontmatter uses TypeScript.
+Markdown fenced blocks delegate to the highlighter registered for their info
+string; without a registration the body stays plain.
 
 `createRoutedHighlighter()` is the opt-in helper for embedded languages. A
 router returns `{ language, start, end }` regions and the helper delegates each

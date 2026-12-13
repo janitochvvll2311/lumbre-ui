@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { getCodeLanguages } from '../language.js';
-import type { CodeHighlighter } from '../tokens.js';
+import { registerCodeHighlighter, type CodeHighlighter } from '../tokens.js';
 import { allHighlighters } from './all.js';
 import { jsxHighlighter, tsxHighlighter } from './jsx.js';
-import { scssHighlighter, shellHighlighter } from './languages.js';
+import {
+  htmlHighlighter,
+  scssHighlighter,
+  shellHighlighter,
+  typescriptHighlighter,
+} from './languages.js';
 import { markdownHighlighter } from './markdown.js';
 import {
   cHighlighter,
@@ -348,5 +353,72 @@ describe('opt-in highlighter catalog', () => {
     expect(text(lines)).toBe('echo "${NAME} $((1 + (2)))"');
     expect(all.some((token) => token.type === 'operator' && token.value === '${')).toBe(true);
     expect(all.some((token) => token.type === 'operator' && token.value === '$((')).toBe(true);
+  });
+
+  it('highlights simple variables in shell, PHP, Kotlin and Ruby strings', () => {
+    const shell = tokens(shellHighlighter.tokenize('echo "$NAME"', 'shell'));
+    expect(shell.some((token) => token.type === 'variable' && token.value === '$NAME')).toBe(true);
+
+    const php = tokens(phpHighlighter.tokenize('<?php $s = "hi $name";', 'php'));
+    expect(php.some((token) => token.type === 'variable' && token.value === '$name')).toBe(true);
+
+    const kotlin = tokens(kotlinHighlighter.tokenize('val s = "hi $name"', 'kotlin'));
+    expect(kotlin.some((token) => token.type === 'variable' && token.value === '$name')).toBe(true);
+
+    const ruby = tokens(rubyHighlighter.tokenize('s = "hi $name"', 'ruby'));
+    expect(ruby.some((token) => token.type === 'variable' && token.value === '$name')).toBe(true);
+  });
+
+  it('recognizes Python F-strings, Ruby def and C# escaped braces', () => {
+    const python = tokens(pythonHighlighter.tokenize('s = F"hi {name}"', 'python'));
+    expect(python.some((token) => token.type === 'operator' && token.value === '{')).toBe(true);
+    expect(python.some((token) => token.value === 'name')).toBe(true);
+
+    const ruby = tokens(rubyHighlighter.tokenize('def greet; end', 'ruby'));
+    expect(ruby.some((token) => token.type === 'function' && token.value === 'greet')).toBe(true);
+
+    const csharp = csharpHighlighter.tokenize('var s = $"{{name}} {value}";', 'csharp');
+    expect(text(csharp)).toBe('var s = $"{{name}} {value}";');
+    expect(tokens(csharp).some((token) => token.type === 'operator' && token.value === '{')).toBe(
+      true,
+    );
+  });
+
+  it('delegates script and style bodies in HTML, Vue and Astro', () => {
+    const html = tokens(
+      htmlHighlighter.tokenize(
+        '<script>const n = 1; // note</script>\n<style>.a { color: red; }</style>',
+        'html',
+      ),
+    );
+    expect(html.some((token) => token.type === 'keyword' && token.value === 'const')).toBe(true);
+    expect(html.some((token) => token.type === 'comment' && token.value === '// note')).toBe(true);
+    expect(html.some((token) => token.type === 'property' && token.value === 'color')).toBe(true);
+
+    const vue = tokens(
+      htmlHighlighter.tokenize('<script lang="ts">const n: number = 1;</script>', 'vue'),
+    );
+    expect(vue.some((token) => token.type === 'type' && token.value === 'number')).toBe(true);
+
+    const astro = tokens(htmlHighlighter.tokenize('---\nconst n = 1;\n---\n<p>{n}</p>', 'astro'));
+    expect(astro.some((token) => token.type === 'keyword' && token.value === 'const')).toBe(true);
+    expect(astro.some((token) => token.type === 'number' && token.value === '1')).toBe(true);
+  });
+
+  it('delegates Markdown fenced code to the registered highlighter', () => {
+    const dispose = registerCodeHighlighter(typescriptHighlighter);
+    try {
+      const lines = markdownHighlighter.tokenize(
+        '# T\n\n```ts\nconst n = 1; // note\n```',
+        'markdown',
+      );
+      const all = tokens(lines);
+
+      expect(text(lines)).toBe('# T\n\n```ts\nconst n = 1; // note\n```');
+      expect(all.some((token) => token.type === 'keyword' && token.value === 'const')).toBe(true);
+      expect(all.some((token) => token.type === 'comment' && token.value === '// note')).toBe(true);
+    } finally {
+      dispose();
+    }
   });
 });

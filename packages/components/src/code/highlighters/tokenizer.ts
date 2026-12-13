@@ -27,6 +27,10 @@ export interface CodeStringInterpolation {
 export interface CodeInterpolatedString extends CodeStringPattern {
   /** Interpolation markers; the first match wins. */
   interpolations: readonly CodeStringInterpolation[];
+  /** Prefix for simple variables without braces, such as `$name`. */
+  variables?: string;
+  /** Treats a doubled interpolation marker as literal text, as in C# `{{`. */
+  doubledInterpolation?: boolean;
 }
 
 /** Declarative definition for the built-in highlighter scanner. */
@@ -63,6 +67,8 @@ export interface CodeHighlighterDefinition {
   regex?: boolean;
   /** Marks identifiers followed by `(` as functions. */
   functions?: boolean;
+  /** Marks the identifier after these words as a function, as in Ruby `def`. */
+  functionDeclarations?: readonly string[];
   /** Marks declared and PascalCase identifiers as types. */
   typeNames?: boolean;
   /** String literals that contain interpolated code. */
@@ -402,6 +408,17 @@ function collectInterpolated(
   let literalStart = cursor;
 
   while (cursor < source.length) {
+    const character = source.charAt(cursor);
+
+    if (
+      pattern.doubledInterpolation &&
+      (character === '{' || character === '}') &&
+      source.charAt(cursor + 1) === character
+    ) {
+      cursor += 2;
+      continue;
+    }
+
     const interpolation = pattern.interpolations.find((entry) =>
       source.startsWith(entry.open, cursor),
     );
@@ -418,7 +435,17 @@ function collectInterpolated(
       continue;
     }
 
-    const character = source.charAt(cursor);
+    if (pattern.variables && source.startsWith(pattern.variables, cursor)) {
+      const name = matchAt(VARIABLE_NAME, source, cursor + pattern.variables.length);
+      if (name) {
+        pushRegion(regions, literalStart, cursor, 'string');
+        pushRegion(regions, cursor, cursor + pattern.variables.length + name.length, 'variable');
+        cursor += pattern.variables.length + name.length;
+        literalStart = cursor;
+        continue;
+      }
+    }
+
     if (pattern.escape && character === '\\') {
       cursor += 2;
       continue;
@@ -868,6 +895,8 @@ function tokenizeGeneric(source: string, definition: CodeHighlighterDefinition):
       else if (word === 'true' || word === 'false') type = 'boolean';
       else if (constants.has(word)) type = 'constant';
       else if (definition.functions && nextNonSpace(source, index + identifier.length) === '(') {
+        type = 'function';
+      } else if (definition.functionDeclarations?.includes(previousWord(source, index))) {
         type = 'function';
       } else if (definition.properties && previousNonSpace(source, index) === '.') {
         type = 'property';

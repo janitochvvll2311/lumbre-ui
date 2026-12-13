@@ -1,4 +1,7 @@
 import type { CodeHighlighter, CodeLine } from '../tokens.js';
+import { resolveCodeHighlighter } from '../tokens.js';
+import { resolveCodeLanguage } from '../language.js';
+import { createRoutedHighlighter, type CodeRegion } from '../regions.js';
 import { CodeLineBuilder } from './line-builder.js';
 
 const INLINE_SPECIAL = /[\\`*_~[\]!<]/;
@@ -158,8 +161,62 @@ function tokenizeMarkdown(source: string): CodeLine[] {
 }
 
 /** Markdown highlighter. */
-export const markdownHighlighter: CodeHighlighter = {
+const markdownBase: CodeHighlighter = {
   id: 'markdown',
   languages: ['markdown'],
   tokenize: (code) => tokenizeMarkdown(code.replace(/\r\n?/g, '\n')),
 };
+
+interface Fence {
+  character: string;
+  length: number;
+  language: string;
+}
+
+/**
+ * Finds fenced code bodies and their info string language. The fence lines
+ * themselves stay with the Markdown tokenizer.
+ */
+function fenceRegions(source: string): CodeRegion[] {
+  const regions: CodeRegion[] = [];
+  let fence: Fence | undefined;
+  let offset = 0;
+
+  for (const line of source.split('\n')) {
+    const start = offset;
+    const end = offset + line.length;
+    const match = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+
+    if (fence) {
+      if (match?.[1]?.charAt(0) === fence.character && match[1].length >= fence.length) {
+        fence = undefined;
+      } else if (fence.language) {
+        regions.push({ language: fence.language, start, end });
+      }
+    } else if (match?.[1]) {
+      const info = (match[2] ?? '').trim().split(/\s+/)[0] ?? '';
+      fence = {
+        character: match[1].charAt(0),
+        length: match[1].length,
+        language: info ? resolveCodeLanguage({ language: info }) : '',
+      };
+    }
+
+    offset = end + 1;
+  }
+
+  return regions;
+}
+
+/**
+ * Markdown highlighter that delegates fenced code to the registered highlighter
+ * for the fence language. Without a registration the body stays plain.
+ */
+export const markdownHighlighter: CodeHighlighter = createRoutedHighlighter({
+  id: 'markdown',
+  languages: ['markdown'],
+  route: fenceRegions,
+  fallback: markdownBase,
+  fallbackLanguage: 'markdown',
+  resolve: (language) => resolveCodeHighlighter(language),
+});
