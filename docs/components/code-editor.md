@@ -254,11 +254,16 @@ disabled for read-only, loading and external-engine sessions.
 
 Pressing Enter inserts a new line with the current indentation and adds one level
 after `{`, `[` or `(`. The status-bar selector sets the width from 1 to 8 spaces
-and is bound to `indent-size`:
+and is bound to `indent-size`. Values outside that range are normalized, and the
+selector is disabled for read-only, loading and external-engine sessions:
 
 ```html
 <lm-code-editor indent-size="4" line-numbers></lm-code-editor>
 ```
+
+Changing the selector emits `lm-indent-change` with `{ size }`. Enter uses the
+native `insertText` command when the browser supports it so the newline stays in
+the textarea undo history; otherwise it falls back to a programmatic range edit.
 
 Tab and Shift+Tab indent or outdent the caret line or every line in the
 selection. Use `tab-behavior="focus"` to leave Tab to the browser. Shortcut
@@ -318,6 +323,7 @@ also uses for Ctrl/Cmd+S and the code editor for completions.
 - `lm-completion-insert`: a completion was accepted. Detail `{ item, value, position }`.
 - `lm-diagnostic`: diagnostics recalculated. Detail `{ diagnostics }`.
 - `lm-eol-change`: line endings converted. Detail `{ eol, value }`.
+- `lm-indent-change`: indentation width changed. Detail `{ size }`.
 - `lm-error`: a requested adapter could not mount. Detail `{ adapter }`.
 
 ### Adapter contract
