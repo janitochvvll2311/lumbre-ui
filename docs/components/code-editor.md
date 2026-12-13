@@ -229,6 +229,21 @@ plus `lm-eol-change` with `{ eol, value }`. It is a whole-file conversion: the
 native textarea reports `lf` for lines typed afterwards. The selector is
 disabled for read-only, loading and external-engine sessions.
 
+### Indentation and shortcuts
+
+Pressing Enter inserts a new line with the current indentation and adds one level
+after `{`, `[` or `(`. The status-bar selector sets the width from 1 to 8 spaces
+and is bound to `indent-size`:
+
+```html
+<lm-code-editor indent-size="4" line-numbers></lm-code-editor>
+```
+
+Tab and Shift+Tab indent or outdent the caret line or every line in the
+selection. Use `tab-behavior="focus"` to leave Tab to the browser. Shortcut
+resolution lives in a shared, DOM-free `editor/shortcuts.ts` core that the shell
+also uses for Ctrl/Cmd+S and the code editor for completions.
+
 ### Status and selection
 
 ```html
@@ -337,6 +352,7 @@ adapters win over the global registry.
 | `status-position`   | Line and column                |
 | `diagnostic-count`  | Error and warning counters     |
 | `status-eol`        | Line-ending selector           |
+| `status-indent`     | Indentation width selector     |
 | `dirty`             | Unsaved-changes indicator      |
 
 ### CSS custom properties
@@ -370,8 +386,8 @@ adapters win over the global registry.
   described by a polite live region with the counts and the first message. The
   status row shows only the counters; the message is also exposed in the token
   title. Underlines never rely on color alone.
-- The line-ending selector is a native `<select>` with a localized accessible
-  name, keyboard support and a visible focus ring.
+- The line-ending and indentation selectors are native `<select>` elements with a
+  localized accessible name, keyboard support and a visible focus ring.
 
 ## Related
 

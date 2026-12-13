@@ -24,6 +24,7 @@
 'codeEditor.engineUnavailable': `Motor de edición no disponible`,
 'codeEditor.eol': `Fin de línea`,
 'codeEditor.errors': `Errores`,
+'codeEditor.indentWidth': `Ancho de indentación`,
 'codeEditor.info': `Información`,
 'codeEditor.label': `Editor de código`,
 'codeEditor.syntax.invalidHunk': `Hunk de diff inválido`,

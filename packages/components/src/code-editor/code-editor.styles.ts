@@ -278,7 +278,8 @@ export const codeEditorStyles = css`
     color: var(--lm-color-warning-text, #7a4d0f);
   }
 
-  .status-eol {
+  .status-eol,
+  .status-indent {
     padding: 0 0.25rem;
     border: 1px solid transparent;
     border-radius: var(--lm-radius-sm, 0.375rem);
@@ -288,16 +289,19 @@ export const codeEditorStyles = css`
     cursor: pointer;
   }
 
-  .status-eol:hover:not(:disabled) {
+  .status-eol:hover:not(:disabled),
+  .status-indent:hover:not(:disabled) {
     border-color: var(--lm-color-border, #dfe3ea);
   }
 
-  .status-eol:focus-visible {
+  .status-eol:focus-visible,
+  .status-indent:focus-visible {
     outline: 2px solid var(--lm-color-accent, #4666e0);
     outline-offset: 1px;
   }
 
-  .status-eol:disabled {
+  .status-eol:disabled,
+  .status-indent:disabled {
     cursor: default;
     opacity: 0.6;
   }

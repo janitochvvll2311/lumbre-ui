@@ -8,6 +8,7 @@ import { getCodeLanguageLabel, resolveCodeLanguage } from '../code/language.js';
 import { displayOffset, renderGutter, tokenizeCode } from '../code/surface.js';
 import { resolveCodeHighlighter, type CodeHighlighter } from '../code/tokens.js';
 import { codeTokenStyles } from '../code/token.styles.js';
+import { resolveEditorShortcut } from '../editor/shortcuts.js';
 import {
   resolveCodeEditorAdapter,
   type CodeEditorAdapter,
@@ -42,6 +43,7 @@ import {
   type CodeEditorEol,
 } from './eol.js';
 import { codeEditorStyles } from './code-editor.styles.js';
+import { indentationForNewLine } from './indent.js';
 
 /** Tab behavior when the textarea has focus. */
 export type CodeEditorTabBehavior = 'indent' | 'focus';
@@ -375,6 +377,7 @@ export class LmCodeEditor extends EditorShellElement {
     const status = this.currentStatus();
     const errors = this.countDiagnostics('error');
     const warnings = this.countDiagnostics('warning');
+    const widths = [...new Set([1, 2, 3, 4, 5, 6, 7, 8, this.indentSize])].sort((a, b) => a - b);
 
     return html`
       <div class="status-content">
@@ -418,6 +421,16 @@ export class LmCodeEditor extends EditorShellElement {
           <option value="lf">LF</option>
           <option value="crlf">CRLF</option>
           <option value="cr">CR</option>
+        </select>
+        <select
+          part="status-indent"
+          class="status-indent"
+          aria-label=${msg('Indentation width', { id: 'codeEditor.indentWidth' })}
+          .value=${String(this.indentSize)}
+          ?disabled=${Boolean(this.externalAdapter)}
+          @change=${this.handleIndentChange}
+        >
+          ${widths.map((width) => html`<option value=${String(width)}>${width}</option>`)}
         </select>
         ${
           this.dirty
@@ -595,6 +608,15 @@ export class LmCodeEditor extends EditorShellElement {
     if (select && isCodeEditorEol(select.value)) this.setLineEnding(select.value);
   };
 
+  private readonly handleIndentChange = (event: Event): void => {
+    const select = event.currentTarget as HTMLSelectElement | null;
+    if (!select) return;
+    const size = Number.parseInt(select.value, 10);
+    if (!Number.isFinite(size) || size < 1) return;
+    this.indentSize = size;
+    this.requestUpdate();
+  };
+
   private readonly handleChange = (): void => {
     const textarea = this.textarea;
     if (!textarea) return;
@@ -663,19 +685,47 @@ export class LmCodeEditor extends EditorShellElement {
       }
     }
 
-    if ((event.ctrlKey || event.metaKey) && event.key === ' ') {
+    if (
+      event.key === 'Enter' &&
+      !event.shiftKey &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey &&
+      !this.composing
+    ) {
+      event.preventDefault();
+      this.insertIndentedNewline();
+      return;
+    }
+
+    const shortcut = resolveEditorShortcut(event, {
+      save: false,
+      completions: true,
+      tabBehavior: this.tabBehavior,
+    });
+
+    if (shortcut === 'completions') {
       event.preventDefault();
       this.requestCompletions(true);
       return;
     }
 
-    if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (this.tabBehavior === 'focus') return;
-
-    event.preventDefault();
-    if (event.shiftKey) this.outdentSelection();
-    else this.indentSelection();
+    if (shortcut === 'indent' || shortcut === 'outdent') {
+      event.preventDefault();
+      if (shortcut === 'indent') this.indentSelection();
+      else this.outdentSelection();
+    }
   };
+
+  private insertIndentedNewline(): void {
+    const textarea = this.textarea;
+    if (!textarea) return;
+
+    const start = textarea.selectionStart;
+    const indent = indentationForNewLine(textarea.value, start, this.indentSize);
+    textarea.setRangeText(`\n${indent}`, start, textarea.selectionEnd, 'end');
+    this.afterProgrammaticEdit(textarea);
+  }
 
   private completionOptionId(index: number): string {
     return `${this.completionListId}-option-${index}`;

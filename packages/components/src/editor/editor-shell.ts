@@ -1,6 +1,7 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { LumbreElement } from '@lumbre-ui/core';
 import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
+import { resolveEditorShortcut } from './shortcuts.js';
 
 /**
  * Private chrome and state shared by the editor elements.
@@ -115,9 +116,8 @@ export abstract class EditorShellElement extends LumbreElement {
   }
 
   private readonly handleKeyDown = (event: KeyboardEvent): void => {
-    if (!this.saveShortcut || event.defaultPrevented) return;
-    if (!(event.metaKey || event.ctrlKey) || event.altKey) return;
-    if (event.key.toLowerCase() !== 's') return;
+    if (!this.saveShortcut) return;
+    if (resolveEditorShortcut(event, { save: true, tabBehavior: 'focus' }) !== 'save') return;
 
     event.preventDefault();
     this.requestSave();
