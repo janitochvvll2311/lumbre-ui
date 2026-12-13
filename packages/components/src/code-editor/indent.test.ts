@@ -1,7 +1,28 @@
 import { describe, expect, it } from 'vitest';
-import { indentationForNewLine } from './indent.js';
+import { indentationForNewLine, normalizeIndentSize } from './indent.js';
+
+describe('normalizeIndentSize', () => {
+  it('clamps to the supported 1–8 integer range', () => {
+    expect(normalizeIndentSize(4)).toBe(4);
+    expect(normalizeIndentSize('3')).toBe(3);
+    expect(normalizeIndentSize(0)).toBe(1);
+    expect(normalizeIndentSize(99)).toBe(8);
+    expect(normalizeIndentSize(2.6)).toBe(3);
+  });
+
+  it('falls back for invalid values', () => {
+    expect(normalizeIndentSize(undefined)).toBe(2);
+    expect(normalizeIndentSize('abc')).toBe(2);
+    expect(normalizeIndentSize(Number.NaN)).toBe(2);
+    expect(normalizeIndentSize(Number.POSITIVE_INFINITY, 4)).toBe(4);
+  });
+});
 
 describe('indentationForNewLine', () => {
+  it('normalizes the width when adding a level', () => {
+    expect(indentationForNewLine('call(', 5, Number.NaN)).toBe('  ');
+    expect(indentationForNewLine('call(', 5, 99)).toBe('        ');
+  });
   it('copies the leading whitespace of the current line', () => {
     expect(indentationForNewLine('    const value = 1;', 20, 2)).toBe('    ');
     expect(indentationForNewLine('  plain', 7, 4)).toBe('  ');

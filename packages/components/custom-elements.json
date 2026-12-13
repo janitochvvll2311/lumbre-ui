@@ -4426,6 +4426,24 @@
             },
             {
               "kind": "method",
+              "name": "insertNativeText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "completionOptionId",
               "privacy": "private",
               "return": {
@@ -4709,6 +4727,16 @@
             },
             {
               "kind": "method",
+              "name": "syncStatusSelects",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "indentSelection",
               "privacy": "private",
               "return": {
@@ -4981,6 +5009,10 @@
             {
               "description": "Emitted when the line-ending selector rewrites the value. Detail: `{ eol, value }`.",
               "name": "lm-eol-change"
+            },
+            {
+              "description": "Emitted when the indentation selector changes the width. Detail: `{ size }`.",
+              "name": "lm-indent-change"
             },
             {
               "description": "Emitted when a requested adapter cannot mount.",
@@ -5803,9 +5835,41 @@
             }
           ],
           "description": "Indentation inserted after pressing Enter.\n\nCopies the leading whitespace of the current line and adds one level when the\nline before the caret ends with an opening bracket. Only spaces are added for\nthe extra level; existing tabs are preserved as written."
+        },
+        {
+          "kind": "function",
+          "name": "normalizeIndentSize",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Raw value from an attribute or selector."
+            },
+            {
+              "name": "fallback",
+              "default": "2",
+              "description": "Width used when the value is not a finite number."
+            }
+          ],
+          "description": "Clamps an indentation width to the supported 1–8 integer range.\n\nInvalid, non-finite or missing values fall back to two spaces."
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "normalizeIndentSize",
+          "declaration": {
+            "name": "normalizeIndentSize",
+            "module": "packages/components/src/code-editor/indent.ts"
+          }
+        },
         {
           "kind": "js",
           "name": "indentationForNewLine",
@@ -5914,6 +5978,14 @@
           "name": "CodeEditorEolChangeDetail",
           "declaration": {
             "name": "CodeEditorEolChangeDetail",
+            "module": "./code-editor.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeEditorIndentChangeDetail",
+          "declaration": {
+            "name": "CodeEditorIndentChangeDetail",
             "module": "./code-editor.js"
           }
         },

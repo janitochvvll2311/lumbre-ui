@@ -43,7 +43,7 @@ import {
   type CodeEditorEol,
 } from './eol.js';
 import { codeEditorStyles } from './code-editor.styles.js';
-import { indentationForNewLine } from './indent.js';
+import { indentationForNewLine, normalizeIndentSize } from './indent.js';
 
 /** Tab behavior when the textarea has focus. */
 export type CodeEditorTabBehavior = 'indent' | 'focus';
@@ -74,6 +74,12 @@ export interface CodeEditorEolChangeDetail {
   eol: CodeEditorEol;
   /** Value after the conversion. */
   value: string;
+}
+
+/** Detail of `lm-indent-change`. */
+export interface CodeEditorIndentChangeDetail {
+  /** Normalized indentation width in spaces. */
+  size: number;
 }
 
 /**
@@ -143,6 +149,8 @@ export interface CodeEditorEolChangeDetail {
  * `{ diagnostics }`.
  * @fires lm-eol-change - Emitted when the line-ending selector rewrites the
  * value. Detail: `{ eol, value }`.
+ * @fires lm-indent-change - Emitted when the indentation selector changes the
+ * width. Detail: `{ size }`.
  * @fires lm-error - Emitted when a requested adapter cannot mount.
  */
 export class LmCodeEditor extends EditorShellElement {
@@ -377,7 +385,8 @@ export class LmCodeEditor extends EditorShellElement {
     const status = this.currentStatus();
     const errors = this.countDiagnostics('error');
     const warnings = this.countDiagnostics('warning');
-    const widths = [...new Set([1, 2, 3, 4, 5, 6, 7, 8, this.indentSize])].sort((a, b) => a - b);
+    const indentSize = normalizeIndentSize(this.indentSize);
+    const widths = [...new Set([1, 2, 3, 4, 5, 6, 7, 8, indentSize])].sort((a, b) => a - b);
 
     return html`
       <div class="status-content">
@@ -417,20 +426,20 @@ export class LmCodeEditor extends EditorShellElement {
           ?disabled=${this.readonly || this.busy || Boolean(this.externalAdapter)}
           @change=${this.handleEolChange}
         >
-          <option value="lf" ?selected=${this.lineEnding === 'lf'}>LF</option>
-          <option value="crlf" ?selected=${this.lineEnding === 'crlf'}>CRLF</option>
-          <option value="cr" ?selected=${this.lineEnding === 'cr'}>CR</option>
+          <option value="lf" .selected=${this.lineEnding === 'lf'}>LF</option>
+          <option value="crlf" .selected=${this.lineEnding === 'crlf'}>CRLF</option>
+          <option value="cr" .selected=${this.lineEnding === 'cr'}>CR</option>
         </select>
         <select
           part="status-indent"
           class="status-indent"
           aria-label=${msg('Indentation width', { id: 'codeEditor.indentWidth' })}
-          ?disabled=${Boolean(this.externalAdapter)}
+          ?disabled=${this.readonly || this.busy || Boolean(this.externalAdapter)}
           @change=${this.handleIndentChange}
         >
           ${widths.map(
             (width) =>
-              html`<option value=${String(width)} ?selected=${width === this.indentSize}>
+              html`<option value=${String(width)} .selected=${width === indentSize}>
                 ${width}
               </option>`,
           )}
@@ -614,10 +623,10 @@ export class LmCodeEditor extends EditorShellElement {
   private readonly handleIndentChange = (event: Event): void => {
     const select = event.currentTarget as HTMLSelectElement | null;
     if (!select) return;
-    const size = Number.parseInt(select.value, 10);
-    if (!Number.isFinite(size) || size < 1) return;
+    const size = normalizeIndentSize(select.value, this.indentSize);
+    if (size === this.indentSize) return;
     this.indentSize = size;
-    this.requestUpdate();
+    this.emit('lm-indent-change', { size });
   };
 
   private readonly handleChange = (): void => {
@@ -726,8 +735,27 @@ export class LmCodeEditor extends EditorShellElement {
 
     const start = textarea.selectionStart;
     const indent = indentationForNewLine(textarea.value, start, this.indentSize);
-    textarea.setRangeText(`\n${indent}`, start, textarea.selectionEnd, 'end');
+    const text = `\n${indent}`;
+
+    if (!this.insertNativeText(text)) {
+      textarea.setRangeText(text, start, textarea.selectionEnd, 'end');
+    }
     this.afterProgrammaticEdit(textarea);
+  }
+
+  private insertNativeText(text: string): boolean {
+    const textarea = this.textarea;
+    if (!textarea) return false;
+    if (typeof document === 'undefined' || typeof document.execCommand !== 'function') {
+      return false;
+    }
+
+    textarea.focus();
+    try {
+      return document.execCommand('insertText', false, text);
+    } catch {
+      return false;
+    }
   }
 
   private completionOptionId(index: number): string {
@@ -1064,13 +1092,23 @@ export class LmCodeEditor extends EditorShellElement {
     this.requestUpdate();
   }
 
+  private syncStatusSelects(): void {
+    const root = this.renderRoot;
+    const eol = root.querySelector<HTMLSelectElement>('select[part~="status-eol"]');
+    if (eol && eol.value !== this.lineEnding) eol.value = this.lineEnding;
+
+    const indent = root.querySelector<HTMLSelectElement>('select[part~="status-indent"]');
+    const size = String(normalizeIndentSize(this.indentSize));
+    if (indent && indent.value !== size) indent.value = size;
+  }
+
   private indentSelection(): void {
     const textarea = this.textarea;
     if (!textarea) return;
 
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
-    const indent = ' '.repeat(this.indentSize);
+    const indent = ' '.repeat(normalizeIndentSize(this.indentSize));
 
     if (start === end) {
       textarea.setRangeText(indent, start, start, 'end');
@@ -1093,7 +1131,7 @@ export class LmCodeEditor extends EditorShellElement {
     const value = textarea.value;
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
-    const pattern = new RegExp(`^ {1,${this.indentSize}}`);
+    const pattern = new RegExp(`^ {1,${normalizeIndentSize(this.indentSize)}}`);
 
     if (start === end) {
       const lineStart = value.lastIndexOf('\n', start - 1) + 1;
@@ -1114,9 +1152,12 @@ export class LmCodeEditor extends EditorShellElement {
   }
 
   private afterProgrammaticEdit(textarea: HTMLTextAreaElement): void {
+    const changed = this.value !== textarea.value;
     this.value = textarea.value;
-    this.dirty = true;
-    this.emit('lm-input', { value: this.value, dirty: true });
+    if (changed) {
+      this.dirty = true;
+      this.emit('lm-input', { value: this.value, dirty: true });
+    }
     this.updateSelectionFromTextarea();
   }
 
@@ -1269,6 +1310,7 @@ export class LmCodeEditor extends EditorShellElement {
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated(changed);
+    this.syncStatusSelects();
 
     if (this.initialized) {
       if (changed.has('dirty') && !this.dirty) {

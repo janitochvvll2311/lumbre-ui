@@ -2022,6 +2022,12 @@ export const components: ComponentDoc[] = [
         "description": "Emitted when a requested adapter cannot mount."
       },
       {
+        "name": "lm-indent-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the indentation selector changes the width. Detail: `{ size }`."
+      },
+      {
         "name": "lm-input",
         "type": "",
         "default": "",

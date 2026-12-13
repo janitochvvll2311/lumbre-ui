@@ -855,10 +855,16 @@ describe('lm-code-editor', () => {
       '8',
     ]);
 
+    const changes: number[] = [];
+    editor.addEventListener('lm-indent-change', (event) => {
+      changes.push((event as CustomEvent<{ size: number }>).detail.size);
+    });
+
     select.value = '4';
     select.dispatchEvent(new Event('change', { bubbles: true }));
     await editor.updateComplete;
     expect(editor.indentSize).toBe(4);
+    expect(changes).toEqual([4]);
 
     const textarea = textareaOf(editor);
     textarea.focus();
@@ -867,6 +873,47 @@ describe('lm-code-editor', () => {
     pressKey(textarea, { key: 'Tab' });
     await editor.updateComplete;
     expect(editor.value).toBe('    a');
+  });
+
+  it('normalizes out-of-range indentation widths', async () => {
+    const editor = createEditor({ value: 'a' });
+    editor.indentSize = 99;
+    await editor.updateComplete;
+
+    expect(indentSelectOf(editor).value).toBe('8');
+
+    const textarea = textareaOf(editor);
+    textarea.focus();
+    textarea.selectionStart = 0;
+    textarea.selectionEnd = 0;
+    pressKey(textarea, { key: 'Tab' });
+    await editor.updateComplete;
+    expect(editor.value).toBe('        a');
+
+    const invalid = createEditor({ value: 'a', indentSize: Number.NaN });
+    await invalid.updateComplete;
+    expect(indentSelectOf(invalid).value).toBe('2');
+  });
+
+  it('disables the indentation selector when read-only', async () => {
+    const editor = createEditor({ value: 'a', readonly: true });
+    await editor.updateComplete;
+
+    expect(indentSelectOf(editor).disabled).toBe(true);
+  });
+
+  it('keeps the remainder on the next line when Enter splits a line', async () => {
+    const editor = createEditor({ value: '  a b', indentSize: 2 });
+    await editor.updateComplete;
+    const textarea = textareaOf(editor);
+    textarea.focus();
+    textarea.selectionStart = 3;
+    textarea.selectionEnd = 3;
+
+    pressKey(textarea, { key: 'Enter' });
+    await editor.updateComplete;
+
+    expect(editor.value).toBe('  a\n   b');
   });
 
   it('leaves Tab to the browser with tab-behavior focus', async () => {
