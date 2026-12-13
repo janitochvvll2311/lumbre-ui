@@ -173,6 +173,16 @@ function previousWord(source: string, index: number): string {
   return source.slice(start + 1, cursor + 1);
 }
 
+function followedByColon(source: string, index: number): boolean {
+  let cursor = index;
+  while (cursor < source.length && /[ \t]/.test(source.charAt(cursor))) cursor += 1;
+  if (source.charAt(cursor) === '?') {
+    cursor += 1;
+    while (cursor < source.length && /[ \t]/.test(source.charAt(cursor))) cursor += 1;
+  }
+  return source.charAt(cursor) === ':';
+}
+
 const DECLARATION_WORDS = new Set([
   'class',
   'interface',
@@ -869,7 +879,8 @@ function tokenizeGeneric(source: string, definition: CodeHighlighterDefinition):
       } else if (
         definition.blockScopedProperties &&
         braceDepth > 0 &&
-        nextNonSpace(source, index + identifier.length) === ':'
+        previousNonSpace(source, index) !== '?' &&
+        followedByColon(source, index + identifier.length)
       ) {
         type = 'property';
       } else if (definition.selectors && braceDepth === 0) {

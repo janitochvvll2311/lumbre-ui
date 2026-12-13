@@ -321,7 +321,8 @@ use semibold; comments stay italic.
 
 The `type` role covers primitive and built-in types plus declared or PascalCase
 identifiers, so class, interface and struct names are distinguishable from
-plain identifiers without a parser.
+plain identifiers without a parser. The `property` role also covers object keys
+and interface/class fields, including optional `field?:` declarations.
 
 ## Accessibility
 
