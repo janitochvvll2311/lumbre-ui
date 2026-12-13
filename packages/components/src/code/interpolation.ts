@@ -380,8 +380,36 @@ function fString(open: string, close: string, multiline = false): CodeInterpolat
     close,
     multiline,
     escape: true,
+    doubledInterpolation: true,
     interpolations: [{ open: '{', close: '}' }],
   };
+}
+
+/** Python accepts every casing of the `f`, `rf` and `fr` prefixes. */
+function caseVariants(prefix: string): string[] {
+  let variants = [''];
+  for (const letter of prefix) {
+    variants = variants.flatMap((value) => [
+      value + letter.toLowerCase(),
+      value + letter.toUpperCase(),
+    ]);
+  }
+  return [...new Set(variants)];
+}
+
+function pythonFStrings(): CodeInterpolatedString[] {
+  const patterns: CodeInterpolatedString[] = [];
+  for (const prefix of ['f', 'rf', 'fr']) {
+    for (const variant of caseVariants(prefix)) {
+      patterns.push(
+        fString(`${variant}"""`, '"""', true),
+        fString(`${variant}'''`, "'''", true),
+        fString(`${variant}"`, '"'),
+        fString(`${variant}'`, "'"),
+      );
+    }
+  }
+  return patterns;
 }
 
 /** Interpolated string rules shared by highlighters and diagnostics. */
@@ -404,24 +432,7 @@ export const INTERPOLATED_STRINGS: Record<string, readonly CodeInterpolatedStrin
       interpolations: [{ open: '${', close: '}' }],
     },
   ],
-  python: [
-    fString('rf"""', '"""', true),
-    fString("rf'''", "'''", true),
-    fString('fr"""', '"""', true),
-    fString("fr'''", "'''", true),
-    fString('f"""', '"""', true),
-    fString("f'''", "'''", true),
-    fString("rf'", "'"),
-    fString('rf"', '"'),
-    fString('fr"', '"'),
-    fString("fr'", "'"),
-    fString("f'", "'"),
-    fString('f"', '"'),
-    fString("F'", "'"),
-    fString('F"', '"'),
-    fString('F"""', '"""', true),
-    fString("F'''", "'''", true),
-  ],
+  python: pythonFStrings(),
   ruby: [
     {
       open: '"',

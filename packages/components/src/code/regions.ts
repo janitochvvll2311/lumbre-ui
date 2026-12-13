@@ -1,3 +1,4 @@
+import type { CodeLexicalState, CodeStatefulHighlighter } from './lexical-state.js';
 import type { CodeHighlighter, CodeLine, CodeTokenType } from './tokens.js';
 
 /** An embedded language region inside a source document. */
@@ -96,65 +97,63 @@ function tokenLines(source: string, type: CodeTokenType): CodeLine[] {
  */
 export function createRoutedHighlighter(options: RoutedHighlighterOptions): CodeHighlighter {
   const maxDepth = options.maxDepth ?? 8;
+  const statefulFallback = options.fallback as CodeHighlighter & CodeStatefulHighlighter;
   let depth = 0;
 
-  return {
+  const run = (code: string, language: string, state: CodeLexicalState): CodeLine[] => {
+    const source = code.replace(/\r\n?/g, '\n');
+    const fallback = (text: string): CodeLine[] =>
+      statefulFallback.tokenizeState
+        ? statefulFallback.tokenizeState(text, options.fallbackLanguage ?? language, state)
+        : options.fallback.tokenize(text, options.fallbackLanguage ?? language);
+
+    if (depth >= maxDepth) return fallback(source);
+
+    depth += 1;
+    try {
+      const regions = normalizeRegions(options.route(source), source.length);
+      const composer = new LineComposer();
+      let cursor = 0;
+
+      for (const region of regions) {
+        if (region.start > cursor) {
+          composer.append(fallback(source.slice(cursor, region.start)));
+        }
+
+        const embedded = options.resolve(region.language ?? '');
+        let lines: CodeLine[];
+        try {
+          lines = region.token
+            ? tokenLines(source.slice(region.start, region.end), region.token)
+            : embedded
+              ? embedded.tokenize(source.slice(region.start, region.end), region.language ?? '')
+              : fallback(source.slice(region.start, region.end));
+        } catch {
+          lines = fallback(source.slice(region.start, region.end));
+        }
+        composer.append(lines);
+        cursor = region.end;
+      }
+
+      if (cursor < source.length) composer.append(fallback(source.slice(cursor)));
+
+      return composer.lines;
+    } finally {
+      depth -= 1;
+    }
+  };
+
+  const highlighter: CodeHighlighter & CodeStatefulHighlighter = {
     id: options.id,
     languages: options.languages,
     priority: options.priority,
     tokenize(code: string, language: string): CodeLine[] {
-      const source = code.replace(/\r\n?/g, '\n');
-      if (depth >= maxDepth) {
-        return options.fallback.tokenize(source, options.fallbackLanguage ?? language);
-      }
-
-      depth += 1;
-      try {
-        const regions = normalizeRegions(options.route(source), source.length);
-        const composer = new LineComposer();
-        let cursor = 0;
-
-        for (const region of regions) {
-          if (region.start > cursor) {
-            composer.append(
-              options.fallback.tokenize(
-                source.slice(cursor, region.start),
-                options.fallbackLanguage ?? language,
-              ),
-            );
-          }
-
-          const embedded = options.resolve(region.language ?? '');
-          let lines: CodeLine[];
-          try {
-            lines = region.token
-              ? tokenLines(source.slice(region.start, region.end), region.token)
-              : embedded
-                ? embedded.tokenize(source.slice(region.start, region.end), region.language ?? '')
-                : options.fallback.tokenize(
-                    source.slice(region.start, region.end),
-                    options.fallbackLanguage ?? language,
-                  );
-          } catch {
-            lines = options.fallback.tokenize(
-              source.slice(region.start, region.end),
-              options.fallbackLanguage ?? language,
-            );
-          }
-          composer.append(lines);
-          cursor = region.end;
-        }
-
-        if (cursor < source.length) {
-          composer.append(
-            options.fallback.tokenize(source.slice(cursor), options.fallbackLanguage ?? language),
-          );
-        }
-
-        return composer.lines;
-      } finally {
-        depth -= 1;
-      }
+      return run(code, language, { braceDepth: 0 });
+    },
+    tokenizeState(code: string, language: string, state: CodeLexicalState): CodeLine[] {
+      return run(code, language, state);
     },
   };
+
+  return highlighter;
 }
