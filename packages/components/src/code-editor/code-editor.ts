@@ -34,6 +34,13 @@ import {
   type CodeDiagnosticSeverity,
   type DecoratedCodeToken,
 } from './diagnostic.js';
+import {
+  convertCodeEditorEol,
+  detectCodeEditorEol,
+  isCodeEditorEol,
+  mapCodeEditorEolOffset,
+  type CodeEditorEol,
+} from './eol.js';
 import { codeEditorStyles } from './code-editor.styles.js';
 
 /** Tab behavior when the textarea has focus. */
@@ -56,6 +63,14 @@ export interface CodeEditorChangeDetail {
 /** Detail of `lm-save`. */
 export interface CodeEditorSaveDetail {
   /** Current value. */
+  value: string;
+}
+
+/** Detail of `lm-eol-change`. */
+export interface CodeEditorEolChangeDetail {
+  /** Line ending applied to the whole value. */
+  eol: CodeEditorEol;
+  /** Value after the conversion. */
   value: string;
 }
 
@@ -99,6 +114,7 @@ export interface CodeEditorSaveDetail {
  * @part status-language - Resolved language label.
  * @part status-position - Line and column.
  * @part diagnostic-count - Error and warning counters in the status row.
+ * @part status-eol - Line-ending selector in the status row.
  * @part dirty - Unsaved-changes indicator.
  *
  * @cssprop --lm-code-editor-min-block - Minimum editing height.
@@ -123,6 +139,8 @@ export interface CodeEditorSaveDetail {
  * `{ item, value, position }`.
  * @fires lm-diagnostic - Emitted when diagnostics are recalculated. Detail:
  * `{ diagnostics }`.
+ * @fires lm-eol-change - Emitted when the line-ending selector rewrites the
+ * value. Detail: `{ eol, value }`.
  * @fires lm-error - Emitted when a requested adapter cannot mount.
  */
 export class LmCodeEditor extends EditorShellElement {
@@ -218,6 +236,7 @@ export class LmCodeEditor extends EditorShellElement {
   private diagnosticToken = 0;
   private diagnosticTimer: ReturnType<typeof setTimeout> | undefined;
   private readonly diagnosticSummaryId = createId('lm-code-editor-diagnostics');
+  private pendingEolSelection: { start: number; end: number } | undefined;
 
   constructor() {
     super();
@@ -246,6 +265,43 @@ export class LmCodeEditor extends EditorShellElement {
   /** Latest selection information. */
   get selection(): CodeEditorSelection {
     return { ...this.selectionState };
+  }
+
+  /** Dominant line ending detected in the current value. */
+  get lineEnding(): CodeEditorEol {
+    return detectCodeEditorEol(this.value);
+  }
+
+  /**
+   * Rewrites every line ending in the current value.
+   *
+   * The edit keeps the caret position, marks the editor dirty and emits
+   * `lm-input` and `lm-eol-change`. The native textarea still reports `lf` for
+   * new lines typed afterwards; the selector is a whole-file conversion.
+   */
+  setLineEnding(eol: CodeEditorEol): void {
+    if (!isCodeEditorEol(eol)) return;
+
+    const previous = this.value;
+    const converted = convertCodeEditorEol(previous, eol);
+
+    if (converted !== previous) {
+      const textarea = this.textarea;
+      const start = textarea?.selectionStart ?? this.selectionState.start;
+      const end = textarea?.selectionEnd ?? this.selectionState.end;
+      this.pendingEolSelection = {
+        start: mapCodeEditorEolOffset(previous, start, 'lf'),
+        end: mapCodeEditorEolOffset(previous, end, 'lf'),
+      };
+      this.value = converted;
+      this.dirty = true;
+      this.emit('lm-input', { value: converted, dirty: true });
+    } else {
+      this.pendingEolSelection = undefined;
+    }
+
+    this.emit('lm-eol-change', { eol, value: converted });
+    this.requestUpdate();
   }
 
   protected override get busy(): boolean {
@@ -351,6 +407,18 @@ export class LmCodeEditor extends EditorShellElement {
               >`
             : nothing
         }
+        <select
+          part="status-eol"
+          class="status-eol"
+          aria-label=${msg('Line endings', { id: 'codeEditor.eol' })}
+          .value=${this.lineEnding}
+          ?disabled=${this.readonly || this.busy || Boolean(this.externalAdapter)}
+          @change=${this.handleEolChange}
+        >
+          <option value="lf">LF</option>
+          <option value="crlf">CRLF</option>
+          <option value="cr">CR</option>
+        </select>
         ${
           this.dirty
             ? html`<span part="dirty" class="status-dirty"
@@ -520,6 +588,11 @@ export class LmCodeEditor extends EditorShellElement {
     this.emit('lm-input', { value: this.value, dirty: true });
     this.updateSelectionFromTextarea();
     if (!this.composing && !this.readonly) this.scheduleCompletions();
+  };
+
+  private readonly handleEolChange = (event: Event): void => {
+    const select = event.currentTarget as HTMLSelectElement | null;
+    if (select && isCodeEditorEol(select.value)) this.setLineEnding(select.value);
   };
 
   private readonly handleChange = (): void => {
@@ -1182,6 +1255,19 @@ export class LmCodeEditor extends EditorShellElement {
       changed.has('file')
     ) {
       this.scheduleDiagnostics();
+    }
+
+    if (this.pendingEolSelection) {
+      const selection = this.pendingEolSelection;
+      this.pendingEolSelection = undefined;
+      const textarea = this.textarea;
+      if (textarea) {
+        const start = Math.min(selection.start, textarea.value.length);
+        const end = Math.min(selection.end, textarea.value.length);
+        textarea.selectionStart = start;
+        textarea.selectionEnd = end;
+        this.updateSelectionFromTextarea();
+      }
     }
 
     this.syncScroll();

@@ -12,10 +12,12 @@ export {
 export {
   LmCodeEditor,
   type CodeEditorChangeDetail,
+  type CodeEditorEolChangeDetail,
   type CodeEditorInputDetail,
   type CodeEditorSaveDetail,
   type CodeEditorTabBehavior,
 } from './code-editor.js';
+export type { CodeEditorEol } from './eol.js';
 export {
   normalizeCodeDiagnostics,
   type CodeDiagnostic,

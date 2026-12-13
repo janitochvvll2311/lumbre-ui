@@ -514,6 +514,10 @@
   <source>Invalid diff hunk</source>
   <target state="translated">Hunk de diff inválido</target>
 </trans-unit>
+<trans-unit id="codeEditor.eol">
+  <source>Line endings</source>
+  <target state="translated">Fin de línea</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

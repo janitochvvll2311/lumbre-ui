@@ -212,6 +212,23 @@ with only document symbols, and `{ language }` pins extraction to one language.
 This is lexical assistance, not semantic analysis: it never resolves types,
 imports or cross-file symbols.
 
+### Line endings
+
+The status row includes a line-ending selector (LF, CRLF, CR). It reports the
+dominant ending in `value` and converts the whole file when another option is
+chosen:
+
+```ts
+const editor = document.querySelector('lm-code-editor');
+editor.lineEnding; // 'lf' | 'crlf' | 'cr'
+editor.setLineEnding('crlf'); // rewrites every line ending
+```
+
+`setLineEnding()` keeps the caret, marks the editor dirty and emits `lm-input`
+plus `lm-eol-change` with `{ eol, value }`. It is a whole-file conversion: the
+native textarea reports `lf` for lines typed afterwards. The selector is
+disabled for read-only, loading and external-engine sessions.
+
 ### Status and selection
 
 ```html
@@ -254,6 +271,7 @@ imports or cross-file symbols.
 - `focus()` focuses the textarea or the mounted engine.
 - `reset()` restores the initial value and clears `dirty`.
 - `refreshDiagnostics()` re-runs the diagnostic provider immediately.
+- `setLineEnding(eol)` rewrites every line ending in `value` (`lf`, `crlf` or `cr`).
 
 ### Events
 
@@ -263,6 +281,7 @@ imports or cross-file symbols.
 - `lm-selection-change`: selection changed. Detail `{ start, end, line, column }`.
 - `lm-completion-insert`: a completion was accepted. Detail `{ item, value, position }`.
 - `lm-diagnostic`: diagnostics recalculated. Detail `{ diagnostics }`.
+- `lm-eol-change`: line endings converted. Detail `{ eol, value }`.
 - `lm-error`: a requested adapter could not mount. Detail `{ adapter }`.
 
 ### Adapter contract
@@ -317,6 +336,7 @@ adapters win over the global registry.
 | `status-language`   | Language label                 |
 | `status-position`   | Line and column                |
 | `diagnostic-count`  | Error and warning counters     |
+| `status-eol`        | Line-ending selector           |
 | `dirty`             | Unsaved-changes indicator      |
 
 ### CSS custom properties
@@ -350,6 +370,8 @@ adapters win over the global registry.
   described by a polite live region with the counts and the first message. The
   status row shows only the counters; the message is also exposed in the token
   title. Underlines never rely on color alone.
+- The line-ending selector is a native `<select>` with a localized accessible
+  name, keyboard support and a visible focus ring.
 
 ## Related
 
