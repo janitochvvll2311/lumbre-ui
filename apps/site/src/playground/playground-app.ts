@@ -248,6 +248,10 @@ const CODE_SAMPLES = {
       '</main>',
     ].join('\n'),
   },
+  jsxBroken: {
+    name: 'broken.jsx',
+    code: ['export function View({ name }) {', '  return <div><span>{name}</div>;', '}'].join('\n'),
+  },
   html: {
     name: 'index.html',
     code: [
@@ -1228,6 +1232,7 @@ const demos = `
           <option value="completion">Autocomplete · suggestions.ts</option>
           <option value="broken">Diagnostics · broken.ts</option>
           <option value="embedded">Diagnostics · embedded.html</option>
+          <option value="jsxBroken">Diagnostics · broken.jsx</option>
           <option value="python">Python · main.py</option>
           <option value="rust">Rust · main.rs</option>
           <option value="yaml">YAML · config.yaml</option>

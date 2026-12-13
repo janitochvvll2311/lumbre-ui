@@ -65,6 +65,8 @@ export interface CodeLanguageProfile {
   embeddedComments?: boolean;
   /** Skips PostgreSQL dollar-quoted strings. */
   dollarStrings?: boolean;
+  /** Scans JSX tags in addition to lexical checks. */
+  jsx?: boolean;
 }
 
 const SINGLE_QUOTE: CodeStringRule = { open: "'", close: "'", escape: true };
@@ -107,6 +109,8 @@ const PROFILES: Record<string, CodeLanguageProfile> = {
   javascript: { ...cLike([SINGLE_QUOTE, DOUBLE_QUOTE, TEMPLATE_BACKTICK]), regex: true },
   typescript: { ...cLike([SINGLE_QUOTE, DOUBLE_QUOTE, TEMPLATE_BACKTICK]), regex: true },
   lit: { ...cLike([SINGLE_QUOTE, DOUBLE_QUOTE, TEMPLATE_BACKTICK]), regex: true },
+  jsx: { ...cLike([SINGLE_QUOTE, DOUBLE_QUOTE, TEMPLATE_BACKTICK]), regex: true, jsx: true },
+  tsx: { ...cLike([SINGLE_QUOTE, DOUBLE_QUOTE, TEMPLATE_BACKTICK]), regex: true, jsx: true },
   json: {
     lineComments: ['//'],
     blockComments: [C_BLOCK],
