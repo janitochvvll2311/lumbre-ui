@@ -146,6 +146,10 @@
       "types": "./dist/code/highlighters/all/index.d.ts",
       "import": "./dist/code/highlighters/all/index.js"
     },
+    "./code/highlighters/jsx": {
+      "types": "./dist/code/highlighters/jsx/index.d.ts",
+      "import": "./dist/code/highlighters/jsx/index.js"
+    },
     "./code-editor": {
       "types": "./dist/code-editor/index.d.ts",
       "import": "./dist/code-editor/index.js"

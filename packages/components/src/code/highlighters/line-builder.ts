@@ -20,6 +20,13 @@ export class CodeLineBuilder {
     });
   }
 
+  append(lines: readonly CodeLine[]): void {
+    lines.forEach((tokens, index) => {
+      if (index > 0) this.newline();
+      for (const token of tokens) this.push(token.type, token.value);
+    });
+  }
+
   newline(): void {
     this.lines.push([]);
   }

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getCodeLanguages } from '../language.js';
 import type { CodeHighlighter } from '../tokens.js';
 import { allHighlighters } from './all.js';
+import { jsxHighlighter, tsxHighlighter } from './jsx.js';
 import { markdownHighlighter } from './markdown.js';
 import {
   cHighlighter,
@@ -33,6 +34,8 @@ function tokens(lines: ReturnType<CodeHighlighter['tokenize']>) {
 }
 
 const SAMPLES: Array<[string, CodeHighlighter, string, string]> = [
+  ['jsx', jsxHighlighter, 'jsx', 'const view = <div className="card">{name}</div>;'],
+  ['tsx', tsxHighlighter, 'tsx', 'const view: JSX.Element = <User name={user.name} active />;'],
   ['rust', rustHighlighter, 'rust', 'fn main() {\n  let value: i32 = 1; // note\n}'],
   ['go', goHighlighter, 'go', 'package main\nfunc main() {\n  text := `a\nb`\n}'],
   ['java', javaHighlighter, 'java', '@Override\npublic class Main {\n  String text = """hi""";\n}'],
@@ -87,6 +90,53 @@ describe('opt-in highlighter catalog', () => {
       expect(lines.length).toBe(code.split('\n').length);
     },
   );
+
+  it('highlights JSX tags, attributes and expressions', () => {
+    const lines = jsxHighlighter.tokenize(
+      'const view = <div className="card">{name}</div>;',
+      'jsx',
+    );
+
+    expect(text(lines)).toBe('const view = <div className="card">{name}</div>;');
+    expect(tokens(lines).some((token) => token.type === 'tag' && token.value === 'div')).toBe(true);
+    expect(
+      tokens(lines).some((token) => token.type === 'attribute' && token.value === 'className'),
+    ).toBe(true);
+    expect(tokens(lines).some((token) => token.type === 'string' && token.value === '"card"')).toBe(
+      true,
+    );
+    expect(tokens(lines).some((token) => token.type === 'keyword' && token.value === 'const')).toBe(
+      true,
+    );
+  });
+
+  it('routes nested JSX inside expressions', () => {
+    const code = 'const view = <ul>{items.map((item) => <li>{item}</li>)}</ul>;';
+    const lines = jsxHighlighter.tokenize(code, 'jsx');
+
+    expect(text(lines)).toBe(code);
+    expect(
+      tokens(lines)
+        .filter((token) => token.type === 'tag')
+        .map((token) => token.value),
+    ).toEqual(['ul', 'li', 'li', 'ul']);
+    expect(tokens(lines).some((token) => token.type === 'function' && token.value === 'map')).toBe(
+      true,
+    );
+  });
+
+  it('highlights TSX tags and expressions', () => {
+    const code = 'const view: JSX.Element = <User name={user.name} active />;';
+    const lines = tsxHighlighter.tokenize(code, 'tsx');
+
+    expect(text(lines)).toBe(code);
+    expect(tokens(lines).some((token) => token.type === 'tag' && token.value === 'User')).toBe(
+      true,
+    );
+    expect(
+      tokens(lines).some((token) => token.type === 'attribute' && token.value === 'active'),
+    ).toBe(true);
+  });
 
   it('highlights systems keywords, types and directives', () => {
     const rust = rustHighlighter.tokenize('fn main() -> i32 { 0 }', 'rust');

@@ -176,6 +176,30 @@ const CODE_SAMPLES = {
       'console.log(doubled);',
     ].join('\n'),
   },
+  jsx: {
+    name: 'App.jsx',
+    code: [
+      'export function App({ items }) {',
+      '  return (',
+      '    <ul className="list">',
+      '      {items.map((item) => <li key={item}>{item}</li>)}',
+      '    </ul>',
+      '  );',
+      '}',
+    ].join('\n'),
+  },
+  tsx: {
+    name: 'App.tsx',
+    code: [
+      'interface Props {',
+      '  name: string;',
+      '}',
+      '',
+      'export function App({ name }: Props) {',
+      '  return <h1 className="title">Hello {name}</h1>;',
+      '}',
+    ].join('\n'),
+  },
   json: {
     name: 'package.json',
     code: ['{', '  "name": "lumbre-ui",', '  "private": true,', '  "version": "0.1.1"', '}'].join(
@@ -1157,6 +1181,8 @@ const demos = `
         <lm-select id="code-sample" label="Sample" value="typescript">
           <option value="typescript">TypeScript · main.ts</option>
           <option value="javascript">JavaScript · app.js</option>
+          <option value="jsx">JSX · App.jsx</option>
+          <option value="tsx">TSX · App.tsx</option>
           <option value="json">JSON · package.json</option>
           <option value="css">CSS · styles.css</option>
           <option value="html">HTML · index.html</option>
@@ -1195,6 +1221,8 @@ const demos = `
         <lm-select id="editor-sample" label="Sample" value="typescript">
           <option value="typescript">TypeScript · main.ts</option>
           <option value="javascript">JavaScript · app.js</option>
+          <option value="jsx">JSX · App.jsx</option>
+          <option value="tsx">TSX · App.tsx</option>
           <option value="json">JSON · package.json</option>
           <option value="css">CSS · styles.css</option>
           <option value="completion">Autocomplete · suggestions.ts</option>

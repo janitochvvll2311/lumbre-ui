@@ -6813,9 +6813,9 @@
           "kind": "variable",
           "name": "allHighlighters",
           "type": {
-            "text": "[\n  javascriptHighlighter,\n  typescriptHighlighter,\n  jsonHighlighter,\n  cssHighlighter,\n  scssHighlighter,\n  htmlHighlighter,\n  xmlHighlighter,\n  litHighlighter,\n  shellHighlighter,\n  sqlHighlighter,\n  diffHighlighter,\n  ...systemsHighlighters,\n  ...scriptingHighlighters,\n  ...structuredHighlighters,\n  markdownHighlighter,\n]"
+            "text": "[\n  javascriptHighlighter,\n  typescriptHighlighter,\n  jsxHighlighter,\n  tsxHighlighter,\n  jsonHighlighter,\n  cssHighlighter,\n  scssHighlighter,\n  htmlHighlighter,\n  xmlHighlighter,\n  litHighlighter,\n  shellHighlighter,\n  sqlHighlighter,\n  diffHighlighter,\n  ...systemsHighlighters,\n  ...scriptingHighlighters,\n  ...structuredHighlighters,\n  markdownHighlighter,\n]"
           },
-          "default": "[ javascriptHighlighter, typescriptHighlighter, jsonHighlighter, cssHighlighter, scssHighlighter, htmlHighlighter, xmlHighlighter, litHighlighter, shellHighlighter, sqlHighlighter, diffHighlighter, ...systemsHighlighters, ...scriptingHighlighters, ...structuredHighlighters, markdownHighlighter, ]",
+          "default": "[ javascriptHighlighter, typescriptHighlighter, jsxHighlighter, tsxHighlighter, jsonHighlighter, cssHighlighter, scssHighlighter, htmlHighlighter, xmlHighlighter, litHighlighter, shellHighlighter, sqlHighlighter, diffHighlighter, ...systemsHighlighters, ...scriptingHighlighters, ...structuredHighlighters, markdownHighlighter, ]",
           "description": "Every built-in highlighter, for documentation and playgrounds only."
         }
       ],
@@ -7150,6 +7150,22 @@
         },
         {
           "kind": "js",
+          "name": "jsxHighlighter",
+          "declaration": {
+            "name": "jsxHighlighter",
+            "module": "./jsx.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "tsxHighlighter",
+          "declaration": {
+            "name": "tsxHighlighter",
+            "module": "./jsx.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "allHighlighters",
           "declaration": {
             "name": "allHighlighters",
@@ -7328,6 +7344,126 @@
           "declaration": {
             "name": "RoutedHighlighterOptions",
             "module": "../regions.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/jsx.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "createJsxHighlighter",
+          "return": {
+            "type": {
+              "text": "CodeHighlighter"
+            }
+          },
+          "parameters": [
+            {
+              "name": "id",
+              "type": {
+                "text": "'jsx' | 'tsx'"
+              }
+            },
+            {
+              "name": "fallback",
+              "type": {
+                "text": "CodeHighlighter"
+              }
+            }
+          ],
+          "description": "Creates a JSX or TSX highlighter.\n\nThe scanner highlights tags and attributes, delegates `{...}` expressions to\nthe same dialect (so nested JSX works), and uses JavaScript or TypeScript for\nthe surrounding code."
+        },
+        {
+          "kind": "variable",
+          "name": "jsxHighlighter",
+          "description": "JSX highlighter."
+        },
+        {
+          "kind": "function",
+          "name": "jsxRegions",
+          "return": {
+            "type": {
+              "text": "CodeRegion[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "source",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "language",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "variable",
+          "name": "tsxHighlighter",
+          "description": "TSX highlighter."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "jsxRegions",
+          "declaration": {
+            "name": "jsxRegions",
+            "module": "packages/components/src/code/highlighters/jsx.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createJsxHighlighter",
+          "declaration": {
+            "name": "createJsxHighlighter",
+            "module": "packages/components/src/code/highlighters/jsx.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "jsxHighlighter",
+          "declaration": {
+            "name": "jsxHighlighter",
+            "module": "packages/components/src/code/highlighters/jsx.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "tsxHighlighter",
+          "declaration": {
+            "name": "tsxHighlighter",
+            "module": "packages/components/src/code/highlighters/jsx.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/jsx/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "jsxHighlighter",
+          "declaration": {
+            "name": "jsxHighlighter",
+            "module": "../jsx.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "tsxHighlighter",
+          "declaration": {
+            "name": "tsxHighlighter",
+            "module": "../jsx.js"
           }
         }
       ]
@@ -7577,6 +7713,23 @@
                   "name": "value",
                   "type": {
                     "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "append",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "lines",
+                  "type": {
+                    "text": "readonly CodeLine[]"
                   }
                 }
               ]
