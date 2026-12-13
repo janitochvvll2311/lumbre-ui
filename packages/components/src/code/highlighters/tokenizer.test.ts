@@ -186,6 +186,8 @@ describe('built-in highlighters', () => {
     expect(has(lines, 'type', 'string')).toBe(true);
     expect(has(lines, 'type', 'boolean')).toBe(true);
     expect(has(lines, 'string', "'Ada'")).toBe(true);
+    expect(has(lines, 'property', 'name')).toBe(true);
+    expect(has(lines, 'property', 'active')).toBe(true);
   });
 
   it('marks JSON keys as properties', () => {

@@ -253,6 +253,7 @@ const javascript: CodeHighlighterDefinition = {
   blockComment: ['/*', '*/'],
   functions: true,
   properties: true,
+  blockScopedProperties: true,
   typeNames: true,
 };
 
