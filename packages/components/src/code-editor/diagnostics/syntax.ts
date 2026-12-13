@@ -65,6 +65,19 @@ const REGEX_PREFIX_WORDS = new Set([
   'yield',
 ]);
 const MARKUP_NAME = /[A-Za-z][\w:.-]*/y;
+const JSX_NAME = /[A-Za-z_$][\w$:.-]*/y;
+const JSX_PREFIX_WORDS = new Set([
+  'await',
+  'case',
+  'default',
+  'do',
+  'else',
+  'in',
+  'of',
+  'return',
+  'throw',
+  'yield',
+]);
 const LONG_BRACKET_OPEN = /^\[(=*)\[/;
 const RUST_CHAR = /^'(?:\\u\{[0-9A-Fa-f_]+\}|\\x[0-9A-Fa-f]{2}|\\.|[^'\\\n])'/;
 const RUST_RAW = /^(?:b?r)(#*)"/;
@@ -386,7 +399,7 @@ function regexAllowed(code: string, index: number): boolean {
   if (cursor < 0) return true;
 
   const previous = code.charAt(cursor);
-  if ('([{,;:=!&|?+-*%^~<>'.includes(previous)) return true;
+  if ('([{,;:=!&|?+-*%^~'.includes(previous)) return true;
   if (!/[A-Za-z_$]/.test(previous)) return false;
 
   let start = cursor;
@@ -982,6 +995,297 @@ function attributeValue(tag: string, name: string): string | undefined {
   return match?.[1] ?? match?.[2] ?? match?.[3];
 }
 
+function jsxPreviousWord(code: string, index: number): string {
+  let cursor = index - 1;
+  while (cursor >= 0 && /\s/.test(code.charAt(cursor))) cursor -= 1;
+  if (cursor < 0 || !/[A-Za-z_$]/.test(code.charAt(cursor))) return '';
+  let start = cursor;
+  while (start >= 0 && /[\w$]/.test(code.charAt(start))) start -= 1;
+  return code.slice(start + 1, cursor + 1);
+}
+
+function jsxTagAllowed(code: string, index: number): boolean {
+  let cursor = index - 1;
+  while (cursor >= 0 && /\s/.test(code.charAt(cursor))) cursor -= 1;
+  if (cursor < 0) return true;
+  const previous = code.charAt(cursor);
+  if ('([{,;:=!&|?+-*%^~<>'.includes(previous)) return true;
+  if (!/[A-Za-z_$]/.test(previous)) return false;
+  return JSX_PREFIX_WORDS.has(jsxPreviousWord(code, cursor));
+}
+
+function jsxRegexAllowed(code: string, index: number): boolean {
+  const word = jsxPreviousWord(code, index);
+  if (word) return JSX_PREFIX_WORDS.has(word);
+  let cursor = index - 1;
+  while (cursor >= 0 && /\s/.test(code.charAt(cursor))) cursor -= 1;
+  if (cursor < 0) return true;
+  return '([{,;:=!&|?+-*%^~'.includes(code.charAt(cursor));
+}
+
+function jsxStringEnd(code: string, index: number, quote: string): number {
+  let cursor = index + 1;
+  while (cursor < code.length) {
+    const character = code.charAt(cursor);
+    if (character === '\\') {
+      cursor += 2;
+      continue;
+    }
+    if (character === quote) return cursor + 1;
+    if (character === '\n') return cursor;
+    cursor += 1;
+  }
+  return cursor;
+}
+
+function jsxTemplateEnd(code: string, index: number): number {
+  let cursor = index + 1;
+  while (cursor < code.length) {
+    const character = code.charAt(cursor);
+    if (character === '\\') {
+      cursor += 2;
+      continue;
+    }
+    if (character === '`') return cursor + 1;
+    cursor += 1;
+  }
+  return cursor;
+}
+
+function jsxRegexEnd(code: string, index: number): number {
+  let cursor = index + 1;
+  let inClass = false;
+  while (cursor < code.length) {
+    const character = code.charAt(cursor);
+    if (character === '\\') {
+      cursor += 2;
+      continue;
+    }
+    if (character === '\n') return index;
+    if (character === '[') inClass = true;
+    else if (character === ']') inClass = false;
+    else if (character === '/' && !inClass) return cursor + 1;
+    cursor += 1;
+  }
+  return index;
+}
+
+function jsxExpressionEnd(code: string, index: number): number {
+  let cursor = index + 1;
+  let depth = 1;
+
+  while (cursor < code.length) {
+    const character = code.charAt(cursor);
+    if (character === "'" || character === '"') {
+      cursor = jsxStringEnd(code, cursor, character);
+      continue;
+    }
+    if (character === '`') {
+      cursor = jsxTemplateEnd(code, cursor);
+      continue;
+    }
+    if (character === '/' && code.charAt(cursor + 1) === '/') {
+      const end = code.indexOf('\n', cursor);
+      cursor = end === -1 ? code.length : end;
+      continue;
+    }
+    if (character === '/' && code.charAt(cursor + 1) === '*') {
+      const end = code.indexOf('*/', cursor + 2);
+      cursor = end === -1 ? code.length : end + 2;
+      continue;
+    }
+    if (character === '/' && jsxRegexAllowed(code, cursor)) {
+      const end = jsxRegexEnd(code, cursor);
+      if (end > cursor) {
+        cursor = end;
+        continue;
+      }
+    }
+    if (character === '{') depth += 1;
+    else if (character === '}') {
+      depth -= 1;
+      if (depth === 0) return cursor + 1;
+    }
+    cursor += 1;
+  }
+
+  return code.length;
+}
+
+interface JsxTag {
+  end: number;
+  name: string;
+  closing: boolean;
+  selfClosing: boolean;
+  terminated: boolean;
+  quote?: number;
+}
+
+function parseJsxTag(code: string, start: number): JsxTag | undefined {
+  let cursor = start + 1;
+  const closing = code.charAt(cursor) === '/';
+  if (closing) cursor += 1;
+
+  JSX_NAME.lastIndex = cursor;
+  const name = JSX_NAME.exec(code)?.[0] ?? '';
+  if (!name && !closing && code.charAt(cursor) !== '>') return undefined;
+  cursor += name.length;
+
+  while (cursor < code.length) {
+    const character = code.charAt(cursor);
+    if (character === '"' || character === "'") {
+      const end = jsxStringEnd(code, cursor, character);
+      if (code.charAt(end - 1) !== character) {
+        return {
+          end,
+          name,
+          closing,
+          selfClosing: false,
+          terminated: false,
+          quote: cursor,
+        };
+      }
+      cursor = end;
+      continue;
+    }
+    if (character === '{') {
+      cursor = jsxExpressionEnd(code, cursor);
+      continue;
+    }
+    if (character === '>') {
+      return {
+        end: cursor + 1,
+        name,
+        closing,
+        selfClosing: code.charAt(cursor - 1) === '/',
+        terminated: true,
+      };
+    }
+    cursor += 1;
+  }
+
+  return { end: code.length, name, closing, selfClosing: false, terminated: false };
+}
+
+function jsxTagDiagnostics(code: string, depth = 0): CodeDiagnostic[] {
+  const diagnostics: CodeDiagnostic[] = [];
+  const stack: Array<{ name: string; index: number }> = [];
+  let index = 0;
+
+  while (index < code.length) {
+    const character = code.charAt(index);
+
+    if (character === '/' && code.charAt(index + 1) === '/') {
+      const end = code.indexOf('\n', index);
+      index = end === -1 ? code.length : end;
+      continue;
+    }
+    if (character === '/' && code.charAt(index + 1) === '*') {
+      const end = code.indexOf('*/', index + 2);
+      index = end === -1 ? code.length : end + 2;
+      continue;
+    }
+    if (character === "'" || character === '"') {
+      index = jsxStringEnd(code, index, character);
+      continue;
+    }
+    if (character === '`') {
+      index = jsxTemplateEnd(code, index);
+      continue;
+    }
+    if (character === '/' && jsxRegexAllowed(code, index)) {
+      const end = jsxRegexEnd(code, index);
+      if (end > index) {
+        index = end;
+        continue;
+      }
+    }
+    if (character === '{' && depth < MAX_EMBEDDED_DEPTH) {
+      const end = jsxExpressionEnd(code, index);
+      if (end > index + 1) {
+        diagnostics.push(
+          ...shiftDiagnostics(
+            jsxTagDiagnostics(code.slice(index + 1, end - 1), depth + 1),
+            index + 1,
+          ),
+        );
+      }
+      index = end;
+      continue;
+    }
+    if (character === '<' && (stack.length > 0 || jsxTagAllowed(code, index))) {
+      const tag = parseJsxTag(code, index);
+      if (tag) {
+        if (!tag.terminated) {
+          if (tag.quote !== undefined) {
+            diagnostics.push(
+              at(
+                msg('Unterminated attribute value', {
+                  id: 'codeEditor.syntax.unterminatedAttribute',
+                }),
+                tag.quote,
+                code.length,
+              ),
+            );
+          } else {
+            diagnostics.push(
+              at(
+                msg('Unterminated tag', { id: 'codeEditor.syntax.unterminatedTag' }),
+                index,
+                code.length,
+              ),
+            );
+          }
+          break;
+        }
+
+        if (tag.closing) {
+          const position = stack.map((entry) => entry.name).lastIndexOf(tag.name);
+          if (position === -1) {
+            diagnostics.push({
+              message: `${msg('Unexpected closing tag', {
+                id: 'codeEditor.syntax.unexpectedTag',
+              })} </${tag.name}>`,
+              severity: 'error',
+              start: index,
+              end: tag.end,
+            });
+          } else {
+            if (position < stack.length - 1) {
+              diagnostics.push({
+                message: `${msg('Mismatched closing tag', {
+                  id: 'codeEditor.syntax.mismatchedTag',
+                })} </${tag.name}>`,
+                severity: 'error',
+                start: index,
+                end: tag.end,
+              });
+            }
+            stack.length = position;
+          }
+        } else if (!tag.selfClosing) {
+          stack.push({ name: tag.name, index });
+        }
+
+        index = tag.end;
+        continue;
+      }
+    }
+    index += 1;
+  }
+
+  for (const entry of stack) {
+    diagnostics.push({
+      message: `${msg('Unclosed tag', { id: 'codeEditor.syntax.unclosedTag' })} <${entry.name}>`,
+      severity: 'error',
+      start: entry.index,
+      end: Math.min(entry.index + entry.name.length + 2, code.length),
+    });
+  }
+
+  return diagnostics;
+}
+
 function rawTextLanguage(tag: string, name: string): string {
   if (name === 'style') {
     const lang = attributeValue(tag, 'lang');
@@ -1302,6 +1606,9 @@ function diffDiagnostics(code: string): CodeDiagnostic[] {
 function analyze(code: string, language: string, depth: number): CodeDiagnostic[] {
   const profile = getLanguageProfile(language);
   if (!profile || language === 'plaintext') return [];
+  if (profile.jsx) {
+    return [...lexicalDiagnostics(code, profile), ...jsxTagDiagnostics(code)];
+  }
   if (profile.markup) return markupDiagnostics(code, depth);
   if (profile.fences) return fenceDiagnostics(code, depth);
   if (profile.diff) return diffDiagnostics(code);

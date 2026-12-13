@@ -174,14 +174,16 @@ editor.diagnostics = createSyntaxDiagnostics();
 catalog: unterminated strings, comments, templates, regular expressions, raw
 strings and heredocs, unbalanced delimiters, unclosed or mismatched HTML/XML
 tags, unclosed Markdown fences and inline code, invalid diff hunks and hunk
-counts. It does not perform semantic validation (types, undefined names,
-imports).
+counts, and JSX/TSX tag balance. It does not perform semantic validation (types,
+undefined names, imports).
 
 Embedded regions are diagnosed with their parent offsets:
 
 - HTML, XML, Vue and Astro `script` content is treated as JavaScript or
   TypeScript according to `type`/`lang`; `style` content is CSS or SCSS.
 - Markdown fenced code blocks use the fence info string to resolve the language.
+- JSX/TSX tags, attributes and `{...}` expressions are checked; expressions
+  recurse into the same dialect so nested JSX keeps its offsets.
 - Recursion is capped and results are normalized, deduplicated and limited to
   200 diagnostics.
 
@@ -192,9 +194,10 @@ block scalars, TOML literal strings, CSS `url(...)`, SQL dollar-quoted strings
 and nested comments in Rust, Swift and Kotlin. Makefile and Dockerfile content
 is line-oriented, so delimiter balance is not checked there.
 
-It is still lexical, not a parser. It does not validate JSX/TSX expressions,
-YAML indentation or semantic rules such as types, imports and undefined names.
-Use a parser-backed provider when exact diagnostics are required.
+It is still lexical, not a parser. It does not validate nested JSX inside
+attribute expressions, YAML indentation or semantic rules such as types,
+imports and undefined names. Use a parser-backed provider when exact diagnostics
+are required.
 
 Pass a canonical language id to pin the provider, or provide your own:
 

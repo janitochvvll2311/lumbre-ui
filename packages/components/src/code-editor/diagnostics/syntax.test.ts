@@ -21,7 +21,7 @@ describe('syntaxDiagnostics', () => {
     expect(languages).toContain('python');
     expect(languages).toContain('makefile');
     expect(languages).not.toContain('plaintext');
-    expect(languages).toHaveLength(33);
+    expect(languages).toHaveLength(35);
   });
 
   it('returns nothing for unknown and plain text languages', () => {
@@ -194,6 +194,29 @@ describe('syntaxDiagnostics', () => {
     expect(messages('lua', 'local x = [[open')).toEqual([
       expect.stringContaining('Unterminated raw string'),
     ]);
+  });
+
+  it('checks JSX and TSX tags and expressions', () => {
+    expect(errors('jsx', 'const view = <div className="card">{name}</div>;')).toBe(0);
+    expect(errors('jsx', 'const view = <><span>{name}</span></>;')).toBe(0);
+    expect(errors('tsx', 'const view = <User name={user.name} active />;')).toBe(0);
+    expect(errors('jsx', 'const text = "<div>"; // </span>')).toBe(0);
+
+    expect(messages('jsx', 'const view = <div><span></div>;')).toEqual([
+      expect.stringContaining('Mismatched closing tag'),
+    ]);
+    expect(messages('jsx', 'const view = <div>;')).toEqual([
+      expect.stringContaining('Unclosed tag'),
+    ]);
+    expect(messages('jsx', 'const view = <div;')).toEqual([
+      expect.stringContaining('Unterminated tag'),
+    ]);
+    expect(messages('jsx', 'const view = <div className="open>;')).toContainEqual(
+      expect.stringContaining('Unterminated attribute value'),
+    );
+    expect(messages('jsx', 'const view = <div>{value + (1}</div>;')).toContainEqual(
+      expect.stringContaining('Unclosed delimiter'),
+    );
   });
 
   it('scans line-oriented languages without false positives', () => {
