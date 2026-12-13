@@ -1,5 +1,19 @@
 import type { CodeHighlighter, CodeLine, CodeTokenType } from '../tokens.js';
 
+/** A string literal pattern with delimiters longer than one character. */
+export interface CodeStringPattern {
+  /** Opening delimiter. */
+  open: string;
+  /** Closing delimiter. */
+  close: string;
+  /** Allows the literal to span lines. */
+  multiline?: boolean;
+  /** Honors a backslash escape. */
+  escape?: boolean;
+  /** Treats a doubled closing delimiter as an escaped delimiter. */
+  doubled?: boolean;
+}
+
 /** Declarative definition for the built-in highlighter scanner. */
 export interface CodeHighlighterDefinition {
   /** Unique identifier. */
@@ -22,6 +36,8 @@ export interface CodeHighlighterDefinition {
   blockComment?: readonly [string, string];
   /** Quote characters that start a string. */
   strings?: readonly string[];
+  /** Multi-character string patterns; longest match wins. */
+  stringRules?: readonly CodeStringPattern[];
   /** Treats a doubled quote as an escaped quote, as in SQL. */
   doubleQuoteEscape?: boolean;
   /** Allows every string quote to span lines, as in template literals. */
@@ -38,6 +54,10 @@ export interface CodeHighlighterDefinition {
   variables?: boolean;
   /** Marks `@media`, `@supports` and similar at-rules as keywords. */
   atRules?: boolean;
+  /** Marks `@Annotation` and similar decorators as metadata. */
+  decorators?: boolean;
+  /** Marks preprocessor directives at the start of a line as metadata. */
+  preprocessor?: boolean;
   /** Language words are case-insensitive. */
   caseInsensitive?: boolean;
   /** Identifier pattern. Defaults to JavaScript-like identifiers. */
@@ -184,6 +204,81 @@ function multilineString(definition: CodeHighlighterDefinition, quote: string): 
   return (
     definition.multilineStrings === true || definition.multilineQuotes?.includes(quote) === true
   );
+}
+
+function matchStringPattern(
+  source: string,
+  index: number,
+  patterns: readonly CodeStringPattern[],
+): CodeStringPattern | undefined {
+  let match: CodeStringPattern | undefined;
+  for (const pattern of patterns) {
+    if (!source.startsWith(pattern.open, index)) continue;
+    if (!match || pattern.open.length > match.open.length) match = pattern;
+  }
+  return match;
+}
+
+function scanString(
+  source: string,
+  index: number,
+  open: string,
+  close: string,
+  multiline: boolean,
+  escape: boolean,
+  doubled: boolean,
+): number {
+  let cursor = index + open.length;
+
+  while (cursor < source.length) {
+    const character = source.charAt(cursor);
+    if (escape && character === '\\') {
+      cursor += 2;
+      continue;
+    }
+    if (doubled && source.startsWith(close, cursor)) {
+      if (source.startsWith(close, cursor + close.length)) {
+        cursor += close.length * 2;
+        continue;
+      }
+    }
+    if (source.startsWith(close, cursor)) return cursor + close.length;
+    if (!multiline && character === '\n') return cursor;
+    cursor += 1;
+  }
+
+  return cursor;
+}
+
+function isLineStart(source: string, index: number): boolean {
+  let cursor = index - 1;
+  while (cursor >= 0 && source.charAt(cursor) !== '\n') {
+    if (!/\s/.test(source.charAt(cursor))) return false;
+    cursor -= 1;
+  }
+  return true;
+}
+
+function preprocessorEnd(source: string, index: number): number {
+  let cursor = index;
+  while (cursor < source.length) {
+    const lineEnd = source.indexOf('\n', cursor);
+    const end = lineEnd === -1 ? source.length : lineEnd;
+    let backslashes = 0;
+    for (
+      let position = end - 1;
+      position >= cursor && source.charAt(position) === '\\';
+      position -= 1
+    ) {
+      backslashes += 1;
+    }
+    if (backslashes % 2 === 1 && lineEnd !== -1) {
+      cursor = lineEnd + 1;
+      continue;
+    }
+    return end;
+  }
+  return cursor;
 }
 
 function tokenizeDiff(source: string): CodeLine[] {
@@ -336,6 +431,9 @@ function tokenizeGeneric(source: string, definition: CodeHighlighterDefinition):
     : undefined;
   const lineComments = [...(definition.lineComments ?? [])].sort((a, b) => b.length - a.length);
   const strings = new Set(definition.strings ?? []);
+  const stringPatterns = [...(definition.stringRules ?? [])].sort(
+    (a, b) => b.open.length - a.open.length,
+  );
   const [blockStart, blockEnd] = definition.blockComment ?? [];
   let braceDepth = 0;
   let index = 0;
@@ -353,6 +451,13 @@ function tokenizeGeneric(source: string, definition: CodeHighlighterDefinition):
       const start = index;
       while (index < source.length && /[ \t\r]/.test(source[index] ?? '')) index += 1;
       builder.push('plain', source.slice(start, index));
+      continue;
+    }
+
+    if (definition.preprocessor && char === '#' && isLineStart(source, index)) {
+      const end = preprocessorEnd(source, index);
+      builder.pushMultiline('meta', source.slice(index, end));
+      index = end;
       continue;
     }
 
@@ -386,27 +491,32 @@ function tokenizeGeneric(source: string, definition: CodeHighlighterDefinition):
       }
     }
 
-    if (strings.has(char)) {
-      let end = index + 1;
-      const multiline = multilineString(definition, char);
-      while (end < source.length) {
-        const value = source[end]!;
-        if (value === '\\') {
-          end += 2;
-          continue;
-        }
-        if (definition.doubleQuoteEscape && value === char && source[end + 1] === char) {
-          end += 2;
-          continue;
-        }
-        if (value === char) {
-          end += 1;
-          break;
-        }
-        if (value === '\n' && !multiline) break;
-        end += 1;
-      }
+    const pattern = matchStringPattern(source, index, stringPatterns);
+    if (pattern) {
+      const end = scanString(
+        source,
+        index,
+        pattern.open,
+        pattern.close,
+        pattern.multiline ?? false,
+        pattern.escape ?? false,
+        pattern.doubled ?? false,
+      );
+      builder.pushMultiline('string', source.slice(index, end));
+      index = end;
+      continue;
+    }
 
+    if (strings.has(char)) {
+      const end = scanString(
+        source,
+        index,
+        char,
+        char,
+        multilineString(definition, char),
+        true,
+        definition.doubleQuoteEscape ?? false,
+      );
       const text = source.slice(index, end);
       const isKey = definition.jsonKeys && char === '"' && nextNonSpace(source, end) === ':';
       builder.pushMultiline(isKey ? 'property' : 'string', text);
@@ -430,6 +540,15 @@ function tokenizeGeneric(source: string, definition: CodeHighlighterDefinition):
       const name = matchAt(identifierPattern, source, index + 1);
       if (name) {
         builder.push('keyword', `@${name}`);
+        index += name.length + 1;
+        continue;
+      }
+    }
+
+    if (definition.decorators && char === '@') {
+      const name = matchAt(identifierPattern, source, index + 1);
+      if (name) {
+        builder.push('meta', `@${name}`);
         index += name.length + 1;
         continue;
       }

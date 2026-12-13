@@ -1,17 +1,5 @@
 import { registerCodeHighlighter } from '@lumbre-ui/components/code';
-import {
-  cssHighlighter,
-  diffHighlighter,
-  htmlHighlighter,
-  javascriptHighlighter,
-  jsonHighlighter,
-  litHighlighter,
-  scssHighlighter,
-  shellHighlighter,
-  sqlHighlighter,
-  typescriptHighlighter,
-  xmlHighlighter,
-} from '@lumbre-ui/components/code/highlighters';
+import { allHighlighters } from '@lumbre-ui/components/code/highlighters/all';
 import type { LmCode } from '@lumbre-ui/components/code';
 import { createCodeGroup, isTabbedPage } from './code-tabs.js';
 import { isTabbedExample } from './frameworks.js';
@@ -21,19 +9,7 @@ import { isTabbedExample } from './frameworks.js';
  * id-based, so a second evaluation replaces the previous entry instead of
  * stacking duplicates during HMR.
  */
-for (const highlighter of [
-  javascriptHighlighter,
-  typescriptHighlighter,
-  jsonHighlighter,
-  cssHighlighter,
-  scssHighlighter,
-  htmlHighlighter,
-  xmlHighlighter,
-  litHighlighter,
-  shellHighlighter,
-  sqlHighlighter,
-  diffHighlighter,
-]) {
+for (const highlighter of allHighlighters) {
   registerCodeHighlighter(highlighter);
 }
 

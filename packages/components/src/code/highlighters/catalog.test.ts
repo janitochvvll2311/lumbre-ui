@@ -1,0 +1,181 @@
+import { describe, expect, it } from 'vitest';
+import { getCodeLanguages } from '../language.js';
+import type { CodeHighlighter } from '../tokens.js';
+import { allHighlighters } from './all.js';
+import { markdownHighlighter } from './markdown.js';
+import {
+  cHighlighter,
+  cppHighlighter,
+  csharpHighlighter,
+  goHighlighter,
+  javaHighlighter,
+  kotlinHighlighter,
+  rustHighlighter,
+  swiftHighlighter,
+} from './systems.js';
+import { luaHighlighter, phpHighlighter, pythonHighlighter, rubyHighlighter } from './scripting.js';
+import {
+  dockerfileHighlighter,
+  graphqlHighlighter,
+  httpHighlighter,
+  iniHighlighter,
+  makefileHighlighter,
+  tomlHighlighter,
+  yamlHighlighter,
+} from './structured.js';
+
+function text(lines: ReturnType<CodeHighlighter['tokenize']>): string {
+  return lines.map((line) => line.map((token) => token.value).join('')).join('\n');
+}
+
+function tokens(lines: ReturnType<CodeHighlighter['tokenize']>) {
+  return lines.flat();
+}
+
+const SAMPLES: Array<[string, CodeHighlighter, string, string]> = [
+  ['rust', rustHighlighter, 'rust', 'fn main() {\n  let value: i32 = 1; // note\n}'],
+  ['go', goHighlighter, 'go', 'package main\nfunc main() {\n  text := `a\nb`\n}'],
+  ['java', javaHighlighter, 'java', '@Override\npublic class Main {\n  String text = """hi""";\n}'],
+  ['c', cHighlighter, 'c', '#include <stdio.h>\nint main(void) { return 0; }'],
+  ['cpp', cppHighlighter, 'cpp', 'namespace demo {\n  std::vector<int> values;\n}'],
+  ['csharp', csharpHighlighter, 'csharp', 'var path = @"C:\\";\nvar raw = """text""";'],
+  ['swift', swiftHighlighter, 'swift', '@MainActor\nstruct Demo {\n  let text = """hi"""\n}'],
+  ['kotlin', kotlinHighlighter, 'kotlin', 'fun main() {\n  val text = """hi"""\n}'],
+  [
+    'python',
+    pythonHighlighter,
+    'python',
+    '@decorator\ndef greet(name):\n    text = """hi"""\n    return True',
+  ],
+  ['ruby', rubyHighlighter, 'ruby', 'class Demo\n  def greet; :ok; end\nend'],
+  ['php', phpHighlighter, 'php', '<?php\nfunction greet($name) {\n  return "hi $name";\n}'],
+  ['lua', luaHighlighter, 'lua', 'local function greet(name)\n  return name --[[ note ]]\nend'],
+  [
+    'yaml',
+    yamlHighlighter,
+    'yaml',
+    'name: demo\nitems:\n  - one\nscript: |\n  echo hi\nflag: true',
+  ],
+  ['toml', tomlHighlighter, 'toml', '[package]\nname = "demo"\nflag = true'],
+  ['ini', iniHighlighter, 'ini', '[section]\nkey=value\n; note'],
+  ['http', httpHighlighter, 'http', 'GET /api HTTP/1.1\nHost: example.com\n\n{"ok":true}'],
+  ['makefile', makefileHighlighter, 'makefile', 'NAME = app\nbuild: deps\n\techo $(NAME)'],
+  ['dockerfile', dockerfileHighlighter, 'dockerfile', 'FROM node:20\nRUN echo "$HOME"\n# note'],
+  ['graphql', graphqlHighlighter, 'graphql', 'query User($id: ID!) {\n  user(id: $id) { name }\n}'],
+  [
+    'markdown',
+    markdownHighlighter,
+    'markdown',
+    '# Title\n\nText **bold** `code` [link](https://x.test)\n\n```ts\nconst x = 1;\n```',
+  ],
+];
+
+describe('opt-in highlighter catalog', () => {
+  it('covers every resolved language except plaintext', () => {
+    const covered = new Set(allHighlighters.flatMap((highlighter) => highlighter.languages));
+    const missing = getCodeLanguages().filter(
+      (language) => language !== 'plaintext' && !covered.has(language),
+    );
+    expect(missing).toEqual([]);
+  });
+
+  it.each(SAMPLES)(
+    '%s round-trips every source character',
+    (_name, highlighter, language, code) => {
+      const lines = highlighter.tokenize(code, language);
+      expect(text(lines)).toBe(code);
+      expect(lines.length).toBe(code.split('\n').length);
+    },
+  );
+
+  it('highlights systems keywords, types and directives', () => {
+    const rust = rustHighlighter.tokenize('fn main() -> i32 { 0 }', 'rust');
+    expect(tokens(rust).some((token) => token.type === 'keyword' && token.value === 'fn')).toBe(
+      true,
+    );
+    expect(tokens(rust).some((token) => token.type === 'type' && token.value === 'i32')).toBe(true);
+
+    const c = cHighlighter.tokenize('#include <stdio.h>\nint main(void) {}', 'c');
+    expect(
+      tokens(c).some((token) => token.type === 'meta' && token.value.startsWith('#include')),
+    ).toBe(true);
+    expect(tokens(c).some((token) => token.type === 'type' && token.value === 'int')).toBe(true);
+
+    const java = javaHighlighter.tokenize('@Override\nclass Demo {}', 'java');
+    expect(tokens(java).some((token) => token.type === 'meta' && token.value === '@Override')).toBe(
+      true,
+    );
+  });
+
+  it('highlights scripting keywords, decorators and variables', () => {
+    const python = pythonHighlighter.tokenize('@cache\ndef greet():\n  return True', 'python');
+    expect(tokens(python).some((token) => token.type === 'meta' && token.value === '@cache')).toBe(
+      true,
+    );
+    expect(
+      tokens(python).some((token) => token.type === 'constant' && token.value === 'True'),
+    ).toBe(true);
+
+    const php = phpHighlighter.tokenize('<?php function greet($name) {}', 'php');
+    expect(tokens(php).some((token) => token.type === 'variable' && token.value === '$name')).toBe(
+      true,
+    );
+  });
+
+  it('highlights structured keys, sections and values', () => {
+    const yaml = yamlHighlighter.tokenize('name: demo\nflag: true', 'yaml');
+    expect(tokens(yaml).some((token) => token.type === 'property' && token.value === 'name')).toBe(
+      true,
+    );
+    expect(tokens(yaml).some((token) => token.type === 'constant' && token.value === 'true')).toBe(
+      true,
+    );
+
+    const toml = tomlHighlighter.tokenize('[package]\nname = "demo"', 'toml');
+    expect(
+      tokens(toml).some((token) => token.type === 'property' && token.value === 'package'),
+    ).toBe(true);
+
+    const ini = iniHighlighter.tokenize('[section]\nkey=value', 'ini');
+    expect(tokens(ini).some((token) => token.type === 'tag' && token.value === '[section]')).toBe(
+      true,
+    );
+
+    const http = httpHighlighter.tokenize('GET /api HTTP/1.1\nHost: example.com', 'http');
+    expect(tokens(http).some((token) => token.type === 'keyword' && token.value === 'GET')).toBe(
+      true,
+    );
+    expect(tokens(http).some((token) => token.type === 'property' && token.value === 'Host')).toBe(
+      true,
+    );
+  });
+
+  it('highlights build files and markup documents', () => {
+    const makefile = makefileHighlighter.tokenize('build:\n\techo $(NAME)', 'makefile');
+    expect(tokens(makefile).some((token) => token.type === 'tag' && token.value === 'build')).toBe(
+      true,
+    );
+    expect(
+      tokens(makefile).some((token) => token.type === 'variable' && token.value === '$(NAME)'),
+    ).toBe(true);
+
+    const dockerfile = dockerfileHighlighter.tokenize('FROM node:20\nRUN echo $HOME', 'dockerfile');
+    expect(
+      tokens(dockerfile).some((token) => token.type === 'keyword' && token.value === 'FROM'),
+    ).toBe(true);
+    expect(
+      tokens(dockerfile).some((token) => token.type === 'variable' && token.value === '$HOME'),
+    ).toBe(true);
+
+    const markdown = markdownHighlighter.tokenize('# Title\n\n**bold** `code`', 'markdown');
+    expect(tokens(markdown).some((token) => token.type === 'keyword' && token.value === '#')).toBe(
+      true,
+    );
+    expect(
+      tokens(markdown).some((token) => token.type === 'type' && token.value === '**bold**'),
+    ).toBe(true);
+    expect(
+      tokens(markdown).some((token) => token.type === 'string' && token.value === '`code`'),
+    ).toBe(true);
+  });
+});

@@ -83,17 +83,7 @@ import '@lumbre-ui/components/checkbox';
 import { registerCodeHighlighter } from '@lumbre-ui/components/code';
 import { createSyntaxDiagnostics } from '@lumbre-ui/components/code-editor/diagnostics';
 import { withDocumentSymbols } from '@lumbre-ui/components/code-editor/symbols';
-import {
-  cssHighlighter,
-  diffHighlighter,
-  htmlHighlighter,
-  javascriptHighlighter,
-  jsonHighlighter,
-  litHighlighter,
-  shellHighlighter,
-  sqlHighlighter,
-  typescriptHighlighter,
-} from '@lumbre-ui/components/code/highlighters';
+import { allHighlighters } from '@lumbre-ui/components/code/highlighters/all';
 import '@lumbre-ui/components/code';
 import '@lumbre-ui/components/code-editor';
 import '@lumbre-ui/components/color-picker';
@@ -159,17 +149,7 @@ import './styles.css';
 const app = document.querySelector<HTMLDivElement>('#app');
 if (!app) throw new Error('Missing #app');
 
-for (const highlighter of [
-  typescriptHighlighter,
-  javascriptHighlighter,
-  jsonHighlighter,
-  cssHighlighter,
-  htmlHighlighter,
-  litHighlighter,
-  shellHighlighter,
-  sqlHighlighter,
-  diffHighlighter,
-]) {
+for (const highlighter of allHighlighters) {
   registerCodeHighlighter(highlighter);
 }
 
@@ -271,6 +251,59 @@ const CODE_SAMPLES = {
   diff: {
     name: 'change.diff',
     code: ['@@ -1 +1 @@', '-const answer = 41;', '+const answer = 42;'].join('\n'),
+  },
+  python: {
+    name: 'main.py',
+    code: [
+      '@dataclass',
+      'class User:',
+      '    name: str',
+      '',
+      '    def greet(self) -> str:',
+      '        return f"Hello {self.name}"',
+    ].join('\n'),
+  },
+  rust: {
+    name: 'main.rs',
+    code: [
+      'fn main() {',
+      '    let value: i32 = 42;',
+      '    let text = r#"raw { value }"#;',
+      '    println!("{text}: {value}");',
+      '}',
+    ].join('\n'),
+  },
+  yaml: {
+    name: 'config.yaml',
+    code: [
+      'name: lumbre',
+      'items:',
+      '  - one',
+      '  - two',
+      'script: |',
+      '  echo "hello"',
+      'enabled: true',
+    ].join('\n'),
+  },
+  markdown: {
+    name: 'README.md',
+    code: [
+      '# Lumbre UI',
+      '',
+      'A **small** component library with `lm-code`.',
+      '',
+      '```ts',
+      'const answer = 42;',
+      '```',
+    ].join('\n'),
+  },
+  graphql: {
+    name: 'schema.graphql',
+    code: ['query User($id: ID!) {', '  user(id: $id) {', '    name', '  }', '}'].join('\n'),
+  },
+  dockerfile: {
+    name: 'Dockerfile',
+    code: ['FROM node:20', 'WORKDIR /app', 'RUN echo $HOME', 'CMD ["node", "index.js"]'].join('\n'),
   },
   plaintext: {
     name: 'notes.txt',
@@ -1122,6 +1155,12 @@ const demos = `
           <option value="shell">Shell · deploy.sh</option>
           <option value="sql">SQL · query.sql</option>
           <option value="diff">Diff · change.diff</option>
+          <option value="python">Python · main.py</option>
+          <option value="rust">Rust · main.rs</option>
+          <option value="yaml">YAML · config.yaml</option>
+          <option value="markdown">Markdown · README.md</option>
+          <option value="graphql">GraphQL · schema.graphql</option>
+          <option value="dockerfile">Dockerfile · Dockerfile</option>
           <option value="plaintext">Plain text · notes.txt</option>
         </lm-select>
         <lm-select id="code-layout" label="Layout" value="full">
@@ -1151,6 +1190,12 @@ const demos = `
           <option value="css">CSS · styles.css</option>
           <option value="completion">Autocomplete · suggestions.ts</option>
           <option value="broken">Diagnostics · broken.ts</option>
+          <option value="python">Python · main.py</option>
+          <option value="rust">Rust · main.rs</option>
+          <option value="yaml">YAML · config.yaml</option>
+          <option value="markdown">Markdown · README.md</option>
+          <option value="graphql">GraphQL · schema.graphql</option>
+          <option value="dockerfile">Dockerfile · Dockerfile</option>
         </lm-select>
         <lm-select id="editor-mode" label="Mode" value="edit">
           <option value="edit">Editable</option>

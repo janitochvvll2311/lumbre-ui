@@ -632,11 +632,13 @@ export const sqlHighlighter: CodeHighlighter = createCodeHighlighter(sql);
 /** Diff and patch highlighter. */
 export const diffHighlighter: CodeHighlighter = createCodeHighlighter(diff);
 
-const LIT_TAG = /(?:^|[^\w$])(html|css)\s*$/;
+const LIT_TAG = /(?:^|[^\w$])(html|css|svg|unsafeCSS)\s*$/;
 
 const EMBEDDED_HIGHLIGHTERS = {
   html: htmlHighlighter,
   css: cssHighlighter,
+  svg: xmlHighlighter,
+  unsafeCSS: cssHighlighter,
   js: typescriptHighlighter,
 } as const;
 
@@ -742,11 +744,7 @@ function tokenizeLit(code: string): CodeLine[] {
     const frame = top();
     const character = source.charAt(index);
 
-    if (frame.kind === 'template' && frame.language !== 'js') {
-      if (character === '\\') {
-        index += 2;
-        continue;
-      }
+    if (frame.kind === 'template') {
       if (character === '`') {
         flush(frame, index);
         builder.push('punctuation', '`');
@@ -768,8 +766,11 @@ function tokenizeLit(code: string): CodeLine[] {
         index += 2;
         continue;
       }
-      index += 1;
-      continue;
+      if (frame.language !== 'js') {
+        if (character === '\\') index += 2;
+        else index += 1;
+        continue;
+      }
     }
 
     if (frame.state === 'line-comment') {
@@ -829,7 +830,7 @@ function tokenizeLit(code: string): CodeLine[] {
     if (character === '`') {
       const prefix = source.slice(frame.segment, index);
       const match = LIT_TAG.exec(prefix);
-      const language: TemplateLanguage = match ? (match[1] as 'html' | 'css') : 'js';
+      const language: TemplateLanguage = match ? (match[1] as TemplateLanguage) : 'js';
       flush(frame, index);
       builder.push('punctuation', '`');
       frames.push({ kind: 'template', language, depth: 0, state: 'none', segment: index + 1 });

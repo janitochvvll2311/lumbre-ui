@@ -27,6 +27,10 @@ import { typescriptHighlighter } from '@lumbre-ui/components/code/highlighters';
 registerCodeHighlighter(typescriptHighlighter);
 ```
 
+The catalog is split into the core entry plus `code/highlighters/systems`,
+`code/highlighters/scripting`, `code/highlighters/structured` and
+`code/highlighters/all`. See [Code](./code.md#language-catalog).
+
 ## Examples
 
 Basic editor:

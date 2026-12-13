@@ -159,17 +159,48 @@ surface.
 
 ### Language catalog
 
-The built-in highlighter entry ships JavaScript, TypeScript, JSON, CSS, SCSS,
-HTML, XML, Shell, SQL, Diff and Lit. The language resolver also recognizes common
-ids, extensions and MIME types for Markdown, YAML, TOML, Python, Rust, Go, Java,
-C, C++, PHP, Ruby, Swift, Kotlin, C#, Lua, GraphQL, Dockerfile, INI and HTTP.
-HTML also covers Vue and Astro markup. Languages without a highlighter render as
-plain text.
+Highlighters are opt-in. The default entry ships the web and data formats:
+
+- `@lumbre-ui/components/code/highlighters`: JavaScript, TypeScript, JSON, CSS, SCSS, HTML, XML, Shell, SQL, Diff and Lit.
+- `@lumbre-ui/components/code/highlighters/systems`: Rust, Go, Java, C, C++, C#, Swift and Kotlin.
+- `@lumbre-ui/components/code/highlighters/scripting`: Python, Ruby, PHP and Lua.
+- `@lumbre-ui/components/code/highlighters/structured`: YAML, TOML, INI, HTTP, GraphQL, Dockerfile, Makefile and Markdown.
+- `@lumbre-ui/components/code/highlighters/all`: every built-in highlighter, intended for documentation and playgrounds.
+
+```ts
+import { registerCodeHighlighter } from '@lumbre-ui/components/code';
+import { allHighlighters } from '@lumbre-ui/components/code/highlighters/all';
+
+for (const highlighter of allHighlighters) registerCodeHighlighter(highlighter);
+```
+
+The language resolver recognizes common ids, extensions and MIME types for the
+whole catalog. HTML also covers Vue and Astro markup. Languages without a
+registered highlighter render as plain text.
 
 The nested `lit` highlighter understands Lit templates: TypeScript/JavaScript
-around `html` and `css` tagged templates, HTML markup, `${...}` expressions and
-CSS declarations. It is a router over the existing highlighters — JavaScript to
-TypeScript, markup to HTML, CSS declarations to CSS — not a separate grammar.
+around `html`, `css`, `svg` and `unsafeCSS` tagged templates, markup, `${...}`
+expressions and CSS declarations. It is a router over the existing highlighters,
+not a separate grammar.
+
+`createRoutedHighlighter()` is the opt-in helper for embedded languages. A
+router returns `{ language, start, end }` regions and the helper delegates each
+region to a resolved highlighter while keeping the surrounding source intact:
+
+```ts
+import { createRoutedHighlighter } from '@lumbre-ui/components/code/highlighters';
+
+const routed = createRoutedHighlighter({
+  id: 'demo',
+  languages: ['demo'],
+  fallback: typescriptHighlighter,
+  route: (code) => [{ language: 'css', start: code.indexOf('{'), end: code.length }],
+  resolve: (language) => (language === 'css' ? cssHighlighter : undefined),
+});
+```
+
+The same region contract will be reused by diagnostics and future JSX/TSX
+support.
 
 ```html
 <lm-code language="lit" copy></lm-code>

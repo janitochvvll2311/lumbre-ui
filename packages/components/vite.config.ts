@@ -29,6 +29,18 @@ export default defineConfig({
         'code/highlighters/index': fileURLToPath(
           new URL('./src/code/highlighters/index.ts', import.meta.url),
         ),
+        'code/highlighters/systems/index': fileURLToPath(
+          new URL('./src/code/highlighters/systems/index.ts', import.meta.url),
+        ),
+        'code/highlighters/scripting/index': fileURLToPath(
+          new URL('./src/code/highlighters/scripting/index.ts', import.meta.url),
+        ),
+        'code/highlighters/structured/index': fileURLToPath(
+          new URL('./src/code/highlighters/structured/index.ts', import.meta.url),
+        ),
+        'code/highlighters/all/index': fileURLToPath(
+          new URL('./src/code/highlighters/all/index.ts', import.meta.url),
+        ),
         'code-editor/index': fileURLToPath(new URL('./src/code-editor/index.ts', import.meta.url)),
         'code-editor/diagnostics/index': fileURLToPath(
           new URL('./src/code-editor/diagnostics/index.ts', import.meta.url),
