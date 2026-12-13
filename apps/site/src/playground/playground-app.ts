@@ -81,6 +81,8 @@ import '@lumbre-ui/components/calendar';
 import '@lumbre-ui/components/card';
 import '@lumbre-ui/components/checkbox';
 import { registerCodeHighlighter } from '@lumbre-ui/components/code';
+import { createSyntaxDiagnostics } from '@lumbre-ui/components/code-editor/diagnostics';
+import { withDocumentSymbols } from '@lumbre-ui/components/code-editor/symbols';
 import {
   cssHighlighter,
   diffHighlighter,
@@ -216,10 +218,21 @@ const CODE_SAMPLES = {
   completion: {
     name: 'suggestions.ts',
     code: [
-      '// Type "con" or press Ctrl/Cmd+Space to open suggestions.',
-      '// Enter or Tab inserts the highlighted one.',
+      '// Type "co" or press Ctrl/Cmd+Space to open suggestions.',
+      '// Document symbols are listed before provider keywords.',
+      'const counter = 0;',
+      'const count = counter + 1;',
       '',
-      'con',
+      'co',
+    ].join('\n'),
+  },
+  broken: {
+    name: 'broken.ts',
+    code: [
+      '// Diagnostics demo: the array and object are not closed.',
+      'const settings = {',
+      '  name: "Lumbre",',
+      '  items: [1, 2, 3,',
     ].join('\n'),
   },
   html: {
@@ -1137,6 +1150,7 @@ const demos = `
           <option value="json">JSON · package.json</option>
           <option value="css">CSS · styles.css</option>
           <option value="completion">Autocomplete · suggestions.ts</option>
+          <option value="broken">Diagnostics · broken.ts</option>
         </lm-select>
         <lm-select id="editor-mode" label="Mode" value="edit">
           <option value="edit">Editable</option>
@@ -1159,8 +1173,9 @@ const demos = `
       <p id="editor-status" class="muted">Type into the editor or press Ctrl/Cmd+S.</p>
       <p class="muted">
         Autocomplete is enabled: load <strong>Autocomplete · suggestions.ts</strong>, type
-        <code>con</code>, or press Ctrl/Cmd+Space at the end of a word. Enter or Tab inserts the
-        highlighted suggestion.
+        <code>co</code>, or press Ctrl/Cmd+Space at the end of a word. Document symbols appear
+        before provider keywords. Load <strong>Diagnostics · broken.ts</strong> to see syntax
+        underlines and the status counters.
       </p>
 
       <h3 style="margin-block-start: var(--lm-space-6)">Thin host</h3>
@@ -4424,8 +4439,10 @@ editorDemo?.addEventListener('lm-completion-insert', (event) => {
 });
 
 if (editorDemo) {
-  editorDemo.completions = ({ language }) =>
-    EDITOR_COMPLETIONS[language]?.map((item) => ({ ...item })) ?? [];
+  editorDemo.completions = withDocumentSymbols(
+    ({ language }) => EDITOR_COMPLETIONS[language]?.map((item) => ({ ...item })) ?? [],
+  );
+  editorDemo.diagnostics = createSyntaxDiagnostics();
 }
 
 function updateEditorDemo(): void {
