@@ -1,4 +1,5 @@
 import { msg } from '@lumbre-ui/core/i18n';
+import { INTERPOLATED_STRINGS, interpolationRegions } from '../../code/interpolation.js';
 import { resolveCodeLanguage } from '../../code/language.js';
 import type { CodeDiagnostic, CodeDiagnosticProvider } from '../diagnostic.js';
 import {
@@ -1747,6 +1748,48 @@ function diffDiagnostics(code: string): CodeDiagnostic[] {
   return diagnostics;
 }
 
+/**
+ * Diagnoses the code embedded in interpolated strings with the same regions the
+ * highlighter uses, keeping offsets relative to the parent document.
+ */
+function interpolationDiagnostics(
+  code: string,
+  language: string,
+  profile: CodeLanguageProfile,
+  depth: number,
+): CodeDiagnostic[] {
+  const patterns = INTERPOLATED_STRINGS[language];
+  if (!patterns || depth > MAX_EMBEDDED_DEPTH) return [];
+
+  const regions = interpolationRegions(code, {
+    language,
+    patterns,
+    stringRules: profile.strings,
+    lineComments: profile.lineComments,
+    lineCommentBoundary: profile.lineCommentBoundary,
+    blockComment: profile.blockComments?.[0]
+      ? [profile.blockComments[0].open, profile.blockComments[0].close]
+      : undefined,
+    regex: profile.regex,
+  });
+  const diagnostics: CodeDiagnostic[] = [];
+
+  for (const region of regions) {
+    if (!region.language) continue;
+    const inner = code.slice(region.start, region.end);
+    const innerProfile = getLanguageProfile(region.language) ?? profile;
+    diagnostics.push(...shiftDiagnostics(lexicalDiagnostics(inner, innerProfile), region.start));
+    diagnostics.push(
+      ...shiftDiagnostics(
+        interpolationDiagnostics(inner, region.language, innerProfile, depth + 1),
+        region.start,
+      ),
+    );
+  }
+
+  return diagnostics;
+}
+
 function analyze(code: string, language: string, depth: number): CodeDiagnostic[] {
   const profile = getLanguageProfile(language);
   if (!profile || language === 'plaintext') return [];
@@ -1757,7 +1800,12 @@ function analyze(code: string, language: string, depth: number): CodeDiagnostic[
   if (profile.markup) return markupDiagnostics(code, depth);
   if (profile.fences) return fenceDiagnostics(code, depth);
   if (profile.diff) return diffDiagnostics(code);
-  return lexicalDiagnostics(code, profile);
+
+  const diagnostics = lexicalDiagnostics(code, profile);
+  if (!profile.strings?.some((rule) => rule.template)) {
+    diagnostics.push(...interpolationDiagnostics(code, language, profile, 0));
+  }
+  return diagnostics;
 }
 
 /** Returns structural syntax diagnostics for a canonical language id. */

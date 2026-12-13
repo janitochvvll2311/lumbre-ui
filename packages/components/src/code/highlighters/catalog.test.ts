@@ -295,9 +295,8 @@ describe('opt-in highlighter catalog', () => {
   it('emits string and code regions for interpolated literals', () => {
     const code = 'const s = `a ${b + `${c}`} d`;';
     const regions = interpolationRegions(code, {
-      id: 'custom',
-      languages: ['custom'],
-      interpolatedStrings: [
+      language: 'custom',
+      patterns: [
         {
           open: '`',
           close: '`',

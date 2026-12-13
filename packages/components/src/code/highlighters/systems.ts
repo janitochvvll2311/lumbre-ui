@@ -1,4 +1,5 @@
 import type { CodeHighlighter } from '../tokens.js';
+import { INTERPOLATED_STRINGS } from '../interpolation.js';
 import { createCodeHighlighter, type CodeHighlighterDefinition } from './tokenizer.js';
 
 const RUST_KEYWORDS = [
@@ -632,31 +633,7 @@ const csharp: CodeHighlighterDefinition = {
   types: CSHARP_TYPES,
   constants: ['true', 'false', 'null'],
   stringRules: CSHARP_STRINGS,
-  interpolatedStrings: [
-    {
-      open: '$@"',
-      close: '"',
-      multiline: true,
-      doubled: true,
-      doubledInterpolation: true,
-      interpolations: [{ open: '{', close: '}' }],
-    },
-    {
-      open: '@$"',
-      close: '"',
-      multiline: true,
-      doubled: true,
-      doubledInterpolation: true,
-      interpolations: [{ open: '{', close: '}' }],
-    },
-    {
-      open: '$"',
-      close: '"',
-      escape: true,
-      doubledInterpolation: true,
-      interpolations: [{ open: '{', close: '}' }],
-    },
-  ],
+  interpolatedStrings: INTERPOLATED_STRINGS.csharp,
 };
 
 const swift: CodeHighlighterDefinition = {
@@ -665,21 +642,7 @@ const swift: CodeHighlighterDefinition = {
   types: SWIFT_TYPES,
   constants: ['true', 'false', 'nil'],
   stringRules: [TRIPLE_DOUBLE],
-  interpolatedStrings: [
-    {
-      open: '"""',
-      close: '"""',
-      multiline: true,
-      escape: true,
-      interpolations: [{ open: '\\(', close: ')' }],
-    },
-    {
-      open: '"',
-      close: '"',
-      escape: true,
-      interpolations: [{ open: '\\(', close: ')' }],
-    },
-  ],
+  interpolatedStrings: INTERPOLATED_STRINGS.swift,
   decorators: true,
 };
 
@@ -689,22 +652,7 @@ const kotlin: CodeHighlighterDefinition = {
   types: KOTLIN_TYPES,
   constants: ['true', 'false', 'null'],
   stringRules: [KOTLIN_TRIPLE_DOUBLE],
-  interpolatedStrings: [
-    {
-      open: '"""',
-      close: '"""',
-      multiline: true,
-      variables: '$',
-      interpolations: [{ open: '${', close: '}' }],
-    },
-    {
-      open: '"',
-      close: '"',
-      escape: true,
-      variables: '$',
-      interpolations: [{ open: '${', close: '}' }],
-    },
-  ],
+  interpolatedStrings: INTERPOLATED_STRINGS.kotlin,
   decorators: true,
 };
 
