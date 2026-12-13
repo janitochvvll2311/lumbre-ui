@@ -1,4 +1,5 @@
 import type { CodeHighlighter, CodeLine, CodeTokenType } from '../tokens.js';
+import { createRoutedHighlighter, type CodeRegion } from '../regions.js';
 import { createCodeHighlighter, type CodeHighlighterDefinition } from './tokenizer.js';
 
 const JS_KEYWORDS = [
@@ -317,6 +318,77 @@ const xml: CodeHighlighterDefinition = {
   strings: ['"', "'"],
 };
 
+function markupTagEnd(source: string, index: number): number {
+  let cursor = index;
+  let quote = '';
+  while (cursor < source.length) {
+    const character = source.charAt(cursor);
+    if (quote) {
+      if (character === quote) quote = '';
+    } else if (character === '"' || character === "'") {
+      quote = character;
+    } else if (character === '>') {
+      return cursor + 1;
+    }
+    cursor += 1;
+  }
+  return -1;
+}
+
+/**
+ * Finds `<script>` and `<style>` bodies in HTML, Vue and Astro documents.
+ *
+ * The region starts after the opening `>` and ends before the closing tag, so
+ * the markup highlighter still owns the tags themselves.
+ */
+function markupRegions(source: string): CodeRegion[] {
+  const regions: CodeRegion[] = [];
+  let index = 0;
+
+  while (index < source.length) {
+    if (index === 0 && source.startsWith('---')) {
+      const end = source.indexOf('\n---', 3);
+      if (end !== -1) {
+        regions.push({ language: 'typescript', start: 4, end });
+        index = end + 4;
+        continue;
+      }
+    }
+
+    if (source.startsWith('<!--', index)) {
+      const end = source.indexOf('-->', index + 4);
+      index = end === -1 ? source.length : end + 3;
+      continue;
+    }
+
+    const match = /^<(script|style)\b/i.exec(source.slice(index));
+    if (!match) {
+      index += 1;
+      continue;
+    }
+
+    const name = match[1]!.toLowerCase();
+    const openEnd = markupTagEnd(source, index + match[0].length);
+    if (openEnd < 0) break;
+
+    const closing = new RegExp(`</${name}\\s*>`, 'i').exec(source.slice(openEnd));
+    const end = closing ? openEnd + closing.index : source.length;
+    if (end > openEnd) {
+      const attributes = source.slice(index, openEnd);
+      const language =
+        name === 'style'
+          ? 'css'
+          : /(?:lang|type)\s*=\s*["'](?:ts|typescript|text\/typescript)/i.test(attributes)
+            ? 'typescript'
+            : 'javascript';
+      regions.push({ language, start: openEnd, end });
+    }
+    index = closing ? end + closing[0].length : source.length;
+  }
+
+  return regions;
+}
+
 const shell: CodeHighlighterDefinition = {
   id: 'shell',
   languages: ['shell'],
@@ -401,6 +473,17 @@ const shell: CodeHighlighterDefinition = {
       open: '"',
       close: '"',
       escape: true,
+      variables: '$',
+      interpolations: [
+        { open: '${', close: '}' },
+        { open: '$((', close: '))' },
+      ],
+    },
+    {
+      open: '`',
+      close: '`',
+      escape: true,
+      variables: '$',
       interpolations: [
         { open: '${', close: '}' },
         { open: '$((', close: '))' },
@@ -647,8 +730,20 @@ export const jsonHighlighter: CodeHighlighter = createCodeHighlighter(json);
 export const cssHighlighter: CodeHighlighter = createCodeHighlighter(css);
 /** SCSS highlighter. */
 export const scssHighlighter: CodeHighlighter = createCodeHighlighter(scss);
-/** HTML highlighter. */
-export const htmlHighlighter: CodeHighlighter = createCodeHighlighter(html);
+/** HTML, Vue and Astro highlighter with embedded script and style regions. */
+export const htmlHighlighter: CodeHighlighter = createRoutedHighlighter({
+  id: 'html',
+  languages: ['html', 'vue', 'astro'],
+  route: markupRegions,
+  fallback: createCodeHighlighter(html),
+  fallbackLanguage: 'html',
+  resolve: (language) =>
+    language === 'css'
+      ? cssHighlighter
+      : language === 'typescript'
+        ? typescriptHighlighter
+        : javascriptHighlighter,
+});
 /** XML highlighter. */
 export const xmlHighlighter: CodeHighlighter = createCodeHighlighter(xml);
 /** Shell highlighter. */
