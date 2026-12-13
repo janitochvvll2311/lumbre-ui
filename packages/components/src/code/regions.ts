@@ -2,12 +2,17 @@ import type { CodeHighlighter, CodeLine, CodeTokenType } from './tokens.js';
 
 /** An embedded language region inside a source document. */
 export interface CodeRegion {
-  /** Canonical language id for the region. */
-  language: string;
+  /** Canonical language id for the region. Omit for a literal token region. */
+  language?: string;
   /** Start offset in the source, inclusive. */
   start: number;
   /** End offset in the source, exclusive. */
   end: number;
+  /**
+   * Emits the region as this token type instead of delegating to a language.
+   * Used for string literal segments and interpolation markers.
+   */
+  token?: CodeTokenType;
 }
 
 /** Finds embedded language regions in a source document. */
@@ -59,12 +64,12 @@ export interface RoutedHighlighterOptions {
 function normalizeRegions(regions: readonly CodeRegion[], length: number): CodeRegion[] {
   const valid: CodeRegion[] = [];
   for (const region of regions) {
-    if (!region || !region.language) continue;
+    if (!region || (!region.language && !region.token)) continue;
     if (!Number.isFinite(region.start) || !Number.isFinite(region.end)) continue;
     const start = Math.max(0, Math.floor(region.start));
     const end = Math.min(length, Math.floor(region.end));
     if (end <= start) continue;
-    valid.push({ language: region.language, start, end });
+    valid.push({ language: region.language, start, end, token: region.token });
   }
   valid.sort((a, b) => a.start - b.start || a.end - b.end);
 
@@ -76,6 +81,10 @@ function normalizeRegions(regions: readonly CodeRegion[], length: number): CodeR
     cursor = region.end;
   }
   return normalized;
+}
+
+function tokenLines(source: string, type: CodeTokenType): CodeLine[] {
+  return source.split('\n').map((line) => (line ? [{ type, value: line }] : []));
 }
 
 /**
@@ -115,15 +124,17 @@ export function createRoutedHighlighter(options: RoutedHighlighterOptions): Code
             );
           }
 
-          const embedded = options.resolve(region.language);
+          const embedded = options.resolve(region.language ?? '');
           let lines: CodeLine[];
           try {
-            lines = embedded
-              ? embedded.tokenize(source.slice(region.start, region.end), region.language)
-              : options.fallback.tokenize(
-                  source.slice(region.start, region.end),
-                  options.fallbackLanguage ?? language,
-                );
+            lines = region.token
+              ? tokenLines(source.slice(region.start, region.end), region.token)
+              : embedded
+                ? embedded.tokenize(source.slice(region.start, region.end), region.language ?? '')
+                : options.fallback.tokenize(
+                    source.slice(region.start, region.end),
+                    options.fallbackLanguage ?? language,
+                  );
           } catch {
             lines = options.fallback.tokenize(
               source.slice(region.start, region.end),

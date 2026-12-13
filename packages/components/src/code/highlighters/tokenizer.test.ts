@@ -136,7 +136,9 @@ describe('built-in highlighters', () => {
     expect(has(lines, 'keyword', 'function')).toBe(true);
     expect(has(lines, 'keyword', 'return')).toBe(true);
     expect(has(lines, 'function', 'greet')).toBe(true);
-    expect(has(lines, 'string', '`Hello ${name}`')).toBe(true);
+    expect(has(lines, 'string', 'Hello ')).toBe(true);
+    expect(has(lines, 'operator', '${')).toBe(true);
+    expect(has(lines, 'operator', '}')).toBe(true);
     expect(has(lines, 'comment', '// comment')).toBe(true);
     expect(has(lines, 'number', '42')).toBe(true);
     expect(has(lines, 'boolean', 'true')).toBe(true);
@@ -167,8 +169,14 @@ describe('built-in highlighters', () => {
   it('allows template strings to span lines', () => {
     const lines = javascriptHighlighter.tokenize('const t = `a\nb`;', 'javascript');
 
-    expect(has(lines, 'string', '`a')).toBe(true);
-    expect(has(lines, 'string', 'b`')).toBe(true);
+    expect(has(lines, 'string', 'a')).toBe(true);
+    expect(has(lines, 'string', 'b')).toBe(true);
+    expect(lines[0]?.some((token) => token.type === 'punctuation' && token.value === '`')).toBe(
+      true,
+    );
+    expect(
+      lines[1]?.some((token) => token.type === 'punctuation' && token.value.includes('`')),
+    ).toBe(true);
   });
 
   it('highlights TypeScript keywords and primitive types', () => {

@@ -238,12 +238,22 @@ const javascript: CodeHighlighterDefinition = {
   types: JS_TYPES,
   constants: ['null', 'undefined', 'NaN', 'Infinity'],
   strings: ["'", '"', '`'],
+  interpolatedStrings: [
+    {
+      open: '`',
+      close: '`',
+      multiline: true,
+      escape: true,
+      interpolations: [{ open: '${', close: '}' }],
+    },
+  ],
   multilineQuotes: ['`'],
   regex: true,
   lineComments: ['//'],
   blockComment: ['/*', '*/'],
   functions: true,
   properties: true,
+  typeNames: true,
 };
 
 const typescript: CodeHighlighterDefinition = {
@@ -286,6 +296,10 @@ const scss: CodeHighlighterDefinition = {
   languages: ['scss'],
   lineComments: ['//'],
   variables: true,
+  interpolatedStrings: [
+    { open: '"', close: '"', escape: true, interpolations: [{ open: '#{', close: '}' }] },
+    { open: "'", close: "'", escape: true, interpolations: [{ open: '#{', close: '}' }] },
+  ],
 };
 
 const html: CodeHighlighterDefinition = {
@@ -381,6 +395,17 @@ const shell: CodeHighlighterDefinition = {
     'unalias',
   ],
   strings: ["'", '"'],
+  interpolatedStrings: [
+    {
+      open: '"',
+      close: '"',
+      escape: true,
+      interpolations: [
+        { open: '${', close: '}' },
+        { open: '$((', close: '))' },
+      ],
+    },
+  ],
   lineComments: ['#'],
   lineCommentBoundary: true,
   variables: true,

@@ -579,6 +579,7 @@ function definition(base: CodeHighlighterDefinition): CodeHighlighterDefinition 
     blockComment: ['/*', '*/'],
     functions: true,
     properties: true,
+    typeNames: true,
     ...base,
   };
 }
@@ -631,6 +632,28 @@ const csharp: CodeHighlighterDefinition = {
   types: CSHARP_TYPES,
   constants: ['true', 'false', 'null'],
   stringRules: CSHARP_STRINGS,
+  interpolatedStrings: [
+    {
+      open: '$@"',
+      close: '"',
+      multiline: true,
+      doubled: true,
+      interpolations: [{ open: '{', close: '}' }],
+    },
+    {
+      open: '@$"',
+      close: '"',
+      multiline: true,
+      doubled: true,
+      interpolations: [{ open: '{', close: '}' }],
+    },
+    {
+      open: '$"',
+      close: '"',
+      escape: true,
+      interpolations: [{ open: '{', close: '}' }],
+    },
+  ],
 };
 
 const swift: CodeHighlighterDefinition = {
@@ -639,6 +662,21 @@ const swift: CodeHighlighterDefinition = {
   types: SWIFT_TYPES,
   constants: ['true', 'false', 'nil'],
   stringRules: [TRIPLE_DOUBLE],
+  interpolatedStrings: [
+    {
+      open: '"""',
+      close: '"""',
+      multiline: true,
+      escape: true,
+      interpolations: [{ open: '\\(', close: ')' }],
+    },
+    {
+      open: '"',
+      close: '"',
+      escape: true,
+      interpolations: [{ open: '\\(', close: ')' }],
+    },
+  ],
   decorators: true,
 };
 
@@ -648,6 +686,20 @@ const kotlin: CodeHighlighterDefinition = {
   types: KOTLIN_TYPES,
   constants: ['true', 'false', 'null'],
   stringRules: [KOTLIN_TRIPLE_DOUBLE],
+  interpolatedStrings: [
+    {
+      open: '"""',
+      close: '"""',
+      multiline: true,
+      interpolations: [{ open: '${', close: '}' }],
+    },
+    {
+      open: '"',
+      close: '"',
+      escape: true,
+      interpolations: [{ open: '${', close: '}' }],
+    },
+  ],
   decorators: true,
 };
 

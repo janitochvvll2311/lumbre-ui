@@ -3,6 +3,7 @@ import { getCodeLanguages } from '../language.js';
 import type { CodeHighlighter } from '../tokens.js';
 import { allHighlighters } from './all.js';
 import { jsxHighlighter, tsxHighlighter } from './jsx.js';
+import { scssHighlighter, shellHighlighter } from './languages.js';
 import { markdownHighlighter } from './markdown.js';
 import {
   cHighlighter,
@@ -15,6 +16,7 @@ import {
   swiftHighlighter,
 } from './systems.js';
 import { luaHighlighter, phpHighlighter, pythonHighlighter, rubyHighlighter } from './scripting.js';
+import { interpolationRegions } from './tokenizer.js';
 import {
   dockerfileHighlighter,
   graphqlHighlighter,
@@ -201,8 +203,11 @@ describe('opt-in highlighter catalog', () => {
     const lines = kotlinHighlighter.tokenize(code, 'kotlin');
 
     expect(text(lines)).toBe(code);
+    expect(tokens(lines).some((token) => token.type === 'string' && token.value === 'x\\')).toBe(
+      true,
+    );
     expect(
-      tokens(lines).some((token) => token.type === 'string' && token.value === '"""x\\"""'),
+      tokens(lines).some((token) => token.type === 'punctuation' && token.value === '"""'),
     ).toBe(true);
     expect(tokens(lines).some((token) => token.type === 'keyword' && token.value === 'val')).toBe(
       true,
@@ -264,5 +269,84 @@ describe('opt-in highlighter catalog', () => {
     expect(
       tokens(markdown).some((token) => token.type === 'string' && token.value === '`code`'),
     ).toBe(true);
+  });
+
+  it('marks declared and PascalCase type names', () => {
+    const lines = tsxHighlighter.tokenize(
+      'interface User { name: string; }\nconst user: User = { name: "Ada" };',
+      'tsx',
+    );
+
+    expect(
+      tokens(lines).filter((token) => token.type === 'type' && token.value === 'User'),
+    ).toHaveLength(2);
+    expect(tokens(lines).some((token) => token.type === 'type' && token.value === 'string')).toBe(
+      true,
+    );
+  });
+
+  it('emits string and code regions for interpolated literals', () => {
+    const code = 'const s = `a ${b + `${c}`} d`;';
+    const regions = interpolationRegions(code, {
+      id: 'custom',
+      languages: ['custom'],
+      interpolatedStrings: [
+        {
+          open: '`',
+          close: '`',
+          multiline: true,
+          escape: true,
+          interpolations: [{ open: '${', close: '}' }],
+        },
+      ],
+    });
+
+    expect(regions.map((region) => region.token ?? region.language)).toEqual([
+      'punctuation',
+      'string',
+      'operator',
+      'custom',
+      'operator',
+      'string',
+      'punctuation',
+    ]);
+    expect(code.slice(regions[0]!.start, regions[regions.length - 1]!.end)).toBe(
+      '`a ${b + `${c}`} d`',
+    );
+    expect(
+      regions
+        .filter((region) => region.language === 'custom')
+        .map((region) => code.slice(region.start, region.end)),
+    ).toEqual(['b + `${c}`']);
+  });
+
+  it.each([
+    ['python', pythonHighlighter, 'python', 's = f"Hello {user.name}"', '{', 'user'],
+    ['csharp', csharpHighlighter, 'csharp', 'var s = $"Hello {user.Name}";', '{', 'user'],
+    ['kotlin', kotlinHighlighter, 'kotlin', 'val s = "Hello ${user.name}"', '${', 'user'],
+    ['swift', swiftHighlighter, 'swift', 'let s = "Hello \\(user.name)"', '\\(', 'user'],
+    ['ruby', rubyHighlighter, 'ruby', 's = "Hello #{user.name}"', '#{', 'user'],
+    ['php', phpHighlighter, 'php', '$s = "Hello {$user->name}";', '{$', 'user'],
+    ['scss', scssHighlighter, 'scss', 'a { content: "x #{$value}"; }', '#{', '$value'],
+  ] as Array<[string, CodeHighlighter, string, string, string, string]>)(
+    'highlights %s interpolations',
+    (_name, highlighter, language, code, marker, value) => {
+      const lines = highlighter.tokenize(code, language);
+      const all = tokens(lines);
+
+      expect(text(lines)).toBe(code);
+      expect(all.some((token) => token.type === 'operator' && token.value === marker)).toBe(true);
+      expect(all.some((token) => token.type === 'string')).toBe(true);
+      expect(all.some((token) => token.value === value)).toBe(true);
+    },
+  );
+
+  it('highlights shell string interpolation and arithmetic', () => {
+    const lines = shellHighlighter.tokenize('echo "${NAME} $((1 + (2)))"', 'shell');
+    const all = tokens(lines);
+
+    expect(text(lines)).toBe('echo "${NAME} $((1 + (2)))"');
+    expect(all.some((token) => token.type === 'operator' && token.value === '${')).toBe(true);
+    expect(all.some((token) => token.type === 'operator' && token.value === '$((')).toBe(true);
   });
 });

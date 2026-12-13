@@ -214,6 +214,16 @@ const LUA_TYPES = ['string', 'table', 'number', 'boolean', 'function', 'thread',
 const TRIPLE_DOUBLE = { open: '"""', close: '"""', multiline: true, escape: true };
 const TRIPLE_SINGLE = { open: "'''", close: "'''", multiline: true, escape: true };
 
+function fString(open: string, close: string, multiline = false) {
+  return {
+    open,
+    close,
+    multiline,
+    escape: true,
+    interpolations: [{ open: '{', close: '}' }],
+  };
+}
+
 const python: CodeHighlighterDefinition = {
   id: 'python',
   languages: ['python'],
@@ -222,11 +232,28 @@ const python: CodeHighlighterDefinition = {
   constants: ['True', 'False', 'None', 'NotImplemented', 'Ellipsis'],
   strings: ["'", '"'],
   stringRules: [TRIPLE_DOUBLE, TRIPLE_SINGLE],
+  interpolatedStrings: [
+    fString('rf"""', '"""', true),
+    fString("rf'''", "'''", true),
+    fString('fr"""', '"""', true),
+    fString("fr'''", "'''", true),
+    fString('f"""', '"""', true),
+    fString("f'''", "'''", true),
+    fString("rf'", "'"),
+    fString('rf"', '"'),
+    fString('fr"', '"'),
+    fString("fr'", "'"),
+    fString("f'", "'"),
+    fString('f"', '"'),
+    fString("F'", "'"),
+    fString('F"', '"'),
+  ],
   lineComments: ['#'],
   lineCommentBoundary: true,
   functions: true,
   properties: true,
   decorators: true,
+  typeNames: true,
 };
 
 const ruby: CodeHighlighterDefinition = {
@@ -236,11 +263,16 @@ const ruby: CodeHighlighterDefinition = {
   types: ['Array', 'Hash', 'Integer', 'Float', 'String', 'Symbol', 'Range', 'Proc', 'Class'],
   constants: ['true', 'false', 'nil'],
   strings: ["'", '"', '`'],
+  interpolatedStrings: [
+    { open: '"', close: '"', escape: true, interpolations: [{ open: '#{', close: '}' }] },
+    { open: '`', close: '`', escape: true, interpolations: [{ open: '#{', close: '}' }] },
+  ],
   lineComments: ['#'],
   lineCommentBoundary: true,
   functions: true,
   properties: true,
   variables: true,
+  typeNames: true,
 };
 
 const php: CodeHighlighterDefinition = {
@@ -250,12 +282,24 @@ const php: CodeHighlighterDefinition = {
   types: PHP_TYPES,
   constants: ['true', 'false', 'null'],
   strings: ["'", '"', '`'],
+  interpolatedStrings: [
+    {
+      open: '"',
+      close: '"',
+      escape: true,
+      interpolations: [
+        { open: '{$', close: '}' },
+        { open: '${', close: '}' },
+      ],
+    },
+  ],
   lineComments: ['//', '#'],
   lineCommentBoundary: true,
   blockComment: ['/*', '*/'],
   functions: true,
   properties: true,
   variables: true,
+  typeNames: true,
 };
 
 const lua: CodeHighlighterDefinition = {
@@ -269,6 +313,7 @@ const lua: CodeHighlighterDefinition = {
   blockComment: ['--[[', ']]'],
   functions: true,
   properties: true,
+  typeNames: true,
 };
 
 /** Python highlighter. */
