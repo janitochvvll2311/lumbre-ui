@@ -6813,13 +6813,21 @@
           "kind": "variable",
           "name": "allHighlighters",
           "type": {
-            "text": "[\n  javascriptHighlighter,\n  typescriptHighlighter,\n  jsxHighlighter,\n  tsxHighlighter,\n  jsonHighlighter,\n  cssHighlighter,\n  scssHighlighter,\n  htmlHighlighter,\n  xmlHighlighter,\n  litHighlighter,\n  shellHighlighter,\n  sqlHighlighter,\n  diffHighlighter,\n  ...systemsHighlighters,\n  ...scriptingHighlighters,\n  ...structuredHighlighters,\n  markdownHighlighter,\n]"
+            "text": "[\n  javascriptHighlighter,\n  typescriptHighlighter,\n  jsxHighlighter,\n  tsxHighlighter,\n  jsonHighlighter,\n  cssHighlighter,\n  scssHighlighter,\n  htmlHighlighter,\n  vueHighlighter,\n  astroHighlighter,\n  xmlHighlighter,\n  litHighlighter,\n  shellHighlighter,\n  sqlHighlighter,\n  diffHighlighter,\n  ...systemsHighlighters,\n  ...scriptingHighlighters,\n  ...structuredHighlighters,\n  markdownHighlighter,\n]"
           },
-          "default": "[ javascriptHighlighter, typescriptHighlighter, jsxHighlighter, tsxHighlighter, jsonHighlighter, cssHighlighter, scssHighlighter, htmlHighlighter, xmlHighlighter, litHighlighter, shellHighlighter, sqlHighlighter, diffHighlighter, ...systemsHighlighters, ...scriptingHighlighters, ...structuredHighlighters, markdownHighlighter, ]",
+          "default": "[ javascriptHighlighter, typescriptHighlighter, jsxHighlighter, tsxHighlighter, jsonHighlighter, cssHighlighter, scssHighlighter, htmlHighlighter, vueHighlighter, astroHighlighter, xmlHighlighter, litHighlighter, shellHighlighter, sqlHighlighter, diffHighlighter, ...systemsHighlighters, ...scriptingHighlighters, ...structuredHighlighters, markdownHighlighter, ]",
           "description": "Every built-in highlighter, for documentation and playgrounds only."
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "astroHighlighter",
+          "declaration": {
+            "name": "astroHighlighter",
+            "module": "./languages.js"
+          }
+        },
         {
           "kind": "js",
           "name": "cssHighlighter",
@@ -6897,6 +6905,14 @@
           "name": "typescriptHighlighter",
           "declaration": {
             "name": "typescriptHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "vueHighlighter",
+          "declaration": {
+            "name": "vueHighlighter",
             "module": "./languages.js"
           }
         },
@@ -7196,6 +7212,14 @@
       "exports": [
         {
           "kind": "js",
+          "name": "astroHighlighter",
+          "declaration": {
+            "name": "astroHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "cssHighlighter",
           "declaration": {
             "name": "cssHighlighter",
@@ -7271,6 +7295,14 @@
           "name": "typescriptHighlighter",
           "declaration": {
             "name": "typescriptHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "vueHighlighter",
+          "declaration": {
+            "name": "vueHighlighter",
             "module": "./languages.js"
           }
         },
@@ -7498,6 +7530,14 @@
       "declarations": [
         {
           "kind": "variable",
+          "name": "astroHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "Astro highlighter with frontmatter, script/style and `{...}` regions."
+        },
+        {
+          "kind": "variable",
           "name": "cssHighlighter",
           "type": {
             "text": "CodeHighlighter"
@@ -7518,7 +7558,7 @@
           "type": {
             "text": "CodeHighlighter"
           },
-          "description": "HTML, Vue and Astro highlighter with embedded script and style regions."
+          "description": "HTML highlighter with embedded script and style regions."
         },
         {
           "kind": "variable",
@@ -7579,6 +7619,14 @@
         },
         {
           "kind": "variable",
+          "name": "vueHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "Vue highlighter with script/style and `{{...}}` template regions."
+        },
+        {
+          "kind": "variable",
           "name": "xmlHighlighter",
           "type": {
             "text": "CodeHighlighter"
@@ -7632,6 +7680,22 @@
           "name": "htmlHighlighter",
           "declaration": {
             "name": "htmlHighlighter",
+            "module": "packages/components/src/code/highlighters/languages.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "vueHighlighter",
+          "declaration": {
+            "name": "vueHighlighter",
+            "module": "packages/components/src/code/highlighters/languages.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "astroHighlighter",
+          "declaration": {
+            "name": "astroHighlighter",
             "module": "packages/components/src/code/highlighters/languages.ts"
           }
         },

@@ -110,7 +110,7 @@
   {
     "name": "lm-code/highlighters",
     "path": "packages/components/dist/code/highlighters/index.js",
-    "limit": "7 kB",
+    "limit": "7.3 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -140,7 +140,7 @@
   {
     "name": "lm-code/highlighters/jsx",
     "path": "packages/components/dist/code/highlighters/jsx/index.js",
-    "limit": "7.4 kB",
+    "limit": "7.6 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

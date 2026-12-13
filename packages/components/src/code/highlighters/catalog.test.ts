@@ -4,10 +4,12 @@ import { registerCodeHighlighter, type CodeHighlighter } from '../tokens.js';
 import { allHighlighters } from './all.js';
 import { jsxHighlighter, tsxHighlighter } from './jsx.js';
 import {
+  astroHighlighter,
   htmlHighlighter,
   scssHighlighter,
   shellHighlighter,
   typescriptHighlighter,
+  vueHighlighter,
 } from './languages.js';
 import { markdownHighlighter } from './markdown.js';
 import {
@@ -396,13 +398,20 @@ describe('opt-in highlighter catalog', () => {
     expect(html.some((token) => token.type === 'property' && token.value === 'color')).toBe(true);
 
     const vue = tokens(
-      htmlHighlighter.tokenize('<script lang="ts">const n: number = 1;</script>', 'vue'),
+      vueHighlighter.tokenize(
+        '<script lang="ts">const n: number = 1;</script>\n<p>{{ user.name }}</p>',
+        'vue',
+      ),
     );
     expect(vue.some((token) => token.type === 'type' && token.value === 'number')).toBe(true);
+    expect(vue.some((token) => token.type === 'property' && token.value === 'name')).toBe(true);
 
-    const astro = tokens(htmlHighlighter.tokenize('---\nconst n = 1;\n---\n<p>{n}</p>', 'astro'));
+    const astro = tokens(
+      astroHighlighter.tokenize('---\nconst n = 1;\n---\n<p>{user.name}</p>', 'astro'),
+    );
     expect(astro.some((token) => token.type === 'keyword' && token.value === 'const')).toBe(true);
     expect(astro.some((token) => token.type === 'number' && token.value === '1')).toBe(true);
+    expect(astro.some((token) => token.type === 'property' && token.value === 'name')).toBe(true);
   });
 
   it('delegates Markdown fenced code to the registered highlighter', () => {

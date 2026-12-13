@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CodeLine } from '../tokens.js';
 import {
+  astroHighlighter,
   createCodeHighlighter,
   cssHighlighter,
   diffHighlighter,
@@ -12,6 +13,7 @@ import {
   shellHighlighter,
   sqlHighlighter,
   typescriptHighlighter,
+  vueHighlighter,
   xmlHighlighter,
 } from './index.js';
 
@@ -390,10 +392,12 @@ describe('built-in highlighters', () => {
     expect(has(lines, 'keyword', 'const')).toBe(true);
   });
 
-  it('lets the HTML highlighter cover Vue and Astro markup', () => {
-    expect(htmlHighlighter.languages).toEqual(expect.arrayContaining(['vue', 'astro']));
+  it('keeps HTML, Vue and Astro markup on their own ids', () => {
+    expect(htmlHighlighter.languages).toEqual(['html']);
+    expect(vueHighlighter.languages).toEqual(['vue']);
+    expect(astroHighlighter.languages).toEqual(['astro']);
 
-    const lines = htmlHighlighter.tokenize('<template><div>Hi</div></template>', 'vue');
+    const lines = vueHighlighter.tokenize('<template><div>Hi</div></template>', 'vue');
     expect(text(lines)).toBe('<template><div>Hi</div></template>');
     expect(has(lines, 'tag', 'template')).toBe(true);
   });
