@@ -7021,6 +7021,30 @@
         },
         {
           "kind": "function",
+          "name": "displayOffset",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "offset",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Maps an offset in the raw source value to the displayed (normalized) source.\n\nCRLF and lone CR collapse to one `\\n`, and the single trailing newline that\n`displayCode()` drops is clamped to the displayed length. Offsets that fall\nbetween a CR and its LF map to the position before the newline."
+        },
+        {
+          "kind": "function",
           "name": "normalizeCode",
           "return": {
             "type": {
@@ -7177,6 +7201,14 @@
           "name": "displayCode",
           "declaration": {
             "name": "displayCode",
+            "module": "packages/components/src/code/surface.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "displayOffset",
+          "declaration": {
+            "name": "displayOffset",
             "module": "packages/components/src/code/surface.ts"
           }
         },

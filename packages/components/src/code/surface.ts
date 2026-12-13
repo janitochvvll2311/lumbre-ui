@@ -17,6 +17,28 @@ export function displayCode(code: string): string {
   return normalized.endsWith('\n') ? normalized.slice(0, -1) : normalized;
 }
 
+/**
+ * Maps an offset in the raw source value to the displayed (normalized) source.
+ *
+ * CRLF and lone CR collapse to one `\n`, and the single trailing newline that
+ * `displayCode()` drops is clamped to the displayed length. Offsets that fall
+ * between a CR and its LF map to the position before the newline.
+ */
+export function displayOffset(value: string, offset: number): number {
+  const safe = Math.max(0, Math.min(offset, value.length));
+  let normalized = 0;
+
+  for (let index = 0; index < safe; index += 1) {
+    const character = value.charAt(index);
+    if (character === '\r' && value.charAt(index + 1) === '\n') continue;
+    normalized += 1;
+  }
+
+  const source = normalizeCode(value);
+  const limit = source.endsWith('\n') ? source.length - 1 : source.length;
+  return Math.min(normalized, limit);
+}
+
 /** Splits the displayed source into logical lines. */
 export function splitCodeLines(code: string): string[] {
   return displayCode(code).split('\n');

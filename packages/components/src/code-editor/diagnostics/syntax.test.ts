@@ -29,6 +29,12 @@ describe('syntaxDiagnostics', () => {
     expect(syntaxDiagnostics('anything (', 'plaintext')).toEqual([]);
   });
 
+  it('does not resolve inherited object properties as languages', () => {
+    for (const language of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
+      expect(syntaxDiagnostics('const x = (', language)).toEqual([]);
+    }
+  });
+
   it('reports unbalanced delimiters', () => {
     expect(messages('typescript', 'const value = [1, 2;')).toEqual([
       expect.stringContaining('Unclosed delimiter'),
