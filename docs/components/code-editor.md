@@ -171,6 +171,10 @@ catalog: unterminated strings and comments, unbalanced delimiters, unclosed or
 mismatched HTML/XML tags, unclosed Markdown fences and invalid diff hunks. It
 does not perform semantic validation (types, undefined names, imports).
 
+The checks are lexical: delimiters inside JavaScript/TypeScript regex literals or
+Rust character literals are not recognized as opaque, so a delimiter there can be
+reported. Use a parser-backed provider when exact diagnostics are required.
+
 Pass a canonical language id to pin the provider, or provide your own:
 
 ```ts
@@ -343,9 +347,9 @@ adapters win over the global registry.
   a labelled listbox. The active option is exposed through
   `aria-activedescendant`, and caret movement closes the list.
 - With `diagnostics`, the textarea sets `aria-invalid` when errors exist and is
-  described by a polite live region with the counts and the first message.
-  Underlines never rely on color alone: the message is available in the status,
-  the live region and the token title.
+  described by a polite live region with the counts and the first message. The
+  status row shows only the counters; the message is also exposed in the token
+  title. Underlines never rely on color alone.
 
 ## Related
 

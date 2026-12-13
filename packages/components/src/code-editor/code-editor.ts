@@ -5,7 +5,7 @@ import { msg } from '@lumbre-ui/core/i18n';
 import { EditorShellElement } from '../editor/editor-shell.js';
 import { editorShellStyles } from '../editor/editor-shell.styles.js';
 import { getCodeLanguageLabel, resolveCodeLanguage } from '../code/language.js';
-import { renderGutter, tokenizeCode } from '../code/surface.js';
+import { displayOffset, renderGutter, tokenizeCode } from '../code/surface.js';
 import { resolveCodeHighlighter, type CodeHighlighter } from '../code/tokens.js';
 import { codeTokenStyles } from '../code/token.styles.js';
 import {
@@ -377,7 +377,15 @@ export class LmCodeEditor extends EditorShellElement {
     const overlay = !this.wrap && (Boolean(highlighter) || diagnostics.length > 0);
     const showGutter = this.lineNumbers && !this.wrap;
     const lines = tokenizeCode(this.value, highlighter, language);
-    const decorated = diagnostics.length > 0 ? decorateCodeLines(lines, diagnostics) : lines;
+    const displayed =
+      diagnostics.length > 0
+        ? diagnostics.map((diagnostic) => ({
+            ...diagnostic,
+            start: displayOffset(this.value, diagnostic.start),
+            end: displayOffset(this.value, diagnostic.end),
+          }))
+        : diagnostics;
+    const decorated = displayed.length > 0 ? decorateCodeLines(lines, displayed) : lines;
     const errors = this.countDiagnostics('error');
     const summary = this.diagnosticSummary();
 
@@ -638,10 +646,10 @@ export class LmCodeEditor extends EditorShellElement {
   }
 
   private scheduleDiagnostics(): void {
+    this.diagnosticToken += 1;
     if (this.diagnosticTimer) clearTimeout(this.diagnosticTimer);
 
     if (!this.diagnostics) {
-      this.diagnosticToken += 1;
       const hadDiagnostics = this.diagnosticItems.length > 0;
       this.diagnosticItems = [];
       if (hadDiagnostics) {

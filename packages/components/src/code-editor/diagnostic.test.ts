@@ -46,6 +46,20 @@ describe('normalizeCodeDiagnostics', () => {
     ]);
   });
 
+  it('drops non-finite ranges before rendering', () => {
+    const diagnostics = normalizeCodeDiagnostics(
+      [
+        { message: 'nan', start: Number.NaN, end: 2 },
+        { message: 'infinite', start: 0, end: Number.POSITIVE_INFINITY },
+        { message: 'string', start: '1' as never, end: 2 },
+        { message: 'valid', start: 1, end: 2 },
+      ],
+      'abc',
+    );
+
+    expect(diagnostics).toEqual([{ message: 'valid', severity: 'error', start: 1, end: 2 }]);
+  });
+
   it('returns an empty list for missing provider output', () => {
     expect(normalizeCodeDiagnostics(undefined, 'abc')).toEqual([]);
     expect(normalizeCodeDiagnostics([], 'abc')).toEqual([]);

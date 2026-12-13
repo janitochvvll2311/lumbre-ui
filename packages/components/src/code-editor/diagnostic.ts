@@ -72,6 +72,7 @@ export function normalizeCodeDiagnostics(
 
   for (const item of items) {
     if (!item || typeof item.message !== 'string' || item.message.length === 0) continue;
+    if (!Number.isFinite(item.start) || !Number.isFinite(item.end)) continue;
 
     const severity =
       item.severity && SEVERITIES.has(item.severity) ? item.severity : ('error' as const);

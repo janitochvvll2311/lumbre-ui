@@ -13,6 +13,7 @@ import {
   type CodeEditorSession,
 } from './adapters.js';
 import { LmCodeEditor } from './code-editor.js';
+import { syntaxDiagnostics } from './diagnostics/syntax.js';
 
 function createEditor(options: Partial<LmCodeEditor> = {}): LmCodeEditor {
   const editor = document.createElement('lm-code-editor') as LmCodeEditor;
@@ -675,5 +676,42 @@ describe('lm-code-editor', () => {
     );
     expect(shadow(editor).querySelector('.diagnostic-error')).toBeNull();
     expect(shadow(editor).querySelector('[part~="highlight"]')).toBeNull();
+  });
+
+  it('aligns underlines with CRLF values', async () => {
+    const editor = createEditor({
+      value: 'const a = 1;\r\nconst b = (2;\r\n',
+      language: 'typescript',
+      diagnostics: ({ value, language }) => syntaxDiagnostics(value, language),
+    });
+    await editor.updateComplete;
+
+    await vi.waitFor(() =>
+      expect(shadow(editor).querySelector('.diagnostic-error')).not.toBeNull(),
+    );
+    expect(shadow(editor).querySelector('.diagnostic-error')?.textContent).toBe('(');
+  });
+
+  it('ignores in-flight diagnostics from a replaced provider', async () => {
+    let resolveFirst:
+      ((items: Array<{ message: string; start: number; end: number }>) => void) | undefined;
+    const editor = createEditor({
+      value: 'a',
+      diagnostics: () =>
+        new Promise<Array<{ message: string; start: number; end: number }>>((resolve) => {
+          resolveFirst = resolve;
+        }),
+    });
+    await editor.updateComplete;
+    editor.refreshDiagnostics();
+    await vi.waitFor(() => expect(resolveFirst).toBeDefined());
+
+    editor.diagnostics = () => [];
+    await editor.updateComplete;
+
+    resolveFirst!([{ message: 'stale', start: 0, end: 1 }]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await editor.updateComplete;
+    expect(shadow(editor).querySelector('[part~="diagnostic-count"]')).toBeNull();
   });
 });

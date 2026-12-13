@@ -181,7 +181,7 @@ const PROFILES: Record<string, CodeLanguageProfile> = {
 
 /** Returns the lexical profile for a canonical language id. */
 export function getLanguageProfile(language: string): CodeLanguageProfile | undefined {
-  return PROFILES[language];
+  return Object.hasOwn(PROFILES, language) ? PROFILES[language] : undefined;
 }
 
 /** Canonical ids with a lexical profile. */

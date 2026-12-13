@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   displayCode,
+  displayOffset,
   normalizeCode,
   plainCodeLines,
   splitCodeLines,
@@ -27,6 +28,16 @@ describe('code source normalization', () => {
     expect(splitCodeLines('a\nb\n')).toEqual(['a', 'b']);
     expect(splitCodeLines('')).toEqual(['']);
     expect(splitCodeLines('a\n\n')).toEqual(['a', '']);
+  });
+
+  it('maps raw offsets to the displayed source', () => {
+    expect(displayOffset('a\r\nb', 0)).toBe(0);
+    expect(displayOffset('a\r\nb', 1)).toBe(1);
+    expect(displayOffset('a\r\nb', 2)).toBe(1);
+    expect(displayOffset('a\r\nb', 3)).toBe(2);
+    expect(displayOffset('a\rb', 2)).toBe(2);
+    expect(displayOffset('a\n', 2)).toBe(1);
+    expect(displayOffset('a', 99)).toBe(1);
   });
 
   it('renders plain token lines without a highlighter', () => {
