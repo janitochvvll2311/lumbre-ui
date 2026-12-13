@@ -518,6 +518,10 @@
   <source>Line endings</source>
   <target state="translated">Fin de línea</target>
 </trans-unit>
+<trans-unit id="codeEditor.indentWidth">
+  <source>Indentation width</source>
+  <target state="translated">Ancho de indentación</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

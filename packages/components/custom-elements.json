@@ -4356,6 +4356,12 @@
             },
             {
               "kind": "field",
+              "name": "handleIndentChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "handleChange",
               "privacy": "private",
               "readonly": true
@@ -4407,6 +4413,16 @@
               "name": "handleEditorKeyDown",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "insertIndentedNewline",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
@@ -5750,6 +5766,52 @@
           "declaration": {
             "name": "mapCodeEditorEolOffset",
             "module": "packages/components/src/code-editor/eol.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code-editor/indent.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "indentationForNewLine",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "position",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "indentSize",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Indentation inserted after pressing Enter.\n\nCopies the leading whitespace of the current line and adds one level when the\nline before the caret ends with an opening bracket. Only spaces are added for\nthe extra level; existing tabs are preserved as written."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "indentationForNewLine",
+          "declaration": {
+            "name": "indentationForNewLine",
+            "module": "packages/components/src/code-editor/indent.ts"
           }
         }
       ]
@@ -14011,6 +14073,47 @@
           "declaration": {
             "name": "LmEditor",
             "module": "./editor.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/editor/shortcuts.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "resolveEditorShortcut",
+          "return": {
+            "type": {
+              "text": "EditorShortcut | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "event",
+              "type": {
+                "text": "EditorShortcutEvent"
+              }
+            },
+            {
+              "name": "options",
+              "default": "{}",
+              "type": {
+                "text": "EditorShortcutOptions"
+              }
+            }
+          ],
+          "description": "Resolves a keyboard event to an editor action.\n\nAlt combinations and already-prevented events are never claimed. Modifier\nshortcuts are checked before Tab so Ctrl+Tab and similar combinations keep\ntheir native behavior."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "resolveEditorShortcut",
+          "declaration": {
+            "name": "resolveEditorShortcut",
+            "module": "packages/components/src/editor/shortcuts.ts"
           }
         }
       ]

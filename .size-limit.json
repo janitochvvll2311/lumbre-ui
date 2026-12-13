@@ -128,7 +128,7 @@
   {
     "name": "lm-code-editor",
     "path": "packages/components/dist/code-editor/index.js",
-    "limit": "11.5 kB",
+    "limit": "12 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

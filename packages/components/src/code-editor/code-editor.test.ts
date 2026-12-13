@@ -91,6 +91,23 @@ function eolSelectOf(editor: LmCodeEditor): HTMLSelectElement {
   return select;
 }
 
+function indentSelectOf(editor: LmCodeEditor): HTMLSelectElement {
+  const select = shadow(editor).querySelector<HTMLSelectElement>('select[part~="status-indent"]');
+  if (!select) throw new Error('Missing indentation selector');
+  return select;
+}
+
+function pressKey(target: HTMLElement, options: KeyboardEventInit): KeyboardEvent {
+  const event = new KeyboardEvent('keydown', {
+    bubbles: true,
+    composed: true,
+    cancelable: true,
+    ...options,
+  });
+  target.dispatchEvent(event);
+  return event;
+}
+
 describe('lm-code-editor', () => {
   it('renders a textarea, language and status', async () => {
     const editor = createEditor({ value: 'const answer = 42;', language: 'typescript' });
@@ -771,5 +788,99 @@ describe('lm-code-editor', () => {
     await editor.updateComplete;
 
     expect(eolSelectOf(editor).disabled).toBe(true);
+  });
+
+  it('auto-indents a new line after a block opener', async () => {
+    const editor = createEditor({ value: 'function test() {', indentSize: 2 });
+    await editor.updateComplete;
+    const textarea = textareaOf(editor);
+    textarea.focus();
+    textarea.selectionStart = textarea.value.length;
+    textarea.selectionEnd = textarea.value.length;
+
+    const event = pressKey(textarea, { key: 'Enter' });
+    await editor.updateComplete;
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(editor.value).toBe('function test() {\n  ');
+  });
+
+  it('copies the current indentation for a new line', async () => {
+    const editor = createEditor({ value: '  const value = 1;', indentSize: 2 });
+    await editor.updateComplete;
+    const textarea = textareaOf(editor);
+    textarea.focus();
+    textarea.selectionStart = textarea.value.length;
+    textarea.selectionEnd = textarea.value.length;
+
+    pressKey(textarea, { key: 'Enter' });
+    await editor.updateComplete;
+
+    expect(editor.value).toBe('  const value = 1;\n  ');
+  });
+
+  it('indents and outdents every selected line with Tab and Shift+Tab', async () => {
+    const editor = createEditor({ value: 'a\nb', indentSize: 2 });
+    await editor.updateComplete;
+    const textarea = textareaOf(editor);
+    textarea.focus();
+    textarea.selectionStart = 0;
+    textarea.selectionEnd = 3;
+
+    const indent = pressKey(textarea, { key: 'Tab' });
+    await editor.updateComplete;
+    expect(indent.defaultPrevented).toBe(true);
+    expect(editor.value).toBe('  a\n  b');
+
+    textarea.selectionStart = 0;
+    textarea.selectionEnd = editor.value.length;
+    pressKey(textarea, { key: 'Tab', shiftKey: true });
+    await editor.updateComplete;
+    expect(editor.value).toBe('a\nb');
+  });
+
+  it('changes the indentation width from the status selector', async () => {
+    const editor = createEditor({ value: 'a', indentSize: 2 });
+    await editor.updateComplete;
+    const select = indentSelectOf(editor);
+    expect(select.value).toBe('2');
+    expect([...select.options].map((option) => option.value)).toEqual([
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+      '6',
+      '7',
+      '8',
+    ]);
+
+    select.value = '4';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+    await editor.updateComplete;
+    expect(editor.indentSize).toBe(4);
+
+    const textarea = textareaOf(editor);
+    textarea.focus();
+    textarea.selectionStart = 0;
+    textarea.selectionEnd = 0;
+    pressKey(textarea, { key: 'Tab' });
+    await editor.updateComplete;
+    expect(editor.value).toBe('    a');
+  });
+
+  it('leaves Tab to the browser with tab-behavior focus', async () => {
+    const editor = createEditor({ value: 'a', tabBehavior: 'focus' });
+    await editor.updateComplete;
+    const textarea = textareaOf(editor);
+    textarea.focus();
+    textarea.selectionStart = 0;
+    textarea.selectionEnd = 0;
+
+    const event = pressKey(textarea, { key: 'Tab' });
+    await editor.updateComplete;
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(editor.value).toBe('a');
   });
 });
