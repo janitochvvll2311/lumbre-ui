@@ -122,6 +122,31 @@ describe('opt-in highlighter catalog', () => {
     );
   });
 
+  it('keeps multiline Lua block comments opaque', () => {
+    const lines = luaHighlighter.tokenize('--[[\nbody\n]]\nlocal value = 1', 'lua');
+
+    expect(text(lines)).toBe('--[[\nbody\n]]\nlocal value = 1');
+    expect(
+      tokens(lines).some((token) => token.type === 'comment' && token.value.includes('body')),
+    ).toBe(true);
+    expect(tokens(lines).some((token) => token.type === 'keyword' && token.value === 'local')).toBe(
+      true,
+    );
+  });
+
+  it('does not treat backslashes as escapes in Kotlin raw strings', () => {
+    const code = 'val s = """x\\"""\nval t = 1';
+    const lines = kotlinHighlighter.tokenize(code, 'kotlin');
+
+    expect(text(lines)).toBe(code);
+    expect(
+      tokens(lines).some((token) => token.type === 'string' && token.value === '"""x\\"""'),
+    ).toBe(true);
+    expect(tokens(lines).some((token) => token.type === 'keyword' && token.value === 'val')).toBe(
+      true,
+    );
+  });
+
   it('highlights structured keys, sections and values', () => {
     const yaml = yamlHighlighter.tokenize('name: demo\nflag: true', 'yaml');
     expect(tokens(yaml).some((token) => token.type === 'property' && token.value === 'name')).toBe(
