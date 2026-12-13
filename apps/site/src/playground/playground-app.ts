@@ -213,6 +213,15 @@ const CODE_SAMPLES = {
       '}',
     ].join('\n'),
   },
+  completion: {
+    name: 'suggestions.ts',
+    code: [
+      '// Type "con" or press Ctrl/Cmd+Space to open suggestions.',
+      '// Enter or Tab inserts the highlighted one.',
+      '',
+      'con',
+    ].join('\n'),
+  },
   html: {
     name: 'index.html',
     code: [
@@ -1127,6 +1136,7 @@ const demos = `
           <option value="javascript">JavaScript · app.js</option>
           <option value="json">JSON · package.json</option>
           <option value="css">CSS · styles.css</option>
+          <option value="completion">Autocomplete · suggestions.ts</option>
         </lm-select>
         <lm-select id="editor-mode" label="Mode" value="edit">
           <option value="edit">Editable</option>
@@ -1147,6 +1157,11 @@ const demos = `
         style="margin-block-start: var(--lm-space-4)"
       ></lm-code-editor>
       <p id="editor-status" class="muted">Type into the editor or press Ctrl/Cmd+S.</p>
+      <p class="muted">
+        Autocomplete is enabled: load <strong>Autocomplete · suggestions.ts</strong>, type
+        <code>con</code>, or press Ctrl/Cmd+Space at the end of a word. Enter or Tab inserts the
+        highlighted suggestion.
+      </p>
 
       <h3 style="margin-block-start: var(--lm-space-6)">Thin host</h3>
       <lm-editor id="editor-host" label="Custom editor demo">
