@@ -24,6 +24,7 @@
     "./dist/code/index.js",
     "./dist/code-editor/index.js",
     "./dist/code-editor/diagnostics/index.js",
+    "./dist/code-editor/symbols/index.js",
     "./dist/color-picker/index.js",
     "./dist/editor/index.js",
     "./dist/color-swatch/index.js",
@@ -136,6 +137,10 @@
     "./code-editor/diagnostics": {
       "types": "./dist/code-editor/diagnostics/index.d.ts",
       "import": "./dist/code-editor/diagnostics/index.js"
+    },
+    "./code-editor/symbols": {
+      "types": "./dist/code-editor/symbols/index.d.ts",
+      "import": "./dist/code-editor/symbols/index.js"
     },
     "./color-picker": {
       "types": "./dist/color-picker/index.d.ts",

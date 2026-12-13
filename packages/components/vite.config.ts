@@ -33,6 +33,9 @@ export default defineConfig({
         'code-editor/diagnostics/index': fileURLToPath(
           new URL('./src/code-editor/diagnostics/index.ts', import.meta.url),
         ),
+        'code-editor/symbols/index': fileURLToPath(
+          new URL('./src/code-editor/symbols/index.ts', import.meta.url),
+        ),
         'color-picker/index': fileURLToPath(
           new URL('./src/color-picker/index.ts', import.meta.url),
         ),

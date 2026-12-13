@@ -7,6 +7,7 @@ import {
   registerCodeHighlighter,
   unregisterCodeHighlighter,
 } from '../code/tokens.js';
+import { withDocumentSymbols } from './document-symbols.js';
 import { syntaxDiagnostics } from './diagnostics/syntax.js';
 import './code-editor.js';
 import type { LmCodeEditor } from './code-editor.js';
@@ -236,6 +237,37 @@ describe('lm-code-editor in the browser', () => {
       await editor.updateComplete;
       await expectAxeClean();
     }
+  });
+
+  it('lists document symbols before provider items', async () => {
+    const editor = createEditor({
+      value: 'const answer = 42;\nconst second = answer;\n',
+      language: 'typescript',
+      completions: withDocumentSymbols(() => [{ label: 'const', kind: 'keyword' }]),
+    });
+    await editor.updateComplete;
+    const textarea = textareaOf(editor);
+    textarea.focus();
+    textarea.selectionStart = textarea.value.length;
+    textarea.selectionEnd = textarea.value.length;
+    textarea.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: ' ',
+        ctrlKey: true,
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      }),
+    );
+    await editor.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    await editor.updateComplete;
+
+    const labels = [
+      ...(editor.shadowRoot?.querySelectorAll('[part~="completion-label"]') ?? []),
+    ].map((element) => element.textContent?.trim());
+    expect(labels.slice(0, 2)).toEqual(['answer', 'second']);
+    expect(labels).toContain('const');
   });
 
   it('accepts a completion with the pointer and keeps textarea focus', async () => {

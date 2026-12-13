@@ -1,173 +1,13 @@
 import { msg } from '@lumbre-ui/core/i18n';
 import type { CodeDiagnostic, CodeDiagnosticProvider } from '../diagnostic.js';
-
-interface StringRule {
-  open: string;
-  close: string;
-  /** Allows the string to span lines, as in template or triple-quoted strings. */
-  multiline?: boolean;
-  /** Honors a backslash escape. */
-  escape?: boolean;
-  /** Treats a doubled closing delimiter as an escaped delimiter, as in SQL. */
-  doubled?: boolean;
-}
-
-interface CommentRule {
-  open: string;
-  close: string;
-}
-
-interface StructuralProfile {
-  lineComments?: readonly string[];
-  /** Only treats a line comment as a comment at the start or after whitespace. */
-  lineCommentBoundary?: boolean;
-  blockComments?: readonly CommentRule[];
-  strings?: readonly StringRule[];
-  /** Checks `()`, `[]` and `{}` balance. Defaults to true for lexical profiles. */
-  brackets?: boolean;
-  /** Scans balanced HTML/XML tags instead of lexical constructs. */
-  markup?: boolean;
-  /** Scans Markdown code fences. */
-  fences?: boolean;
-  /** Scans unified diff hunk headers. */
-  diff?: boolean;
-}
-
-const SINGLE_QUOTE: StringRule = { open: "'", close: "'", escape: true };
-const DOUBLE_QUOTE: StringRule = { open: '"', close: '"', escape: true };
-const SQL_SINGLE_QUOTE: StringRule = { open: "'", close: "'", escape: true, doubled: true };
-const BACKTICK: StringRule = { open: '`', close: '`', escape: true, multiline: true };
-const RAW_BACKTICK: StringRule = { open: '`', close: '`', multiline: true };
-const TRIPLE_DOUBLE: StringRule = { open: '"""', close: '"""', escape: true, multiline: true };
-const TRIPLE_SINGLE: StringRule = { open: "'''", close: "'''", escape: true, multiline: true };
-
-const C_BLOCK: CommentRule = { open: '/*', close: '*/' };
-
-function cLike(strings: readonly StringRule[] = [SINGLE_QUOTE, DOUBLE_QUOTE]): StructuralProfile {
-  return {
-    lineComments: ['//'],
-    blockComments: [C_BLOCK],
-    strings,
-    brackets: true,
-  };
-}
-
-const PROFILES: Record<string, StructuralProfile> = {
-  javascript: cLike([SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK]),
-  typescript: cLike([SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK]),
-  lit: cLike([SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK]),
-  json: {
-    lineComments: ['//'],
-    blockComments: [C_BLOCK],
-    strings: [DOUBLE_QUOTE],
-    brackets: true,
-  },
-  html: { markup: true },
-  xml: { markup: true },
-  vue: { markup: true },
-  astro: { markup: true },
-  css: { blockComments: [C_BLOCK], strings: [SINGLE_QUOTE, DOUBLE_QUOTE], brackets: true },
-  scss: {
-    lineComments: ['//'],
-    blockComments: [C_BLOCK],
-    strings: [SINGLE_QUOTE, DOUBLE_QUOTE],
-    brackets: true,
-  },
-  markdown: { fences: true },
-  shell: {
-    lineComments: ['#'],
-    lineCommentBoundary: true,
-    strings: [SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK],
-    brackets: true,
-  },
-  sql: {
-    lineComments: ['--'],
-    blockComments: [C_BLOCK],
-    strings: [SQL_SINGLE_QUOTE, DOUBLE_QUOTE],
-    brackets: true,
-  },
-  yaml: {
-    lineComments: ['#'],
-    lineCommentBoundary: true,
-    strings: [SQL_SINGLE_QUOTE, DOUBLE_QUOTE],
-    brackets: true,
-  },
-  toml: {
-    lineComments: ['#'],
-    lineCommentBoundary: true,
-    strings: [TRIPLE_DOUBLE, TRIPLE_SINGLE, SINGLE_QUOTE, DOUBLE_QUOTE],
-    brackets: true,
-  },
-  diff: { diff: true },
-  python: {
-    lineComments: ['#'],
-    lineCommentBoundary: true,
-    strings: [TRIPLE_DOUBLE, TRIPLE_SINGLE, SINGLE_QUOTE, DOUBLE_QUOTE],
-    brackets: true,
-  },
-  rust: cLike([DOUBLE_QUOTE]),
-  go: {
-    lineComments: ['//'],
-    blockComments: [C_BLOCK],
-    strings: [DOUBLE_QUOTE, SINGLE_QUOTE, RAW_BACKTICK],
-    brackets: true,
-  },
-  java: cLike(),
-  c: cLike(),
-  cpp: cLike(),
-  csharp: cLike(),
-  php: {
-    lineComments: ['//', '#'],
-    lineCommentBoundary: true,
-    blockComments: [C_BLOCK],
-    strings: [SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK],
-    brackets: true,
-  },
-  ruby: {
-    lineComments: ['#'],
-    lineCommentBoundary: true,
-    strings: [SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK],
-    brackets: true,
-  },
-  swift: {
-    lineComments: ['//'],
-    blockComments: [C_BLOCK],
-    strings: [TRIPLE_DOUBLE, DOUBLE_QUOTE],
-    brackets: true,
-  },
-  kotlin: cLike([TRIPLE_DOUBLE, SINGLE_QUOTE, DOUBLE_QUOTE]),
-  lua: {
-    lineComments: ['--'],
-    blockComments: [{ open: '--[[', close: ']]' }],
-    strings: [SINGLE_QUOTE, DOUBLE_QUOTE],
-    brackets: true,
-  },
-  graphql: {
-    lineComments: ['#'],
-    lineCommentBoundary: true,
-    strings: [TRIPLE_DOUBLE, DOUBLE_QUOTE],
-    brackets: true,
-  },
-  dockerfile: {
-    lineComments: ['#'],
-    lineCommentBoundary: true,
-    strings: [SINGLE_QUOTE, DOUBLE_QUOTE],
-    brackets: true,
-  },
-  ini: {
-    lineComments: [';', '#'],
-    strings: [SINGLE_QUOTE, DOUBLE_QUOTE],
-    brackets: false,
-  },
-  http: { brackets: false },
-  makefile: {
-    lineComments: ['#'],
-    lineCommentBoundary: true,
-    strings: [SINGLE_QUOTE, DOUBLE_QUOTE],
-    brackets: true,
-  },
-  plaintext: { brackets: false },
-};
+import {
+  getLanguageProfile,
+  getLanguageProfileIds,
+  matchCodeBlockComment,
+  matchCodeLineComment,
+  matchCodeString,
+  type CodeLanguageProfile,
+} from '../language-profile.js';
 
 const BRACKETS: Record<string, string> = { '(': ')', '[': ']', '{': '}' };
 const CLOSING_BRACKETS = new Set<string>(Object.values(BRACKETS));
@@ -232,47 +72,30 @@ function unexpectedClosing(character: string, index: number): CodeDiagnostic {
   };
 }
 
-function stringRuleAt(
-  code: string,
-  index: number,
-  rules: readonly StringRule[],
-): StringRule | undefined {
-  return rules.find((rule) => code.startsWith(rule.open, index));
-}
-
-function commentAt(
-  code: string,
-  index: number,
-  rules: readonly string[],
-  boundary: boolean,
-): string | undefined {
-  const match = rules.find((prefix) => code.startsWith(prefix, index));
-  if (!match) return undefined;
-  if (!boundary || index === 0) return match;
-  return /[\s;]/.test(code.charAt(index - 1)) ? match : undefined;
-}
-
-function lexicalDiagnostics(code: string, profile: StructuralProfile): CodeDiagnostic[] {
+function lexicalDiagnostics(code: string, profile: CodeLanguageProfile): CodeDiagnostic[] {
   const diagnostics: CodeDiagnostic[] = [];
   const stack: Array<{ character: string; index: number }> = [];
-  const lineComments = [...(profile.lineComments ?? [])].sort((a, b) => b.length - a.length);
-  const blockComments = [...(profile.blockComments ?? [])].sort(
-    (a, b) => b.open.length - a.open.length,
-  );
-  const strings = [...(profile.strings ?? [])].sort((a, b) => b.open.length - a.open.length);
+  const lineComments = profile.lineComments ?? [];
+  const blockComments = profile.blockComments ?? [];
+  const strings = profile.strings ?? [];
   const checkBrackets = profile.brackets !== false;
   let index = 0;
   let fatal = false;
 
   while (index < code.length) {
-    const lineComment = commentAt(code, index, lineComments, profile.lineCommentBoundary ?? false);
+    const lineComment = matchCodeLineComment(
+      code,
+      index,
+      lineComments,
+      profile.lineCommentBoundary ?? false,
+    );
     if (lineComment) {
       const end = code.indexOf('\n', index);
       index = end === -1 ? code.length : end;
       continue;
     }
 
-    const blockComment = blockComments.find((rule) => code.startsWith(rule.open, index));
+    const blockComment = matchCodeBlockComment(code, index, blockComments);
     if (blockComment) {
       const end = code.indexOf(blockComment.close, index + blockComment.open.length);
       if (end === -1) {
@@ -289,7 +112,7 @@ function lexicalDiagnostics(code: string, profile: StructuralProfile): CodeDiagn
       continue;
     }
 
-    const rule = stringRuleAt(code, index, strings);
+    const rule = matchCodeString(code, index, strings);
     if (rule) {
       let cursor = index + rule.open.length;
       let closed = false;
@@ -574,7 +397,7 @@ function diffDiagnostics(code: string): CodeDiagnostic[] {
 
 /** Returns structural syntax diagnostics for a canonical language id. */
 export function syntaxDiagnostics(code: string, language: string): CodeDiagnostic[] {
-  const profile = PROFILES[language];
+  const profile = getLanguageProfile(language);
   if (!profile || language === 'plaintext') return [];
   if (profile.markup) return markupDiagnostics(code);
   if (profile.fences) return fenceDiagnostics(code);
@@ -594,5 +417,5 @@ export function createSyntaxDiagnostics(language?: string): CodeDiagnosticProvid
 
 /** Canonical ids covered by the structural diagnostics catalog. */
 export function getSyntaxDiagnosticLanguages(): string[] {
-  return Object.keys(PROFILES).filter((language) => language !== 'plaintext');
+  return getLanguageProfileIds().filter((language) => language !== 'plaintext');
 }

@@ -186,6 +186,28 @@ the message text, so applications can localize it or connect a real parser.
 unavailable because the overlay is disabled; errors still appear in the status
 row.
 
+### Document symbols
+
+Enrich an existing provider with the identifiers already present in the
+document:
+
+```ts
+import { withDocumentSymbols } from '@lumbre-ui/components/code-editor/symbols';
+
+editor.completions = withDocumentSymbols(({ language }) => keywords[language] ?? []);
+```
+
+The helper extracts identifiers, shell variables, markup tags and attributes,
+CSS properties and configuration keys, skips strings and comments, filters by
+the current prefix and places document symbols before the provider items.
+Duplicates keep the provider metadata, results are ordered by proximity to the
+caret and then by frequency, and the merged list is capped at 50 items by
+default (`{ limit }` overrides it). `createDocumentSymbols()` returns a provider
+with only document symbols, and `{ language }` pins extraction to one language.
+
+This is lexical assistance, not semantic analysis: it never resolves types,
+imports or cross-file symbols.
+
 ### Status and selection
 
 ```html

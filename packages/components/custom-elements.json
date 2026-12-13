@@ -5412,14 +5412,6 @@
           "description": "Creates a diagnostic provider for the built-in structural checks.\n\nPass `language` to pin the provider to one language; otherwise it uses the\ncanonical language from the editor context."
         },
         {
-          "kind": "variable",
-          "name": "DOUBLE_QUOTE",
-          "type": {
-            "text": "StringRule"
-          },
-          "default": "{ open: '\"', close: '\"', escape: true }"
-        },
-        {
           "kind": "function",
           "name": "getSyntaxDiagnosticLanguages",
           "return": {
@@ -5477,6 +5469,108 @@
           "declaration": {
             "name": "getSyntaxDiagnosticLanguages",
             "module": "packages/components/src/code-editor/diagnostics/syntax.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code-editor/document-symbols.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "createDocumentSymbols",
+          "return": {
+            "type": {
+              "text": "CodeCompletionProvider"
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "default": "{}",
+              "type": {
+                "text": "DocumentSymbolOptions"
+              }
+            }
+          ],
+          "description": "Creates a provider that only returns document symbols."
+        },
+        {
+          "kind": "function",
+          "name": "documentSymbolCompletions",
+          "return": {
+            "type": {
+              "text": "CodeCompletionItem[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "context",
+              "type": {
+                "text": "CodeCompletionContext"
+              }
+            },
+            {
+              "name": "options",
+              "default": "{}",
+              "type": {
+                "text": "DocumentSymbolOptions"
+              }
+            }
+          ],
+          "description": "Returns completion items for the identifiers and markup already present in\nthe document, filtered by the current prefix and ordered closest-first."
+        },
+        {
+          "kind": "function",
+          "name": "withDocumentSymbols",
+          "return": {
+            "type": {
+              "text": "CodeCompletionProvider"
+            }
+          },
+          "parameters": [
+            {
+              "name": "provider",
+              "optional": true,
+              "type": {
+                "text": "CodeCompletionProvider"
+              }
+            },
+            {
+              "name": "options",
+              "default": "{}",
+              "type": {
+                "text": "DocumentSymbolOptions"
+              }
+            }
+          ],
+          "description": "Wraps an existing completion provider to put document symbols first.\n\nDuplicate labels from the wrapped provider are dropped, the merged list is\ncapped at `limit` (50 by default) and provider failures degrade to document\nsymbols only."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "documentSymbolCompletions",
+          "declaration": {
+            "name": "documentSymbolCompletions",
+            "module": "packages/components/src/code-editor/document-symbols.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createDocumentSymbols",
+          "declaration": {
+            "name": "createDocumentSymbols",
+            "module": "packages/components/src/code-editor/document-symbols.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "withDocumentSymbols",
+          "declaration": {
+            "name": "withDocumentSymbols",
+            "module": "packages/components/src/code-editor/document-symbols.ts"
           }
         }
       ]
@@ -5724,6 +5818,225 @@
           "declaration": {
             "name": "CodeCompletionRange",
             "module": "./completion.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code-editor/language-profile.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "DOUBLE_QUOTE",
+          "type": {
+            "text": "CodeStringRule"
+          },
+          "default": "{ open: '\"', close: '\"', escape: true }"
+        },
+        {
+          "kind": "function",
+          "name": "getLanguageProfile",
+          "return": {
+            "type": {
+              "text": "CodeLanguageProfile | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "language",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns the lexical profile for a canonical language id."
+        },
+        {
+          "kind": "function",
+          "name": "getLanguageProfileIds",
+          "return": {
+            "type": {
+              "text": "string[]"
+            }
+          },
+          "description": "Canonical ids with a lexical profile."
+        },
+        {
+          "kind": "function",
+          "name": "matchCodeBlockComment",
+          "return": {
+            "type": {
+              "text": "CodeCommentRule | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "code",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "index",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "rules",
+              "type": {
+                "text": "readonly CodeCommentRule[]"
+              }
+            }
+          ],
+          "description": "Returns the block comment rule that starts at `index`."
+        },
+        {
+          "kind": "function",
+          "name": "matchCodeLineComment",
+          "return": {
+            "type": {
+              "text": "string | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "code",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "index",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "rules",
+              "type": {
+                "text": "readonly string[]"
+              }
+            },
+            {
+              "name": "boundary",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "description": "Returns the longest line comment that starts at `index`, honoring a boundary."
+        },
+        {
+          "kind": "function",
+          "name": "matchCodeString",
+          "return": {
+            "type": {
+              "text": "CodeStringRule | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "code",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "index",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "rules",
+              "type": {
+                "text": "readonly CodeStringRule[]"
+              }
+            }
+          ],
+          "description": "Returns the longest string rule that starts at `index`."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "getLanguageProfile",
+          "declaration": {
+            "name": "getLanguageProfile",
+            "module": "packages/components/src/code-editor/language-profile.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getLanguageProfileIds",
+          "declaration": {
+            "name": "getLanguageProfileIds",
+            "module": "packages/components/src/code-editor/language-profile.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "matchCodeString",
+          "declaration": {
+            "name": "matchCodeString",
+            "module": "packages/components/src/code-editor/language-profile.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "matchCodeLineComment",
+          "declaration": {
+            "name": "matchCodeLineComment",
+            "module": "packages/components/src/code-editor/language-profile.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "matchCodeBlockComment",
+          "declaration": {
+            "name": "matchCodeBlockComment",
+            "module": "packages/components/src/code-editor/language-profile.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code-editor/symbols/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "createDocumentSymbols",
+          "declaration": {
+            "name": "createDocumentSymbols",
+            "module": "../document-symbols.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "documentSymbolCompletions",
+          "declaration": {
+            "name": "documentSymbolCompletions",
+            "module": "../document-symbols.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "withDocumentSymbols",
+          "declaration": {
+            "name": "withDocumentSymbols",
+            "module": "../document-symbols.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DocumentSymbolOptions",
+          "declaration": {
+            "name": "DocumentSymbolOptions",
+            "module": "../document-symbols.js"
           }
         }
       ]
