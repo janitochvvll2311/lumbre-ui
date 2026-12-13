@@ -564,7 +564,7 @@ const KOTLIN_TYPES = [
 ];
 
 const TRIPLE_DOUBLE = { open: '"""', close: '"""', multiline: true, escape: true };
-const TRIPLE_SINGLE = { open: "'''", close: "'''", multiline: true, escape: true };
+const KOTLIN_TRIPLE_DOUBLE = { open: '"""', close: '"""', multiline: true };
 const CSHARP_STRINGS = [
   { open: '"""', close: '"""', multiline: true },
   { open: '@"', close: '"', multiline: true, doubled: true },
@@ -647,7 +647,7 @@ const kotlin: CodeHighlighterDefinition = {
   keywords: KOTLIN_KEYWORDS,
   types: KOTLIN_TYPES,
   constants: ['true', 'false', 'null'],
-  stringRules: [TRIPLE_DOUBLE, TRIPLE_SINGLE],
+  stringRules: [KOTLIN_TRIPLE_DOUBLE],
   decorators: true,
 };
 

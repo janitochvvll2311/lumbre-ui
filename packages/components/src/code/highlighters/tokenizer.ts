@@ -461,6 +461,14 @@ function tokenizeGeneric(source: string, definition: CodeHighlighterDefinition):
       continue;
     }
 
+    if (blockStart && blockEnd && source.startsWith(blockStart, index)) {
+      const end = source.indexOf(blockEnd, index + blockStart.length);
+      const next = end === -1 ? source.length : end + blockEnd.length;
+      builder.pushMultiline('comment', source.slice(index, next));
+      index = next;
+      continue;
+    }
+
     const lineComment = lineComments.find(
       (prefix) =>
         source.startsWith(prefix, index) &&
@@ -470,14 +478,6 @@ function tokenizeGeneric(source: string, definition: CodeHighlighterDefinition):
       const end = source.indexOf('\n', index);
       const next = end === -1 ? source.length : end;
       builder.push('comment', source.slice(index, next));
-      index = next;
-      continue;
-    }
-
-    if (blockStart && blockEnd && source.startsWith(blockStart, index)) {
-      const end = source.indexOf(blockEnd, index + blockStart.length);
-      const next = end === -1 ? source.length : end + blockEnd.length;
-      builder.pushMultiline('comment', source.slice(index, next));
       index = next;
       continue;
     }
