@@ -1918,6 +1918,12 @@ export const components: ComponentDoc[] = [
         "description": "Explicit language id or alias."
       },
       {
+        "name": "lineEnding",
+        "type": "CodeEditorEol",
+        "default": "",
+        "description": "Dominant line ending detected in the current value."
+      },
+      {
         "name": "lineNumbers",
         "type": "boolean",
         "default": "false",
@@ -2002,6 +2008,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Emitted when diagnostics are recalculated. Detail: `{ diagnostics }`."
+      },
+      {
+        "name": "lm-eol-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the line-ending selector rewrites the value. Detail: `{ eol, value }`."
       },
       {
         "name": "lm-error",
@@ -2156,6 +2168,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Status row."
+      },
+      {
+        "name": "status-eol",
+        "type": "",
+        "default": "",
+        "description": "Line-ending selector in the status row."
       },
       {
         "name": "status-language",

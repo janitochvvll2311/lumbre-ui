@@ -3667,6 +3667,10 @@
               "name": "diagnostic-count"
             },
             {
+              "description": "Line-ending selector in the status row.",
+              "name": "status-eol"
+            },
+            {
               "description": "Unsaved-changes indicator.",
               "name": "dirty"
             }
@@ -4123,6 +4127,14 @@
             },
             {
               "kind": "field",
+              "name": "pendingEolSelection",
+              "type": {
+                "text": "{ start: number; end: number } | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "resolvedLanguage",
               "type": {
                 "text": "string"
@@ -4138,6 +4150,33 @@
               },
               "description": "Latest selection information.",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "lineEnding",
+              "type": {
+                "text": "CodeEditorEol"
+              },
+              "description": "Dominant line ending detected in the current value.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setLineEnding",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "eol",
+                  "type": {
+                    "text": "CodeEditorEol"
+                  }
+                }
+              ],
+              "description": "Rewrites every line ending in the current value.\n\nThe edit keeps the caret position, marks the editor dirty and emits\n`lm-input` and `lm-eol-change`. The native textarea still reports `lf` for\nnew lines typed afterwards; the selector is a whole-file conversion."
             },
             {
               "kind": "field",
@@ -4306,6 +4345,12 @@
             {
               "kind": "field",
               "name": "handleInput",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleEolChange",
               "privacy": "private",
               "readonly": true
             },
@@ -4916,6 +4961,10 @@
             {
               "description": "Emitted when diagnostics are recalculated. Detail: `{ diagnostics }`.",
               "name": "lm-diagnostic"
+            },
+            {
+              "description": "Emitted when the line-ending selector rewrites the value. Detail: `{ eol, value }`.",
+              "name": "lm-eol-change"
             },
             {
               "description": "Emitted when a requested adapter cannot mount.",
@@ -5577,6 +5626,136 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/code-editor/eol.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "convertCodeEditorEol",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "eol",
+              "type": {
+                "text": "CodeEditorEol"
+              }
+            }
+          ],
+          "description": "Rewrites every line ending in `value` to the requested style."
+        },
+        {
+          "kind": "function",
+          "name": "detectCodeEditorEol",
+          "return": {
+            "type": {
+              "text": "CodeEditorEol"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Detects the dominant line ending. Ties and files without breaks resolve to\n`lf`, the browser textarea default."
+        },
+        {
+          "kind": "function",
+          "name": "isCodeEditorEol",
+          "return": {
+            "type": {
+              "text": "value is CodeEditorEol"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns whether a string is a supported line ending id."
+        },
+        {
+          "kind": "function",
+          "name": "mapCodeEditorEolOffset",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "offset",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "eol",
+              "type": {
+                "text": "CodeEditorEol"
+              }
+            }
+          ],
+          "description": "Maps an offset in `value` to the equivalent offset after converting its line\nendings to `eol`. Offsets inside a CRLF pair map to the start of the line."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "isCodeEditorEol",
+          "declaration": {
+            "name": "isCodeEditorEol",
+            "module": "packages/components/src/code-editor/eol.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "detectCodeEditorEol",
+          "declaration": {
+            "name": "detectCodeEditorEol",
+            "module": "packages/components/src/code-editor/eol.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "convertCodeEditorEol",
+          "declaration": {
+            "name": "convertCodeEditorEol",
+            "module": "packages/components/src/code-editor/eol.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "mapCodeEditorEolOffset",
+          "declaration": {
+            "name": "mapCodeEditorEolOffset",
+            "module": "packages/components/src/code-editor/eol.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/code-editor/index.ts",
       "declarations": [],
       "exports": [
@@ -5670,6 +5849,14 @@
         },
         {
           "kind": "js",
+          "name": "CodeEditorEolChangeDetail",
+          "declaration": {
+            "name": "CodeEditorEolChangeDetail",
+            "module": "./code-editor.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "CodeEditorInputDetail",
           "declaration": {
             "name": "CodeEditorInputDetail",
@@ -5690,6 +5877,14 @@
           "declaration": {
             "name": "CodeEditorTabBehavior",
             "module": "./code-editor.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeEditorEol",
+          "declaration": {
+            "name": "CodeEditorEol",
+            "module": "./eol.js"
           }
         },
         {

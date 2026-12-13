@@ -22,6 +22,7 @@
 'codeEditor.completions': `Sugerencias`,
 'codeEditor.dirty': `Cambios sin guardar`,
 'codeEditor.engineUnavailable': `Motor de edición no disponible`,
+'codeEditor.eol': `Fin de línea`,
 'codeEditor.errors': `Errores`,
 'codeEditor.info': `Información`,
 'codeEditor.label': `Editor de código`,

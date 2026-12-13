@@ -85,6 +85,12 @@ function optionsOf(editor: LmCodeEditor): HTMLElement[] {
   return [...shadow(editor).querySelectorAll<HTMLElement>('[role="option"]')];
 }
 
+function eolSelectOf(editor: LmCodeEditor): HTMLSelectElement {
+  const select = shadow(editor).querySelector<HTMLSelectElement>('select[part~="status-eol"]');
+  if (!select) throw new Error('Missing line-ending selector');
+  return select;
+}
+
 describe('lm-code-editor', () => {
   it('renders a textarea, language and status', async () => {
     const editor = createEditor({ value: 'const answer = 42;', language: 'typescript' });
@@ -713,5 +719,57 @@ describe('lm-code-editor', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     await editor.updateComplete;
     expect(shadow(editor).querySelector('[part~="diagnostic-count"]')).toBeNull();
+  });
+
+  it('detects and selects the line ending in the value', async () => {
+    const editor = createEditor({ value: 'a\r\nb' });
+    await editor.updateComplete;
+
+    expect(editor.lineEnding).toBe('crlf');
+    expect(eolSelectOf(editor).value).toBe('crlf');
+  });
+
+  it('converts the whole file from the status selector', async () => {
+    const editor = createEditor({ value: 'a\nb\nc' });
+    await editor.updateComplete;
+    const input = vi.fn();
+    const eolChange = vi.fn();
+    editor.addEventListener('lm-input', input);
+    editor.addEventListener('lm-eol-change', eolChange);
+
+    const select = eolSelectOf(editor);
+    select.value = 'crlf';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+    await editor.updateComplete;
+
+    expect(editor.value).toBe('a\r\nb\r\nc');
+    expect(editor.dirty).toBe(true);
+    expect(eolSelectOf(editor).value).toBe('crlf');
+    expect((input.mock.lastCall?.[0] as CustomEvent).detail).toEqual({
+      value: 'a\r\nb\r\nc',
+      dirty: true,
+    });
+    const detail = (eolChange.mock.lastCall?.[0] as CustomEvent).detail;
+    expect(detail).toEqual({ eol: 'crlf', value: 'a\r\nb\r\nc' });
+  });
+
+  it('keeps the caret when converting line endings', async () => {
+    const editor = createEditor({ value: 'one\ntwo\nthree' });
+    await editor.updateComplete;
+    const textarea = textareaOf(editor);
+    textarea.selectionStart = 7;
+    textarea.selectionEnd = 7;
+
+    editor.setLineEnding('crlf');
+    await editor.updateComplete;
+
+    expect(textareaOf(editor).selectionStart).toBe(7);
+  });
+
+  it('disables the line-ending selector when read-only', async () => {
+    const editor = createEditor({ value: 'a\nb', readonly: true });
+    await editor.updateComplete;
+
+    expect(eolSelectOf(editor).disabled).toBe(true);
   });
 });
