@@ -201,7 +201,13 @@ describe('syntaxDiagnostics', () => {
     expect(errors('jsx', 'const view = <><span>{name}</span></>;')).toBe(0);
     expect(errors('tsx', 'const view = <User name={user.name} active />;')).toBe(0);
     expect(errors('jsx', 'const text = "<div>"; // </span>')).toBe(0);
+    expect(errors('tsx', '<p>Visit https://example.com/docs</p>')).toBe(0);
+    expect(errors('tsx', "<p>It's fine</p>")).toBe(0);
+    expect(errors('tsx', '<p>a /* glob */ b</p>')).toBe(0);
+    expect(errors('tsx', 'function f() { return <div>{name}</div>; }')).toBe(0);
 
+    expect(messages('tsx', 'return <div>;')).toEqual([expect.stringContaining('Unclosed tag')]);
+    expect(messages('tsx', 'throw <div>;')).toEqual([expect.stringContaining('Unclosed tag')]);
     expect(messages('jsx', 'const view = <div><span></div>;')).toEqual([
       expect.stringContaining('Mismatched closing tag'),
     ]);

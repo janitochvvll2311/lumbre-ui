@@ -1011,7 +1011,7 @@ function jsxTagAllowed(code: string, index: number): boolean {
   const previous = code.charAt(cursor);
   if ('([{,;:=!&|?+-*%^~<>'.includes(previous)) return true;
   if (!/[A-Za-z_$]/.test(previous)) return false;
-  return JSX_PREFIX_WORDS.has(jsxPreviousWord(code, cursor));
+  return JSX_PREFIX_WORDS.has(jsxPreviousWord(code, cursor + 1));
 }
 
 function jsxRegexAllowed(code: string, index: number): boolean {
@@ -1167,6 +1167,145 @@ function parseJsxTag(code: string, start: number): JsxTag | undefined {
   return { end: code.length, name, closing, selfClosing: false, terminated: false };
 }
 
+function collectExpressionTextRanges(
+  code: string,
+  start: number,
+  end: number,
+  ranges: Range[],
+): void {
+  let index = start;
+
+  while (index < end) {
+    const character = code.charAt(index);
+    if (character === '/' && code.charAt(index + 1) === '/') {
+      const lineEnd = code.indexOf('\n', index);
+      index = lineEnd === -1 || lineEnd > end ? end : lineEnd;
+      continue;
+    }
+    if (character === '/' && code.charAt(index + 1) === '*') {
+      const blockEnd = code.indexOf('*/', index + 2);
+      index = blockEnd === -1 || blockEnd + 2 > end ? end : blockEnd + 2;
+      continue;
+    }
+    if (character === "'" || character === '"') {
+      index = jsxStringEnd(code, index, character);
+      continue;
+    }
+    if (character === '`') {
+      index = jsxTemplateEnd(code, index);
+      continue;
+    }
+    if (character === '/' && jsxRegexAllowed(code, index)) {
+      const regex = jsxRegexEnd(code, index);
+      if (regex > index) {
+        index = regex;
+        continue;
+      }
+    }
+    if (character === '<' && jsxTagAllowed(code, index)) {
+      const after = jsxElementTextRanges(code, index, ranges);
+      if (after !== undefined) {
+        index = after;
+        continue;
+      }
+    }
+    index += 1;
+  }
+}
+
+function jsxElementTextRanges(code: string, start: number, ranges: Range[]): number | undefined {
+  const open = parseJsxTag(code, start);
+  if (!open || open.closing) return undefined;
+  if (open.selfClosing) return open.end;
+
+  let cursor = open.end;
+
+  while (cursor < code.length) {
+    const character = code.charAt(cursor);
+    if (character === '{') {
+      const end = jsxExpressionEnd(code, cursor);
+      collectExpressionTextRanges(code, cursor + 1, end - 1, ranges);
+      cursor = end;
+      continue;
+    }
+    if (character === '<') {
+      const tag = parseJsxTag(code, cursor);
+      if (!tag) {
+        cursor += 1;
+        continue;
+      }
+      if (tag.closing) return tag.end;
+      const after = jsxElementTextRanges(code, cursor, ranges);
+      cursor = after ?? tag.end;
+      continue;
+    }
+
+    const textStart = cursor;
+    while (cursor < code.length && code.charAt(cursor) !== '<' && code.charAt(cursor) !== '{') {
+      cursor += 1;
+    }
+    if (cursor > textStart) ranges.push({ start: textStart, end: cursor });
+  }
+
+  return code.length;
+}
+
+function jsxTextRanges(code: string): Range[] {
+  const ranges: Range[] = [];
+  let index = 0;
+
+  while (index < code.length) {
+    const character = code.charAt(index);
+    if (character === '/' && code.charAt(index + 1) === '/') {
+      const end = code.indexOf('\n', index);
+      index = end === -1 ? code.length : end;
+      continue;
+    }
+    if (character === '/' && code.charAt(index + 1) === '*') {
+      const end = code.indexOf('*/', index + 2);
+      index = end === -1 ? code.length : end + 2;
+      continue;
+    }
+    if (character === "'" || character === '"') {
+      index = jsxStringEnd(code, index, character);
+      continue;
+    }
+    if (character === '`') {
+      index = jsxTemplateEnd(code, index);
+      continue;
+    }
+    if (character === '/' && jsxRegexAllowed(code, index)) {
+      const end = jsxRegexEnd(code, index);
+      if (end > index) {
+        index = end;
+        continue;
+      }
+    }
+    if (character === '<' && jsxTagAllowed(code, index)) {
+      const after = jsxElementTextRanges(code, index, ranges);
+      if (after !== undefined) {
+        index = after;
+        continue;
+      }
+    }
+    index += 1;
+  }
+
+  return ranges;
+}
+
+function maskJsxText(code: string, ranges: readonly Range[]): string {
+  if (ranges.length === 0) return code;
+  const characters = code.split('');
+  for (const range of ranges) {
+    for (let index = range.start; index < range.end; index += 1) {
+      const character = characters[index];
+      if (character !== '\n' && character !== '\r') characters[index] = ' ';
+    }
+  }
+  return characters.join('');
+}
+
 function jsxTagDiagnostics(code: string, depth = 0): CodeDiagnostic[] {
   const diagnostics: CodeDiagnostic[] = [];
   const stack: Array<{ name: string; index: number }> = [];
@@ -1174,6 +1313,11 @@ function jsxTagDiagnostics(code: string, depth = 0): CodeDiagnostic[] {
 
   while (index < code.length) {
     const character = code.charAt(index);
+
+    if (stack.length > 0 && character !== '<' && character !== '{') {
+      index += 1;
+      continue;
+    }
 
     if (character === '/' && code.charAt(index + 1) === '/') {
       const end = code.indexOf('\n', index);
@@ -1607,7 +1751,8 @@ function analyze(code: string, language: string, depth: number): CodeDiagnostic[
   const profile = getLanguageProfile(language);
   if (!profile || language === 'plaintext') return [];
   if (profile.jsx) {
-    return [...lexicalDiagnostics(code, profile), ...jsxTagDiagnostics(code)];
+    const masked = maskJsxText(code, jsxTextRanges(code));
+    return [...lexicalDiagnostics(masked, profile), ...jsxTagDiagnostics(code)];
   }
   if (profile.markup) return markupDiagnostics(code, depth);
   if (profile.fences) return fenceDiagnostics(code, depth);

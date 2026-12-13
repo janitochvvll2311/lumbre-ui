@@ -164,7 +164,7 @@
   {
     "name": "lm-code-editor/diagnostics",
     "path": "packages/components/dist/code-editor/diagnostics/index.js",
-    "limit": "7.3 kB",
+    "limit": "7.5 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
