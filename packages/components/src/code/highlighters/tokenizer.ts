@@ -24,8 +24,12 @@ export interface CodeHighlighterDefinition {
   strings?: readonly string[];
   /** Treats a doubled quote as an escaped quote, as in SQL. */
   doubleQuoteEscape?: boolean;
-  /** Allows strings to span lines, as in template literals. */
+  /** Allows every string quote to span lines, as in template literals. */
   multilineStrings?: boolean;
+  /** Quote characters that may span lines even when `multilineStrings` is unset. */
+  multilineQuotes?: readonly string[];
+  /** Scans regular expression literals and emits `regex` tokens. */
+  regex?: boolean;
   /** Marks identifiers followed by `(` as functions. */
   functions?: boolean;
   /** Marks identifiers after `.` as properties. */
@@ -58,7 +62,7 @@ export interface CodeHighlighterDefinition {
 
 const DEFAULT_IDENTIFIER = /[A-Za-z_$][\w$]*/y;
 const DEFAULT_NUMBER =
-  /(?:0[xX][\da-fA-F]+|0[bB][01]+|0[oO][0-7]+|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/y;
+  /(?:0[xX][\da-fA-F](?:_?[\da-fA-F])*|0[bB][01](?:_?[01])*|0[oO][0-7](?:_?[0-7])*|(?:\d(?:_?\d)*(?:\.(?:\d(?:_?\d)*)?)?|\.\d(?:_?\d)*)(?:[eE][+-]?\d(?:_?\d)*)?n?)/y;
 const MARKUP_NAME = /[A-Za-z][\w:.-]*/y;
 const MARKUP_ATTRIBUTE = /[A-Za-z_:][\w:.-]*/y;
 const MARKUP_ENTITY = /&(?:[A-Za-z][\w-]*|#\d+|#x[\da-fA-F]+);/g;
@@ -119,6 +123,67 @@ function previousNonSpace(source: string, index: number): string {
   let cursor = index - 1;
   while (cursor >= 0 && (source[cursor] === ' ' || source[cursor] === '\t')) cursor -= 1;
   return cursor >= 0 ? (source[cursor] ?? '') : '';
+}
+
+const REGEX_PREFIX_WORDS = new Set([
+  'await',
+  'case',
+  'delete',
+  'do',
+  'else',
+  'in',
+  'instanceof',
+  'new',
+  'of',
+  'return',
+  'throw',
+  'typeof',
+  'void',
+  'yield',
+]);
+
+function isRegexAllowed(source: string, index: number): boolean {
+  let cursor = index - 1;
+  while (cursor >= 0 && /\s/.test(source.charAt(cursor))) cursor -= 1;
+  if (cursor < 0) return true;
+
+  const previous = source.charAt(cursor);
+  if ('([{,;:=!&|?+-*%^~<>'.includes(previous)) return true;
+  if (!/[A-Za-z_$]/.test(previous)) return false;
+
+  let start = cursor;
+  while (start >= 0 && /[\w$]/.test(source.charAt(start))) start -= 1;
+  return REGEX_PREFIX_WORDS.has(source.slice(start + 1, cursor + 1));
+}
+
+function skipRegex(source: string, index: number): number | undefined {
+  let cursor = index + 1;
+  let inClass = false;
+
+  while (cursor < source.length) {
+    const character = source.charAt(cursor);
+    if (character === '\\') {
+      cursor += 2;
+      continue;
+    }
+    if (character === '\n') return undefined;
+    if (character === '[') inClass = true;
+    else if (character === ']') inClass = false;
+    else if (character === '/' && !inClass) {
+      cursor += 1;
+      while (cursor < source.length && /[a-z]/i.test(source.charAt(cursor))) cursor += 1;
+      return cursor;
+    }
+    cursor += 1;
+  }
+
+  return undefined;
+}
+
+function multilineString(definition: CodeHighlighterDefinition, quote: string): boolean {
+  return (
+    definition.multilineStrings === true || definition.multilineQuotes?.includes(quote) === true
+  );
 }
 
 function tokenizeDiff(source: string): CodeLine[] {
@@ -312,8 +377,18 @@ function tokenizeGeneric(source: string, definition: CodeHighlighterDefinition):
       continue;
     }
 
+    if (definition.regex && char === '/' && isRegexAllowed(source, index)) {
+      const end = skipRegex(source, index);
+      if (end !== undefined) {
+        builder.push('regex', source.slice(index, end));
+        index = end;
+        continue;
+      }
+    }
+
     if (strings.has(char)) {
       let end = index + 1;
+      const multiline = multilineString(definition, char);
       while (end < source.length) {
         const value = source[end]!;
         if (value === '\\') {
@@ -328,7 +403,7 @@ function tokenizeGeneric(source: string, definition: CodeHighlighterDefinition):
           end += 1;
           break;
         }
-        if (value === '\n' && !definition.multilineStrings && char !== '`') break;
+        if (value === '\n' && !multiline) break;
         end += 1;
       }
 
