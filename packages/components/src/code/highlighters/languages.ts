@@ -1,4 +1,4 @@
-import type { CodeHighlighter, CodeLine, CodeToken } from '../tokens.js';
+import type { CodeHighlighter, CodeLine, CodeTokenType } from '../tokens.js';
 import { createCodeHighlighter, type CodeHighlighterDefinition } from './tokenizer.js';
 
 const JS_KEYWORDS = [
@@ -633,71 +633,79 @@ export const diffHighlighter: CodeHighlighter = createCodeHighlighter(diff);
 
 const LIT_TAG = /(?:^|[^\w$])(html|css)\s*$/;
 
-function tokenizeLine(highlighter: CodeHighlighter, text: string, language: string): CodeToken[] {
-  if (!text) return [];
-  const tokens = highlighter.tokenize(text, language)[0] ?? [];
-  return tokens.length > 0 ? tokens : [{ type: 'plain', value: text }];
-}
-
-function findBacktick(text: string): number {
-  for (let index = 0; index < text.length; index += 1) {
-    if (text.charAt(index) !== '`') continue;
-    let backslashes = 0;
-    for (let cursor = index - 1; cursor >= 0 && text.charAt(cursor) === '\\'; cursor -= 1) {
-      backslashes += 1;
-    }
-    if (backslashes % 2 === 0) return index;
-  }
-  return -1;
-}
-
 const EMBEDDED_HIGHLIGHTERS = {
   html: htmlHighlighter,
   css: cssHighlighter,
+  js: typescriptHighlighter,
 } as const;
 
-function tokenizeEmbedded(text: string, language: 'html' | 'css'): CodeToken[] {
-  const highlighter = EMBEDDED_HIGHLIGHTERS[language];
-  const tokens: CodeToken[] = [];
-  let index = 0;
+type TemplateLanguage = keyof typeof EMBEDDED_HIGHLIGHTERS;
 
-  while (index < text.length) {
-    const expression = text.indexOf('${', index);
-    if (expression === -1) {
-      tokens.push(...tokenizeLine(highlighter, text.slice(index), language));
-      break;
-    }
-    if (expression > index) {
-      tokens.push(...tokenizeLine(highlighter, text.slice(index, expression), language));
-    }
+/** Accumulates highlighted fragments, keeping one token line per source line. */
+class LitBuilder {
+  readonly lines: CodeLine[] = [[]];
 
-    let depth = 0;
-    let end = expression + 1;
-    for (; end < text.length; end += 1) {
-      const character = text.charAt(end);
-      if (character === '{') depth += 1;
-      else if (character === '}') {
-        depth -= 1;
-        if (depth === 0) break;
-      }
-    }
-
-    if (end >= text.length) {
-      tokens.push(...tokenizeLine(highlighter, text.slice(expression), language));
-      break;
-    }
-
-    tokens.push({ type: 'operator', value: '${' });
-    if (end > expression + 2) {
-      tokens.push(
-        ...tokenizeLine(typescriptHighlighter, text.slice(expression + 2, end), 'typescript'),
-      );
-    }
-    tokens.push({ type: 'operator', value: '}' });
-    index = end + 1;
+  newline(): void {
+    this.lines.push([]);
   }
 
-  return tokens;
+  push(type: CodeTokenType, value: string): void {
+    if (!value) return;
+    const line = this.lines[this.lines.length - 1]!;
+    const previous = line[line.length - 1];
+    if (previous && previous.type === type) previous.value += value;
+    else line.push({ type, value });
+  }
+}
+
+function appendLitSegment(builder: LitBuilder, text: string, language: TemplateLanguage): void {
+  if (!text) return;
+  const lines = EMBEDDED_HIGHLIGHTERS[language].tokenize(text, language);
+
+  lines.forEach((tokens, index) => {
+    if (index > 0) builder.newline();
+    for (const token of tokens) builder.push(token.type, token.value);
+  });
+}
+
+interface LitFrame {
+  /** What the frame is scanning. */
+  kind: 'code' | 'expression' | 'template';
+  /** Language for template content; `js` for plain, untagged templates. */
+  language: TemplateLanguage;
+  /** Brace depth inside a `${...}` expression. */
+  depth: number;
+  /** Active string or comment inside code-like frames. */
+  state: 'none' | 'single' | 'double' | 'line-comment' | 'block-comment';
+  /** Start of the source segment that has not been highlighted yet. */
+  segment: number;
+}
+
+function isRegexAllowed(source: string, index: number): boolean {
+  let cursor = index - 1;
+  while (cursor >= 0 && /\s/.test(source.charAt(cursor))) cursor -= 1;
+  if (cursor < 0) return true;
+  return '([{,;:=!&|?+-*%^~<>'.includes(source.charAt(cursor));
+}
+
+function skipRegex(source: string, index: number): number {
+  let cursor = index + 1;
+  let inCharacterClass = false;
+
+  while (cursor < source.length) {
+    const character = source.charAt(cursor);
+    if (character === '\\') {
+      cursor += 2;
+      continue;
+    }
+    if (character === '\n') return index;
+    if (character === '[') inCharacterClass = true;
+    else if (character === ']') inCharacterClass = false;
+    else if (character === '/' && !inCharacterClass) return cursor + 1;
+    cursor += 1;
+  }
+
+  return index;
 }
 
 /**
@@ -705,51 +713,153 @@ function tokenizeEmbedded(text: string, language: 'html' | 'css'): CodeToken[] {
  * grammars: JavaScript segments go to `typescriptHighlighter`, HTML template
  * content to `htmlHighlighter`, CSS template content to `cssHighlighter`, and
  * `${...}` expressions back to the TypeScript highlighter.
+ *
+ * The whole source is scanned as one stream with a frame stack, so template
+ * nesting, multiline expressions and multiline tags keep their context instead
+ * of being tokenized line by line. Only `${...}`, template backticks and the
+ * closing brace of an expression break the stream; everything else stays in the
+ * current segment and is highlighted by the matching embedded highlighter.
  */
 function tokenizeLit(code: string): CodeLine[] {
-  let mode: 'js' | 'html' | 'css' = 'js';
+  const source = code.replace(/\r\n?/g, '\n');
+  const builder = new LitBuilder();
+  const frames: LitFrame[] = [
+    { kind: 'code', language: 'js', depth: 0, state: 'none', segment: 0 },
+  ];
+  let index = 0;
 
-  return code.split('\n').map((line) => {
-    const tokens: CodeToken[] = [];
-    let rest = line;
+  const top = (): LitFrame => frames[frames.length - 1]!;
 
-    while (rest.length > 0) {
-      if (mode === 'js') {
-        const tick = findBacktick(rest);
-        if (tick === -1) {
-          tokens.push(...tokenizeLine(typescriptHighlighter, rest, 'typescript'));
-          break;
-        }
+  const flush = (frame: LitFrame, upTo: number): void => {
+    if (upTo <= frame.segment) return;
+    const language = frame.kind === 'template' ? frame.language : 'js';
+    appendLitSegment(builder, source.slice(frame.segment, upTo), language);
+    frame.segment = upTo;
+  };
 
-        const prefix = rest.slice(0, tick);
-        const match = LIT_TAG.exec(prefix);
-        tokens.push(...tokenizeLine(typescriptHighlighter, prefix, 'typescript'));
-        tokens.push({ type: 'punctuation', value: '`' });
-        rest = rest.slice(tick + 1);
+  while (index < source.length) {
+    const frame = top();
+    const character = source.charAt(index);
 
-        if (!match) {
-          tokens.push(...tokenizeLine(typescriptHighlighter, rest, 'typescript'));
-          break;
-        }
-
-        mode = match[1] as 'html' | 'css';
+    if (frame.kind === 'template' && frame.language !== 'js') {
+      if (character === '\\') {
+        index += 2;
         continue;
       }
-
-      const close = findBacktick(rest);
-      const content = close === -1 ? rest : rest.slice(0, close);
-      tokens.push(...tokenizeEmbedded(content, mode));
-      if (close === -1) {
-        break;
+      if (character === '`') {
+        flush(frame, index);
+        builder.push('punctuation', '`');
+        frames.pop();
+        top().segment = index + 1;
+        index += 1;
+        continue;
       }
-
-      tokens.push({ type: 'punctuation', value: '`' });
-      rest = rest.slice(close + 1);
-      mode = 'js';
+      if (character === '$' && source.charAt(index + 1) === '{') {
+        flush(frame, index);
+        builder.push('operator', '${');
+        frames.push({
+          kind: 'expression',
+          language: 'js',
+          depth: 1,
+          state: 'none',
+          segment: index + 2,
+        });
+        index += 2;
+        continue;
+      }
+      index += 1;
+      continue;
     }
 
-    return tokens;
-  });
+    if (frame.state === 'line-comment') {
+      if (character === '\n') frame.state = 'none';
+      index += 1;
+      continue;
+    }
+
+    if (frame.state === 'block-comment') {
+      if (character === '*' && source.charAt(index + 1) === '/') {
+        frame.state = 'none';
+        index += 2;
+        continue;
+      }
+      index += 1;
+      continue;
+    }
+
+    if (frame.state === 'single' || frame.state === 'double') {
+      if (character === '\\') {
+        index += 2;
+        continue;
+      }
+      if (character === '\n' || character === (frame.state === 'single' ? "'" : '"')) {
+        frame.state = 'none';
+      }
+      index += 1;
+      continue;
+    }
+
+    if (character === '/' && source.charAt(index + 1) === '/') {
+      frame.state = 'line-comment';
+      index += 2;
+      continue;
+    }
+
+    if (character === '/' && source.charAt(index + 1) === '*') {
+      frame.state = 'block-comment';
+      index += 2;
+      continue;
+    }
+
+    if (character === "'" || character === '"') {
+      frame.state = character === "'" ? 'single' : 'double';
+      index += 1;
+      continue;
+    }
+
+    if (character === '/' && isRegexAllowed(source, index)) {
+      const end = skipRegex(source, index);
+      if (end > index) {
+        index = end;
+        continue;
+      }
+    }
+
+    if (character === '`') {
+      const prefix = source.slice(frame.segment, index);
+      const match = LIT_TAG.exec(prefix);
+      const language: TemplateLanguage = match ? (match[1] as 'html' | 'css') : 'js';
+      flush(frame, index);
+      builder.push('punctuation', '`');
+      frames.push({ kind: 'template', language, depth: 0, state: 'none', segment: index + 1 });
+      index += 1;
+      continue;
+    }
+
+    if (frame.kind === 'expression') {
+      if (character === '{') {
+        frame.depth += 1;
+        index += 1;
+        continue;
+      }
+      if (character === '}') {
+        frame.depth -= 1;
+        if (frame.depth === 0) {
+          flush(frame, index);
+          builder.push('operator', '}');
+          frames.pop();
+          top().segment = index + 1;
+          index += 1;
+          continue;
+        }
+      }
+    }
+
+    index += 1;
+  }
+
+  flush(top(), source.length);
+  return builder.lines;
 }
 
 /** Lit `html`/`css` template highlighter. */
