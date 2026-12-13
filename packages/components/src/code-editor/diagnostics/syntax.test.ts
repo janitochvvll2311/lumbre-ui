@@ -253,6 +253,21 @@ describe('syntaxDiagnostics', () => {
     expect(errors('scss', 'a { content: "#{$x}"; }')).toBe(0);
   });
 
+  it('diagnoses Vue and Astro template expressions', () => {
+    expect(errors('vue', '<p>{{ name }}</p>')).toBe(0);
+    expect(messages('vue', '<p>{{ foo( }}</p>')).toEqual([
+      expect.stringContaining('Unclosed delimiter'),
+    ]);
+    expect(errors('astro', '<p>{name}</p>')).toBe(0);
+    expect(messages('astro', '<p>{foo(}</p>')).toEqual([
+      expect.stringContaining('Unclosed delimiter'),
+    ]);
+    expect(messages('astro', '---\nconst x = (\n---\n<p>ok</p>')).toEqual([
+      expect.stringContaining('Unclosed delimiter'),
+    ]);
+    expect(errors('html', '<p>{not an expression}</p>')).toBe(0);
+  });
+
   it('creates a provider for the current or a pinned language', () => {
     const current = createSyntaxDiagnostics();
     expect(current({ value: 'const x = (', language: 'typescript' })).toHaveLength(1);
