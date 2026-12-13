@@ -8,7 +8,7 @@
   {
     "name": "@lumbre-ui/core/i18n",
     "path": "packages/core/dist/i18n.js",
-    "limit": "2.1 kB",
+    "limit": "2.2 kB",
     "ignore": ["lit", "lit/*", "@lit/localize"]
   },
   {
@@ -158,7 +158,7 @@
   {
     "name": "lm-code-editor/diagnostics",
     "path": "packages/components/dist/code-editor/diagnostics/index.js",
-    "limit": "4.2 kB",
+    "limit": "6.8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

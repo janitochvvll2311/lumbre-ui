@@ -510,6 +510,30 @@
   <source>Unterminated tag</source>
   <target state="translated">Etiqueta sin terminar</target>
 </trans-unit>
+<trans-unit id="codeEditor.syntax.unterminatedTemplate">
+  <source>Unterminated template expression</source>
+  <target state="translated">Expresión de plantilla sin cerrar</target>
+</trans-unit>
+<trans-unit id="codeEditor.syntax.unterminatedRegex">
+  <source>Unterminated regular expression</source>
+  <target state="translated">Expresión regular sin cerrar</target>
+</trans-unit>
+<trans-unit id="codeEditor.syntax.unterminatedHeredoc">
+  <source>Unterminated heredoc</source>
+  <target state="translated">Heredoc sin cerrar</target>
+</trans-unit>
+<trans-unit id="codeEditor.syntax.unterminatedRawString">
+  <source>Unterminated raw string</source>
+  <target state="translated">Cadena raw sin cerrar</target>
+</trans-unit>
+<trans-unit id="codeEditor.syntax.invalidHunkRange">
+  <source>Invalid diff hunk range</source>
+  <target state="translated">Rango de hunk inválido</target>
+</trans-unit>
+<trans-unit id="codeEditor.syntax.unclosedInlineCode">
+  <source>Unclosed inline code</source>
+  <target state="translated">Código en línea sin cerrar</target>
+</trans-unit>
 <trans-unit id="codeEditor.syntax.unclosedFence">
   <source>Unclosed code fence</source>
   <target state="translated">Bloque de código sin cerrar</target>

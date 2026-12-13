@@ -16,6 +16,8 @@ export interface CodeStringRule {
   escape?: boolean;
   /** Treats a doubled closing delimiter as an escaped delimiter, as in SQL. */
   doubled?: boolean;
+  /** Scans `${...}` expressions inside the literal, as in template strings. */
+  template?: boolean;
 }
 
 /** Block comment delimiters. */
@@ -71,6 +73,13 @@ const SQL_SINGLE_QUOTE: CodeStringRule = { open: "'", close: "'", escape: true, 
 const YAML_SINGLE_QUOTE: CodeStringRule = { open: "'", close: "'", doubled: true };
 const LITERAL_SINGLE_QUOTE: CodeStringRule = { open: "'", close: "'" };
 const BACKTICK: CodeStringRule = { open: '`', close: '`', escape: true, multiline: true };
+const TEMPLATE_BACKTICK: CodeStringRule = {
+  open: '`',
+  close: '`',
+  escape: true,
+  multiline: true,
+  template: true,
+};
 const RAW_BACKTICK: CodeStringRule = { open: '`', close: '`', multiline: true };
 const TRIPLE_DOUBLE: CodeStringRule = { open: '"""', close: '"""', escape: true, multiline: true };
 const TRIPLE_SINGLE: CodeStringRule = { open: "'''", close: "'''", escape: true, multiline: true };
@@ -95,9 +104,9 @@ function cLike(
 }
 
 const PROFILES: Record<string, CodeLanguageProfile> = {
-  javascript: { ...cLike([SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK]), regex: true },
-  typescript: { ...cLike([SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK]), regex: true },
-  lit: { ...cLike([SINGLE_QUOTE, DOUBLE_QUOTE, BACKTICK]), regex: true },
+  javascript: { ...cLike([SINGLE_QUOTE, DOUBLE_QUOTE, TEMPLATE_BACKTICK]), regex: true },
+  typescript: { ...cLike([SINGLE_QUOTE, DOUBLE_QUOTE, TEMPLATE_BACKTICK]), regex: true },
+  lit: { ...cLike([SINGLE_QUOTE, DOUBLE_QUOTE, TEMPLATE_BACKTICK]), regex: true },
   json: {
     lineComments: ['//'],
     blockComments: [C_BLOCK],
