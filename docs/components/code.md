@@ -165,6 +165,7 @@ Highlighters are opt-in. The default entry ships the web and data formats:
 - `@lumbre-ui/components/code/highlighters/systems`: Rust, Go, Java, C, C++, C#, Swift and Kotlin.
 - `@lumbre-ui/components/code/highlighters/scripting`: Python, Ruby, PHP and Lua.
 - `@lumbre-ui/components/code/highlighters/structured`: YAML, TOML, INI, HTTP, GraphQL, Dockerfile, Makefile and Markdown.
+- `@lumbre-ui/components/code/highlighters/jsx`: JSX and TSX, with tags, attributes and nested expressions.
 - `@lumbre-ui/components/code/highlighters/all`: every built-in highlighter, intended for documentation and playgrounds.
 
 ```ts
@@ -182,6 +183,10 @@ The nested `lit` highlighter understands Lit templates: TypeScript/JavaScript
 around `html`, `css`, `svg` and `unsafeCSS` tagged templates, markup, `${...}`
 expressions and CSS declarations. It is a router over the existing highlighters,
 not a separate grammar.
+
+JSX and TSX have their own canonical ids and highlighter. Tags and attributes
+use the markup token types, `{...}` expressions are highlighted as JavaScript or
+TypeScript, and nested JSX inside an expression recurses into the same dialect.
 
 `createRoutedHighlighter()` is the opt-in helper for embedded languages. A
 router returns `{ language, start, end }` regions and the helper delegates each

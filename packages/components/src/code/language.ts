@@ -29,8 +29,8 @@ const LANGUAGE_DEFINITIONS: readonly CodeLanguageDefinition[] = [
   {
     id: 'javascript',
     label: 'JavaScript',
-    aliases: ['js', 'mjs', 'cjs', 'jsx'],
-    extensions: ['js', 'mjs', 'cjs', 'jsx'],
+    aliases: ['js', 'mjs', 'cjs'],
+    extensions: ['js', 'mjs', 'cjs'],
     mimeTypes: [
       'text/javascript',
       'application/javascript',
@@ -40,11 +40,25 @@ const LANGUAGE_DEFINITIONS: readonly CodeLanguageDefinition[] = [
     ],
   },
   {
+    id: 'jsx',
+    label: 'JSX',
+    aliases: ['jsx'],
+    extensions: ['jsx'],
+    mimeTypes: [],
+  },
+  {
     id: 'typescript',
     label: 'TypeScript',
-    aliases: ['ts', 'tsx', 'mts', 'cts'],
-    extensions: ['ts', 'tsx', 'mts', 'cts'],
+    aliases: ['ts', 'mts', 'cts'],
+    extensions: ['ts', 'mts', 'cts'],
     mimeTypes: ['text/typescript', 'application/typescript', 'text/x-typescript'],
+  },
+  {
+    id: 'tsx',
+    label: 'TSX',
+    aliases: ['tsx'],
+    extensions: ['tsx'],
+    mimeTypes: [],
   },
   {
     id: 'lit',

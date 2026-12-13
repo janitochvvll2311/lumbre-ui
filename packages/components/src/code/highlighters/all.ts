@@ -48,6 +48,7 @@ export {
   yamlHighlighter,
 } from './structured.js';
 export { markdownHighlighter } from './markdown.js';
+export { jsxHighlighter, tsxHighlighter } from './jsx.js';
 
 import {
   cssHighlighter,
@@ -66,11 +67,14 @@ import { systemsHighlighters } from './systems.js';
 import { scriptingHighlighters } from './scripting.js';
 import { structuredHighlighters } from './structured.js';
 import { markdownHighlighter } from './markdown.js';
+import { jsxHighlighter, tsxHighlighter } from './jsx.js';
 
 /** Every built-in highlighter, for documentation and playgrounds only. */
 export const allHighlighters = [
   javascriptHighlighter,
   typescriptHighlighter,
+  jsxHighlighter,
+  tsxHighlighter,
   jsonHighlighter,
   cssHighlighter,
   scssHighlighter,

@@ -8,7 +8,8 @@ function file(name: string, type = ''): File {
 describe('resolveCodeLanguage', () => {
   it.each([
     ['ts', 'typescript'],
-    ['TSX', 'typescript'],
+    ['TSX', 'tsx'],
+    ['jsx', 'jsx'],
     ['javascript', 'javascript'],
     ['js', 'javascript'],
     ['sh', 'shell'],
@@ -32,7 +33,8 @@ describe('resolveCodeLanguage', () => {
 
   it.each([
     ['main.ts', 'typescript'],
-    ['main.tsx', 'typescript'],
+    ['main.tsx', 'tsx'],
+    ['main.jsx', 'jsx'],
     ['app.js', 'javascript'],
     ['package.json', 'json'],
     ['index.html', 'html'],
