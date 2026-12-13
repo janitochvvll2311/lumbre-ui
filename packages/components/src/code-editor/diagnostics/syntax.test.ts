@@ -78,6 +78,9 @@ describe('syntaxDiagnostics', () => {
   it('skips language-specific opaque regions', () => {
     expect(errors('yaml', 'script: |\n  echo (\n')).toBe(0);
     expect(errors('yaml', 'script: >-\n  echo {\n')).toBe(0);
+    expect(errors('yaml', 'script: |2-\n  echo (\n')).toBe(0);
+    expect(errors('yaml', 'script: | # note\n  echo (\n')).toBe(0);
+    expect(errors('yaml', 'url: "a#b"\nvalue: key > other\n')).toBe(0);
     expect(errors('toml', "path = 'C:\\'\n")).toBe(0);
     expect(errors('ruby', '=begin\n(\n=end\n')).toBe(0);
     expect(errors('c', '#define OPEN (\nint value = 1;')).toBe(0);

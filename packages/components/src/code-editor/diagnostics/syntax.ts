@@ -419,6 +419,54 @@ function blockCommentEnd(
   return undefined;
 }
 
+function isSpace(character: string | undefined): boolean {
+  return character === ' ' || character === '\t' || character === '\r' || character === '\n';
+}
+
+function stripYamlComment(line: string): string {
+  let quote = '';
+  for (let index = 0; index < line.length; index += 1) {
+    const character = line.charAt(index);
+    if (quote) {
+      if (character === '\\' && quote === '"') {
+        index += 1;
+        continue;
+      }
+      if (character === quote) quote = '';
+      continue;
+    }
+    if (character === '"' || character === "'") {
+      quote = character;
+      continue;
+    }
+    if (character === '#' && (index === 0 || isSpace(line.charAt(index - 1)))) {
+      return line.slice(0, index);
+    }
+  }
+  return line;
+}
+
+function isYamlBlockScalarHeader(line: string): boolean {
+  let cursor = line.length - 1;
+  while (cursor >= 0 && isSpace(line.charAt(cursor))) cursor -= 1;
+  if (cursor < 0) return false;
+
+  if (cursor >= 0 && (line.charAt(cursor) === '+' || line.charAt(cursor) === '-')) cursor -= 1;
+  if (cursor >= 0 && /\d/.test(line.charAt(cursor))) cursor -= 1;
+  if (cursor >= 0 && (line.charAt(cursor) === '+' || line.charAt(cursor) === '-')) cursor -= 1;
+  if (cursor < 0) return false;
+
+  const indicator = line.charAt(cursor);
+  if (indicator !== '|' && indicator !== '>') return false;
+
+  cursor -= 1;
+  while (cursor >= 0 && isSpace(line.charAt(cursor))) cursor -= 1;
+  if (cursor < 0) return false;
+
+  const separator = line.charAt(cursor);
+  return separator === ':' || separator === '-';
+}
+
 function yamlBlockScalarRanges(code: string): Range[] {
   const ranges: Range[] = [];
   let offset = 0;
@@ -437,8 +485,8 @@ function yamlBlockScalarRanges(code: string): Range[] {
       activeIndent = -1;
     }
 
-    const header = line.replace(/\s+#.*$/, '').trimEnd();
-    if (/(?:.*?)(?::|-)\s*[|>][+-]?\d?$/.test(header)) activeIndent = indent;
+    const header = stripYamlComment(line).trimEnd();
+    if (isYamlBlockScalarHeader(header)) activeIndent = indent;
     offset = lineEnd + 1;
   }
 
