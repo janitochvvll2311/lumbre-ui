@@ -25,14 +25,18 @@ Read `docs/api-guidelines.md`, `docs/accessibility.md`, `docs/testing.md`,
 ```bash
 bun install
 bun run dev            # builds tokens/core/router/components, then site :5179
-bun run test           # unit tests (happy-dom)
+bun run test           # alias for test:unit (happy-dom)
 bun run test:browser   # builds tokens, then Chromium + Firefox + WebKit
 bun run typecheck
 bun run lint
 bun run format
 bun run build          # ordered full build
 bun run size           # builds everything, then size-limit
+bun run pack:check     # bun pm pack --dry-run for every package
 ```
+
+CI (`.github/workflows/ci.yml`) runs all of the above plus `bun audit` and every
+`check:*` script; keep it green before merging.
 
 Playground HMR is intentionally off because mobile browsers suspend the page
 while the file picker is open. Use `bun run --cwd apps/site dev:hmr` only
@@ -50,6 +54,13 @@ bun x vitest run --config vitest.config.ts packages/components/src/button/button
 bun run build:tokens
 bun x vitest run --config vitest.browser.config.ts packages/components/src/button/button.browser.test.ts --browser.name=chromium
 ```
+
+In tests, import via the workspace aliases — they resolve to **source**, not
+`dist/`: `@lumbre-ui/components/button`, `@lumbre-ui/core`,
+`@lumbre-ui/core/{i18n,modal,phone}` and `@test-utils`. Unit tests are happy-dom;
+`*.browser.test.ts` run in real browsers (plus docs tests under
+`apps/site/src/docs`). Browser tests cover SSR hydration via a `/__ssr-fixture`
+plugin, so run them with the browser config, not the unit config.
 
 Builds are order-sensitive: tokens → core → router → icons → components → CEM →
 React → Vue → site. `dist/` is gitignored, but `size-limit` reads it, so
@@ -73,7 +84,8 @@ Do not edit these by hand; regenerate and commit them with the source change:
   (`bun run --cwd apps/site generate`; renders `docs/` into the documentation site)
 
 `check:cem`, `check:docs`, `check:i18n`, `check:react`, `check:vue`, `check:icons`
-and `check:flags` regenerate and fail on drift.
+and `check:flags` regenerate into the working tree and fail via
+`git diff --exit-code` on drift — commit regenerated output with the source.
 
 Adding a public component also means updating the manual entry lists in
 `packages/components/vite.config.ts`, `packages/components/package.json`
@@ -101,4 +113,6 @@ the site playground registry/story, and a `.size-limit.json` budget.
   PRs are squash-merged and CI must be green (lint, typecheck, unit, browser,
   build, `check:*`, size, pack).
 - Changesets are deferred until `1.0.0`: do not add `.changeset` entries now.
-  Bump versions manually in lockstep for releases.
+  Bump every workspace in lockstep (including React/Vue peer deps) and run the
+  manual `Release` workflow from `main`; see `docs/release.md`. Bun packs
+  (`bun pm pack`), npm CLI publishes with OIDC provenance.
