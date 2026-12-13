@@ -1,4 +1,5 @@
 import { msg } from '@lumbre-ui/core/i18n';
+import { resolveCodeLanguage } from '../../code/language.js';
 import type { CodeDiagnostic, CodeDiagnosticProvider } from '../diagnostic.js';
 import {
   getLanguageProfile,
@@ -7,6 +8,7 @@ import {
   matchCodeLineComment,
   matchCodeString,
   type CodeLanguageProfile,
+  type CodeStringRule,
 } from '../language-profile.js';
 
 const BRACKETS: Record<string, string> = { '(': ')', '[': ']', '{': '}' };
@@ -93,6 +95,52 @@ interface Range {
   end: number;
 }
 
+interface ScanResult {
+  end: number;
+  closed: boolean;
+}
+
+const DIAGNOSTIC_LIMIT = 200;
+const MAX_EMBEDDED_DEPTH = 3;
+
+function at(message: string, index: number, end: number): CodeDiagnostic {
+  return { message, severity: 'error', start: index, end };
+}
+
+function shiftDiagnostics(
+  diagnostics: readonly CodeDiagnostic[],
+  offset: number,
+): CodeDiagnostic[] {
+  return diagnostics.map((diagnostic) => ({
+    ...diagnostic,
+    start: diagnostic.start + offset,
+    end: diagnostic.end + offset,
+  }));
+}
+
+function finalizeDiagnostics(
+  diagnostics: readonly CodeDiagnostic[],
+  length: number,
+): CodeDiagnostic[] {
+  const seen = new Set<string>();
+  const result: CodeDiagnostic[] = [];
+
+  for (const diagnostic of diagnostics) {
+    if (!Number.isFinite(diagnostic.start) || !Number.isFinite(diagnostic.end)) continue;
+    const start = Math.max(0, Math.min(Math.floor(diagnostic.start), length));
+    const end = Math.max(start, Math.min(Math.floor(diagnostic.end), length));
+    if (end <= start) continue;
+    const key = `${diagnostic.severity ?? 'error'}\u0000${start}\u0000${end}\u0000${diagnostic.message}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push({ ...diagnostic, start, end });
+    if (result.length >= DIAGNOSTIC_LIMIT) break;
+  }
+
+  result.sort((a, b) => a.start - b.start || a.end - b.end);
+  return result;
+}
+
 function unclosed(character: string, index: number, end: number): CodeDiagnostic {
   return {
     message: `${msg('Unclosed delimiter', { id: 'codeEditor.syntax.unclosed' })} “${character}”`,
@@ -144,42 +192,45 @@ function preprocessorEnd(code: string, index: number): number {
   return cursor;
 }
 
-function longBracketEnd(code: string, index: number): number | undefined {
+function closedScan(code: string, start: number, close: string): ScanResult {
+  const end = code.indexOf(close, start);
+  return end === -1
+    ? { end: code.length, closed: false }
+    : { end: end + close.length, closed: true };
+}
+
+function longBracketScan(code: string, index: number): ScanResult | undefined {
   const match = LONG_BRACKET_OPEN.exec(code.slice(index));
   if (!match) return undefined;
   const close = `]${match[1] ?? ''}]`;
-  const end = code.indexOf(close, index + match[0].length);
-  return end === -1 ? code.length : end + close.length;
+  return closedScan(code, index + match[0].length, close);
 }
 
-function rustRawEnd(code: string, index: number): number | undefined {
+function rustRawScan(code: string, index: number): ScanResult | undefined {
   const match = RUST_RAW.exec(code.slice(index));
   if (!match) return undefined;
   const close = `"${match[1] ?? ''}`;
-  const end = code.indexOf(close, index + match[0].length);
-  return end === -1 ? code.length : end + close.length;
+  return closedScan(code, index + match[0].length, close);
 }
 
-function cppRawEnd(code: string, index: number): number | undefined {
+function cppRawScan(code: string, index: number): ScanResult | undefined {
   const match = CPP_RAW.exec(code.slice(index));
   if (!match) return undefined;
   const close = `)${match[1] ?? ''}"`;
-  const end = code.indexOf(close, index + match[0].length);
-  return end === -1 ? code.length : end + close.length;
+  return closedScan(code, index + match[0].length, close);
 }
 
-function swiftRawEnd(code: string, index: number): number | undefined {
+function swiftRawScan(code: string, index: number): ScanResult | undefined {
   const match = SWIFT_RAW.exec(code.slice(index));
   if (!match) return undefined;
   const hashes = match[1] ?? '';
   const multiline = code.startsWith('"""', index + hashes.length);
   const close = multiline ? `"""${hashes}` : `"${hashes}`;
   const start = index + hashes.length + (multiline ? 3 : 1);
-  const end = code.indexOf(close, start);
-  return end === -1 ? code.length : end + close.length;
+  return closedScan(code, start, close);
 }
 
-function csharpRawEnd(code: string, index: number): number | undefined {
+function csharpRawScan(code: string, index: number): ScanResult | undefined {
   const verbatim = CSHARP_VERBATIM.exec(code.slice(index));
   if (verbatim) {
     let cursor = index + verbatim[0].length;
@@ -189,36 +240,35 @@ function csharpRawEnd(code: string, index: number): number | undefined {
           cursor += 2;
           continue;
         }
-        return cursor + 1;
+        return { end: cursor + 1, closed: true };
       }
       cursor += 1;
     }
-    return code.length;
+    return { end: code.length, closed: false };
   }
 
   const raw = CSHARP_RAW.exec(code.slice(index));
   if (!raw) return undefined;
-  const end = code.indexOf('"""', index + raw[0].length);
-  return end === -1 ? code.length : end + 3;
+  return closedScan(code, index + raw[0].length, '"""');
 }
 
-function rawStringEnd(
+function rawStringScan(
   code: string,
   index: number,
   kind: CodeLanguageProfile['rawStrings'],
-): number | undefined {
-  if (kind === 'rust') return rustRawEnd(code, index);
-  if (kind === 'cpp') return cppRawEnd(code, index);
-  if (kind === 'swift') return swiftRawEnd(code, index);
-  if (kind === 'csharp') return csharpRawEnd(code, index);
+): ScanResult | undefined {
+  if (kind === 'rust') return rustRawScan(code, index);
+  if (kind === 'cpp') return cppRawScan(code, index);
+  if (kind === 'swift') return swiftRawScan(code, index);
+  if (kind === 'csharp') return csharpRawScan(code, index);
   return undefined;
 }
 
-function heredocEnd(
+function heredocScan(
   code: string,
   index: number,
   kind: CodeLanguageProfile['heredocs'],
-): number | undefined {
+): ScanResult | undefined {
   const source = code.slice(index);
   let match: RegExpExecArray | null = null;
   let delimiter = '';
@@ -248,12 +298,15 @@ function heredocEnd(
     const end = lineEnd === -1 ? code.length : lineEnd;
     let line = code.slice(cursor, end).trimEnd();
     if (tabs) line = line.replace(/^\t+/, '');
-    if (line === delimiter) return lineEnd === -1 ? code.length : lineEnd + 1;
+    if (kind === 'php' && line.endsWith(';')) line = line.slice(0, -1).trimEnd();
+    if (line === delimiter) {
+      return { end: lineEnd === -1 ? code.length : lineEnd + 1, closed: true };
+    }
     if (lineEnd === -1) break;
     cursor = lineEnd + 1;
   }
 
-  return code.length;
+  return { end: code.length, closed: false };
 }
 
 function percentLiteralEnd(code: string, index: number): number | undefined {
@@ -339,6 +392,124 @@ function regexAllowed(code: string, index: number): boolean {
   let start = cursor;
   while (start >= 0 && /[\w$]/.test(code.charAt(start))) start -= 1;
   return REGEX_PREFIX_WORDS.has(code.slice(start + 1, cursor + 1));
+}
+
+interface TemplateScan {
+  end: number;
+  closed: boolean;
+  unclosedExpression?: number;
+}
+
+function templateExpressionEnd(
+  code: string,
+  index: number,
+  profile: CodeLanguageProfile,
+): { end: number; closed: boolean } {
+  let depth = 1;
+  let cursor = index;
+
+  while (cursor < code.length) {
+    const character = code.charAt(cursor);
+
+    if (character === "'" || character === '"') {
+      const quote = character;
+      const rule = profile.strings?.find((item) => item.open === quote);
+      cursor = scanLiteral(code, cursor, rule ?? { open: quote, close: quote, escape: true });
+      continue;
+    }
+
+    if (character === '`') {
+      const rule = profile.strings?.find((item) => item.open === '`');
+      const nested = templateLiteralScan(
+        code,
+        cursor,
+        rule ?? { open: '`', close: '`', escape: true, multiline: true, template: true },
+        profile,
+      );
+      cursor = nested.end;
+      continue;
+    }
+
+    if (character === '/' && code.charAt(cursor + 1) === '/') {
+      const end = code.indexOf('\n', cursor);
+      cursor = end === -1 ? code.length : end;
+      continue;
+    }
+
+    if (character === '/' && code.charAt(cursor + 1) === '*') {
+      const end = blockCommentEnd(code, cursor, '/*', '*/', profile.nestedBlockComments ?? false);
+      cursor = end ?? code.length;
+      continue;
+    }
+
+    if (profile.regex && character === '/' && regexAllowed(code, cursor)) {
+      const end = regexEnd(code, cursor);
+      if (end !== undefined) {
+        cursor = end;
+        continue;
+      }
+    }
+
+    if (character === '{') {
+      depth += 1;
+    } else if (character === '}') {
+      depth -= 1;
+      if (depth === 0) return { end: cursor + 1, closed: true };
+    }
+    cursor += 1;
+  }
+
+  return { end: code.length, closed: false };
+}
+
+function templateLiteralScan(
+  code: string,
+  index: number,
+  rule: CodeStringRule,
+  profile: CodeLanguageProfile,
+): TemplateScan {
+  let cursor = index + rule.open.length;
+
+  while (cursor < code.length) {
+    if (rule.escape && code.charAt(cursor) === '\\') {
+      cursor += 2;
+      continue;
+    }
+    if (code.startsWith('${', cursor)) {
+      const expression = templateExpressionEnd(code, cursor + 2, profile);
+      if (!expression.closed) {
+        return { end: code.length, closed: false, unclosedExpression: cursor };
+      }
+      cursor = expression.end;
+      continue;
+    }
+    if (code.startsWith(rule.close, cursor)) {
+      return { end: cursor + rule.close.length, closed: true };
+    }
+    cursor += 1;
+  }
+
+  return { end: code.length, closed: false };
+}
+
+function scanLiteral(code: string, index: number, rule: CodeStringRule): number {
+  let cursor = index + rule.open.length;
+  while (cursor < code.length) {
+    if (rule.escape && code.charAt(cursor) === '\\') {
+      cursor += 2;
+      continue;
+    }
+    if (rule.doubled && code.startsWith(rule.close, cursor)) {
+      if (code.startsWith(rule.close, cursor + rule.close.length)) {
+        cursor += rule.close.length * 2;
+        continue;
+      }
+    }
+    if (code.startsWith(rule.close, cursor)) return cursor + rule.close.length;
+    if (!rule.multiline && code.charAt(cursor) === '\n') return cursor;
+    cursor += 1;
+  }
+  return cursor;
 }
 
 function cssUrlEnd(code: string, index: number): number | undefined {
@@ -514,9 +685,20 @@ function lexicalDiagnostics(code: string, profile: CodeLanguageProfile): CodeDia
     }
 
     if (profile.longBrackets && code.startsWith('--', index)) {
-      const end = longBracketEnd(code, index + 2);
-      if (end !== undefined) {
-        index = end;
+      const scan = longBracketScan(code, index + 2);
+      if (scan) {
+        if (!scan.closed) {
+          diagnostics.push(
+            at(
+              msg('Unterminated comment', { id: 'codeEditor.syntax.unterminatedComment' }),
+              index,
+              code.length,
+            ),
+          );
+          fatal = true;
+          break;
+        }
+        index = scan.end;
         continue;
       }
     }
@@ -535,25 +717,56 @@ function lexicalDiagnostics(code: string, profile: CodeLanguageProfile): CodeDia
     }
 
     if (profile.heredocs) {
-      const end = heredocEnd(code, index, profile.heredocs);
-      if (end !== undefined) {
-        index = end;
+      const scan = heredocScan(code, index, profile.heredocs);
+      if (scan) {
+        if (!scan.closed) {
+          diagnostics.push(
+            at(
+              msg('Unterminated heredoc', { id: 'codeEditor.syntax.unterminatedHeredoc' }),
+              index,
+              code.length,
+            ),
+          );
+        }
+        index = scan.end;
         continue;
       }
     }
 
     if (profile.rawStrings) {
-      const end = rawStringEnd(code, index, profile.rawStrings);
-      if (end !== undefined) {
-        index = end;
+      const scan = rawStringScan(code, index, profile.rawStrings);
+      if (scan) {
+        if (!scan.closed) {
+          diagnostics.push(
+            at(
+              msg('Unterminated raw string', {
+                id: 'codeEditor.syntax.unterminatedRawString',
+              }),
+              index,
+              code.length,
+            ),
+          );
+        }
+        index = scan.end;
         continue;
       }
     }
 
     if (profile.longBrackets && code.charAt(index) === '[') {
-      const end = longBracketEnd(code, index);
-      if (end !== undefined) {
-        index = end;
+      const scan = longBracketScan(code, index);
+      if (scan) {
+        if (!scan.closed) {
+          diagnostics.push(
+            at(
+              msg('Unterminated raw string', {
+                id: 'codeEditor.syntax.unterminatedRawString',
+              }),
+              index,
+              code.length,
+            ),
+          );
+        }
+        index = scan.end;
         continue;
       }
     }
@@ -621,6 +834,18 @@ function lexicalDiagnostics(code: string, profile: CodeLanguageProfile): CodeDia
         index = end;
         continue;
       }
+      const lineEnd = code.indexOf('\n', index);
+      diagnostics.push(
+        at(
+          msg('Unterminated regular expression', {
+            id: 'codeEditor.syntax.unterminatedRegex',
+          }),
+          index,
+          lineEnd === -1 ? code.length : lineEnd,
+        ),
+      );
+      index = lineEnd === -1 ? code.length : lineEnd;
+      continue;
     }
 
     const urlEnd = profile.cssUrl ? cssUrlEnd(code, index) : undefined;
@@ -639,41 +864,52 @@ function lexicalDiagnostics(code: string, profile: CodeLanguageProfile): CodeDia
 
     const rule = matchCodeString(code, index, strings);
     if (rule) {
-      let cursor = index + rule.open.length;
-      let closed = false;
-
-      while (cursor < code.length) {
-        if (rule.escape && code.charAt(cursor) === '\\') {
-          cursor += 2;
+      if (rule.template) {
+        const scan = templateLiteralScan(code, index, rule, profile);
+        if (scan.unclosedExpression !== undefined) {
+          diagnostics.push(
+            at(
+              msg('Unterminated template expression', {
+                id: 'codeEditor.syntax.unterminatedTemplate',
+              }),
+              scan.unclosedExpression,
+              code.length,
+            ),
+          );
+          index = scan.end;
           continue;
         }
-        if (rule.doubled && code.startsWith(rule.close, cursor)) {
-          if (code.startsWith(rule.close, cursor + rule.close.length)) {
-            cursor += rule.close.length * 2;
-            continue;
-          }
-        }
-        if (code.startsWith(rule.close, cursor)) {
-          cursor += rule.close.length;
-          closed = true;
+        if (!scan.closed) {
+          diagnostics.push(
+            at(
+              msg('Unterminated string', { id: 'codeEditor.syntax.unterminatedString' }),
+              index,
+              Math.max(index + rule.open.length, scan.end),
+            ),
+          );
+          fatal = true;
           break;
         }
-        if (!rule.multiline && code.charAt(cursor) === '\n') break;
-        cursor += 1;
+        index = scan.end;
+        continue;
       }
 
+      const end = scanLiteral(code, index, rule);
+      const closed = end > index && code.startsWith(rule.close, end - rule.close.length);
+
       if (!closed) {
-        diagnostics.push({
-          message: msg('Unterminated string', { id: 'codeEditor.syntax.unterminatedString' }),
-          severity: 'error',
-          start: index,
-          end: Math.max(index + rule.open.length, Math.min(cursor, code.length)),
-        });
+        diagnostics.push(
+          at(
+            msg('Unterminated string', { id: 'codeEditor.syntax.unterminatedString' }),
+            index,
+            Math.max(index + rule.open.length, Math.min(end, code.length)),
+          ),
+        );
         fatal = true;
         break;
       }
 
-      index = cursor;
+      index = end;
       continue;
     }
 
@@ -740,7 +976,28 @@ function tagEnd(code: string, index: number): { end: number; quote?: number; ter
   };
 }
 
-function markupDiagnostics(code: string): CodeDiagnostic[] {
+function attributeValue(tag: string, name: string): string | undefined {
+  const pattern = new RegExp(`${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i');
+  const match = pattern.exec(tag);
+  return match?.[1] ?? match?.[2] ?? match?.[3];
+}
+
+function rawTextLanguage(tag: string, name: string): string {
+  if (name === 'style') {
+    const lang = attributeValue(tag, 'lang');
+    return lang === 'scss' || lang === 'sass' ? 'scss' : 'css';
+  }
+
+  const type = attributeValue(tag, 'type')?.toLowerCase();
+  if (type?.includes('json')) return 'json';
+  const lang = attributeValue(tag, 'lang')?.toLowerCase();
+  if (lang === 'ts' || lang === 'typescript' || type?.includes('typescript')) {
+    return 'typescript';
+  }
+  return 'javascript';
+}
+
+function markupDiagnostics(code: string, depth = 0): CodeDiagnostic[] {
   const diagnostics: CodeDiagnostic[] = [];
   const stack: OpenTag[] = [];
   let index = 0;
@@ -780,6 +1037,7 @@ function markupDiagnostics(code: string): CodeDiagnostic[] {
       continue;
     }
 
+    const tagStart = index;
     const closing = code.charAt(index + 1) === '/';
     const nameStart = index + (closing ? 2 : 1);
     const name = tagNameAt(code, nameStart);
@@ -857,6 +1115,15 @@ function markupDiagnostics(code: string): CodeDiagnostic[] {
 
     if (!selfClosing && RAW_TEXT_ELEMENTS.has(lower)) {
       const closeIndex = code.toLowerCase().indexOf(`</${lower}`, index);
+      const contentEnd = closeIndex === -1 ? code.length : closeIndex;
+
+      if (depth < MAX_EMBEDDED_DEPTH && contentEnd > index) {
+        const language = rawTextLanguage(code.slice(tagStart, afterTag), lower);
+        diagnostics.push(
+          ...shiftDiagnostics(analyze(code.slice(index, contentEnd), language, depth + 1), index),
+        );
+      }
+
       if (closeIndex === -1) {
         diagnostics.push({
           message: `${msg('Unclosed tag', { id: 'codeEditor.syntax.unclosedTag' })} <${name}>`,
@@ -883,26 +1150,80 @@ function markupDiagnostics(code: string): CodeDiagnostic[] {
   return diagnostics;
 }
 
-function fenceDiagnostics(code: string): CodeDiagnostic[] {
+function inlineCodeDiagnostics(line: string, offset: number): CodeDiagnostic[] {
   const diagnostics: CodeDiagnostic[] = [];
-  let open: { character: string; length: number; index: number } | undefined;
+  let cursor = 0;
+
+  while (cursor < line.length) {
+    const start = line.indexOf('`', cursor);
+    if (start === -1) break;
+
+    let run = 1;
+    while (line.charAt(start + run) === '`') run += 1;
+    const close = line.indexOf('`'.repeat(run), start + run);
+    if (close === -1) {
+      diagnostics.push(
+        at(
+          msg('Unclosed inline code', { id: 'codeEditor.syntax.unclosedInlineCode' }),
+          offset + start,
+          offset + line.length,
+        ),
+      );
+      break;
+    }
+    cursor = close + run;
+  }
+
+  return diagnostics;
+}
+
+function fenceDiagnostics(code: string, depth = 0): CodeDiagnostic[] {
+  const diagnostics: CodeDiagnostic[] = [];
+  let open:
+    | { character: string; length: number; index: number; bodyStart: number; info: string }
+    | undefined;
   let offset = 0;
 
+  const analyzeBody = (entry: NonNullable<typeof open>, end: number): void => {
+    if (entry.bodyStart >= end || depth >= MAX_EMBEDDED_DEPTH) return;
+    const info = entry.info.split(/\s+/)[0] ?? '';
+    if (!info) return;
+    const language = resolveCodeLanguage({ language: info });
+    if (language === 'plaintext' || language === 'markdown') return;
+    diagnostics.push(
+      ...shiftDiagnostics(
+        analyze(code.slice(entry.bodyStart, end), language, depth + 1),
+        entry.bodyStart,
+      ),
+    );
+  };
+
   for (const line of code.split('\n')) {
-    const match = /^ {0,3}(`{3,}|~{3,})/.exec(line);
-    if (match?.[1]) {
-      const marker = match[1];
-      const character = marker.charAt(0);
-      if (!open) {
-        open = { character, length: marker.length, index: offset + (match.index ?? 0) };
-      } else if (character === open.character && marker.length >= open.length) {
+    const lineStart = offset;
+    const match = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+
+    if (open) {
+      if (match?.[1] && match[1].charAt(0) === open.character && match[1].length >= open.length) {
+        analyzeBody(open, lineStart);
         open = undefined;
       }
+    } else if (match?.[1]) {
+      open = {
+        character: match[1].charAt(0),
+        length: match[1].length,
+        index: lineStart + (match.index ?? 0),
+        bodyStart: lineStart + line.length + 1,
+        info: (match[2] ?? '').trim(),
+      };
+    } else {
+      diagnostics.push(...inlineCodeDiagnostics(line, lineStart));
     }
+
     offset += line.length + 1;
   }
 
   if (open) {
+    analyzeBody(open, code.length);
     diagnostics.push({
       message: msg('Unclosed code fence', { id: 'codeEditor.syntax.unclosedFence' }),
       severity: 'error',
@@ -917,30 +1238,79 @@ function fenceDiagnostics(code: string): CodeDiagnostic[] {
 function diffDiagnostics(code: string): CodeDiagnostic[] {
   const diagnostics: CodeDiagnostic[] = [];
   let offset = 0;
+  let hunk:
+    | {
+        index: number;
+        oldCount: number;
+        newCount: number;
+        oldActual: number;
+        newActual: number;
+      }
+    | undefined;
 
-  for (const line of code.split('\n')) {
-    if (line.startsWith('@@') && !/^@@ -\d+(?:,\d+)? \+\d+(?:,\d+)? @@/.test(line)) {
+  const finish = (): void => {
+    if (!hunk) return;
+    if (hunk.oldActual !== hunk.oldCount || hunk.newActual !== hunk.newCount) {
       diagnostics.push({
-        message: msg('Invalid diff hunk', { id: 'codeEditor.syntax.invalidHunk' }),
+        message: msg('Invalid diff hunk range', { id: 'codeEditor.syntax.invalidHunkRange' }),
         severity: 'error',
-        start: offset,
-        end: offset + line.length,
+        start: hunk.index,
+        end: hunk.index + 1,
       });
     }
+    hunk = undefined;
+  };
+
+  for (const line of code.split('\n')) {
+    const lineStart = offset;
+    const match = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/.exec(line);
+
+    if (line.startsWith('@@')) {
+      finish();
+      if (match) {
+        hunk = {
+          index: lineStart,
+          oldCount: match[2] === undefined ? 1 : Number(match[2]),
+          newCount: match[4] === undefined ? 1 : Number(match[4]),
+          oldActual: 0,
+          newActual: 0,
+        };
+      } else {
+        diagnostics.push({
+          message: msg('Invalid diff hunk', { id: 'codeEditor.syntax.invalidHunk' }),
+          severity: 'error',
+          start: lineStart,
+          end: lineStart + line.length,
+        });
+      }
+    } else if (hunk) {
+      if (line.startsWith('+')) hunk.newActual += 1;
+      else if (line.startsWith('-')) hunk.oldActual += 1;
+      else if (line.startsWith(' ') || line === '') {
+        hunk.oldActual += 1;
+        hunk.newActual += 1;
+      }
+    }
+
     offset += line.length + 1;
   }
 
+  finish();
   return diagnostics;
+}
+
+function analyze(code: string, language: string, depth: number): CodeDiagnostic[] {
+  const profile = getLanguageProfile(language);
+  if (!profile || language === 'plaintext') return [];
+  if (profile.markup) return markupDiagnostics(code, depth);
+  if (profile.fences) return fenceDiagnostics(code, depth);
+  if (profile.diff) return diffDiagnostics(code);
+  return lexicalDiagnostics(code, profile);
 }
 
 /** Returns structural syntax diagnostics for a canonical language id. */
 export function syntaxDiagnostics(code: string, language: string): CodeDiagnostic[] {
-  const profile = getLanguageProfile(language);
-  if (!profile || language === 'plaintext') return [];
-  if (profile.markup) return markupDiagnostics(code);
-  if (profile.fences) return fenceDiagnostics(code);
-  if (profile.diff) return diffDiagnostics(code);
-  return lexicalDiagnostics(code, profile);
+  return finalizeDiagnostics(analyze(code, language, 0), code.length);
 }
 
 /**

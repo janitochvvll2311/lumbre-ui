@@ -215,6 +215,15 @@ const CODE_SAMPLES = {
       '  items: [1, 2, 3,',
     ].join('\n'),
   },
+  embedded: {
+    name: 'embedded.html',
+    code: [
+      '<main>',
+      '  <style>a { color: red;</style>',
+      '  <script>const value = (1;</script>',
+      '</main>',
+    ].join('\n'),
+  },
   html: {
     name: 'index.html',
     code: [
@@ -1190,6 +1199,7 @@ const demos = `
           <option value="css">CSS · styles.css</option>
           <option value="completion">Autocomplete · suggestions.ts</option>
           <option value="broken">Diagnostics · broken.ts</option>
+          <option value="embedded">Diagnostics · embedded.html</option>
           <option value="python">Python · main.py</option>
           <option value="rust">Rust · main.rs</option>
           <option value="yaml">YAML · config.yaml</option>
@@ -1220,7 +1230,8 @@ const demos = `
         Autocomplete is enabled: load <strong>Autocomplete · suggestions.ts</strong>, type
         <code>co</code>, or press Ctrl/Cmd+Space at the end of a word. Document symbols appear
         before provider keywords. Load <strong>Diagnostics · broken.ts</strong> to see syntax
-        underlines and the status counters.
+        underlines and the status counters, or <strong>Diagnostics · embedded.html</strong> to
+        see diagnostics inside <code>script</code> and <code>style</code>.
       </p>
 
       <h3 style="margin-block-start: var(--lm-space-6)">Thin host</h3>

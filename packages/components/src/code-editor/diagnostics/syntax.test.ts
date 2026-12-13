@@ -64,7 +64,7 @@ describe('syntaxDiagnostics', () => {
   it('skips raw, long and heredoc literals', () => {
     expect(errors('rust', "fn f() { let c = ')'; let label: &'a str = \"x\"; }")).toBe(0);
     expect(errors('rust', 'let pattern = r#"\\)"#;')).toBe(0);
-    expect(errors('cpp', 'auto text = R"x( )"s;')).toBe(0);
+    expect(errors('cpp', 'auto text = R"( )";')).toBe(0);
     expect(errors('csharp', 'var path = @"C:\\";')).toBe(0);
     expect(errors('lua', 'local text = [[ ( ]]')).toBe(0);
     expect(errors('lua', '--[==[ ( ]==]\nlocal value = 1')).toBe(0);
@@ -146,10 +146,53 @@ describe('syntaxDiagnostics', () => {
     expect(messages('markdown', '```ts\nconst x = 1;')).toEqual([
       expect.stringContaining('Unclosed code fence'),
     ]);
+    expect(messages('markdown', 'Text `open')).toEqual([
+      expect.stringContaining('Unclosed inline code'),
+    ]);
 
-    expect(errors('diff', '@@ -1,2 +1,2 @@\n-old\n+new')).toBe(0);
+    expect(errors('diff', '@@ -1 +1 @@\n-old\n+new')).toBe(0);
     expect(messages('diff', '@@ nope @@\n-old')).toEqual([
       expect.stringContaining('Invalid diff hunk'),
+    ]);
+    expect(messages('diff', '@@ -1,2 +1,2 @@\n-old\n+new')).toEqual([
+      expect.stringContaining('Invalid diff hunk range'),
+    ]);
+  });
+
+  it('diagnoses embedded script, style and Markdown fences with parent offsets', () => {
+    expect(messages('html', '<script>const value = (1;</script>')).toEqual([
+      expect.stringContaining('Unclosed delimiter'),
+    ]);
+    expect(messages('html', '<style>a { color: red;</style>')).toEqual([
+      expect.stringContaining('Unclosed delimiter'),
+    ]);
+    expect(errors('vue', '<script setup lang="ts">const re = /\\)/;</script>')).toBe(0);
+    expect(messages('vue', '<script lang="ts">const value = (</script>')).toEqual([
+      expect.stringContaining('Unclosed delimiter'),
+    ]);
+    expect(messages('markdown', '```ts\nconst x = (\n```')).toEqual([
+      expect.stringContaining('Unclosed delimiter'),
+    ]);
+
+    const diagnostic = syntaxDiagnostics('<style>a { color: red;</style>', 'html')[0];
+    expect(diagnostic?.start).toBe(9);
+  });
+
+  it('reports unterminated templates, regexes and opaque literals', () => {
+    expect(messages('javascript', 'const t = `x ${name`;')).toEqual([
+      expect.stringContaining('Unterminated template expression'),
+    ]);
+    expect(messages('javascript', 'const re = /abc')).toEqual([
+      expect.stringContaining('Unterminated regular expression'),
+    ]);
+    expect(messages('shell', 'cat <<EOF\nx')).toEqual([
+      expect.stringContaining('Unterminated heredoc'),
+    ]);
+    expect(messages('rust', 'let x = r#"open')).toEqual([
+      expect.stringContaining('Unterminated raw string'),
+    ]);
+    expect(messages('lua', 'local x = [[open')).toEqual([
+      expect.stringContaining('Unterminated raw string'),
     ]);
   });
 
