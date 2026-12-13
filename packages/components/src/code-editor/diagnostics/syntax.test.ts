@@ -238,6 +238,21 @@ describe('syntaxDiagnostics', () => {
     expect(errors('http', 'GET / HTTP/1.1')).toBe(0);
   });
 
+  it('diagnoses interpolated code with parent offsets', () => {
+    expect(messages('python', 'x = f"{foo(}"')).toEqual([
+      expect.stringContaining('Unclosed delimiter'),
+    ]);
+    expect(syntaxDiagnostics('x = f"{foo(}"', 'python')[0]?.start).toBe(10);
+    expect(errors('python', 'x = f"{name}"')).toBe(0);
+    expect(errors('shell', 'echo "${NAME}"')).toBe(0);
+    expect(errors('ruby', 's = "#{name}"')).toBe(0);
+    expect(errors('swift', 'let s = "\\(name)"')).toBe(0);
+    expect(errors('kotlin', 'val s = "${name}"')).toBe(0);
+    expect(errors('csharp', 'var s = $"{{literal}}";')).toBe(0);
+    expect(errors('php', '$s = "{$name}";')).toBe(0);
+    expect(errors('scss', 'a { content: "#{$x}"; }')).toBe(0);
+  });
+
   it('creates a provider for the current or a pinned language', () => {
     const current = createSyntaxDiagnostics();
     expect(current({ value: 'const x = (', language: 'typescript' })).toHaveLength(1);

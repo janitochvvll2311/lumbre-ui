@@ -223,8 +223,8 @@ const routed = createRoutedHighlighter({
 });
 ```
 
-The interpolation scanner returns the same `CodeRegion` shape, so diagnostics can
-reuse the boundaries instead of duplicating the literal scan.
+The interpolation scanner returns the same `CodeRegion` shape and diagnostics
+reuse those boundaries instead of duplicating the literal scan.
 
 ```html
 <lm-code language="lit" copy></lm-code>

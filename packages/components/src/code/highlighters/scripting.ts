@@ -1,4 +1,5 @@
 import type { CodeHighlighter } from '../tokens.js';
+import { INTERPOLATED_STRINGS } from '../interpolation.js';
 import { createCodeHighlighter, type CodeHighlighterDefinition } from './tokenizer.js';
 
 const PYTHON_KEYWORDS = [
@@ -214,16 +215,6 @@ const LUA_TYPES = ['string', 'table', 'number', 'boolean', 'function', 'thread',
 const TRIPLE_DOUBLE = { open: '"""', close: '"""', multiline: true, escape: true };
 const TRIPLE_SINGLE = { open: "'''", close: "'''", multiline: true, escape: true };
 
-function fString(open: string, close: string, multiline = false) {
-  return {
-    open,
-    close,
-    multiline,
-    escape: true,
-    interpolations: [{ open: '{', close: '}' }],
-  };
-}
-
 const python: CodeHighlighterDefinition = {
   id: 'python',
   languages: ['python'],
@@ -232,24 +223,7 @@ const python: CodeHighlighterDefinition = {
   constants: ['True', 'False', 'None', 'NotImplemented', 'Ellipsis'],
   strings: ["'", '"'],
   stringRules: [TRIPLE_DOUBLE, TRIPLE_SINGLE],
-  interpolatedStrings: [
-    fString('rf"""', '"""', true),
-    fString("rf'''", "'''", true),
-    fString('fr"""', '"""', true),
-    fString("fr'''", "'''", true),
-    fString('f"""', '"""', true),
-    fString("f'''", "'''", true),
-    fString("rf'", "'"),
-    fString('rf"', '"'),
-    fString('fr"', '"'),
-    fString("fr'", "'"),
-    fString("f'", "'"),
-    fString('f"', '"'),
-    fString("F'", "'"),
-    fString('F"', '"'),
-    fString('F"""', '"""', true),
-    fString("F'''", "'''", true),
-  ],
+  interpolatedStrings: INTERPOLATED_STRINGS.python,
   lineComments: ['#'],
   lineCommentBoundary: true,
   functions: true,
@@ -265,22 +239,7 @@ const ruby: CodeHighlighterDefinition = {
   types: ['Array', 'Hash', 'Integer', 'Float', 'String', 'Symbol', 'Range', 'Proc', 'Class'],
   constants: ['true', 'false', 'nil'],
   strings: ["'", '"', '`'],
-  interpolatedStrings: [
-    {
-      open: '"',
-      close: '"',
-      escape: true,
-      variables: '$',
-      interpolations: [{ open: '#{', close: '}' }],
-    },
-    {
-      open: '`',
-      close: '`',
-      escape: true,
-      variables: '$',
-      interpolations: [{ open: '#{', close: '}' }],
-    },
-  ],
+  interpolatedStrings: INTERPOLATED_STRINGS.ruby,
   lineComments: ['#'],
   lineCommentBoundary: true,
   functions: true,
@@ -297,18 +256,7 @@ const php: CodeHighlighterDefinition = {
   types: PHP_TYPES,
   constants: ['true', 'false', 'null'],
   strings: ["'", '"', '`'],
-  interpolatedStrings: [
-    {
-      open: '"',
-      close: '"',
-      escape: true,
-      variables: '$',
-      interpolations: [
-        { open: '{$', close: '}' },
-        { open: '${', close: '}' },
-      ],
-    },
-  ],
+  interpolatedStrings: INTERPOLATED_STRINGS.php,
   lineComments: ['//', '#'],
   lineCommentBoundary: true,
   blockComment: ['/*', '*/'],

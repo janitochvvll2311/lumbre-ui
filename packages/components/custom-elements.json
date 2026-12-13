@@ -8473,30 +8473,6 @@
             }
           ],
           "description": "Creates a highlighter from a declarative definition.\n\nThe scanner is intentionally small: it understands comments, strings,\nnumbers, identifiers, variables, at-rules and tags. It is not a parser and is\nonly used by the opt-in catalog or by applications that need a custom\nlanguage without a full engine."
-        },
-        {
-          "kind": "function",
-          "name": "interpolationRegions",
-          "return": {
-            "type": {
-              "text": "CodeRegion[]"
-            }
-          },
-          "parameters": [
-            {
-              "name": "source",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "definition",
-              "type": {
-                "text": "CodeHighlighterDefinition"
-              }
-            }
-          ],
-          "description": "Splits a source into literal string segments and interpolated code regions.\n\nThis is the single source of truth for interpolation boundaries: the\nhighlighter delegates each region and diagnostics can reuse the same offsets."
         }
       ],
       "exports": [
@@ -8505,7 +8481,31 @@
           "name": "interpolationRegions",
           "declaration": {
             "name": "interpolationRegions",
-            "module": "packages/components/src/code/highlighters/tokenizer.ts"
+            "module": "../interpolation.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeInterpolatedString",
+          "declaration": {
+            "name": "CodeInterpolatedString",
+            "module": "../interpolation.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeStringInterpolation",
+          "declaration": {
+            "name": "CodeStringInterpolation",
+            "module": "../interpolation.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeStringPattern",
+          "declaration": {
+            "name": "CodeStringPattern",
+            "module": "../interpolation.js"
           }
         },
         {
@@ -8625,6 +8625,63 @@
           "declaration": {
             "name": "LmCode",
             "module": "./code.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/interpolation.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "INTERPOLATED_STRINGS",
+          "type": {
+            "text": "Record<string, readonly CodeInterpolatedString[]>"
+          },
+          "default": "{ javascript: [ { open: '`', close: '`', multiline: true, escape: true, interpolations: [{ open: '${', close: '}' }], }, ], typescript: [ { open: '`', close: '`', multiline: true, escape: true, interpolations: [{ open: '${', close: '}' }], }, ], python: [ fString('rf\"\"\"', '\"\"\"', true), fString(\"rf'''\", \"'''\", true), fString('fr\"\"\"', '\"\"\"', true), fString(\"fr'''\", \"'''\", true), fString('f\"\"\"', '\"\"\"', true), fString(\"f'''\", \"'''\", true), fString(\"rf'\", \"'\"), fString('rf\"', '\"'), fString('fr\"', '\"'), fString(\"fr'\", \"'\"), fString(\"f'\", \"'\"), fString('f\"', '\"'), fString(\"F'\", \"'\"), fString('F\"', '\"'), fString('F\"\"\"', '\"\"\"', true), fString(\"F'''\", \"'''\", true), ], ruby: [ { open: '\"', close: '\"', escape: true, variables: '$', interpolations: [{ open: '#{', close: '}' }], }, { open: '`', close: '`', escape: true, variables: '$', interpolations: [{ open: '#{', close: '}' }], }, ], php: [ { open: '\"', close: '\"', escape: true, variables: '$', interpolations: [ { open: '{$', close: '}' }, { open: '${', close: '}' }, ], }, ], shell: [ { open: '\"', close: '\"', escape: true, variables: '$', interpolations: [ { open: '${', close: '}' }, { open: '$((', close: '))' }, ], }, { open: '`', close: '`', escape: true, variables: '$', interpolations: [ { open: '${', close: '}' }, { open: '$((', close: '))' }, ], }, ], scss: [ { open: '\"', close: '\"', escape: true, interpolations: [{ open: '#{', close: '}' }] }, { open: \"'\", close: \"'\", escape: true, interpolations: [{ open: '#{', close: '}' }] }, ], csharp: [ { open: '$@\"', close: '\"', multiline: true, doubled: true, doubledInterpolation: true, interpolations: [{ open: '{', close: '}' }], }, { open: '@$\"', close: '\"', multiline: true, doubled: true, doubledInterpolation: true, interpolations: [{ open: '{', close: '}' }], }, { open: '$\"', close: '\"', escape: true, doubledInterpolation: true, interpolations: [{ open: '{', close: '}' }], }, ], swift: [ { open: '\"\"\"', close: '\"\"\"', multiline: true, escape: true, interpolations: [{ open: '\\\\(', close: ')' }], }, { open: '\"', close: '\"', escape: true, interpolations: [{ open: '\\\\(', close: ')' }], }, ], kotlin: [ { open: '\"\"\"', close: '\"\"\"', multiline: true, variables: '$', interpolations: [{ open: '${', close: '}' }], }, { open: '\"', close: '\"', escape: true, variables: '$', interpolations: [{ open: '${', close: '}' }], }, ], }",
+          "description": "Interpolated string rules shared by highlighters and diagnostics."
+        },
+        {
+          "kind": "function",
+          "name": "interpolationRegions",
+          "return": {
+            "type": {
+              "text": "CodeRegion[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "source",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "context",
+              "type": {
+                "text": "InterpolationContext"
+              }
+            }
+          ],
+          "description": "Splits a source into literal string segments and interpolated code regions.\n\nThis is the single source of truth for interpolation boundaries: highlighters\ndelegate each region and diagnostics reuse the same offsets."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "interpolationRegions",
+          "declaration": {
+            "name": "interpolationRegions",
+            "module": "packages/components/src/code/interpolation.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "INTERPOLATED_STRINGS",
+          "declaration": {
+            "name": "INTERPOLATED_STRINGS",
+            "module": "packages/components/src/code/interpolation.ts"
           }
         }
       ]

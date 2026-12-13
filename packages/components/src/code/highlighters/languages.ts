@@ -1,5 +1,6 @@
 import type { CodeHighlighter, CodeLine, CodeTokenType } from '../tokens.js';
 import { createRoutedHighlighter, type CodeRegion } from '../regions.js';
+import { INTERPOLATED_STRINGS } from '../interpolation.js';
 import { createCodeHighlighter, type CodeHighlighterDefinition } from './tokenizer.js';
 
 const JS_KEYWORDS = [
@@ -239,15 +240,7 @@ const javascript: CodeHighlighterDefinition = {
   types: JS_TYPES,
   constants: ['null', 'undefined', 'NaN', 'Infinity'],
   strings: ["'", '"', '`'],
-  interpolatedStrings: [
-    {
-      open: '`',
-      close: '`',
-      multiline: true,
-      escape: true,
-      interpolations: [{ open: '${', close: '}' }],
-    },
-  ],
+  interpolatedStrings: INTERPOLATED_STRINGS.javascript,
   multilineQuotes: ['`'],
   regex: true,
   lineComments: ['//'],
@@ -298,10 +291,7 @@ const scss: CodeHighlighterDefinition = {
   languages: ['scss'],
   lineComments: ['//'],
   variables: true,
-  interpolatedStrings: [
-    { open: '"', close: '"', escape: true, interpolations: [{ open: '#{', close: '}' }] },
-    { open: "'", close: "'", escape: true, interpolations: [{ open: '#{', close: '}' }] },
-  ],
+  interpolatedStrings: INTERPOLATED_STRINGS.scss,
 };
 
 const html: CodeHighlighterDefinition = {
@@ -554,28 +544,7 @@ const shell: CodeHighlighterDefinition = {
     'unalias',
   ],
   strings: ["'", '"'],
-  interpolatedStrings: [
-    {
-      open: '"',
-      close: '"',
-      escape: true,
-      variables: '$',
-      interpolations: [
-        { open: '${', close: '}' },
-        { open: '$((', close: '))' },
-      ],
-    },
-    {
-      open: '`',
-      close: '`',
-      escape: true,
-      variables: '$',
-      interpolations: [
-        { open: '${', close: '}' },
-        { open: '$((', close: '))' },
-      ],
-    },
-  ],
+  interpolatedStrings: INTERPOLATED_STRINGS.shell,
   lineComments: ['#'],
   lineCommentBoundary: true,
   variables: true,
