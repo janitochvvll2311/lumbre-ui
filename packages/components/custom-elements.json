@@ -7292,9 +7292,33 @@
         },
         {
           "kind": "js",
+          "name": "interpolationRegions",
+          "declaration": {
+            "name": "interpolationRegions",
+            "module": "./tokenizer.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "CodeHighlighterDefinition",
           "declaration": {
             "name": "CodeHighlighterDefinition",
+            "module": "./tokenizer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeInterpolatedString",
+          "declaration": {
+            "name": "CodeInterpolatedString",
+            "module": "./tokenizer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeStringInterpolation",
+          "declaration": {
+            "name": "CodeStringInterpolation",
             "module": "./tokenizer.js"
           }
         },
@@ -8386,9 +8410,41 @@
             }
           ],
           "description": "Creates a highlighter from a declarative definition.\n\nThe scanner is intentionally small: it understands comments, strings,\nnumbers, identifiers, variables, at-rules and tags. It is not a parser and is\nonly used by the opt-in catalog or by applications that need a custom\nlanguage without a full engine."
+        },
+        {
+          "kind": "function",
+          "name": "interpolationRegions",
+          "return": {
+            "type": {
+              "text": "CodeRegion[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "source",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "definition",
+              "type": {
+                "text": "CodeHighlighterDefinition"
+              }
+            }
+          ],
+          "description": "Splits a source into literal string segments and interpolated code regions.\n\nThis is the single source of truth for interpolation boundaries: the\nhighlighter delegates each region and diagnostics can reuse the same offsets."
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "interpolationRegions",
+          "declaration": {
+            "name": "interpolationRegions",
+            "module": "packages/components/src/code/highlighters/tokenizer.ts"
+          }
+        },
         {
           "kind": "js",
           "name": "createCodeHighlighter",

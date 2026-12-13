@@ -188,9 +188,18 @@ JSX and TSX have their own canonical ids and highlighter. Tags and attributes
 use the markup token types, `{...}` expressions are highlighted as JavaScript or
 TypeScript, and nested JSX inside an expression recurses into the same dialect.
 
+String literals with interpolation are split by `interpolationRegions()` into
+`CodeRegion`s: literal segments carry a `token` (`string`, `punctuation` or
+`operator`) and the embedded expression carries the language id. Supported
+forms: JavaScript/TypeScript template literals `${...}`, Python f-strings
+`{...}`, Kotlin `${...}`, Swift `\(...)`, C# `$"..."`, Ruby `#{...}`, shell
+`${...}` and `$((...))`, PHP `{$...}` and SCSS `#{...}`. Nested interpolations
+are delegated through the same router with a depth limit.
+
 `createRoutedHighlighter()` is the opt-in helper for embedded languages. A
 router returns `{ language, start, end }` regions and the helper delegates each
-region to a resolved highlighter while keeping the surrounding source intact:
+region to a resolved highlighter while keeping the surrounding source intact.
+A region can instead set `token` to emit literal text directly:
 
 ```ts
 import { createRoutedHighlighter } from '@lumbre-ui/components/code/highlighters';
@@ -199,13 +208,16 @@ const routed = createRoutedHighlighter({
   id: 'demo',
   languages: ['demo'],
   fallback: typescriptHighlighter,
-  route: (code) => [{ language: 'css', start: code.indexOf('{'), end: code.length }],
+  route: (code) => [
+    { token: 'string', start: 0, end: code.indexOf('{') },
+    { language: 'css', start: code.indexOf('{'), end: code.length },
+  ],
   resolve: (language) => (language === 'css' ? cssHighlighter : undefined),
 });
 ```
 
-The same region contract will be reused by diagnostics and future JSX/TSX
-support.
+The interpolation scanner returns the same `CodeRegion` shape, so diagnostics can
+reuse the boundaries instead of duplicating the literal scan.
 
 ```html
 <lm-code language="lit" copy></lm-code>
@@ -306,6 +318,10 @@ light and dark values are checked against AA contrast on the code surface.
 
 Keywords use semibold weight; types, functions and attributes use medium; tags
 use semibold; comments stay italic.
+
+The `type` role covers primitive and built-in types plus declared or PascalCase
+identifiers, so class, interface and struct names are distinguishable from
+plain identifiers without a parser.
 
 ## Accessibility
 

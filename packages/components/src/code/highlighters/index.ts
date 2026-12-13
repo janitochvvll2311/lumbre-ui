@@ -13,7 +13,10 @@ export {
 } from './languages.js';
 export {
   createCodeHighlighter,
+  interpolationRegions,
   type CodeHighlighterDefinition,
+  type CodeInterpolatedString,
+  type CodeStringInterpolation,
   type CodeStringPattern,
 } from './tokenizer.js';
 export {
