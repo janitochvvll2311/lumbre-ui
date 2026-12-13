@@ -130,6 +130,22 @@
       "types": "./dist/code/highlighters/index.d.ts",
       "import": "./dist/code/highlighters/index.js"
     },
+    "./code/highlighters/systems": {
+      "types": "./dist/code/highlighters/systems/index.d.ts",
+      "import": "./dist/code/highlighters/systems/index.js"
+    },
+    "./code/highlighters/scripting": {
+      "types": "./dist/code/highlighters/scripting/index.d.ts",
+      "import": "./dist/code/highlighters/scripting/index.js"
+    },
+    "./code/highlighters/structured": {
+      "types": "./dist/code/highlighters/structured/index.d.ts",
+      "import": "./dist/code/highlighters/structured/index.js"
+    },
+    "./code/highlighters/all": {
+      "types": "./dist/code/highlighters/all/index.d.ts",
+      "import": "./dist/code/highlighters/all/index.js"
+    },
     "./code-editor": {
       "types": "./dist/code-editor/index.d.ts",
       "import": "./dist/code-editor/index.js"

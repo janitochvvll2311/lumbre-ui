@@ -6735,6 +6735,374 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/all.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "allHighlighters",
+          "type": {
+            "text": "[\n  javascriptHighlighter,\n  typescriptHighlighter,\n  jsonHighlighter,\n  cssHighlighter,\n  scssHighlighter,\n  htmlHighlighter,\n  xmlHighlighter,\n  litHighlighter,\n  shellHighlighter,\n  sqlHighlighter,\n  diffHighlighter,\n  ...systemsHighlighters,\n  ...scriptingHighlighters,\n  ...structuredHighlighters,\n  markdownHighlighter,\n]"
+          },
+          "default": "[ javascriptHighlighter, typescriptHighlighter, jsonHighlighter, cssHighlighter, scssHighlighter, htmlHighlighter, xmlHighlighter, litHighlighter, shellHighlighter, sqlHighlighter, diffHighlighter, ...systemsHighlighters, ...scriptingHighlighters, ...structuredHighlighters, markdownHighlighter, ]",
+          "description": "Every built-in highlighter, for documentation and playgrounds only."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "cssHighlighter",
+          "declaration": {
+            "name": "cssHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "diffHighlighter",
+          "declaration": {
+            "name": "diffHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "htmlHighlighter",
+          "declaration": {
+            "name": "htmlHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "javascriptHighlighter",
+          "declaration": {
+            "name": "javascriptHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "jsonHighlighter",
+          "declaration": {
+            "name": "jsonHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "litHighlighter",
+          "declaration": {
+            "name": "litHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "scssHighlighter",
+          "declaration": {
+            "name": "scssHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "shellHighlighter",
+          "declaration": {
+            "name": "shellHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "sqlHighlighter",
+          "declaration": {
+            "name": "sqlHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "typescriptHighlighter",
+          "declaration": {
+            "name": "typescriptHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "xmlHighlighter",
+          "declaration": {
+            "name": "xmlHighlighter",
+            "module": "./languages.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createCodeHighlighter",
+          "declaration": {
+            "name": "createCodeHighlighter",
+            "module": "./tokenizer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeHighlighterDefinition",
+          "declaration": {
+            "name": "CodeHighlighterDefinition",
+            "module": "./tokenizer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createRoutedHighlighter",
+          "declaration": {
+            "name": "createRoutedHighlighter",
+            "module": "../regions.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeHighlighterResolver",
+          "declaration": {
+            "name": "CodeHighlighterResolver",
+            "module": "../regions.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeRegion",
+          "declaration": {
+            "name": "CodeRegion",
+            "module": "../regions.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeRegionRouter",
+          "declaration": {
+            "name": "CodeRegionRouter",
+            "module": "../regions.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RoutedHighlighterOptions",
+          "declaration": {
+            "name": "RoutedHighlighterOptions",
+            "module": "../regions.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "cHighlighter",
+          "declaration": {
+            "name": "cHighlighter",
+            "module": "./systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "cppHighlighter",
+          "declaration": {
+            "name": "cppHighlighter",
+            "module": "./systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "csharpHighlighter",
+          "declaration": {
+            "name": "csharpHighlighter",
+            "module": "./systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "goHighlighter",
+          "declaration": {
+            "name": "goHighlighter",
+            "module": "./systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "javaHighlighter",
+          "declaration": {
+            "name": "javaHighlighter",
+            "module": "./systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "kotlinHighlighter",
+          "declaration": {
+            "name": "kotlinHighlighter",
+            "module": "./systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rustHighlighter",
+          "declaration": {
+            "name": "rustHighlighter",
+            "module": "./systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "swiftHighlighter",
+          "declaration": {
+            "name": "swiftHighlighter",
+            "module": "./systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "systemsHighlighters",
+          "declaration": {
+            "name": "systemsHighlighters",
+            "module": "./systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "luaHighlighter",
+          "declaration": {
+            "name": "luaHighlighter",
+            "module": "./scripting.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "phpHighlighter",
+          "declaration": {
+            "name": "phpHighlighter",
+            "module": "./scripting.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "pythonHighlighter",
+          "declaration": {
+            "name": "pythonHighlighter",
+            "module": "./scripting.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rubyHighlighter",
+          "declaration": {
+            "name": "rubyHighlighter",
+            "module": "./scripting.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "scriptingHighlighters",
+          "declaration": {
+            "name": "scriptingHighlighters",
+            "module": "./scripting.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "dockerfileHighlighter",
+          "declaration": {
+            "name": "dockerfileHighlighter",
+            "module": "./structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "graphqlHighlighter",
+          "declaration": {
+            "name": "graphqlHighlighter",
+            "module": "./structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "httpHighlighter",
+          "declaration": {
+            "name": "httpHighlighter",
+            "module": "./structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "iniHighlighter",
+          "declaration": {
+            "name": "iniHighlighter",
+            "module": "./structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "makefileHighlighter",
+          "declaration": {
+            "name": "makefileHighlighter",
+            "module": "./structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "structuredHighlighters",
+          "declaration": {
+            "name": "structuredHighlighters",
+            "module": "./structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "tomlHighlighter",
+          "declaration": {
+            "name": "tomlHighlighter",
+            "module": "./structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "yamlHighlighter",
+          "declaration": {
+            "name": "yamlHighlighter",
+            "module": "./structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "markdownHighlighter",
+          "declaration": {
+            "name": "markdownHighlighter",
+            "module": "./markdown.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "allHighlighters",
+          "declaration": {
+            "name": "allHighlighters",
+            "module": "packages/components/src/code/highlighters/all.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/all/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/code/highlighters/all.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/code/highlighters/index.ts",
       "declarations": [],
       "exports": [
@@ -6840,6 +7208,54 @@
           "declaration": {
             "name": "CodeHighlighterDefinition",
             "module": "./tokenizer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeStringPattern",
+          "declaration": {
+            "name": "CodeStringPattern",
+            "module": "./tokenizer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createRoutedHighlighter",
+          "declaration": {
+            "name": "createRoutedHighlighter",
+            "module": "../regions.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeHighlighterResolver",
+          "declaration": {
+            "name": "CodeHighlighterResolver",
+            "module": "../regions.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeRegion",
+          "declaration": {
+            "name": "CodeRegion",
+            "module": "../regions.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeRegionRouter",
+          "declaration": {
+            "name": "CodeRegionRouter",
+            "module": "../regions.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RoutedHighlighterOptions",
+          "declaration": {
+            "name": "RoutedHighlighterOptions",
+            "module": "../regions.js"
           }
         }
       ]
@@ -7025,6 +7441,701 @@
           "declaration": {
             "name": "litHighlighter",
             "module": "packages/components/src/code/highlighters/languages.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/line-builder.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Accumulates tokens while keeping one token line per source line.",
+          "name": "CodeLineBuilder",
+          "members": [
+            {
+              "kind": "field",
+              "name": "lines",
+              "type": {
+                "text": "CodeLine[]"
+              },
+              "readonly": true,
+              "default": "[[]]"
+            },
+            {
+              "kind": "method",
+              "name": "push",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "CodeTokenType"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "pushMultiline",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "CodeTokenType"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "newline",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CodeLineBuilder",
+          "declaration": {
+            "name": "CodeLineBuilder",
+            "module": "packages/components/src/code/highlighters/line-builder.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/markdown.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "markdownHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "default": "{ id: 'markdown', languages: ['markdown'], tokenize: (code) => tokenizeMarkdown(code.replace(/\\r\\n?/g, '\\n')), }",
+          "description": "Markdown highlighter."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "markdownHighlighter",
+          "declaration": {
+            "name": "markdownHighlighter",
+            "module": "packages/components/src/code/highlighters/markdown.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/scripting.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "luaHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "Lua highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "phpHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "PHP highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "pythonHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "Python highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "rubyHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "Ruby highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "scriptingHighlighters",
+          "type": {
+            "text": "readonly CodeHighlighter[]"
+          },
+          "default": "[ pythonHighlighter, rubyHighlighter, phpHighlighter, luaHighlighter, ]",
+          "description": "All scripting highlighters."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "pythonHighlighter",
+          "declaration": {
+            "name": "pythonHighlighter",
+            "module": "packages/components/src/code/highlighters/scripting.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rubyHighlighter",
+          "declaration": {
+            "name": "rubyHighlighter",
+            "module": "packages/components/src/code/highlighters/scripting.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "phpHighlighter",
+          "declaration": {
+            "name": "phpHighlighter",
+            "module": "packages/components/src/code/highlighters/scripting.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "luaHighlighter",
+          "declaration": {
+            "name": "luaHighlighter",
+            "module": "packages/components/src/code/highlighters/scripting.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "scriptingHighlighters",
+          "declaration": {
+            "name": "scriptingHighlighters",
+            "module": "packages/components/src/code/highlighters/scripting.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/scripting/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "luaHighlighter",
+          "declaration": {
+            "name": "luaHighlighter",
+            "module": "../scripting.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "phpHighlighter",
+          "declaration": {
+            "name": "phpHighlighter",
+            "module": "../scripting.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "pythonHighlighter",
+          "declaration": {
+            "name": "pythonHighlighter",
+            "module": "../scripting.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rubyHighlighter",
+          "declaration": {
+            "name": "rubyHighlighter",
+            "module": "../scripting.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "scriptingHighlighters",
+          "declaration": {
+            "name": "scriptingHighlighters",
+            "module": "../scripting.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/structured.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "dockerfileHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "default": "{ id: 'dockerfile', languages: ['dockerfile'], tokenize: (code) => tokenizeDockerfile(code.replace(/\\r\\n?/g, '\\n')), }",
+          "description": "Dockerfile highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "graphqlHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "GraphQL highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "httpHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "default": "{ id: 'http', languages: ['http'], tokenize: (code) => tokenizeHttp(code.replace(/\\r\\n?/g, '\\n')), }",
+          "description": "HTTP message highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "iniHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "default": "{ id: 'ini', languages: ['ini'], tokenize: (code) => tokenizeIni(code.replace(/\\r\\n?/g, '\\n')), }",
+          "description": "INI highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "makefileHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "default": "{ id: 'makefile', languages: ['makefile'], tokenize: (code) => tokenizeMakefile(code.replace(/\\r\\n?/g, '\\n')), }",
+          "description": "Makefile highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "structuredHighlighters",
+          "type": {
+            "text": "readonly CodeHighlighter[]"
+          },
+          "default": "[ yamlHighlighter, tomlHighlighter, iniHighlighter, httpHighlighter, makefileHighlighter, dockerfileHighlighter, graphqlHighlighter, ]",
+          "description": "All structured highlighters."
+        },
+        {
+          "kind": "variable",
+          "name": "tomlHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "default": "{ id: 'toml', languages: ['toml'], tokenize: (code) => tokenizeToml(code.replace(/\\r\\n?/g, '\\n')), }",
+          "description": "TOML highlighter."
+        },
+        {
+          "kind": "variable",
+          "name": "yamlHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "default": "{ id: 'yaml', languages: ['yaml'], tokenize: (code) => tokenizeYaml(code.replace(/\\r\\n?/g, '\\n')), }",
+          "description": "YAML highlighter."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "yamlHighlighter",
+          "declaration": {
+            "name": "yamlHighlighter",
+            "module": "packages/components/src/code/highlighters/structured.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "tomlHighlighter",
+          "declaration": {
+            "name": "tomlHighlighter",
+            "module": "packages/components/src/code/highlighters/structured.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "iniHighlighter",
+          "declaration": {
+            "name": "iniHighlighter",
+            "module": "packages/components/src/code/highlighters/structured.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "httpHighlighter",
+          "declaration": {
+            "name": "httpHighlighter",
+            "module": "packages/components/src/code/highlighters/structured.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "makefileHighlighter",
+          "declaration": {
+            "name": "makefileHighlighter",
+            "module": "packages/components/src/code/highlighters/structured.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "dockerfileHighlighter",
+          "declaration": {
+            "name": "dockerfileHighlighter",
+            "module": "packages/components/src/code/highlighters/structured.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "graphqlHighlighter",
+          "declaration": {
+            "name": "graphqlHighlighter",
+            "module": "packages/components/src/code/highlighters/structured.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "structuredHighlighters",
+          "declaration": {
+            "name": "structuredHighlighters",
+            "module": "packages/components/src/code/highlighters/structured.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/structured/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "dockerfileHighlighter",
+          "declaration": {
+            "name": "dockerfileHighlighter",
+            "module": "../structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "graphqlHighlighter",
+          "declaration": {
+            "name": "graphqlHighlighter",
+            "module": "../structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "httpHighlighter",
+          "declaration": {
+            "name": "httpHighlighter",
+            "module": "../structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "iniHighlighter",
+          "declaration": {
+            "name": "iniHighlighter",
+            "module": "../structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "makefileHighlighter",
+          "declaration": {
+            "name": "makefileHighlighter",
+            "module": "../structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "structuredHighlighters",
+          "declaration": {
+            "name": "structuredHighlighters",
+            "module": "../structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "tomlHighlighter",
+          "declaration": {
+            "name": "tomlHighlighter",
+            "module": "../structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "yamlHighlighter",
+          "declaration": {
+            "name": "yamlHighlighter",
+            "module": "../structured.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "markdownHighlighter",
+          "declaration": {
+            "name": "markdownHighlighter",
+            "module": "../markdown.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/systems.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "cHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          }
+        },
+        {
+          "kind": "variable",
+          "name": "cppHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          }
+        },
+        {
+          "kind": "variable",
+          "name": "csharpHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          }
+        },
+        {
+          "kind": "variable",
+          "name": "goHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          }
+        },
+        {
+          "kind": "variable",
+          "name": "javaHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          }
+        },
+        {
+          "kind": "variable",
+          "name": "kotlinHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          }
+        },
+        {
+          "kind": "variable",
+          "name": "rustHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          },
+          "description": "Rust, Go, Java, C, C++, C#, Swift and Kotlin highlighters."
+        },
+        {
+          "kind": "variable",
+          "name": "swiftHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          }
+        },
+        {
+          "kind": "variable",
+          "name": "systemsHighlighters",
+          "type": {
+            "text": "readonly CodeHighlighter[]"
+          },
+          "default": "[ rustHighlighter, goHighlighter, javaHighlighter, cHighlighter, cppHighlighter, csharpHighlighter, swiftHighlighter, kotlinHighlighter, ]",
+          "description": "All systems highlighters."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "rustHighlighter",
+          "declaration": {
+            "name": "rustHighlighter",
+            "module": "packages/components/src/code/highlighters/systems.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "goHighlighter",
+          "declaration": {
+            "name": "goHighlighter",
+            "module": "packages/components/src/code/highlighters/systems.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "javaHighlighter",
+          "declaration": {
+            "name": "javaHighlighter",
+            "module": "packages/components/src/code/highlighters/systems.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "cHighlighter",
+          "declaration": {
+            "name": "cHighlighter",
+            "module": "packages/components/src/code/highlighters/systems.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "cppHighlighter",
+          "declaration": {
+            "name": "cppHighlighter",
+            "module": "packages/components/src/code/highlighters/systems.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "csharpHighlighter",
+          "declaration": {
+            "name": "csharpHighlighter",
+            "module": "packages/components/src/code/highlighters/systems.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "swiftHighlighter",
+          "declaration": {
+            "name": "swiftHighlighter",
+            "module": "packages/components/src/code/highlighters/systems.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "kotlinHighlighter",
+          "declaration": {
+            "name": "kotlinHighlighter",
+            "module": "packages/components/src/code/highlighters/systems.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "systemsHighlighters",
+          "declaration": {
+            "name": "systemsHighlighters",
+            "module": "packages/components/src/code/highlighters/systems.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/systems/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "cHighlighter",
+          "declaration": {
+            "name": "cHighlighter",
+            "module": "../systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "cppHighlighter",
+          "declaration": {
+            "name": "cppHighlighter",
+            "module": "../systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "csharpHighlighter",
+          "declaration": {
+            "name": "csharpHighlighter",
+            "module": "../systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "goHighlighter",
+          "declaration": {
+            "name": "goHighlighter",
+            "module": "../systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "javaHighlighter",
+          "declaration": {
+            "name": "javaHighlighter",
+            "module": "../systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "kotlinHighlighter",
+          "declaration": {
+            "name": "kotlinHighlighter",
+            "module": "../systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rustHighlighter",
+          "declaration": {
+            "name": "rustHighlighter",
+            "module": "../systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "swiftHighlighter",
+          "declaration": {
+            "name": "swiftHighlighter",
+            "module": "../systems.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "systemsHighlighters",
+          "declaration": {
+            "name": "systemsHighlighters",
+            "module": "../systems.js"
           }
         }
       ]
@@ -7250,6 +8361,40 @@
           "declaration": {
             "name": "getCodeLanguages",
             "module": "packages/components/src/code/language.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/regions.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "createRoutedHighlighter",
+          "return": {
+            "type": {
+              "text": "CodeHighlighter"
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "text": "RoutedHighlighterOptions"
+              }
+            }
+          ],
+          "description": "Creates a highlighter that delegates embedded regions to other highlighters.\n\nThe router returns the regions; the outer text is highlighted by `fallback`.\nThis keeps language-specific routing (Lit, HTML scripts, Markdown fences)\nseparate from the tokenizer and lets diagnostics reuse the same regions."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "createRoutedHighlighter",
+          "declaration": {
+            "name": "createRoutedHighlighter",
+            "module": "packages/components/src/code/regions.ts"
           }
         }
       ]

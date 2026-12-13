@@ -388,6 +388,27 @@ describe('built-in highlighters', () => {
     expect(has(lines, 'tag', 'template')).toBe(true);
   });
 
+  it('routes svg and unsafeCSS templates through the embedded catalog', () => {
+    const code =
+      'const icon = svg`<circle r="1"></circle>`;\n' +
+      'const styles = unsafeCSS`:host { color: red; }`;';
+    const lines = litHighlighter.tokenize(code, 'lit');
+
+    expect(text(lines)).toBe(code);
+    expect(has(lines, 'tag', 'circle')).toBe(true);
+    expect(has(lines, 'attribute', 'r')).toBe(true);
+    expect(has(lines, 'property', 'color')).toBe(true);
+  });
+
+  it('routes expressions in untagged templates', () => {
+    const code = 'const text = `Hello ${items.map((item) => item.label)}`;';
+    const lines = litHighlighter.tokenize(code, 'lit');
+
+    expect(text(lines)).toBe(code);
+    expect(has(lines, 'function', 'map')).toBe(true);
+    expect(has(lines, 'property', 'label')).toBe(true);
+  });
+
   it('creates a highlighter from a custom definition', () => {
     const custom = createCodeHighlighter({
       id: 'lumbre',

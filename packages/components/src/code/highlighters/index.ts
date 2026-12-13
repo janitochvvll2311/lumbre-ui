@@ -11,4 +11,15 @@ export {
   typescriptHighlighter,
   xmlHighlighter,
 } from './languages.js';
-export { createCodeHighlighter, type CodeHighlighterDefinition } from './tokenizer.js';
+export {
+  createCodeHighlighter,
+  type CodeHighlighterDefinition,
+  type CodeStringPattern,
+} from './tokenizer.js';
+export {
+  createRoutedHighlighter,
+  type CodeHighlighterResolver,
+  type CodeRegion,
+  type CodeRegionRouter,
+  type RoutedHighlighterOptions,
+} from '../regions.js';
