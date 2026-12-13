@@ -423,6 +423,33 @@ describe('built-in highlighters', () => {
     expect(has(lines, 'property', 'label')).toBe(true);
   });
 
+  it('limits block-scoped properties to keys', () => {
+    const lines = typescriptHighlighter.tokenize(
+      'interface U {\n  active?: boolean;\n  name: string;\n}\n' +
+        'function f() {\n  const total: number = 1;\n  outer: for (;;) {}\n  return { value: total };\n}',
+      'typescript',
+    );
+
+    expect(has(lines, 'property', 'active')).toBe(true);
+    expect(has(lines, 'property', 'name')).toBe(true);
+    expect(has(lines, 'property', 'value')).toBe(true);
+    expect(has(lines, 'property', 'total')).toBe(false);
+    expect(has(lines, 'property', 'outer')).toBe(false);
+  });
+
+  it('keeps SCSS declarations after routed segments', () => {
+    const plain = scssHighlighter.tokenize('a { content: "x"; color: red; }', 'scss');
+    expect(has(plain, 'property', 'color')).toBe(true);
+
+    const code = '.a {\n  color: "#{$c}";\n  background: red;\n}';
+    const lines = scssHighlighter.tokenize(code, 'scss');
+
+    expect(text(lines)).toBe(code);
+    expect(has(lines, 'property', 'color')).toBe(true);
+    expect(has(lines, 'property', 'background')).toBe(true);
+    expect(has(lines, 'tag', 'background')).toBe(false);
+  });
+
   it('creates a highlighter from a custom definition', () => {
     const custom = createCodeHighlighter({
       id: 'lumbre',

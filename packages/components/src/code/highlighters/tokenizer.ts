@@ -1,4 +1,5 @@
 import type { CodeHighlighter, CodeLine, CodeTokenType } from '../tokens.js';
+import type { CodeLexicalState, CodeStatefulHighlighter } from '../lexical-state.js';
 import { createRoutedHighlighter } from '../regions.js';
 import {
   interpolationRegions,
@@ -167,6 +168,43 @@ function followedByColon(source: string, index: number): boolean {
     while (cursor < source.length && /[ \t]/.test(source.charAt(cursor))) cursor += 1;
   }
   return source.charAt(cursor) === ':';
+}
+
+const WORD = /[A-Za-z_$][\w$]*/y;
+const LABEL_STATEMENTS = new Set(['for', 'while', 'do', 'switch']);
+
+function atLineStart(source: string, index: number): boolean {
+  for (let cursor = index - 1; cursor >= 0; cursor -= 1) {
+    const character = source.charAt(cursor);
+    if (character === '\n') return true;
+    if (character !== ' ' && character !== '\t' && character !== '\r') return false;
+  }
+  return true;
+}
+
+function afterColonWord(source: string, index: number): string {
+  let cursor = index;
+  while (cursor < source.length && /[ \t]/.test(source.charAt(cursor))) cursor += 1;
+  if (source.charAt(cursor) === ':') cursor += 1;
+  while (cursor < source.length && /[ \t]/.test(source.charAt(cursor))) cursor += 1;
+  if (source.charAt(cursor) === '{') return '{';
+  return matchAt(WORD, source, cursor);
+}
+
+/**
+ * Tells object keys, interface fields and CSS declarations from type
+ * annotations (`const x: Foo`) and labels (`outer: for (;;)`).
+ */
+function isBlockKey(source: string, index: number, length: number): boolean {
+  const previous = previousNonSpace(source, index);
+  const atStart = atLineStart(source, index);
+  if (previous !== '{' && previous !== ',' && previous !== ';' && !atStart) return false;
+  if (!followedByColon(source, index + length)) return false;
+  if (atStart) {
+    const next = afterColonWord(source, index + length);
+    if (next === '{' || LABEL_STATEMENTS.has(next)) return false;
+  }
+  return true;
 }
 
 const DECLARATION_WORDS = new Set([
@@ -460,7 +498,11 @@ function tokenizeMarkup(source: string): CodeLine[] {
   return builder.lines;
 }
 
-function tokenizeGeneric(source: string, definition: CodeHighlighterDefinition): CodeLine[] {
+function tokenizeGeneric(
+  source: string,
+  definition: CodeHighlighterDefinition,
+  state?: CodeLexicalState,
+): CodeLine[] {
   const builder = new TokenBuilder();
   const caseInsensitive = definition.caseInsensitive ?? false;
   const keywords = wordSet(definition.keywords, caseInsensitive);
@@ -477,7 +519,7 @@ function tokenizeGeneric(source: string, definition: CodeHighlighterDefinition):
     (a, b) => b.open.length - a.open.length,
   );
   const [blockStart, blockEnd] = definition.blockComment ?? [];
-  let braceDepth = 0;
+  let braceDepth = state?.braceDepth ?? 0;
   let index = 0;
 
   while (index < source.length) {
@@ -649,8 +691,7 @@ function tokenizeGeneric(source: string, definition: CodeHighlighterDefinition):
       } else if (
         definition.blockScopedProperties &&
         braceDepth > 0 &&
-        previousNonSpace(source, index) !== '?' &&
-        followedByColon(source, index + identifier.length)
+        isBlockKey(source, index, identifier.length)
       ) {
         type = 'property';
       } else if (definition.selectors && braceDepth === 0) {
@@ -675,6 +716,8 @@ function tokenizeGeneric(source: string, definition: CodeHighlighterDefinition):
     index += 1;
   }
 
+  if (state) state.braceDepth = braceDepth;
+
   return builder.lines;
 }
 
@@ -687,15 +730,22 @@ function tokenizeGeneric(source: string, definition: CodeHighlighterDefinition):
  * language without a full engine.
  */
 export function createCodeHighlighter(definition: CodeHighlighterDefinition): CodeHighlighter {
-  const base: CodeHighlighter = {
+  const scan = (code: string, state?: CodeLexicalState): CodeLine[] => {
+    const source = code.replace(/\r\n?/g, '\n');
+    if (definition.diff) return tokenizeDiff(source);
+    if (definition.markup) return tokenizeMarkup(source);
+    return tokenizeGeneric(source, definition, state);
+  };
+
+  const base: CodeHighlighter & CodeStatefulHighlighter = {
     id: definition.id,
     languages: definition.languages,
     priority: definition.priority,
     tokenize(code: string): CodeLine[] {
-      const source = code.replace(/\r\n?/g, '\n');
-      if (definition.diff) return tokenizeDiff(source);
-      if (definition.markup) return tokenizeMarkup(source);
-      return tokenizeGeneric(source, definition);
+      return scan(code);
+    },
+    tokenizeState(code: string, _language: string, state: CodeLexicalState): CodeLine[] {
+      return scan(code, state);
     },
   };
 

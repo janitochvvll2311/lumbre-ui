@@ -192,10 +192,13 @@ String literals with interpolation are split by `interpolationRegions()` into
 `CodeRegion`s: literal segments carry a `token` (`string`, `punctuation` or
 `operator`) and the embedded expression carries the language id. Supported
 forms: JavaScript/TypeScript template literals `${...}`, Python f-strings
-`{...}`, Kotlin `${...}` and `$name`, Swift `\(...)`, C# `$"..."` with escaped
+`{...}` (any casing of the `f`, `rf` and `fr` prefixes, with `{{`/`}}` escapes),
+Kotlin `${...}` and `$name`, Swift `\(...)`, C# `$"..."` with escaped
 `{{`/`}}`, Ruby `#{...}` and `$name`, shell `${...}`, `$((...))` and `$name`,
 PHP `{$...}`, `${...}` and `$name`, and SCSS `#{...}`. Nested interpolations are
-delegated through the same router with a depth limit.
+delegated through the same router with a depth limit, and the surrounding
+lexical state (such as brace depth) is carried across segments so routed
+languages keep classifying declarations after a literal.
 
 HTML, Vue and Astro delegate `<script>` and `<style>` bodies to JavaScript or
 TypeScript and CSS, including `lang="ts"`. Vue `{{...}}` and Astro `{...}`
@@ -328,8 +331,10 @@ use semibold; comments stay italic.
 
 The `type` role covers primitive and built-in types plus declared or PascalCase
 identifiers, so class, interface and struct names are distinguishable from
-plain identifiers without a parser. The `property` role also covers object keys
-and interface/class fields, including optional `field?:` declarations.
+plain identifiers without a parser. The `property` role also covers object keys,
+interface/class fields, optional `field?:` declarations and CSS/SCSS
+declarations; type annotations (`const total: number`) and labels
+(`outer: for (;;)`) stay plain.
 
 ## Accessibility
 

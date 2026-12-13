@@ -347,6 +347,25 @@ describe('opt-in highlighter catalog', () => {
     },
   );
 
+  it('treats doubled braces and mixed-case f-string prefixes as literals', () => {
+    const escaped = pythonHighlighter.tokenize('s = f"{{literal}} {x}"', 'python');
+    const literal = escaped.flat().find((token) => token.value.includes('literal'));
+
+    expect(literal?.type).toBe('string');
+    expect(
+      escaped.flat().filter((token) => token.type === 'operator' && token.value === '{'),
+    ).toHaveLength(1);
+
+    for (const prefix of ['Rf', 'rF', 'FR', 'Fr', 'fR']) {
+      const lines = pythonHighlighter.tokenize(`s = ${prefix}"{x}"`, 'python');
+      const all = lines.flat();
+
+      expect(text(lines)).toBe(`s = ${prefix}"{x}"`);
+      expect(all.some((token) => token.type === 'operator' && token.value === '{')).toBe(true);
+      expect(all.some((token) => token.type === 'type' && token.value === prefix)).toBe(false);
+    }
+  });
+
   it('highlights shell string interpolation and arithmetic', () => {
     const lines = shellHighlighter.tokenize('echo "${NAME} $((1 + (2)))"', 'shell');
     const all = tokens(lines);
