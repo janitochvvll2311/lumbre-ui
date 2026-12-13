@@ -1446,10 +1446,124 @@ function rawTextLanguage(tag: string, name: string): string {
   return 'javascript';
 }
 
-function markupDiagnostics(code: string, depth = 0): CodeDiagnostic[] {
+function templateQuotedEnd(code: string, index: number, limit: number): number {
+  const quote = code.charAt(index);
+  let cursor = index + 1;
+  while (cursor < limit) {
+    const character = code.charAt(cursor);
+    if (character === '\\') {
+      cursor += 2;
+      continue;
+    }
+    if (character === quote) return cursor + 1;
+    cursor += 1;
+  }
+  return cursor;
+}
+
+function templateBraceEnd(code: string, index: number, limit: number): number {
+  let depth = 1;
+  let cursor = index + 1;
+  while (cursor < limit) {
+    const character = code.charAt(cursor);
+    if (character === "'" || character === '"' || character === '`') {
+      cursor = templateQuotedEnd(code, cursor, limit);
+      continue;
+    }
+    if (code.startsWith('//', cursor)) {
+      const newline = code.indexOf('\n', cursor);
+      cursor = newline === -1 || newline > limit ? limit : newline;
+      continue;
+    }
+    if (code.startsWith('/*', cursor)) {
+      const close = code.indexOf('*/', cursor + 2);
+      cursor = close === -1 || close > limit ? limit : close + 2;
+      continue;
+    }
+    if (character === '{') depth += 1;
+    else if (character === '}') {
+      depth -= 1;
+      if (depth === 0) return cursor + 1;
+    }
+    cursor += 1;
+  }
+  return -1;
+}
+
+function templateMustacheEnd(code: string, index: number, limit: number): number {
+  let depth = 0;
+  let cursor = index + 2;
+  while (cursor < limit) {
+    const character = code.charAt(cursor);
+    if (character === "'" || character === '"' || character === '`') {
+      cursor = templateQuotedEnd(code, cursor, limit);
+      continue;
+    }
+    if (character === '{') depth += 1;
+    else if (character === '}') {
+      if (depth > 0) depth -= 1;
+      else if (code.charAt(cursor + 1) === '}') return cursor + 2;
+    }
+    cursor += 1;
+  }
+  return -1;
+}
+
+function templateExpressionDiagnostics(
+  code: string,
+  start: number,
+  end: number,
+  language: string,
+  depth: number,
+): CodeDiagnostic[] {
+  if (language !== 'vue' && language !== 'astro') return [];
+
+  const diagnostics: CodeDiagnostic[] = [];
+  let cursor = start;
+
+  while (cursor < end) {
+    if (language === 'vue') {
+      const open = code.indexOf('{{', cursor);
+      if (open === -1 || open >= end) break;
+      const close = templateMustacheEnd(code, open, end);
+      if (close === -1) break;
+      diagnostics.push(
+        ...shiftDiagnostics(
+          analyze(code.slice(open + 2, close - 2), 'javascript', depth),
+          open + 2,
+        ),
+      );
+      cursor = close;
+      continue;
+    }
+
+    const open = code.indexOf('{', cursor);
+    if (open === -1 || open >= end) break;
+    const close = templateBraceEnd(code, open, end);
+    if (close === -1) break;
+    diagnostics.push(
+      ...shiftDiagnostics(analyze(code.slice(open + 1, close - 1), 'typescript', depth), open + 1),
+    );
+    cursor = close;
+  }
+
+  return diagnostics;
+}
+
+function markupDiagnostics(code: string, language: string, depth = 0): CodeDiagnostic[] {
   const diagnostics: CodeDiagnostic[] = [];
   const stack: OpenTag[] = [];
   let index = 0;
+
+  if (language === 'astro' && code.startsWith('---')) {
+    const end = code.indexOf('\n---', 3);
+    if (end !== -1) {
+      diagnostics.push(
+        ...shiftDiagnostics(analyze(code.slice(4, end), 'typescript', depth + 1), 4),
+      );
+      index = end + 4;
+    }
+  }
 
   while (index < code.length) {
     if (code.startsWith('<!--', index)) {
@@ -1482,7 +1596,11 @@ function markupDiagnostics(code: string, depth = 0): CodeDiagnostic[] {
     const startsTag = code.charAt(index) === '<' && /[A-Za-z/]/.test(code.charAt(index + 1) || '');
     if (!startsTag) {
       const next = code.indexOf('<', index + 1);
-      index = next === -1 ? code.length : next;
+      const end = next === -1 ? code.length : next;
+      if (depth < MAX_EMBEDDED_DEPTH) {
+        diagnostics.push(...templateExpressionDiagnostics(code, index, end, language, depth + 1));
+      }
+      index = end;
       continue;
     }
 
@@ -1797,7 +1915,7 @@ function analyze(code: string, language: string, depth: number): CodeDiagnostic[
     const masked = maskJsxText(code, jsxTextRanges(code));
     return [...lexicalDiagnostics(masked, profile), ...jsxTagDiagnostics(code)];
   }
-  if (profile.markup) return markupDiagnostics(code, depth);
+  if (profile.markup) return markupDiagnostics(code, language, depth);
   if (profile.fences) return fenceDiagnostics(code, depth);
   if (profile.diff) return diffDiagnostics(code);
 

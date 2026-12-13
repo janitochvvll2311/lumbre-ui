@@ -182,6 +182,8 @@ Embedded regions are diagnosed with their parent offsets:
 - HTML, XML, Vue and Astro `script` content is treated as JavaScript or
   TypeScript according to `type`/`lang`; `style` content is CSS or SCSS.
 - Markdown fenced code blocks use the fence info string to resolve the language.
+- Vue `{{...}}` and Astro `{...}` template expressions are analyzed as
+  JavaScript or TypeScript; Astro frontmatter uses TypeScript.
 - Interpolated strings reuse the highlighter's `interpolationRegions()`: Python
   f-strings, Kotlin, Swift, C#, Ruby, shell, PHP and SCSS report diagnostics with
   the parent document offsets.
