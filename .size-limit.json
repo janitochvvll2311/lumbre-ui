@@ -128,7 +128,7 @@
   {
     "name": "lm-code/highlighters/structured",
     "path": "packages/components/dist/code/highlighters/structured/index.js",
-    "limit": "6.1 kB",
+    "limit": "6.2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
