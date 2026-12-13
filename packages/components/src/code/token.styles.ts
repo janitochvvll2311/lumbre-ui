@@ -17,38 +17,38 @@ export const codeTokenStyles = css`
     --lm-code-header-bg: var(--lm-color-surface, #ffffff);
     --lm-code-header-fg: var(--lm-color-text-muted, #5b6472);
     --lm-code-copy-hover: var(--lm-color-surface-raised, #ffffff);
-    --lm-code-keyword: var(--lm-color-accent-text, #2a3f9e);
-    --lm-code-type: var(--lm-color-accent-text, #2a3f9e);
-    --lm-code-string: var(--lm-color-success-text, #0e7a57);
-    --lm-code-comment: var(--lm-color-text-muted, #5b6472);
-    --lm-code-number: var(--lm-color-warning-text, #8a5a00);
-    --lm-code-boolean: var(--lm-color-warning-text, #8a5a00);
-    --lm-code-function: var(--lm-color-accent-text, #2a3f9e);
-    --lm-code-property: var(--lm-color-text, #16181d);
-    --lm-code-operator: var(--lm-color-text-muted, #5b6472);
-    --lm-code-punctuation: var(--lm-color-text-muted, #5b6472);
-    --lm-code-tag: var(--lm-color-danger-text, #b42333);
-    --lm-code-attribute: var(--lm-color-warning-text, #8a5a00);
-    --lm-code-constant: var(--lm-color-warning-text, #8a5a00);
-    --lm-code-variable: var(--lm-color-accent-text, #2a3f9e);
-    --lm-code-regex: var(--lm-color-success-text, #0e7a57);
-    --lm-code-inserted: var(--lm-color-success-text, #0e7a57);
-    --lm-code-deleted: var(--lm-color-danger-text, #b42333);
-    --lm-code-meta: var(--lm-color-text-muted, #5b6472);
+    --lm-code-keyword: var(--lm-color-syntax-keyword);
+    --lm-code-type: var(--lm-color-syntax-type);
+    --lm-code-string: var(--lm-color-syntax-string);
+    --lm-code-comment: var(--lm-color-syntax-comment);
+    --lm-code-number: var(--lm-color-syntax-number);
+    --lm-code-boolean: var(--lm-color-syntax-boolean);
+    --lm-code-function: var(--lm-color-syntax-function);
+    --lm-code-property: var(--lm-color-syntax-property);
+    --lm-code-operator: var(--lm-color-syntax-operator);
+    --lm-code-punctuation: var(--lm-color-syntax-punctuation);
+    --lm-code-tag: var(--lm-color-syntax-tag);
+    --lm-code-attribute: var(--lm-color-syntax-attribute);
+    --lm-code-constant: var(--lm-color-syntax-constant);
+    --lm-code-variable: var(--lm-color-syntax-variable);
+    --lm-code-regex: var(--lm-color-syntax-regex);
+    --lm-code-inserted: var(--lm-color-success-text);
+    --lm-code-deleted: var(--lm-color-danger-text);
+    --lm-code-meta: var(--lm-color-syntax-meta);
   }
 
   .token {
     color: inherit;
   }
 
-  .token-keyword,
-  .token-type {
+  .token-keyword {
     color: var(--lm-code-keyword);
-    font-weight: var(--lm-weight-medium, 500);
+    font-weight: var(--lm-weight-semibold, 600);
   }
 
   .token-type {
     color: var(--lm-code-type);
+    font-weight: var(--lm-weight-medium, 500);
   }
 
   .token-string,
@@ -67,25 +67,39 @@ export const codeTokenStyles = css`
     color: var(--lm-code-number);
   }
 
+  .token-boolean {
+    color: var(--lm-code-boolean);
+  }
+
+  .token-constant {
+    color: var(--lm-code-constant);
+  }
+
   .token-function {
     color: var(--lm-code-function);
+    font-weight: var(--lm-weight-medium, 500);
   }
 
   .token-property {
     color: var(--lm-code-property);
   }
 
-  .token-operator,
-  .token-punctuation {
+  .token-operator {
     color: var(--lm-code-operator);
+  }
+
+  .token-punctuation {
+    color: var(--lm-code-punctuation);
   }
 
   .token-tag {
     color: var(--lm-code-tag);
+    font-weight: var(--lm-weight-semibold, 600);
   }
 
   .token-attribute {
     color: var(--lm-code-attribute);
+    font-weight: var(--lm-weight-medium, 500);
   }
 
   .token-variable {

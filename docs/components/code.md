@@ -277,6 +277,36 @@ None. The source comes from the `code` property.
 
 The defaults map to semantic tokens, so syntax colors follow the theme.
 
+### Syntax palette
+
+The syntax palette uses dedicated `--lm-color-syntax-*` semantic tokens. Both
+light and dark values are checked against AA contrast on the code surface.
+
+| Token         | Light     | Dark      |
+| ------------- | --------- | --------- |
+| `plain`       | `#16181d` | `#e8ebf2` |
+| `keyword`     | `#43389a` | `#b9a7ff` |
+| `type`        | `#0d6b6b` | `#6fd7d7` |
+| `string`      | `#2f6f3e` | `#8fd694` |
+| `comment`     | `#5b6472` | `#9aa3b2` |
+| `number`      | `#8a4b00` | `#ffb86b` |
+| `boolean`     | `#8a2f6b` | `#ff9ed2` |
+| `function`    | `#1d5fae` | `#7cb7ff` |
+| `property`    | `#3f4a5a` | `#c3ccda` |
+| `operator`    | `#4f5868` | `#aab3c2` |
+| `punctuation` | `#596273` | `#b4bdcb` |
+| `tag`         | `#a3243b` | `#ff8a9a` |
+| `attribute`   | `#7a5c00` | `#e8c56b` |
+| `constant`    | `#775300` | `#e6c76a` |
+| `variable`    | `#6b3fa0` | `#d0a8ff` |
+| `regex`       | `#1f6f5c` | `#7de2c4` |
+| `inserted`    | `#0e7a57` | `#52d1a4` |
+| `deleted`     | `#b42333` | `#ff7d8a` |
+| `meta`        | `#5f5878` | `#b9b1d6` |
+
+Keywords use semibold weight; types, functions and attributes use medium; tags
+use semibold; comments stay italic.
+
 ## Accessibility
 
 - The source stays selectable and is exposed as text, not as an image.

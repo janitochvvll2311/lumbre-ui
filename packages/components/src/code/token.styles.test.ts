@@ -96,8 +96,15 @@ describe('code token contrast', () => {
     }
   });
 
-  it('uses the accessible accent text token for types and functions', () => {
-    expect(codeTokenStyles.cssText).toContain('--lm-code-type: var(--lm-color-accent-text');
-    expect(codeTokenStyles.cssText).toContain('--lm-code-function: var(--lm-color-accent-text');
+  it('maps each syntax role to its own semantic token', () => {
+    expect(codeTokenStyles.cssText).toContain('--lm-code-keyword: var(--lm-color-syntax-keyword');
+    expect(codeTokenStyles.cssText).toContain('--lm-code-type: var(--lm-color-syntax-type');
+    expect(codeTokenStyles.cssText).toContain('--lm-code-function: var(--lm-color-syntax-function');
+    expect(codeTokenStyles.cssText).toContain('--lm-code-boolean: var(--lm-color-syntax-boolean');
+    expect(codeTokenStyles.cssText).toContain('--lm-code-constant: var(--lm-color-syntax-constant');
+    expect(codeTokenStyles.cssText).toContain(
+      '--lm-code-attribute: var(--lm-color-syntax-attribute',
+    );
+    expect(codeTokenStyles.cssText).toContain('--lm-code-meta: var(--lm-color-syntax-meta');
   });
 });
