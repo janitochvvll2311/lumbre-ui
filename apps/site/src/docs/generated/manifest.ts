@@ -1870,6 +1870,12 @@ export const components: ComponentDoc[] = [
         "description": "Characters that open completions even without a word prefix, besides\nidentifiers. Defaults to `.`."
       },
       {
+        "name": "diagnostics",
+        "type": "CodeDiagnosticProvider | undefined",
+        "default": "undefined",
+        "description": "Optional diagnostic provider for the built-in textarea engine. External\nadapters own their diagnostics."
+      },
+      {
         "name": "dirty",
         "type": "boolean",
         "default": "false",
@@ -1992,6 +1998,12 @@ export const components: ComponentDoc[] = [
         "description": "Emitted when a completion is accepted. Detail: `{ item, value, position }`."
       },
       {
+        "name": "lm-diagnostic",
+        "type": "",
+        "default": "",
+        "description": "Emitted when diagnostics are recalculated. Detail: `{ diagnostics }`."
+      },
+      {
         "name": "lm-error",
         "type": "",
         "default": "",
@@ -2078,6 +2090,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "One completion option."
+      },
+      {
+        "name": "diagnostic-count",
+        "type": "",
+        "default": "",
+        "description": "Error and warning counters in the status row."
       },
       {
         "name": "dirty",

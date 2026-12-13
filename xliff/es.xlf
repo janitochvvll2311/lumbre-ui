@@ -462,6 +462,58 @@
   <source>Completions</source>
   <target state="translated">Sugerencias</target>
 </trans-unit>
+<trans-unit id="codeEditor.errors">
+  <source>Errors</source>
+  <target state="translated">Errores</target>
+</trans-unit>
+<trans-unit id="codeEditor.warnings">
+  <source>Warnings</source>
+  <target state="translated">Advertencias</target>
+</trans-unit>
+<trans-unit id="codeEditor.info">
+  <source>Info</source>
+  <target state="translated">Información</target>
+</trans-unit>
+<trans-unit id="codeEditor.syntax.unclosed">
+  <source>Unclosed delimiter</source>
+  <target state="translated">Delimitador sin cerrar</target>
+</trans-unit>
+<trans-unit id="codeEditor.syntax.unexpectedClosing">
+  <source>Unexpected closing delimiter</source>
+  <target state="translated">Delimitador de cierre inesperado</target>
+</trans-unit>
+<trans-unit id="codeEditor.syntax.unterminatedComment">
+  <source>Unterminated comment</source>
+  <target state="translated">Comentario sin cerrar</target>
+</trans-unit>
+<trans-unit id="codeEditor.syntax.unterminatedString">
+  <source>Unterminated string</source>
+  <target state="translated">Cadena sin cerrar</target>
+</trans-unit>
+<trans-unit id="codeEditor.syntax.unterminatedAttribute">
+  <source>Unterminated attribute value</source>
+  <target state="translated">Valor de atributo sin cerrar</target>
+</trans-unit>
+<trans-unit id="codeEditor.syntax.unexpectedTag">
+  <source>Unexpected closing tag</source>
+  <target state="translated">Etiqueta de cierre inesperada</target>
+</trans-unit>
+<trans-unit id="codeEditor.syntax.mismatchedTag">
+  <source>Mismatched closing tag</source>
+  <target state="translated">Etiqueta de cierre no coincide</target>
+</trans-unit>
+<trans-unit id="codeEditor.syntax.unclosedTag">
+  <source>Unclosed tag</source>
+  <target state="translated">Etiqueta sin cerrar</target>
+</trans-unit>
+<trans-unit id="codeEditor.syntax.unclosedFence">
+  <source>Unclosed code fence</source>
+  <target state="translated">Bloque de código sin cerrar</target>
+</trans-unit>
+<trans-unit id="codeEditor.syntax.invalidHunk">
+  <source>Invalid diff hunk</source>
+  <target state="translated">Hunk de diff inválido</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

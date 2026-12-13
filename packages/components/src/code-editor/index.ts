@@ -17,6 +17,14 @@ export {
   type CodeEditorTabBehavior,
 } from './code-editor.js';
 export {
+  normalizeCodeDiagnostics,
+  type CodeDiagnostic,
+  type CodeDiagnosticContext,
+  type CodeDiagnosticEventDetail,
+  type CodeDiagnosticProvider,
+  type CodeDiagnosticSeverity,
+} from './diagnostic.js';
+export {
   completionPrefix,
   completionRange,
   filterCodeCompletions,

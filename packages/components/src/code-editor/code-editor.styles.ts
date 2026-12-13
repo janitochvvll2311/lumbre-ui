@@ -78,6 +78,26 @@ export const codeEditorStyles = css`
     line-height: inherit;
   }
 
+  .token.diagnostic {
+    text-decoration-line: underline;
+    text-decoration-skip-ink: none;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .token.diagnostic-error {
+    text-decoration-color: var(--lm-color-danger-text, #b42333);
+  }
+
+  .token.diagnostic-warning {
+    text-decoration-color: var(--lm-color-warning-text, #7a4d0f);
+  }
+
+  .token.diagnostic-info {
+    text-decoration-color: var(--lm-color-accent-text, #2a3f9e);
+  }
+
   .ssr-fallback {
     position: absolute;
     inset: 0;
@@ -243,6 +263,19 @@ export const codeEditorStyles = css`
     color: var(--lm-color-accent, #4666e0);
     font-size: 0.625rem;
     line-height: 1;
+  }
+
+  .status-diagnostic {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .status-diagnostic[data-severity='error'] {
+    color: var(--lm-color-danger-text, #b42333);
+  }
+
+  .status-diagnostic[data-severity='warning'] {
+    color: var(--lm-color-warning-text, #7a4d0f);
   }
 
   .status-language {

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
@@ -7,6 +7,7 @@ import {
   registerCodeHighlighter,
   unregisterCodeHighlighter,
 } from '../code/tokens.js';
+import { syntaxDiagnostics } from './diagnostics/syntax.js';
 import './code-editor.js';
 import type { LmCodeEditor } from './code-editor.js';
 
@@ -78,6 +79,27 @@ describe('lm-code-editor in the browser', () => {
     await editor.updateComplete;
 
     await expectAxeClean();
+  });
+
+  it('has no axe violations with diagnostics in light and dark themes', async () => {
+    const editor = createEditor({
+      value: 'const answer = (1;',
+      language: 'typescript',
+      lineNumbers: true,
+      label: 'Editor with diagnostics',
+      diagnostics: (context) => syntaxDiagnostics(context.value, context.language),
+    });
+    await editor.updateComplete;
+    await vi.waitFor(() =>
+      expect(editor.shadowRoot?.querySelector('.diagnostic-error')).not.toBeNull(),
+    );
+
+    expect(textareaOf(editor).getAttribute('aria-invalid')).toBe('true');
+    for (const theme of ['light', 'dark'] as const) {
+      document.documentElement.dataset.lmTheme = theme;
+      await editor.updateComplete;
+      await expectAxeClean();
+    }
   });
 
   it('aligns the gutter with the textarea line height', async () => {
