@@ -67,9 +67,10 @@ describe('CommandHistory', () => {
 
     const first = history.execute(insert('a', 0), '');
     const second = history.execute(insert('b', 1), first);
+    const third = history.execute(insert('c', 2), second);
 
-    expect(second).toBe('ab');
-    expect(history.undo(second)).toBe('');
+    expect(third).toBe('abc');
+    expect(history.undo(third)).toBe('');
   });
 
   it('discards the redo stack after a new entry', () => {

@@ -13,6 +13,7 @@ export {
   LmCodeEditor,
   type CodeEditorChangeDetail,
   type CodeEditorEolChangeDetail,
+  type CodeEditorHistoryEventDetail,
   type CodeEditorIndentChangeDetail,
   type CodeEditorInputDetail,
   type CodeEditorSaveDetail,

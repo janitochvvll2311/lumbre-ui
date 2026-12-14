@@ -3858,6 +3858,16 @@
             },
             {
               "kind": "field",
+              "name": "history",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Records value and selection edits in an internal command history and\nenables `undo()`/`redo()` plus the usual keyboard shortcuts. When `false`,\nthe editor keeps the native textarea undo stack.",
+              "default": "false"
+            },
+            {
+              "kind": "field",
               "name": "selectionState",
               "type": {
                 "text": "CodeEditorSelection"
@@ -4135,6 +4145,48 @@
             },
             {
               "kind": "field",
+              "name": "historyStack",
+              "type": {
+                "text": "CommandHistory<CodeEditorSnapshot> | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "snapshot",
+              "type": {
+                "text": "CodeEditorSnapshot | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "pendingSnapshot",
+              "type": {
+                "text": "CodeEditorSnapshot | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "restoring",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "typing",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
               "name": "resolvedLanguage",
               "type": {
                 "text": "string"
@@ -4150,6 +4202,54 @@
               },
               "description": "Latest selection information.",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "canUndo",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the internal history has a step to undo.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "canRedo",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the internal history has a step to redo.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "undo",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Reverts the last recorded edit and restores its value and selection.\n\nDoes nothing unless history is enabled."
+            },
+            {
+              "kind": "method",
+              "name": "redo",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Reapplies the last undone edit and restores its value and selection.\n\nDoes nothing unless history is enabled."
+            },
+            {
+              "kind": "method",
+              "name": "clearHistory",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Forgets every recorded step."
             },
             {
               "kind": "field",
@@ -4345,6 +4445,12 @@
             {
               "kind": "field",
               "name": "handleInput",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleBeforeInput",
               "privacy": "private",
               "readonly": true
             },
@@ -4726,6 +4832,91 @@
               ]
             },
             {
+              "kind": "field",
+              "name": "commandHistory",
+              "type": {
+                "text": "CommandHistory<CodeEditorSnapshot> | undefined"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "currentSnapshot",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "CodeEditorSnapshot"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "captureSnapshot",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "recordHistory",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "travel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "forward",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "restoreSnapshot",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "snapshot",
+                  "type": {
+                    "text": "CodeEditorSnapshot"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "emitHistory",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
               "kind": "method",
               "name": "syncStatusSelects",
               "privacy": "private",
@@ -5005,6 +5196,10 @@
             {
               "description": "Emitted when diagnostics are recalculated. Detail: `{ diagnostics }`.",
               "name": "lm-diagnostic"
+            },
+            {
+              "description": "Emitted when undo or redo availability changes. Detail: `{ canUndo, canRedo }`.",
+              "name": "lm-history-change"
             },
             {
               "description": "Emitted when the line-ending selector rewrites the value. Detail: `{ eol, value }`.",
@@ -5978,6 +6173,14 @@
           "name": "CodeEditorEolChangeDetail",
           "declaration": {
             "name": "CodeEditorEolChangeDetail",
+            "module": "./code-editor.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CodeEditorHistoryEventDetail",
+          "declaration": {
+            "name": "CodeEditorHistoryEventDetail",
             "module": "./code-editor.js"
           }
         },
