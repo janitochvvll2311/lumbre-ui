@@ -3,11 +3,16 @@ import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './code.js';
-import { registerCodeHighlighter } from './tokens.js';
-import { typescriptHighlighter } from './highlighters/index.js';
+import { registerCodeHighlighter, unregisterCodeHighlighter } from './tokens.js';
+import { typescriptHighlighter } from './highlighters/js-ts.js';
 import type { LmCode } from './code.js';
 
-registerCodeHighlighter(typescriptHighlighter);
+let disposeHighlighter: (() => void) | undefined;
+
+function useTypeScript(): void {
+  disposeHighlighter?.();
+  disposeHighlighter = registerCodeHighlighter(typescriptHighlighter);
+}
 
 function createCode(options: Partial<LmCode> = {}): LmCode {
   const main = document.createElement('main');
@@ -27,13 +32,33 @@ function scrollerOf(code: LmCode): HTMLElement {
 }
 
 afterEach(() => {
+  disposeHighlighter?.();
+  disposeHighlighter = undefined;
+  unregisterCodeHighlighter('typescript');
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
   document.documentElement.removeAttribute('dir');
 });
 
 describe('lm-code in the browser', () => {
+  it('renders plain text when no highlighter is registered', async () => {
+    const source = 'const answer = 42;\nconsole.log(answer);';
+    const code = createCode({
+      code: source,
+      language: 'typescript',
+      lineNumbers: true,
+      copy: true,
+    });
+    await code.updateComplete;
+
+    const rendered = code.shadowRoot?.querySelector('[part~="code"]');
+    expect(rendered?.textContent).toBe(source);
+    expect(code.shadowRoot?.querySelector('.token')).toBeNull();
+    await expectAxeClean();
+  });
+
   it('has no axe violations in light and dark themes', async () => {
+    useTypeScript();
     const code = createCode({
       code: 'const answer = 42;\nconsole.log(answer);',
       language: 'typescript',
@@ -61,6 +86,7 @@ describe('lm-code in the browser', () => {
   });
 
   it('keeps highlighted tokens at AA contrast in light and dark themes', async () => {
+    useTypeScript();
     const code = createCode({
       code: "interface User {\n  name: string;\n}\n\nconst user: User = { name: 'Ada' };\nconsole.log(user.name);",
       language: 'typescript',
@@ -138,6 +164,7 @@ describe('lm-code in the browser', () => {
   });
 
   it('supports RTL layout and keeps the gutter accessible', async () => {
+    useTypeScript();
     document.documentElement.dir = 'rtl';
     const code = createCode({
       code: 'const answer = 42;',

@@ -7609,6 +7609,44 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/code/highlighters/js-ts.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "javascriptHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          }
+        },
+        {
+          "kind": "variable",
+          "name": "typescriptHighlighter",
+          "type": {
+            "text": "CodeHighlighter"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "javascriptHighlighter",
+          "declaration": {
+            "name": "javascriptHighlighter",
+            "module": "packages/components/src/code/highlighters/js-ts.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "typescriptHighlighter",
+          "declaration": {
+            "name": "typescriptHighlighter",
+            "module": "packages/components/src/code/highlighters/js-ts.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/code/highlighters/jsx.ts",
       "declarations": [
         {
@@ -7765,14 +7803,6 @@
         },
         {
           "kind": "variable",
-          "name": "javascriptHighlighter",
-          "type": {
-            "text": "CodeHighlighter"
-          },
-          "description": "JavaScript highlighter."
-        },
-        {
-          "kind": "variable",
           "name": "jsonHighlighter",
           "type": {
             "text": "CodeHighlighter"
@@ -7811,14 +7841,6 @@
             "text": "CodeHighlighter"
           },
           "description": "SQL highlighter."
-        },
-        {
-          "kind": "variable",
-          "name": "typescriptHighlighter",
-          "type": {
-            "text": "CodeHighlighter"
-          },
-          "description": "TypeScript highlighter."
         },
         {
           "kind": "variable",
