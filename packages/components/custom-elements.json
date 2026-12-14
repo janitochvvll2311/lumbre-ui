@@ -36662,7 +36662,7 @@
               "text": "TerminalAdapter"
             }
           },
-          "description": "Built-in fallback adapter: plain text, no ANSI parsing and no input.\n\nIt renders every chunk as text in a scrollable `<pre>`, so a transport can be\ninspected without pulling an emulator. Use the xterm adapter for interactive\nANSI sessions."
+          "description": "Built-in fallback adapter: plain text, no ANSI parsing and no input.\n\nIt appends every chunk as text in a scrollable `<pre>`, so a transport can be\ninspected without pulling an emulator. Chunks are appended as new text nodes\nso a live region announces only the new output. Control sequences such as\n`\\r` or `\\b` are shown literally; use the xterm adapter for real PTY streams."
         }
       ],
       "exports": [

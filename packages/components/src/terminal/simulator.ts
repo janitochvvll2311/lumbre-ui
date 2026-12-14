@@ -45,6 +45,7 @@ function color(enabled: boolean, code: number, text: string): string {
 export function createTerminalSimulator(options: TerminalSimulatorOptions = {}): TerminalSimulator {
   const prompt = options.prompt ?? '$ ';
   const ansi = options.ansi ?? true;
+  const newline = ansi ? '\r\n' : '\n';
   const listeners = new Set<(data: string) => void>();
   const commands: string[] = [];
   let line = '';
@@ -63,13 +64,13 @@ export function createTerminalSimulator(options: TerminalSimulatorOptions = {}):
   const replaceLine = (next: string): void => {
     line = next;
     if (ansi) emit(`\r\u001b[2K${prompt}${line}`);
-    else emit(`\r${prompt}${line}`);
+    else emit(`${newline}${prompt}${line}`);
   };
 
   const submit = (): void => {
     const submitted = line;
     line = '';
-    emit('\r\n');
+    emit(newline);
     if (!submitted.trim()) {
       printPrompt();
       return;
@@ -80,14 +81,14 @@ export function createTerminalSimulator(options: TerminalSimulatorOptions = {}):
 
     switch (command) {
       case 'help':
-        for (const entry of HELP) emit(`${entry}\r\n`);
+        for (const entry of HELP) emit(`${entry}${newline}`);
         break;
       case 'echo':
-        emit(`${argument}\r\n`);
+        emit(`${argument}${newline}`);
         break;
       case 'history':
         for (const [index, entry] of commands.entries()) {
-          emit(`${color(ansi, 90, String(index + 1).padStart(3))}  ${entry}\r\n`);
+          emit(`${color(ansi, 90, String(index + 1).padStart(3))}  ${entry}${newline}`);
         }
         break;
       case 'clear':
@@ -95,10 +96,10 @@ export function createTerminalSimulator(options: TerminalSimulatorOptions = {}):
         break;
       case 'exit':
         closed = true;
-        emit(`${color(ansi, 90, 'Session closed.')}\r\n`);
+        emit(`${color(ansi, 90, 'Session closed.')}${newline}`);
         return;
       default:
-        emit(`${color(ansi, 31, `sh: ${command}: command not found`)}\r\n`);
+        emit(`${color(ansi, 31, `sh: ${command}: command not found`)}${newline}`);
     }
 
     historyIndex = commands.length;
@@ -127,7 +128,7 @@ export function createTerminalSimulator(options: TerminalSimulatorOptions = {}):
         }
         if (char === '\u0003') {
           line = '';
-          emit('^C\r\n');
+          emit(`^C${newline}`);
           printPrompt();
           index += 1;
           continue;
@@ -135,7 +136,7 @@ export function createTerminalSimulator(options: TerminalSimulatorOptions = {}):
         if (char === '\u007f' || char === '\b') {
           if (line.length > 0) {
             line = line.slice(0, -1);
-            emit('\b \b');
+            if (ansi) emit('\b \b');
           }
           index += 1;
           continue;
@@ -165,7 +166,7 @@ export function createTerminalSimulator(options: TerminalSimulatorOptions = {}):
       listeners.add(listener);
       if (!started) {
         started = true;
-        for (const entry of options.banner ?? []) emit(`${entry}\r\n`);
+        for (const entry of options.banner ?? []) emit(`${entry}${newline}`);
         printPrompt();
       }
       return () => {

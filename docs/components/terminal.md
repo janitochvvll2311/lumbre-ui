@@ -120,7 +120,20 @@ interface TerminalAdapterSession {
 
 `context.write` sends view input to the transport and `context.resize` reports
 the viewport. Output that arrives before an asynchronous mount is buffered and
-flushed when the session is ready.
+flushed when the session is ready. The buffer is capped so a failed or stalled
+mount cannot grow without bound, and it is discarded when the adapter fails.
+
+## Text adapter
+
+`textAdapter()` is the built-in fallback. It appends every chunk as a separate
+text node inside a polite live region, so assistive technology announces only
+the new output and earlier selection is not rebuilt. The internal
+[`lm-scrollbar`](./scrollbar.md) viewport is focusable and supports PageUp,
+PageDown, Home and End.
+
+"Plain text" means literal bytes: it does not interpret ANSI escapes, `\r` or
+`\b`. Use the xterm adapter for real PTY streams; the simulator's
+`{ ansi: false }` mode only emits plain `\n`.
 
 ## xterm adapter
 
@@ -156,8 +169,13 @@ installation hint instead of throwing.
 
 `createTerminalSimulator()` returns an in-memory `TerminalTransport` that echoes
 input, supports backspace, Ctrl+C and ArrowUp/ArrowDown history, and implements
-`help`, `echo`, `history`, `clear` and `exit`. Pass `{ ansi: false }` when using
-the text adapter.
+`help`, `echo`, `history`, `clear` and `exit`.
+
+With the default `{ ansi: true }`, use the xterm adapter. Pass `{ ansi: false }`
+only for plain-text demos: it emits `\n` instead of `\r\n`, but backspace has no
+visual feedback, history prints a new line instead of replacing the current one,
+and `clear` is a no-op. Those commands rewrite or erase the screen, which the
+text adapter does not emulate.
 
 It is a fixture, not a sandbox: do not run untrusted code with it.
 
