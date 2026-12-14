@@ -177,4 +177,93 @@ describe('RouterController', () => {
     await router.goto('/projects/42');
     expect(document.title).toBe('Projects');
   });
+
+  it('records navigation and travels back and forward when history is enabled', async () => {
+    const { router } = createHost({
+      history: true,
+      routes: [
+        { path: '/', render: () => 'Home' },
+        { path: '/a', render: () => 'A' },
+        { path: '/b', render: () => 'B' },
+      ],
+    });
+    await router.ready;
+    expect(router.canGoBack).toBe(false);
+
+    await router.goto('/a');
+    await router.goto('/b');
+    expect(router.canGoBack).toBe(true);
+
+    await router.back();
+    expect(router.path).toBe('/a');
+    expect(router.outlet()).toBe('A');
+    expect(window.location.pathname).toBe('/a');
+    expect(router.canGoForward).toBe(true);
+
+    await router.back();
+    expect(router.path).toBe('/');
+    expect(router.canGoBack).toBe(false);
+
+    await router.forward();
+    expect(router.path).toBe('/a');
+    expect(router.outlet()).toBe('A');
+  });
+
+  it('keeps a single browser entry in history mode', async () => {
+    const start = window.history.length;
+    const { router } = createHost({
+      history: true,
+      routes: [
+        { path: '/', render: () => 'Home' },
+        { path: '/a', render: () => 'A' },
+        { path: '/b', render: () => 'B' },
+      ],
+    });
+    await router.ready;
+
+    await router.goto('/a');
+    await router.goto('/b');
+
+    expect(window.history.length).toBe(start);
+    expect(window.location.pathname).toBe('/b');
+  });
+
+  it('skips replace navigations in history mode', async () => {
+    const { router } = createHost({
+      history: true,
+      routes: [
+        { path: '/', render: () => 'Home' },
+        { path: '/a', render: () => 'A' },
+        { path: '/b', render: () => 'B' },
+      ],
+    });
+    await router.ready;
+
+    await router.goto('/a', { replace: true });
+    await router.goto('/b', { replace: true });
+
+    expect(router.path).toBe('/b');
+    expect(router.canGoBack).toBe(false);
+  });
+
+  it('leaves back and forward inert and pushes browser entries by default', async () => {
+    const start = window.history.length;
+    const { router } = createHost({
+      routes: [
+        { path: '/', render: () => 'Home' },
+        { path: '/a', render: () => 'A' },
+        { path: '/b', render: () => 'B' },
+      ],
+    });
+    await router.ready;
+
+    await router.goto('/a');
+    await router.goto('/b');
+    await router.back();
+
+    expect(window.history.length).toBe(start + 2);
+    expect(router.path).toBe('/b');
+    expect(router.canGoBack).toBe(false);
+    expect(router.canGoForward).toBe(false);
+  });
 });
