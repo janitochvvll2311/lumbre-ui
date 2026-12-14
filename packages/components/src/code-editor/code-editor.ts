@@ -1,6 +1,7 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { createId, defineElement } from '@lumbre-ui/core';
+import { CommandHistory, type HistoryEntry } from '@lumbre-ui/core/history';
 import { msg } from '@lumbre-ui/core/i18n';
 import { EditorShellElement } from '../editor/editor-shell.js';
 import { editorShellStyles } from '../editor/editor-shell.styles.js';
@@ -82,6 +83,30 @@ export interface CodeEditorIndentChangeDetail {
   size: number;
 }
 
+/** Detail of `lm-history-change`. */
+export interface CodeEditorHistoryEventDetail {
+  /** Whether {@link LmCodeEditor.undo} has a step to revert. */
+  canUndo: boolean;
+  /** Whether {@link LmCodeEditor.redo} has a step to reapply. */
+  canRedo: boolean;
+}
+
+/** Editor value and selection captured by one history step. */
+interface CodeEditorSnapshot {
+  value: string;
+  start: number;
+  end: number;
+}
+
+/** Internal history entry that also marks a typing burst for coalescing. */
+interface CodeEditorHistoryEntry extends HistoryEntry<CodeEditorSnapshot> {
+  typing?: boolean;
+  at?: number;
+}
+
+/** Time window in milliseconds that groups consecutive keystrokes. */
+const TYPING_WINDOW = 800;
+
 /**
  * A text and code editor with a built-in textarea engine and pluggable engine
  * adapters.
@@ -147,6 +172,8 @@ export interface CodeEditorIndentChangeDetail {
  * `{ item, value, position }`.
  * @fires lm-diagnostic - Emitted when diagnostics are recalculated. Detail:
  * `{ diagnostics }`.
+ * @fires lm-history-change - Emitted when undo or redo availability changes.
+ * Detail: `{ canUndo, canRedo }`.
  * @fires lm-eol-change - Emitted when the line-ending selector rewrites the
  * value. Detail: `{ eol, value }`.
  * @fires lm-indent-change - Emitted when the indentation selector changes the
@@ -173,6 +200,7 @@ export class LmCodeEditor extends EditorShellElement {
     completions: { attribute: false },
     completionTriggers: { attribute: 'completion-triggers', type: String },
     diagnostics: { attribute: false },
+    history: { attribute: false },
   };
 
   /** Current source value. */
@@ -214,6 +242,12 @@ export class LmCodeEditor extends EditorShellElement {
    * adapters own their diagnostics.
    */
   declare diagnostics: CodeDiagnosticProvider | undefined;
+  /**
+   * Records value and selection edits in an internal command history and
+   * enables `undo()`/`redo()` plus the usual keyboard shortcuts. When `false`,
+   * the editor keeps the native textarea undo stack.
+   */
+  declare history: boolean;
 
   private selectionState: CodeEditorSelection = { start: 0, end: 0, line: 1, column: 1 };
   private initialValue = '';
@@ -247,6 +281,11 @@ export class LmCodeEditor extends EditorShellElement {
   private diagnosticTimer: ReturnType<typeof setTimeout> | undefined;
   private readonly diagnosticSummaryId = createId('lm-code-editor-diagnostics');
   private pendingEolSelection: { start: number; end: number } | undefined;
+  private historyStack: CommandHistory<CodeEditorSnapshot> | undefined;
+  private snapshot: CodeEditorSnapshot | undefined;
+  private pendingSnapshot: CodeEditorSnapshot | undefined;
+  private restoring = false;
+  private typing = false;
 
   constructor() {
     super();
@@ -265,6 +304,7 @@ export class LmCodeEditor extends EditorShellElement {
     this.completions = undefined;
     this.completionTriggers = '.';
     this.diagnostics = undefined;
+    this.history = false;
   }
 
   /** Resolved canonical language id. */
@@ -275,6 +315,42 @@ export class LmCodeEditor extends EditorShellElement {
   /** Latest selection information. */
   get selection(): CodeEditorSelection {
     return { ...this.selectionState };
+  }
+
+  /** Whether the internal history has a step to undo. */
+  get canUndo(): boolean {
+    return this.historyStack?.canUndo ?? false;
+  }
+
+  /** Whether the internal history has a step to redo. */
+  get canRedo(): boolean {
+    return this.historyStack?.canRedo ?? false;
+  }
+
+  /**
+   * Reverts the last recorded edit and restores its value and selection.
+   *
+   * Does nothing unless {@link history} is enabled.
+   */
+  undo(): void {
+    this.travel(false);
+  }
+
+  /**
+   * Reapplies the last undone edit and restores its value and selection.
+   *
+   * Does nothing unless {@link history} is enabled.
+   */
+  redo(): void {
+    this.travel(true);
+  }
+
+  /** Forgets every recorded step. */
+  clearHistory(): void {
+    this.historyStack?.clear();
+    this.snapshot = this.currentSnapshot();
+    this.pendingSnapshot = undefined;
+    this.emitHistory();
   }
 
   /** Dominant line ending detected in the current value. */
@@ -334,7 +410,15 @@ export class LmCodeEditor extends EditorShellElement {
     this.baselineValue = this.initialValue;
     this.dirty = false;
     this.session?.setValue(this.value);
+    this.restoring = true;
+    this.pendingSnapshot = undefined;
+    this.commandHistory?.clear();
+    this.snapshot = { value: this.value, start: 0, end: 0 };
+    this.emitHistory();
     this.requestUpdate();
+    void this.updateComplete.then(() => {
+      this.restoring = false;
+    });
   }
 
   /** Runs the diagnostic provider immediately and refreshes the overlay. */
@@ -541,6 +625,7 @@ export class LmCodeEditor extends EditorShellElement {
             }
             aria-label=${this.label || msg('Code editor', { id: 'codeEditor.label' })}
             @input=${this.handleInput}
+            @beforeinput=${this.handleBeforeInput}
             @change=${this.handleChange}
             @select=${this.handleSelect}
             @keyup=${this.handleKeyup}
@@ -604,15 +689,21 @@ export class LmCodeEditor extends EditorShellElement {
     `;
   }
 
-  private readonly handleInput = (): void => {
+  private readonly handleInput = (event: Event): void => {
     const textarea = this.textarea;
     if (!textarea) return;
 
+    const input = event as InputEvent;
+    this.typing = input.inputType === 'insertText' && (input.data?.length ?? 0) === 1;
     this.value = textarea.value;
     this.dirty = true;
     this.emit('lm-input', { value: this.value, dirty: true });
     this.updateSelectionFromTextarea();
     if (!this.composing && !this.readonly) this.scheduleCompletions();
+  };
+
+  private readonly handleBeforeInput = (): void => {
+    this.captureSnapshot();
   };
 
   private readonly handleEolChange = (event: Event): void => {
@@ -674,6 +765,21 @@ export class LmCodeEditor extends EditorShellElement {
   private readonly handleEditorKeyDown = (event: KeyboardEvent): void => {
     if (event.defaultPrevented || this.readonly) return;
 
+    if (this.history && (event.ctrlKey || event.metaKey) && !event.altKey) {
+      const key = event.key.toLowerCase();
+      if (key === 'z') {
+        event.preventDefault();
+        if (event.shiftKey) this.redo();
+        else this.undo();
+        return;
+      }
+      if (key === 'y') {
+        event.preventDefault();
+        this.redo();
+        return;
+      }
+    }
+
     if (this.completionOpen) {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault();
@@ -733,6 +839,7 @@ export class LmCodeEditor extends EditorShellElement {
     const textarea = this.textarea;
     if (!textarea) return;
 
+    this.captureSnapshot();
     const start = textarea.selectionStart;
     const indent = indentationForNewLine(textarea.value, start, this.indentSize);
     const text = `\n${indent}`;
@@ -974,6 +1081,7 @@ export class LmCodeEditor extends EditorShellElement {
     const item = this.completionItems[index];
     if (!textarea || !item) return;
 
+    this.captureSnapshot();
     const fallback = { start: this.completionStart, end: this.completionEnd };
     const range = completionRange(item.range, textarea.value, fallback);
     const insert = item.insertText ?? item.label;
@@ -1092,6 +1200,96 @@ export class LmCodeEditor extends EditorShellElement {
     this.requestUpdate();
   }
 
+  private get commandHistory(): CommandHistory<CodeEditorSnapshot> | undefined {
+    if (!this.history) return undefined;
+    this.historyStack ??= new CommandHistory<CodeEditorSnapshot>({
+      coalesce: (previous, next) => {
+        const left = previous as CodeEditorHistoryEntry;
+        const right = next as CodeEditorHistoryEntry;
+        return (
+          left.typing === true &&
+          right.typing === true &&
+          (right.at ?? 0) - (left.at ?? 0) <= TYPING_WINDOW
+        );
+      },
+    });
+    return this.historyStack;
+  }
+
+  private currentSnapshot(): CodeEditorSnapshot {
+    return { value: this.value, start: this.selectionState.start, end: this.selectionState.end };
+  }
+
+  private captureSnapshot(): void {
+    const textarea = this.textarea;
+    if (!textarea || !this.commandHistory) return;
+    this.pendingSnapshot = {
+      value: textarea.value,
+      start: textarea.selectionStart,
+      end: textarea.selectionEnd,
+    };
+  }
+
+  private recordHistory(): void {
+    const history = this.commandHistory;
+    if (!history) return;
+
+    const next = this.currentSnapshot();
+    const previous = this.pendingSnapshot ?? this.snapshot;
+    this.pendingSnapshot = undefined;
+    this.snapshot = next;
+    if (!previous || previous.value === next.value) return;
+
+    const now = Date.now();
+    const entry: CodeEditorHistoryEntry = {
+      label: this.typing ? 'type' : 'edit',
+      typing: this.typing,
+      at: now,
+      apply: () => next,
+      revert: () => previous,
+    };
+    this.typing = false;
+    history.execute(entry, previous);
+    this.emitHistory();
+  }
+
+  private travel(forward: boolean): void {
+    const history = this.commandHistory;
+    if (!history) return;
+
+    const current = this.snapshot ?? this.currentSnapshot();
+    const next = forward ? history.redo(current) : history.undo(current);
+    if (next === current) return;
+
+    this.restoreSnapshot(next);
+    this.emitHistory();
+  }
+
+  private restoreSnapshot(snapshot: CodeEditorSnapshot): void {
+    this.restoring = true;
+    this.pendingSnapshot = undefined;
+    this.snapshot = snapshot;
+    this.value = snapshot.value;
+    this.dirty = this.value !== this.baselineValue;
+    this.emit('lm-input', { value: this.value, dirty: this.dirty });
+    this.requestUpdate();
+    void this.updateComplete.then(() => {
+      this.restoring = false;
+      this.setSelection(
+        this.value,
+        Math.min(snapshot.start, this.value.length),
+        Math.min(snapshot.end, this.value.length),
+      );
+    });
+  }
+
+  private emitHistory(): void {
+    this.emit('lm-history-change', {
+      canUndo: this.canUndo,
+      canRedo: this.canRedo,
+    } satisfies CodeEditorHistoryEventDetail);
+  }
+
   private syncStatusSelects(): void {
     const root = this.renderRoot;
     const eol = root.querySelector<HTMLSelectElement>('select[part~="status-eol"]');
@@ -1106,6 +1304,7 @@ export class LmCodeEditor extends EditorShellElement {
     const textarea = this.textarea;
     if (!textarea) return;
 
+    this.captureSnapshot();
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
     const indent = ' '.repeat(normalizeIndentSize(this.indentSize));
@@ -1133,6 +1332,7 @@ export class LmCodeEditor extends EditorShellElement {
     const end = textarea.selectionEnd;
     const pattern = new RegExp(`^ {1,${normalizeIndentSize(this.indentSize)}}`);
 
+    this.captureSnapshot();
     if (start === end) {
       const lineStart = value.lastIndexOf('\n', start - 1) + 1;
       const match = pattern.exec(value.slice(lineStart));
@@ -1304,6 +1504,7 @@ export class LmCodeEditor extends EditorShellElement {
     this.initialized = true;
     this.dirty = false;
     this.updateSelectionFromTextarea();
+    this.snapshot = this.currentSnapshot();
     this.syncScroll();
     void this.setupExternal();
   }
@@ -1312,7 +1513,16 @@ export class LmCodeEditor extends EditorShellElement {
     super.updated(changed);
     this.syncStatusSelects();
 
+    if (changed.has('history')) {
+      if (!this.history) this.historyStack = undefined;
+      this.typing = false;
+      this.pendingSnapshot = undefined;
+      this.snapshot = this.currentSnapshot();
+      this.emitHistory();
+    }
+
     if (this.initialized) {
+      if (changed.has('value') && this.history && !this.restoring) this.recordHistory();
       if (changed.has('dirty') && !this.dirty) {
         this.baselineValue = this.value;
       } else if (changed.has('value') && !this.dirty && this.value !== this.baselineValue) {

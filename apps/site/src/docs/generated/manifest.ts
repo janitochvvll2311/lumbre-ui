@@ -1858,6 +1858,18 @@ export const components: ComponentDoc[] = [
         "description": "Instance engine adapters."
       },
       {
+        "name": "canRedo",
+        "type": "boolean",
+        "default": "",
+        "description": "Whether the internal history has a step to redo."
+      },
+      {
+        "name": "canUndo",
+        "type": "boolean",
+        "default": "",
+        "description": "Whether the internal history has a step to undo."
+      },
+      {
         "name": "completions",
         "type": "CodeCompletionProvider | undefined",
         "default": "undefined",
@@ -1898,6 +1910,12 @@ export const components: ComponentDoc[] = [
         "type": "CodeHighlighter | undefined",
         "default": "undefined",
         "description": "Instance highlighter override."
+      },
+      {
+        "name": "history",
+        "type": "boolean",
+        "default": "false",
+        "description": "Records value and selection edits in an internal command history and\nenables `undo()`/`redo()` plus the usual keyboard shortcuts. When `false`,\nthe editor keeps the native textarea undo stack."
       },
       {
         "name": "indentSize",
@@ -2020,6 +2038,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Emitted when a requested adapter cannot mount."
+      },
+      {
+        "name": "lm-history-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when undo or redo availability changes. Detail: `{ canUndo, canRedo }`."
       },
       {
         "name": "lm-indent-change",

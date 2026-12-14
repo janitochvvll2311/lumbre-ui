@@ -930,4 +930,137 @@ describe('lm-code-editor', () => {
     expect(event.defaultPrevented).toBe(false);
     expect(editor.value).toBe('a');
   });
+
+  it('undoes and redoes programmatic edits when history is enabled', async () => {
+    const editor = createEditor({ history: true });
+    await editor.updateComplete;
+
+    editor.value = 'const a = 1;';
+    await editor.updateComplete;
+    expect(editor.canUndo).toBe(true);
+
+    editor.undo();
+    await editor.updateComplete;
+
+    expect(editor.value).toBe('');
+    expect(editor.canRedo).toBe(true);
+
+    editor.redo();
+    await editor.updateComplete;
+
+    expect(editor.value).toBe('const a = 1;');
+  });
+
+  it('keeps the native undo path when history is disabled', async () => {
+    const editor = createEditor();
+    await editor.updateComplete;
+    editor.value = 'text';
+    await editor.updateComplete;
+
+    const changes = vi.fn();
+    editor.addEventListener('lm-history-change', changes);
+    editor.undo();
+    await editor.updateComplete;
+
+    expect(editor.history).toBe(false);
+    expect(editor.canUndo).toBe(false);
+    expect(editor.value).toBe('text');
+    expect(changes).not.toHaveBeenCalled();
+  });
+
+  it('coalesces a typing burst into one undo step', async () => {
+    const editor = createEditor({ history: true });
+    await editor.updateComplete;
+    const textarea = textareaOf(editor);
+
+    for (const value of ['a', 'ab', 'abc']) {
+      textarea.dispatchEvent(new InputEvent('beforeinput', { bubbles: true, composed: true }));
+      textarea.value = value;
+      textarea.selectionStart = value.length;
+      textarea.selectionEnd = value.length;
+      textarea.dispatchEvent(
+        new InputEvent('input', {
+          data: value.slice(-1),
+          inputType: 'insertText',
+          bubbles: true,
+          composed: true,
+        }),
+      );
+      await editor.updateComplete;
+    }
+
+    editor.undo();
+    await editor.updateComplete;
+
+    expect(editor.value).toBe('');
+  });
+
+  it('restores the caret with the snapshot when undoing', async () => {
+    const editor = createEditor({ history: true, value: 'abc' });
+    await editor.updateComplete;
+    const textarea = textareaOf(editor);
+    textarea.selectionStart = 3;
+    textarea.selectionEnd = 3;
+    textarea.dispatchEvent(new InputEvent('beforeinput', { bubbles: true, composed: true }));
+    textarea.value = 'abcd';
+    textarea.selectionStart = 4;
+    textarea.selectionEnd = 4;
+    textarea.dispatchEvent(
+      new InputEvent('input', {
+        data: 'd',
+        inputType: 'insertText',
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    await editor.updateComplete;
+
+    editor.undo();
+    await editor.updateComplete;
+    await editor.updateComplete;
+
+    expect(editor.value).toBe('abc');
+    expect(textareaOf(editor).selectionStart).toBe(3);
+    expect(textareaOf(editor).selectionEnd).toBe(3);
+  });
+
+  it('handles the undo and redo shortcuts and reports availability', async () => {
+    const editor = createEditor({ history: true, value: 'a' });
+    await editor.updateComplete;
+    editor.value = 'ab';
+    await editor.updateComplete;
+    const changes = vi.fn();
+    editor.addEventListener('lm-history-change', changes);
+    const textarea = textareaOf(editor);
+
+    const undo = pressKey(textarea, { key: 'z', ctrlKey: true });
+    await editor.updateComplete;
+
+    expect(undo.defaultPrevented).toBe(true);
+    expect(editor.value).toBe('a');
+    expect(changes).toHaveBeenCalledWith(
+      expect.objectContaining({ detail: { canUndo: false, canRedo: true } }),
+    );
+
+    pressKey(textarea, { key: 'z', ctrlKey: true, shiftKey: true });
+    await editor.updateComplete;
+
+    expect(editor.value).toBe('ab');
+    expect(editor.canUndo).toBe(true);
+  });
+
+  it('clears the history on reset', async () => {
+    const editor = createEditor({ history: true });
+    await editor.updateComplete;
+    editor.value = 'changed';
+    await editor.updateComplete;
+    expect(editor.canUndo).toBe(true);
+
+    editor.reset();
+    await editor.updateComplete;
+
+    expect(editor.value).toBe('');
+    expect(editor.canUndo).toBe(false);
+    expect(editor.canRedo).toBe(false);
+  });
 });

@@ -33,6 +33,7 @@ const DEFAULT_LIMIT = 100;
 /** Combines several entries into one reversible step. */
 function compose<T>(entries: readonly HistoryEntry<T>[]): HistoryEntry<T> {
   return {
+    ...(entries.at(-1) ?? {}),
     label: entries.at(-1)?.label,
     apply: (state) => entries.reduce((current, entry) => entry.apply(current), state),
     revert: (state) => entries.reduceRight((current, entry) => entry.revert(current), state),

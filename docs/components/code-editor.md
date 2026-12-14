@@ -314,6 +314,7 @@ also uses for Ctrl/Cmd+S and the code editor for completions.
 | —                     | `completions`        | `CodeCompletionProvider` | none       | Opt-in provider for the textarea engine           |
 | `completion-triggers` | `completionTriggers` | `string`                 | `"."`      | Characters that open completions without a prefix |
 | —                     | `diagnostics`        | `CodeDiagnosticProvider` | none       | Opt-in provider for syntax diagnostics            |
+| —                     | `history`            | `boolean`                | `false`    | Opt-in value and selection history                |
 
 ### Methods
 
@@ -321,6 +322,15 @@ also uses for Ctrl/Cmd+S and the code editor for completions.
 - `reset()` restores the initial value and clears `dirty`.
 - `refreshDiagnostics()` re-runs the diagnostic provider immediately.
 - `setLineEnding(eol)` rewrites every line ending in `value` (`lf`, `crlf` or `cr`).
+- `undo()` and `redo()` travel the internal history when `history` is enabled.
+- `clearHistory()` forgets every recorded step.
+- `canUndo` and `canRedo` report availability without a step.
+
+When `history` is `true` the editor records value and selection changes,
+including programmatic writes, in a `CommandHistory` from
+`@lumbre-ui/core/history`; Ctrl/Cmd+Z, Shift+Ctrl/Cmd+Z and Ctrl+Y drive it and
+consecutive keystrokes within 800 ms collapse into one step. With `history` off
+the native textarea undo stack is untouched.
 
 ### Events
 
@@ -330,6 +340,7 @@ also uses for Ctrl/Cmd+S and the code editor for completions.
 - `lm-selection-change`: selection changed. Detail `{ start, end, line, column }`.
 - `lm-completion-insert`: a completion was accepted. Detail `{ item, value, position }`.
 - `lm-diagnostic`: diagnostics recalculated. Detail `{ diagnostics }`.
+- `lm-history-change`: history availability changed. Detail `{ canUndo, canRedo }`.
 - `lm-eol-change`: line endings converted. Detail `{ eol, value }`.
 - `lm-indent-change`: indentation width changed. Detail `{ size }`.
 - `lm-error`: a requested adapter could not mount. Detail `{ adapter }`.

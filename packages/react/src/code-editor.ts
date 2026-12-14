@@ -15,6 +15,7 @@ export const CodeEditor = createComponent({
     onLmSelectionChange: 'lm-selection-change',
     onLmCompletionInsert: 'lm-completion-insert',
     onLmDiagnostic: 'lm-diagnostic',
+    onLmHistoryChange: 'lm-history-change',
     onLmEolChange: 'lm-eol-change',
     onLmIndentChange: 'lm-indent-change',
     onLmError: 'lm-error',
