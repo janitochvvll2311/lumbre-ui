@@ -622,6 +622,18 @@
   <source>Register a chart renderer to draw this chart.</source>
   <target state="translated">Registra un renderer de gráfico para dibujar este gráfico.</target>
 </trans-unit>
+<trans-unit id="sparkline.label">
+  <source>Sparkline</source>
+  <target state="translated">Minigráfico</target>
+</trans-unit>
+<trans-unit id="sparkline.error">
+  <source>Unable to render</source>
+  <target state="translated">No se pudo renderizar</target>
+</trans-unit>
+<trans-unit id="sparkline.empty">
+  <source>No data</source>
+  <target state="translated">Sin datos</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

@@ -33,12 +33,12 @@ message; it never shows a blank surface.
 
 ## Catalog
 
-| Subpath                                       | Renderers                                           | Budget  |
-| --------------------------------------------- | --------------------------------------------------- | ------- |
-| `@lumbre-ui/components/chart`                 | Element, contract, registry, linear and band scales | 5.4 kB  |
-| `@lumbre-ui/components/chart/renderers/xy`    | `line`, `bar`, `area`                               | 1.15 kB |
-| `@lumbre-ui/components/chart/renderers/polar` | `pie`, `donut`                                      | 975 B   |
-| `@lumbre-ui/components/chart/renderers/all`   | Every built-in renderer                             | 1.75 kB |
+| Subpath                                       | Renderers                                           | Budget |
+| --------------------------------------------- | --------------------------------------------------- | ------ |
+| `@lumbre-ui/components/chart`                 | Element, contract, registry, linear and band scales | 6 kB   |
+| `@lumbre-ui/components/chart/renderers/xy`    | `line`, `bar`, `area`                               | 2 kB   |
+| `@lumbre-ui/components/chart/renderers/polar` | `pie`, `donut`                                      | 2 kB   |
+| `@lumbre-ui/components/chart/renderers/all`   | Every built-in renderer                             | 2 kB   |
 
 The site registers the whole catalog in `apps/site/src/playground/playground-app.ts`.
 That is application code: the library modules only export objects.

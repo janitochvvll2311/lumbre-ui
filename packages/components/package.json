@@ -70,6 +70,7 @@
     "./dist/select/index.js",
     "./dist/skeleton/index.js",
     "./dist/slider/index.js",
+    "./dist/sparkline/index.js",
     "./dist/spinner/index.js",
     "./dist/switch/index.js",
     "./dist/table/index.js",
@@ -369,6 +370,10 @@
     "./slider": {
       "types": "./dist/slider/index.d.ts",
       "import": "./dist/slider/index.js"
+    },
+    "./sparkline": {
+      "types": "./dist/sparkline/index.d.ts",
+      "import": "./dist/sparkline/index.js"
     },
     "./spinner": {
       "types": "./dist/spinner/index.d.ts",

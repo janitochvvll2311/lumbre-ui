@@ -60,6 +60,7 @@ export { Scrollbar, type ScrollbarElement } from './scrollbar.js';
 export { Select, type SelectElement } from './select.js';
 export { Skeleton, type SkeletonElement } from './skeleton.js';
 export { Slider, type SliderElement } from './slider.js';
+export { Sparkline, type SparklineElement } from './sparkline.js';
 export { Spinner, type SpinnerElement } from './spinner.js';
 export { Switch, type SwitchElement } from './switch.js';
 export { Tab, type TabElement } from './tab.js';

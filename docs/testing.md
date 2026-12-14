@@ -117,5 +117,7 @@ the number reflects the component code that ships.
 - `bun run size` builds the packages and runs the budget locally.
 - CI runs `bun x size-limit` after the build and fails when an entry exceeds its
   limit.
+- Budgets are even integer kilobytes (`2 kB`, `4 kB`, `8 kB`…), never
+  fractional values, to leave headroom for routine changes.
 - Raise a limit only with a justification in the PR; do not add entries without
   a budget.

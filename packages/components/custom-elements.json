@@ -22689,6 +22689,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/sparkline/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/spinner/index.js"
           }
         },
@@ -36195,6 +36203,306 @@
           "declaration": {
             "name": "LmSlider",
             "module": "packages/components/src/slider/slider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/sparkline/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSparkline",
+          "declaration": {
+            "name": "LmSparkline",
+            "module": "./sparkline.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SparklineType",
+          "declaration": {
+            "name": "SparklineType",
+            "module": "./sparkline.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/sparkline/sparkline.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A compact inline trend with no axes, grid, legend, tooltip or data table.\n\nThe series feeds the shared chart model and scales. Provide `label` or\n`value-label` so assistive technology gets the trend's meaning instead of\nreading the marks. For interactive charts use `lm-chart`.",
+          "name": "LmSparkline",
+          "cssProperties": [
+            {
+              "description": "Inline size of the sparkline.",
+              "name": "--lm-sparkline-width"
+            },
+            {
+              "description": "Block size of the sparkline.",
+              "name": "--lm-sparkline-height"
+            },
+            {
+              "description": "Stroke and bar color.",
+              "name": "--lm-sparkline-color"
+            },
+            {
+              "description": "Area fill color.",
+              "name": "--lm-sparkline-fill"
+            },
+            {
+              "description": "Stroke width.",
+              "name": "--lm-sparkline-stroke"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The SVG drawing surface.",
+              "name": "base"
+            },
+            {
+              "description": "A line, area or bar mark.",
+              "name": "mark"
+            },
+            {
+              "description": "Empty or error message.",
+              "name": "message"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "SparklineType"
+              },
+              "description": "Trend shape: `line`, `area` or `bar`.",
+              "default": "'line'",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "values",
+              "privacy": "public",
+              "type": {
+                "text": "readonly number[]"
+              },
+              "description": "Values from oldest to newest.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the metric or series.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "valueLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional accessible current value or summary; overrides `label`.",
+              "default": "''",
+              "attribute": "value-label"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Lower bound of the value domain.",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Upper bound of the value domain.",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the error message instead of the trend.",
+              "default": "false",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "emptyText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Overrides the empty message.",
+              "default": "''",
+              "attribute": "empty-text"
+            },
+            {
+              "kind": "field",
+              "name": "errorText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Overrides the error message.",
+              "default": "''",
+              "attribute": "error-text"
+            },
+            {
+              "kind": "method",
+              "name": "accessibleName",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "domain",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "[number, number]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "values",
+                  "type": {
+                    "text": "number[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderMarks",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "spec",
+                  "type": {
+                    "text": "ChartSpec"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "SparklineType"
+              },
+              "description": "Trend shape: `line`, `area` or `bar`.",
+              "default": "'line'",
+              "fieldName": "type"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the metric or series.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "value-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional accessible current value or summary; overrides `label`.",
+              "default": "''",
+              "fieldName": "valueLabel"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Lower bound of the value domain.",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Upper bound of the value domain.",
+              "fieldName": "max"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the error message instead of the trend.",
+              "default": "false",
+              "fieldName": "error"
+            },
+            {
+              "name": "empty-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Overrides the empty message.",
+              "default": "''",
+              "fieldName": "emptyText"
+            },
+            {
+              "name": "error-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Overrides the error message.",
+              "default": "''",
+              "fieldName": "errorText"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-sparkline",
+          "customElement": true,
+          "summary": "Inline trend sparkline."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSparkline",
+          "declaration": {
+            "name": "LmSparkline",
+            "module": "packages/components/src/sparkline/sparkline.ts"
           }
         }
       ]

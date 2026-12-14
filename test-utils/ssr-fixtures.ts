@@ -157,6 +157,11 @@ const templates: Record<string, TemplateResult> = {
   >`,
   tab: html`<lm-tab name="one">One</lm-tab>`,
   terminal: html`<lm-terminal label="Terminal"></lm-terminal>`,
+  sparkline: html`<lm-sparkline
+    type="line"
+    label="Revenue trend"
+    .values=${[10, 20, 15, 30, 25]}
+  ></lm-sparkline>`,
   textarea: html`<lm-textarea label="Note" name="note"></lm-textarea>`,
   'time-list': html`<lm-time-list value="09:30" locale="en-US"></lm-time-list>`,
   'time-picker': html`<lm-time-picker

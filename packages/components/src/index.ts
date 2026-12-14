@@ -57,6 +57,7 @@ export * from './scrollbar/index.js';
 export * from './select/index.js';
 export * from './skeleton/index.js';
 export * from './slider/index.js';
+export * from './sparkline/index.js';
 export * from './spinner/index.js';
 export * from './switch/index.js';
 export * from './table/index.js';

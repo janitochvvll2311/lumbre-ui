@@ -65,6 +65,7 @@ export const TABBED_PAGE_SLUGS: ReadonlySet<string> = new Set([
   'components/select',
   'components/skeleton',
   'components/slider',
+  'components/sparkline',
   'components/spinner',
   'components/switch',
   'components/table',

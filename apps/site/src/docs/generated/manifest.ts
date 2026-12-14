@@ -11481,6 +11481,172 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-sparkline",
+    "name": "LmSparkline",
+    "summary": "Inline trend sparkline.",
+    "description": "A compact inline trend with no axes, grid, legend, tooltip or data table.\n\nThe series feeds the shared chart model and scales. Provide `label` or\n`value-label` so assistive technology gets the trend's meaning instead of\nreading the marks. For interactive charts use `lm-chart`.",
+    "attributes": [
+      {
+        "name": "empty-text",
+        "type": "string",
+        "default": "''",
+        "description": "Overrides the empty message."
+      },
+      {
+        "name": "error",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the error message instead of the trend."
+      },
+      {
+        "name": "error-text",
+        "type": "string",
+        "default": "''",
+        "description": "Overrides the error message."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the metric or series."
+      },
+      {
+        "name": "max",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Upper bound of the value domain."
+      },
+      {
+        "name": "min",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Lower bound of the value domain."
+      },
+      {
+        "name": "type",
+        "type": "SparklineType",
+        "default": "'line'",
+        "description": "Trend shape: `line`, `area` or `bar`."
+      },
+      {
+        "name": "value-label",
+        "type": "string",
+        "default": "''",
+        "description": "Optional accessible current value or summary; overrides `label`."
+      }
+    ],
+    "properties": [
+      {
+        "name": "emptyText",
+        "type": "string",
+        "default": "''",
+        "description": "Overrides the empty message."
+      },
+      {
+        "name": "error",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the error message instead of the trend."
+      },
+      {
+        "name": "errorText",
+        "type": "string",
+        "default": "''",
+        "description": "Overrides the error message."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the metric or series."
+      },
+      {
+        "name": "max",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Upper bound of the value domain."
+      },
+      {
+        "name": "min",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Lower bound of the value domain."
+      },
+      {
+        "name": "type",
+        "type": "SparklineType",
+        "default": "'line'",
+        "description": "Trend shape: `line`, `area` or `bar`."
+      },
+      {
+        "name": "valueLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Optional accessible current value or summary; overrides `label`."
+      },
+      {
+        "name": "values",
+        "type": "readonly number[]",
+        "default": "[]",
+        "description": "Values from oldest to newest."
+      }
+    ],
+    "events": [],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The SVG drawing surface."
+      },
+      {
+        "name": "mark",
+        "type": "",
+        "default": "",
+        "description": "A line, area or bar mark."
+      },
+      {
+        "name": "message",
+        "type": "",
+        "default": "",
+        "description": "Empty or error message."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-sparkline-color",
+        "type": "",
+        "default": "",
+        "description": "Stroke and bar color."
+      },
+      {
+        "name": "--lm-sparkline-fill",
+        "type": "",
+        "default": "",
+        "description": "Area fill color."
+      },
+      {
+        "name": "--lm-sparkline-height",
+        "type": "",
+        "default": "",
+        "description": "Block size of the sparkline."
+      },
+      {
+        "name": "--lm-sparkline-stroke",
+        "type": "",
+        "default": "",
+        "description": "Stroke width."
+      },
+      {
+        "name": "--lm-sparkline-width",
+        "type": "",
+        "default": "",
+        "description": "Inline size of the sparkline."
+      }
+    ]
+  },
+  {
     "tagName": "lm-spinner",
     "name": "LmSpinner",
     "summary": "Accessible loading spinner.",
