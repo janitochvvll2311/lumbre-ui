@@ -638,7 +638,7 @@ Estado: **en curso**.
 - [x] Confirmación común de pickers — `confirmation="auto"`: sheet confirma, popover no; `always`/`never` fuerzan el flujo.
 - [x] `lm-phone-input` — teléfono internacional con selector de país, prefijo, formato y validación.
 - [ ] `lm-map` — vista de mapas con capas, marcadores y controles de zoom.
-- [ ] `lm-chart` — gráficos accesibles con ejes, series, tooltip y leyenda.
+- [x] `lm-chart` — gráficos accesibles con ejes, series y leyenda. Un solo elemento con renderers opt-in y registro explícito (`chart/renderers/xy` y `chart/renderers/polar`); sin renderer registrado mantiene la tabla accesible y explica el estado. Ver [ADR 0008](./docs/adr/0008-graficos-extensibles.md).
 - [x] `lm-console` — salida técnica de solo lectura con niveles, `maxLines`, auto-scroll y `role="log"`.
 - [x] `lm-prompt` — línea de comando de una sola línea con resaltado e historial (`PromptHistory`, local o de PTY); no evalúa ni imprime.
 - [x] `@lumbre-ui/core/repl` — `runRepl()` DOM-free con evaluador inyectado, `AbortSignal`, timeout y normalización de salida; la receta compone prompt + consola.
@@ -829,3 +829,4 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-12 | Contenido agnóstico, editores y Markdown L1                | Datos y metadatos con resolvers puros, motores opt-in fuera del agregado, `lm-editor` host sin `value`, `lm-code-editor` con adapters y `lm-markdown` con AST neutral y parser propio L1 |
 | 2026-12-14 | Repositorio en la organización `lumbre-ui`, público        | Branch protection y CodeQL restaurados; trusted publishing reconfigurado para los cinco paquetes publicados. `@lumbre-ui/vue` necesita un primer publish manual antes de crear su trust  |
 | 2026-12-14 | `@lumbre-ui/vue` publicado con trusted publishing          | Primer publish manual de `0.1.1`, placeholder `0.0.0-stage` deprecado y trust de los seis paquetes apuntando a `lumbre-ui/lumbre-ui`                                                     |
+| 2026-12-14 | `lm-chart` con renderers opt-in                            | Un elemento con marco, ejes, leyenda y tabla accesible; tipos en módulos que solo exportan, registro explícito de la app, mapas interactivos como elemento aparte (ADR 0008)             |

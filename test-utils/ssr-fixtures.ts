@@ -20,6 +20,12 @@ const templates: Record<string, TemplateResult> = {
     ><span slot="header">Account</span>
     <p>Body</p></lm-card
   >`,
+  chart: html`<lm-chart
+    type="line"
+    label="Revenue"
+    .categories=${['Q1', 'Q2', 'Q3']}
+    .series=${[{ id: 'alpha', label: 'Alpha', values: [10, 20, 30] }]}
+  ></lm-chart>`,
   checkbox: html`<lm-checkbox>Accept</lm-checkbox>`,
   code: html`<lm-code .code=${'const answer = 42;'} language="typescript"></lm-code>`,
   breadcrumb: html`<lm-breadcrumb

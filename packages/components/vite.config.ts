@@ -24,6 +24,16 @@ export default defineConfig({
         'button/index': fileURLToPath(new URL('./src/button/index.ts', import.meta.url)),
         'calendar/index': fileURLToPath(new URL('./src/calendar/index.ts', import.meta.url)),
         'card/index': fileURLToPath(new URL('./src/card/index.ts', import.meta.url)),
+        'chart/index': fileURLToPath(new URL('./src/chart/index.ts', import.meta.url)),
+        'chart/renderers/xy/index': fileURLToPath(
+          new URL('./src/chart/renderers/xy/index.ts', import.meta.url),
+        ),
+        'chart/renderers/polar/index': fileURLToPath(
+          new URL('./src/chart/renderers/polar/index.ts', import.meta.url),
+        ),
+        'chart/renderers/all/index': fileURLToPath(
+          new URL('./src/chart/renderers/all/index.ts', import.meta.url),
+        ),
         'checkbox/index': fileURLToPath(new URL('./src/checkbox/index.ts', import.meta.url)),
         'code/index': fileURLToPath(new URL('./src/code/index.ts', import.meta.url)),
         'code/highlighters/index': fileURLToPath(

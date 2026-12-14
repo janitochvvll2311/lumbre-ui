@@ -594,6 +594,34 @@
   <source>Install @xterm/xterm to use the xterm adapter.</source>
   <target state="translated">Instala @xterm/xterm para usar el adaptador xterm.</target>
 </trans-unit>
+<trans-unit id="chart.data">
+  <source>Chart data</source>
+  <target state="translated">Datos del gráfico</target>
+</trans-unit>
+<trans-unit id="chart.category">
+  <source>Category</source>
+  <target state="translated">Categoría</target>
+</trans-unit>
+<trans-unit id="chart.x">
+  <source>Value</source>
+  <target state="translated">Valor</target>
+</trans-unit>
+<trans-unit id="chart.legend">
+  <source>Legend</source>
+  <target state="translated">Leyenda</target>
+</trans-unit>
+<trans-unit id="chart.loading">
+  <source>Loading chart data</source>
+  <target state="translated">Cargando datos del gráfico</target>
+</trans-unit>
+<trans-unit id="chart.empty">
+  <source>No data</source>
+  <target state="translated">Sin datos</target>
+</trans-unit>
+<trans-unit id="chart.unsupported">
+  <source>Register a chart renderer to draw this chart.</source>
+  <target state="translated">Registra un renderer de gráfico para dibujar este gráfico.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

@@ -56,3 +56,4 @@ Qué se gana, qué se pierde y qué trabajo implica.
 | [0005](./0005-router.md)                     | Router propio con URLPattern               | Aceptado |
 | [0006](./0006-iconos-propios.md)             | Set de iconos propio                       | Aceptado |
 | [0007](./0007-contenido-agnostico.md)        | Contenido agnóstico, editores y Markdown   | Aceptado |
+| [0008](./0008-graficos-extensibles.md)       | Gráficos extensibles con renderers opt-in  | Aceptado |

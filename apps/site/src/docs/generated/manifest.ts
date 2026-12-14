@@ -1107,6 +1107,243 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-chart",
+    "name": "LmChart",
+    "summary": "Accessible chart with pluggable renderers.",
+    "description": "A chart that renders its marks through registered renderers.\n\nThe element owns the frame, the axes, the legend and the accessible data\ntable. Chart types are opt-in: import a renderer module and register it with\n`registerChartRenderer`. Without a registered renderer the chart still\nexposes its data table and an explanation instead of an empty surface.",
+    "attributes": [
+      {
+        "name": "empty-text",
+        "type": "string",
+        "default": "''",
+        "description": "Overrides the empty message."
+      },
+      {
+        "name": "grid",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows horizontal grid lines."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the chart."
+      },
+      {
+        "name": "legend",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the legend."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows a loading state over the plot."
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "default": "''",
+        "description": "Renderer id, for example `line`, `bar`, `area`, `pie` or `donut`."
+      },
+      {
+        "name": "x-label",
+        "type": "string",
+        "default": "''",
+        "description": "Title of the x axis."
+      },
+      {
+        "name": "x-max",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Upper bound of the x domain."
+      },
+      {
+        "name": "x-min",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Lower bound of the x domain."
+      },
+      {
+        "name": "y-label",
+        "type": "string",
+        "default": "''",
+        "description": "Title of the y axis."
+      },
+      {
+        "name": "y-max",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Upper bound of the y domain."
+      },
+      {
+        "name": "y-min",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Lower bound of the y domain."
+      }
+    ],
+    "properties": [
+      {
+        "name": "categories",
+        "type": "readonly string[]",
+        "default": "[]",
+        "description": "Labels of the categorical x axis."
+      },
+      {
+        "name": "emptyText",
+        "type": "string",
+        "default": "''",
+        "description": "Overrides the empty message."
+      },
+      {
+        "name": "formatValue",
+        "type": "(value: number) => string | undefined",
+        "default": "",
+        "description": "Formats axis ticks, legend values and table cells."
+      },
+      {
+        "name": "grid",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows horizontal grid lines."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the chart."
+      },
+      {
+        "name": "legend",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the legend."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows a loading state over the plot."
+      },
+      {
+        "name": "renderers",
+        "type": "readonly ChartRenderer[]",
+        "default": "[]",
+        "description": "Instance renderers; they take precedence over the global registry."
+      },
+      {
+        "name": "series",
+        "type": "readonly ChartSeries[]",
+        "default": "[]",
+        "description": "Series to plot."
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "default": "''",
+        "description": "Renderer id, for example `line`, `bar`, `area`, `pie` or `donut`."
+      },
+      {
+        "name": "xLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Title of the x axis."
+      },
+      {
+        "name": "xMax",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Upper bound of the x domain."
+      },
+      {
+        "name": "xMin",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Lower bound of the x domain."
+      },
+      {
+        "name": "yLabel",
+        "type": "string",
+        "default": "''",
+        "description": "Title of the y axis."
+      },
+      {
+        "name": "yMax",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Upper bound of the y domain."
+      },
+      {
+        "name": "yMin",
+        "type": "number | undefined",
+        "default": "",
+        "description": "Lower bound of the y domain."
+      }
+    ],
+    "events": [],
+    "slots": [],
+    "parts": [
+      {
+        "name": "axis",
+        "type": "",
+        "default": "",
+        "description": "One axis tick label."
+      },
+      {
+        "name": "axis-title",
+        "type": "",
+        "default": "",
+        "description": "An axis title."
+      },
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The figure."
+      },
+      {
+        "name": "legend",
+        "type": "",
+        "default": "",
+        "description": "The legend list."
+      },
+      {
+        "name": "legend-item",
+        "type": "",
+        "default": "",
+        "description": "One legend entry."
+      },
+      {
+        "name": "mark",
+        "type": "",
+        "default": "",
+        "description": "One data mark."
+      },
+      {
+        "name": "message",
+        "type": "",
+        "default": "",
+        "description": "Empty, loading or unsupported message."
+      },
+      {
+        "name": "plot",
+        "type": "",
+        "default": "",
+        "description": "The drawing surface."
+      },
+      {
+        "name": "table",
+        "type": "",
+        "default": "",
+        "description": "The visually hidden data table."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
     "tagName": "lm-checkbox",
     "name": "LmCheckbox",
     "summary": "Form-associated checkbox with a native input.",

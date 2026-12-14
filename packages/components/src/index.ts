@@ -5,6 +5,7 @@ export * from './breadcrumb/index.js';
 export * from './button/index.js';
 export * from './calendar/index.js';
 export * from './card/index.js';
+export * from './chart/index.js';
 export * from './checkbox/index.js';
 export * from './code/index.js';
 export * from './code-editor/index.js';

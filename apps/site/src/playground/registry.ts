@@ -68,6 +68,7 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
       { id: 'list', title: 'List', description: 'Lista seleccionable con medios y descripciones.' },
       { id: 'tree', title: 'Tree', description: 'Árbol expandible y navegable.' },
       { id: 'table', title: 'Table', description: 'Tabla con columnas, orden y sticky header.' },
+      { id: 'chart', title: 'Chart', description: 'Gráficos accesibles con renderers opt-in.' },
       { id: 'card', title: 'Card', description: 'Superficie con cabecera, cuerpo y pie.' },
       { id: 'empty-state', title: 'Empty state', description: 'Estado vacío con acciones.' },
       { id: 'skeleton', title: 'Skeleton', description: 'Placeholders de carga.' },

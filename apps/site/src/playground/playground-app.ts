@@ -29,6 +29,7 @@ import type {
   LmFilePreview,
   LmFlag,
   FilePreviewRenderer,
+  LmChart,
   LmFormatBytes,
   LmFormatDate,
   LmFormatNumber,
@@ -83,6 +84,9 @@ import '@lumbre-ui/components/breadcrumb';
 import '@lumbre-ui/components/button';
 import '@lumbre-ui/components/calendar';
 import '@lumbre-ui/components/card';
+import '@lumbre-ui/components/chart';
+import { registerChartRenderer } from '@lumbre-ui/components/chart';
+import { allChartRenderers } from '@lumbre-ui/components/chart/renderers/all';
 import '@lumbre-ui/components/checkbox';
 import { registerCodeHighlighter } from '@lumbre-ui/components/code';
 import { createSyntaxDiagnostics } from '@lumbre-ui/components/code-editor/diagnostics';
@@ -161,6 +165,10 @@ if (!app) throw new Error('Missing #app');
 
 for (const highlighter of allHighlighters) {
   registerCodeHighlighter(highlighter);
+}
+
+for (const renderer of allChartRenderers) {
+  registerChartRenderer(renderer);
 }
 
 const CODE_SAMPLES = {
@@ -547,6 +555,40 @@ const demos = `
     <section class="section" data-page="table">
       <h2>Table</h2>
       <lm-table id="demo-table" caption="Team" striped sticky-header></lm-table>
+    </section>
+
+    <section class="section" data-page="chart">
+      <h2>Chart</h2>
+      <div class="demo-controls">
+        <lm-select id="chart-type" label="Chart type" value="bar">
+          <option value="bar">Bar</option>
+          <option value="line">Line</option>
+          <option value="area">Area</option>
+          <option value="pie">Pie</option>
+          <option value="donut">Donut</option>
+        </lm-select>
+        <lm-select id="chart-pattern" label="Pattern" value="solid">
+          <option value="solid">Solid</option>
+          <option value="lines">Lines</option>
+          <option value="dots">Dots</option>
+        </lm-select>
+        <lm-select id="chart-legend" label="Legend" value="yes">
+          <option value="yes">Legend on</option>
+          <option value="no">Legend off</option>
+        </lm-select>
+      </div>
+      <lm-chart
+        id="chart-demo"
+        label="Revenue by quarter"
+        x-label="Quarter"
+        y-label="Revenue"
+        style="margin-block-start: var(--lm-space-4); max-inline-size: 40rem"
+      ></lm-chart>
+      <p id="chart-status" class="muted"></p>
+      <p class="muted">
+        Every type is a renderer registered by this page. Without a renderer the chart keeps its
+        accessible data table and explains the missing engine instead of drawing an empty box.
+      </p>
     </section>
 
     <section class="section" data-page="empty-state">
@@ -6083,6 +6125,41 @@ tableDemo?.addEventListener('lm-sort', (event) => {
   }
   updateTableDemo();
 });
+
+const chartDemo = document.querySelector<LmChart>('#chart-demo');
+const chartType = document.querySelector<LmSelect>('#chart-type');
+const chartPattern = document.querySelector<LmSelect>('#chart-pattern');
+const chartLegend = document.querySelector<LmSelect>('#chart-legend');
+const chartStatus = document.querySelector<HTMLElement>('#chart-status');
+
+const CHART_CATEGORIES = ['Q1', 'Q2', 'Q3', 'Q4'];
+const CHART_SERIES = [
+  { id: 'alpha', label: 'Alpha', values: [12, 18, 9, 24] },
+  { id: 'beta', label: 'Beta', values: [7, 14, 21, 11] },
+];
+
+function updateChartDemo(): void {
+  if (!chartDemo) return;
+  const type = chartType?.value || 'bar';
+  const pattern = (chartPattern?.value || 'solid') as 'solid' | 'lines' | 'dots';
+  chartDemo.type = type;
+  chartDemo.categories = CHART_CATEGORIES;
+  chartDemo.series = CHART_SERIES.map((series, index) => ({
+    ...series,
+    pattern: index === 0 ? 'solid' : pattern,
+  }));
+  chartDemo.legend = chartLegend?.value !== 'no';
+  if (chartStatus) {
+    chartStatus.textContent = `${type} · ${chartDemo.legend ? 'legend on' : 'legend off'} · ${
+      pattern === 'solid' ? 'solid series' : `${pattern} second series`
+    }`;
+  }
+}
+
+for (const select of [chartType, chartPattern, chartLegend]) {
+  select?.addEventListener('lm-change', updateChartDemo);
+}
+updateChartDemo();
 
 const cardDemo = document.querySelector<LmCard>('#card-demo');
 const cardVariant = document.querySelector<LmSelect>('#card-variant');

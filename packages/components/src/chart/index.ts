@@ -1,0 +1,40 @@
+export { LmChart } from './chart.js';
+export {
+  registerChartRenderer,
+  unregisterChartRenderer,
+  getChartRenderers,
+  resolveChartRenderer,
+  type ChartGeometry,
+  type ChartHit,
+  type ChartLegendItem,
+  type ChartMark,
+  type ChartRenderContext,
+  type ChartRenderer,
+  type ChartScales,
+} from './chart-renderer.js';
+export {
+  bandScaleFactory,
+  linearScaleFactory,
+  niceDomain,
+  axisTicks,
+  registerChartScale,
+  unregisterChartScale,
+  getChartScaleFactory,
+  type ChartScale,
+  type ChartScaleFactory,
+  type ChartScaleRequest,
+} from './chart-scale.js';
+export {
+  collectValues,
+  isEmptySpec,
+  isCategorical,
+  positionCount,
+  seriesId,
+  seriesPoints,
+  type ChartPattern,
+  type ChartPoint,
+  type ChartRect,
+  type ChartSeries,
+  type ChartSpec,
+  type ChartFrame,
+} from './chart-model.js';

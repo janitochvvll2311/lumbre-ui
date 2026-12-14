@@ -6,6 +6,7 @@ export { BreadcrumbItem, type BreadcrumbItemElement } from './breadcrumb-item.js
 export { Button, type ButtonElement } from './button.js';
 export { Calendar, type CalendarElement } from './calendar.js';
 export { Card, type CardElement } from './card.js';
+export { Chart, type ChartElement } from './chart.js';
 export { Checkbox, type CheckboxElement } from './checkbox.js';
 export { Code, type CodeElement } from './code.js';
 export { CodeEditor, type CodeEditorElement } from './code-editor.js';
