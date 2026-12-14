@@ -18,7 +18,7 @@
     "@lumbre-ui/tokens": "workspace:*",
     "@xterm/xterm": "6.0.0",
     "lit": "^3.0.0",
-    "marked": "^15",
+    "marked": "^18",
     "parse5": "^8.1.1"
   }
 }
