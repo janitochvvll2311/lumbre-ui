@@ -113,6 +113,7 @@ const loaders: Record<string, () => Promise<SectionModule>> = {
   'layout-primitives': () => import('./sections/layout-primitives.js'),
   list: () => import('./sections/list.js'),
   markdown: () => import('./sections/markdown.js'),
+  'media-player': () => import('./sections/media-player.js'),
   menu: () => import('./sections/menu.js'),
   'page-grid': () => import('./sections/page-grid.js'),
   pagination: () => import('./sections/pagination.js'),

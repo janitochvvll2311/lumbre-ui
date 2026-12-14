@@ -46,6 +46,7 @@ export const TABBED_PAGE_SLUGS: ReadonlySet<string> = new Set([
   'components/keyboard',
   'components/list',
   'components/markdown',
+  'components/media-player',
   'components/menu',
   'components/option',
   'components/page-grid',

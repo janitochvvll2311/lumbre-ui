@@ -124,6 +124,11 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
       },
       { id: 'file-icon', title: 'File icon', description: 'Icono por MIME y extensión.' },
       { id: 'file-preview', title: 'File preview', description: 'Vista previa con renderers.' },
+      {
+        id: 'media-player',
+        title: 'Media player',
+        description: 'Audio y vídeo con controles, capítulos y streaming opt-in.',
+      },
     ],
   },
   {

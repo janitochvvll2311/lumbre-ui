@@ -38,6 +38,7 @@ export * from './input/index.js';
 export * from './keyboard/index.js';
 export * from './list/index.js';
 export * from './markdown/index.js';
+export * from './media-player/index.js';
 export * from './menu/index.js';
 export * from './option/index.js';
 export * from './phone-input/index.js';

@@ -51,6 +51,7 @@
     "./dist/keyboard/index.js",
     "./dist/list/index.js",
     "./dist/markdown/index.js",
+    "./dist/media-player/index.js",
     "./dist/menu/index.js",
     "./dist/option/index.js",
     "./dist/phone-input/index.js",
@@ -307,6 +308,18 @@
       "types": "./dist/markdown/index.d.ts",
       "import": "./dist/markdown/index.js"
     },
+    "./media-player": {
+      "types": "./dist/media-player/index.d.ts",
+      "import": "./dist/media-player/index.js"
+    },
+    "./media-player/hls": {
+      "types": "./dist/media-player/hls.d.ts",
+      "import": "./dist/media-player/hls.js"
+    },
+    "./media-player/dash": {
+      "types": "./dist/media-player/dash.d.ts",
+      "import": "./dist/media-player/dash.js"
+    },
     "./menu": {
       "types": "./dist/menu/index.d.ts",
       "import": "./dist/menu/index.js"
@@ -460,6 +473,8 @@
   "peerDependencies": {
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/xterm": "^6.0.0",
+    "dashjs": "^5.0.0",
+    "hls.js": "^1.5.0",
     "lit": "^3.2.0"
   },
   "peerDependenciesMeta": {
@@ -467,6 +482,12 @@
       "optional": true
     },
     "@xterm/xterm": {
+      "optional": true
+    },
+    "dashjs": {
+      "optional": true
+    },
+    "hls.js": {
       "optional": true
     }
   },

@@ -40,6 +40,7 @@ export { Keyboard, type KeyboardElement } from './keyboard.js';
 export { KeyboardKey, type KeyboardKeyElement } from './keyboard-key.js';
 export { List, type ListElement } from './list.js';
 export { Markdown, type MarkdownElement } from './markdown.js';
+export { MediaPlayer, type MediaPlayerElement } from './media-player.js';
 export { Menu, type MenuElement } from './menu.js';
 export { MenuItem, type MenuItemElement } from './menu-item.js';
 export { Option, type OptionElement } from './option.js';

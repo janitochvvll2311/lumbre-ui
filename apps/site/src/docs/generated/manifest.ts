@@ -7625,6 +7625,449 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-media-player",
+    "name": "LmMediaPlayer",
+    "summary": "Accessible audio and video player with opt-in streaming adapters.",
+    "description": "An accessible audio and video player over native media elements.\n\nThe element renders `<video>` or `<audio>` as the playback surface and adds\nits own keyboard-accessible controls, captions selector, chapters and\nquality selector. Streaming protocols are not bundled: assign an opt-in\nadapter from `@lumbre-ui/components/media-player/hls` or\n`@lumbre-ui/components/media-player/dash`. DRM is out of scope for v1.",
+    "attributes": [
+      {
+        "name": "activeTrack",
+        "type": "number",
+        "default": "-1",
+        "description": "Active text track index, or `-1` when captions are off."
+      },
+      {
+        "name": "autoplay",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts playback automatically when allowed by the browser."
+      },
+      {
+        "name": "chapterIndex",
+        "type": "number",
+        "default": "-1",
+        "description": "Index of the active chapter, or `-1`."
+      },
+      {
+        "name": "controls",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the custom control bar."
+      },
+      {
+        "name": "crossorigin",
+        "type": "string",
+        "default": "''",
+        "description": "CORS mode for cross-origin media and text tracks."
+      },
+      {
+        "name": "currentTime",
+        "type": "number",
+        "default": "0",
+        "description": "Current playback position in seconds."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "default": "0",
+        "description": "Media duration in seconds."
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "default": "''",
+        "description": ""
+      },
+      {
+        "name": "kind",
+        "type": "MediaPlayerKind",
+        "default": "'video'",
+        "description": "Video or audio surface."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the player."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "True while an adapter loads its manifest or media."
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "default": "false",
+        "description": "Loops playback."
+      },
+      {
+        "name": "muted",
+        "type": "boolean",
+        "default": "false",
+        "description": "Mutes the media element."
+      },
+      {
+        "name": "playing",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the media element is currently playing."
+      },
+      {
+        "name": "playsinline",
+        "type": "boolean",
+        "default": "false",
+        "description": "Requests inline playback on mobile browsers."
+      },
+      {
+        "name": "poster",
+        "type": "string",
+        "default": "''",
+        "description": "Poster image URL for video."
+      },
+      {
+        "name": "preload",
+        "type": "MediaPreload",
+        "default": "'metadata'",
+        "description": "Preload strategy forwarded to the media element."
+      },
+      {
+        "name": "quality",
+        "type": "number",
+        "default": "-1",
+        "description": "Selected quality index, or `-1` for automatic selection."
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "default": "''",
+        "description": "Media source URL."
+      },
+      {
+        "name": "volume",
+        "type": "number",
+        "default": "1",
+        "description": "Playback volume between 0 and 1."
+      }
+    ],
+    "properties": [
+      {
+        "name": "activeTrack",
+        "type": "number",
+        "default": "-1",
+        "description": "Active text track index, or `-1` when captions are off."
+      },
+      {
+        "name": "adapter",
+        "type": "MediaAdapter | undefined",
+        "default": "",
+        "description": "Opt-in streaming adapter; `undefined` uses the native media element directly."
+      },
+      {
+        "name": "autoplay",
+        "type": "boolean",
+        "default": "false",
+        "description": "Starts playback automatically when allowed by the browser."
+      },
+      {
+        "name": "chapterIndex",
+        "type": "number",
+        "default": "-1",
+        "description": "Index of the active chapter, or `-1`."
+      },
+      {
+        "name": "chapters",
+        "type": "readonly MediaChapter[]",
+        "default": "[]",
+        "description": "Chapters shown in the chapter selector and emitted as the timeline advances."
+      },
+      {
+        "name": "controls",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the custom control bar."
+      },
+      {
+        "name": "crossOrigin",
+        "type": "string",
+        "default": "''",
+        "description": "CORS mode for cross-origin media and text tracks."
+      },
+      {
+        "name": "currentTime",
+        "type": "number",
+        "default": "0",
+        "description": "Current playback position in seconds."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "default": "0",
+        "description": "Media duration in seconds."
+      },
+      {
+        "name": "kind",
+        "type": "MediaPlayerKind",
+        "default": "'video'",
+        "description": "Video or audio surface."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the player."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "True while an adapter loads its manifest or media."
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "default": "false",
+        "description": "Loops playback."
+      },
+      {
+        "name": "muted",
+        "type": "boolean",
+        "default": "false",
+        "description": "Mutes the media element."
+      },
+      {
+        "name": "playing",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the media element is currently playing."
+      },
+      {
+        "name": "playsinline",
+        "type": "boolean",
+        "default": "false",
+        "description": "Requests inline playback on mobile browsers."
+      },
+      {
+        "name": "poster",
+        "type": "string",
+        "default": "''",
+        "description": "Poster image URL for video."
+      },
+      {
+        "name": "preload",
+        "type": "MediaPreload",
+        "default": "'metadata'",
+        "description": "Preload strategy forwarded to the media element."
+      },
+      {
+        "name": "qualities",
+        "type": "readonly MediaQualityLevel[]",
+        "default": "[]",
+        "description": "Available quality levels reported by the active adapter."
+      },
+      {
+        "name": "quality",
+        "type": "number",
+        "default": "-1",
+        "description": "Selected quality index, or `-1` for automatic selection."
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "default": "''",
+        "description": "Media source URL."
+      },
+      {
+        "name": "tracks",
+        "type": "readonly MediaTrack[]",
+        "default": "[]",
+        "description": "Text tracks rendered as native `<track>` elements."
+      },
+      {
+        "name": "volume",
+        "type": "number",
+        "default": "1",
+        "description": "Playback volume between 0 and 1."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-chapter-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the active chapter changes."
+      },
+      {
+        "name": "lm-ended",
+        "type": "",
+        "default": "",
+        "description": "Emitted when playback reaches the end."
+      },
+      {
+        "name": "lm-error",
+        "type": "CustomEvent",
+        "default": "",
+        "description": "Emitted on playback or adapter errors. Detail: `{ message, code }`."
+      },
+      {
+        "name": "lm-pause",
+        "type": "",
+        "default": "",
+        "description": "Emitted when playback pauses. Detail: `{ currentTime, duration }`."
+      },
+      {
+        "name": "lm-play",
+        "type": "",
+        "default": "",
+        "description": "Emitted when playback starts. Detail: `{ currentTime, duration }`."
+      },
+      {
+        "name": "lm-quality-change",
+        "type": "CustomEvent",
+        "default": "",
+        "description": "Emitted when the selected quality changes."
+      },
+      {
+        "name": "lm-time-update",
+        "type": "",
+        "default": "",
+        "description": "Emitted on time updates. Detail: `{ currentTime, duration }`."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The player wrapper."
+      },
+      {
+        "name": "captions",
+        "type": "",
+        "default": "",
+        "description": "Captions track selector."
+      },
+      {
+        "name": "chapter",
+        "type": "",
+        "default": "",
+        "description": "Current chapter label."
+      },
+      {
+        "name": "chapters",
+        "type": "",
+        "default": "",
+        "description": "Chapter selector."
+      },
+      {
+        "name": "controls",
+        "type": "",
+        "default": "",
+        "description": "The custom control bar."
+      },
+      {
+        "name": "fullscreen",
+        "type": "",
+        "default": "",
+        "description": "Fullscreen button."
+      },
+      {
+        "name": "media",
+        "type": "",
+        "default": "",
+        "description": "The native video or audio element."
+      },
+      {
+        "name": "message",
+        "type": "",
+        "default": "",
+        "description": "Error message."
+      },
+      {
+        "name": "mute",
+        "type": "",
+        "default": "",
+        "description": "Mute toggle."
+      },
+      {
+        "name": "play",
+        "type": "",
+        "default": "",
+        "description": "Play/pause button."
+      },
+      {
+        "name": "progress",
+        "type": "",
+        "default": "",
+        "description": "Seek slider."
+      },
+      {
+        "name": "quality",
+        "type": "",
+        "default": "",
+        "description": "Streaming quality selector."
+      },
+      {
+        "name": "time",
+        "type": "",
+        "default": "",
+        "description": "Current and total time."
+      },
+      {
+        "name": "volume",
+        "type": "",
+        "default": "",
+        "description": "Volume slider."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-media-accent",
+        "type": "",
+        "default": "",
+        "description": "Accent color for controls and focus."
+      },
+      {
+        "name": "--lm-media-bg",
+        "type": "",
+        "default": "",
+        "description": "Surface background behind the media."
+      },
+      {
+        "name": "--lm-media-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-media-fg",
+        "type": "",
+        "default": "",
+        "description": "Surface foreground."
+      },
+      {
+        "name": "--lm-media-font",
+        "type": "",
+        "default": "",
+        "description": "Font family."
+      },
+      {
+        "name": "--lm-media-max-block",
+        "type": "",
+        "default": "",
+        "description": "Maximum block size of the video."
+      },
+      {
+        "name": "--lm-media-radius",
+        "type": "",
+        "default": "",
+        "description": "Corner radius."
+      }
+    ]
+  },
+  {
     "tagName": "lm-menu",
     "name": "LmMenu",
     "summary": "Navigation menu with adaptive presentation and nested submenus.",
