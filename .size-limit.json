@@ -104,7 +104,7 @@
   {
     "name": "lm-checkbox",
     "path": "packages/components/dist/checkbox/index.js",
-    "limit": "2.4 kB",
+    "limit": "2.3 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
