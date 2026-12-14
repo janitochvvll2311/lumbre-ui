@@ -35,13 +35,13 @@ message; it never shows a blank surface.
 
 | Subpath                                            | Renderers                                                  | Budget |
 | -------------------------------------------------- | ---------------------------------------------------------- | ------ |
-| `@lumbre-ui/components/chart`                      | Element, contract, registry, linear and band scales        | 7200 B |
-| `@lumbre-ui/components/chart/renderers/xy`         | `line`, `bar`, `area`                                      | 1400 B |
-| `@lumbre-ui/components/chart/renderers/polar`      | `pie`, `donut`                                             | 976 B  |
+| `@lumbre-ui/components/chart`                      | Element, contract, registry, linear and band scales        | 8 kB   |
+| `@lumbre-ui/components/chart/renderers/xy`         | `line`, `bar`, `area`                                      | 2 kB   |
+| `@lumbre-ui/components/chart/renderers/polar`      | `pie`, `donut`                                             | 2 kB   |
 | `@lumbre-ui/components/chart/renderers/heatmap`    | `heatmap`                                                  | 976 B  |
-| `@lumbre-ui/components/chart/renderers/choropleth` | `choropleth` (polígonos proyectados con proyección opt-in) | 1600 B |
-| `@lumbre-ui/components/chart/projections`          | `equirectangularProjection`, `mercatorProjection`          | 500 B  |
-| `@lumbre-ui/components/chart/renderers/all`        | Every built-in renderer                                    | 3300 B |
+| `@lumbre-ui/components/chart/renderers/choropleth` | `choropleth` (polígonos proyectados con proyección opt-in) | 2 kB   |
+| `@lumbre-ui/components/chart/projections`          | `equirectangularProjection`, `mercatorProjection`          | 2 kB   |
+| `@lumbre-ui/components/chart/renderers/all`        | Every built-in renderer                                    | 4 kB   |
 
 The site registers the whole catalog in `apps/site/src/playground/sections/chart.ts`.
 That is application code: the library modules only export objects.
