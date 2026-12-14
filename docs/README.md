@@ -23,6 +23,7 @@ The same pages are published by `apps/site` (`bun run dev`, route `/docs`), whic
 - [Component catalog](./component-catalog.md) — usage, composition and keep/drop review.
 - [Markdown conformance](./markdown-conformance.md) — L1 scope and the L2/L3 roadmap.
 - [Table ↔ cards recipe](./recipes/table-cards.md) — responsive switch from a table to cards.
+- [REPL recipe](./recipes/repl.md) — prompt, console and an injected evaluator.
 - [Core](./core.md)
 - [Router](./router.md)
 - [React](./react.md)
@@ -76,6 +77,7 @@ The same pages are published by `apps/site` (`bun run dev`, route `/docs`), whic
 - [Panel group](./components/panel-group.md)
 - [Popover](./components/popover.md)
 - [Progress](./components/progress.md)
+- [Prompt](./components/prompt.md)
 - [Radio](./components/radio.md)
 - [Radio group](./components/radio-group.md)
 - [Relative time](./components/relative-time.md)

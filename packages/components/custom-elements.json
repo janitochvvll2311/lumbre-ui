@@ -20915,6 +20915,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/prompt/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/radio/index.js"
           }
         },
@@ -20932,14 +20940,6 @@
           "declaration": {
             "name": "*",
             "module": "packages/components/src/relative-time/index.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "packages/components/src/repl/index.js"
           }
         },
         {
@@ -29153,6 +29153,452 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/prompt/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPrompt",
+          "declaration": {
+            "name": "LmPrompt",
+            "module": "./prompt.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PromptInputDetail",
+          "declaration": {
+            "name": "PromptInputDetail",
+            "module": "./prompt.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PromptSubmitDetail",
+          "declaration": {
+            "name": "PromptSubmitDetail",
+            "module": "./prompt.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/prompt/prompt.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A single-line command prompt with highlighting and input history.\n\nThe prompt owns no evaluation and no output: it emits `lm-submit` and lets the\napp decide what to run and where to print. History is a\nPromptHistory, so it can be local, backed by a PTY or a mix.",
+          "name": "LmPrompt",
+          "cssParts": [
+            {
+              "description": "Prompt row.",
+              "name": "base"
+            },
+            {
+              "description": "Prefix glyph.",
+              "name": "prompt"
+            },
+            {
+              "description": "Input and highlight wrapper.",
+              "name": "field"
+            },
+            {
+              "description": "Highlighted value overlay.",
+              "name": "highlight"
+            },
+            {
+              "description": "Native input.",
+              "name": "input"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current input.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "prompt",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Prefix glyph or text, for example `$`.",
+              "default": "''",
+              "attribute": "prompt"
+            },
+            {
+              "kind": "field",
+              "name": "language",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Language used for highlighting the input.",
+              "default": "''",
+              "attribute": "language"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the input.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "history",
+              "privacy": "public",
+              "type": {
+                "text": "PromptHistory | undefined"
+              },
+              "description": "History source. Defaults to an internal local list.",
+              "default": "undefined"
+            },
+            {
+              "kind": "field",
+              "name": "historyLimit",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum local history entries. Defaults to `100`.",
+              "default": "100",
+              "attribute": "history-limit"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables editing and history navigation.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "localHistory",
+              "type": {
+                "text": "LocalPromptHistory | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "unsubscribe",
+              "type": {
+                "text": "(() => void) | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "cursor",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "draft",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "composing",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "submit",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Submits the current value and records it in the history."
+            },
+            {
+              "kind": "method",
+              "name": "previous",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "description": "Replaces the input with the previous history entry."
+            },
+            {
+              "kind": "method",
+              "name": "next",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "description": "Moves forward through history, ending at the current draft."
+            },
+            {
+              "kind": "method",
+              "name": "clearHistory",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "description": "Forgets every recorded entry."
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the input."
+            },
+            {
+              "kind": "field",
+              "name": "historySource",
+              "type": {
+                "text": "PromptHistory"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "readEntries",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<readonly string[]>"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "remember",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "resetNavigation",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "highlight",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleInput",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleScroll",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCompositionStart",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCompositionEnd",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "renderHighlight",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted on every edit. Detail: `{ value }`.",
+              "name": "lm-input"
+            },
+            {
+              "description": "Emitted on Enter. Detail: `{ value }`.",
+              "name": "lm-submit"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current input.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "prompt",
+              "type": {
+                "text": "string"
+              },
+              "description": "Prefix glyph or text, for example `$`.",
+              "default": "''",
+              "fieldName": "prompt"
+            },
+            {
+              "name": "language",
+              "type": {
+                "text": "string"
+              },
+              "description": "Language used for highlighting the input.",
+              "default": "''",
+              "fieldName": "language"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the input.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "history-limit",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum local history entries. Defaults to `100`.",
+              "default": "100",
+              "fieldName": "historyLimit"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables editing and history navigation.",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-prompt",
+          "customElement": true,
+          "summary": "Highlighted single-line prompt with history."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmPrompt",
+          "declaration": {
+            "name": "LmPrompt",
+            "module": "packages/components/src/prompt/prompt.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/radio-group/index.ts",
       "declarations": [],
       "exports": [
@@ -30601,414 +31047,6 @@
           "declaration": {
             "name": "LmRelativeTime",
             "module": "packages/components/src/relative-time/relative-time.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/repl/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmRepl",
-          "declaration": {
-            "name": "LmRepl",
-            "module": "./repl.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ReplErrorDetail",
-          "declaration": {
-            "name": "ReplErrorDetail",
-            "module": "./repl.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ReplEvaluateContext",
-          "declaration": {
-            "name": "ReplEvaluateContext",
-            "module": "./repl.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ReplEvaluator",
-          "declaration": {
-            "name": "ReplEvaluator",
-            "module": "./repl.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ReplResultDetail",
-          "declaration": {
-            "name": "ReplResultDetail",
-            "module": "./repl.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ReplRunDetail",
-          "declaration": {
-            "name": "ReplRunDetail",
-            "module": "./repl.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "packages/components/src/repl/repl.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "code"
-        },
-        {
-          "kind": "class",
-          "description": "A REPL surface composed from `lm-code-editor` and `lm-console`.\n\nThe evaluator is injected: the component ships no language runtime, worker or\nsandbox. Every run is recorded in a `CommandHistory` of value and output, so\n`undo()` restores the previous submission and its output.",
-          "name": "LmRepl",
-          "cssParts": [
-            {
-              "description": "Layout wrapper.",
-              "name": "base"
-            },
-            {
-              "description": "Input editor.",
-              "name": "editor"
-            },
-            {
-              "description": "Action row.",
-              "name": "toolbar"
-            },
-            {
-              "description": "Run button.",
-              "name": "run"
-            },
-            {
-              "description": "Clear button.",
-              "name": "clear"
-            },
-            {
-              "description": "Output console.",
-              "name": "output"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "value",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Current input.",
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "language",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Language passed to the editor.",
-              "default": "''",
-              "attribute": "language"
-            },
-            {
-              "kind": "field",
-              "name": "evaluator",
-              "privacy": "public",
-              "type": {
-                "text": "ReplEvaluator | undefined"
-              },
-              "description": "Injected evaluator. Without one, `run()` does nothing.",
-              "default": "undefined"
-            },
-            {
-              "kind": "field",
-              "name": "timeout",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "Milliseconds before an evaluation is aborted; zero disables the limit.",
-              "default": "5000",
-              "attribute": "timeout"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the editor and output region.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "busy",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether an evaluation is running.",
-              "default": "false",
-              "attribute": "busy",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "history",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new CommandHistory<ReplSnapshot>()"
-            },
-            {
-              "kind": "field",
-              "name": "snapshot",
-              "type": {
-                "text": "ReplSnapshot"
-              },
-              "privacy": "private",
-              "default": "{ code: '', lines: [] }"
-            },
-            {
-              "kind": "field",
-              "name": "canUndo",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether `undo()` has a run to restore.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "canRedo",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether `redo()` has a run to restore.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "run",
-              "return": {
-                "type": {
-                  "text": "Promise<void>"
-                }
-              },
-              "description": "Evaluates the current value. Does nothing without an evaluator."
-            },
-            {
-              "kind": "method",
-              "name": "clear",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Empties the output and the recorded runs."
-            },
-            {
-              "kind": "method",
-              "name": "undo",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Restores the previous submission and its output."
-            },
-            {
-              "kind": "method",
-              "name": "redo",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Reapplies the next submission and its output."
-            },
-            {
-              "kind": "method",
-              "name": "resetHistory",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Forgets the recorded runs without clearing the output."
-            },
-            {
-              "kind": "method",
-              "name": "record",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "before",
-                  "type": {
-                    "text": "ReplSnapshot"
-                  }
-                },
-                {
-                  "name": "after",
-                  "type": {
-                    "text": "ReplSnapshot"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "travel",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "next",
-                  "type": {
-                    "text": "ReplSnapshot"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "currentSnapshot",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "ReplSnapshot"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "editor",
-              "type": {
-                "text": "LmCodeEditor | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "output",
-              "type": {
-                "text": "LmConsole | null"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleInput",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "handleRunKey",
-              "privacy": "private",
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when an evaluation starts. Detail: `{ code }`.",
-              "name": "lm-repl-run"
-            },
-            {
-              "description": "Emitted after a successful evaluation. Detail: `{ code, value }`.",
-              "name": "lm-repl-result"
-            },
-            {
-              "description": "Emitted on failure or timeout. Detail: `{ code, message, timedOut }`.",
-              "name": "lm-repl-error"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Current input.",
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "language",
-              "type": {
-                "text": "string"
-              },
-              "description": "Language passed to the editor.",
-              "default": "''",
-              "fieldName": "language"
-            },
-            {
-              "name": "timeout",
-              "type": {
-                "text": "number"
-              },
-              "description": "Milliseconds before an evaluation is aborted; zero disables the limit.",
-              "default": "5000",
-              "fieldName": "timeout"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Accessible name for the editor and output region.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "busy",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether an evaluation is running.",
-              "default": "false",
-              "fieldName": "busy"
-            }
-          ],
-          "superclass": {
-            "name": "LumbreElement",
-            "package": "@lumbre-ui/core"
-          },
-          "tagName": "lm-repl",
-          "customElement": true,
-          "summary": "Evaluator-driven REPL over the code editor and console."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "LmRepl",
-          "declaration": {
-            "name": "LmRepl",
-            "module": "packages/components/src/repl/repl.ts"
           }
         }
       ]

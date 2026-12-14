@@ -78,17 +78,18 @@ for modal search compose `lm-dialog` + `lm-input` + `lm-list`.
 
 ## Overlays and feedback
 
-| Tag              | Use                                            | Composes with           | Decision |
-| ---------------- | ---------------------------------------------- | ----------------------- | -------- |
-| `lm-tooltip`     | Short, non-interactive description             | Any trigger             | Keep     |
-| `lm-popover`     | Generic anchored surface with dialog semantics | Forms, lists, menus     | Keep     |
-| `lm-dialog`      | Centered modal decision surface                | Forms, tables, details  | Keep     |
-| `lm-drawer`      | Side or bottom modal panel                     | Forms, filters, details | Keep     |
-| `lm-toast`       | Transient global notification                  | App shell               | Keep     |
-| `lm-alert`       | Inline semantic message                        | Forms, cards, pages     | Keep     |
-| `lm-progress`    | Determinate or indeterminate progress          | Tables, uploads         | Keep     |
-| `lm-skeleton`    | Loading placeholder shapes                     | Lists, tables, cards    | Keep     |
-| `lm-empty-state` | Empty or zero-results message                  | Tables, lists, search   | Keep     |
+| Tag              | Use                                            | Composes with           | Decision            |
+| ---------------- | ---------------------------------------------- | ----------------------- | ------------------- |
+| `lm-tooltip`     | Short, non-interactive description             | Any trigger             | Keep                |
+| `lm-popover`     | Generic anchored surface with dialog semantics | Forms, lists, menus     | Keep                |
+| `lm-dialog`      | Centered modal decision surface                | Forms, tables, details  | Keep                |
+| `lm-drawer`      | Side or bottom modal panel                     | Forms, filters, details | Keep                |
+| `lm-toast`       | Transient global notification                  | App shell               | Keep                |
+| `lm-alert`       | Inline semantic message                        | Forms, cards, pages     | Keep                |
+| `lm-progress`    | Determinate or indeterminate progress          | Tables, uploads         | Keep                |
+| `lm-prompt`      | Single-line command prompt with history        | REPL recipes, tools     | Keep (experimental) |
+| `lm-skeleton`    | Loading placeholder shapes                     | Lists, tables, cards    | Keep                |
+| `lm-empty-state` | Empty or zero-results message                  | Tables, lists, search   | Keep                |
 
 `lm-dropdown` was dropped. Use `lm-select` for rich single selection and
 `lm-menu` for action lists.

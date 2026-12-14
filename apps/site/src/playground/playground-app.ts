@@ -48,7 +48,7 @@ import type {
   LmProgress,
   LmRadioGroup,
   LmRelativeTime,
-  LmRepl,
+  LmPrompt,
   LmRow,
   LmScrollbar,
   LmSelect,
@@ -90,7 +90,7 @@ import '@lumbre-ui/components/code';
 import '@lumbre-ui/components/code-editor';
 import '@lumbre-ui/components/color-picker';
 import '@lumbre-ui/components/console';
-import '@lumbre-ui/components/repl';
+import '@lumbre-ui/components/prompt';
 import '@lumbre-ui/components/editor';
 import '@lumbre-ui/components/color-swatch';
 import '@lumbre-ui/components/date-picker';
@@ -1315,14 +1315,16 @@ const demos = `
       ></lm-console>
     </section>
 
-    <section class="section" data-page="repl">
-      <h2>REPL</h2>
-      <lm-repl
-        id="repl-demo"
-        language="javascript"
-        label="REPL demo"
+    <section class="section" data-page="prompt">
+      <h2>Prompt</h2>
+      <lm-prompt
+        id="prompt-demo"
+        prompt="$"
+        language="shell"
+        label="Shell command"
         style="margin-block-start: var(--lm-space-4)"
-      ></lm-repl>
+      ></lm-prompt>
+      <p id="prompt-status" class="muted"></p>
     </section>
 
     <section class="section" data-page="flag">
@@ -4650,10 +4652,16 @@ consoleWrite?.addEventListener('click', () => {
 });
 consoleClear?.addEventListener('click', () => consoleDemo?.clear());
 
-const replDemo = document.querySelector<LmRepl>('#repl-demo');
-if (replDemo) {
-  replDemo.value = 'const answer = 6 * 7;';
-  replDemo.evaluator = ({ code }) => `Read ${code.length} characters. Wire a real evaluator.`;
+const promptDemo = document.querySelector<LmPrompt>('#prompt-demo');
+const promptStatus = document.querySelector<HTMLElement>('#prompt-status');
+if (promptDemo) {
+  promptDemo.value = 'ls -la';
+  promptDemo.addEventListener('lm-submit', (event) => {
+    if (promptStatus) {
+      const detail = (event as CustomEvent<{ value: string }>).detail;
+      promptStatus.textContent = `Submitted ${detail.value.length} characters`;
+    }
+  });
 }
 
 const SVG_SAMPLE = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">

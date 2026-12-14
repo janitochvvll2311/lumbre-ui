@@ -112,6 +112,7 @@ const templates: Record<string, TemplateResult> = {
     ></lm-panel-group
   >`,
   progress: html`<lm-progress label="Upload" value="40"></lm-progress>`,
+  prompt: html`<lm-prompt .value=${'echo hi'} prompt="$"></lm-prompt>`,
   popover: html`<lm-popover
     ><button slot="trigger">Filters</button>
     <div>Content</div></lm-popover
@@ -122,7 +123,6 @@ const templates: Record<string, TemplateResult> = {
     ><lm-radio value="a">A</lm-radio><lm-radio value="b">B</lm-radio></lm-radio-group
   >`,
   'relative-time': html`<lm-relative-time date="2024-01-01T00:00:00Z"></lm-relative-time>`,
-  repl: html`<lm-repl .value=${'1 + 1'}></lm-repl>`,
   scrollbar: html`<lm-scrollbar label="Log"><p>Entry</p></lm-scrollbar>`,
   select: html`<lm-select label="Plan" name="plan"
     ><option value="a">A</option>

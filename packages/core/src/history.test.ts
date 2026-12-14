@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { CommandHistory, type HistoryEntry } from '@lumbre-ui/core/history';
+import { CommandHistory, LocalPromptHistory, type HistoryEntry } from '@lumbre-ui/core/history';
 
 function insert(text: string, at: number): HistoryEntry<string> {
   return {
@@ -175,5 +175,49 @@ describe('CommandHistory', () => {
 
     expect(initial).toEqual(['a']);
     expect(next).toEqual(['a', 'b']);
+  });
+});
+
+describe('LocalPromptHistory', () => {
+  it('records submitted entries oldest first and ignores empty lines', () => {
+    const history = new LocalPromptHistory();
+
+    history.add('one');
+    history.add('two');
+    history.add('');
+
+    expect(history.entries()).toEqual(['one', 'two']);
+  });
+
+  it('trims the oldest entries when the limit is reached', () => {
+    const history = new LocalPromptHistory({ limit: 2 });
+
+    history.add('one');
+    history.add('two');
+    history.add('three');
+
+    expect(history.entries()).toEqual(['two', 'three']);
+  });
+
+  it('clears and notifies subscribers', () => {
+    const history = new LocalPromptHistory();
+    const listener = vi.fn();
+    const unsubscribe = history.subscribe(listener);
+
+    history.add('a');
+    history.clear();
+    expect(listener).toHaveBeenCalledTimes(2);
+    expect(history.entries()).toEqual([]);
+
+    unsubscribe();
+    history.add('b');
+    expect(listener).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps every entry when the limit is not positive', () => {
+    const history = new LocalPromptHistory({ limit: 0 });
+    for (const entry of ['a', 'b', 'c']) history.add(entry);
+
+    expect(history.entries()).toEqual(['a', 'b', 'c']);
   });
 });

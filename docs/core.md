@@ -674,6 +674,41 @@ timers, so the same core serves an editor, a router or any other command source.
 step. `coalesce(previous, next)` merges a burst of entries into the previous one
 when it returns `true`.
 
+### Prompt history
+
+`@lumbre-ui/core/history` also exports the list contract used by `lm-prompt`:
+
+```ts
+import { LocalPromptHistory, type PromptHistory } from '@lumbre-ui/core/history';
+
+const history = new LocalPromptHistory({ limit: 200 });
+history.add('git status');
+history.entries(); // ['git status']
+```
+
+`PromptHistory` is `entries()` (oldest first), `add()`, optional `clear()` and
+optional `subscribe()`. It is a list rather than a reversible stack, so a PTY or
+remote source can implement it asynchronously; `lm-prompt` falls back to
+`LocalPromptHistory` when no source is passed.
+
+### Repl core
+
+`@lumbre-ui/core/repl` runs an injected evaluator without rendering:
+
+```ts
+import { runRepl } from '@lumbre-ui/core/repl';
+
+const outcome = await runRepl({
+  code: '1 + 1',
+  timeout: 5000,
+  evaluator: ({ signal }) => evaluate(code, { signal }),
+});
+```
+
+`runRepl()` passes an `AbortSignal`, aborts on timeout or a parent signal, and
+returns `{ ok, lines, value?, error?, timedOut }` with strings, `{ text, level }`
+lines and arrays normalized. It is not a sandbox and keeps no history.
+
 ## Utilities
 
 | Utility                         | Description                            |

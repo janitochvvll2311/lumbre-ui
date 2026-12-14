@@ -639,13 +639,16 @@ Estado: **en curso**.
 - [x] `lm-phone-input` — teléfono internacional con selector de país, prefijo, formato y validación.
 - [ ] `lm-map` — vista de mapas con capas, marcadores y controles de zoom.
 - [ ] `lm-chart` — gráficos accesibles con ejes, series, tooltip y leyenda.
-- [ ] `lm-repl` — REPL interactivo sobre `lm-code-editor` con salida incremental; evaluador inyectado (worker o servidor), sin motor incluido, con timeouts y política de sandbox documentados. Debe reutilizar `@lumbre-ui/core/history` (`CommandHistory`) para el historial de entrada y de evaluación, sin duplicar el undo/redo del editor.
-- [ ] `lm-terminal` / `lm-console` — familia de salida técnica. Reparto y nombres pendientes: `lm-terminal` para una sesión ANSI/PTY y `lm-console` para un flujo de logs por niveles. `lm-shell` se reserva para una composición de app shell o se descarta para no confundirlo con un proceso de shell.
-- [ ] `lm-keyboard` — teclado en pantalla táctil o ayuda de atajos; alcance y nombre pendientes. Si es una ayuda de teclas, el nombre preferido es `lm-kbd`; `lm-keyboard` se reserva para entrada virtual.
+- [x] `lm-console` — salida técnica de solo lectura con niveles, `maxLines`, auto-scroll y `role="log"`.
+- [x] `lm-prompt` — línea de comando de una sola línea con resaltado e historial (`PromptHistory`, local o de PTY); no evalúa ni imprime.
+- [x] `@lumbre-ui/core/repl` — `runRepl()` DOM-free con evaluador inyectado, `AbortSignal`, timeout y normalización de salida; la receta compone prompt + consola.
+- [ ] `lm-terminal` — host fino para sesiones ANSI/PTY con transporte inyectado y adapter opcional de xterm.js (peer opcional en subpath). Historial desde el PTY con fallback local en `PromptHistory`. Pendiente de RFC.
+- [ ] `lm-keyboard` / `lm-keyboard-key` — teclado interactivo con teclas declarativas, roving focus, `toggle`/`pressed` y navegación por flechas/Home/End.
 - [ ] `lm-vector-editor` / `lm-svg-editor` — edición vectorial. Alcance a decidir antes del RFC: `lm-svg-editor` para fuente SVG con preview y `lm-vector-editor` para un lienzo de objetos con selección, transformaciones, snapping e historial. Requiere modelo de documento, hit-testing accesible y saneado de SVG (sin scripts ni recursos externos por defecto).
 - [ ] `lm-player` / `lm-media-player` — reproducción de audio y vídeo. Nombre preferido: `lm-media-player`; `lm-player` es ambiguo. Arquitectura propuesta: `<video>`/`<audio>` nativos como superficie base, controles accesibles propios, pistas de subtítulos y capítulos; streaming (HLS/DASH) mediante adapters opt-in en subpath, nunca en el agregado, con MSE, selección de calidad y recuperación de red; sin DRM en v1.
 - [ ] Validar la fase con las apps piloto antes de cerrarla.
 - [x] Documentar la receta tabla ↔ tarjetas en [docs/recipes/table-cards.md](./docs/recipes/table-cards.md).
+- [x] Documentar la receta REPL (prompt + consola + core) en [docs/recipes/repl.md](./docs/recipes/repl.md).
 
 El alcance de esta iteración es **L1 de Markdown**; L2 y L3 no se implementan ahora. `lm-image-editor` tampoco entra en esta versión. El patrón compartido, el reparto de editores y la matriz de conformidad están en [ADR 0007](./docs/adr/0007-contenido-agnostico.md), [docs/agnostic-content.md](./docs/agnostic-content.md) y [docs/markdown-conformance.md](./docs/markdown-conformance.md).
 
@@ -771,7 +774,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 2. **Política de contribución**: confirmar el DCO y la plantilla de PR antes de `0.1.0`.
 3. **Iconos direccionales**: validar con apps piloto qué iconos requieren `flip` en RTL.
 4. **Detalles de implementación a validar en Fase 1**: umbrales de sheet (28rem) y task (40rem), búsqueda por defecto en el select, disparador táctil del tooltip, hidratación SSR de la superficie y overlays anidados.
-5. **Componentes técnicos en cola**: decidir nombres y alcance de `lm-repl`, `lm-terminal`/`lm-console`/`lm-shell`, `lm-keyboard`/`lm-kbd`, `lm-vector-editor`/`lm-svg-editor` y `lm-player`/`lm-media-player` antes de abrir su RFC.
+5. **Componentes técnicos en cola**: nombres ya resueltos (`lm-console`, `lm-prompt`, `lm-terminal` con adapter xterm opcional, `lm-keyboard`/`lm-keyboard-key`); quedan por decidir `lm-vector-editor`/`lm-svg-editor` y `lm-player`/`lm-media-player` antes de abrir su RFC.
 
 ## 16. Registro de decisiones
 

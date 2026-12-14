@@ -28,6 +28,10 @@
       "types": "./dist/history.d.ts",
       "import": "./dist/history.js"
     },
+    "./repl": {
+      "types": "./dist/repl.d.ts",
+      "import": "./dist/repl.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
