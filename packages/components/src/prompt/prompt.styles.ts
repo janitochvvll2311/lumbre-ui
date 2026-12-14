@@ -16,9 +16,11 @@ export const promptStyles = css`
     box-sizing: border-box;
     min-block-size: 2.25rem;
     padding-inline: var(--lm-space-3, 0.75rem);
-    border: 1px solid var(--lm-color-border, #dfe3ea);
-    border-radius: var(--lm-radius-md, 0.625rem);
-    background: var(--lm-color-surface-raised, #ffffff);
+    border: var(--lm-prompt-border-width, 1px) solid
+      var(--lm-prompt-border-color, var(--lm-color-border, #dfe3ea));
+    border-block-end-width: var(--lm-prompt-border-end-width, var(--lm-prompt-border-width, 1px));
+    border-radius: var(--lm-prompt-radius, var(--lm-radius-md, 0.625rem));
+    background: var(--lm-prompt-bg, var(--lm-color-surface-raised, #ffffff));
   }
 
   .base:focus-within {

@@ -1342,17 +1342,10 @@ const demos = `
         <lm-button id="terminal-clear" variant="outline" size="sm">Clear view</lm-button>
         <lm-button id="terminal-reconnect" variant="outline" size="sm">Reconnect</lm-button>
       </div>
-      <lm-prompt
-        id="terminal-prompt"
-        prompt="$"
-        label="Terminal command"
-        style="margin-block-start: var(--lm-space-3)"
-      ></lm-prompt>
-      <lm-terminal
-        id="terminal-demo"
-        label="Simulated terminal"
-        style="margin-block-start: var(--lm-space-3)"
-      ></lm-terminal>
+      <div class="terminal-stack">
+        <lm-prompt id="terminal-prompt" prompt="$" label="Terminal command"></lm-prompt>
+        <lm-terminal id="terminal-demo" label="Simulated terminal"></lm-terminal>
+      </div>
       <p id="terminal-status" class="muted"></p>
     </section>
 

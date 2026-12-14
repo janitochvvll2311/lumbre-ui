@@ -13,8 +13,13 @@ export const terminalStyles = css`
     box-sizing: border-box;
     max-block-size: var(--lm-terminal-max-height, 22rem);
     overflow: hidden;
-    border: 1px solid var(--lm-terminal-border, var(--lm-color-border, #dfe3ea));
-    border-radius: var(--lm-radius-md, 0.625rem);
+    border: var(--lm-terminal-border-width, 1px) solid
+      var(--lm-terminal-border-color, var(--lm-color-border, #dfe3ea));
+    border-block-start-width: var(
+      --lm-terminal-border-start-width,
+      var(--lm-terminal-border-width, 1px)
+    );
+    border-radius: var(--lm-terminal-radius, var(--lm-radius-md, 0.625rem));
     background: var(--lm-terminal-bg, var(--lm-color-surface-sunken, #eceff4));
   }
 
