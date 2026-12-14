@@ -23,6 +23,7 @@ Decision values:
 | `lm-chart`         | Accessible chart with opt-in renderers         | Dashboards, tables, reports   | Keep (experimental) |
 | `lm-sparkline`     | Compact inline trend without chart chrome      | Tables, metrics, cards        | Keep (experimental) |
 | `lm-media-player`  | Accessible audio/video with opt-in streaming   | Media pages, records, docs    | Keep (experimental) |
+| `lm-map`           | Agnostic map surface with MapLibre adapter     | Dashboards, geo forms, search | Keep (experimental) |
 | `lm-markdown`      | Safe Markdown preview from a neutral AST       | Code, file preview, docs      | Keep (experimental) |
 | `lm-editor`        | Thin editor host for custom surfaces           | Code editor, panels, windows  | Keep (experimental) |
 | `lm-flag`          | Offline country flag by ISO code               | Phone input, lists, tables    | Keep (experimental) |

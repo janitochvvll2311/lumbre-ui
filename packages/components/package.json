@@ -52,6 +52,7 @@
     "./dist/list/index.js",
     "./dist/markdown/index.js",
     "./dist/media-player/index.js",
+    "./dist/map/index.js",
     "./dist/menu/index.js",
     "./dist/option/index.js",
     "./dist/phone-input/index.js",
@@ -320,6 +321,18 @@
       "types": "./dist/media-player/dash.d.ts",
       "import": "./dist/media-player/dash.js"
     },
+    "./map": {
+      "types": "./dist/map/index.d.ts",
+      "import": "./dist/map/index.js"
+    },
+    "./map/maplibre": {
+      "types": "./dist/map/maplibre.d.ts",
+      "import": "./dist/map/maplibre.js"
+    },
+    "./map/geocoding": {
+      "types": "./dist/map/geocoding.d.ts",
+      "import": "./dist/map/geocoding.js"
+    },
     "./menu": {
       "types": "./dist/menu/index.d.ts",
       "import": "./dist/menu/index.js"
@@ -475,7 +488,8 @@
     "@xterm/xterm": "^6.0.0",
     "dashjs": "^5.0.0",
     "hls.js": "^1.5.0",
-    "lit": "^3.2.0"
+    "lit": "^3.2.0",
+    "maplibre-gl": "^5.0.0"
   },
   "peerDependenciesMeta": {
     "@xterm/addon-fit": {
@@ -488,6 +502,9 @@
       "optional": true
     },
     "hls.js": {
+      "optional": true
+    },
+    "maplibre-gl": {
       "optional": true
     }
   },

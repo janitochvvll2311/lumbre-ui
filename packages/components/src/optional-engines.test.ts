@@ -54,6 +54,13 @@ const SURFACES = [
     subpaths: ['terminal/xterm'],
   },
   {
+    name: 'map maplibre adapter',
+    entry: 'map/index.ts',
+    module: 'map/maplibre.ts',
+    forbidden: ['maplibre'],
+    subpaths: ['map/maplibre'],
+  },
+  {
     name: 'media streaming adapters',
     entry: 'media-player/index.ts',
     module: 'media-player/hls.ts',
@@ -79,6 +86,7 @@ describe('optional engine packaging', () => {
       'terminal/xterm',
       'media-player/hls',
       'media-player/dash',
+      'map/maplibre',
       'chart/renderers',
     ]) {
       expect(aggregate, `${fragment} must not be imported by src/index.ts`).not.toContain(fragment);
@@ -128,6 +136,7 @@ describe('optional engine packaging', () => {
       'terminal/xterm',
       'media-player/hls',
       'media-player/dash',
+      'map/maplibre',
     ]) {
       expect(pkg.sideEffects.some((entry) => entry.includes(subpath))).toBe(false);
     }
