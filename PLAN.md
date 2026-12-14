@@ -639,7 +639,7 @@ Estado: **en curso**.
 - [x] `lm-phone-input` — teléfono internacional con selector de país, prefijo, formato y validación.
 - [ ] `lm-map` — vista de mapas con capas, marcadores y controles de zoom.
 - [ ] `lm-chart` — gráficos accesibles con ejes, series, tooltip y leyenda.
-- [ ] `lm-repl` — REPL interactivo sobre `lm-code-editor` con salida incremental; evaluador inyectado (worker o servidor), sin motor incluido, con timeouts y política de sandbox documentados.
+- [ ] `lm-repl` — REPL interactivo sobre `lm-code-editor` con salida incremental; evaluador inyectado (worker o servidor), sin motor incluido, con timeouts y política de sandbox documentados. Debe reutilizar `@lumbre-ui/core/history` (`CommandHistory`) para el historial de entrada y de evaluación, sin duplicar el undo/redo del editor.
 - [ ] `lm-terminal` / `lm-console` — familia de salida técnica. Reparto y nombres pendientes: `lm-terminal` para una sesión ANSI/PTY y `lm-console` para un flujo de logs por niveles. `lm-shell` se reserva para una composición de app shell o se descarta para no confundirlo con un proceso de shell.
 - [ ] `lm-keyboard` — teclado en pantalla táctil o ayuda de atajos; alcance y nombre pendientes. Si es una ayuda de teclas, el nombre preferido es `lm-kbd`; `lm-keyboard` se reserva para entrada virtual.
 - [ ] `lm-vector-editor` / `lm-svg-editor` — edición vectorial. Alcance a decidir antes del RFC: `lm-svg-editor` para fuente SVG con preview y `lm-vector-editor` para un lienzo de objetos con selección, transformaciones, snapping e historial. Requiere modelo de documento, hit-testing accesible y saneado de SVG (sin scripts ni recursos externos por defecto).

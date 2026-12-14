@@ -59,6 +59,28 @@ describe('CommandHistory', () => {
     expect(history.undo('a')).toBe('');
   });
 
+  it('clamps a fractional limit below one to a single step', () => {
+    const history = new CommandHistory<string>({ limit: 0.5 });
+    const applied = history.execute(insert('a', 0), '');
+
+    expect(history.canUndo).toBe(true);
+    expect(history.undo(applied)).toBe('');
+  });
+
+  it('exposes the labels of the next undo and redo steps', () => {
+    const history = new CommandHistory<string>();
+
+    expect(history.undoLabel).toBeUndefined();
+    expect(history.redoLabel).toBeUndefined();
+
+    const applied = history.execute(insert('a', 0), '');
+    expect(history.undoLabel).toBe('insert a');
+
+    history.undo(applied);
+    expect(history.undoLabel).toBeUndefined();
+    expect(history.redoLabel).toBe('insert a');
+  });
+
   it('coalesces a burst into a single undo step', () => {
     const history = new CommandHistory<string>({
       coalesce: (previous, next) =>
@@ -99,6 +121,16 @@ describe('CommandHistory', () => {
     expect(history.batch([], 'value')).toBe('value');
     expect(history.canUndo).toBe(false);
     expect(listener).not.toHaveBeenCalled();
+  });
+
+  it('keeps a snapshot of the batch entries', () => {
+    const history = new CommandHistory<string>();
+    const entries = [insert('a', 0), insert('b', 1)];
+    const applied = history.batch(entries, '');
+
+    entries.length = 0;
+
+    expect(history.undo(applied)).toBe('');
   });
 
   it('notifies subscribers until they unsubscribe', () => {

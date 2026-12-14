@@ -660,14 +660,15 @@ Entries are pure: `apply()` returns the next state and `revert()` the previous
 one. `CommandHistory` stores no state itself, touches no DOM API and runs no
 timers, so the same core serves an editor, a router or any other command source.
 
-| Member                | Description                                                   |
-| --------------------- | ------------------------------------------------------------- |
-| `execute(entry, s)`   | Applies one entry, records it and clears the redo stack        |
-| `batch(entries, s)`   | Applies several entries as a single undo step                  |
-| `undo(s)` / `redo(s)` | Reverts or reapplies the last step and returns the new state   |
-| `canUndo`/`canRedo`   | Whether a step is available in each direction                  |
-| `clear()`             | Forgets both stacks                                            |
-| `subscribe(listener)` | Calls the listener after each change and returns unsubscribe   |
+| Member                  | Description                                                  |
+| ----------------------- | ------------------------------------------------------------ |
+| `execute(entry, s)`     | Applies one entry, records it and clears the redo stack      |
+| `batch(entries, s)`     | Applies several entries as a single undo step                |
+| `undo(s)` / `redo(s)`   | Reverts or reapplies the last step and returns the new state |
+| `canUndo`/`canRedo`     | Whether a step is available in each direction                |
+| `undoLabel`/`redoLabel` | Label of the next step, when the entry declares one          |
+| `clear()`               | Forgets both stacks                                          |
+| `subscribe(listener)`   | Calls the listener after each change and returns unsubscribe |
 
 `limit` defaults to `100` steps; zero, negative or non-finite values keep every
 step. `coalesce(previous, next)` merges a burst of entries into the previous one
