@@ -13,6 +13,7 @@ import type {
   LmCodeEditor,
   LmColorPicker,
   LmColumn,
+  LmConsole,
   LmDatePicker,
   LmDateRangePicker,
   LmDetails,
@@ -87,6 +88,7 @@ import { allHighlighters } from '@lumbre-ui/components/code/highlighters/all';
 import '@lumbre-ui/components/code';
 import '@lumbre-ui/components/code-editor';
 import '@lumbre-ui/components/color-picker';
+import '@lumbre-ui/components/console';
 import '@lumbre-ui/components/editor';
 import '@lumbre-ui/components/color-swatch';
 import '@lumbre-ui/components/date-picker';
@@ -1296,6 +1298,19 @@ const demos = `
         label="Markdown preview"
         style="margin-block-start: var(--lm-space-4); max-inline-size: 44rem"
       ></lm-markdown>
+    </section>
+
+    <section class="section" data-page="console">
+      <h2>Console</h2>
+      <div class="demo-controls">
+        <lm-button id="console-write" variant="outline">Write sample</lm-button>
+        <lm-button id="console-clear" variant="outline">Clear</lm-button>
+      </div>
+      <lm-console
+        id="console-demo"
+        label="Console demo"
+        style="margin-block-start: var(--lm-space-4)"
+      ></lm-console>
     </section>
 
     <section class="section" data-page="flag">
@@ -4604,6 +4619,24 @@ function updateMarkdownDemo(): void {
 
 markdownSample?.addEventListener('lm-change', updateMarkdownDemo);
 updateMarkdownDemo();
+
+const consoleDemo = document.querySelector<LmConsole>('#console-demo');
+const consoleWrite = document.querySelector<LmButton>('#console-write');
+const consoleClear = document.querySelector<LmButton>('#console-clear');
+
+if (consoleDemo) {
+  consoleDemo.lines = [
+    { text: '$ bun run test', level: 'info' },
+    { text: '1141 passed, 0 failed', level: 'success' },
+    { text: '1 snapshot outdated', level: 'warning' },
+    { text: 'Build failed: missing export', level: 'error' },
+  ];
+}
+
+consoleWrite?.addEventListener('click', () => {
+  consoleDemo?.write('Sample line', 'info');
+});
+consoleClear?.addEventListener('click', () => consoleDemo?.clear());
 
 const SVG_SAMPLE = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
   <rect width="320" height="200" rx="16" fill="#1d2433" />

@@ -2968,6 +2968,100 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-console",
+    "name": "LmConsole",
+    "summary": "Read-only console output with severity levels.",
+    "description": "A read-only technical output surface for logs and command results.\n\nLines keep their severity, are announced through a polite live region and can\nbe appended imperatively. It is not a terminal: it does not interpret ANSI\nescapes, host a PTY or accept input; pair it with `lm-code-editor` (see\n`lm-repl`) when input is needed.",
+    "attributes": [
+      {
+        "name": "auto-scroll",
+        "type": "boolean",
+        "default": "true",
+        "description": "Scrolls to the newest line after `write()`."
+      },
+      {
+        "name": "empty",
+        "type": "string",
+        "default": "''",
+        "description": "Message shown while there are no lines."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the output region."
+      },
+      {
+        "name": "max-lines",
+        "type": "number",
+        "default": "1000",
+        "description": "Maximum retained lines; zero or negative keeps every line."
+      }
+    ],
+    "properties": [
+      {
+        "name": "autoScroll",
+        "type": "boolean",
+        "default": "true",
+        "description": "Scrolls to the newest line after `write()`."
+      },
+      {
+        "name": "empty",
+        "type": "string",
+        "default": "''",
+        "description": "Message shown while there are no lines."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the output region."
+      },
+      {
+        "name": "lines",
+        "type": "readonly ConsoleLine[]",
+        "default": "[]",
+        "description": "Current output lines."
+      },
+      {
+        "name": "maxLines",
+        "type": "number",
+        "default": "1000",
+        "description": "Maximum retained lines; zero or negative keeps every line."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-clear",
+        "type": "",
+        "default": "",
+        "description": "Emitted after `clear()` empties the output."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "Scrollable output region."
+      },
+      {
+        "name": "line",
+        "type": "",
+        "default": "",
+        "description": "One output line."
+      },
+      {
+        "name": "text",
+        "type": "",
+        "default": "",
+        "description": "Line text."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
     "tagName": "lm-date-picker",
     "name": "LmDatePicker",
     "summary": "Form-associated date picker with popover or sheet calendar.",

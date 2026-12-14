@@ -25,6 +25,7 @@
     "./dist/code-editor/index.js",
     "./dist/code-editor/diagnostics/index.js",
     "./dist/code-editor/symbols/index.js",
+    "./dist/console/index.js",
     "./dist/color-picker/index.js",
     "./dist/editor/index.js",
     "./dist/color-swatch/index.js",
@@ -173,6 +174,10 @@
     "./column": {
       "types": "./dist/column/index.d.ts",
       "import": "./dist/column/index.js"
+    },
+    "./console": {
+      "types": "./dist/console/index.d.ts",
+      "import": "./dist/console/index.js"
     },
     "./date-picker": {
       "types": "./dist/date-picker/index.d.ts",

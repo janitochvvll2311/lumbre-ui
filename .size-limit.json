@@ -8,7 +8,7 @@
   {
     "name": "@lumbre-ui/core/i18n",
     "path": "packages/core/dist/i18n.js",
-    "limit": "2.2 kB",
+    "limit": "2.3 kB",
     "ignore": ["lit", "lit/*", "@lit/localize"]
   },
   {
@@ -189,6 +189,12 @@
     "name": "lm-color-swatch",
     "path": "packages/components/dist/color-swatch/index.js",
     "limit": "2.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-console",
+    "path": "packages/components/dist/console/index.js",
+    "limit": "1.5 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

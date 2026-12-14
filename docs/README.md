@@ -45,6 +45,7 @@ The same pages are published by `apps/site` (`bun run dev`, route `/docs`), whic
 - [Color picker](./components/color-picker.md)
 - [Color swatch](./components/color-swatch.md)
 - [Column](./components/column.md)
+- [Console](./components/console.md)
 - [Date picker](./components/date-picker.md)
 - [Date range picker](./components/date-range-picker.md)
 - [Details](./components/details.md)

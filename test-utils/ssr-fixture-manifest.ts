@@ -47,6 +47,16 @@ export const SSR_FIXTURE_MANIFEST: Record<string, SsrFixtureManifest> = {
     entry: 'code-editor',
     properties: { value: 'const answer = 42;', language: 'typescript' },
   },
+  console: {
+    tag: 'lm-console',
+    entry: 'console',
+    properties: {
+      lines: [
+        { text: '$ bun run test', level: 'info' },
+        { text: '1141 passed', level: 'success' },
+      ],
+    },
+  },
   field: { tag: 'lm-field', entry: 'field' },
   'file-picker': { tag: 'lm-file-picker', entry: 'file-picker' },
   'file-icon': { tag: 'lm-file-icon', entry: 'file-icon' },

@@ -19,6 +19,7 @@ export const TABBED_PAGE_SLUGS: ReadonlySet<string> = new Set([
   'components/color-picker',
   'components/color-swatch',
   'components/column',
+  'components/console',
   'components/date-picker',
   'components/date-range-picker',
   'components/details',
