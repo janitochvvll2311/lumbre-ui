@@ -174,17 +174,19 @@ On the server, `enter` hooks are skipped: they are client-side navigation work. 
 
 ### RouterController
 
-| Member                     | Type                     | Description                                       |
-| -------------------------- | ------------------------ | ------------------------------------------------- |
-| `route`                    | `RouteConfig \| null`    | Current leaf route                                |
-| `chain`                    | `RouteConfig[]`          | Matched chain, from the root layout to the leaf   |
-| `params`                   | `Record<string, string>` | Current URLPattern groups                         |
-| `path`                     | `string`                 | Current path and search                           |
-| `loading`                  | `boolean`                | An async `enter` is running                       |
-| `ready`                    | `Promise<void>`          | Resolves after `URLPattern` and the initial route |
-| `outlet()`                 | `unknown`                | Renders the current route                         |
-| `goto(path, { replace? })` | `Promise<void>`          | Navigates without reloading                       |
-| `link(path, params?)`      | `string`                 | Builds a URL from a route pattern                 |
+| Member                       | Type                     | Description                                       |
+| ---------------------------- | ------------------------ | ------------------------------------------------- |
+| `route`                      | `RouteConfig \| null`    | Current leaf route                                |
+| `chain`                      | `RouteConfig[]`          | Matched chain, from the root layout to the leaf   |
+| `params`                     | `Record<string, string>` | Current URLPattern groups                         |
+| `path`                       | `string`                 | Current path and search                           |
+| `loading`                    | `boolean`                | An async `enter` is running                       |
+| `ready`                      | `Promise<void>`          | Resolves after `URLPattern` and the initial route |
+| `outlet()`                   | `unknown`                | Renders the current route                         |
+| `goto(path, { replace? })`   | `Promise<void>`          | Navigates without reloading                       |
+| `link(path, params?)`        | `string`                 | Builds a URL from a route pattern                 |
+| `back()` / `forward()`       | `Promise<void>`          | Travels the in-memory history (`history` mode)    |
+| `canGoBack` / `canGoForward` | `boolean`                | Availability of the in-memory history             |
 
 ### RouterOptions
 
@@ -200,6 +202,17 @@ On the server, `enter` hooks are skipped: they are client-side navigation work. 
 | `focus`        | `boolean`                   | `true`                        | Focus the first heading or `[data-route-focus]`       |
 | `focusTarget`  | `() => HTMLElement \| null` | —                             | Custom focus target, including shadow DOM             |
 | `linkSelector` | `string`                    | `a:not([data-router-ignore])` | Links to intercept                                    |
+| `history`      | `boolean`                   | `false`                       | In-memory back/forward through `CommandHistory`       |
+
+### Navigation history
+
+With `history` enabled the router records each `goto()` as one reversible step
+in a `CommandHistory` from `@lumbre-ui/core/history`. The URL is updated with
+`replaceState`, so the browser back and forward buttons add no entries; use
+`back()` and `forward()` and bind UI to `canGoBack` and `canGoForward`. The host
+re-renders after each step. Navigations with `{ replace: true }`, including
+redirects, update the path without recording, and `popstate` clears the memory
+stack to stay in sync with the browser.
 
 ### RouteConfig
 

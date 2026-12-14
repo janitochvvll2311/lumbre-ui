@@ -33,7 +33,7 @@
     "name": "@lumbre-ui/router",
     "path": "packages/router/dist/index.js",
     "limit": "4 kB",
-    "ignore": ["lit", "lit/*", "urlpattern-polyfill"]
+    "ignore": ["lit", "lit/*", "urlpattern-polyfill", "@lumbre-ui/core/history"]
   },
   {
     "name": "lm-accordion",

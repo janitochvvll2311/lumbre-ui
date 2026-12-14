@@ -1,4 +1,5 @@
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
+import { CommandHistory } from '@lumbre-ui/core/history';
 import {
   ensureURLPattern,
   getURLPattern,
@@ -61,6 +62,13 @@ export interface RouterOptions {
   focusTarget?: () => HTMLElement | null;
   /** Only intercept links matching this selector. Defaults to `a:not([data-router-ignore])`. */
   linkSelector?: string;
+  /**
+   * Keeps navigation in memory and records each `goto()` as one reversible
+   * step. With history enabled the URL is always updated with `replaceState`,
+   * so the browser back and forward buttons do not add entries; call
+   * `back()` and `forward()` instead.
+   */
+  history?: boolean;
 }
 
 export interface NavigateOptions {
@@ -116,6 +124,7 @@ export class RouterController implements ReactiveController {
   private activeParams: RouteParams = {};
   private activePath = '/';
   private activeLoading = false;
+  private readonly memoryHistory = new CommandHistory<string>();
 
   /** Resolves after `URLPattern` and the initial route are ready. */
   readonly ready: Promise<void>;
@@ -149,6 +158,32 @@ export class RouterController implements ReactiveController {
     return this.activeLoading;
   }
 
+  /** Whether {@link back} has a recorded route. Only with `history` enabled. */
+  get canGoBack(): boolean {
+    return this.options.history === true && this.memoryHistory.canUndo;
+  }
+
+  /** Whether {@link forward} has a recorded route. Only with `history` enabled. */
+  get canGoForward(): boolean {
+    return this.options.history === true && this.memoryHistory.canRedo;
+  }
+
+  /**
+   * Navigates to the previous recorded route without touching the browser
+   * back stack. Does nothing unless `history` is enabled.
+   */
+  async back(): Promise<void> {
+    await this.travel('undo');
+  }
+
+  /**
+   * Navigates to the next recorded route without touching the browser forward
+   * stack. Does nothing unless `history` is enabled.
+   */
+  async forward(): Promise<void> {
+    await this.travel('redo');
+  }
+
   constructor(host: ReactiveControllerHost & HTMLElement, options: RouterOptions) {
     this.host = host;
     this.options = options;
@@ -177,8 +212,12 @@ export class RouterController implements ReactiveController {
   /** Navigates to a path without reloading the page. */
   async goto(path: string, options: NavigateOptions = {}): Promise<void> {
     const target = this.withBase(path);
+    const normalized = this.normalizePath(path);
     if (typeof window !== 'undefined') {
-      if (this.options.mode === 'hash') {
+      if (this.options.history) {
+        this.writeUrl(path);
+        if (!options.replace) this.recordNavigation(this.activePath, normalized);
+      } else if (this.options.mode === 'hash') {
         const url = `#${path}`;
         if (options.replace) window.history.replaceState({}, '', url);
         else window.history.pushState({}, '', url);
@@ -187,7 +226,7 @@ export class RouterController implements ReactiveController {
         else window.history.pushState({}, '', target);
       }
     }
-    await this.resolve(this.normalizePath(path));
+    await this.resolve(normalized);
   }
 
   hostConnected(): void {
@@ -354,6 +393,29 @@ export class RouterController implements ReactiveController {
     return `${base}${path.startsWith('/') ? path : `/${path}`}`;
   }
 
+  private writeUrl(path: string): void {
+    if (typeof window === 'undefined') return;
+    const url = this.options.mode === 'hash' ? `#${path}` : this.withBase(path);
+    window.history.replaceState({}, '', url);
+  }
+
+  private recordNavigation(previous: string, next: string): void {
+    if (previous === next) return;
+    this.memoryHistory.execute({ apply: () => next, revert: () => previous }, previous);
+    this.host.requestUpdate();
+  }
+
+  private async travel(direction: 'undo' | 'redo'): Promise<void> {
+    if (!this.options.history) return;
+    const current = this.activePath;
+    const target =
+      direction === 'undo' ? this.memoryHistory.undo(current) : this.memoryHistory.redo(current);
+    if (target === current) return;
+    this.writeUrl(target);
+    await this.resolve(this.normalizePath(target));
+    this.host.requestUpdate();
+  }
+
   private patternFor(path: string): URLPatternLike {
     let pattern = this.patterns.get(path);
     if (!pattern) {
@@ -473,6 +535,10 @@ export class RouterController implements ReactiveController {
   }
 
   private readonly handlePopState = (): void => {
+    if (this.options.history) {
+      this.memoryHistory.clear();
+      this.host.requestUpdate();
+    }
     void this.resolve(this.currentPath());
   };
 

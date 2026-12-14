@@ -20,7 +20,7 @@ export default defineConfig({
       fileName: (_format, entryName) => `${entryName}.js`,
     },
     rollupOptions: {
-      external: ['lit', /^lit\//, 'urlpattern-polyfill'],
+      external: ['lit', /^lit\//, 'urlpattern-polyfill', '@lumbre-ui/core', /^@lumbre-ui\/core\//],
     },
     sourcemap: true,
     emptyOutDir: true,

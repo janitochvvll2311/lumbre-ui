@@ -93,6 +93,7 @@
       "name": "@lumbre-ui/router",
       "version": "0.1.1",
       "dependencies": {
+        "@lumbre-ui/core": "workspace:*",
         "urlpattern-polyfill": "^10.1.0",
       },
       "devDependencies": {
