@@ -9900,6 +9900,154 @@ export const components: ComponentDoc[] = [
     "cssProperties": []
   },
   {
+    "tagName": "lm-repl",
+    "name": "LmRepl",
+    "summary": "Evaluator-driven REPL over the code editor and console.",
+    "description": "A REPL surface composed from `lm-code-editor` and `lm-console`.\n\nThe evaluator is injected: the component ships no language runtime, worker or\nsandbox. Every run is recorded in a `CommandHistory` of value and output, so\n`undo()` restores the previous submission and its output.",
+    "attributes": [
+      {
+        "name": "busy",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether an evaluation is running."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the editor and output region."
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "default": "''",
+        "description": "Language passed to the editor."
+      },
+      {
+        "name": "timeout",
+        "type": "number",
+        "default": "5000",
+        "description": "Milliseconds before an evaluation is aborted; zero disables the limit."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Current input."
+      }
+    ],
+    "properties": [
+      {
+        "name": "busy",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether an evaluation is running."
+      },
+      {
+        "name": "canRedo",
+        "type": "boolean",
+        "default": "",
+        "description": "Whether `redo()` has a run to restore."
+      },
+      {
+        "name": "canUndo",
+        "type": "boolean",
+        "default": "",
+        "description": "Whether `undo()` has a run to restore."
+      },
+      {
+        "name": "evaluator",
+        "type": "ReplEvaluator | undefined",
+        "default": "undefined",
+        "description": "Injected evaluator. Without one, `run()` does nothing."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the editor and output region."
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "default": "''",
+        "description": "Language passed to the editor."
+      },
+      {
+        "name": "timeout",
+        "type": "number",
+        "default": "5000",
+        "description": "Milliseconds before an evaluation is aborted; zero disables the limit."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Current input."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-repl-error",
+        "type": "",
+        "default": "",
+        "description": "Emitted on failure or timeout. Detail: `{ code, message, timedOut }`."
+      },
+      {
+        "name": "lm-repl-result",
+        "type": "",
+        "default": "",
+        "description": "Emitted after a successful evaluation. Detail: `{ code, value }`."
+      },
+      {
+        "name": "lm-repl-run",
+        "type": "",
+        "default": "",
+        "description": "Emitted when an evaluation starts. Detail: `{ code }`."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "Layout wrapper."
+      },
+      {
+        "name": "clear",
+        "type": "",
+        "default": "",
+        "description": "Clear button."
+      },
+      {
+        "name": "editor",
+        "type": "",
+        "default": "",
+        "description": "Input editor."
+      },
+      {
+        "name": "output",
+        "type": "",
+        "default": "",
+        "description": "Output console."
+      },
+      {
+        "name": "run",
+        "type": "",
+        "default": "",
+        "description": "Run button."
+      },
+      {
+        "name": "toolbar",
+        "type": "",
+        "default": "",
+        "description": "Action row."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
     "tagName": "lm-row",
     "name": "LmRow",
     "summary": "Horizontal wrapping layout for groups of inline items.",

@@ -515,5 +515,11 @@
     "path": "packages/components/dist/relative-time/index.js",
     "limit": "1.5 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-repl",
+    "path": "packages/components/dist/repl/index.js",
+    "limit": "14.8 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   }
 ]
