@@ -574,6 +574,30 @@
   <source>No output yet</source>
   <target state="translated">Sin salida todavía</target>
 </trans-unit>
+<trans-unit id="repl.timeout">
+  <source>Evaluation timed out</source>
+  <target state="translated">La evaluación agotó el tiempo</target>
+</trans-unit>
+<trans-unit id="repl.label">
+  <source>REPL</source>
+  <target state="translated">REPL</target>
+</trans-unit>
+<trans-unit id="repl.run">
+  <source>Run</source>
+  <target state="translated">Ejecutar</target>
+</trans-unit>
+<trans-unit id="repl.clear">
+  <source>Clear</source>
+  <target state="translated">Limpiar</target>
+</trans-unit>
+<trans-unit id="repl.output">
+  <source>Output</source>
+  <target state="translated">Salida</target>
+</trans-unit>
+<trans-unit id="repl.empty">
+  <source>Run the input to see output</source>
+  <target state="translated">Ejecuta la entrada para ver la salida</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

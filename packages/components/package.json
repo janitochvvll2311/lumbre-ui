@@ -66,6 +66,7 @@
     "./dist/radio/index.js",
     "./dist/radio-group/index.js",
     "./dist/relative-time/index.js",
+    "./dist/repl/index.js",
     "./dist/row/index.js",
     "./dist/scrollbar/index.js",
     "./dist/select/index.js",
@@ -326,6 +327,10 @@
     "./relative-time": {
       "types": "./dist/relative-time/index.d.ts",
       "import": "./dist/relative-time/index.js"
+    },
+    "./repl": {
+      "types": "./dist/repl/index.d.ts",
+      "import": "./dist/repl/index.js"
     },
     "./row": {
       "types": "./dist/row/index.d.ts",

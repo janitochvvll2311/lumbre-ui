@@ -108,6 +108,7 @@ export default defineConfig({
         'relative-time/index': fileURLToPath(
           new URL('./src/relative-time/index.ts', import.meta.url),
         ),
+        'repl/index': fileURLToPath(new URL('./src/repl/index.ts', import.meta.url)),
         'row/index': fileURLToPath(new URL('./src/row/index.ts', import.meta.url)),
         'scrollbar/index': fileURLToPath(new URL('./src/scrollbar/index.ts', import.meta.url)),
         'select/index': fileURLToPath(new URL('./src/select/index.ts', import.meta.url)),

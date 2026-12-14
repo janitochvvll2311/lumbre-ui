@@ -92,6 +92,7 @@ export const SSR_FIXTURE_MANIFEST: Record<string, SsrFixtureManifest> = {
   radio: { tag: 'lm-radio', entry: 'radio' },
   'radio-group': { tag: 'lm-radio-group', entry: 'radio-group' },
   'relative-time': { tag: 'lm-relative-time', entry: 'relative-time' },
+  repl: { tag: 'lm-repl', entry: 'repl', properties: { value: '1 + 1' } },
   scrollbar: { tag: 'lm-scrollbar', entry: 'scrollbar' },
   select: { tag: 'lm-select', entry: 'select', entries: ['option'] },
   skeleton: { tag: 'lm-skeleton', entry: 'skeleton' },

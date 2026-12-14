@@ -49,6 +49,7 @@ export * from './progress/index.js';
 export * from './radio/index.js';
 export * from './radio-group/index.js';
 export * from './relative-time/index.js';
+export * from './repl/index.js';
 export * from './row/index.js';
 export * from './scrollbar/index.js';
 export * from './select/index.js';
