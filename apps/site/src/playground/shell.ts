@@ -25,7 +25,7 @@ function groupOf(page: PlaygroundPage): PlaygroundGroup | undefined {
 }
 
 /** Shell markup around the current demo sections. */
-export function renderShell(content: string): string {
+export function renderShell(content = ''): string {
   return `
     <div class="playground" data-sidebar="closed">
       <button
@@ -94,6 +94,7 @@ export function renderShell(content: string): string {
             <h1 id="page-title" class="page-title"></h1>
             <p id="page-description" class="page-description"></p>
           </div>
+          <div id="page-body"></div>
           ${content}
           <p id="playground-empty" class="playground-no-results" hidden>
             No components match that search.
@@ -105,7 +106,7 @@ export function renderShell(content: string): string {
 }
 
 /** Wires navigation, routing, search and the responsive sidebar. */
-export function initShell(root: HTMLElement): void {
+export function initShell(root: HTMLElement, loadPage?: (page: PlaygroundPage) => void): void {
   const playground = root.querySelector<HTMLElement>('.playground');
   const nav = root.querySelector<HTMLElement>('#playground-nav');
   const search = root.querySelector<HTMLInputElement>('#playground-search');
@@ -117,25 +118,6 @@ export function initShell(root: HTMLElement): void {
   const empty = root.querySelector<HTMLElement>('#playground-empty');
   const content = root.querySelector<HTMLElement>('#demo-content');
   if (!playground || !nav || !content) return;
-
-  const sections = [...content.querySelectorAll<HTMLElement>('.section[data-page]')].map(
-    (section) => ({
-      element: section,
-      pages: new Set((section.dataset.page ?? '').split(/\s+/).filter(Boolean)),
-    }),
-  );
-
-  const sectionPages = new Set(sections.flatMap((section) => [...section.pages]));
-  for (const page of PLAYGROUND_PAGES) {
-    if (!sectionPages.has(page.id)) {
-      console.warn(`[playground] Missing demo section for "${page.id}".`);
-    }
-  }
-  const knownPages = new Set(PLAYGROUND_PAGES.map((page) => page.id));
-  for (const pageId of sectionPages) {
-    if (!knownPages.has(pageId))
-      console.warn(`[playground] Unregistered demo section "${pageId}".`);
-  }
 
   const links = new Map<string, HTMLAnchorElement>();
   const groupElements = new Map<string, HTMLElement>();
@@ -183,10 +165,6 @@ export function initShell(root: HTMLElement): void {
     const page = findPlaygroundPage(id) ?? DEFAULT_PAGE;
     const group = groupOf(page);
 
-    for (const section of sections) {
-      section.element.hidden = !section.pages.has(page.id);
-    }
-
     for (const [pageId, link] of links) {
       if (pageId === page.id) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -196,6 +174,8 @@ export function initShell(root: HTMLElement): void {
     if (pageTitle) pageTitle.textContent = page.title;
     if (pageDescription) pageDescription.textContent = page.description;
     document.title = `${page.title} · Lumbre UI Playground`;
+
+    loadPage?.(page);
 
     closeSidebar();
     if (scroll) window.scrollTo({ top: 0 });

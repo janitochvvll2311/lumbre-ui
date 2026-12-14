@@ -1,5 +1,7 @@
 import { areaChartRenderer, barChartRenderer, lineChartRenderer } from '../xy/index.js';
 import { donutChartRenderer, pieChartRenderer } from '../polar/index.js';
+import { heatmapChartRenderer } from '../heatmap/index.js';
+import { choroplethChartRenderer } from '../choropleth/index.js';
 import type { ChartRenderer } from '../../chart-renderer.js';
 
 /** Every built-in renderer, for documentation and playgrounds only. */
@@ -9,7 +11,11 @@ export const allChartRenderers: readonly ChartRenderer[] = [
   areaChartRenderer,
   pieChartRenderer,
   donutChartRenderer,
+  heatmapChartRenderer,
+  choroplethChartRenderer,
 ];
 
 export { areaChartRenderer, barChartRenderer, lineChartRenderer };
 export { donutChartRenderer, pieChartRenderer };
+export { heatmapChartRenderer };
+export { choroplethChartRenderer };

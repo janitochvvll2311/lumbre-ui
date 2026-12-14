@@ -8,6 +8,7 @@ export const chartStyles = css`
     font-size: var(--lm-text-xs-size, 0.75rem);
     line-height: var(--lm-text-xs-line, 1rem);
     --lm-chart-aspect-ratio: 2 / 1;
+    --lm-chart-animation-ms: 320;
     --lm-chart-grid: var(--lm-color-border, #dfe3ea);
     --lm-chart-axis: var(--lm-color-text-muted, #6b7486);
   }
@@ -72,6 +73,31 @@ export const chartStyles = css`
     text-overflow: ellipsis;
   }
 
+  .tooltip {
+    position: absolute;
+    z-index: 1;
+    max-inline-size: 18rem;
+    padding: var(--lm-space-1, 0.25rem) var(--lm-space-2, 0.5rem);
+    border: 1px solid var(--lm-color-border, #dfe3ea);
+    border-radius: var(--lm-radius-sm, 0.375rem);
+    background: var(--lm-color-surface-raised, #fff);
+    color: var(--lm-color-text, #16181d);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+    font-size: var(--lm-text-xs-size, 0.75rem);
+    line-height: var(--lm-text-xs-line, 1rem);
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translate(-50%, calc(-100% - 0.5rem));
+  }
+
+  .tooltip[data-placement='bottom'] {
+    transform: translate(-50%, 0.5rem);
+  }
+
+  .tooltip[hidden] {
+    display: none;
+  }
+
   .axis-title {
     position: absolute;
     color: var(--lm-chart-axis, #6b7486);
@@ -86,11 +112,11 @@ export const chartStyles = css`
   }
 
   .axis-title-y {
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    transform: rotate(180deg);
-    writing-mode: vertical-rl;
-    white-space: nowrap;
+    position: static;
+    display: block;
+    color: var(--lm-chart-axis, #6b7486);
+    font-size: var(--lm-text-xs-size, 0.75rem);
+    font-weight: var(--lm-weight-medium, 500);
   }
 
   .legend {

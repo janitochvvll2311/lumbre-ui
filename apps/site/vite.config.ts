@@ -61,11 +61,30 @@ function noImmutableCache(): Plugin {
   };
 }
 
+/**
+ * Built component modules register their custom elements as a side effect.
+ * Published package metadata can only name stable entry paths, while the
+ * bundler may place the define call in hashed shared chunks; keep those
+ * modules untree-shaken so lazy section chunks never drop the registration.
+ */
+function componentSideEffects(): Plugin {
+  const component = /(?:packages\/components\/dist|node_modules\/@lumbre-ui\/components)\//;
+  return {
+    name: 'lm-component-side-effects',
+    enforce: 'pre',
+    async resolveId(source, importer, options) {
+      const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
+      if (!resolved || !component.test(resolved.id)) return null;
+      return { ...resolved, moduleSideEffects: 'no-treeshake' };
+    },
+  };
+}
+
 export default defineConfig(({ command }) => ({
   // The gateway also blocks /node_modules/*, so keep Vite's optimized
   // dependencies under a project-local path that the proxy allows.
   cacheDir: './vite-cache',
-  plugins: [noImmutableCache()],
+  plugins: [noImmutableCache(), componentSideEffects()],
   resolve: command === 'serve' ? { alias: sourceAliases() } : undefined,
   server: {
     host: '0.0.0.0',
@@ -74,7 +93,7 @@ export default defineConfig(({ command }) => ({
     allowedHosts,
     // Mobile browsers suspend the page while the native file picker is open.
     // On resume, the HMR client can trigger a full reload and discard the
-    // selection. Keep HMR off by default; use `bun run dev:hmr` on desktop.
+    // selection. Keep HMR off by default; use `bun run dev:hmr` only on desktop.
     hmr: hmrEnabled,
   },
   preview: {

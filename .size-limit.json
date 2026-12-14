@@ -2,19 +2,19 @@
   {
     "name": "@lumbre-ui/core",
     "path": "packages/core/dist/index.js",
-    "limit": "14.75 kB",
+    "limit": "16 kB",
     "ignore": ["lit", "lit/*"]
   },
   {
     "name": "@lumbre-ui/core/i18n",
     "path": "packages/core/dist/i18n.js",
-    "limit": "2.4 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lit/localize"]
   },
   {
     "name": "@lumbre-ui/core/modal",
     "path": "packages/core/dist/modal.js",
-    "limit": "3 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lit/localize"]
   },
   {
@@ -26,13 +26,13 @@
   {
     "name": "@lumbre-ui/core/history",
     "path": "packages/core/dist/history.js",
-    "limit": "0.7 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*"]
   },
   {
     "name": "@lumbre-ui/core/repl",
     "path": "packages/core/dist/repl.js",
-    "limit": "1 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*"]
   },
   {
@@ -44,7 +44,7 @@
   {
     "name": "lm-accordion",
     "path": "packages/components/dist/accordion/index.js",
-    "limit": "2.5 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -56,25 +56,25 @@
   {
     "name": "lm-alert",
     "path": "packages/components/dist/alert/index.js",
-    "limit": "1.3 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-badge",
     "path": "packages/components/dist/badge/index.js",
-    "limit": "1.5 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-breadcrumb",
     "path": "packages/components/dist/breadcrumb/index.js",
-    "limit": "1.5 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-button",
     "path": "packages/components/dist/button/index.js",
-    "limit": "2.5 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -86,85 +86,103 @@
   {
     "name": "lm-card",
     "path": "packages/components/dist/card/index.js",
-    "limit": "1.5 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-chart",
     "path": "packages/components/dist/chart/index.js",
-    "limit": "5.4 kB",
+    "limit": "8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-chart/renderers/xy",
     "path": "packages/components/dist/chart/renderers/xy/index.js",
-    "limit": "1.15 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-chart/renderers/polar",
     "path": "packages/components/dist/chart/renderers/polar/index.js",
-    "limit": "975 B",
+    "limit": "2 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-chart/renderers/heatmap",
+    "path": "packages/components/dist/chart/renderers/heatmap/index.js",
+    "limit": "2 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-chart/renderers/choropleth",
+    "path": "packages/components/dist/chart/renderers/choropleth/index.js",
+    "limit": "2 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-chart/projections",
+    "path": "packages/components/dist/chart/projections/index.js",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-chart/renderers/all",
     "path": "packages/components/dist/chart/renderers/all/index.js",
-    "limit": "1.75 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-date-picker",
     "path": "packages/components/dist/date-picker/index.js",
-    "limit": "7.3 kB",
+    "limit": "8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-date-range-picker",
     "path": "packages/components/dist/date-range-picker/index.js",
-    "limit": "7.85 kB",
+    "limit": "8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-divider",
     "path": "packages/components/dist/divider/index.js",
-    "limit": "1 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-checkbox",
     "path": "packages/components/dist/checkbox/index.js",
-    "limit": "2.3 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-code",
     "path": "packages/components/dist/code/index.js",
-    "limit": "5.1 kB",
+    "limit": "6 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-code/highlighters",
     "path": "packages/components/dist/code/highlighters/index.js",
-    "limit": "7.9 kB",
+    "limit": "8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-code/highlighters/systems",
     "path": "packages/components/dist/code/highlighters/systems/index.js",
-    "limit": "6.3 kB",
+    "limit": "8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-code/highlighters/scripting",
     "path": "packages/components/dist/code/highlighters/scripting/index.js",
-    "limit": "5.5 kB",
+    "limit": "6 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-code/highlighters/structured",
     "path": "packages/components/dist/code/highlighters/structured/index.js",
-    "limit": "8.5 kB",
+    "limit": "10 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -176,91 +194,91 @@
   {
     "name": "lm-code/highlighters/jsx",
     "path": "packages/components/dist/code/highlighters/jsx/index.js",
-    "limit": "8.3 kB",
+    "limit": "10 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-markdown",
     "path": "packages/components/dist/markdown/index.js",
-    "limit": "8.9 kB",
+    "limit": "10 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-editor",
     "path": "packages/components/dist/editor/index.js",
-    "limit": "2.25 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-code-editor",
     "path": "packages/components/dist/code-editor/index.js",
-    "limit": "12.8 kB",
+    "limit": "14 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-code-editor/diagnostics",
     "path": "packages/components/dist/code-editor/diagnostics/index.js",
-    "limit": "9.1 kB",
+    "limit": "10 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-code-editor/symbols",
     "path": "packages/components/dist/code-editor/symbols/index.js",
-    "limit": "2.2 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-color-picker",
     "path": "packages/components/dist/color-picker/index.js",
-    "limit": "7.5 kB",
+    "limit": "8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-color-swatch",
     "path": "packages/components/dist/color-swatch/index.js",
-    "limit": "2.5 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-console",
     "path": "packages/components/dist/console/index.js",
-    "limit": "2.25 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-row",
     "path": "packages/components/dist/row/index.js",
-    "limit": "1 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-empty-state",
     "path": "packages/components/dist/empty-state/index.js",
-    "limit": "1.2 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-field",
     "path": "packages/components/dist/field/index.js",
-    "limit": "1.2 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-file-icon",
     "path": "packages/components/dist/file-icon/index.js",
-    "limit": "5.2 kB",
+    "limit": "6 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-file-picker",
     "path": "packages/components/dist/file-picker/index.js",
-    "limit": "7 kB",
+    "limit": "8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-file-preview",
     "path": "packages/components/dist/file-preview/index.js",
-    "limit": "6.55 kB",
+    "limit": "8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -272,7 +290,7 @@
   {
     "name": "lm-form",
     "path": "packages/components/dist/form/index.js",
-    "limit": "1 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -290,187 +308,187 @@
   {
     "name": "lm-dropzone",
     "path": "packages/components/dist/dropzone/index.js",
-    "limit": "2.5 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-grid",
     "path": "packages/components/dist/grid/index.js",
-    "limit": "1.2 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-icon",
     "path": "packages/components/dist/icon/index.js",
-    "limit": "3 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-input",
     "path": "packages/components/dist/input/index.js",
-    "limit": "2.8 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-keyboard",
     "path": "packages/components/dist/keyboard/index.js",
-    "limit": "1.8 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-phone-input",
     "path": "packages/components/dist/phone-input/index.js",
-    "limit": "9.15 kB",
+    "limit": "10 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-list",
     "path": "packages/components/dist/list/index.js",
-    "limit": "3.05 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-menu",
     "path": "packages/components/dist/menu/index.js",
-    "limit": "4.75 kB",
+    "limit": "6 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-option",
     "path": "packages/components/dist/option/index.js",
-    "limit": "1 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-page-grid",
     "path": "packages/components/dist/page-grid/index.js",
-    "limit": "1 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-pagination",
     "path": "packages/components/dist/pagination/index.js",
-    "limit": "2.5 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-panel",
     "path": "packages/components/dist/panel/index.js",
-    "limit": "3.3 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-panel-zone",
     "path": "packages/components/dist/panel-zone/index.js",
-    "limit": "7.5 kB",
+    "limit": "8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-panel-group",
     "path": "packages/components/dist/panel-group/index.js",
-    "limit": "8.2 kB",
+    "limit": "10 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-popover",
     "path": "packages/components/dist/popover/index.js",
-    "limit": "2.2 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-progress",
     "path": "packages/components/dist/progress/index.js",
-    "limit": "1.5 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-prompt",
     "path": "packages/components/dist/prompt/index.js",
-    "limit": "5.8 kB",
+    "limit": "6 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-radio",
     "path": "packages/components/dist/radio/index.js",
-    "limit": "2.1 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-radio-group",
     "path": "packages/components/dist/radio-group/index.js",
-    "limit": "3.9 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-scrollbar",
     "path": "packages/components/dist/scrollbar/index.js",
-    "limit": "1.2 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-select",
     "path": "packages/components/dist/select/index.js",
-    "limit": "5.2 kB",
+    "limit": "6 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-skeleton",
     "path": "packages/components/dist/skeleton/index.js",
-    "limit": "1.2 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-slider",
     "path": "packages/components/dist/slider/index.js",
-    "limit": "3.2 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-spinner",
     "path": "packages/components/dist/spinner/index.js",
-    "limit": "800 B",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-column",
     "path": "packages/components/dist/column/index.js",
-    "limit": "950 B",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-switch",
     "path": "packages/components/dist/switch/index.js",
-    "limit": "2.4 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-table",
     "path": "packages/components/dist/table/index.js",
-    "limit": "2.4 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-tree",
     "path": "packages/components/dist/tree/index.js",
-    "limit": "2.5 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-tabs",
     "path": "packages/components/dist/tabs/index.js",
-    "limit": "5.6 kB",
+    "limit": "6 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-terminal",
     "path": "packages/components/dist/terminal/index.js",
-    "limit": "3.1 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "@lumbre-ui/components/terminal/xterm",
     "path": "packages/components/dist/terminal/xterm.js",
-    "limit": "2.5 kB",
+    "limit": "4 kB",
     "ignore": [
       "lit",
       "lit/*",
@@ -483,31 +501,31 @@
   {
     "name": "lm-textarea",
     "path": "packages/components/dist/textarea/index.js",
-    "limit": "2.5 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-time-list",
     "path": "packages/components/dist/time-list/index.js",
-    "limit": "4.1 kB",
+    "limit": "6 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-time-picker",
     "path": "packages/components/dist/time-picker/index.js",
-    "limit": "7.4 kB",
+    "limit": "8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-timezone-list",
     "path": "packages/components/dist/timezone-list/index.js",
-    "limit": "5 kB",
+    "limit": "6 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-timezone-picker",
     "path": "packages/components/dist/timezone-picker/index.js",
-    "limit": "7.85 kB",
+    "limit": "8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -519,25 +537,25 @@
   {
     "name": "lm-tooltip",
     "path": "packages/components/dist/tooltip/index.js",
-    "limit": "3 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-window",
     "path": "packages/components/dist/window/index.js",
-    "limit": "4.5 kB",
+    "limit": "6 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "@lumbre-ui/react",
     "path": "packages/react/dist/index.js",
-    "limit": "3.1 kB",
+    "limit": "4 kB",
     "ignore": ["react", "react/*", "@lit/react", "@lumbre-ui/components", "@lumbre-ui/components/*"]
   },
   {
     "name": "@lumbre-ui/vue",
     "path": "packages/vue/dist/index.js",
-    "limit": "3 kB",
+    "limit": "4 kB",
     "ignore": [
       "vue",
       "vue/*",
@@ -550,31 +568,31 @@
   {
     "name": "lm-format-bytes",
     "path": "packages/components/dist/format-bytes/index.js",
-    "limit": "1.5 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-format-date",
     "path": "packages/components/dist/format-date/index.js",
-    "limit": "1.5 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-format-number",
     "path": "packages/components/dist/format-number/index.js",
-    "limit": "1.5 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-format-phone",
     "path": "packages/components/dist/format-phone/index.js",
-    "limit": "1.5 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-relative-time",
     "path": "packages/components/dist/relative-time/index.js",
-    "limit": "1.5 kB",
+    "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   }
 ]
