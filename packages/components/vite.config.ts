@@ -120,6 +120,7 @@ export default defineConfig({
         'table/index': fileURLToPath(new URL('./src/table/index.ts', import.meta.url)),
         'tabs/index': fileURLToPath(new URL('./src/tabs/index.ts', import.meta.url)),
         'terminal/index': fileURLToPath(new URL('./src/terminal/index.ts', import.meta.url)),
+        'terminal/xterm': fileURLToPath(new URL('./src/terminal/xterm.ts', import.meta.url)),
         'textarea/index': fileURLToPath(new URL('./src/textarea/index.ts', import.meta.url)),
         'time-list/index': fileURLToPath(new URL('./src/time-list/index.ts', import.meta.url)),
         'time-picker/index': fileURLToPath(new URL('./src/time-picker/index.ts', import.meta.url)),
@@ -138,7 +139,14 @@ export default defineConfig({
       fileName: (_format, entryName) => `${entryName}.js`,
     },
     rollupOptions: {
-      external: ['lit', /^lit\//, '@lumbre-ui/core', /^@lumbre-ui\/core\//],
+      external: [
+        'lit',
+        /^lit\//,
+        '@lumbre-ui/core',
+        /^@lumbre-ui\/core\//,
+        '@xterm/xterm',
+        '@xterm/addon-fit',
+      ],
     },
     sourcemap: true,
     emptyOutDir: true,

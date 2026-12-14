@@ -1,4 +1,3 @@
-import type { PromptHistory } from '@lumbre-ui/core/history';
 import type { TerminalTransport } from './terminal-types.js';
 
 /** Options for {@link createTerminalSimulator}. */
@@ -40,14 +39,13 @@ function color(enabled: boolean, code: number, text: string): string {
  * Creates a small, dependency-free PTY simulator.
  *
  * It echoes input, supports backspace, Ctrl+C, history with ArrowUp/ArrowDown
- * and a few commands, and exposes its command list as a `PromptHistory`. Use it
- * to validate a terminal adaptor or a prompt without a backend.
+ * and a few commands. Use it to validate a terminal adapter or transport
+ * without a backend.
  */
 export function createTerminalSimulator(options: TerminalSimulatorOptions = {}): TerminalSimulator {
   const prompt = options.prompt ?? '$ ';
   const ansi = options.ansi ?? true;
   const listeners = new Set<(data: string) => void>();
-  const historyListeners = new Set<() => void>();
   const commands: string[] = [];
   let line = '';
   let historyIndex = 0;
@@ -68,26 +66,6 @@ export function createTerminalSimulator(options: TerminalSimulatorOptions = {}):
     else emit(`\r${prompt}${line}`);
   };
 
-  const history: PromptHistory = {
-    entries: () => [...commands],
-    add: (entry) => {
-      const text = String(entry);
-      if (!text) return;
-      commands.push(text);
-      for (const listener of historyListeners) listener();
-    },
-    clear: () => {
-      commands.length = 0;
-      for (const listener of historyListeners) listener();
-    },
-    subscribe: (listener) => {
-      historyListeners.add(listener);
-      return () => {
-        historyListeners.delete(listener);
-      };
-    },
-  };
-
   const submit = (): void => {
     const submitted = line;
     line = '';
@@ -96,7 +74,7 @@ export function createTerminalSimulator(options: TerminalSimulatorOptions = {}):
       printPrompt();
       return;
     }
-    history.add(submitted);
+    commands.push(submitted);
     const [command, ...rest] = submitted.trim().split(/\s+/);
     const argument = rest.join(' ');
 
@@ -137,7 +115,6 @@ export function createTerminalSimulator(options: TerminalSimulatorOptions = {}):
     get size() {
       return { ...size };
     },
-    history,
     write(data: string): void {
       if (closed) return;
       let index = 0;
@@ -201,7 +178,6 @@ export function createTerminalSimulator(options: TerminalSimulatorOptions = {}):
     dispose(): void {
       closed = true;
       listeners.clear();
-      historyListeners.clear();
     },
   };
 }

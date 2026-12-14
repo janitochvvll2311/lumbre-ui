@@ -1,7 +1,6 @@
 import { html, type PropertyValues } from 'lit';
 import { defineElement, LumbreElement } from '@lumbre-ui/core';
 import { msg } from '@lumbre-ui/core/i18n';
-import type { PromptHistory } from '@lumbre-ui/core/history';
 import type {
   TerminalAdapter,
   TerminalAdapterSession,
@@ -25,6 +24,9 @@ function messageOf(error: unknown): string {
  * built-in text adapter renders plain text; `@lumbre-ui/components/terminal/xterm`
  * adds ANSI emulation with xterm.js as an optional peer.
  *
+ * It is output-only: input belongs to the transport. Use the xterm adapter for
+ * interactive sessions; the built-in text adapter is a read-only fallback.
+ *
  * @summary ANSI/PTY terminal host with injected transport and adapter.
  *
  * @customElement lm-terminal
@@ -32,6 +34,7 @@ function messageOf(error: unknown): string {
  * @part base - Outer region.
  * @part surface - Adapter mount point.
  * @part output - Text adapter output.
+ * @part xterm - xterm adapter view.
  *
  * @fires lm-terminal-ready - Emitted after an adapter mounts.
  * @fires lm-terminal-error - Emitted when an adapter fails to mount. Detail:
@@ -65,11 +68,6 @@ export class LmTerminal extends LumbreElement {
     this.transport = undefined;
     this.adapter = undefined;
     this.label = '';
-  }
-
-  /** Command history exposed by the transport, if any. */
-  get history(): PromptHistory | undefined {
-    return this.transport?.history;
   }
 
   /** Forwards raw input to the transport. */
@@ -110,8 +108,8 @@ export class LmTerminal extends LumbreElement {
     const initial = this.initialUpdate;
     this.initialUpdate = false;
     if (initial) return;
-    if (changed.has('transport')) this.syncTransport();
     if (changed.has('adapter')) void this.mount();
+    if (changed.has('transport')) this.syncTransport();
   }
 
   override disconnectedCallback(): void {

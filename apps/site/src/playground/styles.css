@@ -253,15 +253,6 @@ body {
   margin-block: var(--lm-space-8);
 }
 
-.terminal-stack {
-  display: grid;
-  margin-block-start: var(--lm-space-4);
-  --lm-prompt-radius: var(--lm-radius-md) var(--lm-radius-md) 0 0;
-  --lm-prompt-border-end-width: 0;
-  --lm-terminal-radius: 0 0 var(--lm-radius-md) var(--lm-radius-md);
-  --lm-terminal-border-start-width: 0;
-}
-
 .section:first-of-type {
   margin-block-start: 0;
 }

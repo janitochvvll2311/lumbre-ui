@@ -28,8 +28,6 @@ describe('lm-terminal in the browser', () => {
       document.documentElement.dataset.lmTheme = theme;
       await expectAxeClean();
     }
-
-    expect(terminal.history).toBeDefined();
   });
 
   it('streams output and focuses the text surface', async () => {
@@ -45,7 +43,12 @@ describe('lm-terminal in the browser', () => {
     await expect.poll(() => terminal.shadowRoot?.textContent ?? '').toContain('Simulated PTY');
 
     terminal.focus();
-    expect(terminal.shadowRoot?.activeElement?.getAttribute('part')).toBe('output');
+    const viewport = terminal.shadowRoot
+      ?.querySelector('lm-scrollbar')
+      ?.shadowRoot?.querySelector('[part~="viewport"]');
+    expect(terminal.shadowRoot?.querySelector('lm-scrollbar')?.shadowRoot?.activeElement).toBe(
+      viewport,
+    );
 
     simulator.dispose();
   });

@@ -62,6 +62,10 @@ Methods:
 
 Parts: `base`, `line`, `text`, `empty`.
 
+Output scrolls inside an internal [`lm-scrollbar`](./scrollbar.md), so the
+themed scrollbar tokens apply. Paddings: `--lm-console-padding` (default
+`0.75rem`); height cap: `--lm-console-max-height` (default `18rem`).
+
 Events: `lm-clear` after `clear()` empties the output.
 
 ## Behavior
@@ -69,7 +73,7 @@ Events: `lm-clear` after `clear()` empties the output.
 - Text is always rendered as text; HTML is escaped.
 - Unknown levels fall back to `info`.
 - Direct assignment to `lines` is trimmed to `maxLines` on update.
-- The scroll region is focusable so keyboard users can scroll it.
+- The scroll viewport is focusable so keyboard users can scroll it.
 
 ## Accessibility
 

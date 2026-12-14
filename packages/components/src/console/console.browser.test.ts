@@ -42,8 +42,11 @@ describe('lm-console in the browser', () => {
     await output.updateComplete;
 
     const base = output.shadowRoot?.querySelector<HTMLElement>('[part~="base"]');
+    const viewport = output.shadowRoot
+      ?.querySelector('lm-scrollbar')
+      ?.shadowRoot?.querySelector<HTMLElement>('[part~="viewport"]');
     expect(base?.getAttribute('role')).toBe('log');
-    expect(base?.tabIndex).toBe(0);
-    expect(base?.scrollTop).toBeGreaterThan(0);
+    expect(viewport?.getAttribute('tabindex')).toBe('0');
+    expect(viewport?.scrollTop).toBeGreaterThan(0);
   });
 });

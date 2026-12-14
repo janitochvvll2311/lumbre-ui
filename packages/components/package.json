@@ -378,6 +378,10 @@
       "types": "./dist/terminal/index.d.ts",
       "import": "./dist/terminal/index.js"
     },
+    "./terminal/xterm": {
+      "types": "./dist/terminal/xterm.d.ts",
+      "import": "./dist/terminal/xterm.js"
+    },
     "./textarea": {
       "types": "./dist/textarea/index.d.ts",
       "import": "./dist/textarea/index.js"
@@ -425,9 +429,21 @@
     "@lumbre-ui/core": "workspace:*"
   },
   "peerDependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
     "lit": "^3.2.0"
   },
+  "peerDependenciesMeta": {
+    "@xterm/addon-fit": {
+      "optional": true
+    },
+    "@xterm/xterm": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
     "flag-icons": "^7.8.0",
     "lit": "^3.0.0"
   },

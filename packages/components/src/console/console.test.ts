@@ -14,6 +14,14 @@ function baseOf(element: LmConsole): HTMLElement {
   return base;
 }
 
+function viewportOf(element: LmConsole): HTMLElement {
+  const viewport = element.shadowRoot
+    ?.querySelector('lm-scrollbar')
+    ?.shadowRoot?.querySelector<HTMLElement>('[part~="viewport"]');
+  if (!viewport) throw new Error('Missing console viewport');
+  return viewport;
+}
+
 afterEach(() => {
   document.body.replaceChildren();
 });
@@ -114,25 +122,25 @@ describe('LmConsole', () => {
   it('scrolls to the newest line when autoScroll is enabled', async () => {
     const element = createConsole();
     await element.updateComplete;
-    const base = baseOf(element);
-    Object.defineProperty(base, 'scrollHeight', { configurable: true, value: 480 });
+    const viewport = viewportOf(element);
+    Object.defineProperty(viewport, 'scrollHeight', { configurable: true, value: 480 });
 
     element.write('newest');
     await element.updateComplete;
 
-    expect(base.scrollTop).toBe(480);
+    expect(viewport.scrollTop).toBe(480);
   });
 
   it('does not scroll when autoScroll is disabled', async () => {
     const element = createConsole({ autoScroll: false });
     await element.updateComplete;
-    const base = baseOf(element);
-    Object.defineProperty(base, 'scrollHeight', { configurable: true, value: 480 });
+    const viewport = viewportOf(element);
+    Object.defineProperty(viewport, 'scrollHeight', { configurable: true, value: 480 });
 
     element.write('newest');
     await element.updateComplete;
 
-    expect(base.scrollTop).toBe(0);
+    expect(viewport.scrollTop).toBe(0);
   });
 
   it('falls back to info for unknown levels', async () => {

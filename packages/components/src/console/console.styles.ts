@@ -11,16 +11,22 @@ export const consoleStyles = css`
 
   .base {
     box-sizing: border-box;
-    max-block-size: var(--lm-console-max-height, 18rem);
-    overflow: auto;
-    padding: var(--lm-space-3, 0.75rem);
+    overflow: hidden;
     border: 1px solid var(--lm-console-border, var(--lm-color-border, #dfe3ea));
     border-radius: var(--lm-radius-md, 0.625rem);
     background: var(--lm-console-bg, var(--lm-color-surface-sunken, #eceff4));
-    overscroll-behavior: contain;
   }
 
-  .base:focus-visible {
+  .scroller {
+    max-block-size: var(--lm-console-max-height, 18rem);
+    --lm-scrollbar-overscroll: contain;
+  }
+
+  .content {
+    padding: var(--lm-console-padding, var(--lm-space-3, 0.75rem));
+  }
+
+  .base:focus-within {
     outline: 2px solid var(--lm-color-focus, #4666e0);
     outline-offset: 2px;
   }

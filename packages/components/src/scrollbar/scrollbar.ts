@@ -46,6 +46,21 @@ export class LmScrollbar extends LumbreElement {
     this.focusable = true;
   }
 
+  /** Scrolls the viewport to the end of its content. */
+  scrollToEnd(): void {
+    const viewport = this.viewport;
+    if (viewport) viewport.scrollTop = viewport.scrollHeight;
+  }
+
+  /** Focuses the scrollable viewport. */
+  override focus(options?: FocusOptions): void {
+    this.viewport?.focus(options);
+  }
+
+  private get viewport(): HTMLElement | null {
+    return this.renderRoot.querySelector<HTMLElement>('[part~="viewport"]');
+  }
+
   private readonly handleKeyDown = (event: KeyboardEvent): void => {
     if (!this.focusable) return;
     const viewport = event.currentTarget as HTMLElement;

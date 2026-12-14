@@ -590,6 +590,10 @@
   <source>Terminal</source>
   <target state="translated">Terminal</target>
 </trans-unit>
+<trans-unit id="terminal.xterm.missing">
+  <source>Install @xterm/xterm to use the xterm adapter.</source>
+  <target state="translated">Instala @xterm/xterm para usar el adaptador xterm.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

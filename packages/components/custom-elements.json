@@ -31711,6 +31711,44 @@
               "attribute": "focusable"
             },
             {
+              "kind": "method",
+              "name": "scrollToEnd",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Scrolls the viewport to the end of its content."
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the scrollable viewport."
+            },
+            {
+              "kind": "field",
+              "name": "viewport",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
               "kind": "field",
               "name": "handleKeyDown",
               "privacy": "private",
@@ -36207,7 +36245,7 @@
               }
             }
           ],
-          "description": "Creates a small, dependency-free PTY simulator.\n\nIt echoes input, supports backspace, Ctrl+C, history with ArrowUp/ArrowDown\nand a few commands, and exposes its command list as a `PromptHistory`. Use it\nto validate a terminal adaptor or a prompt without a backend."
+          "description": "Creates a small, dependency-free PTY simulator.\n\nIt echoes input, supports backspace, Ctrl+C, history with ArrowUp/ArrowDown\nand a few commands. Use it to validate a terminal adapter or transport\nwithout a backend."
         }
       ],
       "exports": [
@@ -36233,7 +36271,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A thin ANSI/PTY host with an injected transport and a pluggable adapter.\n\nThe component ships no PTY, WebSocket or emulator: it forwards input to the\ntransport, output to the adapter and size changes back to the transport. The\nbuilt-in text adapter renders plain text; `@lumbre-ui/components/terminal/xterm`\nadds ANSI emulation with xterm.js as an optional peer.",
+          "description": "A thin ANSI/PTY host with an injected transport and a pluggable adapter.\n\nThe component ships no PTY, WebSocket or emulator: it forwards input to the\ntransport, output to the adapter and size changes back to the transport. The\nbuilt-in text adapter renders plain text; `@lumbre-ui/components/terminal/xterm`\nadds ANSI emulation with xterm.js as an optional peer.\n\nIt is output-only: input belongs to the transport. Use the xterm adapter for\ninteractive sessions; the built-in text adapter is a read-only fallback.",
           "name": "LmTerminal",
           "cssParts": [
             {
@@ -36247,6 +36285,10 @@
             {
               "description": "Text adapter output.",
               "name": "output"
+            },
+            {
+              "description": "xterm adapter view.",
+              "name": "xterm"
             }
           ],
           "members": [
@@ -36332,15 +36374,6 @@
               },
               "privacy": "private",
               "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "history",
-              "type": {
-                "text": "PromptHistory | undefined"
-              },
-              "description": "Command history exposed by the transport, if any.",
-              "readonly": true
             },
             {
               "kind": "method",
@@ -36482,6 +36515,41 @@
           "declaration": {
             "name": "textAdapter",
             "module": "packages/components/src/terminal/text-adapter.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/terminal/xterm.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "xtermAdapter",
+          "return": {
+            "type": {
+              "text": "TerminalAdapter"
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "default": "{}",
+              "type": {
+                "text": "XtermAdapterOptions"
+              }
+            }
+          ],
+          "description": "Opt-in adapter backed by xterm.js.\n\n`@xterm/xterm` and `@xterm/addon-fit` are optional peers, imported on mount:\napps that never use this subpath do not pay for them. xterm's own stylesheet\nis injected into the hosting root, so it also works inside a shadow root.\n\nThe theme is read from design tokens (`--lm-terminal-bg`, `--lm-terminal-fg`\nand the syntax/semantic palette) and overridden by `options.theme`."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "xtermAdapter",
+          "declaration": {
+            "name": "xtermAdapter",
+            "module": "packages/components/src/terminal/xterm.ts"
           }
         }
       ]

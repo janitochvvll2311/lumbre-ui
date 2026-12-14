@@ -1,6 +1,8 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { defineElement, LumbreElement } from '@lumbre-ui/core';
 import { msg } from '@lumbre-ui/core/i18n';
+import '../scrollbar/scrollbar.js';
+import type { LmScrollbar } from '../scrollbar/scrollbar.js';
 import { consoleStyles } from './console.styles.js';
 
 /** Severity of a console line. */
@@ -93,9 +95,7 @@ export class LmConsole extends LumbreElement {
   }
 
   private scrollToEnd(): void {
-    const base = this.renderRoot.querySelector<HTMLElement>('[part~="base"]');
-    if (!base) return;
-    base.scrollTop = base.scrollHeight;
+    this.renderRoot.querySelector<LmScrollbar>('lm-scrollbar')?.scrollToEnd();
   }
 
   private levelLabel(level: ConsoleLevel): string {
@@ -119,19 +119,22 @@ export class LmConsole extends LumbreElement {
       aria-live="polite"
       aria-atomic="false"
       aria-label=${this.label || msg('Console output', { id: 'console.label' })}
-      tabindex="0"
     >
-      ${
-        this.lines.length === 0
-          ? html`<p part="empty" class="empty">
-              ${this.empty || msg('No output yet', { id: 'console.empty' })}
-            </p>`
-          : this.lines.map((line) => {
-              const level = line.level && LEVELS.has(line.level) ? line.level : 'info';
-              // prettier-ignore
-              return html`<div part="line" class="line" data-level=${level}>${level === 'info' ? nothing : html`<span class="level">${this.levelLabel(level)}: </span>`}<span part="text" class="text">${line.text}</span></div>`;
-            })
-      }
+      <lm-scrollbar class="scroller">
+        <div class="content">
+          ${
+            this.lines.length === 0
+              ? html`<p part="empty" class="empty">
+                  ${this.empty || msg('No output yet', { id: 'console.empty' })}
+                </p>`
+              : this.lines.map((line) => {
+                  const level = line.level && LEVELS.has(line.level) ? line.level : 'info';
+                  // prettier-ignore
+                  return html`<div part="line" class="line" data-level=${level}>${level === 'info' ? nothing : html`<span class="level">${this.levelLabel(level)}: </span>`}<span part="text" class="text">${line.text}</span></div>`;
+                })
+          }
+        </div>
+      </lm-scrollbar>
     </div>`;
   }
 }

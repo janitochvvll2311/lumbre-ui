@@ -58,6 +58,11 @@ Set a height or max-height on the host to constrain the scroll area:
 | ------- | ------------------ |
 | default | Scrollable content |
 
+### Methods
+
+- `focus()` focuses the scrolling viewport.
+- `scrollToEnd()` scrolls the viewport to the end of its content.
+
 ### Parts
 
 | Part       | Description           |
