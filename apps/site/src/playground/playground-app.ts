@@ -1310,7 +1310,12 @@ const demos = `
           <option value="warning">Warning</option>
           <option value="error">Error</option>
         </lm-select>
-        <lm-input id="console-line" label="Line" value="Build finished"></lm-input>
+        <lm-select id="console-sample" label="Line" value="build">
+          <option value="build">Build finished</option>
+          <option value="tests">Tests passed</option>
+          <option value="warning">Snapshot outdated</option>
+          <option value="error">Missing export</option>
+        </lm-select>
         <lm-button id="console-write" variant="outline">Write</lm-button>
         <lm-button id="console-clear" variant="outline">Clear</lm-button>
       </div>
@@ -4630,9 +4635,16 @@ updateMarkdownDemo();
 
 const consoleDemo = document.querySelector<LmConsole>('#console-demo');
 const consoleLevel = document.querySelector<LmSelect>('#console-level');
-const consoleLine = document.querySelector<LmInput>('#console-line');
+const consoleSample = document.querySelector<LmSelect>('#console-sample');
 const consoleWrite = document.querySelector<LmButton>('#console-write');
 const consoleClear = document.querySelector<LmButton>('#console-clear');
+
+const CONSOLE_LINES = {
+  build: 'Build finished',
+  tests: 'Tests passed',
+  warning: 'Snapshot outdated',
+  error: 'Missing export',
+} as const;
 
 if (consoleDemo) {
   consoleDemo.lines = [
@@ -4644,8 +4656,9 @@ if (consoleDemo) {
 }
 
 consoleWrite?.addEventListener('click', () => {
+  const key = consoleSample?.value as keyof typeof CONSOLE_LINES | undefined;
   consoleDemo?.write(
-    consoleLine?.value || 'Empty line',
+    CONSOLE_LINES[key ?? 'build'],
     (consoleLevel?.value ?? 'info') as ConsoleLevel,
   );
 });
