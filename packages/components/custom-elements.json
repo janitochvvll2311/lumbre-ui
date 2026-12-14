@@ -23228,6 +23228,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/map/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/menu/index.js"
           }
         },
@@ -25375,6 +25383,844 @@
           "declaration": {
             "name": "LmList",
             "module": "packages/components/src/list/list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/map/geocoding.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "createNominatimGeocoder",
+          "return": {
+            "type": {
+              "text": "GeocodingProvider"
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "default": "{}",
+              "type": {
+                "text": "NominatimOptions"
+              }
+            }
+          ],
+          "description": "Creates a Nominatim-backed geocoding provider.\n\nThe provider uses the public Nominatim endpoint by default. Production apps\nshould point `endpoint` at their own instance or a commercial provider and\nfollow the public usage policy."
+        },
+        {
+          "kind": "function",
+          "name": "geocode",
+          "return": {
+            "type": {
+              "text": "Promise<GeocodingResult[]>"
+            }
+          },
+          "parameters": [
+            {
+              "name": "query",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "options",
+              "default": "{}",
+              "type": {
+                "text": "NominatimOptions"
+              }
+            }
+          ],
+          "description": "Searches places with the default Nominatim geocoder."
+        },
+        {
+          "kind": "variable",
+          "name": "latitude"
+        },
+        {
+          "kind": "variable",
+          "name": "longitude"
+        },
+        {
+          "kind": "function",
+          "name": "parseNominatimResults",
+          "return": {
+            "type": {
+              "text": "GeocodingResult[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "data",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ],
+          "description": "Parses a Nominatim JSON payload into normalized results."
+        },
+        {
+          "kind": "function",
+          "name": "reverseGeocode",
+          "return": {
+            "type": {
+              "text": "Promise<GeocodingResult | null>"
+            }
+          },
+          "parameters": [
+            {
+              "name": "latitude",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "longitude",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "options",
+              "default": "{}",
+              "type": {
+                "text": "NominatimOptions"
+              }
+            }
+          ],
+          "description": "Resolves a coordinate with the default Nominatim geocoder."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "parseNominatimResults",
+          "declaration": {
+            "name": "parseNominatimResults",
+            "module": "packages/components/src/map/geocoding.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createNominatimGeocoder",
+          "declaration": {
+            "name": "createNominatimGeocoder",
+            "module": "packages/components/src/map/geocoding.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "geocode",
+          "declaration": {
+            "name": "geocode",
+            "module": "packages/components/src/map/geocoding.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "reverseGeocode",
+          "declaration": {
+            "name": "reverseGeocode",
+            "module": "packages/components/src/map/geocoding.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/map/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmMap",
+          "declaration": {
+            "name": "LmMap",
+            "module": "./map.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MapAdapter",
+          "declaration": {
+            "name": "MapAdapter",
+            "module": "./map-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MapAdapterContext",
+          "declaration": {
+            "name": "MapAdapterContext",
+            "module": "./map-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MapAdapterSession",
+          "declaration": {
+            "name": "MapAdapterSession",
+            "module": "./map-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MapCoordinate",
+          "declaration": {
+            "name": "MapCoordinate",
+            "module": "./map-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MapErrorDetail",
+          "declaration": {
+            "name": "MapErrorDetail",
+            "module": "./map-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MapGeoJson",
+          "declaration": {
+            "name": "MapGeoJson",
+            "module": "./map-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MapLayer",
+          "declaration": {
+            "name": "MapLayer",
+            "module": "./map-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MapMarker",
+          "declaration": {
+            "name": "MapMarker",
+            "module": "./map-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MapMarkerClickDetail",
+          "declaration": {
+            "name": "MapMarkerClickDetail",
+            "module": "./map-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MapView",
+          "declaration": {
+            "name": "MapView",
+            "module": "./map-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MapViewChangeDetail",
+          "declaration": {
+            "name": "MapViewChangeDetail",
+            "module": "./map-types.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/map/map-types.ts",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/map/map.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "bearing"
+        },
+        {
+          "kind": "class",
+          "description": "An engine-agnostic map surface with markers, layers and zoom controls.\n\nThe element owns the accessible frame, attribution and zoom controls. The\nmap engine is an opt-in adapter assigned to the instance, for example\n`maplibreMapAdapter()` from `@lumbre-ui/components/map/maplibre`. Without an\nadapter the element explains the missing engine instead of showing a blank\nbox. Geocoding helpers live in `@lumbre-ui/components/map/geocoding`.",
+          "name": "LmMap",
+          "cssProperties": [
+            {
+              "description": "Minimum block size of the map.",
+              "name": "--lm-map-height"
+            },
+            {
+              "description": "Background behind the map.",
+              "name": "--lm-map-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--lm-map-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-map-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-map-radius"
+            },
+            {
+              "description": "Focus and control accent color.",
+              "name": "--lm-map-accent"
+            },
+            {
+              "description": "Marker color consumed by adapters.",
+              "name": "--lm-map-marker-color"
+            },
+            {
+              "description": "Font family.",
+              "name": "--lm-map-font"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The map wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "Host element for the map engine.",
+              "name": "canvas"
+            },
+            {
+              "description": "Zoom controls.",
+              "name": "controls"
+            },
+            {
+              "description": "Zoom in button.",
+              "name": "zoom-in"
+            },
+            {
+              "description": "Zoom out button.",
+              "name": "zoom-out"
+            },
+            {
+              "description": "Attribution text.",
+              "name": "attribution"
+            },
+            {
+              "description": "Empty, unsupported or error message.",
+              "name": "message"
+            },
+            {
+              "description": "Visually hidden marker list for assistive technology.",
+              "name": "marker-list"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "center",
+              "privacy": "public",
+              "type": {
+                "text": "MapView['center']"
+              },
+              "description": "Map center as `[longitude, latitude]`.",
+              "default": "[0, 0]"
+            },
+            {
+              "kind": "field",
+              "name": "zoom",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Zoom level in the web-mercator scale.",
+              "default": "1",
+              "attribute": "zoom"
+            },
+            {
+              "kind": "field",
+              "name": "minZoom",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum allowed zoom.",
+              "default": "0",
+              "attribute": "min-zoom"
+            },
+            {
+              "kind": "field",
+              "name": "maxZoom",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum allowed zoom.",
+              "default": "22",
+              "attribute": "max-zoom"
+            },
+            {
+              "kind": "field",
+              "name": "bearing",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Rotation in degrees.",
+              "default": "0",
+              "attribute": "bearing"
+            },
+            {
+              "kind": "field",
+              "name": "pitch",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Tilt in degrees.",
+              "default": "0",
+              "attribute": "pitch"
+            },
+            {
+              "kind": "field",
+              "name": "markers",
+              "privacy": "public",
+              "type": {
+                "text": "readonly MapMarker[]"
+              },
+              "description": "Markers plotted over the map.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "layers",
+              "privacy": "public",
+              "type": {
+                "text": "readonly MapLayer[]"
+              },
+              "description": "GeoJSON overlay layers.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the map.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "attribution",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribution text shown in the corner.",
+              "default": "''",
+              "attribute": "attribution"
+            },
+            {
+              "kind": "field",
+              "name": "controls",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the zoom controls.",
+              "default": "true",
+              "attribute": "controls",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "interactive",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows panning and zooming gestures.",
+              "default": "true",
+              "attribute": "interactive",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "adapter",
+              "privacy": "public",
+              "type": {
+                "text": "MapAdapter | undefined"
+              },
+              "description": "Opt-in map adapter, for example `maplibreMapAdapter()`."
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True while an adapter mounts.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "errorMessage"
+            },
+            {
+              "kind": "field",
+              "name": "session",
+              "type": {
+                "text": "MapAdapterSession | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "mountToken",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "method",
+              "name": "getView",
+              "return": {
+                "type": {
+                  "text": "MapView"
+                }
+              },
+              "description": "Returns the current viewport, including its bounds."
+            },
+            {
+              "kind": "method",
+              "name": "zoomIn",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Zooms in by one level, clamped to `maxZoom`."
+            },
+            {
+              "kind": "method",
+              "name": "zoomOut",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Zooms out by one level, clamped to `minZoom`."
+            },
+            {
+              "kind": "method",
+              "name": "currentView",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "MapView"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "sameView",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "MapView"
+                  }
+                },
+                {
+                  "name": "other",
+                  "type": {
+                    "text": "MapView"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "applyView",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "partial",
+                  "type": {
+                    "text": "Partial<MapView>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setError",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "destroySession",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "mountAdapter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "dispatchMarker",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "marker",
+                  "type": {
+                    "text": "MapMarker"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "name": "lm-view-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Emitted when the viewport changes."
+            },
+            {
+              "name": "lm-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Emitted on adapter errors. Detail: `{ message }`."
+            },
+            {
+              "name": "lm-ready",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Emitted after the adapter finishes mounting."
+            },
+            {
+              "name": "lm-marker-click",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Emitted when a marker is activated."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "zoom",
+              "type": {
+                "text": "number"
+              },
+              "description": "Zoom level in the web-mercator scale.",
+              "default": "1",
+              "fieldName": "zoom"
+            },
+            {
+              "name": "min-zoom",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minimum allowed zoom.",
+              "default": "0",
+              "fieldName": "minZoom"
+            },
+            {
+              "name": "max-zoom",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum allowed zoom.",
+              "default": "22",
+              "fieldName": "maxZoom"
+            },
+            {
+              "name": "bearing",
+              "type": {
+                "text": "number"
+              },
+              "description": "Rotation in degrees.",
+              "default": "0",
+              "fieldName": "bearing"
+            },
+            {
+              "name": "pitch",
+              "type": {
+                "text": "number"
+              },
+              "description": "Tilt in degrees.",
+              "default": "0",
+              "fieldName": "pitch"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the map.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "attribution",
+              "type": {
+                "text": "string"
+              },
+              "description": "Attribution text shown in the corner.",
+              "default": "''",
+              "fieldName": "attribution"
+            },
+            {
+              "name": "controls",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the zoom controls.",
+              "default": "true",
+              "fieldName": "controls"
+            },
+            {
+              "name": "interactive",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows panning and zooming gestures.",
+              "default": "true",
+              "fieldName": "interactive"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True while an adapter mounts.",
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "errorMessage",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "errorMessage"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-map",
+          "customElement": true,
+          "summary": "Accessible map surface with pluggable engines and markers."
+        },
+        {
+          "kind": "variable",
+          "name": "pitch"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmMap",
+          "declaration": {
+            "name": "LmMap",
+            "module": "packages/components/src/map/map.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/map/maplibre.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "maplibreMapAdapter",
+          "return": {
+            "type": {
+              "text": "MapAdapter"
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "default": "{}",
+              "type": {
+                "text": "MapLibreAdapterOptions"
+              }
+            }
+          ],
+          "description": "Opt-in MapLibre GL JS adapter.\n\n`maplibre-gl` is an optional peer: apps that never import this subpath do not\npay for it. Remember to import `maplibre-gl/dist/maplibre-gl.css` in the\napplication so MapLibre's own controls and canvas layout are styled."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "maplibreMapAdapter",
+          "declaration": {
+            "name": "maplibreMapAdapter",
+            "module": "packages/components/src/map/maplibre.ts"
           }
         }
       ]

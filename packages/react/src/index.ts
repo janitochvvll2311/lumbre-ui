@@ -39,6 +39,7 @@ export { Input } from './input.js';
 export { Keyboard } from './keyboard.js';
 export { KeyboardKey } from './keyboard-key.js';
 export { List } from './list.js';
+export { Map } from './map.js';
 export { Markdown } from './markdown.js';
 export { MediaPlayer } from './media-player.js';
 export { Menu } from './menu.js';

@@ -7518,6 +7518,293 @@ export const components: ComponentDoc[] = [
     "cssProperties": []
   },
   {
+    "tagName": "lm-map",
+    "name": "LmMap",
+    "summary": "Accessible map surface with pluggable engines and markers.",
+    "description": "An engine-agnostic map surface with markers, layers and zoom controls.\n\nThe element owns the accessible frame, attribution and zoom controls. The\nmap engine is an opt-in adapter assigned to the instance, for example\n`maplibreMapAdapter()` from `@lumbre-ui/components/map/maplibre`. Without an\nadapter the element explains the missing engine instead of showing a blank\nbox. Geocoding helpers live in `@lumbre-ui/components/map/geocoding`.",
+    "attributes": [
+      {
+        "name": "attribution",
+        "type": "string",
+        "default": "''",
+        "description": "Attribution text shown in the corner."
+      },
+      {
+        "name": "bearing",
+        "type": "number",
+        "default": "0",
+        "description": "Rotation in degrees."
+      },
+      {
+        "name": "controls",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the zoom controls."
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "default": "''",
+        "description": ""
+      },
+      {
+        "name": "interactive",
+        "type": "boolean",
+        "default": "true",
+        "description": "Allows panning and zooming gestures."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the map."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "True while an adapter mounts."
+      },
+      {
+        "name": "max-zoom",
+        "type": "number",
+        "default": "22",
+        "description": "Maximum allowed zoom."
+      },
+      {
+        "name": "min-zoom",
+        "type": "number",
+        "default": "0",
+        "description": "Minimum allowed zoom."
+      },
+      {
+        "name": "pitch",
+        "type": "number",
+        "default": "0",
+        "description": "Tilt in degrees."
+      },
+      {
+        "name": "zoom",
+        "type": "number",
+        "default": "1",
+        "description": "Zoom level in the web-mercator scale."
+      }
+    ],
+    "properties": [
+      {
+        "name": "adapter",
+        "type": "MapAdapter | undefined",
+        "default": "",
+        "description": "Opt-in map adapter, for example `maplibreMapAdapter()`."
+      },
+      {
+        "name": "attribution",
+        "type": "string",
+        "default": "''",
+        "description": "Attribution text shown in the corner."
+      },
+      {
+        "name": "bearing",
+        "type": "number",
+        "default": "0",
+        "description": "Rotation in degrees."
+      },
+      {
+        "name": "center",
+        "type": "MapView['center']",
+        "default": "[0, 0]",
+        "description": "Map center as `[longitude, latitude]`."
+      },
+      {
+        "name": "controls",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the zoom controls."
+      },
+      {
+        "name": "interactive",
+        "type": "boolean",
+        "default": "true",
+        "description": "Allows panning and zooming gestures."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the map."
+      },
+      {
+        "name": "layers",
+        "type": "readonly MapLayer[]",
+        "default": "[]",
+        "description": "GeoJSON overlay layers."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "True while an adapter mounts."
+      },
+      {
+        "name": "markers",
+        "type": "readonly MapMarker[]",
+        "default": "[]",
+        "description": "Markers plotted over the map."
+      },
+      {
+        "name": "maxZoom",
+        "type": "number",
+        "default": "22",
+        "description": "Maximum allowed zoom."
+      },
+      {
+        "name": "minZoom",
+        "type": "number",
+        "default": "0",
+        "description": "Minimum allowed zoom."
+      },
+      {
+        "name": "pitch",
+        "type": "number",
+        "default": "0",
+        "description": "Tilt in degrees."
+      },
+      {
+        "name": "zoom",
+        "type": "number",
+        "default": "1",
+        "description": "Zoom level in the web-mercator scale."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-error",
+        "type": "CustomEvent",
+        "default": "",
+        "description": "Emitted on adapter errors. Detail: `{ message }`."
+      },
+      {
+        "name": "lm-marker-click",
+        "type": "CustomEvent",
+        "default": "",
+        "description": "Emitted when a marker is activated."
+      },
+      {
+        "name": "lm-ready",
+        "type": "CustomEvent",
+        "default": "",
+        "description": "Emitted after the adapter finishes mounting."
+      },
+      {
+        "name": "lm-view-change",
+        "type": "CustomEvent",
+        "default": "",
+        "description": "Emitted when the viewport changes."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "attribution",
+        "type": "",
+        "default": "",
+        "description": "Attribution text."
+      },
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The map wrapper."
+      },
+      {
+        "name": "canvas",
+        "type": "",
+        "default": "",
+        "description": "Host element for the map engine."
+      },
+      {
+        "name": "controls",
+        "type": "",
+        "default": "",
+        "description": "Zoom controls."
+      },
+      {
+        "name": "marker-list",
+        "type": "",
+        "default": "",
+        "description": "Visually hidden marker list for assistive technology."
+      },
+      {
+        "name": "message",
+        "type": "",
+        "default": "",
+        "description": "Empty, unsupported or error message."
+      },
+      {
+        "name": "zoom-in",
+        "type": "",
+        "default": "",
+        "description": "Zoom in button."
+      },
+      {
+        "name": "zoom-out",
+        "type": "",
+        "default": "",
+        "description": "Zoom out button."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-map-accent",
+        "type": "",
+        "default": "",
+        "description": "Focus and control accent color."
+      },
+      {
+        "name": "--lm-map-bg",
+        "type": "",
+        "default": "",
+        "description": "Background behind the map."
+      },
+      {
+        "name": "--lm-map-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-map-fg",
+        "type": "",
+        "default": "",
+        "description": "Text color."
+      },
+      {
+        "name": "--lm-map-font",
+        "type": "",
+        "default": "",
+        "description": "Font family."
+      },
+      {
+        "name": "--lm-map-height",
+        "type": "",
+        "default": "",
+        "description": "Minimum block size of the map."
+      },
+      {
+        "name": "--lm-map-marker-color",
+        "type": "",
+        "default": "",
+        "description": "Marker color consumed by adapters."
+      },
+      {
+        "name": "--lm-map-radius",
+        "type": "",
+        "default": "",
+        "description": "Corner radius."
+      }
+    ]
+  },
+  {
     "tagName": "lm-markdown",
     "name": "LmMarkdown",
     "summary": "Safe Markdown preview with a pluggable parser.",

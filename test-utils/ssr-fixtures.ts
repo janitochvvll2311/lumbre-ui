@@ -106,6 +106,7 @@ const templates: Record<string, TemplateResult> = {
     .markdown=${'# Markdown\n\nHello **world**'}
     label="Markdown"
   ></lm-markdown>`,
+  map: html`<lm-map label="Demo map" .center=${[-3.7, 40.4]} zoom="5"></lm-map>`,
   'media-player': html`<lm-media-player src="clip.mp4" label="Demo video"></lm-media-player>`,
   menu: html`<lm-menu
     ><button slot="trigger">Menu</button><lm-menu-item>Profile</lm-menu-item></lm-menu

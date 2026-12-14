@@ -366,6 +366,24 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-map/geocoding",
+    "path": "packages/components/dist/map/geocoding.js",
+    "limit": "4 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-map/maplibre",
+    "path": "packages/components/dist/map/maplibre.js",
+    "limit": "4 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*", "maplibre-gl"]
+  },
+  {
+    "name": "lm-map",
+    "path": "packages/components/dist/map/index.js",
+    "limit": "8 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-menu",
     "path": "packages/components/dist/menu/index.js",
     "limit": "6 kB",

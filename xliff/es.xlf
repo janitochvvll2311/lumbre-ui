@@ -710,6 +710,38 @@
   <source>Media player</source>
   <target state="translated">Reproductor multimedia</target>
 </trans-unit>
+<trans-unit id="map.error">
+  <source>Map engine failed to load.</source>
+  <target state="translated">No se pudo cargar el motor del mapa.</target>
+</trans-unit>
+<trans-unit id="map.label">
+  <source>Map</source>
+  <target state="translated">Mapa</target>
+</trans-unit>
+<trans-unit id="map.zoomIn">
+  <source>Zoom in</source>
+  <target state="translated">Acercar</target>
+</trans-unit>
+<trans-unit id="map.zoomOut">
+  <source>Zoom out</source>
+  <target state="translated">Alejar</target>
+</trans-unit>
+<trans-unit id="map.unsupported">
+  <source>Assign a map adapter to display the map.</source>
+  <target state="translated">Asigna un adaptador de mapa para mostrar el mapa.</target>
+</trans-unit>
+<trans-unit id="map.maplibre.missing">
+  <source>Install maplibre-gl to use the MapLibre adapter.</source>
+  <target state="translated">Instala maplibre-gl para usar el adaptador de MapLibre.</target>
+</trans-unit>
+<trans-unit id="geocoding.noFetch">
+  <source>No fetch implementation is available for geocoding.</source>
+  <target state="translated">No hay una implementación de fetch disponible para geocoding.</target>
+</trans-unit>
+<trans-unit id="geocoding.httpError">
+  <source>Geocoding request failed.</source>
+  <target state="translated">Falló la solicitud de geocoding.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

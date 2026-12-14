@@ -112,6 +112,7 @@ const loaders: Record<string, () => Promise<SectionModule>> = {
   keyboard: () => import('./sections/keyboard.js'),
   'layout-primitives': () => import('./sections/layout-primitives.js'),
   list: () => import('./sections/list.js'),
+  map: () => import('./sections/map.js'),
   markdown: () => import('./sections/markdown.js'),
   'media-player': () => import('./sections/media-player.js'),
   menu: () => import('./sections/menu.js'),

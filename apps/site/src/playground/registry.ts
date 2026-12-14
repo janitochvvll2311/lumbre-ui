@@ -70,6 +70,11 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
       { id: 'table', title: 'Table', description: 'Tabla con columnas, orden y sticky header.' },
       { id: 'chart', title: 'Chart', description: 'Gráficos accesibles con renderers opt-in.' },
       {
+        id: 'map',
+        title: 'Map',
+        description: 'Mapa agnóstico con marcadores, capas y adapter MapLibre opt-in.',
+      },
+      {
         id: 'sparkline',
         title: 'Sparkline',
         description: 'Tendencia compacta inline con estados de vacío y error.',
