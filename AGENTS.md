@@ -24,7 +24,7 @@ Read `docs/api-guidelines.md`, `docs/accessibility.md`, `docs/testing.md`,
 
 ```bash
 bun install
-bun run dev            # builds tokens/core/router/components, then site :5179
+bun run dev            # builds tokens, then the site at :5179 (source aliases)
 bun run test           # alias for test:unit (happy-dom)
 bun run test:browser   # builds tokens, then Chromium + Firefox + WebKit
 bun run typecheck

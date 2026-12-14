@@ -28,7 +28,7 @@
     "vue:generate": "bun scripts/generate-vue-wrappers.mjs",
     "check:vue": "bun run vue:generate && git diff --exit-code -- packages/vue/src",
     "pack:check": "for dir in packages/*; do (cd \"$dir\" && bun pm pack --dry-run) || exit 1; done",
-    "dev": "bun run build:tokens && bun run build:core && bun run build:router && bun run build:components && cd apps/site && bun run dev",
+    "dev": "bun run build:tokens && cd apps/site && bun run dev",
     "test": "bun run test:unit",
     "test:unit": "vitest run --config vitest.config.ts",
     "test:browser": "bun run build:tokens && vitest run --config vitest.browser.config.ts",
