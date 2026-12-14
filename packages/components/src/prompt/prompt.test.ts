@@ -103,6 +103,29 @@ describe('LmPrompt', () => {
     expect(inputOf(element).value).toBe('keep me');
   });
 
+  it('does not record a canceled submission in history', async () => {
+    const add = vi.fn();
+    const history: PromptHistory = { entries: () => [], add };
+    const element = createPrompt({ history });
+    await element.updateComplete;
+    element.addEventListener('lm-submit', (event) => event.preventDefault());
+
+    await type(element, 'rejected');
+    press(element, 'Enter');
+    await element.updateComplete;
+
+    expect(add).not.toHaveBeenCalled();
+    expect(element.value).toBe('rejected');
+  });
+
+  it('keeps a trailing newline in the highlight overlay', async () => {
+    const element = createPrompt({ value: 'select 1\n' });
+    await element.updateComplete;
+
+    const code = element.shadowRoot?.querySelector('[part~="highlight"] code');
+    expect(code?.textContent).toBe('select 1\n\u200b');
+  });
+
   it('keeps Shift+Enter for a new line instead of submitting', async () => {
     const element = createPrompt();
     await element.updateComplete;

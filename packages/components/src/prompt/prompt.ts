@@ -133,8 +133,9 @@ export class LmPrompt extends LumbreElement {
       cancelable: true,
     });
     this.resetNavigation();
+    if (event.defaultPrevented) return;
     void this.remember(value);
-    if (!event.defaultPrevented) this.setValue('');
+    this.setValue('');
   }
 
   /** Replaces the input with the previous history entry. */
@@ -408,6 +409,9 @@ export class LmPrompt extends LumbreElement {
       this.diagnosticItems.length > 0 ? decorateCodeLines(lines, this.diagnosticItems) : lines;
     return [
       renderTokenLines(highlight),
+      // `tokenizeCode()` drops a single trailing newline; restore it so an
+      // explicit newline at the end still occupies a line in the overlay.
+      this.value.endsWith('\n') ? '\n' : '',
       // Keeps the last empty line when the value ends with a newline.
       html`<span aria-hidden="true">${'\u200b'}</span>`,
     ];

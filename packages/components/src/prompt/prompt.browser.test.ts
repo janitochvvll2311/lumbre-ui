@@ -63,6 +63,11 @@ describe('lm-prompt in the browser', () => {
     expect(shiftEnter.defaultPrevented).toBe(false);
     expect(submitted).toEqual([]);
 
+    input.value = 'select *\n';
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    await prompt.updateComplete;
+    expect(field.getBoundingClientRect().height).toBeGreaterThan(singleLine);
+
     input.value = 'select *\nfrom items';
     input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
     await prompt.updateComplete;
