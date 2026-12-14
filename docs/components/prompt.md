@@ -26,17 +26,19 @@ prompt.addEventListener('lm-submit', async (event) => {
 });
 ```
 
-A PTY can provide the history; otherwise the prompt keeps a local list:
+History is local by default. To persist or share it, pass a `PromptHistory`:
 
 ```ts
 import { LocalPromptHistory } from '@lumbre-ui/core/history';
 
-prompt.history = {
-  entries: () => terminal.history(), // oldest first
-  add: (entry) => terminal.send(entry),
-  clear: () => terminal.clearHistory(),
-};
+const history = new LocalPromptHistory({ limit: 200 });
+prompt.history = history;
 ```
+
+The prompt does not merge sources: if you combine persisted and local entries,
+do it inside your `PromptHistory` and keep `entries()` oldest first. A PTY
+terminal does not feed this history: the shell owns its own history inside the
+xterm adapter.
 
 ## API
 

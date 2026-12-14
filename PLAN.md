@@ -642,7 +642,7 @@ Estado: **en curso**.
 - [x] `lm-console` — salida técnica de solo lectura con niveles, `maxLines`, auto-scroll y `role="log"`.
 - [x] `lm-prompt` — línea de comando de una sola línea con resaltado e historial (`PromptHistory`, local o de PTY); no evalúa ni imprime.
 - [x] `@lumbre-ui/core/repl` — `runRepl()` DOM-free con evaluador inyectado, `AbortSignal`, timeout y normalización de salida; la receta compone prompt + consola.
-- [ ] `lm-terminal` — host fino para sesiones ANSI/PTY con transporte inyectado y adapter opcional de xterm.js (peer opcional en subpath). Historial desde el PTY con fallback local en `PromptHistory`. Pendiente de RFC.
+- [x] `lm-terminal` — host fino de solo salida para sesiones ANSI/PTY con transporte inyectado (`write`/`onData`/`resize`), adapter de texto de respaldo y adapter xterm opt-in en `@lumbre-ui/components/terminal/xterm` con peers opcionales. El prompt pertenece al shell (xterm) o al REPL (`lm-prompt`); el componente no lo compone. `lm-console` y el adapter de texto ruedan dentro de `lm-scrollbar`.
 - [x] `lm-keyboard` / `lm-keyboard-key` — teclado interactivo con teclas declarativas, roving focus, `toggle`/`pressed` y navegación por flechas/Home/End.
 - [ ] `lm-vector-editor` / `lm-svg-editor` — edición vectorial. Alcance a decidir antes del RFC: `lm-svg-editor` para fuente SVG con preview y `lm-vector-editor` para un lienzo de objetos con selección, transformaciones, snapping e historial. Requiere modelo de documento, hit-testing accesible y saneado de SVG (sin scripts ni recursos externos por defecto).
 - [ ] `lm-player` / `lm-media-player` — reproducción de audio y vídeo. Nombre preferido: `lm-media-player`; `lm-player` es ambiguo. Arquitectura propuesta: `<video>`/`<audio>` nativos como superficie base, controles accesibles propios, pistas de subtítulos y capítulos; streaming (HLS/DASH) mediante adapters opt-in en subpath, nunca en el agregado, con MSE, selección de calidad y recuperación de red; sin DRM en v1.
@@ -774,7 +774,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 2. **Política de contribución**: confirmar el DCO y la plantilla de PR antes de `0.1.0`.
 3. **Iconos direccionales**: validar con apps piloto qué iconos requieren `flip` en RTL.
 4. **Detalles de implementación a validar en Fase 1**: umbrales de sheet (28rem) y task (40rem), búsqueda por defecto en el select, disparador táctil del tooltip, hidratación SSR de la superficie y overlays anidados.
-5. **Componentes técnicos en cola**: nombres ya resueltos (`lm-console`, `lm-prompt`, `lm-terminal` con adapter xterm opcional, `lm-keyboard`/`lm-keyboard-key`); quedan por decidir `lm-vector-editor`/`lm-svg-editor` y `lm-player`/`lm-media-player` antes de abrir su RFC.
+5. **Componentes técnicos en cola**: `lm-console`, `lm-prompt`, `lm-terminal` (con adapter xterm) y `lm-keyboard`/`lm-keyboard-key` ya publicados; quedan por decidir `lm-vector-editor`/`lm-svg-editor` y `lm-player`/`lm-media-player` antes de abrir su RFC.
 
 ## 16. Registro de decisiones
 
