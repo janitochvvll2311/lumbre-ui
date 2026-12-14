@@ -70,7 +70,8 @@ xterm adapter.
 
 Methods:
 
-- `submit()` emits `lm-submit` and records the value.
+- `submit()` emits `lm-submit`; unless it is canceled, it records the value in
+  history and clears the input.
 - `previous()`/`next()` move through history; the last step restores the draft.
 - `clearHistory()` clears the history source.
 - `refreshDiagnostics()` runs the diagnostic provider immediately.
@@ -79,14 +80,15 @@ Methods:
 Parts: `base`, `prompt`, `field`, `highlight`, `input`, `status`.
 
 Events: `lm-input` with `{ value }` and `lm-submit` with `{ value }`. Cancel
-`lm-submit` to keep the value in the input. `lm-diagnostic` carries the
-normalized `{ diagnostics }` after every recalculation.
+`lm-submit` to keep the value in the input; canceled submissions are not
+recorded in history. `lm-diagnostic` carries the normalized `{ diagnostics }`
+after every recalculation.
 
 ## Behavior
 
 - **Enter submits and clears the input**; cancel `lm-submit` to keep the value
-  (for example, to show a validation error). **Shift+Enter inserts a
-  newline**. Ctrl/Cmd+Enter also submits.
+  (for example, to show a validation error). Canceled submissions are not stored
+  in history. **Shift+Enter inserts a newline**. Ctrl/Cmd+Enter also submits.
 - The row grows with the value up to `--lm-prompt-max-height` (default `8rem`)
   and then scrolls; the highlight overlay follows the textarea scroll.
 - ArrowUp and ArrowDown navigate history only when the caret is on the first or

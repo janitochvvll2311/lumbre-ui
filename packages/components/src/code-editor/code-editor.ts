@@ -36,7 +36,7 @@ import {
   type CodeDiagnosticProvider,
   type CodeDiagnosticSeverity,
   type DecoratedCodeToken,
-} from './diagnostic.js';
+} from '../code/diagnostic.js';
 import {
   convertCodeEditorEol,
   detectCodeEditorEol,

@@ -9,4 +9,4 @@ export type {
   CodeDiagnosticEventDetail,
   CodeDiagnosticProvider,
   CodeDiagnosticSeverity,
-} from '../diagnostic.js';
+} from '../../code/diagnostic.js';
