@@ -7,7 +7,7 @@ lockfile is `bun.lock` and Bun is the only package manager.
 
 - `packages/tokens` — DTCG design tokens, built to `tokens.css` / `base.css`.
 - `packages/core` — base element, controllers and shared behavior. Has extra
-  entry points at `@lumbre-ui/core/i18n`, `/modal` and `/phone`.
+  entry points at `@lumbre-ui/core/i18n`, `/modal`, `/phone` and `/history`.
 - `packages/components` — all public `lm-*` components. One folder per component
   with a focused entry point in `package.json` (`@lumbre-ui/components/button`);
   `src/index.ts` is the aggregate entry.

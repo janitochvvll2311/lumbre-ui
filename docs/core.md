@@ -635,6 +635,44 @@ const relocation = new RelocationGesture({
 - Target discovery, visual feedback, keyboard moves and state live in the host.
 - `lm-panel-group` uses it for panel relocation between zones.
 
+## CommandHistory
+
+`@lumbre-ui/core/history` is an opt-in entry point for reversible state. It is
+not part of the aggregate export, so it never ships unless imported.
+
+```ts
+import { CommandHistory, type HistoryEntry } from '@lumbre-ui/core/history';
+
+const history = new CommandHistory<{ value: string }>({ limit: 50 });
+const insert: HistoryEntry<{ value: string }> = {
+  label: 'insert a',
+  apply: (state) => ({ value: state.value + 'a' }),
+  revert: (state) => ({ value: state.value.slice(0, -1) }),
+};
+
+let state = { value: '' };
+state = history.execute(insert, state);
+state = history.undo(state);
+state = history.redo(state);
+```
+
+Entries are pure: `apply()` returns the next state and `revert()` the previous
+one. `CommandHistory` stores no state itself, touches no DOM API and runs no
+timers, so the same core serves an editor, a router or any other command source.
+
+| Member                | Description                                                   |
+| --------------------- | ------------------------------------------------------------- |
+| `execute(entry, s)`   | Applies one entry, records it and clears the redo stack        |
+| `batch(entries, s)`   | Applies several entries as a single undo step                  |
+| `undo(s)` / `redo(s)` | Reverts or reapplies the last step and returns the new state   |
+| `canUndo`/`canRedo`   | Whether a step is available in each direction                  |
+| `clear()`             | Forgets both stacks                                            |
+| `subscribe(listener)` | Calls the listener after each change and returns unsubscribe   |
+
+`limit` defaults to `100` steps; zero, negative or non-finite values keep every
+step. `coalesce(previous, next)` merges a burst of entries into the previous one
+when it returns `true`.
+
 ## Utilities
 
 | Utility                         | Description                            |

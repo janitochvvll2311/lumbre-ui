@@ -1,0 +1,146 @@
+import { describe, expect, it, vi } from 'vitest';
+import { CommandHistory, type HistoryEntry } from '@lumbre-ui/core/history';
+
+function insert(text: string, at: number): HistoryEntry<string> {
+  return {
+    label: `insert ${text}`,
+    apply: (state) => state.slice(0, at) + text + state.slice(at),
+    revert: (state) => state.slice(0, at) + state.slice(at + text.length),
+  };
+}
+
+function replace(from: string, to: string): HistoryEntry<string> {
+  return {
+    apply: (state) => state.replace(from, to),
+    revert: (state) => state.replace(to, from),
+  };
+}
+
+describe('CommandHistory', () => {
+  it('applies entries and walks back and forward', () => {
+    const history = new CommandHistory<string>();
+    const applied = history.execute(insert('a', 0), '');
+
+    expect(applied).toBe('a');
+    expect(history.canUndo).toBe(true);
+    expect(history.canRedo).toBe(false);
+    expect(history.undo(applied)).toBe('');
+    expect(history.canUndo).toBe(false);
+    expect(history.canRedo).toBe(true);
+    expect(history.redo('')).toBe('a');
+  });
+
+  it('returns the same state when there is nothing to undo or redo', () => {
+    const history = new CommandHistory<string>();
+
+    expect(history.undo('value')).toBe('value');
+    expect(history.redo('value')).toBe('value');
+  });
+
+  it('drops the furthest step when the limit is reached', () => {
+    const history = new CommandHistory<number[]>({ limit: 2 });
+    let state: number[] = [];
+    state = history.execute({ apply: (s) => [...s, 1], revert: (s) => s.slice(0, -1) }, state);
+    state = history.execute({ apply: (s) => [...s, 2], revert: (s) => s.slice(0, -1) }, state);
+    state = history.execute({ apply: (s) => [...s, 3], revert: (s) => s.slice(0, -1) }, state);
+
+    expect(history.undo(state)).toEqual([1, 2]);
+    expect(history.undo([1, 2])).toEqual([1]);
+    expect(history.canUndo).toBe(false);
+  });
+
+  it('keeps every step when the limit is not positive', () => {
+    const history = new CommandHistory<string>({ limit: 0 });
+    let state = '';
+    for (const letter of 'abc') state = history.execute(insert(letter, state.length), state);
+
+    expect(history.undo(state)).toBe('ab');
+    expect(history.undo('ab')).toBe('a');
+    expect(history.undo('a')).toBe('');
+  });
+
+  it('coalesces a burst into a single undo step', () => {
+    const history = new CommandHistory<string>({
+      coalesce: (previous, next) =>
+        previous.label?.startsWith('insert') === true && next.label?.startsWith('insert') === true,
+    });
+
+    const first = history.execute(insert('a', 0), '');
+    const second = history.execute(insert('b', 1), first);
+
+    expect(second).toBe('ab');
+    expect(history.undo(second)).toBe('');
+  });
+
+  it('discards the redo stack after a new entry', () => {
+    const history = new CommandHistory<string>();
+    const first = history.execute(insert('a', 0), '');
+    const undone = history.undo(first);
+    history.execute(insert('b', 0), undone);
+
+    expect(history.canRedo).toBe(false);
+  });
+
+  it('applies a batch as one undo step', () => {
+    const history = new CommandHistory<string>();
+    const applied = history.batch([insert('a', 0), insert('b', 1), replace('ab', 'ab!')], '');
+
+    expect(applied).toBe('ab!');
+    expect(history.undo(applied)).toBe('');
+    expect(history.canUndo).toBe(false);
+  });
+
+  it('ignores an empty batch', () => {
+    const history = new CommandHistory<string>();
+    const listener = vi.fn();
+    history.subscribe(listener);
+
+    expect(history.batch([], 'value')).toBe('value');
+    expect(history.canUndo).toBe(false);
+    expect(listener).not.toHaveBeenCalled();
+  });
+
+  it('notifies subscribers until they unsubscribe', () => {
+    const history = new CommandHistory<string>();
+    const listener = vi.fn();
+    const unsubscribe = history.subscribe(listener);
+
+    const applied = history.execute(insert('a', 0), '');
+    history.undo(applied);
+    expect(listener).toHaveBeenCalledTimes(2);
+
+    unsubscribe();
+    history.redo('');
+    expect(listener).toHaveBeenCalledTimes(2);
+  });
+
+  it('clears both stacks and notifies once', () => {
+    const history = new CommandHistory<string>();
+    const applied = history.execute(insert('a', 0), '');
+    history.undo(applied);
+    const listener = vi.fn();
+    history.subscribe(listener);
+
+    history.clear();
+
+    expect(history.canUndo).toBe(false);
+    expect(history.canRedo).toBe(false);
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect(history.clear()).toBeUndefined();
+    expect(listener).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not mutate the state it receives', () => {
+    const history = new CommandHistory<readonly string[]>();
+    const initial = Object.freeze(['a']);
+    const entry: HistoryEntry<readonly string[]> = {
+      apply: (state) => [...state, 'b'],
+      revert: (state) => state.slice(0, -1),
+    };
+
+    const next = history.execute(entry, initial);
+
+    expect(initial).toEqual(['a']);
+    expect(next).toEqual(['a', 'b']);
+  });
+});
