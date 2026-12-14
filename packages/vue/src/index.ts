@@ -1,6 +1,7 @@
 export { Accordion, type AccordionElement } from './accordion.js';
 export { Alert, type AlertElement } from './alert.js';
 export { Badge, type BadgeElement } from './badge.js';
+export { BitmapEditor, type BitmapEditorElement } from './bitmap-editor.js';
 export { Breadcrumb, type BreadcrumbElement } from './breadcrumb.js';
 export { BreadcrumbItem, type BreadcrumbItemElement } from './breadcrumb-item.js';
 export { Button, type ButtonElement } from './button.js';

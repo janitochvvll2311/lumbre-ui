@@ -17,6 +17,11 @@ export interface SsrFixtureManifest {
  */
 export const SSR_FIXTURE_MANIFEST: Record<string, SsrFixtureManifest> = {
   button: { tag: 'lm-button', entry: 'button' },
+  'bitmap-editor': {
+    tag: 'lm-bitmap-editor',
+    entry: 'bitmap-editor',
+    properties: { src: 'photo.png', alt: 'Photo' },
+  },
   badge: { tag: 'lm-badge', entry: 'badge' },
   accordion: { tag: 'lm-accordion', entry: 'accordion', entries: ['details'] },
   details: { tag: 'lm-details', entry: 'details' },

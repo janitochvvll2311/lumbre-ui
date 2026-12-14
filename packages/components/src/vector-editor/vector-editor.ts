@@ -449,9 +449,13 @@ export class LmVectorEditor extends EditorShellElement {
       before: this.value,
     };
     event.preventDefault();
-    this.renderRoot
-      .querySelector<HTMLElement>('[part="canvas"]')
-      ?.setPointerCapture?.(event.pointerId);
+    try {
+      this.renderRoot
+        .querySelector<HTMLElement>('[part="canvas"]')
+        ?.setPointerCapture?.(event.pointerId);
+    } catch {
+      // Synthetic or inactive pointers cannot be captured.
+    }
   };
 
   private readonly handlePointerMove = (event: PointerEvent): void => {
@@ -490,9 +494,13 @@ export class LmVectorEditor extends EditorShellElement {
     if (!this.drag) return;
     const drag = this.drag;
     this.drag = undefined;
-    this.renderRoot
-      .querySelector<HTMLElement>('[part="canvas"]')
-      ?.releasePointerCapture?.(event.pointerId);
+    try {
+      this.renderRoot
+        .querySelector<HTMLElement>('[part="canvas"]')
+        ?.releasePointerCapture?.(event.pointerId);
+    } catch {
+      // Ignore pointers that were never captured.
+    }
     if (JSON.stringify(this.value) === JSON.stringify(drag.before)) return;
     const after = this.value;
     this.history.execute(
@@ -507,9 +515,13 @@ export class LmVectorEditor extends EditorShellElement {
     if (!this.drag) return;
     const drag = this.drag;
     this.drag = undefined;
-    this.renderRoot
-      .querySelector<HTMLElement>('[part="canvas"]')
-      ?.releasePointerCapture?.(event.pointerId);
+    try {
+      this.renderRoot
+        .querySelector<HTMLElement>('[part="canvas"]')
+        ?.releasePointerCapture?.(event.pointerId);
+    } catch {
+      // Ignore pointers that were never captured.
+    }
     this.value = drag.before;
     this.requestUpdate();
   };

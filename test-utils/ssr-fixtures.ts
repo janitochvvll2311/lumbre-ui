@@ -13,6 +13,7 @@ export interface SsrFixture extends SsrFixtureManifest {
 
 const templates: Record<string, TemplateResult> = {
   button: html`<lm-button>Save</lm-button>`,
+  'bitmap-editor': html`<lm-bitmap-editor src="photo.png" alt="Photo"></lm-bitmap-editor>`,
   badge: html`<lm-badge tone="success">Active</lm-badge>`,
   accordion: html`<lm-accordion><lm-details label="First" open>Body</lm-details></lm-accordion>`,
   details: html`<lm-details label="Details" open>Body</lm-details>`,
