@@ -7,6 +7,7 @@ import type {
   TerminalErrorDetail,
   TerminalReadyDetail,
   TerminalTransport,
+  TerminalTruncateDetail,
 } from './terminal-types.js';
 import { textAdapter } from './text-adapter.js';
 import { terminalStyles } from './terminal.styles.js';
@@ -42,6 +43,8 @@ const PENDING_LIMIT = 256;
  * @fires lm-terminal-ready - Emitted after an adapter mounts.
  * @fires lm-terminal-error - Emitted when an adapter fails to mount. Detail:
  * `{ message }`.
+ * @fires lm-terminal-truncate - Emitted when the pending buffer drops output
+ * while an adapter mounts. Detail: `{ dropped }`.
  */
 export class LmTerminal extends LumbreElement {
   static styles = terminalStyles;
@@ -63,6 +66,7 @@ export class LmTerminal extends LumbreElement {
   private unsubscribe: (() => void) | undefined;
   private mountToken = 0;
   private pending: string[] = [];
+  private pendingDropped = 0;
   private initialUpdate = true;
   private hasRendered = false;
 
@@ -132,6 +136,7 @@ export class LmTerminal extends LumbreElement {
     this.unsubscribe?.();
     this.unsubscribe = undefined;
     this.pending = [];
+    this.pendingDropped = 0;
     const transport = this.transport;
     if (!transport) return;
     this.unsubscribe = transport.onData((data) => {
@@ -140,7 +145,10 @@ export class LmTerminal extends LumbreElement {
         return;
       }
       this.pending.push(data);
-      if (this.pending.length > PENDING_LIMIT) this.pending.shift();
+      if (this.pending.length > PENDING_LIMIT) {
+        this.pending.shift();
+        this.pendingDropped += 1;
+      }
     });
   }
 
@@ -163,11 +171,19 @@ export class LmTerminal extends LumbreElement {
         return;
       }
       this.session = session;
+      const dropped = this.pendingDropped;
+      this.pendingDropped = 0;
+      if (dropped > 0) {
+        this.emit('lm-terminal-truncate', {
+          dropped,
+        } satisfies TerminalTruncateDetail);
+      }
       for (const chunk of this.pending.splice(0)) session.write(chunk);
       this.emit('lm-terminal-ready', { adapter: adapter.id } satisfies TerminalReadyDetail);
     } catch (error) {
       if (token !== this.mountToken) return;
       this.pending = [];
+      this.pendingDropped = 0;
       surface.replaceChildren();
       surface.textContent = messageOf(error);
       this.emit('lm-terminal-error', { message: messageOf(error) } satisfies TerminalErrorDetail);

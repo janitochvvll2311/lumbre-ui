@@ -11,5 +11,6 @@ export const Terminal = createComponent({
   events: {
     onLmTerminalReady: 'lm-terminal-ready',
     onLmTerminalError: 'lm-terminal-error',
+    onLmTerminalTruncate: 'lm-terminal-truncate',
   },
 });

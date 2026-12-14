@@ -81,8 +81,9 @@ The frame has a definite block size so emulators can fit their rows:
 adapter scrolls inside an internal [`lm-scrollbar`](./scrollbar.md), so the
 themed scrollbar tokens apply; xterm keeps its own viewport.
 
-Events: `lm-terminal-ready` after an adapter mounts and `lm-terminal-error` with
-`{ message }` when it fails.
+Events: `lm-terminal-ready` after an adapter mounts, `lm-terminal-error` with
+`{ message }` when it fails, and `lm-terminal-truncate` with `{ dropped }` when
+buffered output had to be discarded.
 
 ## Transport
 
@@ -121,7 +122,9 @@ interface TerminalAdapterSession {
 `context.write` sends view input to the transport and `context.resize` reports
 the viewport. Output that arrives before an asynchronous mount is buffered and
 flushed when the session is ready. The buffer is capped so a failed or stalled
-mount cannot grow without bound, and it is discarded when the adapter fails.
+mount cannot grow without bound, and it is discarded when the adapter fails. If
+the cap is reached, the oldest chunks are dropped and `lm-terminal-truncate`
+reports `{ dropped }` before the remaining output is flushed.
 
 ## Text adapter
 

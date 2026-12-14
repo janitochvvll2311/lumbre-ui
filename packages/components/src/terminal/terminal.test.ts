@@ -211,6 +211,7 @@ describe('LmTerminal', () => {
     const banner = Array.from({ length: 300 }, (_, index) => `line ${index}`);
     const simulator = createTerminalSimulator({ ansi: false, banner });
     const writes: string[] = [];
+    const truncate = vi.fn();
     let resolveSession: (() => void) | undefined;
     const terminal = createTerminal({
       transport: simulator,
@@ -223,12 +224,16 @@ describe('LmTerminal', () => {
           }),
       },
     });
+    terminal.addEventListener('lm-terminal-truncate', truncate);
     await terminal.updateComplete;
     await vi.waitFor(() => expect(resolveSession).toBeDefined());
 
     resolveSession?.();
     await vi.waitFor(() => expect(writes.length).toBeGreaterThan(0));
     expect(writes.length).toBeLessThanOrEqual(256);
+    expect(truncate).toHaveBeenCalledTimes(1);
+    const detail = truncate.mock.lastCall?.[0]?.detail as { dropped: number };
+    expect(detail.dropped).toBeGreaterThan(0);
     simulator.dispose();
   });
 

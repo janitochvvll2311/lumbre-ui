@@ -12065,6 +12065,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Emitted after an adapter mounts."
+      },
+      {
+        "name": "lm-terminal-truncate",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the pending buffer drops output while an adapter mounts. Detail: `{ dropped }`."
       }
     ],
     "slots": [],
