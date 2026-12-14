@@ -51,6 +51,7 @@ export { Progress, type ProgressElement } from './progress.js';
 export { Radio, type RadioElement } from './radio.js';
 export { RadioGroup, type RadioGroupElement } from './radio-group.js';
 export { RelativeTime, type RelativeTimeElement } from './relative-time.js';
+export { Repl, type ReplElement } from './repl.js';
 export { Row, type RowElement } from './row.js';
 export { Scrollbar, type ScrollbarElement } from './scrollbar.js';
 export { Select, type SelectElement } from './select.js';

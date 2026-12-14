@@ -51,6 +51,7 @@ export { Progress } from './progress.js';
 export { Radio } from './radio.js';
 export { RadioGroup } from './radio-group.js';
 export { RelativeTime } from './relative-time.js';
+export { Repl } from './repl.js';
 export { Row } from './row.js';
 export { Scrollbar } from './scrollbar.js';
 export { Select } from './select.js';
