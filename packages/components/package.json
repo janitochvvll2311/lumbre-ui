@@ -47,6 +47,7 @@
     "./dist/format-phone/index.js",
     "./dist/grid/index.js",
     "./dist/icon/index.js",
+    "./dist/image-editor/index.js",
     "./dist/input/index.js",
     "./dist/keyboard/index.js",
     "./dist/list/index.js",
@@ -294,6 +295,10 @@
     "./icon": {
       "types": "./dist/icon/index.d.ts",
       "import": "./dist/icon/index.js"
+    },
+    "./image-editor": {
+      "types": "./dist/image-editor/index.d.ts",
+      "import": "./dist/image-editor/index.js"
     },
     "./input": {
       "types": "./dist/input/index.d.ts",

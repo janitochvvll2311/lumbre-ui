@@ -108,6 +108,7 @@ const loaders: Record<string, () => Promise<SectionModule>> = {
   'format-phone': () => import('./sections/format-phone.js'),
   'format-relative': () => import('./sections/format-relative.js'),
   icon: () => import('./sections/icon.js'),
+  'image-editor': () => import('./sections/image-editor.js'),
   input: () => import('./sections/input.js'),
   keyboard: () => import('./sections/keyboard.js'),
   'layout-primitives': () => import('./sections/layout-primitives.js'),

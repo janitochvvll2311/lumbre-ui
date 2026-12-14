@@ -93,6 +93,10 @@ const templates: Record<string, TemplateResult> = {
   alert: html`<lm-alert tone="success" heading="Saved">Changes saved.</lm-alert>`,
   grid: html`<lm-grid><span>A</span></lm-grid>`,
   icon: html`<lm-icon name="check"></lm-icon>`,
+  'image-editor': html`<lm-image-editor
+    label="Photo editor"
+    .value=${{ src: 'photo.png', alt: 'Team photo' }}
+  ></lm-image-editor>`,
   input: html`<lm-input label="Name" name="name" value="Ada"></lm-input>`,
   keyboard: html`<lm-keyboard label="Keyboard"
     ><lm-keyboard-key value="a" label="A"></lm-keyboard-key

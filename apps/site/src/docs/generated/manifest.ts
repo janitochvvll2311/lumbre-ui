@@ -6881,6 +6881,191 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-image-editor",
+    "name": "LmImageEditor",
+    "summary": "Image transform and adjustment editor.",
+    "description": "An image editor built on the shared editor shell.\n\nThe editor transforms and adjusts an image through a plain JSON document:\nrotation, flipping, zoom, normalized crop and brightness/contrast/saturation\nadjustments. It owns no image loading or persistence; the application\nprovides a safe `src` and saves the document on `lm-save`.",
+    "attributes": [
+      {
+        "name": "dirty",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the editor has unsaved changes."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown below the surface."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the editor region."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the loading overlay."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the content visible."
+      }
+    ],
+    "properties": [
+      {
+        "name": "dirty",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the editor has unsaved changes."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown below the surface."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the editor region."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the loading overlay."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the content visible."
+      },
+      {
+        "name": "saveShortcut",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether Ctrl/Cmd+S emits `lm-save`. Defaults to `true`."
+      },
+      {
+        "name": "value",
+        "type": "ImageEditorDocument",
+        "default": "",
+        "description": "Current image editing document."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when an edit commits. Detail: `{ value }`."
+      },
+      {
+        "name": "lm-input",
+        "type": "",
+        "default": "",
+        "description": "Emitted on every edit. Detail: `{ value }`."
+      },
+      {
+        "name": "lm-save",
+        "type": "",
+        "default": "",
+        "description": "Emitted on Ctrl/Cmd+S. Detail: `{ value }`."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "brightness",
+        "type": "",
+        "default": "",
+        "description": "Brightness slider."
+      },
+      {
+        "name": "contrast",
+        "type": "",
+        "default": "",
+        "description": "Contrast slider."
+      },
+      {
+        "name": "crop",
+        "type": "",
+        "default": "",
+        "description": "Crop preset selector."
+      },
+      {
+        "name": "empty",
+        "type": "",
+        "default": "",
+        "description": "Empty, unsafe or failed preview message."
+      },
+      {
+        "name": "image",
+        "type": "",
+        "default": "",
+        "description": "The transformed image preview."
+      },
+      {
+        "name": "panel",
+        "type": "",
+        "default": "",
+        "description": "Adjustment panel."
+      },
+      {
+        "name": "saturation",
+        "type": "",
+        "default": "",
+        "description": "Saturation slider."
+      },
+      {
+        "name": "stage",
+        "type": "",
+        "default": "",
+        "description": "Image preview container."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "The split preview and controls workspace."
+      },
+      {
+        "name": "tools",
+        "type": "",
+        "default": "",
+        "description": "Rotate, flip and reset toolbar."
+      },
+      {
+        "name": "zoom",
+        "type": "",
+        "default": "",
+        "description": "Zoom slider."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-image-bg",
+        "type": "",
+        "default": "",
+        "description": "Preview backdrop."
+      },
+      {
+        "name": "--lm-image-fg",
+        "type": "",
+        "default": "",
+        "description": "Panel text color."
+      }
+    ]
+  },
+  {
     "tagName": "lm-input",
     "name": "LmInput",
     "summary": "Form-associated input with validation and helper content.",

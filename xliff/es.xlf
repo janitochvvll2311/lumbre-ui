@@ -790,6 +790,82 @@
   <source>No objects</source>
   <target state="translated">Sin objetos</target>
 </trans-unit>
+<trans-unit id="imageEditor.preview">
+  <source>Image preview</source>
+  <target state="translated">Vista previa de imagen</target>
+</trans-unit>
+<trans-unit id="imageEditor.rotateLeft">
+  <source>Rotate left</source>
+  <target state="translated">Girar a la izquierda</target>
+</trans-unit>
+<trans-unit id="imageEditor.rotateRight">
+  <source>Rotate right</source>
+  <target state="translated">Girar a la derecha</target>
+</trans-unit>
+<trans-unit id="imageEditor.flipHorizontal">
+  <source>Flip horizontal</source>
+  <target state="translated">Voltear horizontalmente</target>
+</trans-unit>
+<trans-unit id="imageEditor.flipVertical">
+  <source>Flip vertical</source>
+  <target state="translated">Voltear verticalmente</target>
+</trans-unit>
+<trans-unit id="imageEditor.reset">
+  <source>Reset</source>
+  <target state="translated">Restablecer</target>
+</trans-unit>
+<trans-unit id="imageEditor.empty">
+  <source>No image selected</source>
+  <target state="translated">No hay imagen seleccionada</target>
+</trans-unit>
+<trans-unit id="imageEditor.unsafe">
+  <source>Unsupported image source</source>
+  <target state="translated">Origen de imagen no compatible</target>
+</trans-unit>
+<trans-unit id="imageEditor.loadError">
+  <source>Image could not be loaded</source>
+  <target state="translated">No se pudo cargar la imagen</target>
+</trans-unit>
+<trans-unit id="imageEditor.adjustments">
+  <source>Adjustments</source>
+  <target state="translated">Ajustes</target>
+</trans-unit>
+<trans-unit id="imageEditor.crop">
+  <source>Crop</source>
+  <target state="translated">Recorte</target>
+</trans-unit>
+<trans-unit id="imageEditor.cropFull">
+  <source>Full</source>
+  <target state="translated">Completo</target>
+</trans-unit>
+<trans-unit id="imageEditor.cropSquare">
+  <source>Square</source>
+  <target state="translated">Cuadrado</target>
+</trans-unit>
+<trans-unit id="imageEditor.cropWide">
+  <source>Wide</source>
+  <target state="translated">Ancho</target>
+</trans-unit>
+<trans-unit id="imageEditor.cropPortrait">
+  <source>Portrait</source>
+  <target state="translated">Vertical</target>
+</trans-unit>
+<trans-unit id="imageEditor.zoom">
+  <source>Zoom</source>
+  <target state="translated">Zoom</target>
+</trans-unit>
+<trans-unit id="imageEditor.brightness">
+  <source>Brightness</source>
+  <target state="translated">Brillo</target>
+</trans-unit>
+<trans-unit id="imageEditor.contrast">
+  <source>Contrast</source>
+  <target state="translated">Contraste</target>
+</trans-unit>
+<trans-unit id="imageEditor.saturation">
+  <source>Saturation</source>
+  <target state="translated">Saturación</target>
+</trans-unit>
 </body>
 </file>
 </xliff>
