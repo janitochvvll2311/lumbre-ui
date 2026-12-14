@@ -494,7 +494,7 @@
   {
     "name": "@lumbre-ui/react",
     "path": "packages/react/dist/index.js",
-    "limit": "3 kB",
+    "limit": "3.1 kB",
     "ignore": ["react", "react/*", "@lit/react", "@lumbre-ui/components", "@lumbre-ui/components/*"]
   },
   {

@@ -1337,17 +1337,23 @@ const demos = `
       <p class="muted">
         Simulated PTY with the text adapter. Type <code>help</code> and press Enter.
       </p>
+      <div class="demo-controls" style="margin-block-start: var(--lm-space-4)">
+        <lm-button id="terminal-help" variant="outline" size="sm">Help</lm-button>
+        <lm-button id="terminal-clear" variant="outline" size="sm">Clear view</lm-button>
+        <lm-button id="terminal-reconnect" variant="outline" size="sm">Reconnect</lm-button>
+      </div>
       <lm-prompt
         id="terminal-prompt"
         prompt="$"
         label="Terminal command"
-        style="margin-block-start: var(--lm-space-4)"
+        style="margin-block-start: var(--lm-space-3)"
       ></lm-prompt>
       <lm-terminal
         id="terminal-demo"
         label="Simulated terminal"
         style="margin-block-start: var(--lm-space-3)"
       ></lm-terminal>
+      <p id="terminal-status" class="muted"></p>
     </section>
 
     <section class="section" data-page="keyboard">
@@ -4713,22 +4719,67 @@ keyboardDemo?.addEventListener('lm-key-input', (event) => {
 
 const terminalDemo = document.querySelector<LmTerminal>('#terminal-demo');
 const terminalPrompt = document.querySelector<LmPrompt>('#terminal-prompt');
+const terminalStatus = document.querySelector<HTMLElement>('#terminal-status');
+const terminalHelp = document.querySelector<LmButton>('#terminal-help');
+const terminalClear = document.querySelector<LmButton>('#terminal-clear');
+const terminalReconnect = document.querySelector<LmButton>('#terminal-reconnect');
+
+let terminalSimulator = createTerminalSimulator({
+  ansi: false,
+  banner: ['Simulated PTY ready. Type help.'],
+});
+
+function connectTerminal(): void {
+  if (!terminalDemo) return;
+  terminalSimulator.dispose();
+  terminalSimulator = createTerminalSimulator({
+    ansi: false,
+    banner: ['Simulated PTY ready. Type help.'],
+  });
+  terminalDemo.clear();
+  terminalDemo.transport = terminalSimulator;
+  if (terminalPrompt) terminalPrompt.history = terminalSimulator.history;
+  if (terminalStatus) terminalStatus.textContent = 'Connected';
+}
+
+function reportTerminal(): void {
+  if (terminalStatus) {
+    terminalStatus.textContent = `${terminalSimulator.commands.length} command(s) in history`;
+  }
+}
 
 if (terminalDemo) {
-  const simulator = createTerminalSimulator({
-    ansi: false,
-    banner: ['Simulated PTY. Type help.'],
+  connectTerminal();
+  terminalDemo.addEventListener('lm-terminal-ready', () => {
+    if (terminalStatus) terminalStatus.textContent = 'Adapter ready';
   });
-  terminalDemo.transport = simulator;
+  terminalDemo.addEventListener('lm-terminal-error', (event) => {
+    if (terminalStatus) {
+      const detail = (event as CustomEvent<{ message: string }>).detail;
+      terminalStatus.textContent = `Error: ${detail.message}`;
+    }
+  });
 
-  if (terminalPrompt) {
-    terminalPrompt.history = simulator.history;
-    terminalPrompt.addEventListener('lm-submit', (event) => {
-      const detail = (event as CustomEvent<{ value: string }>).detail;
-      terminalDemo.write(`${detail.value}\r`);
-      terminalPrompt.value = '';
-    });
-  }
+  terminalPrompt?.addEventListener('lm-submit', (event) => {
+    const detail = (event as CustomEvent<{ value: string }>).detail;
+    terminalDemo.write(`${detail.value}\r`);
+    terminalPrompt.value = '';
+    reportTerminal();
+  });
+
+  terminalHelp?.addEventListener('click', () => {
+    terminalDemo.write('help\r');
+    reportTerminal();
+  });
+
+  terminalClear?.addEventListener('click', () => {
+    terminalDemo.clear();
+    if (terminalStatus) terminalStatus.textContent = 'View cleared';
+  });
+
+  terminalReconnect?.addEventListener('click', () => {
+    connectTerminal();
+  });
 }
 
 const SVG_SAMPLE = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
