@@ -23882,6 +23882,330 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/image-preview/image-preview.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A safe image preview with transparency checkerboard and metadata.\n\nRenders an image inside a checkerboard frame and lists the known metadata\n(dimensions, format and byte size). Natural dimensions are filled in after\nthe browser loads the image; explicit `width` and `height` props provide\ndeterministic SSR metadata. The element never interprets HTML and rejects\nactive URL schemes.",
+          "name": "LmImagePreview",
+          "cssProperties": [
+            {
+              "description": "Frame background.",
+              "name": "--lm-image-preview-bg"
+            },
+            {
+              "description": "First checkerboard color.",
+              "name": "--lm-image-preview-checker-a"
+            },
+            {
+              "description": "Second checkerboard color.",
+              "name": "--lm-image-preview-checker-b"
+            },
+            {
+              "description": "Frame border color.",
+              "name": "--lm-image-preview-border"
+            },
+            {
+              "description": "Frame corner radius.",
+              "name": "--lm-image-preview-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The figure wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The checkerboard image frame.",
+              "name": "frame"
+            },
+            {
+              "description": "The preview image.",
+              "name": "image"
+            },
+            {
+              "description": "Empty, unsafe or load-error message.",
+              "name": "empty"
+            },
+            {
+              "description": "The metadata list.",
+              "name": "metadata"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "src",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Image URL or data/blob URL.",
+              "default": "''",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "alt",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Alternative text of the image.",
+              "default": "''",
+              "attribute": "alt"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional file or asset name shown in metadata.",
+              "default": "''",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "MIME type; inferred from data URLs when omitted.",
+              "default": "''",
+              "attribute": "type"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Byte size; inferred from data URLs when omitted.",
+              "default": "0",
+              "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "width",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Explicit width used before the image loads and during SSR.",
+              "default": "0",
+              "attribute": "width"
+            },
+            {
+              "kind": "field",
+              "name": "height",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Explicit height used before the image loads and during SSR.",
+              "default": "0",
+              "attribute": "height"
+            },
+            {
+              "kind": "field",
+              "name": "checkerboard",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the transparency checkerboard behind the image.",
+              "default": "true",
+              "attribute": "checkerboard",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "naturalWidth",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "naturalWidth"
+            },
+            {
+              "kind": "field",
+              "name": "naturalHeight",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "naturalHeight"
+            },
+            {
+              "kind": "field",
+              "name": "failedSrc",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "failedSrc"
+            },
+            {
+              "kind": "method",
+              "name": "metadata",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "MetadataRow[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "src",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Image URL or data/blob URL.",
+              "default": "''",
+              "fieldName": "src"
+            },
+            {
+              "name": "alt",
+              "type": {
+                "text": "string"
+              },
+              "description": "Alternative text of the image.",
+              "default": "''",
+              "fieldName": "alt"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional file or asset name shown in metadata.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "MIME type; inferred from data URLs when omitted.",
+              "default": "''",
+              "fieldName": "type"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Byte size; inferred from data URLs when omitted.",
+              "default": "0",
+              "fieldName": "size"
+            },
+            {
+              "name": "width",
+              "type": {
+                "text": "number"
+              },
+              "description": "Explicit width used before the image loads and during SSR.",
+              "default": "0",
+              "fieldName": "width"
+            },
+            {
+              "name": "height",
+              "type": {
+                "text": "number"
+              },
+              "description": "Explicit height used before the image loads and during SSR.",
+              "default": "0",
+              "fieldName": "height"
+            },
+            {
+              "name": "checkerboard",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the transparency checkerboard behind the image.",
+              "default": "true",
+              "fieldName": "checkerboard"
+            },
+            {
+              "name": "naturalWidth",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "naturalWidth"
+            },
+            {
+              "name": "naturalHeight",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "naturalHeight"
+            },
+            {
+              "name": "failedSrc",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "failedSrc"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-image-preview",
+          "customElement": true,
+          "summary": "Accessible image preview with transparency and metadata."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmImagePreview",
+          "declaration": {
+            "name": "LmImagePreview",
+            "module": "packages/components/src/image-preview/image-preview.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/image-preview/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmImagePreview",
+          "declaration": {
+            "name": "LmImagePreview",
+            "module": "./image-preview.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/index.ts",
       "declarations": [],
       "exports": [
@@ -24179,6 +24503,14 @@
           "declaration": {
             "name": "*",
             "module": "packages/components/src/image-editor/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/image-preview/index.js"
           }
         },
         {
@@ -40270,42 +40602,20 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "An SVG source editor with a sanitized live preview.\n\nThe textarea edits plain SVG markup. The preview renders a sanitized copy as\nan image data URL, so scripts, foreign objects, event handlers, inline\nstyles and external references never reach the active document. The host\nowns persistence through `lm-save`.",
+          "description": "An SVG source editor composed from `lm-code-editor` and a lateral\n`lm-image-preview` panel.\n\nThe code editor edits plain XML/SVG markup with line numbers and syntax\nhighlighting. The preview receives a sanitized copy as an image data URL, so\nscripts, foreign objects, event handlers, inline styles and external\nreferences never reach the active document. The panel shows transparency\nand metadata. The host owns persistence through `lm-save`.",
           "name": "LmSvgEditor",
-          "cssProperties": [
-            {
-              "description": "Source font family.",
-              "name": "--lm-code-font"
-            },
-            {
-              "description": "Source font size.",
-              "name": "--lm-code-font-size"
-            },
-            {
-              "description": "Source line height.",
-              "name": "--lm-code-line-height"
-            }
-          ],
           "cssParts": [
             {
-              "description": "The split source and preview workspace.",
+              "description": "The split editor and preview workspace.",
               "name": "surface"
             },
             {
-              "description": "The SVG textarea.",
+              "description": "Wrapper for the composed `lm-code-editor`.",
               "name": "source"
             },
             {
-              "description": "The preview pane.",
+              "description": "Lateral preview panel wrapper.",
               "name": "preview"
-            },
-            {
-              "description": "The sanitized SVG image.",
-              "name": "preview-image"
-            },
-            {
-              "description": "Empty or fully stripped preview message.",
-              "name": "preview-empty"
             }
           ],
           "members": [
@@ -40334,6 +40644,16 @@
                 "name": "EditorShellElement",
                 "module": "packages/components/src/editor/editor-shell.ts"
               }
+            },
+            {
+              "kind": "field",
+              "name": "handleInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleChange",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -40574,7 +40894,7 @@
               "name": "lm-input"
             },
             {
-              "description": "Emitted when the textarea commits. Detail: `{ value }`.",
+              "description": "Emitted when the code editor commits. Detail: `{ value }`.",
               "name": "lm-change"
             },
             {
@@ -40664,7 +40984,7 @@
           },
           "tagName": "lm-svg-editor",
           "customElement": true,
-          "summary": "SVG source editor with sanitized preview."
+          "summary": "SVG source editor with lateral sanitized image preview."
         }
       ],
       "exports": [
@@ -49665,6 +49985,14 @@
         },
         {
           "kind": "js",
+          "name": "normalizeVectorDocument",
+          "declaration": {
+            "name": "normalizeVectorDocument",
+            "module": "./vector-model.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "replaceVectorObject",
           "declaration": {
             "name": "replaceVectorObject",
@@ -49689,9 +50017,25 @@
         },
         {
           "kind": "js",
+          "name": "serializeVectorDocument",
+          "declaration": {
+            "name": "serializeVectorDocument",
+            "module": "./vector-model.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "snapValue",
           "declaration": {
             "name": "snapValue",
+            "module": "./vector-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "vectorDocumentToSvg",
+          "declaration": {
+            "name": "vectorDocumentToSvg",
             "module": "./vector-model.js"
           }
         },
@@ -49726,8 +50070,12 @@
       "path": "packages/components/src/vector-editor/vector-editor.ts",
       "declarations": [
         {
+          "kind": "variable",
+          "name": "height"
+        },
+        {
           "kind": "class",
-          "description": "A lightweight vector canvas editor with selection, transforms, snapping and\nundo/redo history.\n\nThe document is plain JSON (`{ width, height, objects }`) and can be\nrendered to SVG. Pointer drags move, resize or rotate objects; the object\nlist provides a keyboard-accessible alternative. Editing is disabled while\n`readonly` is set. The element does not load or save anything: it emits\n`lm-input`, `lm-change` and `lm-save` so the application owns persistence.",
+          "description": "A lightweight vector canvas editor with selection, transforms, snapping,\nhistory, property editing and JSON open/save.\n\nThe document is plain JSON (`{ width, height, objects }`) and can be\nrendered to SVG. Pointer drags move, resize or rotate objects; the add tools\ncreate rectangles, ellipses and paths; the inspector edits geometry, colors\nand path data. The object list and keyboard provide an accessible\nalternative to pointer hit-testing. Save emits `lm-save` and downloads the\nJSON unless the event is prevented; open reads a JSON file.",
           "name": "LmVectorEditor",
           "cssProperties": [
             {
@@ -49757,15 +50105,55 @@
               "name": "surface"
             },
             {
-              "description": "Undo, redo and delete toolbar.",
+              "description": "Add, duplicate, delete, history, open and save toolbar.",
               "name": "tools"
+            },
+            {
+              "description": "Add rectangle button.",
+              "name": "add-rect"
+            },
+            {
+              "description": "Add ellipse button.",
+              "name": "add-ellipse"
+            },
+            {
+              "description": "Draw or finish path button.",
+              "name": "draw-path"
+            },
+            {
+              "description": "Duplicate selected object button.",
+              "name": "duplicate"
+            },
+            {
+              "description": "Delete selected object button.",
+              "name": "delete"
+            },
+            {
+              "description": "Undo button.",
+              "name": "undo"
+            },
+            {
+              "description": "Redo button.",
+              "name": "redo"
+            },
+            {
+              "description": "Open JSON document button.",
+              "name": "open"
+            },
+            {
+              "description": "Save JSON document button.",
+              "name": "save"
+            },
+            {
+              "description": "Hidden JSON file input.",
+              "name": "file-input"
             },
             {
               "description": "Focusable pointer and keyboard canvas.",
               "name": "canvas"
             },
             {
-              "description": "Object list panel.",
+              "description": "Object list and inspector panel.",
               "name": "objects-panel"
             },
             {
@@ -49775,6 +50163,10 @@
             {
               "description": "One object selector.",
               "name": "object"
+            },
+            {
+              "description": "Selected object property editor.",
+              "name": "inspector"
             },
             {
               "description": "Selected object and object count.",
@@ -49828,6 +50220,17 @@
             },
             {
               "kind": "field",
+              "name": "filename",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Download file name used by Save and Ctrl/Cmd+S.",
+              "default": "'vector-document.json'",
+              "attribute": "filename"
+            },
+            {
+              "kind": "field",
               "name": "selectedId",
               "privacy": "public",
               "type": {
@@ -49851,6 +50254,26 @@
                 "text": "DragState | undefined"
               },
               "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "drawing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "drawing"
+            },
+            {
+              "kind": "field",
+              "name": "draftPoints",
+              "privacy": "private",
+              "type": {
+                "text": "Point[]"
+              },
+              "default": "[]",
+              "attribute": "draftPoints"
             },
             {
               "kind": "method",
@@ -49895,6 +50318,16 @@
               "inheritedFrom": {
                 "name": "EditorShellElement",
                 "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "downloadDocument",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
               }
             },
             {
@@ -49947,6 +50380,157 @@
             },
             {
               "kind": "method",
+              "name": "nextId",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "prefix",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "addObject",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "type",
+                  "default": "'rect'",
+                  "type": {
+                    "text": "VectorObjectType"
+                  }
+                }
+              ],
+              "description": "Adds a shape near the center of the document and selects it."
+            },
+            {
+              "kind": "method",
+              "name": "duplicateSelected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Duplicates the selected object offset by 16 units."
+            },
+            {
+              "kind": "method",
+              "name": "updateSelected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "patch",
+                  "type": {
+                    "text": "Partial<VectorObject>"
+                  }
+                }
+              ],
+              "description": "Updates one or more properties of the selected object."
+            },
+            {
+              "kind": "method",
+              "name": "load",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "document",
+                  "type": {
+                    "text": "VectorDocument"
+                  }
+                }
+              ],
+              "description": "Loads a document, clears history and selection and marks it clean."
+            },
+            {
+              "kind": "method",
+              "name": "toJSON",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Serializes the current document as pretty JSON."
+            },
+            {
+              "kind": "method",
+              "name": "importJSON",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Parses and loads a JSON document. Returns false when invalid."
+            },
+            {
+              "kind": "method",
+              "name": "exportSvg",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Renders the current document as standalone SVG markup."
+            },
+            {
+              "kind": "method",
+              "name": "startPath",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Starts an interactive path drawing mode."
+            },
+            {
+              "kind": "method",
+              "name": "finishPath",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Finishes the current path drawing and adds it as a path object."
+            },
+            {
+              "kind": "method",
+              "name": "cancelPath",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Cancels the path drawing mode without creating an object."
+            },
+            {
+              "kind": "method",
               "name": "commit",
               "privacy": "private",
               "return": {
@@ -49981,14 +50565,14 @@
               "privacy": "private",
               "return": {
                 "type": {
-                  "text": "{ x: number; y: number } | null"
+                  "text": "Point | null"
                 }
               },
               "parameters": [
                 {
                   "name": "event",
                   "type": {
-                    "text": "PointerEvent"
+                    "text": "{ clientX: number; clientY: number }"
                   }
                 }
               ]
@@ -50019,7 +50603,19 @@
             },
             {
               "kind": "field",
+              "name": "handleDoubleClick",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "handleCanvasKeyDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleFileInput",
               "privacy": "private",
               "readonly": true
             },
@@ -50069,6 +50665,24 @@
                   "name": "object",
                   "type": {
                     "text": "VectorObject"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderDraft",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderInspector",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "VectorObject | undefined"
                   }
                 }
               ]
@@ -50282,12 +50896,16 @@
               "name": "lm-input"
             },
             {
-              "description": "Emitted when a drag or keyboard edit commits. Detail: `{ value }`.",
+              "description": "Emitted when an edit commits. Detail: `{ value }`.",
               "name": "lm-change"
             },
             {
-              "description": "Emitted on Ctrl/Cmd+S. Detail: `{ value }`.",
+              "description": "Emitted on Save or Ctrl/Cmd+S. Detail: `{ value }`; cancelable to skip download.",
               "name": "lm-save"
+            },
+            {
+              "description": "Emitted after opening a valid document. Detail: `{ value }`.",
+              "name": "lm-load"
             },
             {
               "description": "Emitted when the selected object changes. Detail: `{ id, object }`.",
@@ -50323,6 +50941,15 @@
               "fieldName": "grid"
             },
             {
+              "name": "filename",
+              "type": {
+                "text": "string"
+              },
+              "description": "Download file name used by Save and Ctrl/Cmd+S.",
+              "default": "'vector-document.json'",
+              "fieldName": "filename"
+            },
+            {
               "name": "selectedId",
               "type": {
                 "text": "string | null"
@@ -50330,6 +50957,22 @@
               "description": "Currently selected object id, or `null`.",
               "default": "null",
               "fieldName": "selectedId"
+            },
+            {
+              "name": "drawing",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "drawing"
+            },
+            {
+              "name": "draftPoints",
+              "type": {
+                "text": "Point[]"
+              },
+              "default": "[]",
+              "fieldName": "draftPoints"
             },
             {
               "name": "label",
@@ -50403,7 +51046,19 @@
           },
           "tagName": "lm-vector-editor",
           "customElement": true,
-          "summary": "Vector object canvas editor with snapping and history."
+          "summary": "Vector object canvas editor with tools, inspector and history."
+        },
+        {
+          "kind": "variable",
+          "name": "width"
+        },
+        {
+          "kind": "variable",
+          "name": "x"
+        },
+        {
+          "kind": "variable",
+          "name": "y"
         }
       ],
       "exports": [
@@ -50541,6 +51196,24 @@
         },
         {
           "kind": "function",
+          "name": "normalizeVectorDocument",
+          "return": {
+            "type": {
+              "text": "VectorDocument | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "input",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ],
+          "description": "Validates and normalizes untrusted JSON into a vector document."
+        },
+        {
+          "kind": "function",
           "name": "replaceVectorObject",
           "return": {
             "type": {
@@ -50627,6 +51300,24 @@
         },
         {
           "kind": "function",
+          "name": "serializeVectorDocument",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "document",
+              "type": {
+                "text": "VectorDocument"
+              }
+            }
+          ],
+          "description": "Serializes a normalized document as pretty JSON."
+        },
+        {
+          "kind": "function",
           "name": "snapValue",
           "return": {
             "type": {
@@ -50648,6 +51339,28 @@
             }
           ],
           "description": "Snaps a value to a grid step; a non-positive step leaves it unchanged."
+        },
+        {
+          "kind": "function",
+          "name": "vectorDocumentToSvg",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "document",
+              "type": {
+                "text": "VectorDocument"
+              }
+            },
+            {
+              "name": "label",
+              "default": "''"
+            }
+          ],
+          "description": "Renders a document to standalone SVG markup."
         }
       ],
       "exports": [
@@ -50712,6 +51425,30 @@
           "name": "replaceVectorObject",
           "declaration": {
             "name": "replaceVectorObject",
+            "module": "packages/components/src/vector-editor/vector-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeVectorDocument",
+          "declaration": {
+            "name": "normalizeVectorDocument",
+            "module": "packages/components/src/vector-editor/vector-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "serializeVectorDocument",
+          "declaration": {
+            "name": "serializeVectorDocument",
+            "module": "packages/components/src/vector-editor/vector-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "vectorDocumentToSvg",
+          "declaration": {
+            "name": "vectorDocumentToSvg",
             "module": "packages/components/src/vector-editor/vector-model.ts"
           }
         }

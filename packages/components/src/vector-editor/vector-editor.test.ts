@@ -106,6 +106,68 @@ describe('lm-vector-editor', () => {
     );
   });
 
+  it('adds, duplicates, edits and removes objects through the tools', async () => {
+    const editor = createEditor();
+    await editor.updateComplete;
+    const before = editor.value.objects.length;
+
+    editor.shadowRoot?.querySelector<HTMLButtonElement>('[part~="add-rect"]')?.click();
+    await editor.updateComplete;
+    expect(editor.value.objects).toHaveLength(before + 1);
+    expect(editor.selectedId).toBe('rect-1');
+    expect(editor.shadowRoot?.querySelector('[part~="inspector"]')).not.toBeNull();
+
+    editor.shadowRoot?.querySelector<HTMLButtonElement>('[part~="add-ellipse"]')?.click();
+    editor.shadowRoot?.querySelector<HTMLButtonElement>('[part~="add-ellipse"]')?.click();
+    await editor.updateComplete;
+    expect(editor.value.objects.some((object) => object.id === 'ellipse-2')).toBe(true);
+
+    editor.addObject('path');
+    await editor.updateComplete;
+    const path = editor.value.objects.find((object) => object.type === 'path');
+    expect(path?.path).toContain('M');
+
+    editor.select('box');
+    editor.duplicateSelected();
+    await editor.updateComplete;
+    const duplicateId = editor.selectedId;
+    expect(duplicateId).not.toBe('box');
+    expect(editor.value.objects.some((object) => object.id === duplicateId)).toBe(true);
+
+    editor.updateSelected({ x: 48, width: 120, fill: '#ff0000', rotation: 45 });
+    await editor.updateComplete;
+    const edited = editor.value.objects.find((object) => object.id === duplicateId);
+    expect(edited).toMatchObject({ x: 48, width: 120, fill: '#ff0000', rotation: 45 });
+
+    const pathObject = editor.value.objects.find((object) => object.type === 'path');
+    if (pathObject) {
+      editor.select(pathObject.id);
+      editor.updateSelected({ path: 'M0 0L20 20' });
+      expect(editor.value.objects.find((object) => object.id === pathObject.id)?.path).toBe(
+        'M0 0L20 20',
+      );
+    }
+  });
+
+  it('exports, imports and loads documents with history reset', async () => {
+    const editor = createEditor();
+    await editor.updateComplete;
+    editor.addObject('rect');
+    const json = editor.toJSON();
+    expect(JSON.parse(json).objects).toHaveLength(3);
+    expect(editor.exportSvg()).toContain('<svg');
+
+    const onLoad = vi.fn();
+    editor.addEventListener('lm-load', onLoad);
+    expect(editor.importJSON(json)).toBe(true);
+    expect(onLoad).toHaveBeenCalled();
+    expect(editor.value.objects).toHaveLength(3);
+    expect(editor.dirty).toBe(false);
+
+    expect(editor.importJSON('{bad')).toBe(false);
+    expect(editor.error).toContain('Could not open');
+  });
+
   it('keeps the document passed by the consumer immutable', async () => {
     const editor = createEditor();
     const original: VectorDocument = editor.value;

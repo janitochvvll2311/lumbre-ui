@@ -330,6 +330,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-image-preview",
+    "path": "packages/components/dist/image-preview/index.js",
+    "limit": "4 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-input",
     "path": "packages/components/dist/input/index.js",
     "limit": "4 kB",
@@ -506,7 +512,7 @@
   {
     "name": "lm-vector-editor",
     "path": "packages/components/dist/vector-editor/index.js",
-    "limit": "8 kB",
+    "limit": "10 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

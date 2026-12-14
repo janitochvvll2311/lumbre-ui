@@ -742,17 +742,9 @@
   <source>Geocoding request failed.</source>
   <target state="translated">Falló la solicitud de geocoding.</target>
 </trans-unit>
-<trans-unit id="svgEditor.source">
-  <source>SVG source</source>
-  <target state="translated">Fuente SVG</target>
-</trans-unit>
 <trans-unit id="svgEditor.preview">
   <source>SVG preview</source>
   <target state="translated">Vista previa SVG</target>
-</trans-unit>
-<trans-unit id="svgEditor.empty">
-  <source>Nothing to preview</source>
-  <target state="translated">Nada que previsualizar</target>
 </trans-unit>
 <trans-unit id="vectorEditor.objects">
   <source>Objects</source>
@@ -869,6 +861,118 @@
 <trans-unit id="media.loading">
   <source>Loading media</source>
   <target state="translated">Cargando contenido multimedia</target>
+</trans-unit>
+<trans-unit id="imagePreview.name">
+  <source>Name</source>
+  <target state="translated">Nombre</target>
+</trans-unit>
+<trans-unit id="imagePreview.dimensions">
+  <source>Dimensions</source>
+  <target state="translated">Dimensiones</target>
+</trans-unit>
+<trans-unit id="imagePreview.format">
+  <source>Format</source>
+  <target state="translated">Formato</target>
+</trans-unit>
+<trans-unit id="imagePreview.size">
+  <source>Size</source>
+  <target state="translated">Tamaño</target>
+</trans-unit>
+<trans-unit id="imagePreview.label">
+  <source>Image preview</source>
+  <target state="translated">Vista previa de imagen</target>
+</trans-unit>
+<trans-unit id="imagePreview.empty">
+  <source>No image</source>
+  <target state="translated">Sin imagen</target>
+</trans-unit>
+<trans-unit id="imagePreview.unsafe">
+  <source>Unsupported image source</source>
+  <target state="translated">Origen de imagen no compatible</target>
+</trans-unit>
+<trans-unit id="imagePreview.loadError">
+  <source>Image could not be loaded</source>
+  <target state="translated">No se pudo cargar la imagen</target>
+</trans-unit>
+<trans-unit id="imagePreview.metadata">
+  <source>Image metadata</source>
+  <target state="translated">Metadatos de imagen</target>
+</trans-unit>
+<trans-unit id="vectorEditor.openError">
+  <source>Could not open the document</source>
+  <target state="translated">No se pudo abrir el documento</target>
+</trans-unit>
+<trans-unit id="vectorEditor.noSelection">
+  <source>Select an object to edit its properties</source>
+  <target state="translated">Selecciona un objeto para editar sus propiedades</target>
+</trans-unit>
+<trans-unit id="vectorEditor.properties">
+  <source>Properties</source>
+  <target state="translated">Propiedades</target>
+</trans-unit>
+<trans-unit id="vectorEditor.x">
+  <source>X</source>
+  <target state="translated">X</target>
+</trans-unit>
+<trans-unit id="vectorEditor.y">
+  <source>Y</source>
+  <target state="translated">Y</target>
+</trans-unit>
+<trans-unit id="vectorEditor.width">
+  <source>Width</source>
+  <target state="translated">Ancho</target>
+</trans-unit>
+<trans-unit id="vectorEditor.height">
+  <source>Height</source>
+  <target state="translated">Alto</target>
+</trans-unit>
+<trans-unit id="vectorEditor.rotation">
+  <source>Rotation</source>
+  <target state="translated">Rotación</target>
+</trans-unit>
+<trans-unit id="vectorEditor.strokeWidth">
+  <source>Stroke width</source>
+  <target state="translated">Grosor del trazo</target>
+</trans-unit>
+<trans-unit id="vectorEditor.fill">
+  <source>Fill</source>
+  <target state="translated">Relleno</target>
+</trans-unit>
+<trans-unit id="vectorEditor.stroke">
+  <source>Stroke</source>
+  <target state="translated">Trazo</target>
+</trans-unit>
+<trans-unit id="vectorEditor.pathData">
+  <source>Path data</source>
+  <target state="translated">Datos del trazado</target>
+</trans-unit>
+<trans-unit id="vectorEditor.addRect">
+  <source>Add rectangle</source>
+  <target state="translated">Añadir rectángulo</target>
+</trans-unit>
+<trans-unit id="vectorEditor.addEllipse">
+  <source>Add ellipse</source>
+  <target state="translated">Añadir elipse</target>
+</trans-unit>
+<trans-unit id="vectorEditor.finishPath">
+  <source>Finish path</source>
+  <target state="translated">Terminar trazado</target>
+</trans-unit>
+<trans-unit id="vectorEditor.drawPath">
+  <source>Draw path</source>
+  <target state="translated">Dibujar trazado</target>
+</trans-unit>
+<trans-unit id="vectorEditor.duplicate">
+  <source>Duplicate</source>
+  <target state="translated">Duplicar</target>
+</trans-unit>
+<trans-unit id="vectorEditor.open">
+  <source>Open</source>
+  <target state="translated">Abrir</target>
+</trans-unit>
+<trans-unit id="vectorEditor.save">
+  <source>Save</source>
+  <target state="translated">Guardar</target>
 </trans-unit>
 </body>
 </file>

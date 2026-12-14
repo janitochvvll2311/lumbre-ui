@@ -36,6 +36,7 @@ export { FormatPhone } from './format-phone.js';
 export { Grid } from './grid.js';
 export { Icon } from './icon.js';
 export { ImageEditor } from './image-editor.js';
+export { ImagePreview } from './image-preview.js';
 export { Input } from './input.js';
 export { Keyboard } from './keyboard.js';
 export { KeyboardKey } from './keyboard-key.js';

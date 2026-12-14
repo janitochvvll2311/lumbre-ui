@@ -80,6 +80,15 @@ export const SSR_FIXTURE_MANIFEST: Record<string, SsrFixtureManifest> = {
   grid: { tag: 'lm-grid', entry: 'grid' },
   icon: { tag: 'lm-icon', entry: 'icon' },
   input: { tag: 'lm-input', entry: 'input' },
+  'image-preview': {
+    tag: 'lm-image-preview',
+    entry: 'image-preview',
+    properties: {
+      src: 'data:image/svg+xml;charset=utf-8,%3Csvg%20viewBox%3D%220%200%2010%2010%22%3E%3Crect%20width%3D%2210%22%20height%3D%2210%22%2F%3E%3C%2Fsvg%3E',
+      alt: 'Blue tile',
+      name: 'tile.svg',
+    },
+  },
   'image-editor': {
     tag: 'lm-image-editor',
     entry: 'image-editor',

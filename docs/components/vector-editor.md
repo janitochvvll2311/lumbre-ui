@@ -2,10 +2,12 @@
 
 Status: **experimental**.
 
-`<lm-vector-editor>` is a lightweight canvas editor over a plain JSON vector
-document. It supports selection, pointer and keyboard transforms, grid and
-angle snapping, and undo/redo history. Like `lm-svg-editor` it reuses the shared
-editor shell and owns no persistence.
+`<lm-vector-editor>` is a canvas editor over a plain JSON vector document. It
+supports selection, pointer and keyboard transforms, grid and angle snapping,
+undo/redo history, add/duplicate/delete tools, a property inspector and JSON
+open/save. Like `lm-svg-editor` it reuses the shared editor shell; the host can
+listen to `lm-save`/`lm-load` or let the built-in download/file input handle
+JSON persistence.
 
 ## Installation
 
@@ -57,8 +59,9 @@ interface VectorObject {
 ```
 
 The entry also exports pure helpers: `snapValue`, `moveObject`, `resizeObject`,
-`rotateObject`, `hitTest`, `gridPath`, `findVectorObject` and
-`replaceVectorObject`.
+`rotateObject`, `hitTest`, `gridPath`, `findVectorObject`,
+`replaceVectorObject`, `normalizeVectorDocument`, `serializeVectorDocument` and
+`vectorDocumentToSvg`.
 
 ## API
 
@@ -70,15 +73,21 @@ The entry also exports pure helpers: `snapValue`, `moveObject`, `resizeObject`,
 | `grid`       | `grid`       | `boolean`        | `true`  | Shows the grid when `snap > 0`            |
 | —            | `selectedId` | `string \| null` | `null`  | Selected object id                        |
 
-Methods: `select(id)`, `undo()`, `redo()`, `deleteSelected()`.
+Methods: `select(id)`, `undo()`, `redo()`, `deleteSelected()`, `addObject(type)`,
+`duplicateSelected()`, `updateSelected(patch)`, `load(document)`,
+`toJSON()`, `importJSON(text)`, `exportSvg()`, `startPath()`, `finishPath()`,
+`cancelPath()`.
 
-Parts: `surface`, `tools`, `canvas`, `objects-panel`, `objects`, `object`,
-`status-info` plus shared editor shell parts.
+Parts: `surface`, `tools`, `add-rect`, `add-ellipse`, `draw-path`, `duplicate`,
+`delete`, `undo`, `redo`, `open`, `save`, `file-input`, `canvas`,
+`objects-panel`, `objects`, `object`, `inspector`, `status-info` plus shared
+editor shell parts.
 
 CSS custom properties: `--lm-vector-bg`, `--lm-vector-grid`,
 `--lm-vector-fill`, `--lm-vector-stroke`, `--lm-vector-selection`.
 
-Events: `lm-input` / `lm-change` (`{ value }`), `lm-save` (`{ value }`),
+Events: `lm-input` / `lm-change` (`{ value }`), `lm-save` (`{ value }`;
+cancelable to skip the built-in JSON download), `lm-load` (`{ value }`) and
 `lm-selection-change` (`{ id, object }`).
 
 ## Keyboard and accessibility
@@ -91,6 +100,11 @@ Events: `lm-input` / `lm-change` (`{ value }`), `lm-save` (`{ value }`),
 - The object list is a set of buttons with `aria-pressed`; selecting an object
   works without pointer hit-testing.
 - Pointer handles resize from the bottom corner and rotate from the top handle.
+- Add rectangle/ellipse/path tools, duplicate, delete, undo/redo, open and save
+  are buttons. Draw path collects pointer points; Enter, double-click or the
+  button finishes it, Escape cancels.
+- The inspector edits x, y, width, height, rotation, stroke width, fill, stroke
+  and path data with native inputs.
 - `forced-colors` keeps shapes, selection and controls visible; layout uses
   container queries and logical properties for RTL.
 

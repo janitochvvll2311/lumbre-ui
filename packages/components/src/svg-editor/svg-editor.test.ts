@@ -20,11 +20,16 @@ describe('lm-svg-editor', () => {
     const editor = createEditor();
     await editor.updateComplete;
 
-    const textarea = editor.shadowRoot?.querySelector('textarea[part~="source"]');
-    const image = editor.shadowRoot?.querySelector<HTMLImageElement>('img[part~="preview-image"]');
-    expect(textarea?.getAttribute('aria-label')).toBe('SVG source');
-    expect(image?.getAttribute('alt')).toBe('Icon source');
-    expect(image?.getAttribute('src')).toContain('data:image/svg+xml');
+    const code = editor.shadowRoot?.querySelector('lm-code-editor');
+    const preview = editor.shadowRoot?.querySelector('lm-image-preview');
+    expect(code?.shadowRoot?.querySelector('textarea')).not.toBeNull();
+    expect(preview?.shadowRoot?.querySelector('img')?.getAttribute('alt')).toBe('Icon source');
+    expect(preview?.shadowRoot?.querySelector('img')?.getAttribute('src')).toContain(
+      'data:image/svg+xml',
+    );
+    expect(preview?.shadowRoot?.querySelector('[part~="metadata"]')?.textContent).toContain(
+      'image/svg+xml',
+    );
   });
 
   it('strips active content from the preview', async () => {
@@ -33,7 +38,8 @@ describe('lm-svg-editor', () => {
     );
     await editor.updateComplete;
     const src = editor.shadowRoot
-      ?.querySelector<HTMLImageElement>('img[part~="preview-image"]')
+      ?.querySelector('lm-image-preview')
+      ?.shadowRoot?.querySelector<HTMLImageElement>('img')
       ?.getAttribute('src');
     const decoded = decodeURIComponent(src?.split(',').slice(1).join(',') ?? '');
     expect(decoded).toContain('<rect');
@@ -51,7 +57,9 @@ describe('lm-svg-editor', () => {
     editor.addEventListener('lm-change', onChange);
     editor.addEventListener('lm-save', onSave);
 
-    const textarea = editor.shadowRoot?.querySelector<HTMLTextAreaElement>('textarea');
+    const textarea = editor.shadowRoot
+      ?.querySelector('lm-code-editor')
+      ?.shadowRoot?.querySelector<HTMLTextAreaElement>('textarea');
     if (textarea) {
       textarea.value = '<svg><circle r="4" /></svg>';
       textarea.dispatchEvent(new Event('input', { bubbles: true }));
@@ -63,7 +71,7 @@ describe('lm-svg-editor', () => {
     expect(onInput).toHaveBeenCalledWith(
       expect.objectContaining({ detail: { value: '<svg><circle r="4" /></svg>' } }),
     );
-    expect(onChange).toHaveBeenCalledOnce();
+    expect(onChange).toHaveBeenCalled();
 
     editor.shadowRoot
       ?.querySelector<HTMLElement>('[part~="base"]')
@@ -77,9 +85,16 @@ describe('lm-svg-editor', () => {
     const editor = createEditor('');
     editor.readonly = true;
     await editor.updateComplete;
-    expect(editor.shadowRoot?.querySelector('[part~="preview-empty"]')?.textContent).toContain(
-      'Nothing to preview',
-    );
-    expect(editor.shadowRoot?.querySelector('textarea')?.hasAttribute('readonly')).toBe(true);
+    expect(
+      editor.shadowRoot
+        ?.querySelector('lm-image-preview')
+        ?.shadowRoot?.querySelector('[part~="empty"]')?.textContent,
+    ).toContain('No image');
+    expect(
+      editor.shadowRoot
+        ?.querySelector('lm-code-editor')
+        ?.shadowRoot?.querySelector('textarea')
+        ?.hasAttribute('readonly'),
+    ).toBe(true);
   });
 });

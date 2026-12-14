@@ -131,6 +131,9 @@ export default defineConfig({
         'image-editor/index': fileURLToPath(
           new URL('./src/image-editor/index.ts', import.meta.url),
         ),
+        'image-preview/index': fileURLToPath(
+          new URL('./src/image-preview/index.ts', import.meta.url),
+        ),
         'input/index': fileURLToPath(new URL('./src/input/index.ts', import.meta.url)),
         'keyboard/index': fileURLToPath(new URL('./src/keyboard/index.ts', import.meta.url)),
         'list/index': fileURLToPath(new URL('./src/list/index.ts', import.meta.url)),
