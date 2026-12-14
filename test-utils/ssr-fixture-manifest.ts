@@ -95,6 +95,11 @@ export const SSR_FIXTURE_MANIFEST: Record<string, SsrFixtureManifest> = {
     entries: ['code'],
     properties: { markdown: '# Markdown\n\nHello **world**' },
   },
+  'media-player': {
+    tag: 'lm-media-player',
+    entry: 'media-player',
+    properties: { src: 'clip.mp4', label: 'Demo video' },
+  },
   menu: { tag: 'lm-menu', entry: 'menu' },
   'menu-item': { tag: 'lm-menu-item', entry: 'menu' },
   option: { tag: 'lm-option', entry: 'option' },

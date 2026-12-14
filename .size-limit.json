@@ -348,6 +348,24 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-media-player/dash",
+    "path": "packages/components/dist/media-player/dash.js",
+    "limit": "2 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*", "dashjs"]
+  },
+  {
+    "name": "lm-media-player/hls",
+    "path": "packages/components/dist/media-player/hls.js",
+    "limit": "2 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*", "hls.js"]
+  },
+  {
+    "name": "lm-media-player",
+    "path": "packages/components/dist/media-player/index.js",
+    "limit": "8 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-menu",
     "path": "packages/components/dist/menu/index.js",
     "limit": "6 kB",

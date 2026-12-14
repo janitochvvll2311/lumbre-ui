@@ -54,6 +54,13 @@ const SURFACES = [
     subpaths: ['terminal/xterm'],
   },
   {
+    name: 'media streaming adapters',
+    entry: 'media-player/index.ts',
+    module: 'media-player/hls.ts',
+    forbidden: ['hls', 'dash'],
+    subpaths: ['media-player/hls', 'media-player/dash'],
+  },
+  {
     name: 'chart renderers',
     entry: 'chart/index.ts',
     module: 'chart/renderers/xy/index.ts',
@@ -70,6 +77,8 @@ describe('optional engine packaging', () => {
       'code-editor/diagnostics',
       'code-editor/symbols',
       'terminal/xterm',
+      'media-player/hls',
+      'media-player/dash',
       'chart/renderers',
     ]) {
       expect(aggregate, `${fragment} must not be imported by src/index.ts`).not.toContain(fragment);
@@ -113,7 +122,13 @@ describe('optional engine packaging', () => {
   });
 
   it('never marks a pure opt-in module as side effectful', () => {
-    for (const subpath of ['code-editor/diagnostics', 'code-editor/symbols', 'terminal/xterm']) {
+    for (const subpath of [
+      'code-editor/diagnostics',
+      'code-editor/symbols',
+      'terminal/xterm',
+      'media-player/hls',
+      'media-player/dash',
+    ]) {
       expect(pkg.sideEffects.some((entry) => entry.includes(subpath))).toBe(false);
     }
   });

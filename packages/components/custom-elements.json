@@ -23220,6 +23220,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/media-player/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/menu/index.js"
           }
         },
@@ -25696,6 +25704,1061 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/media-player/dash.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "dashMediaAdapter",
+          "return": {
+            "type": {
+              "text": "MediaAdapter"
+            }
+          },
+          "description": "Opt-in DASH adapter backed by dash.js.\n\n`dashjs` is an optional peer: apps that never import this subpath do not pay\nfor it. Quality levels come from the manifest and automatic switching stays\nenabled until the user selects a fixed level. A bounded recovery retries the\nsource on playback errors. DRM is not handled by this adapter."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "dashMediaAdapter",
+          "declaration": {
+            "name": "dashMediaAdapter",
+            "module": "packages/components/src/media-player/dash.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/media-player/hls.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "hlsMediaAdapter",
+          "return": {
+            "type": {
+              "text": "MediaAdapter"
+            }
+          },
+          "description": "Opt-in HLS adapter backed by hls.js.\n\n`hls.js` is an optional peer: apps that never import this subpath do not pay\nfor it. Native HLS playback is used automatically when hls.js reports no MSE\nsupport. Fatal network and media errors recover a bounded number of times."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "hlsMediaAdapter",
+          "declaration": {
+            "name": "hlsMediaAdapter",
+            "module": "packages/components/src/media-player/hls.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/media-player/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmMediaPlayer",
+          "declaration": {
+            "name": "LmMediaPlayer",
+            "module": "./media-player.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MediaAdapter",
+          "declaration": {
+            "name": "MediaAdapter",
+            "module": "./media-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MediaAdapterContext",
+          "declaration": {
+            "name": "MediaAdapterContext",
+            "module": "./media-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MediaAdapterSession",
+          "declaration": {
+            "name": "MediaAdapterSession",
+            "module": "./media-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MediaAdapterState",
+          "declaration": {
+            "name": "MediaAdapterState",
+            "module": "./media-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MediaChapter",
+          "declaration": {
+            "name": "MediaChapter",
+            "module": "./media-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MediaPlayerChapterDetail",
+          "declaration": {
+            "name": "MediaPlayerChapterDetail",
+            "module": "./media-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MediaPlayerErrorDetail",
+          "declaration": {
+            "name": "MediaPlayerErrorDetail",
+            "module": "./media-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MediaPlayerKind",
+          "declaration": {
+            "name": "MediaPlayerKind",
+            "module": "./media-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MediaPlayerPlayDetail",
+          "declaration": {
+            "name": "MediaPlayerPlayDetail",
+            "module": "./media-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MediaPlayerQualityDetail",
+          "declaration": {
+            "name": "MediaPlayerQualityDetail",
+            "module": "./media-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MediaPlayerTimeDetail",
+          "declaration": {
+            "name": "MediaPlayerTimeDetail",
+            "module": "./media-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MediaPreload",
+          "declaration": {
+            "name": "MediaPreload",
+            "module": "./media-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MediaQualityLevel",
+          "declaration": {
+            "name": "MediaQualityLevel",
+            "module": "./media-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MediaTrack",
+          "declaration": {
+            "name": "MediaTrack",
+            "module": "./media-types.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/media-player/media-player.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An accessible audio and video player over native media elements.\n\nThe element renders `<video>` or `<audio>` as the playback surface and adds\nits own keyboard-accessible controls, captions selector, chapters and\nquality selector. Streaming protocols are not bundled: assign an opt-in\nadapter from `@lumbre-ui/components/media-player/hls` or\n`@lumbre-ui/components/media-player/dash`. DRM is out of scope for v1.",
+          "name": "LmMediaPlayer",
+          "cssProperties": [
+            {
+              "description": "Surface background behind the media.",
+              "name": "--lm-media-bg"
+            },
+            {
+              "description": "Surface foreground.",
+              "name": "--lm-media-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-media-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--lm-media-radius"
+            },
+            {
+              "description": "Accent color for controls and focus.",
+              "name": "--lm-media-accent"
+            },
+            {
+              "description": "Maximum block size of the video.",
+              "name": "--lm-media-max-block"
+            },
+            {
+              "description": "Font family.",
+              "name": "--lm-media-font"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The player wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The native video or audio element.",
+              "name": "media"
+            },
+            {
+              "description": "The custom control bar.",
+              "name": "controls"
+            },
+            {
+              "description": "Play/pause button.",
+              "name": "play"
+            },
+            {
+              "description": "Current and total time.",
+              "name": "time"
+            },
+            {
+              "description": "Seek slider.",
+              "name": "progress"
+            },
+            {
+              "description": "Volume slider.",
+              "name": "volume"
+            },
+            {
+              "description": "Mute toggle.",
+              "name": "mute"
+            },
+            {
+              "description": "Chapter selector.",
+              "name": "chapters"
+            },
+            {
+              "description": "Current chapter label.",
+              "name": "chapter"
+            },
+            {
+              "description": "Captions track selector.",
+              "name": "captions"
+            },
+            {
+              "description": "Streaming quality selector.",
+              "name": "quality"
+            },
+            {
+              "description": "Fullscreen button.",
+              "name": "fullscreen"
+            },
+            {
+              "description": "Error message.",
+              "name": "message"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "src",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Media source URL.",
+              "default": "''",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "kind",
+              "privacy": "public",
+              "type": {
+                "text": "MediaPlayerKind"
+              },
+              "description": "Video or audio surface.",
+              "default": "'video'",
+              "attribute": "kind",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the player.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "poster",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Poster image URL for video.",
+              "default": "''",
+              "attribute": "poster"
+            },
+            {
+              "kind": "field",
+              "name": "preload",
+              "privacy": "public",
+              "type": {
+                "text": "MediaPreload"
+              },
+              "description": "Preload strategy forwarded to the media element.",
+              "default": "'metadata'",
+              "attribute": "preload"
+            },
+            {
+              "kind": "field",
+              "name": "autoplay",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Starts playback automatically when allowed by the browser.",
+              "default": "false",
+              "attribute": "autoplay",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "muted",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Mutes the media element.",
+              "default": "false",
+              "attribute": "muted",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Loops playback.",
+              "default": "false",
+              "attribute": "loop",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "controls",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the custom control bar.",
+              "default": "true",
+              "attribute": "controls",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "playsinline",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requests inline playback on mobile browsers.",
+              "default": "false",
+              "attribute": "playsinline"
+            },
+            {
+              "kind": "field",
+              "name": "crossOrigin",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "CORS mode for cross-origin media and text tracks.",
+              "default": "''",
+              "attribute": "crossorigin"
+            },
+            {
+              "kind": "field",
+              "name": "volume",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Playback volume between 0 and 1.",
+              "default": "1",
+              "attribute": "volume"
+            },
+            {
+              "kind": "field",
+              "name": "tracks",
+              "privacy": "public",
+              "type": {
+                "text": "readonly MediaTrack[]"
+              },
+              "description": "Text tracks rendered as native `<track>` elements.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "chapters",
+              "privacy": "public",
+              "type": {
+                "text": "readonly MediaChapter[]"
+              },
+              "description": "Chapters shown in the chapter selector and emitted as the timeline advances.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "adapter",
+              "privacy": "public",
+              "type": {
+                "text": "MediaAdapter | undefined"
+              },
+              "description": "Opt-in streaming adapter; `undefined` uses the native media element directly."
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True while an adapter loads its manifest or media.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "qualities",
+              "privacy": "public",
+              "type": {
+                "text": "readonly MediaQualityLevel[]"
+              },
+              "description": "Available quality levels reported by the active adapter.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "quality",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Selected quality index, or `-1` for automatic selection.",
+              "default": "-1",
+              "attribute": "quality"
+            },
+            {
+              "kind": "field",
+              "name": "playing",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the media element is currently playing.",
+              "default": "false",
+              "attribute": "playing"
+            },
+            {
+              "kind": "field",
+              "name": "currentTime",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Current playback position in seconds.",
+              "default": "0",
+              "attribute": "currentTime"
+            },
+            {
+              "kind": "field",
+              "name": "duration",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Media duration in seconds.",
+              "default": "0",
+              "attribute": "duration"
+            },
+            {
+              "kind": "field",
+              "name": "chapterIndex",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Index of the active chapter, or `-1`.",
+              "default": "-1",
+              "attribute": "chapterIndex"
+            },
+            {
+              "kind": "field",
+              "name": "activeTrack",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Active text track index, or `-1` when captions are off.",
+              "default": "-1",
+              "attribute": "activeTrack"
+            },
+            {
+              "kind": "field",
+              "name": "errorMessage",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "errorMessage"
+            },
+            {
+              "kind": "field",
+              "name": "adapterSession",
+              "type": {
+                "text": "MediaAdapterSession | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "adapterToken",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "method",
+              "name": "mediaElement",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLMediaElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "destroyAdapter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setError",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "code",
+                  "optional": true,
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setupMedia",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "applyAdapterState",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "token",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "MediaAdapterState"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "chapterAt",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "time",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "syncTextTracks",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "maybePlay",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "media",
+                  "type": {
+                    "text": "HTMLMediaElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "togglePlay",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleMediaClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "seek",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "time",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handlePlay",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handlePause",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleTimeUpdate",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleLoadedMetadata",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleEnded",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleMediaError",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleVolumeChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "selectQuality",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "toggleFullscreen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderTracks",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderMedia",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderControls",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "setVolume",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "name": "lm-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Emitted on playback or adapter errors. Detail: `{ message, code }`."
+            },
+            {
+              "name": "lm-quality-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Emitted when the selected quality changes."
+            },
+            {
+              "description": "Emitted when playback starts. Detail: `{ currentTime, duration }`.",
+              "name": "lm-play"
+            },
+            {
+              "description": "Emitted when playback pauses. Detail: `{ currentTime, duration }`.",
+              "name": "lm-pause"
+            },
+            {
+              "description": "Emitted on time updates. Detail: `{ currentTime, duration }`.",
+              "name": "lm-time-update"
+            },
+            {
+              "description": "Emitted when playback reaches the end.",
+              "name": "lm-ended"
+            },
+            {
+              "description": "Emitted when the active chapter changes.",
+              "name": "lm-chapter-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Media source URL.",
+              "default": "''",
+              "fieldName": "src"
+            },
+            {
+              "name": "kind",
+              "type": {
+                "text": "MediaPlayerKind"
+              },
+              "description": "Video or audio surface.",
+              "default": "'video'",
+              "fieldName": "kind"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the player.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "poster",
+              "type": {
+                "text": "string"
+              },
+              "description": "Poster image URL for video.",
+              "default": "''",
+              "fieldName": "poster"
+            },
+            {
+              "name": "preload",
+              "type": {
+                "text": "MediaPreload"
+              },
+              "description": "Preload strategy forwarded to the media element.",
+              "default": "'metadata'",
+              "fieldName": "preload"
+            },
+            {
+              "name": "autoplay",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Starts playback automatically when allowed by the browser.",
+              "default": "false",
+              "fieldName": "autoplay"
+            },
+            {
+              "name": "muted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Mutes the media element.",
+              "default": "false",
+              "fieldName": "muted"
+            },
+            {
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Loops playback.",
+              "default": "false",
+              "fieldName": "loop"
+            },
+            {
+              "name": "controls",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the custom control bar.",
+              "default": "true",
+              "fieldName": "controls"
+            },
+            {
+              "name": "playsinline",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requests inline playback on mobile browsers.",
+              "default": "false",
+              "fieldName": "playsinline"
+            },
+            {
+              "name": "crossorigin",
+              "type": {
+                "text": "string"
+              },
+              "description": "CORS mode for cross-origin media and text tracks.",
+              "default": "''",
+              "fieldName": "crossOrigin"
+            },
+            {
+              "name": "volume",
+              "type": {
+                "text": "number"
+              },
+              "description": "Playback volume between 0 and 1.",
+              "default": "1",
+              "fieldName": "volume"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True while an adapter loads its manifest or media.",
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "errorMessage",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "errorMessage"
+            },
+            {
+              "name": "quality",
+              "type": {
+                "text": "number"
+              },
+              "description": "Selected quality index, or `-1` for automatic selection.",
+              "default": "-1",
+              "fieldName": "quality"
+            },
+            {
+              "name": "playing",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the media element is currently playing.",
+              "default": "false",
+              "fieldName": "playing"
+            },
+            {
+              "name": "currentTime",
+              "type": {
+                "text": "number"
+              },
+              "description": "Current playback position in seconds.",
+              "default": "0",
+              "fieldName": "currentTime"
+            },
+            {
+              "name": "duration",
+              "type": {
+                "text": "number"
+              },
+              "description": "Media duration in seconds.",
+              "default": "0",
+              "fieldName": "duration"
+            },
+            {
+              "name": "chapterIndex",
+              "type": {
+                "text": "number"
+              },
+              "description": "Index of the active chapter, or `-1`.",
+              "default": "-1",
+              "fieldName": "chapterIndex"
+            },
+            {
+              "name": "activeTrack",
+              "type": {
+                "text": "number"
+              },
+              "description": "Active text track index, or `-1` when captions are off.",
+              "default": "-1",
+              "fieldName": "activeTrack"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-media-player",
+          "customElement": true,
+          "summary": "Accessible audio and video player with opt-in streaming adapters."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmMediaPlayer",
+          "declaration": {
+            "name": "LmMediaPlayer",
+            "module": "packages/components/src/media-player/media-player.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/media-player/media-types.ts",
+      "declarations": [],
+      "exports": []
     },
     {
       "kind": "javascript-module",
