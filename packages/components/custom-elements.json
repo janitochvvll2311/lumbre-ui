@@ -23404,6 +23404,22 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/svg-editor/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/vector-editor/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/switch/index.js"
           }
         },
@@ -39209,6 +39225,511 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/svg-editor/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSvgEditor",
+          "declaration": {
+            "name": "LmSvgEditor",
+            "module": "./svg-editor.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "sanitizeSvgMarkup",
+          "declaration": {
+            "name": "sanitizeSvgMarkup",
+            "module": "./svg-sanitizer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "svgDataUrl",
+          "declaration": {
+            "name": "svgDataUrl",
+            "module": "./svg-sanitizer.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/svg-editor/svg-editor.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An SVG source editor with a sanitized live preview.\n\nThe textarea edits plain SVG markup. The preview renders a sanitized copy as\nan image data URL, so scripts, foreign objects, event handlers, inline\nstyles and external references never reach the active document. The host\nowns persistence through `lm-save`.",
+          "name": "LmSvgEditor",
+          "cssProperties": [
+            {
+              "description": "Source font family.",
+              "name": "--lm-code-font"
+            },
+            {
+              "description": "Source font size.",
+              "name": "--lm-code-font-size"
+            },
+            {
+              "description": "Source line height.",
+              "name": "--lm-code-line-height"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The split source and preview workspace.",
+              "name": "surface"
+            },
+            {
+              "description": "The SVG textarea.",
+              "name": "source"
+            },
+            {
+              "description": "The preview pane.",
+              "name": "preview"
+            },
+            {
+              "description": "The sanitized SVG image.",
+              "name": "preview-image"
+            },
+            {
+              "description": "Empty or fully stripped preview message.",
+              "name": "preview-empty"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "SVG source markup.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "method",
+              "name": "requestSave",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Emits the save intent. Specialized editors add their value to the detail.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderSurface",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "Renders the editing surface. The host forwards a `surface` slot.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the editor region.",
+              "default": "''",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the content visible.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dirty",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the editor has unsaved changes.",
+              "default": "false",
+              "attribute": "dirty",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the loading overlay.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown below the surface.",
+              "default": "''",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "saveShortcut",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether Ctrl/Cmd+S emits `lm-save`. Defaults to `true`.",
+              "default": "true",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slotState",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<string, boolean>()",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderStatusContent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "Renders the status content.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "shouldRenderStatus",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether the status row has content. Specialized editors may force it.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "busy",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the loading overlay is visible.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "message",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "Error message rendered below the surface.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hasSlot",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "refreshSlots",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted on every edit. Detail: `{ value }`.",
+              "name": "lm-input"
+            },
+            {
+              "description": "Emitted when the textarea commits. Detail: `{ value }`.",
+              "name": "lm-change"
+            },
+            {
+              "description": "Emitted on Ctrl/Cmd+S. Detail: `{ value }`.",
+              "name": "lm-save"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "SVG source markup.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the editor region.",
+              "default": "''",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the content visible.",
+              "default": "false",
+              "fieldName": "readonly",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "dirty",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the editor has unsaved changes.",
+              "default": "false",
+              "fieldName": "dirty",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the loading overlay.",
+              "default": "false",
+              "fieldName": "loading",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown below the surface.",
+              "default": "''",
+              "fieldName": "error",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "EditorShellElement",
+            "module": "/packages/components/src/editor/editor-shell.js"
+          },
+          "tagName": "lm-svg-editor",
+          "customElement": true,
+          "summary": "SVG source editor with sanitized preview."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmSvgEditor",
+          "declaration": {
+            "name": "LmSvgEditor",
+            "module": "packages/components/src/svg-editor/svg-editor.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/svg-editor/svg-sanitizer.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "sanitizeSvgMarkup",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "source",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Sanitizes SVG markup with an allowlist.\n\nRemoves active content (`script`, `foreignObject`, event handlers, inline\nstyles), external references and unsafe URLs while preserving basic shapes,\npaths, text, gradients and accessibility attributes. Safe for SSR because it\ndoes not touch the DOM."
+        },
+        {
+          "kind": "function",
+          "name": "svgDataUrl",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "markup",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Builds an image-safe data URL from sanitized SVG markup."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "sanitizeSvgMarkup",
+          "declaration": {
+            "name": "sanitizeSvgMarkup",
+            "module": "packages/components/src/svg-editor/svg-sanitizer.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "svgDataUrl",
+          "declaration": {
+            "name": "svgDataUrl",
+            "module": "packages/components/src/svg-editor/svg-sanitizer.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/switch/index.ts",
       "declarations": [],
       "exports": [
@@ -48083,6 +48604,1105 @@
           "declaration": {
             "name": "LmTree",
             "module": "packages/components/src/tree/tree.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/vector-editor/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmVectorEditor",
+          "declaration": {
+            "name": "LmVectorEditor",
+            "module": "./vector-editor.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "findVectorObject",
+          "declaration": {
+            "name": "findVectorObject",
+            "module": "./vector-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "gridPath",
+          "declaration": {
+            "name": "gridPath",
+            "module": "./vector-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hitTest",
+          "declaration": {
+            "name": "hitTest",
+            "module": "./vector-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "moveObject",
+          "declaration": {
+            "name": "moveObject",
+            "module": "./vector-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "replaceVectorObject",
+          "declaration": {
+            "name": "replaceVectorObject",
+            "module": "./vector-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resizeObject",
+          "declaration": {
+            "name": "resizeObject",
+            "module": "./vector-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rotateObject",
+          "declaration": {
+            "name": "rotateObject",
+            "module": "./vector-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "snapValue",
+          "declaration": {
+            "name": "snapValue",
+            "module": "./vector-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "VectorDocument",
+          "declaration": {
+            "name": "VectorDocument",
+            "module": "./vector-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "VectorObject",
+          "declaration": {
+            "name": "VectorObject",
+            "module": "./vector-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "VectorObjectType",
+          "declaration": {
+            "name": "VectorObjectType",
+            "module": "./vector-model.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/vector-editor/vector-editor.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A lightweight vector canvas editor with selection, transforms, snapping and\nundo/redo history.\n\nThe document is plain JSON (`{ width, height, objects }`) and can be\nrendered to SVG. Pointer drags move, resize or rotate objects; the object\nlist provides a keyboard-accessible alternative. Editing is disabled while\n`readonly` is set. The element does not load or save anything: it emits\n`lm-input`, `lm-change` and `lm-save` so the application owns persistence.",
+          "name": "LmVectorEditor",
+          "cssProperties": [
+            {
+              "description": "Canvas backdrop.",
+              "name": "--lm-vector-bg"
+            },
+            {
+              "description": "Grid line color.",
+              "name": "--lm-vector-grid"
+            },
+            {
+              "description": "Default fill color.",
+              "name": "--lm-vector-fill"
+            },
+            {
+              "description": "Default stroke color.",
+              "name": "--lm-vector-stroke"
+            },
+            {
+              "description": "Selection outline and handles.",
+              "name": "--lm-vector-selection"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The workspace wrapper.",
+              "name": "surface"
+            },
+            {
+              "description": "Undo, redo and delete toolbar.",
+              "name": "tools"
+            },
+            {
+              "description": "Focusable pointer and keyboard canvas.",
+              "name": "canvas"
+            },
+            {
+              "description": "Object list panel.",
+              "name": "objects-panel"
+            },
+            {
+              "description": "Object list.",
+              "name": "objects"
+            },
+            {
+              "description": "One object selector.",
+              "name": "object"
+            },
+            {
+              "description": "Selected object and object count.",
+              "name": "status-info"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "VectorDocument"
+              },
+              "description": "Current vector document.",
+              "default": "{ width: 320, height: 200, objects: [] }"
+            },
+            {
+              "kind": "field",
+              "name": "snap",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Grid step for moving and resizing; `0` disables position snapping.",
+              "default": "8",
+              "attribute": "snap"
+            },
+            {
+              "kind": "field",
+              "name": "angleSnap",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Angle step in degrees for rotation; `0` disables angle snapping.",
+              "default": "15",
+              "attribute": "angle-snap"
+            },
+            {
+              "kind": "field",
+              "name": "grid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the document grid when `snap` is positive.",
+              "default": "true",
+              "attribute": "grid",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selectedId",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Currently selected object id, or `null`.",
+              "default": "null",
+              "attribute": "selectedId"
+            },
+            {
+              "kind": "field",
+              "name": "history",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new CommandHistory<VectorDocument>({ limit: 100 })"
+            },
+            {
+              "kind": "field",
+              "name": "drag",
+              "type": {
+                "text": "DragState | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "shouldRenderStatus",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether the status row has content. Specialized editors may force it.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderStatusContent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "Renders the status content.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "requestSave",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Emits the save intent. Specialized editors add their value to the detail.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string | null"
+                  }
+                }
+              ],
+              "description": "Selects an object by id, or clears selection with `null`."
+            },
+            {
+              "kind": "method",
+              "name": "undo",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Reverts the last committed change."
+            },
+            {
+              "kind": "method",
+              "name": "redo",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Reapplies the last undone change."
+            },
+            {
+              "kind": "method",
+              "name": "deleteSelected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Deletes the selected object and records one history step."
+            },
+            {
+              "kind": "method",
+              "name": "commit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "VectorDocument"
+                  }
+                },
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "before",
+                  "type": {
+                    "text": "VectorDocument"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "pointFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ x: number; y: number } | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerMove",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerUp",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerCancel",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleCanvasKeyDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "typeLabel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "VectorObject['type']"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderShape",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "object",
+                  "type": {
+                    "text": "VectorObject"
+                  }
+                },
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderSelection",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "object",
+                  "type": {
+                    "text": "VectorObject"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderSurface",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "Renders the editing surface. The host forwards a `surface` slot.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the editor region.",
+              "default": "''",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the content visible.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dirty",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the editor has unsaved changes.",
+              "default": "false",
+              "attribute": "dirty",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the loading overlay.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown below the surface.",
+              "default": "''",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "saveShortcut",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether Ctrl/Cmd+S emits `lm-save`. Defaults to `true`.",
+              "default": "true",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slotState",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<string, boolean>()",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "busy",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the loading overlay is visible.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "message",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "Error message rendered below the surface.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hasSlot",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "refreshSlots",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when an edit changes the document. Detail: `{ value }`.",
+              "name": "lm-input"
+            },
+            {
+              "description": "Emitted when a drag or keyboard edit commits. Detail: `{ value }`.",
+              "name": "lm-change"
+            },
+            {
+              "description": "Emitted on Ctrl/Cmd+S. Detail: `{ value }`.",
+              "name": "lm-save"
+            },
+            {
+              "description": "Emitted when the selected object changes. Detail: `{ id, object }`.",
+              "name": "lm-selection-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "snap",
+              "type": {
+                "text": "number"
+              },
+              "description": "Grid step for moving and resizing; `0` disables position snapping.",
+              "default": "8",
+              "fieldName": "snap"
+            },
+            {
+              "name": "angle-snap",
+              "type": {
+                "text": "number"
+              },
+              "description": "Angle step in degrees for rotation; `0` disables angle snapping.",
+              "default": "15",
+              "fieldName": "angleSnap"
+            },
+            {
+              "name": "grid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the document grid when `snap` is positive.",
+              "default": "true",
+              "fieldName": "grid"
+            },
+            {
+              "name": "selectedId",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Currently selected object id, or `null`.",
+              "default": "null",
+              "fieldName": "selectedId"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the editor region.",
+              "default": "''",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the content visible.",
+              "default": "false",
+              "fieldName": "readonly",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "dirty",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the editor has unsaved changes.",
+              "default": "false",
+              "fieldName": "dirty",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the loading overlay.",
+              "default": "false",
+              "fieldName": "loading",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown below the surface.",
+              "default": "''",
+              "fieldName": "error",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "EditorShellElement",
+            "module": "/packages/components/src/editor/editor-shell.js"
+          },
+          "tagName": "lm-vector-editor",
+          "customElement": true,
+          "summary": "Vector object canvas editor with snapping and history."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmVectorEditor",
+          "declaration": {
+            "name": "LmVectorEditor",
+            "module": "packages/components/src/vector-editor/vector-editor.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/vector-editor/vector-model.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "findVectorObject",
+          "return": {
+            "type": {
+              "text": "VectorObject | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "document",
+              "type": {
+                "text": "VectorDocument"
+              }
+            },
+            {
+              "name": "id",
+              "type": {
+                "text": "string | null"
+              }
+            }
+          ],
+          "description": "Finds an object by id."
+        },
+        {
+          "kind": "function",
+          "name": "gridPath",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "width",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "height",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Builds an SVG path string for a document-space grid."
+        },
+        {
+          "kind": "function",
+          "name": "hitTest",
+          "return": {
+            "type": {
+              "text": "VectorObject | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "document",
+              "type": {
+                "text": "VectorDocument"
+              }
+            },
+            {
+              "name": "x",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "y",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Topmost object under a document-space point, or `null`."
+        },
+        {
+          "kind": "function",
+          "name": "moveObject",
+          "return": {
+            "type": {
+              "text": "VectorObject"
+            }
+          },
+          "parameters": [
+            {
+              "name": "object",
+              "type": {
+                "text": "VectorObject"
+              }
+            },
+            {
+              "name": "dx",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "dy",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "snap",
+              "default": "0"
+            }
+          ],
+          "description": "Moves an object by a delta, snapping the resulting position when requested."
+        },
+        {
+          "kind": "function",
+          "name": "replaceVectorObject",
+          "return": {
+            "type": {
+              "text": "VectorDocument"
+            }
+          },
+          "parameters": [
+            {
+              "name": "document",
+              "type": {
+                "text": "VectorDocument"
+              }
+            },
+            {
+              "name": "object",
+              "type": {
+                "text": "VectorObject"
+              }
+            }
+          ],
+          "description": "Replaces an object by id, returning a new document."
+        },
+        {
+          "kind": "function",
+          "name": "resizeObject",
+          "return": {
+            "type": {
+              "text": "VectorObject"
+            }
+          },
+          "parameters": [
+            {
+              "name": "object",
+              "type": {
+                "text": "VectorObject"
+              }
+            },
+            {
+              "name": "width",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "height",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "snap",
+              "default": "0"
+            }
+          ],
+          "description": "Resizes an object box, keeping positive dimensions and optional snapping."
+        },
+        {
+          "kind": "function",
+          "name": "rotateObject",
+          "return": {
+            "type": {
+              "text": "VectorObject"
+            }
+          },
+          "parameters": [
+            {
+              "name": "object",
+              "type": {
+                "text": "VectorObject"
+              }
+            },
+            {
+              "name": "degrees",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "snap",
+              "default": "0"
+            }
+          ],
+          "description": "Rotates an object around its center and snaps the angle when requested."
+        },
+        {
+          "kind": "function",
+          "name": "snapValue",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Snaps a value to a grid step; a non-positive step leaves it unchanged."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "snapValue",
+          "declaration": {
+            "name": "snapValue",
+            "module": "packages/components/src/vector-editor/vector-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "moveObject",
+          "declaration": {
+            "name": "moveObject",
+            "module": "packages/components/src/vector-editor/vector-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resizeObject",
+          "declaration": {
+            "name": "resizeObject",
+            "module": "packages/components/src/vector-editor/vector-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "rotateObject",
+          "declaration": {
+            "name": "rotateObject",
+            "module": "packages/components/src/vector-editor/vector-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hitTest",
+          "declaration": {
+            "name": "hitTest",
+            "module": "packages/components/src/vector-editor/vector-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "gridPath",
+          "declaration": {
+            "name": "gridPath",
+            "module": "packages/components/src/vector-editor/vector-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "findVectorObject",
+          "declaration": {
+            "name": "findVectorObject",
+            "module": "packages/components/src/vector-editor/vector-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "replaceVectorObject",
+          "declaration": {
+            "name": "replaceVectorObject",
+            "module": "packages/components/src/vector-editor/vector-model.ts"
           }
         }
       ]

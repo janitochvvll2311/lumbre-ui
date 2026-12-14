@@ -742,6 +742,54 @@
   <source>Geocoding request failed.</source>
   <target state="translated">Falló la solicitud de geocoding.</target>
 </trans-unit>
+<trans-unit id="svgEditor.source">
+  <source>SVG source</source>
+  <target state="translated">Fuente SVG</target>
+</trans-unit>
+<trans-unit id="svgEditor.preview">
+  <source>SVG preview</source>
+  <target state="translated">Vista previa SVG</target>
+</trans-unit>
+<trans-unit id="svgEditor.empty">
+  <source>Nothing to preview</source>
+  <target state="translated">Nada que previsualizar</target>
+</trans-unit>
+<trans-unit id="vectorEditor.objects">
+  <source>Objects</source>
+  <target state="translated">Objetos</target>
+</trans-unit>
+<trans-unit id="vectorEditor.typeEllipse">
+  <source>Ellipse</source>
+  <target state="translated">Elipse</target>
+</trans-unit>
+<trans-unit id="vectorEditor.typePath">
+  <source>Path</source>
+  <target state="translated">Trazado</target>
+</trans-unit>
+<trans-unit id="vectorEditor.typeRect">
+  <source>Rectangle</source>
+  <target state="translated">Rectángulo</target>
+</trans-unit>
+<trans-unit id="vectorEditor.canvas">
+  <source>Vector canvas</source>
+  <target state="translated">Lienzo vectorial</target>
+</trans-unit>
+<trans-unit id="vectorEditor.undo">
+  <source>Undo</source>
+  <target state="translated">Deshacer</target>
+</trans-unit>
+<trans-unit id="vectorEditor.redo">
+  <source>Redo</source>
+  <target state="translated">Rehacer</target>
+</trans-unit>
+<trans-unit id="vectorEditor.delete">
+  <source>Delete</source>
+  <target state="translated">Eliminar</target>
+</trans-unit>
+<trans-unit id="vectorEditor.empty">
+  <source>No objects</source>
+  <target state="translated">Sin objetos</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

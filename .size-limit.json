@@ -498,6 +498,18 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-vector-editor",
+    "path": "packages/components/dist/vector-editor/index.js",
+    "limit": "8 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-svg-editor",
+    "path": "packages/components/dist/svg-editor/index.js",
+    "limit": "6 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-switch",
     "path": "packages/components/dist/switch/index.js",
     "limit": "4 kB",

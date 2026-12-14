@@ -12453,6 +12453,167 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-svg-editor",
+    "name": "LmSvgEditor",
+    "summary": "SVG source editor with sanitized preview.",
+    "description": "An SVG source editor with a sanitized live preview.\n\nThe textarea edits plain SVG markup. The preview renders a sanitized copy as\nan image data URL, so scripts, foreign objects, event handlers, inline\nstyles and external references never reach the active document. The host\nowns persistence through `lm-save`.",
+    "attributes": [
+      {
+        "name": "dirty",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the editor has unsaved changes."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown below the surface."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the editor region."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the loading overlay."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the content visible."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "SVG source markup."
+      }
+    ],
+    "properties": [
+      {
+        "name": "dirty",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the editor has unsaved changes."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown below the surface."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the editor region."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the loading overlay."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the content visible."
+      },
+      {
+        "name": "saveShortcut",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether Ctrl/Cmd+S emits `lm-save`. Defaults to `true`."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "SVG source markup."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the textarea commits. Detail: `{ value }`."
+      },
+      {
+        "name": "lm-input",
+        "type": "",
+        "default": "",
+        "description": "Emitted on every edit. Detail: `{ value }`."
+      },
+      {
+        "name": "lm-save",
+        "type": "",
+        "default": "",
+        "description": "Emitted on Ctrl/Cmd+S. Detail: `{ value }`."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "preview",
+        "type": "",
+        "default": "",
+        "description": "The preview pane."
+      },
+      {
+        "name": "preview-empty",
+        "type": "",
+        "default": "",
+        "description": "Empty or fully stripped preview message."
+      },
+      {
+        "name": "preview-image",
+        "type": "",
+        "default": "",
+        "description": "The sanitized SVG image."
+      },
+      {
+        "name": "source",
+        "type": "",
+        "default": "",
+        "description": "The SVG textarea."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "The split source and preview workspace."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-code-font",
+        "type": "",
+        "default": "",
+        "description": "Source font family."
+      },
+      {
+        "name": "--lm-code-font-size",
+        "type": "",
+        "default": "",
+        "description": "Source font size."
+      },
+      {
+        "name": "--lm-code-line-height",
+        "type": "",
+        "default": "",
+        "description": "Source line height."
+      }
+    ]
+  },
+  {
     "tagName": "lm-switch",
     "name": "LmSwitch",
     "summary": "Form-associated switch built on a native checkbox with `role=\"switch\"`.",
@@ -15238,6 +15399,239 @@ export const components: ComponentDoc[] = [
       }
     ],
     "cssProperties": []
+  },
+  {
+    "tagName": "lm-vector-editor",
+    "name": "LmVectorEditor",
+    "summary": "Vector object canvas editor with snapping and history.",
+    "description": "A lightweight vector canvas editor with selection, transforms, snapping and\nundo/redo history.\n\nThe document is plain JSON (`{ width, height, objects }`) and can be\nrendered to SVG. Pointer drags move, resize or rotate objects; the object\nlist provides a keyboard-accessible alternative. Editing is disabled while\n`readonly` is set. The element does not load or save anything: it emits\n`lm-input`, `lm-change` and `lm-save` so the application owns persistence.",
+    "attributes": [
+      {
+        "name": "angle-snap",
+        "type": "number",
+        "default": "15",
+        "description": "Angle step in degrees for rotation; `0` disables angle snapping."
+      },
+      {
+        "name": "dirty",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the editor has unsaved changes."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown below the surface."
+      },
+      {
+        "name": "grid",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the document grid when `snap` is positive."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the editor region."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the loading overlay."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the content visible."
+      },
+      {
+        "name": "selectedId",
+        "type": "string | null",
+        "default": "null",
+        "description": "Currently selected object id, or `null`."
+      },
+      {
+        "name": "snap",
+        "type": "number",
+        "default": "8",
+        "description": "Grid step for moving and resizing; `0` disables position snapping."
+      }
+    ],
+    "properties": [
+      {
+        "name": "angleSnap",
+        "type": "number",
+        "default": "15",
+        "description": "Angle step in degrees for rotation; `0` disables angle snapping."
+      },
+      {
+        "name": "dirty",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the editor has unsaved changes."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown below the surface."
+      },
+      {
+        "name": "grid",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the document grid when `snap` is positive."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the editor region."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the loading overlay."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the content visible."
+      },
+      {
+        "name": "saveShortcut",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether Ctrl/Cmd+S emits `lm-save`. Defaults to `true`."
+      },
+      {
+        "name": "selectedId",
+        "type": "string | null",
+        "default": "null",
+        "description": "Currently selected object id, or `null`."
+      },
+      {
+        "name": "snap",
+        "type": "number",
+        "default": "8",
+        "description": "Grid step for moving and resizing; `0` disables position snapping."
+      },
+      {
+        "name": "value",
+        "type": "VectorDocument",
+        "default": "{ width: 320, height: 200, objects: [] }",
+        "description": "Current vector document."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when a drag or keyboard edit commits. Detail: `{ value }`."
+      },
+      {
+        "name": "lm-input",
+        "type": "",
+        "default": "",
+        "description": "Emitted when an edit changes the document. Detail: `{ value }`."
+      },
+      {
+        "name": "lm-save",
+        "type": "",
+        "default": "",
+        "description": "Emitted on Ctrl/Cmd+S. Detail: `{ value }`."
+      },
+      {
+        "name": "lm-selection-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the selected object changes. Detail: `{ id, object }`."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "canvas",
+        "type": "",
+        "default": "",
+        "description": "Focusable pointer and keyboard canvas."
+      },
+      {
+        "name": "object",
+        "type": "",
+        "default": "",
+        "description": "One object selector."
+      },
+      {
+        "name": "objects",
+        "type": "",
+        "default": "",
+        "description": "Object list."
+      },
+      {
+        "name": "objects-panel",
+        "type": "",
+        "default": "",
+        "description": "Object list panel."
+      },
+      {
+        "name": "status-info",
+        "type": "",
+        "default": "",
+        "description": "Selected object and object count."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "The workspace wrapper."
+      },
+      {
+        "name": "tools",
+        "type": "",
+        "default": "",
+        "description": "Undo, redo and delete toolbar."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-vector-bg",
+        "type": "",
+        "default": "",
+        "description": "Canvas backdrop."
+      },
+      {
+        "name": "--lm-vector-fill",
+        "type": "",
+        "default": "",
+        "description": "Default fill color."
+      },
+      {
+        "name": "--lm-vector-grid",
+        "type": "",
+        "default": "",
+        "description": "Grid line color."
+      },
+      {
+        "name": "--lm-vector-selection",
+        "type": "",
+        "default": "",
+        "description": "Selection outline and handles."
+      },
+      {
+        "name": "--lm-vector-stroke",
+        "type": "",
+        "default": "",
+        "description": "Default stroke color."
+      }
+    ]
   },
   {
     "tagName": "lm-window",

@@ -72,6 +72,8 @@
     "./dist/select/index.js",
     "./dist/skeleton/index.js",
     "./dist/slider/index.js",
+    "./dist/svg-editor/index.js",
+    "./dist/vector-editor/index.js",
     "./dist/sparkline/index.js",
     "./dist/spinner/index.js",
     "./dist/switch/index.js",
@@ -416,6 +418,14 @@
     "./spinner": {
       "types": "./dist/spinner/index.d.ts",
       "import": "./dist/spinner/index.js"
+    },
+    "./svg-editor": {
+      "types": "./dist/svg-editor/index.d.ts",
+      "import": "./dist/svg-editor/index.js"
+    },
+    "./vector-editor": {
+      "types": "./dist/vector-editor/index.d.ts",
+      "import": "./dist/vector-editor/index.js"
     },
     "./switch": {
       "types": "./dist/switch/index.d.ts",

@@ -138,6 +138,8 @@ const loaders: Record<string, () => Promise<SectionModule>> = {
   table: () => import('./sections/table.js'),
   tabs: () => import('./sections/tabs.js'),
   terminal: () => import('./sections/terminal.js'),
+  'svg-editor': () => import('./sections/svg-editor.js'),
+  'vector-editor': () => import('./sections/vector-editor.js'),
   textarea: () => import('./sections/textarea.js'),
   toast: () => import('./sections/toast.js'),
   tooltip: () => import('./sections/tooltip.js'),

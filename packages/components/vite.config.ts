@@ -163,6 +163,10 @@ export default defineConfig({
         'slider/index': fileURLToPath(new URL('./src/slider/index.ts', import.meta.url)),
         'sparkline/index': fileURLToPath(new URL('./src/sparkline/index.ts', import.meta.url)),
         'spinner/index': fileURLToPath(new URL('./src/spinner/index.ts', import.meta.url)),
+        'svg-editor/index': fileURLToPath(new URL('./src/svg-editor/index.ts', import.meta.url)),
+        'vector-editor/index': fileURLToPath(
+          new URL('./src/vector-editor/index.ts', import.meta.url),
+        ),
         'switch/index': fileURLToPath(new URL('./src/switch/index.ts', import.meta.url)),
         'table/index': fileURLToPath(new URL('./src/table/index.ts', import.meta.url)),
         'tabs/index': fileURLToPath(new URL('./src/tabs/index.ts', import.meta.url)),
