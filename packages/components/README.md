@@ -5,6 +5,6 @@ controls, overlays, navigation, data views, the calendar/date, time, timezone an
 
 The file picker builds on the dropzone for form-associated file selection.
 
-See the [component catalog](https://github.com/janitochvvll2311/lumbre-ui/blob/main/docs/component-catalog.md).
+See the [component catalog](https://github.com/lumbre-ui/lumbre-ui/blob/main/docs/component-catalog.md).
 
 Pre-release `0.1.x`. The API is unstable until `1.0`.

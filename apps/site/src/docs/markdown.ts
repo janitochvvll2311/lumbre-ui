@@ -1,7 +1,7 @@
 import { marked } from 'marked';
 import { sourceToSlug, type DocPage } from './generated/docs.js';
 
-const REPOSITORY = 'https://github.com/janitochvvll2311/lumbre-ui';
+const REPOSITORY = 'https://github.com/lumbre-ui/lumbre-ui';
 const EXTERNAL = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i;
 
 function slugify(text: string): string {

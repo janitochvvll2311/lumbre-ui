@@ -24,7 +24,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/janitochvvll2311/lumbre-ui.git",
+    "url": "git+https://github.com/lumbre-ui/lumbre-ui.git",
     "directory": "packages/tokens"
   }
 }

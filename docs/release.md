@@ -15,17 +15,21 @@ and provenance; no long-lived npm token is stored in the repository.
 4. Trusted publishing is configured once for every package:
    `tokens`, `core`, `router`, `components`, `react` and `vue`.
 
-The repository and workflow are `janitochvvll2311/lumbre-ui` and `release.yml`.
+The repository and workflow are `lumbre-ui/lumbre-ui` and `release.yml`.
 
 ## Trusted publishing setup
 
 Run this once as an npm owner with 2FA enabled. The command opens a browser to
 complete the 2FA challenge; it does not work with a 2FA-bypass token.
 
+Trust relationships are tied to the repository owner. After transferring the
+repository, rerun this command for every package so the publisher points at
+`lumbre-ui/lumbre-ui`.
+
 ```bash
 for pkg in tokens core router components react vue; do
   npm trust github "@lumbre-ui/$pkg" \
-    --repo janitochvvll2311/lumbre-ui \
+    --repo lumbre-ui/lumbre-ui \
     --file release.yml \
     --allow-publish \
     --yes

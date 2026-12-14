@@ -1,6 +1,6 @@
 # Lumbre UI
 
-[![CI](https://github.com/janitochvvll2311/lumbre-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/janitochvvll2311/lumbre-ui/actions/workflows/ci.yml)
+[![CI](https://github.com/lumbre-ui/lumbre-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/lumbre-ui/lumbre-ui/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/@lumbre-ui/components?label=npm)](https://www.npmjs.com/package/@lumbre-ui/components)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 

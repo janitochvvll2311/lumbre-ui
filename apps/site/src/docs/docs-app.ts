@@ -6,7 +6,7 @@ import { groups, pages, type DocPage } from './generated/docs.js';
 import { renderMarkdown } from './markdown.js';
 import { hydrateCodeBlocks } from './code-blocks.js';
 
-const REPOSITORY = 'https://github.com/janitochvvll2311/lumbre-ui';
+const REPOSITORY = 'https://github.com/lumbre-ui/lumbre-ui';
 const root = document.querySelector<HTMLElement>('#app');
 if (!root) throw new Error('Missing #app root');
 const app: HTMLElement = root;
