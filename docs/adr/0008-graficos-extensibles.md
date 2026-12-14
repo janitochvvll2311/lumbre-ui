@@ -64,20 +64,22 @@ una jerarquía de clases como API antes de `1.0.0` y rompería el tree-shaking.
 - **Misma interacción y misma accesibilidad → renderer** dentro de `lm-chart`.
 - **Interacción distinta → elemento propio** que reutiliza el core.
 
-Por eso un gráfico geográfico de datos (coropletas, burbujas sobre una
-proyección) es un renderer `geo` con proyecciones opt-in, mientras que un mapa
+Por eso un gráfico de regiones con datos (coropletas sobre polígonos
+proyectados, sean geográficos o no) es un renderer `choropleth` con proyecciones opt-in, mientras que un mapa
 interactivo con teselas, pan/zoom, capas y marcadores es `lm-map`, un elemento
 separado que puede compartir escalas, leyenda y tabla.
 
 ### Reparto de módulos
 
-| Entrada                                            | Contenido                                                 |
-| -------------------------------------------------- | --------------------------------------------------------- |
-| `@lumbre-ui/components/chart`                      | Elemento, contrato, registro, escalas lineales y de banda |
-| `@lumbre-ui/components/chart/renderers/xy`         | `line`, `bar`, `area`                                     |
-| `@lumbre-ui/components/chart/renderers/polar`      | `pie`, `donut`                                            |
-| `@lumbre-ui/components/chart/renderers/all`        | Catálogo completo, para docs y playground                 |
-| `@lumbre-ui/components/chart/projections` (futuro) | Proyecciones para `geo`                                   |
+| Entrada                                            | Contenido                                                             |
+| -------------------------------------------------- | --------------------------------------------------------------------- |
+| `@lumbre-ui/components/chart`                      | Elemento, contrato, registro, escalas lineales y de banda             |
+| `@lumbre-ui/components/chart/renderers/xy`         | `line`, `bar`, `area`                                                 |
+| `@lumbre-ui/components/chart/renderers/polar`      | `pie`, `donut`                                                        |
+| `@lumbre-ui/components/chart/renderers/heatmap`    | `heatmap` (matriz categórica de series × categorías)                  |
+| `@lumbre-ui/components/chart/renderers/choropleth` | `choropleth` (polígonos proyectados, no solo geográficos)             |
+| `@lumbre-ui/components/chart/projections`          | Proyecciones opt-in para `choropleth` (`equirectangular`, `mercator`) |
+| `@lumbre-ui/components/chart/renderers/all`        | Catálogo completo, para docs y playground                             |
 
 ## Alternativas consideradas
 

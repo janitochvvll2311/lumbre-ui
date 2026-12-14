@@ -16,6 +16,12 @@ function sliceValues(context: ChartRenderContext): number[] {
   return seriesPoints(series, context.spec).map((point) => Math.abs(point.y));
 }
 
+function sliceRawValues(context: ChartRenderContext): number[] {
+  const series = context.spec.series[0];
+  if (!series) return [];
+  return seriesPoints(series, context.spec).map((point) => point.y);
+}
+
 function sliceSeries(context: ChartRenderContext): ChartSeries | undefined {
   return context.spec.series[0];
 }
@@ -66,6 +72,7 @@ function pieHit(
   y: number,
 ): ChartHit | null {
   const values = sliceValues(context);
+  const rawValues = sliceRawValues(context);
   const total = values.reduce((sum, value) => sum + value, 0);
   if (total <= 0) return null;
   const { plot } = context.frame;
@@ -83,7 +90,7 @@ function pieHit(
     if (value === undefined) continue;
     const sweep = (value / total) * TAU;
     if (angle >= cursor && angle < cursor + sweep) {
-      return { series: index, index, value, x, y };
+      return { series: index, index, value: rawValues[index] ?? value, x, y };
     }
     cursor += sweep;
   }

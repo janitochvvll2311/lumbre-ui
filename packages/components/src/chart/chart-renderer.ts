@@ -3,8 +3,28 @@ import type { ChartScale } from './chart-scale.js';
 
 /** One drawable mark, in frame coordinates. */
 export type ChartMark =
-  | { kind: 'path'; d: string; series: number; closed?: boolean }
-  | { kind: 'rect'; x: number; y: number; width: number; height: number; series: number }
+  | {
+      kind: 'path';
+      d: string;
+      series: number;
+      closed?: boolean;
+      /** Fill opacity in the 0–1 range for closed paths. */
+      opacity?: number;
+      /** Overrides the series fill for closed paths; used by sequential scales. */
+      fill?: string;
+    }
+  | {
+      kind: 'rect';
+      x: number;
+      y: number;
+      width: number;
+      height: number;
+      series: number;
+      /** Fill opacity in the 0–1 range; defaults to fully opaque. */
+      opacity?: number;
+      /** Overrides the series fill; used by sequential scales. */
+      fill?: string;
+    }
   | { kind: 'circle'; cx: number; cy: number; r: number; series: number }
   | {
       kind: 'arc';
@@ -57,6 +77,8 @@ export interface ChartLegendItem {
   label: string;
   /** Overrides the palette color when the renderer needs it. */
   color?: string;
+  /** Swatch opacity in the 0–1 range; used by sequential scales. */
+  opacity?: number;
   pattern?: ChartPattern;
 }
 
@@ -69,8 +91,8 @@ export interface ChartRenderer {
   id: string;
   /** Higher values win when several renderers share an id. */
   priority?: number;
-  /** Axis model: default `xy`. */
-  axes?: 'xy' | 'polar' | 'none';
+  /** Axis model: default `xy`. `matrix` is a categorical grid of series rows. */
+  axes?: 'xy' | 'polar' | 'matrix' | 'none';
   /** Whether this renderer can plot the spec. Defaults to `true`. */
   test?(spec: ChartSpec): boolean;
   /** Pure geometry for the given spec. */
