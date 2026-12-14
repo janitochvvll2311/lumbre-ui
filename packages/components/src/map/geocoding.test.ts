@@ -91,6 +91,17 @@ describe('map geocoding utilities', () => {
     expect(url.searchParams.get('lon')).toBe('-3.7038');
   });
 
+  it('trims multiple trailing slashes from endpoints', async () => {
+    const fetch = fakeFetch(SAMPLE);
+    const provider = createNominatimGeocoder({
+      endpoint: 'https://geo.example///',
+      fetch: fetch as unknown as typeof globalThis.fetch,
+    });
+    await provider.search({ q: 'Madrid' });
+    const url = new URL(String(fetch.mock.calls[0]?.[0]));
+    expect(url.origin + url.pathname).toBe('https://geo.example/search');
+  });
+
   it('supports the convenience geocode helper and reports HTTP errors', async () => {
     const fetch = fakeFetch(SAMPLE);
     const results = await geocode('Madrid', {

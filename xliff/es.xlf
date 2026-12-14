@@ -734,6 +734,14 @@
   <source>Install maplibre-gl to use the MapLibre adapter.</source>
   <target state="translated">Instala maplibre-gl para usar el adaptador de MapLibre.</target>
 </trans-unit>
+<trans-unit id="geocoding.noFetch">
+  <source>No fetch implementation is available for geocoding.</source>
+  <target state="translated">No hay una implementación de fetch disponible para geocoding.</target>
+</trans-unit>
+<trans-unit id="geocoding.httpError">
+  <source>Geocoding request failed.</source>
+  <target state="translated">Falló la solicitud de geocoding.</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

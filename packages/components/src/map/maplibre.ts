@@ -81,8 +81,7 @@ function makeMarker(context: MapAdapterContext, marker: MapMarker, color: string
     'background:' + color,
     'box-shadow:0 1px 4px rgb(0 0 0 / 0.35)',
     'cursor:pointer',
-    'transform:rotate(-45deg)',
-    'transform-origin:center',
+    'rotate:-45deg',
   ].join(';');
   button.addEventListener('click', (event) => {
     event.stopPropagation();

@@ -103,6 +103,8 @@
 'filePreview.unavailable': `Vista previa no disponible`,
 'form.invalid': `Valor no válido`,
 'form.valueMissing': `Completa este campo.`,
+'geocoding.httpError': `Falló la solicitud de geocoding.`,
+'geocoding.noFetch': `No hay una implementación de fetch disponible para geocoding.`,
 'input.invalid': `Valor no válido`,
 'keyboard.label': `Teclado`,
 'keyboard.space': `Espacio`,

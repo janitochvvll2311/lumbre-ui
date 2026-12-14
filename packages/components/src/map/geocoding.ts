@@ -1,3 +1,4 @@
+import { msg } from '@lumbre-ui/core/i18n';
 /** Options for one geocoding query. */
 export interface GeocodingQuery {
   /** Free-text place query. */
@@ -120,7 +121,13 @@ async function requestJson(
   signal: AbortSignal | undefined,
 ): Promise<unknown> {
   const fetcher = options.fetch ?? globalThis.fetch;
-  if (!fetcher) throw new Error('No fetch implementation is available for geocoding.');
+  if (!fetcher) {
+    throw new Error(
+      msg('No fetch implementation is available for geocoding.', {
+        id: 'geocoding.noFetch',
+      }),
+    );
+  }
   const headers: Record<string, string> = {
     Accept: 'application/json',
     ...(options.headers ?? {}),
@@ -131,7 +138,9 @@ async function requestJson(
     ...(signal ? { signal } : {}),
   });
   if (!response.ok) {
-    throw new Error(`Geocoding request failed with status ${response.status}.`);
+    throw new Error(
+      `${msg('Geocoding request failed.', { id: 'geocoding.httpError' })} (${response.status})`,
+    );
   }
   return response.json();
 }
