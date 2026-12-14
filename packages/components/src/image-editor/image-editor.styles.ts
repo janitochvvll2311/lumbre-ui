@@ -35,7 +35,7 @@ export const imageEditorStyles = css`
     border: 1px solid var(--lm-editor-border, #dfe3ea);
     border-radius: var(--lm-radius-sm, 0.375rem);
     background: var(--lm-color-surface-raised, #fff);
-    color: var(--lm-editor-fg, #16181d);
+    color: var(--lm-image-fg, var(--lm-editor-fg, #16181d));
     font: inherit;
     cursor: pointer;
   }
@@ -79,6 +79,7 @@ export const imageEditorStyles = css`
     overflow: auto;
     border-inline-start: 1px solid var(--lm-editor-border, #dfe3ea);
     background: var(--lm-color-surface-raised, #fff);
+    color: var(--lm-image-fg, var(--lm-editor-fg, #16181d));
   }
 
   .field {
@@ -94,7 +95,7 @@ export const imageEditorStyles = css`
     border: 1px solid var(--lm-editor-border, #dfe3ea);
     border-radius: var(--lm-radius-sm, 0.375rem);
     background: var(--lm-color-surface-raised, #fff);
-    color: var(--lm-editor-fg, #16181d);
+    color: var(--lm-image-fg, var(--lm-editor-fg, #16181d));
     font: inherit;
   }
 
@@ -118,7 +119,7 @@ export const imageEditorStyles = css`
 
   .panel-title {
     margin: 0;
-    color: var(--lm-color-text, #16181d);
+    color: inherit;
     font-size: var(--lm-text-xs-size, 0.75rem);
     font-weight: var(--lm-weight-medium, 500);
     text-transform: uppercase;

@@ -2,6 +2,7 @@ export { LmImageEditor } from './image-editor.js';
 export {
   CROP_PRESETS,
   createImageDocument,
+  cropPresetKey,
   isSafeImageSource,
   normalizeAdjustments,
   normalizeCrop,

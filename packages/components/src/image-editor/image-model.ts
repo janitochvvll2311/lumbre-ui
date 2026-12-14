@@ -43,9 +43,9 @@ export interface ImageEditorDocument {
 /** Named crop presets. */
 export const CROP_PRESETS: Readonly<Record<string, ImageCrop>> = {
   full: { x: 0, y: 0, width: 1, height: 1 },
-  square: { x: 0.125, y: 0, width: 0.75, height: 1 },
-  wide: { x: 0, y: 0.125, width: 1, height: 0.75 },
-  portrait: { x: 0.125, y: 0, width: 0.75, height: 1 },
+  square: { x: 0, y: 0.125, width: 1, height: 0.75 },
+  wide: { x: 0, y: 0.2, width: 1, height: 0.6 },
+  portrait: { x: 0.2, y: 0, width: 0.6, height: 1 },
 };
 
 const DEFAULT_ADJUSTMENTS: ImageAdjustments = { brightness: 100, contrast: 100, saturation: 100 };
@@ -99,10 +99,32 @@ export function normalizeRotation(value: number): number {
 export function isSafeImageSource(src: string): boolean {
   const value = src.trim();
   if (value === '') return false;
-  if (/^\s*(?:javascript|vbscript|data:text\/html):/i.test(value)) return false;
+  // Browsers strip control characters and whitespace while parsing URL schemes.
+  let compact = '';
+  for (const char of value) {
+    const code = char.charCodeAt(0);
+    if (code > 0x20 && code !== 0x7f) compact += char;
+  }
+  if (/^(?:javascript|vbscript|data:text\/html):/i.test(compact)) return false;
   return (
-    /^(?:https?:|data:image\/|blob:|\.?\/|#)/i.test(value) || !/^[a-z][a-z0-9+.-]*:/i.test(value)
+    /^(?:https?:|data:image\/|blob:|\.?\/|#)/i.test(compact) ||
+    !/^[a-z][a-z0-9+.-]*:/i.test(compact)
   );
+}
+
+/** Returns the preset key matching a crop rectangle, or `full` for custom crops. */
+export function cropPresetKey(crop: ImageCrop): string {
+  for (const [key, preset] of Object.entries(CROP_PRESETS)) {
+    if (
+      Math.abs(preset.x - crop.x) < 0.001 &&
+      Math.abs(preset.y - crop.y) < 0.001 &&
+      Math.abs(preset.width - crop.width) < 0.001 &&
+      Math.abs(preset.height - crop.height) < 0.001
+    ) {
+      return key;
+    }
+  }
+  return 'full';
 }
 
 /** Returns a normalized copy of a document. */

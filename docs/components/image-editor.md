@@ -61,12 +61,14 @@ The entry exports pure helpers: `createImageDocument`, `normalizeImageDocument`,
 Methods: `rotate(delta)`, `flip('x' | 'y')`, `setCrop(presetOrCrop)`,
 `setAdjustment(name, value)`, `reset()`.
 
-Parts: `surface`, `tools`, `stage`, `image`, `empty`, `panel`, `crop`, `zoom`,
+Parts: `surface`, `tools`, `rotate-left`, `rotate-right`, `flip-horizontal`,
+`flip-vertical`, `reset`, `stage`, `image`, `empty`, `panel`, `crop`, `zoom`,
 `brightness`, `contrast`, `saturation` plus shared editor shell parts.
 
 CSS custom properties: `--lm-image-bg`, `--lm-image-fg`.
 
-Events: `lm-input` / `lm-change` (`{ value }`), `lm-save` (`{ value }`).
+Events: `lm-input` / `lm-change` (`{ value }`; both fire when an edit applies,
+including slider input), `lm-save` (`{ value }`).
 
 ## Accessibility and security
 

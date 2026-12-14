@@ -6,6 +6,7 @@ import { editorShellStyles } from '../editor/editor-shell.styles.js';
 import {
   CROP_PRESETS,
   createImageDocument,
+  cropPresetKey,
   isSafeImageSource,
   normalizeAdjustments,
   normalizeCrop,
@@ -16,20 +17,6 @@ import {
   type ImageEditorDocument,
 } from './image-model.js';
 import { imageEditorStyles } from './image-editor.styles.js';
-
-function cropKey(crop: ImageCrop): string {
-  for (const [key, preset] of Object.entries(CROP_PRESETS)) {
-    if (
-      Math.abs(preset.x - crop.x) < 0.001 &&
-      Math.abs(preset.y - crop.y) < 0.001 &&
-      Math.abs(preset.width - crop.width) < 0.001 &&
-      Math.abs(preset.height - crop.height) < 0.001
-    ) {
-      return key;
-    }
-  }
-  return 'full';
-}
 
 /**
  * An image editor built on the shared editor shell.
@@ -45,6 +32,11 @@ function cropKey(crop: ImageCrop): string {
  *
  * @part surface - The split preview and controls workspace.
  * @part tools - Rotate, flip and reset toolbar.
+ * @part rotate-left - Rotate left button.
+ * @part rotate-right - Rotate right button.
+ * @part flip-horizontal - Flip horizontal button.
+ * @part flip-vertical - Flip vertical button.
+ * @part reset - Reset button.
  * @part stage - Image preview container.
  * @part image - The transformed image preview.
  * @part empty - Empty, unsafe or failed preview message.
@@ -59,7 +51,7 @@ function cropKey(crop: ImageCrop): string {
  * @cssprop --lm-image-fg - Panel text color.
  *
  * @fires lm-input - Emitted on every edit. Detail: `{ value }`.
- * @fires lm-change - Emitted when an edit commits. Detail: `{ value }`.
+ * @fires lm-change - Emitted when an edit applies to the document. Detail: `{ value }`.
  * @fires lm-save - Emitted on Ctrl/Cmd+S. Detail: `{ value }`.
  */
 export class LmImageEditor extends EditorShellElement {
@@ -266,19 +258,19 @@ export class LmImageEditor extends EditorShellElement {
           <span>${msg('Crop', { id: 'imageEditor.crop' })}</span>
           <select
             ?disabled=${this.readonly || !src}
-            .value=${cropKey(crop)}
+            .value=${cropPresetKey(crop)}
             @change=${(event: Event) => this.setCrop((event.target as HTMLSelectElement).value)}
           >
-            <option value="full" ?selected=${cropKey(crop) === 'full'}>
+            <option value="full" ?selected=${cropPresetKey(crop) === 'full'}>
               ${msg('Full', { id: 'imageEditor.cropFull' })}
             </option>
-            <option value="square" ?selected=${cropKey(crop) === 'square'}>
+            <option value="square" ?selected=${cropPresetKey(crop) === 'square'}>
               ${msg('Square', { id: 'imageEditor.cropSquare' })}
             </option>
-            <option value="wide" ?selected=${cropKey(crop) === 'wide'}>
+            <option value="wide" ?selected=${cropPresetKey(crop) === 'wide'}>
               ${msg('Wide', { id: 'imageEditor.cropWide' })}
             </option>
-            <option value="portrait" ?selected=${cropKey(crop) === 'portrait'}>
+            <option value="portrait" ?selected=${cropPresetKey(crop) === 'portrait'}>
               ${msg('Portrait', { id: 'imageEditor.cropPortrait' })}
             </option>
           </select>

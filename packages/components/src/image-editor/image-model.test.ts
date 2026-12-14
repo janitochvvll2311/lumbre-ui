@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   CROP_PRESETS,
+  cropPresetKey,
   createImageDocument,
   isSafeImageSource,
   normalizeAdjustments,
@@ -61,5 +62,19 @@ describe('image model', () => {
     expect(isSafeImageSource('javascript:alert(1)')).toBe(false);
     expect(isSafeImageSource('data:text/html,<script>')).toBe(false);
     expect(isSafeImageSource('')).toBe(false);
+    expect(isSafeImageSource('java\nscript:alert(1)')).toBe(false);
+    expect(isSafeImageSource('data:text/html,<script>')).toBe(false);
+  });
+
+  it('keeps crop presets distinct and round-trips their keys', () => {
+    const rectangles = Object.values(CROP_PRESETS).map(
+      (crop) => `${crop.x},${crop.y},${crop.width},${crop.height}`,
+    );
+    expect(new Set(rectangles).size).toBe(rectangles.length);
+    for (const [key, crop] of Object.entries(CROP_PRESETS)) {
+      expect(cropPresetKey(crop)).toBe(key);
+      expect(cropPresetKey(normalizeCrop(crop))).toBe(key);
+    }
+    expect(cropPresetKey({ x: 0.1, y: 0.1, width: 0.5, height: 0.5 })).toBe('full');
   });
 });

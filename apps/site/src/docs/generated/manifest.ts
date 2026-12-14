@@ -6966,7 +6966,7 @@ export const components: ComponentDoc[] = [
         "name": "lm-change",
         "type": "",
         "default": "",
-        "description": "Emitted when an edit commits. Detail: `{ value }`."
+        "description": "Emitted when an edit applies to the document. Detail: `{ value }`."
       },
       {
         "name": "lm-input",
@@ -7008,6 +7008,18 @@ export const components: ComponentDoc[] = [
         "description": "Empty, unsafe or failed preview message."
       },
       {
+        "name": "flip-horizontal",
+        "type": "",
+        "default": "",
+        "description": "Flip horizontal button."
+      },
+      {
+        "name": "flip-vertical",
+        "type": "",
+        "default": "",
+        "description": "Flip vertical button."
+      },
+      {
         "name": "image",
         "type": "",
         "default": "",
@@ -7018,6 +7030,24 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Adjustment panel."
+      },
+      {
+        "name": "reset",
+        "type": "",
+        "default": "",
+        "description": "Reset button."
+      },
+      {
+        "name": "rotate-left",
+        "type": "",
+        "default": "",
+        "description": "Rotate left button."
+      },
+      {
+        "name": "rotate-right",
+        "type": "",
+        "default": "",
+        "description": "Rotate right button."
       },
       {
         "name": "saturation",

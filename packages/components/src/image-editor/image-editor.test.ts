@@ -49,7 +49,7 @@ describe('lm-image-editor', () => {
       select.value = 'wide';
       select.dispatchEvent(new Event('change', { bubbles: true }));
     }
-    expect(editor.value.crop).toEqual({ x: 0, y: 0.125, width: 1, height: 0.75 });
+    expect(editor.value.crop).toEqual({ x: 0, y: 0.2, width: 1, height: 0.6 });
 
     const contrast = editor.shadowRoot?.querySelector<HTMLInputElement>('[part~="contrast"] input');
     if (contrast) {
