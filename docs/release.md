@@ -26,6 +26,10 @@ Trust relationships are tied to the repository owner. After transferring the
 repository, rerun this command for every package so the publisher points at
 `lumbre-ui/lumbre-ui`.
 
+Trusted publishing requires the package to exist in the registry. If a package
+has never been published (for example `@lumbre-ui/vue`), publish its first
+version once with an npm owner token, then run the command above for it.
+
 ```bash
 for pkg in tokens core router components react vue; do
   npm trust github "@lumbre-ui/$pkg" \
