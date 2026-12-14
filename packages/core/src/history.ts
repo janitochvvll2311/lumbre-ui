@@ -65,7 +65,10 @@ export class CommandHistory<T> {
 
   constructor(options: CommandHistoryOptions<T> = {}) {
     const limit = options.limit ?? DEFAULT_LIMIT;
-    this.limit = Number.isFinite(limit) && limit > 0 ? Math.floor(limit) : Number.POSITIVE_INFINITY;
+    this.limit =
+      Number.isFinite(limit) && limit > 0
+        ? Math.max(1, Math.floor(limit))
+        : Number.POSITIVE_INFINITY;
     this.coalesce = options.coalesce;
   }
 
@@ -77,6 +80,16 @@ export class CommandHistory<T> {
   /** Whether {@link redo} has a step to reapply. */
   get canRedo(): boolean {
     return this.future.length > 0;
+  }
+
+  /** Label of the next undo step, if the entry declares one. */
+  get undoLabel(): string | undefined {
+    return this.past.at(-1)?.label;
+  }
+
+  /** Label of the next redo step, if the entry declares one. */
+  get redoLabel(): string | undefined {
+    return this.future.at(-1)?.label;
   }
 
   /**
@@ -107,7 +120,7 @@ export class CommandHistory<T> {
     if (entries.length === 0) return state;
     const next = entries.reduce((current, entry) => entry.apply(current), state);
     this.future = [];
-    this.past.push(compose(entries));
+    this.past.push(compose([...entries]));
     this.trim();
     this.notify();
     return next;
