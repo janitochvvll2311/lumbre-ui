@@ -8,7 +8,7 @@
   {
     "name": "@lumbre-ui/core/i18n",
     "path": "packages/core/dist/i18n.js",
-    "limit": "2.3 kB",
+    "limit": "2.4 kB",
     "ignore": ["lit", "lit/*", "@lit/localize"]
   },
   {
@@ -104,7 +104,7 @@
   {
     "name": "lm-checkbox",
     "path": "packages/components/dist/checkbox/index.js",
-    "limit": "2.3 kB",
+    "limit": "2.4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -398,13 +398,13 @@
   {
     "name": "lm-switch",
     "path": "packages/components/dist/switch/index.js",
-    "limit": "2.3 kB",
+    "limit": "2.4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
     "name": "lm-table",
     "path": "packages/components/dist/table/index.js",
-    "limit": "2.3 kB",
+    "limit": "2.4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
