@@ -5539,78 +5539,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "packages/components/src/code-editor/diagnostic.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "decorateCodeLines",
-          "return": {
-            "type": {
-              "text": "DecoratedCodeToken[][]"
-            }
-          },
-          "parameters": [
-            {
-              "name": "lines",
-              "type": {
-                "text": "readonly CodeLine[]"
-              }
-            },
-            {
-              "name": "diagnostics",
-              "type": {
-                "text": "readonly CodeDiagnostic[]"
-              }
-            }
-          ],
-          "description": "Splits token lines around diagnostic ranges so the overlay can underline\nexactly the affected fragments, even when a range covers several tokens."
-        },
-        {
-          "kind": "function",
-          "name": "normalizeCodeDiagnostics",
-          "return": {
-            "type": {
-              "text": "CodeDiagnostic[]"
-            }
-          },
-          "parameters": [
-            {
-              "name": "items",
-              "type": {
-                "text": "readonly CodeDiagnostic[] | undefined"
-              }
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Clamps, deduplicates, sorts and caps provider output. Invalid items and\nempty ranges are dropped so a provider cannot corrupt the rendering."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "normalizeCodeDiagnostics",
-          "declaration": {
-            "name": "normalizeCodeDiagnostics",
-            "module": "packages/components/src/code-editor/diagnostic.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "decorateCodeLines",
-          "declaration": {
-            "name": "decorateCodeLines",
-            "module": "packages/components/src/code-editor/diagnostic.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "packages/components/src/code-editor/diagnostics/index.ts",
       "declarations": [],
       "exports": [
@@ -5643,7 +5571,7 @@
           "name": "CodeDiagnostic",
           "declaration": {
             "name": "CodeDiagnostic",
-            "module": "../diagnostic.js"
+            "module": "../../code/diagnostic.js"
           }
         },
         {
@@ -5651,7 +5579,7 @@
           "name": "CodeDiagnosticContext",
           "declaration": {
             "name": "CodeDiagnosticContext",
-            "module": "../diagnostic.js"
+            "module": "../../code/diagnostic.js"
           }
         },
         {
@@ -5659,7 +5587,7 @@
           "name": "CodeDiagnosticEventDetail",
           "declaration": {
             "name": "CodeDiagnosticEventDetail",
-            "module": "../diagnostic.js"
+            "module": "../../code/diagnostic.js"
           }
         },
         {
@@ -5667,7 +5595,7 @@
           "name": "CodeDiagnosticProvider",
           "declaration": {
             "name": "CodeDiagnosticProvider",
-            "module": "../diagnostic.js"
+            "module": "../../code/diagnostic.js"
           }
         },
         {
@@ -5675,7 +5603,7 @@
           "name": "CodeDiagnosticSeverity",
           "declaration": {
             "name": "CodeDiagnosticSeverity",
-            "module": "../diagnostic.js"
+            "module": "../../code/diagnostic.js"
           }
         }
       ]
@@ -6229,7 +6157,7 @@
           "name": "normalizeCodeDiagnostics",
           "declaration": {
             "name": "normalizeCodeDiagnostics",
-            "module": "./diagnostic.js"
+            "module": "../code/diagnostic.js"
           }
         },
         {
@@ -6237,7 +6165,7 @@
           "name": "CodeDiagnostic",
           "declaration": {
             "name": "CodeDiagnostic",
-            "module": "./diagnostic.js"
+            "module": "../code/diagnostic.js"
           }
         },
         {
@@ -6245,7 +6173,7 @@
           "name": "CodeDiagnosticContext",
           "declaration": {
             "name": "CodeDiagnosticContext",
-            "module": "./diagnostic.js"
+            "module": "../code/diagnostic.js"
           }
         },
         {
@@ -6253,7 +6181,7 @@
           "name": "CodeDiagnosticEventDetail",
           "declaration": {
             "name": "CodeDiagnosticEventDetail",
-            "module": "./diagnostic.js"
+            "module": "../code/diagnostic.js"
           }
         },
         {
@@ -6261,7 +6189,7 @@
           "name": "CodeDiagnosticProvider",
           "declaration": {
             "name": "CodeDiagnosticProvider",
-            "module": "./diagnostic.js"
+            "module": "../code/diagnostic.js"
           }
         },
         {
@@ -6269,7 +6197,7 @@
           "name": "CodeDiagnosticSeverity",
           "declaration": {
             "name": "CodeDiagnosticSeverity",
-            "module": "./diagnostic.js"
+            "module": "../code/diagnostic.js"
           }
         },
         {
@@ -7004,6 +6932,78 @@
           "declaration": {
             "name": "LmCode",
             "module": "packages/components/src/code/code.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/code/diagnostic.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "decorateCodeLines",
+          "return": {
+            "type": {
+              "text": "DecoratedCodeToken[][]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "lines",
+              "type": {
+                "text": "readonly CodeLine[]"
+              }
+            },
+            {
+              "name": "diagnostics",
+              "type": {
+                "text": "readonly CodeDiagnostic[]"
+              }
+            }
+          ],
+          "description": "Splits token lines around diagnostic ranges so the overlay can underline\nexactly the affected fragments, even when a range covers several tokens."
+        },
+        {
+          "kind": "function",
+          "name": "normalizeCodeDiagnostics",
+          "return": {
+            "type": {
+              "text": "CodeDiagnostic[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "items",
+              "type": {
+                "text": "readonly CodeDiagnostic[] | undefined"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Clamps, deduplicates, sorts and caps provider output. Invalid items and\nempty ranges are dropped so a provider cannot corrupt the rendering."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "normalizeCodeDiagnostics",
+          "declaration": {
+            "name": "normalizeCodeDiagnostics",
+            "module": "packages/components/src/code/diagnostic.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "decorateCodeLines",
+          "declaration": {
+            "name": "decorateCodeLines",
+            "module": "packages/components/src/code/diagnostic.ts"
           }
         }
       ]
@@ -9145,7 +9145,7 @@
             {
               "name": "lines",
               "type": {
-                "text": "readonly (readonly DecoratedSurfaceToken[])[]"
+                "text": "readonly (readonly DecoratedCodeToken[])[]"
               }
             }
           ],
@@ -29803,6 +29803,14 @@
             },
             {
               "kind": "field",
+              "name": "diagnosticRequest",
+              "type": {
+                "text": "| {\n        token: number;\n        provider: CodeDiagnosticProvider;\n        value: string;\n        language: string;\n      }\n    | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "diagnosticSummaryId",
               "privacy": "private",
               "readonly": true
@@ -30070,7 +30078,7 @@
                   "text": "void"
                 }
               },
-              "description": "Debounces the provider so typing does not run a parser on every keystroke.\nEvery call invalidates a pending response."
+              "description": "Debounces the provider so typing does not run a parser on every keystroke.\nA request already in flight for the current value, language and provider\nwins, so `refreshDiagnostics()` is not superseded by the pending update."
             },
             {
               "kind": "method",

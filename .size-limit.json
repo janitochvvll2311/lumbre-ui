@@ -362,7 +362,7 @@
   {
     "name": "lm-prompt",
     "path": "packages/components/dist/prompt/index.js",
-    "limit": "5.7 kB",
+    "limit": "5.8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

@@ -326,6 +326,21 @@ describe('LmPrompt', () => {
     expect(element.shadowRoot?.querySelector('.diagnostic-error')).toBeNull();
   });
 
+  it('refreshes diagnostics immediately after a value change', async () => {
+    const diagnostics = vi.fn(() => [{ message: 'Bad', start: 0, end: 1 }]);
+    const element = createPrompt({ value: '', diagnostics });
+    await element.updateComplete;
+
+    element.value = 'abc';
+    element.refreshDiagnostics();
+    await element.updateComplete;
+
+    await vi.waitFor(() =>
+      expect(element.shadowRoot?.querySelector('.diagnostic-error')).not.toBeNull(),
+    );
+    expect(diagnostics).toHaveBeenCalledTimes(1);
+  });
+
   it('clears diagnostics when the provider is removed and refreshes on demand', async () => {
     const diagnostics = vi.fn(() => [{ message: 'Bad', start: 0, end: 1 }]);
     const element = createPrompt({ value: 'abc', diagnostics });

@@ -1,4 +1,5 @@
 import { html, nothing, type TemplateResult } from 'lit';
+import type { DecoratedCodeToken } from './diagnostic.js';
 import type { CodeHighlighter, CodeLine, CodeToken } from './tokens.js';
 
 /** Normalizes line endings without changing the source text otherwise. */
@@ -103,20 +104,9 @@ export function tokenizeCode(
   return lines.map(mergeTokens);
 }
 
-/** Severity used to underline a token fragment. */
-export type SurfaceDiagnosticSeverity = 'error' | 'warning' | 'info';
-
-/** A token optionally decorated with a diagnostic. */
-export interface DecoratedSurfaceToken extends CodeToken {
-  /** Highest severity covering this fragment. */
-  severity?: SurfaceDiagnosticSeverity;
-  /** Message of the diagnostic that produced the underline. */
-  message?: string;
-}
-
 /** Renders token lines inside a `<pre><code>` surface. */
 export function renderTokenLines(
-  lines: readonly (readonly DecoratedSurfaceToken[])[],
+  lines: readonly (readonly DecoratedCodeToken[])[],
 ): TemplateResult {
   return html`${lines.map(
     (line, index) =>

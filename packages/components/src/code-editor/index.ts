@@ -27,7 +27,7 @@ export {
   type CodeDiagnosticEventDetail,
   type CodeDiagnosticProvider,
   type CodeDiagnosticSeverity,
-} from './diagnostic.js';
+} from '../code/diagnostic.js';
 export {
   completionPrefix,
   completionRange,

@@ -15,7 +15,7 @@ import {
   type CodeDiagnosticEventDetail,
   type CodeDiagnosticProvider,
   type CodeDiagnosticSeverity,
-} from '../code-editor/diagnostic.js';
+} from '../code/diagnostic.js';
 import { promptStyles } from './prompt.styles.js';
 
 /** Detail of `lm-input`. */
@@ -100,6 +100,14 @@ export class LmPrompt extends LumbreElement {
   private diagnosticItems: CodeDiagnostic[] = [];
   private diagnosticToken = 0;
   private diagnosticTimer: ReturnType<typeof setTimeout> | undefined;
+  private diagnosticRequest:
+    | {
+        token: number;
+        provider: CodeDiagnosticProvider;
+        value: string;
+        language: string;
+      }
+    | undefined;
   private readonly diagnosticSummaryId = createId('lm-prompt-diagnostics');
 
   constructor() {
@@ -342,13 +350,17 @@ export class LmPrompt extends LumbreElement {
 
   /**
    * Debounces the provider so typing does not run a parser on every keystroke.
-   * Every call invalidates a pending response.
+   * A request already in flight for the current value, language and provider
+   * wins, so `refreshDiagnostics()` is not superseded by the pending update.
    */
   private scheduleDiagnostics(): void {
-    this.diagnosticToken += 1;
-    if (this.diagnosticTimer) clearTimeout(this.diagnosticTimer);
-
     if (!this.diagnostics) {
+      this.diagnosticToken += 1;
+      this.diagnosticRequest = undefined;
+      if (this.diagnosticTimer) {
+        clearTimeout(this.diagnosticTimer);
+        this.diagnosticTimer = undefined;
+      }
       const hadDiagnostics = this.diagnosticItems.length > 0;
       this.diagnosticItems = [];
       if (hadDiagnostics) {
@@ -360,6 +372,18 @@ export class LmPrompt extends LumbreElement {
       return;
     }
 
+    const request = this.diagnosticRequest;
+    if (
+      request &&
+      request.provider === this.diagnostics &&
+      request.value === this.value &&
+      request.language === this.resolvedLanguage
+    ) {
+      return;
+    }
+
+    this.diagnosticToken += 1;
+    if (this.diagnosticTimer) clearTimeout(this.diagnosticTimer);
     this.diagnosticTimer = setTimeout(() => {
       this.diagnosticTimer = undefined;
       void this.requestDiagnostics();
@@ -373,6 +397,7 @@ export class LmPrompt extends LumbreElement {
     const value = this.value;
     const language = this.resolvedLanguage;
     const token = (this.diagnosticToken += 1);
+    this.diagnosticRequest = { token, provider, value, language };
     let result: readonly CodeDiagnostic[] | Promise<readonly CodeDiagnostic[]>;
 
     try {
@@ -392,9 +417,12 @@ export class LmPrompt extends LumbreElement {
       token !== this.diagnosticToken ||
       value !== this.value ||
       language !== this.resolvedLanguage
-    )
+    ) {
+      if (this.diagnosticRequest?.token === token) this.diagnosticRequest = undefined;
       return;
+    }
 
+    this.diagnosticRequest = undefined;
     this.diagnosticItems = normalizeCodeDiagnostics(items, value);
     this.emit('lm-diagnostic', {
       diagnostics: this.diagnosticItems,

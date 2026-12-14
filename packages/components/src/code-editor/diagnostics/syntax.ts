@@ -1,7 +1,7 @@
 import { msg } from '@lumbre-ui/core/i18n';
 import { INTERPOLATED_STRINGS, interpolationRegions } from '../../code/interpolation.js';
 import { resolveCodeLanguage } from '../../code/language.js';
-import type { CodeDiagnostic, CodeDiagnosticProvider } from '../diagnostic.js';
+import type { CodeDiagnostic, CodeDiagnosticProvider } from '../../code/diagnostic.js';
 import {
   getLanguageProfile,
   getLanguageProfileIds,
