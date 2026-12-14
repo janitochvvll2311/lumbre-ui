@@ -147,10 +147,10 @@ export class LmPrompt extends LumbreElement {
     }
   }
 
-  private resetNavigation(): void {
+  private readonly resetNavigation = (): void => {
     this.cursor = 0;
     this.draft = '';
-  }
+  };
 
   private setValue(value: string): void {
     this.value = value;

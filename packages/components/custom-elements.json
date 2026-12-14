@@ -29858,14 +29858,10 @@
               ]
             },
             {
-              "kind": "method",
+              "kind": "field",
               "name": "resetNavigation",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
+              "readonly": true
             },
             {
               "kind": "method",

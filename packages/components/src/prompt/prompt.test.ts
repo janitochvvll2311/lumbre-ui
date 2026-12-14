@@ -138,6 +138,24 @@ describe('LmPrompt', () => {
     expect(clear).toHaveBeenCalledTimes(1);
   });
 
+  it('survives external history notifications', async () => {
+    let notify: (() => void) | undefined;
+    const history: PromptHistory = {
+      entries: () => ['one'],
+      add: () => notify?.(),
+      subscribe: (listener) => {
+        notify = listener;
+        return () => {
+          notify = undefined;
+        };
+      },
+    };
+    const element = createPrompt({ history });
+    await element.updateComplete;
+
+    expect(() => notify?.()).not.toThrow();
+  });
+
   it('highlights the value with the resolved language', async () => {
     registerCodeHighlighter({
       id: 'prompt-test',
