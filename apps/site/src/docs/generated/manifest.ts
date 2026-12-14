@@ -9512,8 +9512,8 @@ export const components: ComponentDoc[] = [
   {
     "tagName": "lm-prompt",
     "name": "LmPrompt",
-    "summary": "Highlighted single-line prompt with history.",
-    "description": "A single-line command prompt with highlighting and input history.\n\nThe prompt owns no evaluation and no output: it emits `lm-submit` and lets the\napp decide what to run and where to print. History is a\nPromptHistory, so it can be local, backed by a PTY or a mix.",
+    "summary": "Highlighted command prompt with history and explicit multiline.",
+    "description": "A command prompt with highlighting, multiline editing and input history.\n\nEnter submits and Shift+Enter inserts a newline, so multiline input is always\nexplicit; the row grows with the value up to `--lm-prompt-max-height`. The\nprompt owns no evaluation and no output: it emits `lm-submit` and lets the\napp decide what to run and where to print. History is a\nPromptHistory, so it can be local or app-persisted.",
     "attributes": [
       {
         "name": "disabled",
@@ -9607,7 +9607,7 @@ export const components: ComponentDoc[] = [
         "name": "lm-submit",
         "type": "",
         "default": "",
-        "description": "Emitted on Enter. Detail: `{ value }`."
+        "description": "Emitted on Enter. Detail: `{ value }`. Cancel it to keep the value in the input."
       }
     ],
     "slots": [],
@@ -9634,7 +9634,7 @@ export const components: ComponentDoc[] = [
         "name": "input",
         "type": "",
         "default": "",
-        "description": "Native input."
+        "description": "Native textarea."
       },
       {
         "name": "prompt",

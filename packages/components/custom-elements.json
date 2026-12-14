@@ -29616,7 +29616,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A single-line command prompt with highlighting and input history.\n\nThe prompt owns no evaluation and no output: it emits `lm-submit` and lets the\napp decide what to run and where to print. History is a\nPromptHistory, so it can be local, backed by a PTY or a mix.",
+          "description": "A command prompt with highlighting, multiline editing and input history.\n\nEnter submits and Shift+Enter inserts a newline, so multiline input is always\nexplicit; the row grows with the value up to `--lm-prompt-max-height`. The\nprompt owns no evaluation and no output: it emits `lm-submit` and lets the\napp decide what to run and where to print. History is a\nPromptHistory, so it can be local or app-persisted.",
           "name": "LmPrompt",
           "cssParts": [
             {
@@ -29636,7 +29636,7 @@
               "name": "highlight"
             },
             {
-              "description": "Native input.",
+              "description": "Native textarea.",
               "name": "input"
             }
           ],
@@ -29769,7 +29769,7 @@
                   "text": "void"
                 }
               },
-              "description": "Submits the current value and records it in the history."
+              "description": "Submits the current value and records it in the history.\n\nThe input is cleared after a successful submission. Cancel `lm-submit` to\nkeep the value (for example, to show a validation error)."
             },
             {
               "kind": "method",
@@ -29885,7 +29885,7 @@
               "kind": "field",
               "name": "input",
               "type": {
-                "text": "HTMLInputElement | null"
+                "text": "HTMLTextAreaElement | null"
               },
               "privacy": "private",
               "readonly": true
@@ -29901,6 +29901,26 @@
             },
             {
               "kind": "field",
+              "name": "field",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncScrollbar",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Matches the highlight width to the textarea once the visible scrollbar\nappears, so multiline wrapping stays aligned."
+            },
+            {
+              "kind": "field",
               "name": "handleInput",
               "privacy": "private",
               "readonly": true
@@ -29910,6 +29930,25 @@
               "name": "handleKeyDown",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "onEdge",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "'up' | 'down'"
+                  }
+                }
+              ],
+              "description": "True when the caret sits on the first or last line, with no selection."
             },
             {
               "kind": "field",
@@ -29941,7 +29980,7 @@
               "name": "lm-input"
             },
             {
-              "description": "Emitted on Enter. Detail: `{ value }`.",
+              "description": "Emitted on Enter. Detail: `{ value }`. Cancel it to keep the value in the input.",
               "name": "lm-submit"
             }
           ],
@@ -30007,7 +30046,7 @@
           },
           "tagName": "lm-prompt",
           "customElement": true,
-          "summary": "Highlighted single-line prompt with history."
+          "summary": "Highlighted command prompt with history and explicit multiline."
         }
       ],
       "exports": [

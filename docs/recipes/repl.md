@@ -19,6 +19,9 @@ terminal emulator. For those, use `lm-terminal` with the xterm adapter.
 
 ## 3. Wiring
 
+The prompt submits on `Enter` and adds a line on `Shift+Enter`, so
+`event.detail.value` may contain newlines.
+
 ```ts
 import '@lumbre-ui/components/prompt';
 import '@lumbre-ui/components/console';

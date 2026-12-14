@@ -1323,6 +1323,10 @@ const demos = `
 
     <section class="section" data-page="prompt">
       <h2>Prompt</h2>
+      <p class="muted">
+        Enter submits; Shift+Enter adds a line. The row grows up to
+        <code>--lm-prompt-max-height</code> and then scrolls.
+      </p>
       <lm-prompt
         id="prompt-demo"
         prompt="$"
@@ -4695,7 +4699,6 @@ const promptDemo = document.querySelector<LmPrompt>('#prompt-demo');
 const promptStatus = document.querySelector<HTMLElement>('#prompt-status');
 
 if (promptDemo) {
-  promptDemo.value = 'ls -la';
   promptDemo.addEventListener('lm-submit', (event) => {
     if (promptStatus) {
       const detail = (event as CustomEvent<{ value: string }>).detail;
