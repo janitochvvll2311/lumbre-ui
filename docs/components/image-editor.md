@@ -1,0 +1,89 @@
+# Image editor
+
+Status: **experimental**.
+
+`<lm-image-editor>` edits a plain JSON image document built on the shared editor
+shell. It supports rotation, flipping, zoom, crop presets, brightness, contrast
+and saturation adjustments. It owns no image loading or persistence: the host
+provides a safe source and saves the document on `lm-save`.
+
+## Installation
+
+```ts
+import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/tokens/base.css';
+import '@lumbre-ui/components/image-editor';
+```
+
+```html
+<lm-image-editor label="Photo editor"></lm-image-editor>
+```
+
+```ts
+const editor = document.querySelector('lm-image-editor');
+editor.value = { src: '/media/team.png', alt: 'Team photo' };
+editor.addEventListener('lm-save', (event) => {
+  persist(event.detail.value);
+  editor.dirty = false;
+});
+```
+
+## Document model
+
+```ts
+interface ImageEditorDocument {
+  src: string;
+  alt?: string;
+  rotation?: number; // 0–359 clockwise
+  flipX?: boolean;
+  flipY?: boolean;
+  zoom?: number; // 1–3
+  crop?: { x: number; y: number; width: number; height: number }; // normalized 0–1
+  adjustments?: { brightness: number; contrast: number; saturation: number }; // 0–200
+}
+```
+
+The entry exports pure helpers: `createImageDocument`, `normalizeImageDocument`,
+`normalizeCrop`, `normalizeAdjustments`, `normalizeRotation`,
+`isSafeImageSource` and `CROP_PRESETS`.
+
+## API
+
+| Attribute  | Property   | Type                  | Default | Description                     |
+| ---------- | ---------- | --------------------- | ------- | ------------------------------- |
+| —          | `value`    | `ImageEditorDocument` | empty   | Current editing document        |
+| `label`    | `label`    | `string`              | `""`    | Accessible name and preview alt |
+| `readonly` | `readonly` | `boolean`             | `false` | Prevents edits                  |
+| `dirty`    | `dirty`    | `boolean`             | `false` | Unsaved changes indicator       |
+| `loading`  | `loading`  | `boolean`             | `false` | Shows the loading overlay       |
+| `error`    | `error`    | `string`              | `""`    | Error message below the surface |
+
+Methods: `rotate(delta)`, `flip('x' | 'y')`, `setCrop(presetOrCrop)`,
+`setAdjustment(name, value)`, `reset()`.
+
+Parts: `surface`, `tools`, `rotate-left`, `rotate-right`, `flip-horizontal`,
+`flip-vertical`, `reset`, `stage`, `image`, `empty`, `panel`, `crop`, `zoom`,
+`brightness`, `contrast`, `saturation` plus shared editor shell parts.
+
+CSS custom properties: `--lm-image-bg`, `--lm-image-fg`.
+
+Events: `lm-input` / `lm-change` (`{ value }`; both fire when an edit applies,
+including slider input), `lm-save` (`{ value }`).
+
+## Accessibility and security
+
+- All tools are labeled buttons and labeled range/select controls in the tab
+  order; `readonly` disables editing controls while keeping the preview.
+- Empty, unsafe and load-error states are visible messages; safety and load
+  errors use `role="alert"`.
+- `isSafeImageSource` rejects `javascript:`, `vbscript:` and `data:text/html`
+  sources before they reach `<img src>`.
+- Layout uses container queries and logical properties for RTL; motion respects
+  `prefers-reduced-motion`; `forced-colors` keeps controls visible.
+- The preview is rendered with Lit attributes only, never `innerHTML`.
+
+## Related
+
+- [Vector editor](./vector-editor.md)
+- [SVG editor](./svg-editor.md)
+- [ADR 0013](../adr/0013-image-editor.md)

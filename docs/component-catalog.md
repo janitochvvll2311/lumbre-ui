@@ -21,6 +21,7 @@ Decision values:
 | `lm-code-editor`   | Text/code editor with pluggable engines        | Code, file preview, panels    | Keep (experimental) |
 | `lm-svg-editor`    | SVG source editor with sanitized live preview  | Icons, illustrations, docs    | Keep (experimental) |
 | `lm-vector-editor` | JSON vector canvas with snapping and history   | Diagrams, drawing tools       | Keep (experimental) |
+| `lm-image-editor`  | Image transform/adjustment editor              | Media pages, avatars, docs    | Keep (experimental) |
 | `lm-console`       | Read-only output with severity levels          | REPL, panels, docs            | Keep (experimental) |
 | `lm-chart`         | Accessible chart with opt-in renderers         | Dashboards, tables, reports   | Keep (experimental) |
 | `lm-sparkline`     | Compact inline trend without chart chrome      | Tables, metrics, cards        | Keep (experimental) |

@@ -80,6 +80,13 @@ export const SSR_FIXTURE_MANIFEST: Record<string, SsrFixtureManifest> = {
   grid: { tag: 'lm-grid', entry: 'grid' },
   icon: { tag: 'lm-icon', entry: 'icon' },
   input: { tag: 'lm-input', entry: 'input' },
+  'image-editor': {
+    tag: 'lm-image-editor',
+    entry: 'image-editor',
+    properties: {
+      value: { src: 'photo.png', alt: 'Team photo', rotation: 0 },
+    },
+  },
   keyboard: {
     tag: 'lm-keyboard',
     entry: 'keyboard',

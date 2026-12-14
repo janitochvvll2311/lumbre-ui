@@ -22892,6 +22892,996 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/image-editor/image-editor.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An image editor built on the shared editor shell.\n\nThe editor transforms and adjusts an image through a plain JSON document:\nrotation, flipping, zoom, normalized crop and brightness/contrast/saturation\nadjustments. It owns no image loading or persistence; the application\nprovides a safe `src` and saves the document on `lm-save`.",
+          "name": "LmImageEditor",
+          "cssProperties": [
+            {
+              "description": "Preview backdrop.",
+              "name": "--lm-image-bg"
+            },
+            {
+              "description": "Panel text color.",
+              "name": "--lm-image-fg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The split preview and controls workspace.",
+              "name": "surface"
+            },
+            {
+              "description": "Rotate, flip and reset toolbar.",
+              "name": "tools"
+            },
+            {
+              "description": "Rotate left button.",
+              "name": "rotate-left"
+            },
+            {
+              "description": "Rotate right button.",
+              "name": "rotate-right"
+            },
+            {
+              "description": "Flip horizontal button.",
+              "name": "flip-horizontal"
+            },
+            {
+              "description": "Flip vertical button.",
+              "name": "flip-vertical"
+            },
+            {
+              "description": "Reset button.",
+              "name": "reset"
+            },
+            {
+              "description": "Image preview container.",
+              "name": "stage"
+            },
+            {
+              "description": "The transformed image preview.",
+              "name": "image"
+            },
+            {
+              "description": "Empty, unsafe or failed preview message.",
+              "name": "empty"
+            },
+            {
+              "description": "Adjustment panel.",
+              "name": "panel"
+            },
+            {
+              "description": "Crop preset selector.",
+              "name": "crop"
+            },
+            {
+              "description": "Zoom slider.",
+              "name": "zoom"
+            },
+            {
+              "description": "Brightness slider.",
+              "name": "brightness"
+            },
+            {
+              "description": "Contrast slider.",
+              "name": "contrast"
+            },
+            {
+              "description": "Saturation slider.",
+              "name": "saturation"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "ImageEditorDocument"
+              },
+              "description": "Current image editing document."
+            },
+            {
+              "kind": "field",
+              "name": "failedSrc",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "previewError",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "requestSave",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Emits the save intent. Specialized editors add their value to the detail.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "rotate",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "delta",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Rotates the image clockwise by a multiple of 90 degrees."
+            },
+            {
+              "kind": "method",
+              "name": "flip",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "axis",
+                  "type": {
+                    "text": "'x' | 'y'"
+                  }
+                }
+              ],
+              "description": "Mirrors the image horizontally or vertically."
+            },
+            {
+              "kind": "method",
+              "name": "setCrop",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "crop",
+                  "type": {
+                    "text": "string | Partial<ImageCrop>"
+                  }
+                }
+              ],
+              "description": "Applies a crop preset by name, or a custom normalized crop."
+            },
+            {
+              "kind": "method",
+              "name": "setAdjustment",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "keyof ImageAdjustments"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Updates one color adjustment percentage."
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restores transform, crop and adjustments while keeping `src` and `alt`."
+            },
+            {
+              "kind": "method",
+              "name": "applyDocument",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "ImageEditorDocument"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "transformStyle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "document",
+                  "type": {
+                    "text": "ImageEditorDocument"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "filterStyle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "document",
+                  "type": {
+                    "text": "ImageEditorDocument"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "clipStyle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "crop",
+                  "type": {
+                    "text": "ImageCrop"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderSurface",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "Renders the editing surface. The host forwards a `surface` slot.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderRange",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "part",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "min",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "max",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "format",
+                  "type": {
+                    "text": "(value: number) => string"
+                  }
+                },
+                {
+                  "name": "onChange",
+                  "type": {
+                    "text": "(value: number) => void"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the editor region.",
+              "default": "''",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the content visible.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dirty",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the editor has unsaved changes.",
+              "default": "false",
+              "attribute": "dirty",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the loading overlay.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown below the surface.",
+              "default": "''",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "saveShortcut",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether Ctrl/Cmd+S emits `lm-save`. Defaults to `true`.",
+              "default": "true",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slotState",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<string, boolean>()",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderStatusContent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "Renders the status content.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "shouldRenderStatus",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether the status row has content. Specialized editors may force it.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "busy",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the loading overlay is visible.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "message",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "Error message rendered below the surface.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hasSlot",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "refreshSlots",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted on every edit. Detail: `{ value }`.",
+              "name": "lm-input"
+            },
+            {
+              "description": "Emitted when an edit applies to the document. Detail: `{ value }`.",
+              "name": "lm-change"
+            },
+            {
+              "description": "Emitted on Ctrl/Cmd+S. Detail: `{ value }`.",
+              "name": "lm-save"
+            }
+          ],
+          "superclass": {
+            "name": "EditorShellElement",
+            "module": "/packages/components/src/editor/editor-shell.js"
+          },
+          "tagName": "lm-image-editor",
+          "customElement": true,
+          "summary": "Image transform and adjustment editor.",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the editor region.",
+              "default": "''",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the content visible.",
+              "default": "false",
+              "fieldName": "readonly",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "dirty",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the editor has unsaved changes.",
+              "default": "false",
+              "fieldName": "dirty",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the loading overlay.",
+              "default": "false",
+              "fieldName": "loading",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown below the surface.",
+              "default": "''",
+              "fieldName": "error",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmImageEditor",
+          "declaration": {
+            "name": "LmImageEditor",
+            "module": "packages/components/src/image-editor/image-editor.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/image-editor/image-model.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "createImageDocument",
+          "return": {
+            "type": {
+              "text": "ImageEditorDocument"
+            }
+          },
+          "parameters": [
+            {
+              "name": "src",
+              "default": "''"
+            },
+            {
+              "name": "alt",
+              "default": "''"
+            }
+          ],
+          "description": "Creates an empty or initialized image document with safe defaults."
+        },
+        {
+          "kind": "variable",
+          "name": "CROP_PRESETS",
+          "type": {
+            "text": "Readonly<Record<string, ImageCrop>>"
+          },
+          "default": "{ full: { x: 0, y: 0, width: 1, height: 1 }, square: { x: 0, y: 0.125, width: 1, height: 0.75 }, wide: { x: 0, y: 0.2, width: 1, height: 0.6 }, portrait: { x: 0.2, y: 0, width: 0.6, height: 1 }, }",
+          "description": "Named crop presets."
+        },
+        {
+          "kind": "function",
+          "name": "cropPresetKey",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "crop",
+              "type": {
+                "text": "ImageCrop"
+              }
+            }
+          ],
+          "description": "Returns the preset key matching a crop rectangle, or `full` for custom crops."
+        },
+        {
+          "kind": "function",
+          "name": "isSafeImageSource",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Whether an image source is safe to place in an `<img>` element."
+        },
+        {
+          "kind": "function",
+          "name": "normalizeAdjustments",
+          "return": {
+            "type": {
+              "text": "ImageAdjustments"
+            }
+          },
+          "parameters": [
+            {
+              "name": "adjustments",
+              "optional": true,
+              "type": {
+                "text": "Partial<ImageAdjustments>"
+              }
+            }
+          ],
+          "description": "Clamps adjustments to the supported percentages."
+        },
+        {
+          "kind": "function",
+          "name": "normalizeCrop",
+          "return": {
+            "type": {
+              "text": "ImageCrop"
+            }
+          },
+          "parameters": [
+            {
+              "name": "crop",
+              "optional": true,
+              "type": {
+                "text": "Partial<ImageCrop>"
+              }
+            }
+          ],
+          "description": "Clamps a crop rectangle to the unit square with positive dimensions."
+        },
+        {
+          "kind": "function",
+          "name": "normalizeImageDocument",
+          "return": {
+            "type": {
+              "text": "ImageEditorDocument"
+            }
+          },
+          "parameters": [
+            {
+              "name": "document",
+              "type": {
+                "text": "ImageEditorDocument"
+              }
+            }
+          ],
+          "description": "Returns a normalized copy of a document."
+        },
+        {
+          "kind": "function",
+          "name": "normalizeRotation",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Normalizes rotation to 0–359 degrees."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CROP_PRESETS",
+          "declaration": {
+            "name": "CROP_PRESETS",
+            "module": "packages/components/src/image-editor/image-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createImageDocument",
+          "declaration": {
+            "name": "createImageDocument",
+            "module": "packages/components/src/image-editor/image-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeCrop",
+          "declaration": {
+            "name": "normalizeCrop",
+            "module": "packages/components/src/image-editor/image-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeAdjustments",
+          "declaration": {
+            "name": "normalizeAdjustments",
+            "module": "packages/components/src/image-editor/image-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeRotation",
+          "declaration": {
+            "name": "normalizeRotation",
+            "module": "packages/components/src/image-editor/image-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isSafeImageSource",
+          "declaration": {
+            "name": "isSafeImageSource",
+            "module": "packages/components/src/image-editor/image-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "cropPresetKey",
+          "declaration": {
+            "name": "cropPresetKey",
+            "module": "packages/components/src/image-editor/image-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeImageDocument",
+          "declaration": {
+            "name": "normalizeImageDocument",
+            "module": "packages/components/src/image-editor/image-model.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/image-editor/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmImageEditor",
+          "declaration": {
+            "name": "LmImageEditor",
+            "module": "./image-editor.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CROP_PRESETS",
+          "declaration": {
+            "name": "CROP_PRESETS",
+            "module": "./image-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createImageDocument",
+          "declaration": {
+            "name": "createImageDocument",
+            "module": "./image-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "cropPresetKey",
+          "declaration": {
+            "name": "cropPresetKey",
+            "module": "./image-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isSafeImageSource",
+          "declaration": {
+            "name": "isSafeImageSource",
+            "module": "./image-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeAdjustments",
+          "declaration": {
+            "name": "normalizeAdjustments",
+            "module": "./image-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeCrop",
+          "declaration": {
+            "name": "normalizeCrop",
+            "module": "./image-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeImageDocument",
+          "declaration": {
+            "name": "normalizeImageDocument",
+            "module": "./image-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeRotation",
+          "declaration": {
+            "name": "normalizeRotation",
+            "module": "./image-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ImageAdjustments",
+          "declaration": {
+            "name": "ImageAdjustments",
+            "module": "./image-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ImageCrop",
+          "declaration": {
+            "name": "ImageCrop",
+            "module": "./image-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ImageEditorDocument",
+          "declaration": {
+            "name": "ImageEditorDocument",
+            "module": "./image-model.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/index.ts",
       "declarations": [],
       "exports": [
@@ -23181,6 +24171,14 @@
           "declaration": {
             "name": "*",
             "module": "packages/components/src/icon/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/image-editor/index.js"
           }
         },
         {

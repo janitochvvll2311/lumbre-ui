@@ -324,6 +324,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-image-editor",
+    "path": "packages/components/dist/image-editor/index.js",
+    "limit": "8 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-input",
     "path": "packages/components/dist/input/index.js",
     "limit": "4 kB",
