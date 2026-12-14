@@ -20819,6 +20819,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/keyboard/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/list/index.js"
           }
         },
@@ -22156,6 +22164,418 @@
           "declaration": {
             "name": "LmInput",
             "module": "packages/components/src/input/input.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/keyboard/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmKeyboard",
+          "declaration": {
+            "name": "LmKeyboard",
+            "module": "./keyboard.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "KeyboardInputDetail",
+          "declaration": {
+            "name": "KeyboardInputDetail",
+            "module": "./keyboard.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LmKeyboardKey",
+          "declaration": {
+            "name": "LmKeyboardKey",
+            "module": "./keyboard-key.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "KeyboardKeyPressDetail",
+          "declaration": {
+            "name": "KeyboardKeyPressDetail",
+            "module": "./keyboard-key.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/keyboard/keyboard-key.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One key of an `lm-keyboard`.\n\nKeys are buttons: click, Enter or Space activate them and emit\n`lm-key-press`. Toggle keys flip `pressed` and report it in the detail.",
+          "name": "LmKeyboardKey",
+          "cssParts": [
+            {
+              "description": "Button surface.",
+              "name": "base"
+            },
+            {
+              "description": "Visible key label.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value emitted by the key.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label; defaults to `value`, with a localized name for space.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables activation and focus.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "toggle",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turns the key into a toggle button that flips `pressed`.",
+              "default": "false",
+              "attribute": "toggle",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pressed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Current toggle state.",
+              "default": "false",
+              "attribute": "pressed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tabIndex",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Tab stop managed by the parent keyboard.",
+              "default": "-1",
+              "attribute": "tabindex",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "button",
+              "type": {
+                "text": "HTMLButtonElement | null"
+              },
+              "description": "The inner button.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Moves focus to the inner button."
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "activate",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the key is activated. Detail: `{ value, pressed? }`.",
+              "name": "lm-key-press"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value emitted by the key.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible label; defaults to `value`, with a localized name for space.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables activation and focus.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "toggle",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turns the key into a toggle button that flips `pressed`.",
+              "default": "false",
+              "fieldName": "toggle"
+            },
+            {
+              "name": "pressed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Current toggle state.",
+              "default": "false",
+              "fieldName": "pressed"
+            },
+            {
+              "name": "tabindex",
+              "type": {
+                "text": "number"
+              },
+              "description": "Tab stop managed by the parent keyboard.",
+              "default": "-1",
+              "fieldName": "tabIndex"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-keyboard-key",
+          "customElement": true,
+          "summary": "Button-shaped key for `lm-keyboard`."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmKeyboardKey",
+          "declaration": {
+            "name": "LmKeyboardKey",
+            "module": "packages/components/src/keyboard/keyboard-key.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/keyboard/keyboard.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An interactive on-screen keyboard that coordinates `lm-keyboard-key`\nchildren.\n\nKeys are declared in light DOM; the keyboard manages a single roving tab stop\nand arrow, Home and End navigation, then re-emits key presses as one\n`lm-key-input` event. Layout is left to the consumer with CSS.",
+          "name": "LmKeyboard",
+          "cssParts": [
+            {
+              "description": "Keyboard surface.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the keyboard group.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "LmKeyboardKey | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "keys",
+              "type": {
+                "text": "LmKeyboardKey[]"
+              },
+              "description": "Enabled keys in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the active key or the first enabled one."
+            },
+            {
+              "kind": "method",
+              "name": "syncTabStops",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "default": "this.active"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyPress",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "keyFrom",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmKeyboardKey | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleFocusIn",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when a key is activated. Detail: `{ value, pressed? }`.",
+              "name": "lm-key-input"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the keyboard group.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-keyboard",
+          "customElement": true,
+          "summary": "Roving-focus container for interactive keys."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmKeyboard",
+          "declaration": {
+            "name": "LmKeyboard",
+            "module": "packages/components/src/keyboard/keyboard.ts"
           }
         }
       ]

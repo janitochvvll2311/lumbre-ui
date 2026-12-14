@@ -44,6 +44,11 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
       },
       { id: 'input', title: 'Input', description: 'Entrada de texto y tipos nativos.' },
       {
+        id: 'keyboard',
+        title: 'Keyboard',
+        description: 'Teclado interactivo con foco móvil y teclas declarativas.',
+      },
+      {
         id: 'phone-input',
         title: 'Phone input',
         description: 'Teléfono internacional con selector de país y valor E.164.',

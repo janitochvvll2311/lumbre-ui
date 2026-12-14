@@ -91,6 +91,7 @@ export default defineConfig({
         'grid/index': fileURLToPath(new URL('./src/grid/index.ts', import.meta.url)),
         'icon/index': fileURLToPath(new URL('./src/icon/index.ts', import.meta.url)),
         'input/index': fileURLToPath(new URL('./src/input/index.ts', import.meta.url)),
+        'keyboard/index': fileURLToPath(new URL('./src/keyboard/index.ts', import.meta.url)),
         'list/index': fileURLToPath(new URL('./src/list/index.ts', import.meta.url)),
         'markdown/index': fileURLToPath(new URL('./src/markdown/index.ts', import.meta.url)),
         'menu/index': fileURLToPath(new URL('./src/menu/index.ts', import.meta.url)),

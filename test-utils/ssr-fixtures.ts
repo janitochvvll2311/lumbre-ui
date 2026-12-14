@@ -88,6 +88,11 @@ const templates: Record<string, TemplateResult> = {
   grid: html`<lm-grid><span>A</span></lm-grid>`,
   icon: html`<lm-icon name="check"></lm-icon>`,
   input: html`<lm-input label="Name" name="name" value="Ada"></lm-input>`,
+  keyboard: html`<lm-keyboard label="Keyboard"
+    ><lm-keyboard-key value="a" label="A"></lm-keyboard-key
+    ><lm-keyboard-key value="b" label="B"></lm-keyboard-key
+  ></lm-keyboard>`,
+  'keyboard-key': html`<lm-keyboard-key value="a" label="A"></lm-keyboard-key>`,
   list: html`<lm-list selection-mode="single"
     ><lm-option value="a">A</lm-option><lm-option value="b">B</lm-option></lm-list
   >`,

@@ -71,6 +71,14 @@ export const SSR_FIXTURE_MANIFEST: Record<string, SsrFixtureManifest> = {
   grid: { tag: 'lm-grid', entry: 'grid' },
   icon: { tag: 'lm-icon', entry: 'icon' },
   input: { tag: 'lm-input', entry: 'input' },
+  keyboard: {
+    tag: 'lm-keyboard',
+    entry: 'keyboard',
+  },
+  'keyboard-key': {
+    tag: 'lm-keyboard-key',
+    entry: 'keyboard',
+  },
   list: { tag: 'lm-list', entry: 'list', entries: ['option'] },
   markdown: {
     tag: 'lm-markdown',

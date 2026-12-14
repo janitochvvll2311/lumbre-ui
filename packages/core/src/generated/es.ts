@@ -97,6 +97,8 @@
 'form.invalid': `Valor no válido`,
 'form.valueMissing': `Completa este campo.`,
 'input.invalid': `Valor no válido`,
+'keyboard.label': `Teclado`,
+'keyboard.space': `Espacio`,
 'list.label': `Lista`,
 'menu.back': `Atrás`,
 'menu.label': `Menú`,

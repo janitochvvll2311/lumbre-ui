@@ -288,6 +288,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-keyboard",
+    "path": "packages/components/dist/keyboard/index.js",
+    "limit": "1.8 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-phone-input",
     "path": "packages/components/dist/phone-input/index.js",
     "limit": "9.15 kB",
