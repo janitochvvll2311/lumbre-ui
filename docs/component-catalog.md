@@ -54,6 +54,7 @@ Decision values:
 | `lm-keyboard`          | On-screen keyboard with roving focus                   | Kiosks, touch, assistive apps | Keep (experimental) |
 | `lm-phone-input`       | International phone input with country selector        | Field, form, flag             | Keep (experimental) |
 | `lm-textarea`          | Multi-line text                                        | Field, form                   | Keep                |
+| `lm-terminal`          | ANSI/PTY host with injected transport and adapter      | Shells, tools, docs           | Keep (experimental) |
 | `lm-checkbox`          | Boolean or multi-select                                | Field, form                   | Keep                |
 | `lm-dropzone`          | Generic drop area for files, links and custom payloads | File picker, form             | Keep (experimental) |
 | `lm-file-picker`       | Form-associated file selection with optional drop area | Uploads, forms                | Keep (experimental) |

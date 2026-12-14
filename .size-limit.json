@@ -438,6 +438,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-terminal",
+    "path": "packages/components/dist/terminal/index.js",
+    "limit": "2.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-textarea",
     "path": "packages/components/dist/textarea/index.js",
     "limit": "2.5 kB",
@@ -488,7 +494,7 @@
   {
     "name": "@lumbre-ui/react",
     "path": "packages/react/dist/index.js",
-    "limit": "3 kB",
+    "limit": "3.1 kB",
     "ignore": ["react", "react/*", "@lit/react", "@lumbre-ui/components", "@lumbre-ui/components/*"]
   },
   {

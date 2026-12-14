@@ -131,6 +131,7 @@
 'table.empty': `Sin datos`,
 'table.label': `Tabla`,
 'tabs.label': `Pestañas`,
+'terminal.label': `Terminal`,
 'textarea.invalid': `Valor no válido`,
 'timeList.label': `Hora`,
 'timePicker.dialogLabel': `Elegir hora`,

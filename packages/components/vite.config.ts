@@ -119,6 +119,7 @@ export default defineConfig({
         'switch/index': fileURLToPath(new URL('./src/switch/index.ts', import.meta.url)),
         'table/index': fileURLToPath(new URL('./src/table/index.ts', import.meta.url)),
         'tabs/index': fileURLToPath(new URL('./src/tabs/index.ts', import.meta.url)),
+        'terminal/index': fileURLToPath(new URL('./src/terminal/index.ts', import.meta.url)),
         'textarea/index': fileURLToPath(new URL('./src/textarea/index.ts', import.meta.url)),
         'time-list/index': fileURLToPath(new URL('./src/time-list/index.ts', import.meta.url)),
         'time-picker/index': fileURLToPath(new URL('./src/time-picker/index.ts', import.meta.url)),

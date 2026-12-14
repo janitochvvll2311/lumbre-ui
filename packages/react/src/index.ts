@@ -64,6 +64,7 @@ export { Switch } from './switch.js';
 export { Tab } from './tab.js';
 export { Table } from './table.js';
 export { Tabs } from './tabs.js';
+export { Terminal } from './terminal.js';
 export { Textarea } from './textarea.js';
 export { TimeList } from './time-list.js';
 export { TimePicker } from './time-picker.js';

@@ -124,6 +124,7 @@ export const SSR_FIXTURE_MANIFEST: Record<string, SsrFixtureManifest> = {
     },
   },
   tabs: { tag: 'lm-tabs', entry: 'tabs' },
+  terminal: { tag: 'lm-terminal', entry: 'terminal' },
   tab: { tag: 'lm-tab', entry: 'tabs' },
   textarea: { tag: 'lm-textarea', entry: 'textarea' },
   'time-list': { tag: 'lm-time-list', entry: 'time-list' },

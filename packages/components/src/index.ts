@@ -60,6 +60,7 @@ export * from './spinner/index.js';
 export * from './switch/index.js';
 export * from './table/index.js';
 export * from './tabs/index.js';
+export * from './terminal/index.js';
 export * from './textarea/index.js';
 export * from './time-list/index.js';
 export * from './time-picker/index.js';

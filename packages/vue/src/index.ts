@@ -64,6 +64,7 @@ export { Switch, type SwitchElement } from './switch.js';
 export { Tab, type TabElement } from './tab.js';
 export { Table, type TableElement } from './table.js';
 export { Tabs, type TabsElement } from './tabs.js';
+export { Terminal, type TerminalElement } from './terminal.js';
 export { Textarea, type TextareaElement } from './textarea.js';
 export { TimeList, type TimeListElement } from './time-list.js';
 export { TimePicker, type TimePickerElement } from './time-picker.js';

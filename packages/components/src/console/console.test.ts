@@ -45,6 +45,17 @@ describe('LmConsole', () => {
     expect(lines?.[1]?.textContent).toContain('Missing file');
   });
 
+  it('renders the line text without template whitespace', async () => {
+    const element = createConsole();
+    element.write('first');
+    element.write('second', 'warning');
+    await element.updateComplete;
+
+    const lines = element.shadowRoot?.querySelectorAll('[part~="line"]');
+    expect(lines?.[0]?.textContent).toBe('first');
+    expect(lines?.[1]?.textContent).toBe('Warning: second');
+  });
+
   it('keeps severity text for assistive technology', async () => {
     const element = createConsole({ label: 'Output' });
     element.write('Quota low', 'warning');

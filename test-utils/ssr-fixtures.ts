@@ -150,6 +150,7 @@ const templates: Record<string, TemplateResult> = {
     ><lm-tab name="two">Two</lm-tab></lm-tabs
   >`,
   tab: html`<lm-tab name="one">One</lm-tab>`,
+  terminal: html`<lm-terminal label="Terminal"></lm-terminal>`,
   textarea: html`<lm-textarea label="Note" name="note"></lm-textarea>`,
   'time-list': html`<lm-time-list value="09:30" locale="en-US"></lm-time-list>`,
   'time-picker': html`<lm-time-picker

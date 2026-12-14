@@ -11997,6 +11997,82 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-terminal",
+    "name": "LmTerminal",
+    "summary": "ANSI/PTY terminal host with injected transport and adapter.",
+    "description": "A thin ANSI/PTY host with an injected transport and a pluggable adapter.\n\nThe component ships no PTY, WebSocket or emulator: it forwards input to the\ntransport, output to the adapter and size changes back to the transport. The\nbuilt-in text adapter renders plain text; `@lumbre-ui/components/terminal/xterm`\nadds ANSI emulation with xterm.js as an optional peer.",
+    "attributes": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the terminal region."
+      }
+    ],
+    "properties": [
+      {
+        "name": "adapter",
+        "type": "TerminalAdapter | undefined",
+        "default": "undefined",
+        "description": "Adapter that renders the session. Defaults to the built-in text adapter."
+      },
+      {
+        "name": "history",
+        "type": "PromptHistory | undefined",
+        "default": "",
+        "description": "Command history exposed by the transport, if any."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the terminal region."
+      },
+      {
+        "name": "transport",
+        "type": "TerminalTransport | undefined",
+        "default": "undefined",
+        "description": "Transport that reads and writes the session."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-terminal-error",
+        "type": "",
+        "default": "",
+        "description": "Emitted when an adapter fails to mount. Detail: `{ message }`."
+      },
+      {
+        "name": "lm-terminal-ready",
+        "type": "",
+        "default": "",
+        "description": "Emitted after an adapter mounts."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "Outer region."
+      },
+      {
+        "name": "output",
+        "type": "",
+        "default": "",
+        "description": "Text adapter output."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "Adapter mount point."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
     "tagName": "lm-textarea",
     "name": "LmTextarea",
     "summary": "Form-associated textarea with validation and helper content.",

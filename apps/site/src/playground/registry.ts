@@ -145,6 +145,11 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
         description: 'Línea de comando con resaltado e historial.',
       },
       {
+        id: 'terminal',
+        title: 'Terminal',
+        description: 'Host ANSI/PTY con transporte y simulador.',
+      },
+      {
         id: 'markdown',
         title: 'Markdown',
         description: 'Preview seguro de Markdown con parser propio L1.',

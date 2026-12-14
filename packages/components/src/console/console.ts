@@ -128,13 +128,8 @@ export class LmConsole extends LumbreElement {
             </p>`
           : this.lines.map((line) => {
               const level = line.level && LEVELS.has(line.level) ? line.level : 'info';
-              return html`<div part="line" class="line" data-level=${level}>
-                ${
-                  level === 'info'
-                    ? nothing
-                    : html`<span class="level">${this.levelLabel(level)}: </span>`
-                }<span part="text" class="text">${line.text}</span>
-              </div>`;
+              // prettier-ignore
+              return html`<div part="line" class="line" data-level=${level}>${level === 'info' ? nothing : html`<span class="level">${this.levelLabel(level)}: </span>`}<span part="text" class="text">${line.text}</span></div>`;
             })
       }
     </div>`;

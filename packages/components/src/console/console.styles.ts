@@ -28,6 +28,9 @@ export const consoleStyles = css`
   .line {
     display: block;
     padding-block: 0.125rem;
+  }
+
+  .text {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
