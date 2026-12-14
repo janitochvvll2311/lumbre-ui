@@ -62,6 +62,8 @@ declare module 'maplibre-gl' {
     getElement(): HTMLElement;
   }
 
+  export function setWorkerUrl(value: string): void;
+  export function getWorkerUrl(): string;
   export const Map: new (options: MapOptions) => Map;
   export const Marker: new (options?: MarkerOptions) => Marker;
 

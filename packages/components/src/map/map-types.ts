@@ -71,6 +71,8 @@ export interface MapAdapterContext {
   selectMarker(id: string): void;
   /** Updates the visible attribution text. */
   setAttribution?(text: string): void;
+  /** Clears a previous recoverable adapter error. */
+  clearError?(): void;
   /** Reports a fatal adapter error. */
   fail(message: string): void;
 }

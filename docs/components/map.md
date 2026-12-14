@@ -35,6 +35,9 @@ import { maplibreMapAdapter } from '@lumbre-ui/components/map/maplibre';
 
 const map = document.querySelector('lm-map');
 map.adapter = maplibreMapAdapter({ style: 'https://example.com/style.json' });
+// With Vite, expose the worker explicitly so the bundler keeps it:
+// import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+// map.adapter = maplibreMapAdapter({ style: '...', workerUrl });
 ```
 
 `maplibre-gl` is an optional peer. Without a style the adapter uses a minimal

@@ -287,6 +287,9 @@ export class LmMap extends LumbreElement {
         setAttribution: (text) => {
           if (typeof text === 'string') this.attribution = text;
         },
+        clearError: () => {
+          this.errorMessage = '';
+        },
         fail: (message) => this.setError(message),
       });
       if (token !== this.mountToken) {
