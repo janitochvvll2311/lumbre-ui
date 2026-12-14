@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lumbre UI — Accessible, themable web components</title>
+    <meta
+      name="description"
+      content="Lumbre UI is a Lit 3 web-component library with design tokens, accessible interactions and React and Vue wrappers."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Lumbre UI — Accessible, themable web components" />
+    <meta
+      property="og:description"
+      content="Lit 3 components, design tokens, explicit accessibility contracts and React and Vue wrappers."
+    />
+    <meta property="og:url" content="https://lumbre-ui.github.io/lumbre-ui/" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Lumbre UI home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M16 2.5c1.2 4.6-.7 7.3-2.9 9.5-2.1 2.1-4.6 4.3-4.6 8.2C8.5 25.4 11.8 29 16 29s7.5-3.6 7.5-8.8c0-3.2-1.6-5.5-3.2-7.4-1.5-1.8-3-3.4-3-5.8-1.6 1.3-2.5 3-2.5 4.8 0 1.3.5 2.4 1 3.4-1.5-.8-2.6-2.2-2.9-4.1-.3-2.1.4-4.6 1.1-8.6Z"
+            fill="currentColor"
+          />
+        </svg>
+        <span>Lumbre UI</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="https://github.com/lumbre-ui/lumbre-ui">GitHub</a>
+        <a href="https://www.npmjs.com/org/lumbre-ui">npm</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow">Lit 3 · TypeScript · Web Components</p>
+        <h1>Interfaces that feel <span class="accent">built to last</span>.</h1>
+        <p class="lede">
+          Lumbre UI pairs accessible Lit components with a token-driven design system, explicit
+          contracts and first-class React and Vue wrappers. Every component is a plain custom
+          element, so it works with the framework you already have.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/lumbre-ui/lumbre-ui">
+            View the repository
+          </a>
+          <a class="button secondary" href="#install">Install</a>
+        </div>
+        <p class="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          0.1.1 on npm · experimental API · MIT licensed
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="why">
+        <div class="section-heading">
+          <p class="eyebrow">Why Lumbre</p>
+          <h2 id="why">A component system, not a pile of widgets.</h2>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">01</span>
+            <h3>Lit 3, open shadow DOM</h3>
+            <p>
+              Small custom elements with standard APIs, SSR smoke tests and no framework runtime
+              hidden in the page.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">02</span>
+            <h3>Accessible by default</h3>
+            <p>
+              Keyboard paths, ARIA wiring and axe checks are part of the definition of done, not a
+              follow-up ticket.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">03</span>
+            <h3>Tokens all the way down</h3>
+            <p>
+              Colors, spacing, radii and typography come from DTCG tokens with light and dark
+              schemes out of the box.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">04</span>
+            <h3>React and Vue included</h3>
+            <p>
+              Wrappers are generated from the Custom Elements Manifest, so props, events and types
+              stay in sync with the source.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">05</span>
+            <h3>Focused entry points</h3>
+            <p>
+              Import only what you render, for example
+              <code>@lumbre-ui/components/button</code>, and keep bundles honest.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">06</span>
+            <h3>Explicit responsive contracts</h3>
+            <p>
+              A documented viewport contract, container queries and logical properties instead of
+              layout branching on window width.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="install" class="section install" aria-labelledby="install-title">
+        <div class="section-heading">
+          <p class="eyebrow">Get started</p>
+          <h2 id="install-title">Two imports and you are rendering.</h2>
+        </div>
+        <div class="install-grid">
+          <div class="code-panel">
+            <p class="code-label">Package manager</p>
+            <pre><code>bun add @lumbre-ui/tokens @lumbre-ui/components</code></pre>
+          </div>
+          <div class="code-panel">
+            <p class="code-label">Register the component</p>
+            <pre><code>import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/tokens/base.css';
+import '@lumbre-ui/components/button';</code></pre>
+          </div>
+        </div>
+        <p class="install-note">
+          Every component ships its own entry point. Documentation and the live playground are on
+          the way; until then the repository README and the source contracts are the reference.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="packages">
+        <div class="section-heading">
+          <p class="eyebrow">Packages</p>
+          <h2 id="packages">One system, shared versioning.</h2>
+        </div>
+        <ul class="packages">
+          <li><strong>@lumbre-ui/tokens</strong><span>Design tokens and base styles</span></li>
+          <li><strong>@lumbre-ui/core</strong><span>Base element, controllers, i18n</span></li>
+          <li><strong>@lumbre-ui/components</strong><span>The lm-* component catalog</span></li>
+          <li><strong>@lumbre-ui/react</strong><span>Generated React wrappers</span></li>
+          <li><strong>@lumbre-ui/vue</strong><span>Generated Vue wrappers</span></li>
+          <li><strong>@lumbre-ui/router</strong><span>SSR-ready client router</span></li>
+        </ul>
+      </section>
+
+      <section class="section closing" aria-labelledby="closing-title">
+        <div>
+          <p class="eyebrow">Open source</p>
+          <h2 id="closing-title">Follow the build.</h2>
+          <p>
+            Lumbre UI is developed in public with a green CI gate, Dependabot, CodeQL and a
+            documented release process. Issues and design discussions are welcome.
+          </p>
+        </div>
+        <a class="button primary" href="https://github.com/lumbre-ui/lumbre-ui">Open GitHub</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built with Lit. MIT licensed.</p>
+      <nav aria-label="Footer">
+        <a href="https://github.com/lumbre-ui/lumbre-ui">Repository</a>
+        <a href="https://www.npmjs.com/org/lumbre-ui">npm</a>
+        <a href="https://github.com/lumbre-ui/lumbre-ui/blob/main/PLAN.md">Roadmap</a>
+      </nav>
+    </footer>
+  </body>
+</html>

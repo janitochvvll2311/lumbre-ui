@@ -15,6 +15,7 @@ lockfile is `bun.lock` and Bun is the only package manager.
 - `packages/vue` — Vue wrappers generated from the Custom Elements Manifest.
 - `packages/router` — router package.
 - `apps/site` — unified documentation and playground site (port 5179). Routes: `/`, `/docs`, `/playground`.
+- `apps/homepage` — static project homepage deployed to GitHub Pages (no docs/playground).
 
 Normative contracts live in `docs/` (English). `PLAN.md` and ADRs are Spanish.
 Read `docs/api-guidelines.md`, `docs/accessibility.md`, `docs/testing.md`,
