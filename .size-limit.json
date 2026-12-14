@@ -78,6 +78,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-bitmap-editor",
+    "path": "packages/components/dist/bitmap-editor/index.js",
+    "limit": "10 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-calendar",
     "path": "packages/components/dist/calendar/index.js",
     "limit": "4 kB",

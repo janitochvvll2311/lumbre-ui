@@ -9,6 +9,7 @@ export const TABBED_PAGE_SLUGS: ReadonlySet<string> = new Set([
   'components/accordion',
   'components/alert',
   'components/badge',
+  'components/bitmap-editor',
   'components/breadcrumb',
   'components/button',
   'components/calendar',

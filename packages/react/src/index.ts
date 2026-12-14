@@ -1,6 +1,7 @@
 export { Accordion } from './accordion.js';
 export { Alert } from './alert.js';
 export { Badge } from './badge.js';
+export { BitmapEditor } from './bitmap-editor.js';
 export { Breadcrumb } from './breadcrumb.js';
 export { BreadcrumbItem } from './breadcrumb-item.js';
 export { Button } from './button.js';

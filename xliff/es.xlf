@@ -974,6 +974,94 @@
   <source>Save</source>
   <target state="translated">Guardar</target>
 </trans-unit>
+<trans-unit id="bitmapEditor.noImageStatus">
+  <source>No image</source>
+  <target state="translated">Sin imagen</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.brushSize">
+  <source>Brush size</source>
+  <target state="translated">Tamaño del pincel</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.canvas">
+  <source>Bitmap canvas</source>
+  <target state="translated">Lienzo de mapa de bits</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.tools">
+  <source>Drawing tools</source>
+  <target state="translated">Herramientas de dibujo</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.brush">
+  <source>Brush</source>
+  <target state="translated">Pincel</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.eraser">
+  <source>Eraser</source>
+  <target state="translated">Borrador</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.color">
+  <source>Color</source>
+  <target state="translated">Color</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.sizeLabel">
+  <source>Size</source>
+  <target state="translated">Tamaño</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.effects">
+  <source>Effects</source>
+  <target state="translated">Efectos</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.grayscale">
+  <source>Grayscale</source>
+  <target state="translated">Escala de grises</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.sepia">
+  <source>Sepia</source>
+  <target state="translated">Sepia</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.invert">
+  <source>Invert</source>
+  <target state="translated">Invertir</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.blur">
+  <source>Blur</source>
+  <target state="translated">Desenfoque</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.history">
+  <source>History and files</source>
+  <target state="translated">Historial y archivos</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.undo">
+  <source>Undo</source>
+  <target state="translated">Deshacer</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.redo">
+  <source>Redo</source>
+  <target state="translated">Rehacer</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.reset">
+  <source>Reset</source>
+  <target state="translated">Restablecer</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.open">
+  <source>Open</source>
+  <target state="translated">Abrir</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.save">
+  <source>Save</source>
+  <target state="translated">Guardar</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.unsafe">
+  <source>Unsupported image source</source>
+  <target state="translated">Origen de imagen no compatible</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.loadError">
+  <source>Image could not be loaded</source>
+  <target state="translated">No se pudo cargar la imagen</target>
+</trans-unit>
+<trans-unit id="bitmapEditor.noImage">
+  <source>No image loaded</source>
+  <target state="translated">No hay imagen cargada</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

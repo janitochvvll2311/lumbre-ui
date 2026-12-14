@@ -634,6 +634,7 @@ Estado: **en curso**.
 - [x] `lm-code-editor` — edición de texto y código con `value`, selección, dirty y adapters de motor.
 - [x] `lm-markdown` — preview con AST neutral y parser propio L1; L2 (CommonMark) y L3 (enriquecimiento) quedan como roadmap.
 - [x] `lm-image-editor` — consumidor de `EditorShell` con documento JSON de imagen (`src`, rotación, flips, zoom, recorte normalizado y ajustes), herramientas accesibles, validación de origen seguro y guardado vía `lm-save`. Ver [ADR 0013](./docs/adr/0013-image-editor.md).
+- [x] `lm-bitmap-editor` — edición raster real sobre canvas con pincel/goma, efectos de píxel, undo/redo/reset, apertura de archivos y guardado PNG cancelable; `lm-image-preview` aporta transparencias y metadatos al editor SVG. Ver [ADR 0014](./docs/adr/0014-bitmap-editor.md).
 - [x] `lm-flag` — bandera offline por ISO 3166-1, forma rectangular o circular, placeholder para códigos desconocidos.
 - [x] Confirmación común de pickers — `confirmation="auto"`: sheet confirma, popover no; `always`/`never` fuerzan el flujo.
 - [x] `lm-phone-input` — teléfono internacional con selector de país, prefijo, formato y validación.
