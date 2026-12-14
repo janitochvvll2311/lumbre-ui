@@ -61,6 +61,8 @@ export * from './skeleton/index.js';
 export * from './slider/index.js';
 export * from './sparkline/index.js';
 export * from './spinner/index.js';
+export * from './svg-editor/index.js';
+export * from './vector-editor/index.js';
 export * from './switch/index.js';
 export * from './table/index.js';
 export * from './tabs/index.js';

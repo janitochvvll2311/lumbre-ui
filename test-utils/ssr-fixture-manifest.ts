@@ -131,6 +131,22 @@ export const SSR_FIXTURE_MANIFEST: Record<string, SsrFixtureManifest> = {
   spinner: { tag: 'lm-spinner', entry: 'spinner' },
   column: { tag: 'lm-column', entry: 'column' },
   switch: { tag: 'lm-switch', entry: 'switch' },
+  'svg-editor': {
+    tag: 'lm-svg-editor',
+    entry: 'svg-editor',
+    properties: { value: '<svg viewBox="0 0 10 10"><rect width="10" height="10" /></svg>' },
+  },
+  'vector-editor': {
+    tag: 'lm-vector-editor',
+    entry: 'vector-editor',
+    properties: {
+      value: {
+        width: 320,
+        height: 200,
+        objects: [{ id: 'box', type: 'rect', x: 24, y: 24, width: 96, height: 64 }],
+      },
+    },
+  },
   table: {
     tag: 'lm-table',
     entry: 'table',

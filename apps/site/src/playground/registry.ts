@@ -151,6 +151,16 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
         description: 'Host de edición y editor de código con motores enchufables.',
       },
       {
+        id: 'vector-editor',
+        title: 'Vector editor',
+        description: 'Lienzo vectorial con selección, transforms, snapping e historial.',
+      },
+      {
+        id: 'svg-editor',
+        title: 'SVG editor',
+        description: 'Fuente SVG con vista previa saneada.',
+      },
+      {
         id: 'console',
         title: 'Console',
         description: 'Salida técnica de solo lectura con niveles y auto-scroll.',

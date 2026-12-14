@@ -19,6 +19,8 @@ Decision values:
 | `lm-file-preview`  | Extensible preview with an icon fallback       | File picker, galleries        | Keep (experimental) |
 | `lm-code`          | Read-only code block with opt-in highlighting  | Docs, file preview, editors   | Keep (experimental) |
 | `lm-code-editor`   | Text/code editor with pluggable engines        | Code, file preview, panels    | Keep (experimental) |
+| `lm-svg-editor`    | SVG source editor with sanitized live preview  | Icons, illustrations, docs    | Keep (experimental) |
+| `lm-vector-editor` | JSON vector canvas with snapping and history   | Diagrams, drawing tools       | Keep (experimental) |
 | `lm-console`       | Read-only output with severity levels          | REPL, panels, docs            | Keep (experimental) |
 | `lm-chart`         | Accessible chart with opt-in renderers         | Dashboards, tables, reports   | Keep (experimental) |
 | `lm-sparkline`     | Compact inline trend without chart chrome      | Tables, metrics, cards        | Keep (experimental) |

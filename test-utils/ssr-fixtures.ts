@@ -146,6 +146,18 @@ const templates: Record<string, TemplateResult> = {
   spinner: html`<lm-spinner></lm-spinner>`,
   column: html`<lm-column><span>A</span></lm-column>`,
   switch: html`<lm-switch>Notify</lm-switch>`,
+  'svg-editor': html`<lm-svg-editor
+    label="Icon source"
+    .value=${'<svg viewBox="0 0 10 10"><rect width="10" height="10" /></svg>'}
+  ></lm-svg-editor>`,
+  'vector-editor': html`<lm-vector-editor
+    label="Shapes"
+    .value=${{
+      width: 320,
+      height: 200,
+      objects: [{ id: 'box', type: 'rect', x: 24, y: 24, width: 96, height: 64 }],
+    }}
+  ></lm-vector-editor>`,
   table: html`<lm-table
     .columns=${[
       { key: 'name', label: 'Name' },
