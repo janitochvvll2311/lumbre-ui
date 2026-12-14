@@ -158,6 +158,90 @@ describe('LmTerminal', () => {
     simulator.dispose();
   });
 
+  it('appends text chunks without rewriting the live region', async () => {
+    const simulator = createTerminalSimulator({ ansi: false, banner: ['Ready'] });
+    const terminal = createTerminal({ transport: simulator });
+    await terminal.updateComplete;
+    await vi.waitFor(() => expect(textOf(terminal)).toContain('Ready'));
+
+    const output = surfaceOf(terminal).querySelector<HTMLElement>('[part~="output"]');
+    if (!output) throw new Error('Missing output');
+    const first = output.firstChild;
+    const before = output.childNodes.length;
+
+    terminal.write('echo more\r');
+    await vi.waitFor(() => expect(textOf(terminal)).toContain('more'));
+
+    expect(output.firstChild).toBe(first);
+    expect(output.childNodes.length).toBeGreaterThan(before);
+    simulator.dispose();
+  });
+
+  it('discards buffered output after a mount failure', async () => {
+    const simulator = createTerminalSimulator({ ansi: false, banner: ['Early'] });
+    const writes: string[] = [];
+    const error = vi.fn();
+    const ready = vi.fn();
+    const terminal = document.createElement('lm-terminal') as LmTerminal;
+    terminal.transport = simulator;
+    terminal.adapter = {
+      id: 'broken',
+      mount: () => {
+        throw new Error('No emulator');
+      },
+    };
+    terminal.addEventListener('lm-terminal-error', error);
+    terminal.addEventListener('lm-terminal-ready', ready);
+    document.body.append(terminal);
+    await terminal.updateComplete;
+    await vi.waitFor(() => expect(error).toHaveBeenCalled());
+
+    terminal.adapter = {
+      id: 'ok',
+      mount: () => ({ write: (data) => writes.push(data), dispose: () => {} }),
+    };
+    await terminal.updateComplete;
+    await vi.waitFor(() => expect(ready).toHaveBeenCalled());
+
+    expect(writes).toEqual([]);
+    simulator.dispose();
+  });
+
+  it('caps the pending buffer while an adapter mounts', async () => {
+    const banner = Array.from({ length: 300 }, (_, index) => `line ${index}`);
+    const simulator = createTerminalSimulator({ ansi: false, banner });
+    const writes: string[] = [];
+    let resolveSession: (() => void) | undefined;
+    const terminal = createTerminal({
+      transport: simulator,
+      adapter: {
+        id: 'deferred',
+        mount: () =>
+          new Promise((resolve) => {
+            resolveSession = () =>
+              resolve({ write: (data) => writes.push(data), dispose: () => {} });
+          }),
+      },
+    });
+    await terminal.updateComplete;
+    await vi.waitFor(() => expect(resolveSession).toBeDefined());
+
+    resolveSession?.();
+    await vi.waitFor(() => expect(writes.length).toBeGreaterThan(0));
+    expect(writes.length).toBeLessThanOrEqual(256);
+    simulator.dispose();
+  });
+
+  it('emits plain newlines from the simulator without ANSI', async () => {
+    const simulator = createTerminalSimulator({ ansi: false, banner: ['Ready'] });
+    const chunks: string[] = [];
+    simulator.onData((data) => chunks.push(data));
+
+    simulator.write('help\r');
+    expect(chunks.join('')).not.toContain('\r');
+    simulator.dispose();
+  });
+
   it('reports the terminal size back to the transport', async () => {
     const simulator = createTerminalSimulator({ ansi: false });
     const terminal = createTerminal({

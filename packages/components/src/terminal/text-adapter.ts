@@ -4,9 +4,10 @@ import type { TerminalAdapter, TerminalAdapterSession } from './terminal-types.j
 /**
  * Built-in fallback adapter: plain text, no ANSI parsing and no input.
  *
- * It renders every chunk as text in a scrollable `<pre>`, so a transport can be
- * inspected without pulling an emulator. Use the xterm adapter for interactive
- * ANSI sessions.
+ * It appends every chunk as text in a scrollable `<pre>`, so a transport can be
+ * inspected without pulling an emulator. Chunks are appended as new text nodes
+ * so a live region announces only the new output. Control sequences such as
+ * `\r` or `\b` are shown literally; use the xterm adapter for real PTY streams.
  */
 export function textAdapter(): TerminalAdapter {
   return {
@@ -26,11 +27,12 @@ export function textAdapter(): TerminalAdapter {
 
       return {
         write(data: string): void {
-          output.textContent = `${output.textContent ?? ''}${data}`;
+          if (!data) return;
+          output.append(document.createTextNode(data));
           scroller.scrollToEnd();
         },
         clear(): void {
-          output.textContent = '';
+          output.replaceChildren();
         },
         focus(): void {
           scroller.focus();

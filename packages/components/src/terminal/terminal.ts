@@ -16,6 +16,9 @@ function messageOf(error: unknown): string {
   return String(error);
 }
 
+/** Maximum chunks kept while an adapter or transport is being replaced. */
+const PENDING_LIMIT = 256;
+
 /**
  * A thin ANSI/PTY host with an injected transport and a pluggable adapter.
  *
@@ -128,11 +131,16 @@ export class LmTerminal extends LumbreElement {
   private syncTransport(): void {
     this.unsubscribe?.();
     this.unsubscribe = undefined;
+    this.pending = [];
     const transport = this.transport;
     if (!transport) return;
     this.unsubscribe = transport.onData((data) => {
-      if (this.session) this.session.write(data);
-      else this.pending.push(data);
+      if (this.session) {
+        this.session.write(data);
+        return;
+      }
+      this.pending.push(data);
+      if (this.pending.length > PENDING_LIMIT) this.pending.shift();
     });
   }
 
@@ -159,6 +167,7 @@ export class LmTerminal extends LumbreElement {
       this.emit('lm-terminal-ready', { adapter: adapter.id } satisfies TerminalReadyDetail);
     } catch (error) {
       if (token !== this.mountToken) return;
+      this.pending = [];
       surface.replaceChildren();
       surface.textContent = messageOf(error);
       this.emit('lm-terminal-error', { message: messageOf(error) } satisfies TerminalErrorDetail);
