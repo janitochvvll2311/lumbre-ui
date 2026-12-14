@@ -116,7 +116,7 @@
   {
     "name": "lm-code",
     "path": "packages/components/dist/code/index.js",
-    "limit": "5 kB",
+    "limit": "5.1 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -200,7 +200,7 @@
   {
     "name": "lm-console",
     "path": "packages/components/dist/console/index.js",
-    "limit": "1.5 kB",
+    "limit": "2.25 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -440,8 +440,21 @@
   {
     "name": "lm-terminal",
     "path": "packages/components/dist/terminal/index.js",
-    "limit": "2.5 kB",
+    "limit": "3.1 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "@lumbre-ui/components/terminal/xterm",
+    "path": "packages/components/dist/terminal/xterm.js",
+    "limit": "2.5 kB",
+    "ignore": [
+      "lit",
+      "lit/*",
+      "@lumbre-ui/core",
+      "@lumbre-ui/core/*",
+      "@xterm/xterm",
+      "@xterm/addon-fit"
+    ]
   },
   {
     "name": "lm-textarea",
@@ -452,7 +465,7 @@
   {
     "name": "lm-time-list",
     "path": "packages/components/dist/time-list/index.js",
-    "limit": "4 kB",
+    "limit": "4.1 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

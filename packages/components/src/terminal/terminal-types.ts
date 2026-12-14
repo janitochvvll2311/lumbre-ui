@@ -1,5 +1,3 @@
-import type { PromptHistory } from '@lumbre-ui/core/history';
-
 /** Bidirectional byte stream between the terminal and a PTY or parser. */
 export interface TerminalTransport {
   /** Sends user input or control sequences to the session. */
@@ -8,8 +6,6 @@ export interface TerminalTransport {
   onData(listener: (data: string) => void): () => void;
   /** Reports the viewport size, in columns and rows, when it changes. */
   resize?(cols: number, rows: number): void;
-  /** Command history exposed by the session, when available. */
-  history?: PromptHistory;
 }
 
 /** Context passed to a terminal adapter when it mounts. */

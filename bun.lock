@@ -45,6 +45,7 @@
         "@lumbre-ui/core": "workspace:*",
         "@lumbre-ui/router": "workspace:*",
         "@lumbre-ui/tokens": "workspace:*",
+        "@xterm/xterm": "6.0.0",
         "lit": "^3.0.0",
         "marked": "^15",
         "parse5": "^8.1.1",
@@ -57,12 +58,20 @@
         "@lumbre-ui/core": "workspace:*",
       },
       "devDependencies": {
+        "@xterm/addon-fit": "0.11.0",
+        "@xterm/xterm": "6.0.0",
         "flag-icons": "^7.8.0",
         "lit": "^3.0.0",
       },
       "peerDependencies": {
+        "@xterm/addon-fit": "^0.11.0",
+        "@xterm/xterm": "^6.0.0",
         "lit": "^3.2.0",
       },
+      "optionalPeers": [
+        "@xterm/addon-fit",
+        "@xterm/xterm",
+      ],
     },
     "packages/core": {
       "name": "@lumbre-ui/core",
@@ -513,6 +522,10 @@
     "@xn-sakina/rml-win32-arm64-msvc": ["@xn-sakina/rml-win32-arm64-msvc@2.9.0", "", { "os": "win32", "cpu": "arm64" }, "sha512-Q+Rpfm8KqMFaTUXgaUPClMEeNOXXG6LtEhuaVzpbj6omOy6AVWxSl6qJkxNQDe49Dmua7WRZK3HHidjczQjsCw=="],
 
     "@xn-sakina/rml-win32-x64-msvc": ["@xn-sakina/rml-win32-x64-msvc@2.9.0", "", { "os": "win32", "cpu": "x64" }, "sha512-FkbgYRj3+5l8D4ufTDAQ1eP8cCZjmt0XK41eNJvGguvokFCpH0y0HscVhDPjrH4EuLP9/8pZ4bEFFcSEZeFoZQ=="],
+
+    "@xterm/addon-fit": ["@xterm/addon-fit@0.11.0", "", {}, "sha512-jYcgT6xtVYhnhgxh3QgYDnnNMYTcf8ElbxxFzX0IZo+vabQqSPAjC3c1wJrKB5E19VwQei89QCiZZP86DCPF7g=="],
+
+    "@xterm/xterm": ["@xterm/xterm@6.0.0", "", {}, "sha512-TQwDdQGtwwDt+2cgKDLn0IRaSxYu1tSUjgKarSDkUM0ZNiSRXFpjxEsvc/Zgc5kq5omJ+V0a8/kIM2WD3sMOYg=="],
 
     "acorn": ["acorn@8.19.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw=="],
 

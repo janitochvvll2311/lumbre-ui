@@ -132,6 +132,7 @@
 'table.label': `Tabla`,
 'tabs.label': `Pestañas`,
 'terminal.label': `Terminal`,
+'terminal.xterm.missing': `Instala @xterm/xterm para usar el adaptador xterm.`,
 'textarea.invalid': `Valor no válido`,
 'timeList.label': `Hora`,
 'timePicker.dialogLabel': `Elegir hora`,

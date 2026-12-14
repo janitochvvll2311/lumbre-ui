@@ -47,18 +47,37 @@ describe('LmTerminal', () => {
     simulator.dispose();
   });
 
-  it('exposes the transport history', async () => {
-    const simulator = createTerminalSimulator({ ansi: false });
-    const terminal = createTerminal({ transport: simulator });
+  it('buffers output while a new adapter mounts', async () => {
+    const first = createTerminalSimulator({ ansi: false, banner: ['one'] });
+    const terminal = createTerminal({ transport: first });
+    await terminal.updateComplete;
+    await vi.waitFor(() => expect(textOf(terminal)).toContain('one'));
+
+    let resolveSession: (() => void) | undefined;
+    const writes: string[] = [];
+    const deferred: TerminalAdapter = {
+      id: 'deferred',
+      mount: () =>
+        new Promise((resolve) => {
+          resolveSession = () =>
+            resolve({
+              write: (data) => writes.push(data),
+              dispose: () => {},
+            });
+        }),
+    };
+
+    const second = createTerminalSimulator({ ansi: false, banner: ['two'] });
+    terminal.transport = second;
+    terminal.adapter = deferred;
     await terminal.updateComplete;
 
-    expect(terminal.history).toBe(simulator.history);
-    terminal.write('help\r');
-    await vi.waitFor(() => expect(simulator.commands).toEqual(['help']));
+    resolveSession?.();
+    await vi.waitFor(() => expect(writes.join('')).toContain('two'));
+    expect(textOf(terminal)).not.toContain('two');
 
-    terminal.history?.add('manual');
-    expect(terminal.history?.entries()).toEqual(['help', 'manual']);
-    simulator.dispose();
+    first.dispose();
+    second.dispose();
   });
 
   it('clears the adapter viewport', async () => {
@@ -79,8 +98,12 @@ describe('LmTerminal', () => {
 
     terminal.focus();
 
-    expect((terminal.shadowRoot?.activeElement as HTMLElement | null)?.getAttribute('part')).toBe(
-      'output',
+    const viewport = terminal.shadowRoot
+      ?.querySelector('lm-scrollbar')
+      ?.shadowRoot?.querySelector<HTMLElement>('[part~="viewport"]');
+    expect(viewport?.getAttribute('tabindex')).toBe('0');
+    expect(terminal.shadowRoot?.querySelector('lm-scrollbar')?.shadowRoot?.activeElement).toBe(
+      viewport,
     );
     simulator.dispose();
   });

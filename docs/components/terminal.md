@@ -6,9 +6,9 @@ Status: **experimental**.
 adapter renders it, and the component wires input, output and size changes. It
 ships no PTY, WebSocket or emulator.
 
-The default text adapter renders plain text and has no input. The planned opt-in
-`@lumbre-ui/components/terminal/xterm` adapter will add ANSI emulation through
-xterm.js as an optional peer.
+The default text adapter renders plain text and has no input. The opt-in
+`@lumbre-ui/components/terminal/xterm` subpath adds ANSI emulation through
+xterm.js, loaded on demand from optional peers.
 
 ## Installation
 
@@ -17,6 +17,23 @@ import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/components/terminal';
 import { createTerminalSimulator } from '@lumbre-ui/components/terminal';
 ```
+
+For ANSI emulation, install the optional peers and import the subpath:
+
+```bash
+bun add @xterm/xterm @xterm/addon-fit
+```
+
+```ts
+import { xtermAdapter } from '@lumbre-ui/components/terminal/xterm';
+
+terminal.adapter = xtermAdapter();
+```
+
+You do not need to import `@xterm/xterm/css/xterm.css`: the adapter injects
+xterm's stylesheet into the root that hosts the view (reference-counted), so it
+also works inside `lm-terminal`'s shadow root. Importing it globally is harmless
+but unnecessary.
 
 ## Examples
 
@@ -39,7 +56,6 @@ terminal.transport = {
     return () => socket.close();
   },
   resize: (cols, rows) => socket.send(JSON.stringify({ type: 'resize', cols, rows })),
-  history: ptyHistory, // optional PromptHistory
 };
 ```
 
@@ -56,9 +72,14 @@ Methods:
 - `write(data)` sends raw input to the transport.
 - `focus()` focuses the adapter surface.
 - `clear()` clears the adapter viewport.
-- `history` returns `transport.history` when the session exposes it.
 
-Parts: `base`, `surface`, `output` (text adapter).
+Parts: `base`, `surface`, `output` (text adapter), `xterm` (xterm adapter).
+
+The frame has a definite block size so emulators can fit their rows:
+`--lm-terminal-height` (default `22rem`). `--lm-terminal-padding` (default
+`0.75rem`) keeps the output away from the frame in both adapters. The text
+adapter scrolls inside an internal [`lm-scrollbar`](./scrollbar.md), so the
+themed scrollbar tokens apply; xterm keeps its own viewport.
 
 Events: `lm-terminal-ready` after an adapter mounts and `lm-terminal-error` with
 `{ message }` when it fails.
@@ -70,7 +91,6 @@ interface TerminalTransport {
   write(data: string): void;
   onData(listener: (data: string) => void): () => void;
   resize?(cols: number, rows: number): void;
-  history?: PromptHistory;
 }
 ```
 
@@ -102,29 +122,66 @@ interface TerminalAdapterSession {
 the viewport. Output that arrives before an asynchronous mount is buffered and
 flushed when the session is ready.
 
+## xterm adapter
+
+`xtermAdapter(options)` returns an adapter that mounts xterm.js, fits it to the
+host and follows host resizes with a `ResizeObserver`.
+
+| Option             | Type         | Default     | Description                            |
+| ------------------ | ------------ | ----------- | -------------------------------------- |
+| `theme`            | `XtermTheme` | from tokens | Per-slot overrides of the ANSI palette |
+| `fontFamily`       | `string`     | host font   | Font stack                             |
+| `fontSize`         | `number`     | host size   | Font size, in pixels                   |
+| `lineHeight`       | `number`     | `1.2`       | Line height multiplier                 |
+| `scrollback`       | `number`     | `1000`      | Scrollback lines kept in memory        |
+| `screenReaderMode` | `boolean`    | `true`      | Accessible buffer for screen readers   |
+| `fit`              | `boolean`    | `true`      | Fit to the host and follow resizes     |
+| `minHeight`        | `string`     | `"12rem"`   | Minimum block size of the mount        |
+| `cursorBlink`      | `boolean`    | `true`      | Blinking caret                         |
+
+The default theme is resolved from design tokens against the live color scheme:
+`--lm-terminal-bg`/`--lm-terminal-fg` first, then `--lm-color-surface-sunken`,
+`--lm-color-text`, the semantic palette and the syntax palette for the 16 ANSI
+slots. Overrides win per slot:
+
+```ts
+terminal.adapter = xtermAdapter({ theme: { cursor: 'crimson' } });
+```
+
+`xtermAdapter` imports `@xterm/xterm` and `@xterm/addon-fit` when it mounts. If
+they are not installed, `lm-terminal` emits `lm-terminal-error` with an
+installation hint instead of throwing.
+
 ## Simulator
 
 `createTerminalSimulator()` returns an in-memory `TerminalTransport` that echoes
 input, supports backspace, Ctrl+C and ArrowUp/ArrowDown history, and implements
-`help`, `echo`, `history`, `clear` and `exit`. Its command list is a
-`PromptHistory`, so it also validates prompt wiring. Pass `{ ansi: false }` when
-using the text adapter.
+`help`, `echo`, `history`, `clear` and `exit`. Pass `{ ansi: false }` when using
+the text adapter.
 
 It is a fixture, not a sandbox: do not run untrusted code with it.
 
-## History
+## Composition
 
-When the PTY provides history, expose it as `PromptHistory` and reuse
-`terminal.history` for `lm-prompt`. If the source cannot provide history,
-implement the fallback or merge inside your `PromptHistory` (oldest first);
-neither the terminal nor the prompt invents a mixed policy.
+`lm-terminal` is output-only: it owns the byte stream view and the transport,
+not the command line. Pick the composition by who composes commands:
+
+| Goal                | Compose                                             | Input owner                       |
+| ------------------- | --------------------------------------------------- | --------------------------------- |
+| ANSI/PTY terminal   | `lm-terminal` + `terminal/xterm`                    | The shell; xterm sends keystrokes |
+| Command REPL        | `lm-prompt` + `lm-console` + `@lumbre-ui/core/repl` | `lm-prompt`                       |
+| Structured log view | `lm-console`                                        | None                              |
+
+Do not pair `lm-prompt` with `lm-terminal`: the text adapter is read-only, and
+with xterm there would be two inputs and a duplicated prompt. For a REPL, use
+`lm-prompt` and `lm-console`; for a PTY, use the xterm adapter.
 
 ## Accessibility
 
 - The region is a labelled `group`.
 - The text adapter exposes its output as a polite `log`.
-- For ANSI sessions, the xterm adapter enables its screen-reader mode and keeps
-  a focusable surface.
+- The xterm adapter enables xterm's screen-reader mode by default and keeps a
+  focusable surface; `screenReaderMode: false` opts out.
 
 ## Related
 

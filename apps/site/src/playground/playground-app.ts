@@ -142,6 +142,7 @@ import '@lumbre-ui/components/table';
 import '@lumbre-ui/components/tabs';
 import { createTerminalSimulator } from '@lumbre-ui/components/terminal';
 import '@lumbre-ui/components/terminal';
+import { xtermAdapter } from '@lumbre-ui/components/terminal/xterm';
 import '@lumbre-ui/components/textarea';
 import '@lumbre-ui/components/time-list';
 import '@lumbre-ui/components/time-picker';
@@ -1335,17 +1336,20 @@ const demos = `
     <section class="section" data-page="terminal">
       <h2>Terminal</h2>
       <p class="muted">
-        Simulated PTY with the text adapter. Type <code>help</code> and press Enter.
+        Simulated PTY rendered with the optional xterm adapter. Click the terminal and type
+        <code>help</code>. The plain text view is read-only.
       </p>
       <div class="demo-controls" style="margin-block-start: var(--lm-space-4)">
+        <lm-switch id="terminal-plain" label="Plain text view"></lm-switch>
         <lm-button id="terminal-help" variant="outline" size="sm">Help</lm-button>
         <lm-button id="terminal-clear" variant="outline" size="sm">Clear view</lm-button>
         <lm-button id="terminal-reconnect" variant="outline" size="sm">Reconnect</lm-button>
       </div>
-      <div class="terminal-stack">
-        <lm-prompt id="terminal-prompt" prompt="$" label="Terminal command"></lm-prompt>
-        <lm-terminal id="terminal-demo" label="Simulated terminal"></lm-terminal>
-      </div>
+      <lm-terminal
+        id="terminal-demo"
+        label="Simulated terminal"
+        style="margin-block-start: var(--lm-space-4)"
+      ></lm-terminal>
       <p id="terminal-status" class="muted"></p>
     </section>
 
@@ -4711,53 +4715,46 @@ keyboardDemo?.addEventListener('lm-key-input', (event) => {
 });
 
 const terminalDemo = document.querySelector<LmTerminal>('#terminal-demo');
-const terminalPrompt = document.querySelector<LmPrompt>('#terminal-prompt');
 const terminalStatus = document.querySelector<HTMLElement>('#terminal-status');
+const terminalPlain = document.querySelector<LmSwitch>('#terminal-plain');
 const terminalHelp = document.querySelector<LmButton>('#terminal-help');
 const terminalClear = document.querySelector<LmButton>('#terminal-clear');
 const terminalReconnect = document.querySelector<LmButton>('#terminal-reconnect');
 
-let terminalSimulator = createTerminalSimulator({
-  ansi: false,
-  banner: ['Simulated PTY ready. Type help.'],
-});
+const terminalBanner = ['Simulated PTY ready. Type help.'];
+let terminalSimulator = createTerminalSimulator({ banner: terminalBanner });
 
 function connectTerminal(): void {
   if (!terminalDemo) return;
+  const plain = terminalPlain?.checked ?? false;
   terminalSimulator.dispose();
-  terminalSimulator = createTerminalSimulator({
-    ansi: false,
-    banner: ['Simulated PTY ready. Type help.'],
-  });
+  terminalSimulator = createTerminalSimulator({ ansi: !plain, banner: terminalBanner });
   terminalDemo.clear();
   terminalDemo.transport = terminalSimulator;
-  if (terminalPrompt) terminalPrompt.history = terminalSimulator.history;
-  if (terminalStatus) terminalStatus.textContent = 'Connected';
+  terminalDemo.adapter = plain ? undefined : xtermAdapter();
+  if (terminalStatus) terminalStatus.textContent = plain ? 'Plain text view' : 'Connecting xterm…';
 }
 
 function reportTerminal(): void {
   if (terminalStatus) {
-    terminalStatus.textContent = `${terminalSimulator.commands.length} command(s) in history`;
+    terminalStatus.textContent = `${terminalSimulator.commands.length} command(s) sent`;
   }
 }
 
 if (terminalDemo) {
   connectTerminal();
-  terminalDemo.addEventListener('lm-terminal-ready', () => {
-    if (terminalStatus) terminalStatus.textContent = 'Adapter ready';
+  terminalDemo.addEventListener('lm-terminal-ready', (event) => {
+    const detail = (event as CustomEvent<{ adapter?: string }>).detail;
+    if (terminalStatus) {
+      const text = (detail.adapter ?? 'text') === 'text' ? ' (output only)' : '';
+      terminalStatus.textContent = `Adapter ready: ${detail.adapter ?? 'text'}${text}`;
+    }
   });
   terminalDemo.addEventListener('lm-terminal-error', (event) => {
     if (terminalStatus) {
       const detail = (event as CustomEvent<{ message: string }>).detail;
       terminalStatus.textContent = `Error: ${detail.message}`;
     }
-  });
-
-  terminalPrompt?.addEventListener('lm-submit', (event) => {
-    const detail = (event as CustomEvent<{ value: string }>).detail;
-    terminalDemo.write(`${detail.value}\r`);
-    terminalPrompt.value = '';
-    reportTerminal();
   });
 
   terminalHelp?.addEventListener('click', () => {
@@ -4771,6 +4768,10 @@ if (terminalDemo) {
   });
 
   terminalReconnect?.addEventListener('click', () => {
+    connectTerminal();
+  });
+
+  terminalPlain?.addEventListener('lm-change', () => {
     connectTerminal();
   });
 }

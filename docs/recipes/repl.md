@@ -8,8 +8,7 @@ the output surface and the history policy stay yours.
 
 Use this recipe for an evaluation loop: run an expression, print its result and
 keep a command history. It is not a shell: there is no PTY, ANSI stream or
-terminal emulator. For those, wait for a terminal surface and keep the prompt
-for input.
+terminal emulator. For those, use `lm-terminal` with the xterm adapter.
 
 ## 2. Markup
 
@@ -76,9 +75,11 @@ with the app.
 server with its own isolation and resource limits, and forward cancellation to
 the `signal`. Do not `eval()` arbitrary input in the page.
 
-## 7. Next step: terminal
+## 7. PTY terminals
 
-For an ANSI/PTY shell, keep `lm-prompt` for the input line and render the stream
-in a dedicated terminal surface. The planned `lm-terminal` will accept an
-injected transport and an optional `xterm.js` adapter; history can come from the
-PTY through the same `PromptHistory` contract.
+An ANSI/PTY shell is a different product: the shell composes commands, so the
+prompt and the echo belong to its byte stream. Use
+[`lm-terminal`](../components/terminal.md) with the
+`@lumbre-ui/components/terminal/xterm` adapter instead of this recipe. Do not
+pair `lm-prompt` with `lm-terminal`: the text adapter is read-only, and with
+xterm there would be two inputs and a duplicated prompt.

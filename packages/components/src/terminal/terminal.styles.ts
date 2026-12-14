@@ -11,7 +11,7 @@ export const terminalStyles = css`
 
   .base {
     box-sizing: border-box;
-    max-block-size: var(--lm-terminal-max-height, 22rem);
+    block-size: var(--lm-terminal-height, 22rem);
     overflow: hidden;
     border: var(--lm-terminal-border-width, 1px) solid
       var(--lm-terminal-border-color, var(--lm-color-border, #dfe3ea));
@@ -25,7 +25,11 @@ export const terminalStyles = css`
 
   .surface {
     block-size: 100%;
-    max-block-size: inherit;
+  }
+
+  [part='scroller'] {
+    block-size: 100%;
+    --lm-scrollbar-overscroll: contain;
   }
 
   .surface:focus-visible,
@@ -37,12 +41,9 @@ export const terminalStyles = css`
   [part='output'] {
     box-sizing: border-box;
     margin: 0;
-    max-block-size: inherit;
-    overflow: auto;
-    padding: var(--lm-space-3, 0.75rem);
+    padding: var(--lm-terminal-padding, var(--lm-space-3, 0.75rem));
     font: inherit;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    overscroll-behavior: contain;
   }
 `;
