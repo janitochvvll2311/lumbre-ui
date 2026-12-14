@@ -2608,6 +2608,52 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/chart/chart-animation.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "interpolateMarks",
+          "return": {
+            "type": {
+              "text": "ChartMark[] | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "from",
+              "type": {
+                "text": "readonly ChartMark[]"
+              }
+            },
+            {
+              "name": "to",
+              "type": {
+                "text": "readonly ChartMark[]"
+              }
+            },
+            {
+              "name": "progress",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Interpolates two mark lists. Returns `null` when their structure differs so\nthe caller can snap to the target instead of drawing a wrong morph."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "interpolateMarks",
+          "declaration": {
+            "name": "interpolateMarks",
+            "module": "packages/components/src/chart/chart-animation.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/chart/chart-model.ts",
       "declarations": [
         {
@@ -2729,6 +2775,48 @@
             }
           ],
           "description": "Converts a series to points, using the category index as x."
+        },
+        {
+          "kind": "function",
+          "name": "stackPoints",
+          "return": {
+            "type": {
+              "text": "StackedPoint[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "spec",
+              "type": {
+                "text": "ChartSpec"
+              }
+            },
+            {
+              "name": "seriesIndex",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Points of one series with their baseline.\n\nPositive values stack upwards from zero and negative values stack downwards,\nso a series with mixed signs stays readable. With `stack: 'percent'` each\nvalue becomes its share of the absolute total of its category."
+        },
+        {
+          "kind": "function",
+          "name": "valueDomain",
+          "return": {
+            "type": {
+              "text": "{\n  min: number;\n  max: number;\n  percent: boolean;\n}"
+            }
+          },
+          "parameters": [
+            {
+              "name": "spec",
+              "type": {
+                "text": "ChartSpec"
+              }
+            }
+          ],
+          "description": "Value-axis extent of the whole spec, including stacking and percent shares."
         }
       ],
       "exports": [
@@ -2777,6 +2865,22 @@
           "name": "positionCount",
           "declaration": {
             "name": "positionCount",
+            "module": "packages/components/src/chart/chart-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "stackPoints",
+          "declaration": {
+            "name": "stackPoints",
+            "module": "packages/components/src/chart/chart-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "valueDomain",
+          "declaration": {
+            "name": "valueDomain",
             "module": "packages/components/src/chart/chart-model.ts"
           }
         }
@@ -3189,6 +3293,10 @@
               "name": "mark"
             },
             {
+              "description": "Pointer tooltip fed by the renderer hit test.",
+              "name": "tooltip"
+            },
+            {
               "description": "The visually hidden data table.",
               "name": "table"
             },
@@ -3228,6 +3336,15 @@
               },
               "description": "Labels of the categorical x axis.",
               "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "geo",
+              "privacy": "public",
+              "type": {
+                "text": "ChartGeo | undefined"
+              },
+              "description": "Geographic features and projection; used by the `choropleth` renderer."
             },
             {
               "kind": "field",
@@ -3301,6 +3418,17 @@
               },
               "description": "Upper bound of the y domain.",
               "attribute": "y-max"
+            },
+            {
+              "kind": "field",
+              "name": "stack",
+              "privacy": "public",
+              "type": {
+                "text": "ChartStack"
+              },
+              "description": "Stacks series on the value axis: `none`, `stacked` or `percent`.",
+              "default": "'none'",
+              "attribute": "stack"
             },
             {
               "kind": "field",
@@ -3385,12 +3513,162 @@
             },
             {
               "kind": "field",
+              "name": "tooltipPinned",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "targetGeometry",
+              "type": {
+                "text": "ChartGeometry | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "lastGeometry",
+              "type": {
+                "text": "ChartGeometry | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "animationFrame",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "cancelAnimation",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "animationDuration",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "paintMark",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "Element"
+                  }
+                },
+                {
+                  "name": "mark",
+                  "type": {
+                    "text": "ChartMark"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "fadeMarks",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "elements",
+                  "type": {
+                    "text": "readonly Element[]"
+                  }
+                },
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "readonly ChartMark[]"
+                  }
+                },
+                {
+                  "name": "duration",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Fades target marks in when their structure cannot be morphed."
+            },
+            {
+              "kind": "method",
+              "name": "animateMarks",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "readonly ChartMark[]"
+                  }
+                },
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "readonly ChartMark[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
               "name": "spec",
               "type": {
                 "text": "ChartSpec"
               },
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "formatNumber",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",
@@ -3408,7 +3686,8 @@
                     "text": "number"
                   }
                 }
-              ]
+              ],
+              "description": "Axis and legend values, which read as percentages when stacking percent."
             },
             {
               "kind": "method",
@@ -3685,6 +3964,72 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "tooltipText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "hit",
+                  "type": {
+                    "text": "ChartHit"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "hideTooltip",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleDocumentPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "showTooltip",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerLeave",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerCancel",
+              "privacy": "private"
             }
           ],
           "attributes": [
@@ -3755,6 +4100,15 @@
               },
               "description": "Upper bound of the y domain.",
               "fieldName": "yMax"
+            },
+            {
+              "name": "stack",
+              "type": {
+                "text": "ChartStack"
+              },
+              "description": "Stacks series on the value axis: `none`, `stacked` or `percent`.",
+              "default": "'none'",
+              "fieldName": "stack"
             },
             {
               "name": "legend",
@@ -4044,6 +4398,22 @@
         },
         {
           "kind": "js",
+          "name": "stackPoints",
+          "declaration": {
+            "name": "stackPoints",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "valueDomain",
+          "declaration": {
+            "name": "valueDomain",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "ChartPattern",
           "declaration": {
             "name": "ChartPattern",
@@ -4055,6 +4425,14 @@
           "name": "ChartPoint",
           "declaration": {
             "name": "ChartPoint",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartProjection",
+          "declaration": {
+            "name": "ChartProjection",
             "module": "./chart-model.js"
           }
         },
@@ -4089,6 +4467,120 @@
             "name": "ChartFrame",
             "module": "./chart-model.js"
           }
+        },
+        {
+          "kind": "js",
+          "name": "ChartGeo",
+          "declaration": {
+            "name": "ChartGeo",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartGeoFeature",
+          "declaration": {
+            "name": "ChartGeoFeature",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartLinearRing",
+          "declaration": {
+            "name": "ChartLinearRing",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartMultiPolygon",
+          "declaration": {
+            "name": "ChartMultiPolygon",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartPolygon",
+          "declaration": {
+            "name": "ChartPolygon",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartPosition",
+          "declaration": {
+            "name": "ChartPosition",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartStack",
+          "declaration": {
+            "name": "ChartStack",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "StackedPoint",
+          "declaration": {
+            "name": "StackedPoint",
+            "module": "./chart-model.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/chart/projections/index.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "equirectangularProjection",
+          "type": {
+            "text": "ChartProjection"
+          },
+          "default": "{ id: 'equirectangular', project: (lon, lat) => [lon, lat], }",
+          "description": "Equirectangular projection: longitude maps straight to x and latitude to y.\nThe choropleth renderer fits the projected bounds into the plot, so units are free."
+        },
+        {
+          "kind": "variable",
+          "name": "mercatorProjection",
+          "type": {
+            "text": "ChartProjection"
+          },
+          "default": "{ id: 'mercator', project(lon, lat) { const clamped = Math.max(-MAX_MERCATOR_LATITUDE, Math.min(MAX_MERCATOR_LATITUDE, lat)); const radians = (clamped * Math.PI) / 180; return [(lon * Math.PI) / 180, Math.log(Math.tan(Math.PI / 4 + radians / 2))]; }, }",
+          "description": "Web Mercator projection, clamped near the poles. `y` grows north in math\ncoordinates; the choropleth renderer flips it into the SVG frame."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "equirectangularProjection",
+          "declaration": {
+            "name": "equirectangularProjection",
+            "module": "packages/components/src/chart/projections/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "mercatorProjection",
+          "declaration": {
+            "name": "mercatorProjection",
+            "module": "packages/components/src/chart/projections/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartProjection",
+          "declaration": {
+            "name": "ChartProjection",
+            "module": "packages/components/src/chart/projections/index.ts"
+          }
         }
       ]
     },
@@ -4102,7 +4594,7 @@
           "type": {
             "text": "readonly ChartRenderer[]"
           },
-          "default": "[ lineChartRenderer, barChartRenderer, areaChartRenderer, pieChartRenderer, donutChartRenderer, ]",
+          "default": "[ lineChartRenderer, barChartRenderer, areaChartRenderer, pieChartRenderer, donutChartRenderer, heatmapChartRenderer, choroplethChartRenderer, ]",
           "description": "Every built-in renderer, for documentation and playgrounds only."
         }
       ],
@@ -4154,6 +4646,72 @@
             "name": "pieChartRenderer",
             "module": "packages/components/src/chart/renderers/all/index.ts"
           }
+        },
+        {
+          "kind": "js",
+          "name": "heatmapChartRenderer",
+          "declaration": {
+            "name": "heatmapChartRenderer",
+            "module": "packages/components/src/chart/renderers/all/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "choroplethChartRenderer",
+          "declaration": {
+            "name": "choroplethChartRenderer",
+            "module": "packages/components/src/chart/renderers/all/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/chart/renderers/choropleth/index.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "choroplethChartRenderer",
+          "type": {
+            "text": "ChartRenderer"
+          },
+          "default": "{ id: 'choropleth', axes: 'none', test: (spec) => isCategorical(spec) && Boolean(spec.geo?.features?.length) && typeof spec.geo?.projection?.project === 'function', layout(context: ChartRenderContext): ChartGeometry { const result = project(context); if (!result) return { marks: [] }; const fill = context.colors[0] ?? 'var(--lm-color-chart-1)'; const marks: ChartMark[] = result.features.map((feature) => { const opacity = feature.value === undefined ? MIN_OPACITY : intensity(feature.value, result.min, result.max); return { kind: 'path', d: featurePath(feature.polygons), series: 0, closed: true, fill, opacity: round(opacity), }; }); return { marks }; }, hitTest(context, _geometry, x, y): ChartHit | null { const result = project(context); if (!result) return null; for (const feature of result.features) { if (!featureAt(feature, x, y)) continue; return { series: 0, index: feature.categoryIndex >= 0 ? feature.categoryIndex : feature.featureIndex, value: feature.value ?? 0, x, y, }; } return null; }, legend: geoLegend, }",
+          "description": "Choropleth renderer: projected polygon features colored by value.\n\nThe projection is an opt-in object supplied through `chart.geo.projection`;\nimporting `@lumbre-ui/components/chart/projections` exports ready-made ones.\nFeatures match `categories` by `feature.id` and take values from the first\nseries. The frame owns the legend and the accessible table."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "choroplethChartRenderer",
+          "declaration": {
+            "name": "choroplethChartRenderer",
+            "module": "packages/components/src/chart/renderers/choropleth/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/chart/renderers/heatmap/index.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "heatmapChartRenderer",
+          "type": {
+            "text": "ChartRenderer"
+          },
+          "default": "{ id: 'heatmap', axes: 'matrix', test: isCategorical, layout(context: ChartRenderContext): ChartGeometry { const fill = context.colors[0] ?? 'var(--lm-color-chart-1)'; return { marks: cells(context).map((cell) => cellMark(cell, fill)) }; }, hitTest(context, _geometry, x, y): ChartHit | null { const match = cells(context).find( (cell) => x >= cell.x && x <= cell.x + cell.width && y >= cell.y && y <= cell.y + cell.height, ); if (!match) return null; return { series: match.series, index: match.index, value: match.value, x, y, }; }, legend: heatLegend, }",
+          "description": "Heatmap renderer: a categorical matrix of series rows and category columns.\n\nCell color is the first series color at an opacity derived from the value, so\nthe scale follows the theme. The element keeps the accessible table, which\nlists every raw value by row and category."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "heatmapChartRenderer",
+          "declaration": {
+            "name": "heatmapChartRenderer",
+            "module": "packages/components/src/chart/renderers/heatmap/index.ts"
+          }
         }
       ]
     },
@@ -4201,6 +4759,139 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/chart/renderers/scale.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "intensity",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Maps a value into the sequential opacity range used by heatmaps and geo."
+        },
+        {
+          "kind": "variable",
+          "name": "MIN_OPACITY",
+          "type": {
+            "text": "number"
+          },
+          "default": "0.12",
+          "description": "Minimum opacity so an unvalued cell still reads as part of the surface."
+        },
+        {
+          "kind": "function",
+          "name": "round",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Rounds a coordinate so server and client produce identical markup."
+        },
+        {
+          "kind": "function",
+          "name": "scaleLegend",
+          "return": {
+            "type": {
+              "text": "ChartLegendItem[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "context",
+              "type": {
+                "text": "ChartRenderContext"
+              }
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Builds the sequential legend shared by heatmap and choropleth renderers."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MIN_OPACITY",
+          "declaration": {
+            "name": "MIN_OPACITY",
+            "module": "packages/components/src/chart/renderers/scale.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "round",
+          "declaration": {
+            "name": "round",
+            "module": "packages/components/src/chart/renderers/scale.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "intensity",
+          "declaration": {
+            "name": "intensity",
+            "module": "packages/components/src/chart/renderers/scale.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "scaleLegend",
+          "declaration": {
+            "name": "scaleLegend",
+            "module": "packages/components/src/chart/renderers/scale.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/chart/renderers/xy/index.ts",
       "declarations": [
         {
@@ -4210,7 +4901,7 @@
             "text": "ChartRenderer"
           },
           "default": "{ id: 'area', axes: 'xy', layout: (context) => lineLayout(context, true), hitTest(context, _geometry, x, y) { return hitFor(context, positionSeries(context), x, y); }, }",
-          "description": "Area chart renderer: a line closed against the plot baseline."
+          "description": "Area chart renderer: the band between the series and its baseline."
         },
         {
           "kind": "variable",
@@ -4219,15 +4910,7 @@
             "text": "ChartRenderer"
           },
           "default": "{ id: 'bar', axes: 'xy', layout: (context) => ({ marks: barGeometry(context).marks }), hitTest(context, _geometry, x, y) { const { boxes } = barGeometry(context); const match = boxes.find( (box) => x >= box.x && x <= box.x + box.width && y >= box.y && y <= box.y + box.height, ); return match ?? null; }, }",
-          "description": "Bar chart renderer with grouped series."
-        },
-        {
-          "kind": "variable",
-          "name": "height"
-        },
-        {
-          "kind": "variable",
-          "name": "index"
+          "description": "Bar chart renderer: grouped by default, stacked when the spec asks for it."
         },
         {
           "kind": "variable",
@@ -4236,7 +4919,7 @@
             "text": "ChartRenderer"
           },
           "default": "{ id: 'line', axes: 'xy', layout: (context) => lineLayout(context, false), hitTest(context, _geometry, x, y) { return hitFor(context, positionSeries(context), x, y); }, }",
-          "description": "Line chart renderer."
+          "description": "Line chart renderer. With stacking it draws the cumulative top."
         },
         {
           "kind": "variable",

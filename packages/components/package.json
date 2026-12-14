@@ -131,6 +131,18 @@
       "types": "./dist/chart/renderers/polar/index.d.ts",
       "import": "./dist/chart/renderers/polar/index.js"
     },
+    "./chart/renderers/heatmap": {
+      "types": "./dist/chart/renderers/heatmap/index.d.ts",
+      "import": "./dist/chart/renderers/heatmap/index.js"
+    },
+    "./chart/renderers/choropleth": {
+      "types": "./dist/chart/renderers/choropleth/index.d.ts",
+      "import": "./dist/chart/renderers/choropleth/index.js"
+    },
+    "./chart/projections": {
+      "types": "./dist/chart/projections/index.d.ts",
+      "import": "./dist/chart/projections/index.js"
+    },
     "./chart/renderers/all": {
       "types": "./dist/chart/renderers/all/index.d.ts",
       "import": "./dist/chart/renderers/all/index.js"

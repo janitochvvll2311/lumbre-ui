@@ -5,8 +5,11 @@ import {
   type ChartRenderer,
 } from './chart-renderer.js';
 import { LmChart } from './chart.js';
-import { lineChartRenderer } from './renderers/xy/index.js';
+import { barChartRenderer, lineChartRenderer } from './renderers/xy/index.js';
 import { pieChartRenderer } from './renderers/polar/index.js';
+import { heatmapChartRenderer } from './renderers/heatmap/index.js';
+import { choroplethChartRenderer } from './renderers/choropleth/index.js';
+import { equirectangularProjection } from './projections/index.js';
 
 const CATEGORIES = ['Q1', 'Q2', 'Q3'];
 const SERIES = [
@@ -30,6 +33,8 @@ afterEach(() => {
   unregisterChartRenderer('line');
   unregisterChartRenderer('bar');
   unregisterChartRenderer('pie');
+  unregisterChartRenderer('heatmap');
+  unregisterChartRenderer('choropleth');
   unregisterChartRenderer('custom');
   document.body.replaceChildren();
 });
@@ -68,7 +73,159 @@ describe('lm-chart', () => {
     expect(marks(chart)).toHaveLength(0);
   });
 
+  it('renders a heatmap with sequential opacity and row labels', async () => {
+    registerChartRenderer(heatmapChartRenderer);
+    const chart = createChart();
+    chart.type = 'heatmap';
+    chart.series = SERIES;
+    chart.categories = CATEGORIES;
+    await chart.updateComplete;
+
+    const cells = [...marks(chart)];
+    expect(cells).toHaveLength(6);
+    const opacities = cells.map((cell) => Number(cell.getAttribute('opacity')));
+    expect(Math.min(...opacities)).toBeGreaterThanOrEqual(0.12);
+    expect(Math.max(...opacities)).toBeLessThanOrEqual(1);
+    expect(
+      [...(chart.shadowRoot?.querySelectorAll('.tick-y') ?? [])].map((tick) =>
+        tick.textContent?.trim(),
+      ),
+    ).toEqual(['Alpha', 'Beta']);
+    expect(chart.shadowRoot?.querySelectorAll('[part~="legend-item"]')).toHaveLength(4);
+  });
+
+  it('renders a choropleth with a projection and keeps the table', async () => {
+    registerChartRenderer(choroplethChartRenderer);
+    const chart = createChart();
+    chart.type = 'choropleth';
+    chart.categories = ['a', 'b'];
+    chart.series = [{ id: 'value', label: 'Value', values: [10, 20] }];
+    chart.geo = {
+      projection: equirectangularProjection,
+      features: [
+        {
+          id: 'a',
+          geometry: {
+            type: 'Polygon',
+            coordinates: [
+              [
+                [0, 0],
+                [1, 0],
+                [1, 1],
+                [0, 1],
+                [0, 0],
+              ],
+            ],
+          },
+        },
+        {
+          id: 'b',
+          geometry: {
+            type: 'Polygon',
+            coordinates: [
+              [
+                [1, 0],
+                [2, 0],
+                [2, 1],
+                [1, 1],
+                [1, 0],
+              ],
+            ],
+          },
+        },
+      ],
+    };
+    await chart.updateComplete;
+
+    expect(marks(chart)).toHaveLength(2);
+    expect(chart.shadowRoot?.querySelector('[part~="legend-item"]')).not.toBeNull();
+    const cells = [...(chart.shadowRoot?.querySelectorAll('tbody td') ?? [])].map(
+      (cell) => cell.textContent,
+    );
+    expect(cells).toEqual(['10', '20']);
+  });
+
+  it('shows and hides a tooltip from the renderer hit test', async () => {
+    registerChartRenderer(barChartRenderer);
+    const chart = createChart();
+    chart.type = 'bar';
+    chart.series = SERIES;
+    chart.categories = CATEGORIES;
+    await chart.updateComplete;
+
+    const plot = chart.shadowRoot?.querySelector<HTMLElement>('.plot');
+    const tooltip = chart.shadowRoot?.querySelector<HTMLElement>('[part~="tooltip"]');
+    const mark = chart.shadowRoot?.querySelector('rect[part~="mark"]');
+    expect(plot).not.toBeNull();
+    expect(tooltip?.hidden).toBe(true);
+    if (!plot || !mark) return;
+    plot.getBoundingClientRect = () =>
+      ({
+        x: 0,
+        y: 0,
+        left: 0,
+        top: 0,
+        right: 720,
+        bottom: 360,
+        width: 720,
+        height: 360,
+        toJSON: () => ({}),
+      }) as DOMRect;
+    const x = Number(mark.getAttribute('x')) + Number(mark.getAttribute('width')) / 2;
+    const y = Number(mark.getAttribute('y')) + Number(mark.getAttribute('height')) / 2;
+    plot.dispatchEvent(new MouseEvent('pointermove', { clientX: x, clientY: y, bubbles: true }));
+    expect(tooltip?.hidden).toBe(false);
+    expect(tooltip?.textContent).toContain('Alpha');
+    expect(tooltip?.textContent).toContain('Q1');
+    expect(tooltip?.textContent).toContain('10');
+
+    plot.dispatchEvent(new MouseEvent('pointermove', { clientX: 0, clientY: 0, bubbles: true }));
+    expect(tooltip?.hidden).toBe(true);
+  });
+
+  it('tooltips the original value in stacked and percent bar charts', async () => {
+    registerChartRenderer(barChartRenderer);
+    const chart = createChart();
+    chart.type = 'bar';
+    chart.series = SERIES;
+    chart.categories = CATEGORIES;
+    await chart.updateComplete;
+
+    const plot = chart.shadowRoot?.querySelector<HTMLElement>('.plot');
+    const tooltip = chart.shadowRoot?.querySelector<HTMLElement>('[part~="tooltip"]');
+    if (!plot) return;
+    plot.getBoundingClientRect = () =>
+      ({
+        x: 0,
+        y: 0,
+        left: 0,
+        top: 0,
+        right: 720,
+        bottom: 360,
+        width: 720,
+        height: 360,
+        toJSON: () => ({}),
+      }) as DOMRect;
+
+    for (const stack of ['stacked', 'percent'] as const) {
+      chart.stack = stack;
+      await chart.updateComplete;
+      const marks = [...(chart.shadowRoot?.querySelectorAll('rect[part~="mark"]') ?? [])];
+      const mark = marks[3];
+      expect(mark).toBeDefined();
+      if (!mark) continue;
+      const x = Number(mark.getAttribute('x')) + Number(mark.getAttribute('width')) / 2;
+      const y = Number(mark.getAttribute('y')) + Number(mark.getAttribute('height')) / 2;
+      plot.dispatchEvent(new MouseEvent('pointermove', { clientX: x, clientY: y, bubbles: true }));
+      expect(tooltip?.hidden).toBe(false);
+      expect(tooltip?.textContent).toBe('Beta · Q1: 5');
+    }
+  });
+
   it('prefers instance renderers over the global registry', async () => {
+    registerChartRenderer(lineChartRenderer);
+    registerChartRenderer(lineChartRenderer);
+    registerChartRenderer(lineChartRenderer);
     registerChartRenderer(lineChartRenderer);
     const custom: ChartRenderer = {
       id: 'line',
@@ -196,6 +353,70 @@ describe('lm-chart', () => {
     expect(chart.shadowRoot?.querySelector('caption')?.textContent?.trim()).toBe(
       'Revenue by quarter',
     );
+  });
+
+  it('scales the y axis to the stacked total', async () => {
+    registerChartRenderer(barChartRenderer);
+    const chart = createChart();
+    chart.type = 'bar';
+    chart.stack = 'stacked';
+    chart.series = SERIES;
+    chart.categories = CATEGORIES;
+    await chart.updateComplete;
+
+    const ticks = [...(chart.shadowRoot?.querySelectorAll('[part~="axis"]') ?? [])].map(
+      (tick) => tick.textContent?.trim() ?? '',
+    );
+    expect(ticks).toContain('30');
+  });
+
+  it('formats the value axis as percentages when stacking percent', async () => {
+    registerChartRenderer(barChartRenderer);
+    const chart = createChart();
+    chart.type = 'bar';
+    chart.stack = 'percent';
+    chart.series = SERIES;
+    chart.categories = CATEGORIES;
+    await chart.updateComplete;
+
+    const ticks = [...(chart.shadowRoot?.querySelectorAll('.tick-y') ?? [])].map(
+      (tick) => tick.textContent?.trim() ?? '',
+    );
+    expect(ticks.every((tick) => tick.endsWith('%'))).toBe(true);
+  });
+
+  it('keeps the accessible table on real values while stacking', async () => {
+    registerChartRenderer(barChartRenderer);
+    const chart = createChart();
+    chart.type = 'bar';
+    chart.stack = 'percent';
+    chart.series = SERIES;
+    chart.categories = CATEGORIES;
+    await chart.updateComplete;
+
+    const cells = [...(chart.shadowRoot?.querySelectorAll('tbody td') ?? [])].map(
+      (cell) => cell.textContent?.trim() ?? '',
+    );
+    expect(cells).toEqual(['10', '5', '20', '15', '30', '25']);
+    const ticks = [...(chart.shadowRoot?.querySelectorAll('.tick-y') ?? [])].map(
+      (tick) => tick.textContent?.trim() ?? '',
+    );
+    expect(ticks.every((tick) => tick.endsWith('%'))).toBe(true);
+  });
+
+  it('draws bars side by side when not stacking', async () => {
+    registerChartRenderer(barChartRenderer);
+    const chart = createChart();
+    chart.type = 'bar';
+    chart.series = SERIES;
+    chart.categories = CATEGORIES;
+    await chart.updateComplete;
+
+    const rects = [...(chart.shadowRoot?.querySelectorAll('rect[part~="mark"]') ?? [])];
+    const xs = rects.map((rect) => Number(rect.getAttribute('x')));
+    expect(xs[0]).not.toBe(xs[1]);
+    const widths = rects.map((rect) => Number(rect.getAttribute('width')));
+    expect(widths[0]).toBeGreaterThan(0);
   });
 
   it('draws grid lines only when grid is enabled', async () => {

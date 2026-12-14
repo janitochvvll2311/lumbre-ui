@@ -1,10 +1,29 @@
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import dts from 'vite-plugin-dts';
+
+/**
+ * Elements register themselves on import. Keep those side-effect edges when
+ * Rollup splits shared chunks, even though package sideEffects only names
+ * published dist entries.
+ */
+function sourceSideEffects(): Plugin {
+  const sourceFile = /packages\/components\/src\//;
+  return {
+    name: 'lm-source-side-effects',
+    enforce: 'pre',
+    async resolveId(source, importer, options) {
+      const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
+      if (!resolved || !sourceFile.test(resolved.id)) return null;
+      return { ...resolved, moduleSideEffects: 'no-treeshake' };
+    },
+  };
+}
 
 export default defineConfig({
   base: './',
   plugins: [
+    sourceSideEffects(),
     dts({
       include: ['src'],
       exclude: ['**/*.test.ts'],
@@ -30,6 +49,15 @@ export default defineConfig({
         ),
         'chart/renderers/polar/index': fileURLToPath(
           new URL('./src/chart/renderers/polar/index.ts', import.meta.url),
+        ),
+        'chart/renderers/heatmap/index': fileURLToPath(
+          new URL('./src/chart/renderers/heatmap/index.ts', import.meta.url),
+        ),
+        'chart/renderers/choropleth/index': fileURLToPath(
+          new URL('./src/chart/renderers/choropleth/index.ts', import.meta.url),
+        ),
+        'chart/projections/index': fileURLToPath(
+          new URL('./src/chart/projections/index.ts', import.meta.url),
         ),
         'chart/renderers/all/index': fileURLToPath(
           new URL('./src/chart/renderers/all/index.ts', import.meta.url),
@@ -150,6 +178,13 @@ export default defineConfig({
       fileName: (_format, entryName) => `${entryName}.js`,
     },
     rollupOptions: {
+      treeshake: {
+        moduleSideEffects: [
+          // Source modules register their elements on import; keep those edges
+          // when Rollup moves the define call into a shared chunk.
+          { test: /packages\/components\/src\//, sideEffects: true },
+        ],
+      },
       external: [
         'lit',
         /^lit\//,

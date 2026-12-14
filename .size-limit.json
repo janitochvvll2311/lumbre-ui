@@ -92,7 +92,7 @@
   {
     "name": "lm-chart",
     "path": "packages/components/dist/chart/index.js",
-    "limit": "6 kB",
+    "limit": "8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -108,9 +108,27 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-chart/renderers/heatmap",
+    "path": "packages/components/dist/chart/renderers/heatmap/index.js",
+    "limit": "2 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-chart/renderers/choropleth",
+    "path": "packages/components/dist/chart/renderers/choropleth/index.js",
+    "limit": "2 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-chart/projections",
+    "path": "packages/components/dist/chart/projections/index.js",
+    "limit": "2 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-chart/renderers/all",
     "path": "packages/components/dist/chart/renderers/all/index.js",
-    "limit": "2 kB",
+    "limit": "4 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {

@@ -1143,6 +1143,12 @@ export const components: ComponentDoc[] = [
         "description": "Shows a loading state over the plot."
       },
       {
+        "name": "stack",
+        "type": "ChartStack",
+        "default": "'none'",
+        "description": "Stacks series on the value axis: `none`, `stacked` or `percent`."
+      },
+      {
         "name": "type",
         "type": "string",
         "default": "''",
@@ -1205,6 +1211,12 @@ export const components: ComponentDoc[] = [
         "description": "Formats axis ticks, legend values and table cells."
       },
       {
+        "name": "geo",
+        "type": "ChartGeo | undefined",
+        "default": "",
+        "description": "Geographic features and projection; used by the `choropleth` renderer."
+      },
+      {
         "name": "grid",
         "type": "boolean",
         "default": "true",
@@ -1239,6 +1251,12 @@ export const components: ComponentDoc[] = [
         "type": "readonly ChartSeries[]",
         "default": "[]",
         "description": "Series to plot."
+      },
+      {
+        "name": "stack",
+        "type": "ChartStack",
+        "default": "'none'",
+        "description": "Stacks series on the value axis: `none`, `stacked` or `percent`."
       },
       {
         "name": "type",
@@ -1339,6 +1357,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The visually hidden data table."
+      },
+      {
+        "name": "tooltip",
+        "type": "",
+        "default": "",
+        "description": "Pointer tooltip fed by the renderer hit test."
       }
     ],
     "cssProperties": []

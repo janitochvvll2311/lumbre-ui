@@ -88,6 +88,128 @@ describe('lm-chart in the browser', () => {
     expect(chart.shadowRoot?.querySelectorAll('[part~="legend-item"]')).toHaveLength(2);
   });
 
+  it('shows a tooltip on hover and hides it when the pointer leaves', async () => {
+    registerChartRenderer(barChartRenderer);
+    const chart = createChart('bar');
+    await chart.updateComplete;
+    await chart.updateComplete;
+
+    const plot = chart.shadowRoot?.querySelector<HTMLElement>('[part~="plot"]');
+    const tooltip = chart.shadowRoot?.querySelector<HTMLElement>('[part~="tooltip"]');
+    const mark = chart.shadowRoot?.querySelector('rect[part~="mark"]');
+    expect(plot).not.toBeNull();
+    expect(tooltip?.hidden).toBe(true);
+    if (!plot || !tooltip || !mark) return;
+
+    const plotRect = plot.getBoundingClientRect();
+    const x = Number(mark.getAttribute('x')) + Number(mark.getAttribute('width')) / 2;
+    const y = Number(mark.getAttribute('y')) + Number(mark.getAttribute('height')) / 2;
+    plot.dispatchEvent(
+      new PointerEvent('pointermove', {
+        clientX: plotRect.left + (x / 720) * plotRect.width,
+        clientY: plotRect.top + (y / 360) * plotRect.height,
+        bubbles: true,
+      }),
+    );
+    expect(tooltip.hidden).toBe(false);
+    expect(tooltip.textContent).toContain('Alpha · Q1: 12');
+    const tipRect = tooltip.getBoundingClientRect();
+    expect(tipRect.left).toBeGreaterThanOrEqual(0);
+    expect(tipRect.right).toBeLessThanOrEqual(window.innerWidth);
+
+    plot.dispatchEvent(new PointerEvent('pointerleave', { bubbles: true }));
+    expect(tooltip.hidden).toBe(true);
+  });
+
+  it('pins the tooltip on touch and dismisses it on an outside tap', async () => {
+    registerChartRenderer(barChartRenderer);
+    const chart = createChart('bar');
+    await chart.updateComplete;
+    await chart.updateComplete;
+
+    const plot = chart.shadowRoot?.querySelector<HTMLElement>('[part~="plot"]');
+    const tooltip = chart.shadowRoot?.querySelector<HTMLElement>('[part~="tooltip"]');
+    const mark = chart.shadowRoot?.querySelector('rect[part~="mark"]');
+    if (!plot || !tooltip || !mark) return;
+    const plotRect = plot.getBoundingClientRect();
+    const x = Number(mark.getAttribute('x')) + Number(mark.getAttribute('width')) / 2;
+    const y = Number(mark.getAttribute('y')) + Number(mark.getAttribute('height')) / 2;
+    const clientX = plotRect.left + (x / 720) * plotRect.width;
+    const clientY = plotRect.top + (y / 360) * plotRect.height;
+
+    plot.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        pointerType: 'touch',
+        clientX,
+        clientY,
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    expect(tooltip.hidden).toBe(false);
+    expect(tooltip.textContent).toContain('Alpha · Q1: 12');
+
+    plot.dispatchEvent(new PointerEvent('pointerleave', { bubbles: true }));
+    expect(tooltip.hidden).toBe(false);
+
+    document.body.dispatchEvent(
+      new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true, composed: true }),
+    );
+    expect(tooltip.hidden).toBe(true);
+  });
+
+  it('animates marks between data sets', async () => {
+    registerChartRenderer(barChartRenderer);
+    const chart = createChart('bar');
+    chart.style.setProperty('--lm-chart-animation-ms', '400');
+    await chart.updateComplete;
+    await chart.updateComplete;
+
+    const height = (): number => {
+      const mark = chart.shadowRoot?.querySelector('rect[part~="mark"]');
+      return Number(mark?.getAttribute('height'));
+    };
+    const before = height();
+    chart.series = [
+      { id: 'alpha', label: 'Alpha', values: [30, 10, 25, 20] },
+      { id: 'beta', label: 'Beta', values: [5, 20, 10, 30] },
+    ];
+    await chart.updateComplete;
+    const start = height();
+    expect(start).toBeCloseTo(before, 1);
+
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    const middle = height();
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    const end = height();
+    expect(middle).not.toBe(start);
+    expect(middle).not.toBe(end);
+    expect(end).not.toBe(start);
+  });
+
+  it('fades marks when the data set changes structure', async () => {
+    registerChartRenderer(barChartRenderer);
+    const chart = createChart('bar');
+    chart.style.setProperty('--lm-chart-animation-ms', '400');
+    await chart.updateComplete;
+    await chart.updateComplete;
+
+    chart.series = [{ id: 'alpha', label: 'Alpha', values: [30, 10, 25, 20] }];
+    await chart.updateComplete;
+    const opacity = (): string | null =>
+      chart.shadowRoot?.querySelector('rect[part~="mark"]')?.getAttribute('opacity') ?? null;
+    expect(opacity()).toBe('0');
+
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    const middle = Number(opacity());
+    expect(middle).toBeGreaterThan(0);
+    expect(middle).toBeLessThan(1);
+
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(opacity()).toBeNull();
+    expect(chart.shadowRoot?.querySelectorAll('rect[part~="mark"]')).toHaveLength(4);
+  });
+
   it('supports RTL without overflowing', async () => {
     document.documentElement.dir = 'rtl';
     registerChartRenderer(barChartRenderer);

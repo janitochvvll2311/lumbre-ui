@@ -1,4 +1,10 @@
-import { isCategorical, seriesPoints, type ChartPoint } from '../../chart-model.js';
+import {
+  isCategorical,
+  seriesPoints,
+  stackPoints,
+  type ChartSpec,
+  type StackedPoint,
+} from '../../chart-model.js';
 import type {
   ChartGeometry,
   ChartHit,
@@ -8,9 +14,17 @@ import type {
 } from '../../chart-renderer.js';
 
 interface Positioned {
-  point: ChartPoint;
+  point: StackedPoint;
   x: number;
   y: number;
+  base: number;
+}
+
+/** Original datum value; stacking and percent shares never change the tooltip. */
+function rawValue(spec: ChartSpec, seriesIndex: number, index: number): number {
+  const series = spec.series[seriesIndex];
+  if (!series) return 0;
+  return seriesPoints(series, spec)[index]?.y ?? 0;
 }
 
 function positionSeries(context: ChartRenderContext): Positioned[][] {
@@ -18,11 +32,12 @@ function positionSeries(context: ChartRenderContext): Positioned[][] {
   const x = scales.x;
   const y = scales.y;
   if (!x || !y) return [];
-  return spec.series.map((series) =>
-    seriesPoints(series, spec).map((point) => ({
+  return spec.series.map((_, seriesIndex) =>
+    stackPoints(spec, seriesIndex).map((point) => ({
       point,
       x: x.map(point.x),
       y: y.map(point.y),
+      base: y.map(point.y0),
     })),
   );
 }
@@ -32,10 +47,10 @@ function round(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
-function linePath(points: Positioned[]): string {
+function linePath(points: Positioned[], key: 'y' | 'base' = 'y'): string {
   if (points.length === 0) return '';
   return points
-    .map((entry, index) => `${index === 0 ? 'M' : 'L'}${round(entry.x)} ${round(entry.y)}`)
+    .map((entry, index) => `${index === 0 ? 'M' : 'L'}${round(entry.x)} ${round(entry[key])}`)
     .join(' ');
 }
 
@@ -73,7 +88,7 @@ function hitFor(
     best = {
       series: seriesIndex,
       index,
-      value: entry.point.y,
+      value: rawValue(context.spec, seriesIndex, index),
       x: entry.x,
       y: entry.y,
     };
@@ -82,31 +97,31 @@ function hitFor(
   return bestDistance <= tolerance ? best : null;
 }
 
+function areaPath(points: Positioned[]): string {
+  if (points.length === 0) return '';
+  const top = linePath(points, 'y');
+  const base = [...points]
+    .reverse()
+    .map((entry) => `L${round(entry.x)} ${round(entry.base)}`)
+    .join(' ');
+  return `${top} ${base} Z`;
+}
+
 function lineLayout(context: ChartRenderContext, closed: boolean): ChartGeometry {
   const bases = positionSeries(context);
-  const bottom = context.frame.plot.y + context.frame.plot.height;
   const marks: ChartMark[] = [];
   bases.forEach((points, series) => {
     if (points.length === 0) return;
-    const line = linePath(points);
     if (closed) {
-      const first = points[0];
-      const last = points[points.length - 1];
-      if (!first || !last) return;
-      marks.push({
-        kind: 'path',
-        d: `${line} L${round(last.x)} ${round(bottom)} L${round(first.x)} ${round(bottom)} Z`,
-        series,
-        closed: true,
-      });
+      marks.push({ kind: 'path', d: areaPath(points), series, closed: true });
       return;
     }
-    marks.push({ kind: 'path', d: line, series });
+    marks.push({ kind: 'path', d: linePath(points), series });
   });
   return { marks };
 }
 
-/** Line chart renderer. */
+/** Line chart renderer. With stacking it draws the cumulative top. */
 export const lineChartRenderer: ChartRenderer = {
   id: 'line',
   axes: 'xy',
@@ -116,7 +131,7 @@ export const lineChartRenderer: ChartRenderer = {
   },
 };
 
-/** Area chart renderer: a line closed against the plot baseline. */
+/** Area chart renderer: the band between the series and its baseline. */
 export const areaChartRenderer: ChartRenderer = {
   id: 'area',
   axes: 'xy',
@@ -137,32 +152,31 @@ function barGeometry(context: ChartRenderContext): {
   const boxes: Array<ChartHit & { width: number; height: number }> = [];
   if (!x || !y) return { marks, boxes };
   const categorical = isCategorical(spec);
+  const stacked = (spec.stack ?? 'none') !== 'none';
   const seriesCount = spec.series.length;
   const slot = categorical ? (x.bandwidth ?? 0) : Math.max(1, (x.step ?? 1) * 0.2);
-  const groupWidth = categorical ? slot : slot * seriesCount;
-  const barWidth = Math.max(1, groupWidth / Math.max(1, seriesCount));
-  const baseline = Math.min(
-    Math.max(y.map(0), context.frame.plot.y),
-    context.frame.plot.y + context.frame.plot.height,
-  );
+  const groupWidth = categorical ? (stacked ? slot : slot) : slot * seriesCount;
+  const barWidth = stacked
+    ? Math.max(1, groupWidth)
+    : Math.max(1, groupWidth / Math.max(1, seriesCount));
 
-  spec.series.forEach((series, seriesIndex) => {
-    seriesPoints(series, spec).forEach((point, index) => {
+  spec.series.forEach((_, seriesIndex) => {
+    stackPoints(spec, seriesIndex).forEach((point, index) => {
       const center = categorical ? x.map(index) + (x.bandwidth ?? 0) / 2 : x.map(point.x);
-      const start = center - groupWidth / 2 + seriesIndex * barWidth;
-      const value = y.map(point.y);
-      const top = Math.min(value, baseline);
-      const height = Math.abs(value - baseline);
-      const box = {
+      const start = stacked
+        ? center - barWidth / 2
+        : center - groupWidth / 2 + seriesIndex * barWidth;
+      const top = Math.min(y.map(point.y), y.map(point.y0));
+      const height = Math.abs(y.map(point.y) - y.map(point.y0));
+      boxes.push({
         series: seriesIndex,
         index,
-        value: point.y,
+        value: rawValue(spec, seriesIndex, index),
         x: start,
         y: top,
         width: barWidth,
         height,
-      };
-      boxes.push(box);
+      });
       marks.push({
         kind: 'rect',
         x: round(start),
@@ -176,7 +190,7 @@ function barGeometry(context: ChartRenderContext): {
   return { marks, boxes };
 }
 
-/** Bar chart renderer with grouped series. */
+/** Bar chart renderer: grouped by default, stacked when the spec asks for it. */
 export const barChartRenderer: ChartRenderer = {
   id: 'bar',
   axes: 'xy',
