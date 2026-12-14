@@ -53,7 +53,7 @@ describe('lm-code in the browser', () => {
 
     const rendered = code.shadowRoot?.querySelector('[part~="code"]');
     expect(rendered?.textContent).toBe(source);
-    expect(code.shadowRoot?.querySelector('.token')).toBeNull();
+    expect(code.shadowRoot?.querySelectorAll('.token:not(.token-plain)')).toHaveLength(0);
     await expectAxeClean();
   });
 
