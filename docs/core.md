@@ -668,6 +668,8 @@ timers, so the same core serves an editor, a router or any other command source.
 | `canUndo`/`canRedo`     | Whether a step is available in each direction                |
 | `undoLabel`/`redoLabel` | Label of the next step, when the entry declares one          |
 | `clear()`               | Forgets both stacks                                          |
+| `discardFuture()`       | Drops the redo stack without touching undo                   |
+| `amend(update)`         | Rewrites the last step in place, keeping both stack lengths  |
 | `subscribe(listener)`   | Calls the listener after each change and returns unsubscribe |
 
 `limit` defaults to `100` steps; zero, negative or non-finite values keep every

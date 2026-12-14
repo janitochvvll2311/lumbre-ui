@@ -211,8 +211,9 @@ in a `CommandHistory` from `@lumbre-ui/core/history`. The URL is updated with
 `replaceState`, so the browser back and forward buttons add no entries; use
 `back()` and `forward()` and bind UI to `canGoBack` and `canGoForward`. The host
 re-renders after each step. Navigations with `{ replace: true }`, including
-redirects, update the path without recording, and `popstate` clears the memory
-stack to stay in sync with the browser.
+redirects, update the path without recording, amend the current step to the new
+path and drop the forward stack, so `forward()` never resurrects a replaced
+route. `popstate` clears the memory stack to stay in sync with the browser.
 
 ### RouteConfig
 

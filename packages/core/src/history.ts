@@ -162,6 +162,30 @@ export class CommandHistory<T> {
     this.notify();
   }
 
+  /** Drops the redo stack without changing the undo stack. */
+  discardFuture(): void {
+    if (this.future.length === 0) return;
+    this.future = [];
+    this.notify();
+  }
+
+  /**
+   * Replaces the last undo step with the result of `update`, keeping both stack
+   * lengths.
+   *
+   * Use it when the state after a recorded step changed without a new
+   * transition, such as replacing the current URL. Does nothing when there is
+   * no step to amend.
+   */
+  amend(update: (entry: HistoryEntry<T>) => HistoryEntry<T>): void {
+    const top = this.past.at(-1);
+    if (!top) return;
+    const next = update(top);
+    if (!next || next === top) return;
+    this.past[this.past.length - 1] = next;
+    this.notify();
+  }
+
   /**
    * Calls `listener` after every change to the stacks.
    *
