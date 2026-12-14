@@ -65,20 +65,36 @@ A PTY-backed source can implement the same interface. The prompt does not merge
 sources: if you need PTY history plus a local fallback, do the merge inside your
 `PromptHistory` implementation and keep `entries()` ordered oldest first.
 
-## 5. Evaluation history
+## 5. Diagnostics
+
+`lm-prompt` accepts the same `CodeDiagnosticProvider` as `lm-code-editor`; the
+prompt does not parse the input itself. For a SQL REPL, underline the current
+error without blocking the submission, and let the app decide whether to run it:
+
+```ts
+input.diagnostics = ({ value }) => parseErrors(value);
+input.addEventListener('lm-diagnostic', (event) => {
+  if (event.detail.diagnostics.length > 0) output.write('Fix the statement', 'warning');
+});
+```
+
+See [Prompt · Diagnostics](../components/prompt.md#diagnostics) for the range
+rules, the debounce and the accessibility wiring.
+
+## 6. Evaluation history
 
 When the app needs undo across evaluations, keep a `CommandHistory` of
 `{ code, lines }` snapshots next to this recipe and restore both the prompt value
 and the console contents. The core does not impose it: output ownership stays
 with the app.
 
-## 6. Safety
+## 7. Safety
 
 `runRepl()` is not a sandbox. For untrusted code, evaluate in a worker or on a
 server with its own isolation and resource limits, and forward cancellation to
 the `signal`. Do not `eval()` arbitrary input in the page.
 
-## 7. PTY terminals
+## 8. PTY terminals
 
 An ANSI/PTY shell is a different product: the shell composes commands, so the
 prompt and the echo belong to its byte stream. Use

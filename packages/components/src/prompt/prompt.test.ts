@@ -103,6 +103,29 @@ describe('LmPrompt', () => {
     expect(inputOf(element).value).toBe('keep me');
   });
 
+  it('does not record a canceled submission in history', async () => {
+    const add = vi.fn();
+    const history: PromptHistory = { entries: () => [], add };
+    const element = createPrompt({ history });
+    await element.updateComplete;
+    element.addEventListener('lm-submit', (event) => event.preventDefault());
+
+    await type(element, 'rejected');
+    press(element, 'Enter');
+    await element.updateComplete;
+
+    expect(add).not.toHaveBeenCalled();
+    expect(element.value).toBe('rejected');
+  });
+
+  it('keeps a trailing newline in the highlight overlay', async () => {
+    const element = createPrompt({ value: 'select 1\n' });
+    await element.updateComplete;
+
+    const code = element.shadowRoot?.querySelector('[part~="highlight"] code');
+    expect(code?.textContent).toBe('select 1\n\u200b');
+  });
+
   it('keeps Shift+Enter for a new line instead of submitting', async () => {
     const element = createPrompt();
     await element.updateComplete;
@@ -231,5 +254,103 @@ describe('LmPrompt', () => {
 
     expect(submit).not.toHaveBeenCalled();
     expect(inputOf(element).disabled).toBe(true);
+  });
+
+  it('underlines diagnostics and exposes an accessible summary', async () => {
+    const diagnostics = vi.fn(() => [
+      { message: 'Unknown column', start: 0, end: 6 },
+      { message: 'Loose value', severity: 'warning' as const, start: 8, end: 9 },
+    ]);
+    const element = createPrompt({ value: 'select, x', language: 'sql', diagnostics });
+    await element.updateComplete;
+
+    await vi.waitFor(() =>
+      expect(element.shadowRoot?.querySelector('.diagnostic-error')).not.toBeNull(),
+    );
+    const error = element.shadowRoot?.querySelector('.diagnostic-error');
+    expect(error?.textContent).toBe('select');
+    expect(error?.getAttribute('title')).toBe('Unknown column');
+    expect(element.shadowRoot?.querySelector('.diagnostic-warning')?.textContent).toBe('x');
+
+    const status = element.shadowRoot?.querySelector<HTMLElement>('[part~="status"]');
+    expect(status?.textContent).toContain('Errors: 1');
+    expect(status?.textContent).toContain('Warnings: 1');
+    expect(status?.textContent).toContain('Unknown column');
+    expect(inputOf(element).getAttribute('aria-invalid')).toBe('true');
+    expect(inputOf(element).getAttribute('aria-describedby')).toBe(status?.id);
+  });
+
+  it('emits lm-diagnostic with normalized diagnostics', async () => {
+    const listener = vi.fn();
+    const element = createPrompt({
+      value: 'abc',
+      diagnostics: () => [{ message: 'Bad', start: 1, end: 99, severity: 'info' }],
+    });
+    element.addEventListener('lm-diagnostic', listener);
+    await element.updateComplete;
+
+    await vi.waitFor(() => expect(listener).toHaveBeenCalled());
+    const detail = listener.mock.lastCall?.[0]?.detail as {
+      diagnostics: Array<{ message: string; start: number; end: number }>;
+    };
+    expect(detail.diagnostics).toEqual([{ message: 'Bad', severity: 'info', start: 1, end: 3 }]);
+  });
+
+  it('ignores stale asynchronous diagnostics', async () => {
+    const pending: Array<(items: Array<{ message: string; start: number; end: number }>) => void> =
+      [];
+    const diagnostics = vi.fn(
+      () =>
+        new Promise<Array<{ message: string; start: number; end: number }>>((resolve) => {
+          pending.push(resolve);
+        }),
+    );
+    const element = createPrompt({ value: 'a', diagnostics });
+    await element.updateComplete;
+    element.refreshDiagnostics();
+    await vi.waitFor(() => expect(pending).toHaveLength(1));
+
+    element.value = 'ab';
+    await element.updateComplete;
+    element.refreshDiagnostics();
+    await vi.waitFor(() => expect(pending).toHaveLength(2));
+
+    pending[0]!([{ message: 'stale', start: 0, end: 1 }]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await element.updateComplete;
+    expect(element.shadowRoot?.querySelector('.diagnostic-error')).toBeNull();
+
+    pending[1]!([]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await element.updateComplete;
+    expect(element.shadowRoot?.querySelector('.diagnostic-error')).toBeNull();
+  });
+
+  it('clears diagnostics when the provider is removed and refreshes on demand', async () => {
+    const diagnostics = vi.fn(() => [{ message: 'Bad', start: 0, end: 1 }]);
+    const element = createPrompt({ value: 'abc', diagnostics });
+    await element.updateComplete;
+    await vi.waitFor(() =>
+      expect(element.shadowRoot?.querySelector('.diagnostic-error')).not.toBeNull(),
+    );
+
+    diagnostics.mockReturnValue([]);
+    element.refreshDiagnostics();
+    await vi.waitFor(() =>
+      expect(element.shadowRoot?.querySelector('.diagnostic-error')).toBeNull(),
+    );
+    expect(inputOf(element).hasAttribute('aria-invalid')).toBe(false);
+
+    element.diagnostics = () => [{ message: 'Again', start: 0, end: 1 }];
+    await element.updateComplete;
+    await vi.waitFor(() =>
+      expect(element.shadowRoot?.querySelector('.diagnostic-error')).not.toBeNull(),
+    );
+
+    element.diagnostics = undefined;
+    await element.updateComplete;
+    await vi.waitFor(() =>
+      expect(element.shadowRoot?.querySelector('.diagnostic-error')).toBeNull(),
+    );
   });
 });

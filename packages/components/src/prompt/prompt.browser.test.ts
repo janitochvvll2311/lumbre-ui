@@ -17,9 +17,13 @@ describe('lm-prompt in the browser', () => {
     const prompt = document.createElement('lm-prompt') as LmPrompt;
     prompt.prompt = '$';
     prompt.label = 'Shell command';
+    prompt.language = 'sql';
     prompt.value = 'select *\nfrom items';
+    prompt.diagnostics = () => [{ message: 'Unknown column', start: 0, end: 6 }];
     main.append(prompt);
     await prompt.updateComplete;
+    prompt.refreshDiagnostics();
+    await expect.poll(() => prompt.shadowRoot?.querySelector('.diagnostic-error')).not.toBeNull();
 
     for (const theme of ['light', 'dark'] as const) {
       document.documentElement.dataset.lmTheme = theme;
@@ -58,6 +62,11 @@ describe('lm-prompt in the browser', () => {
     input.dispatchEvent(shiftEnter);
     expect(shiftEnter.defaultPrevented).toBe(false);
     expect(submitted).toEqual([]);
+
+    input.value = 'select *\n';
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    await prompt.updateComplete;
+    expect(field.getBoundingClientRect().height).toBeGreaterThan(singleLine);
 
     input.value = 'select *\nfrom items';
     input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));

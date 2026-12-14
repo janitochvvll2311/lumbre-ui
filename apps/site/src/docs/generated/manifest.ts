@@ -9554,6 +9554,12 @@ export const components: ComponentDoc[] = [
     ],
     "properties": [
       {
+        "name": "diagnostics",
+        "type": "CodeDiagnosticProvider | undefined",
+        "default": "undefined",
+        "description": "Optional diagnostic provider, with the same contract as `lm-code-editor`.\n\nThe prompt owns no parser: it underlines the returned ranges and exposes a\nsummarized status. Providers own the message and its localization."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -9590,6 +9596,12 @@ export const components: ComponentDoc[] = [
         "description": "Prefix glyph or text, for example `$`."
       },
       {
+        "name": "resolvedLanguage",
+        "type": "string",
+        "default": "",
+        "description": "Resolved canonical language id."
+      },
+      {
         "name": "value",
         "type": "string",
         "default": "''",
@@ -9597,6 +9609,12 @@ export const components: ComponentDoc[] = [
       }
     ],
     "events": [
+      {
+        "name": "lm-diagnostic",
+        "type": "",
+        "default": "",
+        "description": "Emitted when diagnostics are recalculated. Detail: `{ diagnostics }`."
+      },
       {
         "name": "lm-input",
         "type": "",
@@ -9641,6 +9659,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Prefix glyph."
+      },
+      {
+        "name": "status",
+        "type": "",
+        "default": "",
+        "description": "Visually hidden diagnostic summary."
       }
     ],
     "cssProperties": []

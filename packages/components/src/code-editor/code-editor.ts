@@ -6,8 +6,9 @@ import { msg } from '@lumbre-ui/core/i18n';
 import { EditorShellElement } from '../editor/editor-shell.js';
 import { editorShellStyles } from '../editor/editor-shell.styles.js';
 import { getCodeLanguageLabel, resolveCodeLanguage } from '../code/language.js';
-import { displayOffset, renderGutter, tokenizeCode } from '../code/surface.js';
+import { displayOffset, renderGutter, renderTokenLines, tokenizeCode } from '../code/surface.js';
 import { resolveCodeHighlighter, type CodeHighlighter } from '../code/tokens.js';
+import { codeDiagnosticStyles } from '../code/diagnostic.styles.js';
 import { codeTokenStyles } from '../code/token.styles.js';
 import { resolveEditorShortcut } from '../editor/shortcuts.js';
 import {
@@ -181,7 +182,7 @@ const TYPING_WINDOW = 800;
  * @fires lm-error - Emitted when a requested adapter cannot mount.
  */
 export class LmCodeEditor extends EditorShellElement {
-  static styles = [editorShellStyles, codeTokenStyles, codeEditorStyles];
+  static styles = [editorShellStyles, codeTokenStyles, codeDiagnosticStyles, codeEditorStyles];
 
   static properties = {
     ...EditorShellElement.properties,
@@ -891,19 +892,7 @@ export class LmCodeEditor extends EditorShellElement {
   }
 
   private renderDecoratedLines(lines: readonly DecoratedCodeToken[][]) {
-    return html`${lines.map(
-      (line, index) =>
-        html`${line.map(
-          (token) =>
-            html`<span
-              class="token token-${token.type}${
-                token.severity ? ` diagnostic diagnostic-${token.severity}` : ''
-              }"
-              title=${token.severity ? (token.message ?? nothing) : nothing}
-              >${token.value}</span
-            >`,
-        )}${index < lines.length - 1 ? '\n' : ''}`,
-    )}`;
+    return renderTokenLines(lines);
   }
 
   private scheduleDiagnostics(): void {
