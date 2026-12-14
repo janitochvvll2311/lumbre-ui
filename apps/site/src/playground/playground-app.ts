@@ -1,6 +1,5 @@
 import { ReorderGesture, resolveViewport, type ViewportMode } from '@lumbre-ui/core';
 import type { CodeCompletionItem } from '@lumbre-ui/components/code-editor';
-import type { ConsoleLevel } from '@lumbre-ui/components/console';
 import type {
   LmAccordion,
   LmAlert,
@@ -1304,19 +1303,7 @@ const demos = `
     <section class="section" data-page="console">
       <h2>Console</h2>
       <div class="demo-controls">
-        <lm-select id="console-level" label="Level" value="info">
-          <option value="info">Info</option>
-          <option value="success">Success</option>
-          <option value="warning">Warning</option>
-          <option value="error">Error</option>
-        </lm-select>
-        <lm-select id="console-sample" label="Line" value="build">
-          <option value="build">Build finished</option>
-          <option value="tests">Tests passed</option>
-          <option value="warning">Snapshot outdated</option>
-          <option value="error">Missing export</option>
-        </lm-select>
-        <lm-button id="console-write" variant="outline">Write</lm-button>
+        <lm-button id="console-write" variant="outline">Write sample</lm-button>
         <lm-button id="console-clear" variant="outline">Clear</lm-button>
       </div>
       <lm-console
@@ -4634,17 +4621,8 @@ markdownSample?.addEventListener('lm-change', updateMarkdownDemo);
 updateMarkdownDemo();
 
 const consoleDemo = document.querySelector<LmConsole>('#console-demo');
-const consoleLevel = document.querySelector<LmSelect>('#console-level');
-const consoleSample = document.querySelector<LmSelect>('#console-sample');
 const consoleWrite = document.querySelector<LmButton>('#console-write');
 const consoleClear = document.querySelector<LmButton>('#console-clear');
-
-const CONSOLE_LINES = {
-  build: 'Build finished',
-  tests: 'Tests passed',
-  warning: 'Snapshot outdated',
-  error: 'Missing export',
-} as const;
 
 if (consoleDemo) {
   consoleDemo.lines = [
@@ -4656,11 +4634,7 @@ if (consoleDemo) {
 }
 
 consoleWrite?.addEventListener('click', () => {
-  const key = consoleSample?.value as keyof typeof CONSOLE_LINES | undefined;
-  consoleDemo?.write(
-    CONSOLE_LINES[key ?? 'build'],
-    (consoleLevel?.value ?? 'info') as ConsoleLevel,
-  );
+  consoleDemo?.write('Sample line', 'info');
 });
 consoleClear?.addEventListener('click', () => consoleDemo?.clear());
 
