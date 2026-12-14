@@ -444,6 +444,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-sparkline",
+    "path": "packages/components/dist/sparkline/index.js",
+    "limit": "4 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-spinner",
     "path": "packages/components/dist/spinner/index.js",
     "limit": "2 kB",

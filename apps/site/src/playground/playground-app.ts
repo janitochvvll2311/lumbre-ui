@@ -130,6 +130,7 @@ const loaders: Record<string, () => Promise<SectionModule>> = {
   select: () => import('./sections/select.js'),
   skeleton: () => import('./sections/skeleton.js'),
   slider: () => import('./sections/slider.js'),
+  sparkline: () => import('./sections/sparkline.js'),
   spinner: () => import('./sections/spinner.js'),
   switch: () => import('./sections/switch.js'),
   table: () => import('./sections/table.js'),

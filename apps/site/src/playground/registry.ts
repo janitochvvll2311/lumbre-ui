@@ -69,6 +69,11 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
       { id: 'tree', title: 'Tree', description: 'Árbol expandible y navegable.' },
       { id: 'table', title: 'Table', description: 'Tabla con columnas, orden y sticky header.' },
       { id: 'chart', title: 'Chart', description: 'Gráficos accesibles con renderers opt-in.' },
+      {
+        id: 'sparkline',
+        title: 'Sparkline',
+        description: 'Tendencia compacta inline con estados de vacío y error.',
+      },
       { id: 'card', title: 'Card', description: 'Superficie con cabecera, cuerpo y pie.' },
       { id: 'empty-state', title: 'Empty state', description: 'Estado vacío con acciones.' },
       { id: 'skeleton', title: 'Skeleton', description: 'Placeholders de carga.' },

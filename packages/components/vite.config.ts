@@ -153,6 +153,7 @@ export default defineConfig({
         'select/index': fileURLToPath(new URL('./src/select/index.ts', import.meta.url)),
         'skeleton/index': fileURLToPath(new URL('./src/skeleton/index.ts', import.meta.url)),
         'slider/index': fileURLToPath(new URL('./src/slider/index.ts', import.meta.url)),
+        'sparkline/index': fileURLToPath(new URL('./src/sparkline/index.ts', import.meta.url)),
         'spinner/index': fileURLToPath(new URL('./src/spinner/index.ts', import.meta.url)),
         'switch/index': fileURLToPath(new URL('./src/switch/index.ts', import.meta.url)),
         'table/index': fileURLToPath(new URL('./src/table/index.ts', import.meta.url)),

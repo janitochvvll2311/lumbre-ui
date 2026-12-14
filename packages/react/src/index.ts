@@ -60,6 +60,7 @@ export { Scrollbar } from './scrollbar.js';
 export { Select } from './select.js';
 export { Skeleton } from './skeleton.js';
 export { Slider } from './slider.js';
+export { Sparkline } from './sparkline.js';
 export { Spinner } from './spinner.js';
 export { Switch } from './switch.js';
 export { Tab } from './tab.js';

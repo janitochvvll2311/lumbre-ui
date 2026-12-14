@@ -136,6 +136,11 @@ export const SSR_FIXTURE_MANIFEST: Record<string, SsrFixtureManifest> = {
   terminal: { tag: 'lm-terminal', entry: 'terminal' },
   tab: { tag: 'lm-tab', entry: 'tabs' },
   textarea: { tag: 'lm-textarea', entry: 'textarea' },
+  sparkline: {
+    tag: 'lm-sparkline',
+    entry: 'sparkline',
+    properties: { values: [10, 20, 15, 30, 25] },
+  },
   'time-list': { tag: 'lm-time-list', entry: 'time-list' },
   'time-picker': { tag: 'lm-time-picker', entry: 'time-picker' },
   'timezone-list': { tag: 'lm-timezone-list', entry: 'timezone-list' },
