@@ -1,12 +1,21 @@
-import { html, type PropertyValues } from 'lit';
+import { html, nothing, type PropertyValues } from 'lit';
 import { live } from 'lit/directives/live.js';
-import { defineElement, LumbreElement } from '@lumbre-ui/core';
+import { createId, defineElement, LumbreElement } from '@lumbre-ui/core';
 import { LocalPromptHistory, type PromptHistory } from '@lumbre-ui/core/history';
 import { msg } from '@lumbre-ui/core/i18n';
 import { resolveCodeLanguage } from '../code/language.js';
 import { renderTokenLines, tokenizeCode } from '../code/surface.js';
+import { codeDiagnosticStyles } from '../code/diagnostic.styles.js';
 import { codeTokenStyles } from '../code/token.styles.js';
 import { resolveCodeHighlighter } from '../code/tokens.js';
+import {
+  decorateCodeLines,
+  normalizeCodeDiagnostics,
+  type CodeDiagnostic,
+  type CodeDiagnosticEventDetail,
+  type CodeDiagnosticProvider,
+  type CodeDiagnosticSeverity,
+} from '../code-editor/diagnostic.js';
 import { promptStyles } from './prompt.styles.js';
 
 /** Detail of `lm-input`. */
@@ -39,13 +48,16 @@ export interface PromptSubmitDetail {
  * @part field - Input and highlight wrapper.
  * @part highlight - Highlighted value overlay.
  * @part input - Native textarea.
+ * @part status - Visually hidden diagnostic summary.
  *
  * @fires lm-input - Emitted on every edit. Detail: `{ value }`.
  * @fires lm-submit - Emitted on Enter. Detail: `{ value }`. Cancel it to keep
  * the value in the input.
+ * @fires lm-diagnostic - Emitted when diagnostics are recalculated. Detail:
+ * `{ diagnostics }`.
  */
 export class LmPrompt extends LumbreElement {
-  static styles = [codeTokenStyles, promptStyles];
+  static styles = [codeTokenStyles, codeDiagnosticStyles, promptStyles];
 
   static properties = {
     value: { type: String },
@@ -54,6 +66,7 @@ export class LmPrompt extends LumbreElement {
     label: { type: String },
     history: { attribute: false },
     historyLimit: { attribute: 'history-limit', type: Number },
+    diagnostics: { attribute: false },
     disabled: { type: Boolean, reflect: true },
   };
 
@@ -69,6 +82,13 @@ export class LmPrompt extends LumbreElement {
   declare history: PromptHistory | undefined;
   /** Maximum local history entries. Defaults to `100`. */
   declare historyLimit: number;
+  /**
+   * Optional diagnostic provider, with the same contract as `lm-code-editor`.
+   *
+   * The prompt owns no parser: it underlines the returned ranges and exposes a
+   * summarized status. Providers own the message and its localization.
+   */
+  declare diagnostics: CodeDiagnosticProvider | undefined;
   /** Disables editing and history navigation. */
   declare disabled: boolean;
 
@@ -77,6 +97,10 @@ export class LmPrompt extends LumbreElement {
   private cursor = 0;
   private draft = '';
   private composing = false;
+  private diagnosticItems: CodeDiagnostic[] = [];
+  private diagnosticToken = 0;
+  private diagnosticTimer: ReturnType<typeof setTimeout> | undefined;
+  private readonly diagnosticSummaryId = createId('lm-prompt-diagnostics');
 
   constructor() {
     super();
@@ -86,7 +110,13 @@ export class LmPrompt extends LumbreElement {
     this.label = '';
     this.history = undefined;
     this.historyLimit = 100;
+    this.diagnostics = undefined;
     this.disabled = false;
+  }
+
+  /** Resolved canonical language id. */
+  get resolvedLanguage(): string {
+    return resolveCodeLanguage({ language: this.language });
   }
 
   /**
@@ -134,6 +164,15 @@ export class LmPrompt extends LumbreElement {
   /** Focuses the input. */
   override focus(options?: FocusOptions): void {
     this.input?.focus(options);
+  }
+
+  /** Runs the diagnostic provider immediately and refreshes the overlay. */
+  refreshDiagnostics(): void {
+    if (this.diagnosticTimer) {
+      clearTimeout(this.diagnosticTimer);
+      this.diagnosticTimer = undefined;
+    }
+    void this.requestDiagnostics();
   }
 
   private get historySource(): PromptHistory {
@@ -263,25 +302,121 @@ export class LmPrompt extends LumbreElement {
       this.unsubscribe = this.historySource.subscribe?.(this.resetNavigation);
       this.resetNavigation();
     }
+    if (changed.has('value') || changed.has('language') || changed.has('diagnostics')) {
+      this.scheduleDiagnostics();
+    }
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.unsubscribe?.();
     this.unsubscribe = undefined;
+    this.diagnosticToken += 1;
+    if (this.diagnosticTimer) {
+      clearTimeout(this.diagnosticTimer);
+      this.diagnosticTimer = undefined;
+    }
+  }
+
+  private countDiagnostics(severity: CodeDiagnosticSeverity): number {
+    return this.diagnosticItems.filter((diagnostic) => diagnostic.severity === severity).length;
+  }
+
+  private diagnosticSummary(): string {
+    if (this.diagnosticItems.length === 0) return '';
+
+    const counts: string[] = [];
+    const errors = this.countDiagnostics('error');
+    const warnings = this.countDiagnostics('warning');
+    const info = this.countDiagnostics('info');
+    if (errors > 0) counts.push(`${msg('Errors', { id: 'codeEditor.errors' })}: ${errors}`);
+    if (warnings > 0) {
+      counts.push(`${msg('Warnings', { id: 'codeEditor.warnings' })}: ${warnings}`);
+    }
+    if (info > 0) counts.push(`${msg('Info', { id: 'codeEditor.info' })}: ${info}`);
+
+    const first = this.diagnosticItems[0];
+    return first ? `${counts.join('. ')}. ${first.message}` : counts.join('. ');
+  }
+
+  /**
+   * Debounces the provider so typing does not run a parser on every keystroke.
+   * Every call invalidates a pending response.
+   */
+  private scheduleDiagnostics(): void {
+    this.diagnosticToken += 1;
+    if (this.diagnosticTimer) clearTimeout(this.diagnosticTimer);
+
+    if (!this.diagnostics) {
+      const hadDiagnostics = this.diagnosticItems.length > 0;
+      this.diagnosticItems = [];
+      if (hadDiagnostics) {
+        this.emit('lm-diagnostic', {
+          diagnostics: [],
+        } satisfies CodeDiagnosticEventDetail);
+        this.requestUpdate();
+      }
+      return;
+    }
+
+    this.diagnosticTimer = setTimeout(() => {
+      this.diagnosticTimer = undefined;
+      void this.requestDiagnostics();
+    }, 150);
+  }
+
+  private async requestDiagnostics(): Promise<void> {
+    const provider = this.diagnostics;
+    if (!provider) return;
+
+    const value = this.value;
+    const language = this.resolvedLanguage;
+    const token = (this.diagnosticToken += 1);
+    let result: readonly CodeDiagnostic[] | Promise<readonly CodeDiagnostic[]>;
+
+    try {
+      result = provider({ value, language });
+    } catch {
+      result = [];
+    }
+
+    let items: readonly CodeDiagnostic[];
+    try {
+      items = await Promise.resolve(result);
+    } catch {
+      items = [];
+    }
+
+    if (
+      token !== this.diagnosticToken ||
+      value !== this.value ||
+      language !== this.resolvedLanguage
+    )
+      return;
+
+    this.diagnosticItems = normalizeCodeDiagnostics(items, value);
+    this.emit('lm-diagnostic', {
+      diagnostics: this.diagnosticItems,
+    } satisfies CodeDiagnosticEventDetail);
+    this.requestUpdate();
   }
 
   private renderHighlight() {
-    const language = resolveCodeLanguage({ language: this.language });
+    const language = this.resolvedLanguage;
     const lines = tokenizeCode(this.value, resolveCodeHighlighter(language), language);
+    const highlight =
+      this.diagnosticItems.length > 0 ? decorateCodeLines(lines, this.diagnosticItems) : lines;
     return [
-      renderTokenLines(lines),
+      renderTokenLines(highlight),
       // Keeps the last empty line when the value ends with a newline.
       html`<span aria-hidden="true">${'\u200b'}</span>`,
     ];
   }
 
   protected render() {
+    const summary = this.diagnosticSummary();
+    const invalid = this.countDiagnostics('error') > 0;
+
     return html`<div part="base" class="base">
       <span part="prompt" class="prompt" aria-hidden="true">${this.prompt}</span>
       <div part="field" class="field">
@@ -290,6 +425,14 @@ export class LmPrompt extends LumbreElement {
           class="highlight"
           aria-hidden="true"
         ><code>${this.renderHighlight()}</code></pre>
+        <span
+          part="status"
+          id=${this.diagnosticSummaryId}
+          class="status"
+          aria-live="polite"
+          aria-atomic="true"
+          >${summary}</span
+        >
         <textarea
           part="input"
           class="input"
@@ -302,6 +445,8 @@ export class LmPrompt extends LumbreElement {
           autocorrect="off"
           enterkeyhint="send"
           aria-label=${this.label || msg('Command line', { id: 'prompt.label' })}
+          aria-invalid=${invalid ? 'true' : nothing}
+          aria-describedby=${summary ? this.diagnosticSummaryId : nothing}
           @input=${this.handleInput}
           @keydown=${this.handleKeyDown}
           @scroll=${this.handleScroll}

@@ -103,12 +103,32 @@ export function tokenizeCode(
   return lines.map(mergeTokens);
 }
 
+/** Severity used to underline a token fragment. */
+export type SurfaceDiagnosticSeverity = 'error' | 'warning' | 'info';
+
+/** A token optionally decorated with a diagnostic. */
+export interface DecoratedSurfaceToken extends CodeToken {
+  /** Highest severity covering this fragment. */
+  severity?: SurfaceDiagnosticSeverity;
+  /** Message of the diagnostic that produced the underline. */
+  message?: string;
+}
+
 /** Renders token lines inside a `<pre><code>` surface. */
-export function renderTokenLines(lines: readonly CodeLine[]): TemplateResult {
+export function renderTokenLines(
+  lines: readonly (readonly DecoratedSurfaceToken[])[],
+): TemplateResult {
   return html`${lines.map(
     (line, index) =>
       html`${line.map(
-        (token) => html`<span class="token token-${token.type}">${token.value}</span>`,
+        (token) =>
+          html`<span
+            class="token token-${token.type}${
+              token.severity ? ` diagnostic diagnostic-${token.severity}` : ''
+            }"
+            title=${token.severity ? (token.message ?? nothing) : nothing}
+            >${token.value}</span
+          >`,
       )}${index < lines.length - 1 ? '\n' : ''}`,
   )}`;
 }

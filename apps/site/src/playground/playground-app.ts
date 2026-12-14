@@ -1,5 +1,5 @@
 import { ReorderGesture, resolveViewport, type ViewportMode } from '@lumbre-ui/core';
-import type { CodeCompletionItem } from '@lumbre-ui/components/code-editor';
+import type { CodeCompletionItem, CodeDiagnostic } from '@lumbre-ui/components/code-editor';
 import type {
   LmAccordion,
   LmAlert,
@@ -1335,6 +1335,18 @@ const demos = `
         style="margin-block-start: var(--lm-space-4)"
       ></lm-prompt>
       <p id="prompt-status" class="muted"></p>
+      <p class="muted">
+        SQL REPL composition with diagnostics: the provider underlines unclosed strings and dangling
+        commas. Try <code>select 'oops</code> or <code>select 1,</code>. The prompt owns no parser.
+      </p>
+      <lm-prompt
+        id="prompt-sql"
+        prompt="sql&gt;"
+        language="sql"
+        label="SQL statement"
+        style="margin-block-start: var(--lm-space-4)"
+      ></lm-prompt>
+      <p id="prompt-sql-status" class="muted"></p>
     </section>
 
     <section class="section" data-page="terminal">
@@ -4704,6 +4716,45 @@ if (promptDemo) {
       const detail = (event as CustomEvent<{ value: string }>).detail;
       promptStatus.textContent = `Submitted ${detail.value.length} characters`;
     }
+  });
+}
+
+const promptSql = document.querySelector<LmPrompt>('#prompt-sql');
+const promptSqlStatus = document.querySelector<HTMLElement>('#prompt-sql-status');
+
+if (promptSql) {
+  promptSql.diagnostics = ({ value }) => {
+    const diagnostics: CodeDiagnostic[] = [];
+    const quote = value.lastIndexOf("'");
+    if (quote >= 0 && value.slice(0, quote).split("'").length % 2 === 1) {
+      diagnostics.push({
+        message: 'Unclosed string literal',
+        start: quote,
+        end: value.length,
+      });
+    }
+
+    const trailing = value.match(/,\s*$/);
+    if (trailing) {
+      const start = value.length - trailing[0].length;
+      diagnostics.push({
+        message: 'Dangling comma',
+        severity: 'warning',
+        start,
+        end: start + 1,
+      });
+    }
+
+    return diagnostics;
+  };
+
+  promptSql.addEventListener('lm-diagnostic', (event) => {
+    if (!promptSqlStatus) return;
+    const detail = (event as CustomEvent<{ diagnostics: readonly unknown[] }>).detail;
+    promptSqlStatus.textContent =
+      detail.diagnostics.length === 0
+        ? 'No diagnostics'
+        : `${detail.diagnostics.length} diagnostic${detail.diagnostics.length === 1 ? '' : 's'}`;
   });
 }
 

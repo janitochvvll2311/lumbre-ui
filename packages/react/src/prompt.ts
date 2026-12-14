@@ -11,5 +11,6 @@ export const Prompt = createComponent({
   events: {
     onLmInput: 'lm-input',
     onLmSubmit: 'lm-submit',
+    onLmDiagnostic: 'lm-diagnostic',
   },
 });

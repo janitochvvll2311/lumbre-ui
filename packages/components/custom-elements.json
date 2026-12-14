@@ -9145,7 +9145,7 @@
             {
               "name": "lines",
               "type": {
-                "text": "readonly CodeLine[]"
+                "text": "readonly (readonly DecoratedSurfaceToken[])[]"
               }
             }
           ],
@@ -29638,6 +29638,10 @@
             {
               "description": "Native textarea.",
               "name": "input"
+            },
+            {
+              "description": "Visually hidden diagnostic summary.",
+              "name": "status"
             }
           ],
           "members": [
@@ -29708,6 +29712,16 @@
             },
             {
               "kind": "field",
+              "name": "diagnostics",
+              "privacy": "public",
+              "type": {
+                "text": "CodeDiagnosticProvider | undefined"
+              },
+              "description": "Optional diagnostic provider, with the same contract as `lm-code-editor`.\n\nThe prompt owns no parser: it underlines the returned ranges and exposes a\nsummarized status. Providers own the message and its localization.",
+              "default": "undefined"
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "privacy": "public",
               "type": {
@@ -29760,6 +29774,47 @@
               },
               "privacy": "private",
               "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "diagnosticItems",
+              "type": {
+                "text": "CodeDiagnostic[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "diagnosticToken",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "diagnosticTimer",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "diagnosticSummaryId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "resolvedLanguage",
+              "type": {
+                "text": "string"
+              },
+              "description": "Resolved canonical language id.",
+              "readonly": true
             },
             {
               "kind": "method",
@@ -29819,6 +29874,16 @@
                 }
               ],
               "description": "Focuses the input."
+            },
+            {
+              "kind": "method",
+              "name": "refreshDiagnostics",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Runs the diagnostic provider immediately and refreshes the overlay."
             },
             {
               "kind": "field",
@@ -29970,6 +30035,55 @@
             },
             {
               "kind": "method",
+              "name": "countDiagnostics",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "severity",
+                  "type": {
+                    "text": "CodeDiagnosticSeverity"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "diagnosticSummary",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "scheduleDiagnostics",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Debounces the provider so typing does not run a parser on every keystroke.\nEvery call invalidates a pending response."
+            },
+            {
+              "kind": "method",
+              "name": "requestDiagnostics",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "renderHighlight",
               "privacy": "private"
             }
@@ -29982,6 +30096,10 @@
             {
               "description": "Emitted on Enter. Detail: `{ value }`. Cancel it to keep the value in the input.",
               "name": "lm-submit"
+            },
+            {
+              "description": "Emitted when diagnostics are recalculated. Detail: `{ diagnostics }`.",
+              "name": "lm-diagnostic"
             }
           ],
           "attributes": [
