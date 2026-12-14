@@ -105,6 +105,7 @@ export class LmSparkline extends LumbreElement {
     }
     if (typeof this.min === 'number' && Number.isFinite(this.min)) low = this.min;
     if (typeof this.max === 'number' && Number.isFinite(this.max)) high = this.max;
+    if (low > high) [low, high] = [high, low];
     if (low === high) {
       const padding = Math.abs(low) > 1 ? Math.abs(low) * 0.1 : 1;
       low -= padding;
@@ -122,6 +123,7 @@ export class LmSparkline extends LumbreElement {
       domain: [domainMin, domainMax],
       range: [HEIGHT - PADDING, PADDING],
     });
+    const baseline = y.map(Math.min(domainMax, Math.max(domainMin, 0)));
     const count = points.length;
     const type = normalizeType(this.type);
 
@@ -131,11 +133,10 @@ export class LmSparkline extends LumbreElement {
         range: [PADDING, WIDTH - PADDING],
         padding: 0.2,
       });
-      const zero = y.map(0);
       return svg`${points.map((point, index) => {
         const valueY = y.map(point.y);
-        const top = Math.min(valueY, zero);
-        const height = Math.abs(valueY - zero);
+        const top = Math.min(valueY, baseline);
+        const height = Math.abs(valueY - baseline);
         return svg`<rect
           part="mark"
           class="bar"
@@ -165,7 +166,7 @@ export class LmSparkline extends LumbreElement {
     }
     const path =
       this.type === 'area'
-        ? `${line} L${round(coords[count - 1]!.x)} ${round(y.map(0))} L${round(coords[0]!.x)} ${round(y.map(0))} Z`
+        ? `${line} L${round(coords[count - 1]!.x)} ${round(baseline)} L${round(coords[0]!.x)} ${round(baseline)} Z`
         : line;
     return svg`<path part="mark" class=${this.type === 'area' ? 'area' : 'line'} d=${path}></path>`;
   }

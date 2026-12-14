@@ -57,7 +57,10 @@ player.src = 'https://example.com/live.m3u8';
 
 DASH uses `dashMediaAdapter()` from
 `@lumbre-ui/components/media-player/dash`. Install `hls.js` or `dashjs` as a
-peer when the matching adapter is used.
+peer when the matching adapter is used. The playground Media player page has a
+source selector for native MP4, HLS and DASH with public demo streams; it
+displays quality changes and adapter errors so streaming can be validated
+without extra setup.
 
 ## API
 
@@ -81,8 +84,9 @@ peer when the matching adapter is used.
 | —             | `qualities`   | `readonly MediaQualityLevel[]` | `[]`       | Levels reported by the adapter       |
 | `quality`     | `quality`     | `number`                       | `-1`       | Selected level or `-1` for automatic |
 
-Parts: `base`, `media`, `controls`, `play`, `time`, `progress`, `volume`, `mute`,
-`chapters`, `chapter`, `captions`, `quality`, `fullscreen`, `message`.
+Parts: `base`, `stage`, `media`, `overlay`, `controls`, `play`, `time`, `progress`,
+`volume`, `mute`, `chapters`, `chapter`, `captions`, `quality`, `fullscreen`,
+`message`, `loading`.
 
 CSS custom properties: `--lm-media-bg`, `--lm-media-fg`, `--lm-media-border`,
 `--lm-media-radius`, `--lm-media-accent`, `--lm-media-max-block`, `--lm-media-font`.
@@ -98,6 +102,14 @@ Events:
 
 The player does not persist preferences and does not select a source by itself;
 the application assigns `src` and optionally an adapter.
+
+## Mobile and touch
+
+- Controls use 44px touch targets, a full-width seek bar below 30rem and a
+  centered play overlay on paused video.
+- Volume and captions/chapter/quality selectors rearrange through container
+  queries; the page never scrolls horizontally on narrow screens.
+- Fullscreen uses the Fullscreen API and falls back to iOS video fullscreen.
 
 ## Accessibility
 

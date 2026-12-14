@@ -2,15 +2,16 @@
 import '@lumbre-ui/components/map';
 import '@lumbre-ui/components/select';
 import type { LmMap, LmSelect } from '@lumbre-ui/components';
-import type { MapAdapter, MapMarker } from '@lumbre-ui/components/map';
+import type { MapAdapter, MapLayer, MapMarker } from '@lumbre-ui/components/map';
+import { maplibreMapAdapter } from '@lumbre-ui/components/map/maplibre';
 
 const markup = `
     <section class="section" data-page="map">
       <h2>Map</h2>
       <p class="muted">
         Superficie de mapa agnóstica: el elemento aporta controles, atribución y lista accesible de
-        marcadores. El motor se asigna con un adapter opt-in; aquí se usa un adapter de
-        demostración sin dependencias.
+        marcadores. Por defecto se integra MapLibre GL JS con teselas de OpenStreetMap mediante el
+        adapter opt-in; también hay un adapter de demostración sin red.
       </p>
       <lm-map
         id="map-demo"
@@ -24,6 +25,10 @@ const markup = `
     <section class="section" data-page="map">
       <h2>Configuration</h2>
       <div class="demo-controls">
+        <lm-select id="map-adapter" label="Adapter" value="maplibre">
+          <option value="maplibre">MapLibre + OpenStreetMap</option>
+          <option value="demo">Demo adapter (no network)</option>
+        </lm-select>
         <lm-select id="map-zoom" label="Zoom" value="5">
           <option value="3">3</option>
           <option value="5">5</option>
@@ -74,10 +79,10 @@ function demoMapAdapter(): MapAdapter {
 
       const render = (): void => {
         markerLayer.replaceChildren();
-        const scale = 2 ** (view.zoom - 5);
+        const scale = 0.2 * 2 ** (view.zoom - 5);
         for (const marker of markers) {
-          const left = 50 + ((marker.lng - view.center[0]) * 8) / scale;
-          const top = 50 - ((marker.lat - view.center[1]) * 8) / scale;
+          const left = 50 + (marker.lng - view.center[0]) * scale;
+          const top = 50 - (marker.lat - view.center[1]) * scale;
           if (left < 0 || left > 100 || top < 0 || top > 100) continue;
           const button = doc.createElement('button');
           button.type = 'button';
@@ -117,6 +122,7 @@ export function render(): string {
 
 export function setup(): void {
   const mapDemo = document.querySelector<LmMap>('#map-demo');
+  const mapAdapter = document.querySelector<LmSelect>('#map-adapter');
   const mapZoom = document.querySelector<LmSelect>('#map-zoom');
   const mapMarkers = document.querySelector<LmSelect>('#map-markers');
   const mapControls = document.querySelector<LmSelect>('#map-controls');
@@ -127,13 +133,31 @@ export function setup(): void {
 
   const ALL_MARKERS: readonly MapMarker[] = [
     { id: 'madrid', lng: -3.7, lat: 40.4, label: 'Madrid' },
-    { id: 'sydney', lng: 151.2, lat: -33.9, label: 'Sydney' },
-    { id: 'lima', lng: -77.0, lat: -12.0, label: 'Lima' },
     { id: 'barcelona', lng: 2.17, lat: 41.38, label: 'Barcelona' },
+    { id: 'lisboa', lng: -9.14, lat: 38.72, label: 'Lisbon' },
+    { id: 'paris', lng: 2.35, lat: 48.86, label: 'Paris' },
   ];
+  const IBERIA_LAYER: MapLayer = {
+    id: 'iberia',
+    data: {
+      type: 'Polygon',
+      coordinates: [
+        [
+          [-9.5, 36.8],
+          [-9.5, 43.8],
+          [3.3, 43.8],
+          [3.3, 36.8],
+          [-9.5, 36.8],
+        ],
+      ],
+    },
+    color: '#4666e0',
+    opacity: 0.18,
+  };
 
   mapDemo.center = [-3.7, 40.4];
-  mapDemo.adapter = demoMapAdapter();
+  mapDemo.zoom = 4;
+  mapDemo.layers = [IBERIA_LAYER];
   mapDemo.addEventListener('lm-marker-click', (event) => {
     const detail = (event as CustomEvent<{ marker: MapMarker }>).detail;
     if (mapStatus) mapStatus.textContent = `marker · ${detail.marker.label ?? detail.marker.id}`;
@@ -147,9 +171,19 @@ export function setup(): void {
     }
   });
 
+  function applyAdapter(): void {
+    if (!mapDemo) return;
+    const adapter = mapAdapter?.value === 'demo' ? 'demo' : 'maplibre';
+    mapDemo.adapter = adapter === 'demo' ? demoMapAdapter() : maplibreMapAdapter();
+    if (mapStatus) {
+      mapStatus.textContent =
+        adapter === 'demo' ? 'adapter · demo' : 'adapter · maplibre · OpenStreetMap';
+    }
+  }
+
   function updateMapDemo(): void {
     if (!mapDemo) return;
-    const zoom = Number(mapZoom?.value ?? 5);
+    const zoom = Number(mapZoom?.value ?? 4);
     mapDemo.zoom = zoom;
     mapDemo.controls = mapControls?.value !== 'no';
     mapDemo.interactive = mapInteractive?.value !== 'no';
@@ -167,9 +201,10 @@ export function setup(): void {
     }
   }
 
+  mapAdapter?.addEventListener('lm-change', applyAdapter);
   for (const select of [mapZoom, mapMarkers, mapControls, mapInteractive]) {
     select?.addEventListener('lm-change', updateMapDemo);
   }
+  applyAdapter();
   updateMapDemo();
-  if (mapStatus) mapStatus.textContent = 'adapter · demo';
 }

@@ -28,6 +28,22 @@ function sourceAliases() {
       replacement: source('components/src/terminal/xterm.ts'),
     },
     {
+      find: '@lumbre-ui/components/media-player/hls',
+      replacement: source('components/src/media-player/hls.ts'),
+    },
+    {
+      find: '@lumbre-ui/components/media-player/dash',
+      replacement: source('components/src/media-player/dash.ts'),
+    },
+    {
+      find: '@lumbre-ui/components/map/maplibre',
+      replacement: source('components/src/map/maplibre.ts'),
+    },
+    {
+      find: '@lumbre-ui/components/map/geocoding',
+      replacement: source('components/src/map/geocoding.ts'),
+    },
+    {
       find: /^@lumbre-ui\/components\/(.+)$/,
       replacement: source('components/src/$1/index.ts'),
     },

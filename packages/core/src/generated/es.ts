@@ -145,6 +145,7 @@
 'media.hls.missing': `Instala hls.js para usar el adaptador HLS.`,
 'media.hls.unsupported': `La reproducción HLS no es compatible con este navegador.`,
 'media.label': `Reproductor multimedia`,
+'media.loading': `Cargando contenido multimedia`,
 'media.mute': `Silenciar`,
 'media.pause': `Pausar`,
 'media.play': `Reproducir`,

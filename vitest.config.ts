@@ -35,6 +35,30 @@ export default defineConfig({
         ),
       },
       {
+        find: '@lumbre-ui/components/media-player/hls',
+        replacement: fileURLToPath(
+          new URL('./packages/components/src/media-player/hls.ts', import.meta.url),
+        ),
+      },
+      {
+        find: '@lumbre-ui/components/media-player/dash',
+        replacement: fileURLToPath(
+          new URL('./packages/components/src/media-player/dash.ts', import.meta.url),
+        ),
+      },
+      {
+        find: '@lumbre-ui/components/map/maplibre',
+        replacement: fileURLToPath(
+          new URL('./packages/components/src/map/maplibre.ts', import.meta.url),
+        ),
+      },
+      {
+        find: '@lumbre-ui/components/map/geocoding',
+        replacement: fileURLToPath(
+          new URL('./packages/components/src/map/geocoding.ts', import.meta.url),
+        ),
+      },
+      {
         find: /^@lumbre-ui\/components\/(.+)$/,
         replacement: fileURLToPath(
           new URL('./packages/components/src/$1/index.ts', import.meta.url),

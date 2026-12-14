@@ -27788,8 +27788,16 @@
               "name": "base"
             },
             {
+              "description": "Media and overlay wrapper.",
+              "name": "stage"
+            },
+            {
               "description": "The native video or audio element.",
               "name": "media"
+            },
+            {
+              "description": "Large play button over a paused video.",
+              "name": "overlay"
             },
             {
               "description": "The custom control bar.",
@@ -27838,6 +27846,10 @@
             {
               "description": "Error message.",
               "name": "message"
+            },
+            {
+              "description": "Loading status message.",
+              "name": "loading"
             }
           ],
           "members": [

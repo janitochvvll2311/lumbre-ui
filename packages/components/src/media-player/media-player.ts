@@ -42,7 +42,9 @@ function formatTime(seconds: number): string {
  * @customElement lm-media-player
  *
  * @part base - The player wrapper.
+ * @part stage - Media and overlay wrapper.
  * @part media - The native video or audio element.
+ * @part overlay - Large play button over a paused video.
  * @part controls - The custom control bar.
  * @part play - Play/pause button.
  * @part time - Current and total time.
@@ -55,6 +57,7 @@ function formatTime(seconds: number): string {
  * @part quality - Streaming quality selector.
  * @part fullscreen - Fullscreen button.
  * @part message - Error message.
+ * @part loading - Loading status message.
  *
  * @cssprop --lm-media-bg - Surface background behind the media.
  * @cssprop --lm-media-fg - Surface foreground.
@@ -431,8 +434,13 @@ export class LmMediaPlayer extends LumbreElement {
 
   private toggleFullscreen(): void {
     const base = this.renderRoot.querySelector<HTMLElement>('[part="base"]');
-    if (!base?.requestFullscreen) return;
-    void base.requestFullscreen().catch(() => undefined);
+    if (base?.requestFullscreen) {
+      void base.requestFullscreen().catch(() => undefined);
+      return;
+    }
+    const media = this.mediaElement() as
+      (HTMLMediaElement & { webkitEnterFullscreen?: () => void }) | null;
+    media?.webkitEnterFullscreen?.();
   }
 
   private renderTracks() {
@@ -507,136 +515,153 @@ export class LmMediaPlayer extends LumbreElement {
       : msg('Mute', { id: 'media.mute' });
     const timeText = `${formatTime(this.currentTime)} / ${formatTime(this.duration)}`;
     const chapter = this.chapters[this.chapterIndex] ?? null;
+    const hasExtras =
+      this.chapters.length > 0 || this.tracks.length > 0 || this.qualities.length > 0 || chapter;
     return html`<div part="controls" class="controls">
-      <button
-        part="play"
-        class="control"
-        type="button"
-        aria-label=${playLabel}
-        @click=${() => this.togglePlay()}
-      >
+      <div class="transport">
+        <button
+          part="play"
+          class="control"
+          type="button"
+          aria-label=${playLabel}
+          @click=${() => this.togglePlay()}
+        >
+          ${
+            this.playing
+              ? svg`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" /></svg>`
+              : svg`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l9 6-9 6z" /></svg>`
+          }
+        </button>
+        <span part="time" class="time" aria-live="off">${timeText}</span>
+        <input
+          part="progress"
+          class="progress"
+          type="range"
+          min="0"
+          max=${this.duration > 0 ? this.duration : 1}
+          step="0.1"
+          .value=${String(this.currentTime)}
+          aria-label=${msg('Seek', { id: 'media.seek' })}
+          aria-valuetext=${timeText}
+          ?disabled=${!(this.duration > 0)}
+          @input=${(event: Event) => this.seek(Number((event.target as HTMLInputElement).value))}
+        />
+        <button
+          part="mute"
+          class="control"
+          type="button"
+          aria-label=${muteLabel}
+          @click=${() => (this.muted = !this.muted)}
+        >
+          ${
+            this.muted
+              ? svg`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2zM11 5l4 6m0-6l-4 6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>`
+              : svg`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" /></svg>`
+          }
+        </button>
+        <input
+          part="volume"
+          class="volume"
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          .value=${String(this.muted ? 0 : this.volume)}
+          aria-label=${msg('Volume', { id: 'media.volume' })}
+          @input=${(event: Event) =>
+            this.setVolume(Number((event.target as HTMLInputElement).value))}
+        />
         ${
-          this.playing
-            ? svg`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" /></svg>`
-            : svg`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l9 6-9 6z" /></svg>`
+          this.kind === 'video'
+            ? html`<button
+                part="fullscreen"
+                class="control"
+                type="button"
+                aria-label=${msg('Fullscreen', { id: 'media.fullscreen' })}
+                @click=${() => this.toggleFullscreen()}
+              >
+                ${svg`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v2H4v2H2zM10 2h4v4h-2V4h-2zM2 10h2v2h2v2H2zM12 10h2v4h-4v-2h2z" /></svg>`}
+              </button>`
+            : nothing
         }
-      </button>
-      <span part="time" class="time" aria-live="off">${timeText}</span>
-      <input
-        part="progress"
-        class="progress"
-        type="range"
-        min="0"
-        max=${this.duration > 0 ? this.duration : 1}
-        step="0.1"
-        .value=${String(this.currentTime)}
-        aria-label=${msg('Seek', { id: 'media.seek' })}
-        aria-valuetext=${timeText}
-        ?disabled=${!(this.duration > 0)}
-        @input=${(event: Event) => this.seek(Number((event.target as HTMLInputElement).value))}
-      />
-      <button
-        part="mute"
-        class="control"
-        type="button"
-        aria-label=${muteLabel}
-        @click=${() => (this.muted = !this.muted)}
-      >
-        ${
-          this.muted
-            ? svg`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2zM11 5l4 6m0-6l-4 6" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>`
-            : svg`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" /></svg>`
-        }
-      </button>
-      <input
-        part="volume"
-        class="volume"
-        type="range"
-        min="0"
-        max="1"
-        step="0.05"
-        .value=${String(this.muted ? 0 : this.volume)}
-        aria-label=${msg('Volume', { id: 'media.volume' })}
-        @input=${(event: Event) => this.setVolume(Number((event.target as HTMLInputElement).value))}
-      />
+      </div>
       ${
-        this.chapters.length > 0
-          ? html`<select
-              part="chapters"
-              aria-label=${msg('Chapters', { id: 'media.chapters' })}
-              .value=${String(this.chapterIndex)}
-              @change=${(event: Event) => {
-                const index = Number((event.target as HTMLSelectElement).value);
-                const target = this.chapters[index];
-                if (target) this.seek(target.start);
-              }}
-            >
-              ${this.chapters.map(
-                (entry, index) =>
-                  html`<option value=${String(index)} ?selected=${index === this.chapterIndex}>
-                    ${entry.label}
-                  </option>`,
-              )}
-            </select>`
+        hasExtras
+          ? html`<div class="extras">
+              ${
+                this.chapters.length > 0
+                  ? html`<select
+                      part="chapters"
+                      aria-label=${msg('Chapters', { id: 'media.chapters' })}
+                      .value=${String(this.chapterIndex)}
+                      @change=${(event: Event) => {
+                        const index = Number((event.target as HTMLSelectElement).value);
+                        const target = this.chapters[index];
+                        if (target) this.seek(target.start);
+                      }}
+                    >
+                      ${this.chapters.map(
+                        (entry, index) =>
+                          html`<option
+                            value=${String(index)}
+                            ?selected=${index === this.chapterIndex}
+                          >
+                            ${entry.label}
+                          </option>`,
+                      )}
+                    </select>`
+                  : nothing
+              }
+              ${
+                this.tracks.length > 0
+                  ? html`<select
+                      part="captions"
+                      aria-label=${msg('Captions', { id: 'media.captions' })}
+                      .value=${String(this.activeTrack)}
+                      @change=${(event: Event) => {
+                        this.activeTrack = Number((event.target as HTMLSelectElement).value);
+                      }}
+                    >
+                      <option value="-1" ?selected=${this.activeTrack === -1}>
+                        ${msg('Captions off', { id: 'media.captionsOff' })}
+                      </option>
+                      ${this.tracks.map(
+                        (track, index) =>
+                          html`<option
+                            value=${String(index)}
+                            ?selected=${index === this.activeTrack}
+                          >
+                            ${track.label}
+                          </option>`,
+                      )}
+                    </select>`
+                  : nothing
+              }
+              ${
+                this.qualities.length > 0
+                  ? html`<select
+                      part="quality"
+                      aria-label=${msg('Quality', { id: 'media.quality' })}
+                      .value=${String(this.quality)}
+                      @change=${(event: Event) =>
+                        this.selectQuality(Number((event.target as HTMLSelectElement).value))}
+                    >
+                      <option value="-1" ?selected=${this.quality === -1}>
+                        ${msg('Auto', { id: 'media.qualityAuto' })}
+                      </option>
+                      ${this.qualities.map(
+                        (level, index) =>
+                          html`<option value=${String(index)} ?selected=${index === this.quality}>
+                            ${level.label}
+                          </option>`,
+                      )}
+                    </select>`
+                  : nothing
+              }
+              ${chapter ? html`<p part="chapter" class="chapter">${chapter.label}</p>` : nothing}
+            </div>`
           : nothing
       }
-      ${
-        this.tracks.length > 0
-          ? html`<select
-              part="captions"
-              aria-label=${msg('Captions', { id: 'media.captions' })}
-              .value=${String(this.activeTrack)}
-              @change=${(event: Event) => {
-                this.activeTrack = Number((event.target as HTMLSelectElement).value);
-              }}
-            >
-              <option value="-1" ?selected=${this.activeTrack === -1}>
-                ${msg('Captions off', { id: 'media.captionsOff' })}
-              </option>
-              ${this.tracks.map(
-                (track, index) =>
-                  html`<option value=${String(index)} ?selected=${index === this.activeTrack}>
-                    ${track.label}
-                  </option>`,
-              )}
-            </select>`
-          : nothing
-      }
-      ${
-        this.qualities.length > 0
-          ? html`<select
-              part="quality"
-              aria-label=${msg('Quality', { id: 'media.quality' })}
-              .value=${String(this.quality)}
-              @change=${(event: Event) =>
-                this.selectQuality(Number((event.target as HTMLSelectElement).value))}
-            >
-              <option value="-1" ?selected=${this.quality === -1}>
-                ${msg('Auto', { id: 'media.qualityAuto' })}
-              </option>
-              ${this.qualities.map(
-                (level, index) =>
-                  html`<option value=${String(index)} ?selected=${index === this.quality}>
-                    ${level.label}
-                  </option>`,
-              )}
-            </select>`
-          : nothing
-      }
-      ${
-        this.kind === 'video'
-          ? html`<button
-              part="fullscreen"
-              class="control"
-              type="button"
-              aria-label=${msg('Fullscreen', { id: 'media.fullscreen' })}
-              @click=${() => this.toggleFullscreen()}
-            >
-              ${svg`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v2H4v2H2zM10 2h4v4h-2V4h-2zM2 10h2v2h2v2H2zM12 10h2v4h-4v-2h2z" /></svg>`}
-            </button>`
-          : nothing
-      }
-      ${chapter ? html`<p part="chapter" class="chapter">${chapter.label}</p>` : nothing}
     </div>`;
   }
 
@@ -648,6 +673,10 @@ export class LmMediaPlayer extends LumbreElement {
 
   protected render() {
     const name = this.label || msg('Media player', { id: 'media.label' });
+    const playLabel = this.playing
+      ? msg('Pause', { id: 'media.pause' })
+      : msg('Play', { id: 'media.play' });
+    const showOverlay = this.kind === 'video' && !this.playing && Boolean(this.src || this.adapter);
     return html`<div
       part="base"
       class="base"
@@ -655,7 +684,30 @@ export class LmMediaPlayer extends LumbreElement {
       aria-label=${name}
       aria-busy=${this.loading ? 'true' : 'false'}
     >
-      ${this.renderMedia()} ${this.renderControls()}
+      <div part="stage" class="stage">
+        ${this.renderMedia()}
+        ${
+          showOverlay
+            ? html`<button
+                part="overlay"
+                class="overlay"
+                type="button"
+                aria-label=${playLabel}
+                @click=${() => this.togglePlay()}
+              >
+                ${svg`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l9 6-9 6z" /></svg>`}
+              </button>`
+            : nothing
+        }
+        ${
+          this.loading
+            ? html`<p part="loading" class="loading" role="status">
+                ${msg('Loading media', { id: 'media.loading' })}
+              </p>`
+            : nothing
+        }
+      </div>
+      ${this.renderControls()}
       ${
         this.errorMessage
           ? html`<p part="message" class="message" role="alert">${this.errorMessage}</p>`

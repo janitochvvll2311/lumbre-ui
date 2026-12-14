@@ -69,6 +69,22 @@ export default defineConfig({
       { find: '@lumbre-ui/core/repl', replacement: resolve('./packages/core/src/repl.ts') },
       { find: '@lumbre-ui/core', replacement: resolve('./packages/core/src/index.ts') },
       {
+        find: '@lumbre-ui/components/media-player/hls',
+        replacement: resolve('./packages/components/src/media-player/hls.ts'),
+      },
+      {
+        find: '@lumbre-ui/components/media-player/dash',
+        replacement: resolve('./packages/components/src/media-player/dash.ts'),
+      },
+      {
+        find: '@lumbre-ui/components/map/maplibre',
+        replacement: resolve('./packages/components/src/map/maplibre.ts'),
+      },
+      {
+        find: '@lumbre-ui/components/map/geocoding',
+        replacement: resolve('./packages/components/src/map/geocoding.ts'),
+      },
+      {
         find: /^@lumbre-ui\/components\/(.+)$/,
         replacement: resolve('./packages/components/src/$1/index.ts'),
       },
