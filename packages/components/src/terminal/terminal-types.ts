@@ -50,3 +50,9 @@ export interface TerminalReadyDetail {
   /** Adapter identifier, when it declares one. */
   adapter?: string;
 }
+
+/** Detail of `lm-terminal-truncate`. */
+export interface TerminalTruncateDetail {
+  /** Chunks dropped from the pending buffer, oldest first. */
+  dropped: number;
+}

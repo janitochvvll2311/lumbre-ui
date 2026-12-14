@@ -6,6 +6,7 @@ export type {
   TerminalErrorDetail,
   TerminalReadyDetail,
   TerminalTransport,
+  TerminalTruncateDetail,
 } from './terminal-types.js';
 export { textAdapter } from './text-adapter.js';
 export {

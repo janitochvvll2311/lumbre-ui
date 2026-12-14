@@ -36357,6 +36357,14 @@
         },
         {
           "kind": "js",
+          "name": "TerminalTruncateDetail",
+          "declaration": {
+            "name": "TerminalTruncateDetail",
+            "module": "./terminal-types.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "textAdapter",
           "declaration": {
             "name": "textAdapter",
@@ -36524,6 +36532,15 @@
             },
             {
               "kind": "field",
+              "name": "pendingDropped",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
               "name": "initialUpdate",
               "type": {
                 "text": "boolean"
@@ -36625,6 +36642,10 @@
             {
               "description": "Emitted when an adapter fails to mount. Detail: `{ message }`.",
               "name": "lm-terminal-error"
+            },
+            {
+              "description": "Emitted when the pending buffer drops output while an adapter mounts. Detail: `{ dropped }`.",
+              "name": "lm-terminal-truncate"
             }
           ],
           "attributes": [
