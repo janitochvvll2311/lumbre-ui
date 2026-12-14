@@ -93,6 +93,49 @@ import { javascriptHighlighter } from '@lumbre-ui/components/code/highlighters';
 The aggregate entry imports only the public elements and their safe fallbacks.
 Optional engines are loaded by the application that opts into them.
 
+## Engine modules never register themselves
+
+A module that ships an engine — a highlighter, a renderer, a parser, an editor
+adapter, a terminal adapter or a chart type — exports values and nothing else.
+Importing it has no observable effect: it does not touch a registry, does not
+call `customElements.define` and does not mutate a global.
+
+Registration belongs to the application, once, during startup:
+
+```ts
+import { registerCodeHighlighter } from '@lumbre-ui/components/code';
+import { typescriptHighlighter } from '@lumbre-ui/components/code/highlighters';
+
+registerCodeHighlighter(typescriptHighlighter);
+```
+
+The site does this in `apps/site/src/playground/playground-app.ts` and
+`apps/site/src/docs/code-blocks.ts`. That is the only place where a catalog is
+registered wholesale, and it is application code, not library code.
+
+Why not self-register: a self-registering module cannot be tree-shaken, so a
+consumer that imports the aggregate would pay for every engine; and the same
+module imported twice, or from two bundles on the same page, would register
+twice and the last one would silently win.
+
+### Checklist for a new engine
+
+1. The engine lives in its own module or subpath, never in the element entry.
+2. The module exports the engine object, not a registration side effect.
+3. The engine has an `id`, an optional `priority` and a documented contract.
+4. Instance values take precedence over the global registry.
+5. The registry exposes `register*` (returning a disposer) and `unregister*`.
+6. The element renders a safe fallback with no engine registered.
+7. The subpath has an `exports` entry, a Vite entry and a `.size-limit.json`
+   budget.
+8. `src/index.ts` does not import the subpath.
+9. `packages/components/package.json` `sideEffects` lists only the entries that
+   define elements, never a glob.
+
+`packages/components/src/optional-engines.test.ts` enforces items 1, 2, 6, 7, 8
+and 9 for every registered engine surface, so a regression fails CI instead of
+relying on review.
+
 ## Testing
 
 - Table tests for every resolver and every fallback.

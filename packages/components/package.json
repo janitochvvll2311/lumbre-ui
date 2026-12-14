@@ -10,8 +10,6 @@
     "THIRD_PARTY_NOTICES.md"
   ],
   "sideEffects": [
-    "./src/**/*.ts",
-    "./dist/**/*.js",
     "./dist/index.js",
     "./dist/accordion/index.js",
     "./dist/alert/index.js",
@@ -23,8 +21,6 @@
     "./dist/checkbox/index.js",
     "./dist/code/index.js",
     "./dist/code-editor/index.js",
-    "./dist/code-editor/diagnostics/index.js",
-    "./dist/code-editor/symbols/index.js",
     "./dist/console/index.js",
     "./dist/color-picker/index.js",
     "./dist/editor/index.js",
@@ -86,8 +82,7 @@
     "./dist/toast/index.js",
     "./dist/tooltip/index.js",
     "./dist/tree/index.js",
-    "./dist/window/index.js",
-    "./dist/*-*.js"
+    "./dist/window/index.js"
   ],
   "exports": {
     ".": {

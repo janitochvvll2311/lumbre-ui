@@ -1,7 +1,7 @@
 import type { CodeHighlighter } from '../tokens.js';
 import type { CodeRegion } from '../regions.js';
 import { CodeLineBuilder } from './line-builder.js';
-import { javascriptHighlighter, typescriptHighlighter } from './languages.js';
+import { javascriptHighlighter, typescriptHighlighter } from './js-ts.js';
 
 const JSX_PREFIX_WORDS = new Set([
   'await',
