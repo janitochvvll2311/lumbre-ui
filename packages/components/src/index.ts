@@ -11,6 +11,7 @@ export * from './code-editor/index.js';
 export * from './color-picker/index.js';
 export * from './color-swatch/index.js';
 export * from './column/index.js';
+export * from './console/index.js';
 export * from './date-picker/index.js';
 export * from './date-range-picker/index.js';
 export * from './details/index.js';

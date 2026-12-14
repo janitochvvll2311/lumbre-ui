@@ -192,6 +192,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-console",
+    "path": "packages/components/dist/console/index.js",
+    "limit": "1.5 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-row",
     "path": "packages/components/dist/row/index.js",
     "limit": "1 kB",

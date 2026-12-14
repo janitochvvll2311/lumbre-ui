@@ -60,6 +60,12 @@ const templates: Record<string, TemplateResult> = {
     language="typescript"
     label="Code editor"
   ></lm-code-editor>`,
+  console: html`<lm-console
+    .lines=${[
+      { text: '$ bun run test', level: 'info' },
+      { text: '1141 passed', level: 'success' },
+    ]}
+  ></lm-console>`,
   field: html`<lm-field label="Name"><input /></lm-field>`,
   'file-picker': html`<lm-file-picker
     label="Attachments"

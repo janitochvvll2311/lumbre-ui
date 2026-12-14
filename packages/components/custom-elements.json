@@ -11488,6 +11488,243 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/console/console.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A read-only technical output surface for logs and command results.\n\nLines keep their severity, are announced through a polite live region and can\nbe appended imperatively. It is not a terminal: it does not interpret ANSI\nescapes, host a PTY or accept input; pair it with `lm-code-editor` (see\n`lm-repl`) when input is needed.",
+          "name": "LmConsole",
+          "cssParts": [
+            {
+              "description": "Scrollable output region.",
+              "name": "base"
+            },
+            {
+              "description": "One output line.",
+              "name": "line"
+            },
+            {
+              "description": "Line text.",
+              "name": "text"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "lines",
+              "privacy": "public",
+              "type": {
+                "text": "readonly ConsoleLine[]"
+              },
+              "description": "Current output lines.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "maxLines",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum retained lines; zero or negative keeps every line.",
+              "default": "1000",
+              "attribute": "max-lines"
+            },
+            {
+              "kind": "field",
+              "name": "autoScroll",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Scrolls to the newest line after `write()`.",
+              "default": "true",
+              "attribute": "auto-scroll",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the output region.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "empty",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Message shown while there are no lines.",
+              "default": "''",
+              "attribute": "empty"
+            },
+            {
+              "kind": "method",
+              "name": "write",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "level",
+                  "default": "'info'",
+                  "type": {
+                    "text": "ConsoleLevel"
+                  }
+                }
+              ],
+              "description": "Appends one line, trimming the oldest when `maxLines` is reached."
+            },
+            {
+              "kind": "method",
+              "name": "clear",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Removes every line and emits `lm-clear`."
+            },
+            {
+              "kind": "method",
+              "name": "scrollToEnd",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "levelLabel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "level",
+                  "type": {
+                    "text": "ConsoleLevel"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted after `clear()` empties the output.",
+              "name": "lm-clear"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "max-lines",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum retained lines; zero or negative keeps every line.",
+              "default": "1000",
+              "fieldName": "maxLines"
+            },
+            {
+              "name": "auto-scroll",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Scrolls to the newest line after `write()`.",
+              "default": "true",
+              "fieldName": "autoScroll"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the output region.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "empty",
+              "type": {
+                "text": "string"
+              },
+              "description": "Message shown while there are no lines.",
+              "default": "''",
+              "fieldName": "empty"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-console",
+          "customElement": true,
+          "summary": "Read-only console output with severity levels."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmConsole",
+          "declaration": {
+            "name": "LmConsole",
+            "module": "packages/components/src/console/console.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/console/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmConsole",
+          "declaration": {
+            "name": "LmConsole",
+            "module": "./console.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ConsoleLevel",
+          "declaration": {
+            "name": "ConsoleLevel",
+            "module": "./console.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ConsoleLine",
+          "declaration": {
+            "name": "ConsoleLine",
+            "module": "./console.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/date-picker/date-picker.ts",
       "declarations": [
         {
@@ -20391,6 +20628,14 @@
           "declaration": {
             "name": "*",
             "module": "packages/components/src/column/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/console/index.js"
           }
         },
         {

@@ -550,6 +550,30 @@
   <source>Indentation width</source>
   <target state="translated">Ancho de indentación</target>
 </trans-unit>
+<trans-unit id="console.level.success">
+  <source>Success</source>
+  <target state="translated">Éxito</target>
+</trans-unit>
+<trans-unit id="console.level.warning">
+  <source>Warning</source>
+  <target state="translated">Aviso</target>
+</trans-unit>
+<trans-unit id="console.level.error">
+  <source>Error</source>
+  <target state="translated">Error</target>
+</trans-unit>
+<trans-unit id="console.level.info">
+  <source>Info</source>
+  <target state="translated">Información</target>
+</trans-unit>
+<trans-unit id="console.label">
+  <source>Console output</source>
+  <target state="translated">Salida de consola</target>
+</trans-unit>
+<trans-unit id="console.empty">
+  <source>No output yet</source>
+  <target state="translated">Sin salida todavía</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

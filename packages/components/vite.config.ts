@@ -58,6 +58,7 @@ export default defineConfig({
           new URL('./src/color-swatch/index.ts', import.meta.url),
         ),
         'column/index': fileURLToPath(new URL('./src/column/index.ts', import.meta.url)),
+        'console/index': fileURLToPath(new URL('./src/console/index.ts', import.meta.url)),
         'date-picker/index': fileURLToPath(new URL('./src/date-picker/index.ts', import.meta.url)),
         'date-range-picker/index': fileURLToPath(
           new URL('./src/date-range-picker/index.ts', import.meta.url),

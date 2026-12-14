@@ -12,6 +12,7 @@ export { CodeEditor, type CodeEditorElement } from './code-editor.js';
 export { ColorPicker, type ColorPickerElement } from './color-picker.js';
 export { ColorSwatch, type ColorSwatchElement } from './color-swatch.js';
 export { Column, type ColumnElement } from './column.js';
+export { Console, type ConsoleElement } from './console.js';
 export { DatePicker, type DatePickerElement } from './date-picker.js';
 export { DateRangePicker, type DateRangePickerElement } from './date-range-picker.js';
 export { Details, type DetailsElement } from './details.js';
