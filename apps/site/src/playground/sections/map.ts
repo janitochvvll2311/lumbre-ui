@@ -4,6 +4,7 @@ import '@lumbre-ui/components/select';
 import type { LmMap, LmSelect } from '@lumbre-ui/components';
 import type { MapAdapter, MapLayer, MapMarker } from '@lumbre-ui/components/map';
 import { maplibreMapAdapter } from '@lumbre-ui/components/map/maplibre';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 
 const markup = `
     <section class="section" data-page="map">
@@ -174,7 +175,8 @@ export function setup(): void {
   function applyAdapter(): void {
     if (!mapDemo) return;
     const adapter = mapAdapter?.value === 'demo' ? 'demo' : 'maplibre';
-    mapDemo.adapter = adapter === 'demo' ? demoMapAdapter() : maplibreMapAdapter();
+    mapDemo.adapter =
+      adapter === 'demo' ? demoMapAdapter() : maplibreMapAdapter({ workerUrl: maplibreWorkerUrl });
     if (mapStatus) {
       mapStatus.textContent =
         adapter === 'demo' ? 'adapter · demo' : 'adapter · maplibre · OpenStreetMap';

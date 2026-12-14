@@ -16,6 +16,8 @@ export interface MapLibreAdapterOptions {
   attribution?: string;
   /** Marker color; defaults to `--lm-map-marker-color` or the accent token. */
   markerColor?: string;
+  /** Explicit MapLibre worker script URL; required when a bundler rewrites `maplibre-gl`. */
+  workerUrl?: string;
 }
 
 const MAP_STYLES = `
@@ -156,6 +158,9 @@ export function maplibreMapAdapter(options: MapLibreAdapterOptions = {}): MapAda
           }),
         );
       }
+      if (options.workerUrl && typeof module.setWorkerUrl === 'function') {
+        module.setWorkerUrl(options.workerUrl);
+      }
       const maplibregl = module.default ?? module;
       const MapCtor = maplibregl.Map;
       const MarkerCtor = maplibregl.Marker;
@@ -281,6 +286,7 @@ export function maplibreMapAdapter(options: MapLibreAdapterOptions = {}): MapAda
 
       map.on('load', () => {
         loaded = true;
+        context.clearError?.();
         syncLayers();
         syncMarkers();
       });
