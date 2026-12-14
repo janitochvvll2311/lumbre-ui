@@ -29,6 +29,12 @@ export default defineConfig({
         replacement: fileURLToPath(new URL('./packages/core/src/index.ts', import.meta.url)),
       },
       {
+        find: '@lumbre-ui/components/terminal/xterm',
+        replacement: fileURLToPath(
+          new URL('./packages/components/src/terminal/xterm.ts', import.meta.url),
+        ),
+      },
+      {
         find: /^@lumbre-ui\/components\/(.+)$/,
         replacement: fileURLToPath(
           new URL('./packages/components/src/$1/index.ts', import.meta.url),
