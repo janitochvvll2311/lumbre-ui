@@ -367,7 +367,11 @@ export class LmBitmapEditor extends EditorShellElement {
     this.lastPoint = point;
     this.drawStroke(point, point);
     this.dirty = true;
-    this.canvas()?.setPointerCapture?.(event.pointerId);
+    try {
+      this.canvas()?.setPointerCapture?.(event.pointerId);
+    } catch {
+      // Synthetic or inactive pointers cannot be captured; drawing still works.
+    }
   };
 
   private readonly handlePointerMove = (event: PointerEvent): void => {
@@ -383,7 +387,11 @@ export class LmBitmapEditor extends EditorShellElement {
     if (!this.drawing) return;
     this.drawing = false;
     this.lastPoint = undefined;
-    this.canvas()?.releasePointerCapture?.(event.pointerId);
+    try {
+      this.canvas()?.releasePointerCapture?.(event.pointerId);
+    } catch {
+      // Ignore pointers that were never captured.
+    }
     this.markEdited();
   };
 
@@ -391,7 +399,11 @@ export class LmBitmapEditor extends EditorShellElement {
     if (!this.drawing) return;
     this.drawing = false;
     this.lastPoint = undefined;
-    this.canvas()?.releasePointerCapture?.(event.pointerId);
+    try {
+      this.canvas()?.releasePointerCapture?.(event.pointerId);
+    } catch {
+      // Ignore pointers that were never captured.
+    }
   };
 
   private async fileToDataUrl(file: File): Promise<string> {
