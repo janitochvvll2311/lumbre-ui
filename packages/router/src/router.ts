@@ -216,7 +216,11 @@ export class RouterController implements ReactiveController {
     if (typeof window !== 'undefined') {
       if (this.options.history) {
         this.writeUrl(path);
-        if (!options.replace) this.recordNavigation(this.activePath, normalized);
+        if (options.replace) {
+          this.replaceNavigation(normalized);
+        } else {
+          this.recordNavigation(this.activePath, normalized);
+        }
       } else if (this.options.mode === 'hash') {
         const url = `#${path}`;
         if (options.replace) window.history.replaceState({}, '', url);
@@ -402,6 +406,18 @@ export class RouterController implements ReactiveController {
   private recordNavigation(previous: string, next: string): void {
     if (previous === next) return;
     this.memoryHistory.execute({ apply: () => next, revert: () => previous }, previous);
+    this.host.requestUpdate();
+  }
+
+  /**
+   * Mirrors `replaceState`: the current entry now points at `next` and the redo
+   * stack is discarded, so forward never resurrects a replaced path.
+   */
+  private replaceNavigation(next: string): void {
+    const previous = this.activePath;
+    this.memoryHistory.discardFuture();
+    if (previous === next) return;
+    this.memoryHistory.amend((entry) => ({ apply: () => next, revert: entry.revert }));
     this.host.requestUpdate();
   }
 

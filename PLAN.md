@@ -643,7 +643,7 @@ Estado: **en curso**.
 - [x] `lm-prompt` — línea de comando de una sola línea con resaltado e historial (`PromptHistory`, local o de PTY); no evalúa ni imprime.
 - [x] `@lumbre-ui/core/repl` — `runRepl()` DOM-free con evaluador inyectado, `AbortSignal`, timeout y normalización de salida; la receta compone prompt + consola.
 - [ ] `lm-terminal` — host fino para sesiones ANSI/PTY con transporte inyectado y adapter opcional de xterm.js (peer opcional en subpath). Historial desde el PTY con fallback local en `PromptHistory`. Pendiente de RFC.
-- [ ] `lm-keyboard` / `lm-keyboard-key` — teclado interactivo con teclas declarativas, roving focus, `toggle`/`pressed` y navegación por flechas/Home/End.
+- [x] `lm-keyboard` / `lm-keyboard-key` — teclado interactivo con teclas declarativas, roving focus, `toggle`/`pressed` y navegación por flechas/Home/End.
 - [ ] `lm-vector-editor` / `lm-svg-editor` — edición vectorial. Alcance a decidir antes del RFC: `lm-svg-editor` para fuente SVG con preview y `lm-vector-editor` para un lienzo de objetos con selección, transformaciones, snapping e historial. Requiere modelo de documento, hit-testing accesible y saneado de SVG (sin scripts ni recursos externos por defecto).
 - [ ] `lm-player` / `lm-media-player` — reproducción de audio y vídeo. Nombre preferido: `lm-media-player`; `lm-player` es ambiguo. Arquitectura propuesta: `<video>`/`<audio>` nativos como superficie base, controles accesibles propios, pistas de subtítulos y capítulos; streaming (HLS/DASH) mediante adapters opt-in en subpath, nunca en el agregado, con MSE, selección de calidad y recuperación de red; sin DRM en v1.
 - [ ] Validar la fase con las apps piloto antes de cerrarla.

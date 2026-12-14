@@ -246,6 +246,52 @@ describe('RouterController', () => {
     expect(router.canGoBack).toBe(false);
   });
 
+  it('discards the redo stack after a replace navigation', async () => {
+    const { router } = createHost({
+      history: true,
+      routes: [
+        { path: '/', render: () => 'Home' },
+        { path: '/a', render: () => 'A' },
+        { path: '/b', render: () => 'B' },
+        { path: '/c', render: () => 'C' },
+      ],
+    });
+    await router.ready;
+
+    await router.goto('/a');
+    await router.goto('/b');
+    await router.back();
+    expect(router.canGoForward).toBe(true);
+
+    await router.goto('/c', { replace: true });
+
+    expect(router.path).toBe('/c');
+    expect(router.canGoForward).toBe(false);
+    await router.forward();
+    expect(router.path).toBe('/c');
+  });
+
+  it('restores the replaced path when going forward', async () => {
+    const { router } = createHost({
+      history: true,
+      routes: [
+        { path: '/', render: () => 'Home' },
+        { path: '/a', render: () => 'A' },
+        { path: '/b', render: () => 'B' },
+      ],
+    });
+    await router.ready;
+
+    await router.goto('/a');
+    await router.goto('/b', { replace: true });
+    await router.back();
+    expect(router.path).toBe('/');
+
+    await router.forward();
+    expect(router.path).toBe('/b');
+    expect(router.outlet()).toBe('B');
+  });
+
   it('leaves back and forward inert and pushes browser entries by default', async () => {
     const start = window.history.length;
     const { router } = createHost({

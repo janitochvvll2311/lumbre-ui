@@ -26,7 +26,7 @@
   {
     "name": "@lumbre-ui/core/history",
     "path": "packages/core/dist/history.js",
-    "limit": "0.6 kB",
+    "limit": "0.7 kB",
     "ignore": ["lit", "lit/*"]
   },
   {

@@ -221,3 +221,44 @@ describe('LocalPromptHistory', () => {
     expect(history.entries()).toEqual(['a', 'b', 'c']);
   });
 });
+
+describe('CommandHistory stack maintenance', () => {
+  it('drops the redo stack without touching undo', () => {
+    const history = new CommandHistory<string>();
+    const first = history.execute(insert('a', 0), '');
+    history.execute(insert('b', 1), first);
+    history.undo('ab');
+    expect(history.canRedo).toBe(true);
+    expect(history.canUndo).toBe(true);
+
+    history.discardFuture();
+
+    expect(history.canRedo).toBe(false);
+    expect(history.canUndo).toBe(true);
+  });
+
+  it('amends the last step without changing the stack lengths', () => {
+    const history = new CommandHistory<string>();
+    const applied = history.execute(insert('a', 0), '');
+    history.execute(insert('b', 1), applied);
+    history.undo('ab');
+    expect(history.canRedo).toBe(true);
+
+    history.amend((entry) => ({ apply: () => 'replaced', revert: entry.revert }));
+
+    expect(history.canUndo).toBe(true);
+    expect(history.canRedo).toBe(true);
+    expect(history.undo('ab')).toBe('b');
+  });
+
+  it('ignores amend when there is no step', () => {
+    const history = new CommandHistory<string>();
+    const listener = vi.fn();
+    history.subscribe(listener);
+
+    history.amend((entry) => ({ apply: () => 'x', revert: entry.revert }));
+
+    expect(history.canUndo).toBe(false);
+    expect(listener).not.toHaveBeenCalled();
+  });
+});
