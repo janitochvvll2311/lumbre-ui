@@ -44,13 +44,17 @@ describe('lm-svg-editor in the browser', () => {
     document.body.append(host);
     await editor.updateComplete;
 
-    const textarea = editor.shadowRoot?.querySelector<HTMLTextAreaElement>('textarea');
+    const textarea = editor.shadowRoot
+      ?.querySelector('lm-code-editor')
+      ?.shadowRoot?.querySelector<HTMLTextAreaElement>('textarea');
     if (textarea) {
       textarea.value = '<svg><script>alert(1)</script><circle r="5" /></svg>';
       textarea.dispatchEvent(new Event('input', { bubbles: true }));
     }
     await editor.updateComplete;
-    const src = editor.shadowRoot?.querySelector<HTMLImageElement>('img')?.getAttribute('src');
+    const preview = editor.shadowRoot?.querySelector('lm-image-preview');
+    await preview?.updateComplete;
+    const src = preview?.shadowRoot?.querySelector<HTMLImageElement>('img')?.getAttribute('src');
     expect(src).toContain('circle');
     expect(decodeURIComponent(src ?? '')).not.toContain('script');
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(

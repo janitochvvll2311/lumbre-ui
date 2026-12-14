@@ -35,6 +35,7 @@ export * from './format-phone/index.js';
 export * from './grid/index.js';
 export * from './icon/index.js';
 export * from './image-editor/index.js';
+export * from './image-preview/index.js';
 export * from './input/index.js';
 export * from './keyboard/index.js';
 export * from './list/index.js';

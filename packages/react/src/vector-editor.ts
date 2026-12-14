@@ -12,6 +12,7 @@ export const VectorEditor = createComponent({
     onLmInput: 'lm-input',
     onLmChange: 'lm-change',
     onLmSave: 'lm-save',
+    onLmLoad: 'lm-load',
     onLmSelectionChange: 'lm-selection-change',
   },
 });

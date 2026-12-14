@@ -2,9 +2,11 @@
 
 Status: **experimental**.
 
-`<lm-svg-editor>` edits SVG source with a live, sanitized preview. It reuses
-the editor shell chrome (`header`, `toolbar`, `actions`, `status` slots,
-`readonly`, `loading`, `error` and `dirty`). The host persists on `lm-save`.
+`<lm-svg-editor>` composes `lm-code-editor` (XML/SVG editing with line numbers
+and highlighting) with a lateral `lm-image-preview` panel. It reuses the editor
+shell chrome (`header`, `toolbar`, `actions`, `status` slots, `readonly`,
+`loading`, `error` and `dirty`). The preview shows transparency and metadata;
+the source is sanitized before rendering. The host persists on `lm-save`.
 
 ## Installation
 
@@ -40,8 +42,9 @@ editor.addEventListener('lm-save', (event) => {
 | `loading`  | `loading`  | `boolean` | `false` | Shows the loading overlay            |
 | `error`    | `error`    | `string`  | `""`    | Error message below the surface      |
 
-Parts: `surface`, `source`, `preview`, `preview-image`, `preview-empty` plus
-the shared editor shell parts.
+Parts: `surface` (split workspace), `source` (composed code editor wrapper),
+`preview` (lateral image-preview wrapper) plus the shared editor shell, code
+editor and image preview parts.
 
 Events: `lm-input` / `lm-change` (`{ value }`), `lm-save` (`{ value }`).
 
@@ -50,8 +53,9 @@ that need the same allowlist outside the element.
 
 ## Accessibility and security
 
-- The textarea has a localized accessible name; the preview `<img>` carries
-  `label` as its alternative text.
+- The composed `lm-code-editor` provides line numbers, keyboard editing and an
+  accessible textarea; the preview `lm-image-preview` carries `label` as alt
+  text and shows dimensions, format and size metadata.
 - The sanitizer uses an allowlist: it strips `script`, `foreignObject`,
   animations, inline styles, event handlers, external `href`/`xlink:href` and
   external `url(...)` references. Safe shapes, text, gradients, masks and

@@ -43,6 +43,7 @@ export const TABBED_PAGE_SLUGS: ReadonlySet<string> = new Set([
   'components/grid',
   'components/icon',
   'components/image-editor',
+  'components/image-preview',
   'components/input',
   'components/keyboard',
   'components/list',

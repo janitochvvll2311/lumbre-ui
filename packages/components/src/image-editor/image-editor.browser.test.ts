@@ -55,5 +55,7 @@ describe('lm-image-editor in the browser', () => {
       document.documentElement.clientWidth,
     );
     expect(editor.getBoundingClientRect().width).toBeLessThanOrEqual(320);
+    const rotate = editor.shadowRoot?.querySelector<HTMLButtonElement>('[part~="rotate-left"]');
+    expect(rotate?.getBoundingClientRect().height ?? 0).toBeGreaterThanOrEqual(44);
   });
 });

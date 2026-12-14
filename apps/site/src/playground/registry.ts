@@ -135,6 +135,11 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
         description: 'Transformaciones, recorte y ajustes de imagen.',
       },
       {
+        id: 'image-preview',
+        title: 'Image preview',
+        description: 'Vista previa con transparencias y metadatos.',
+      },
+      {
         id: 'media-player',
         title: 'Media player',
         description: 'Audio y vídeo con controles, capítulos y streaming opt-in.',

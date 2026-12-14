@@ -30,7 +30,8 @@ export const imageEditorStyles = css`
   }
 
   .tool {
-    min-block-size: 2rem;
+    min-block-size: 2.75rem;
+    touch-action: manipulation;
     padding: 0 var(--lm-space-2, 0.5rem);
     border: 1px solid var(--lm-editor-border, #dfe3ea);
     border-radius: var(--lm-radius-sm, 0.375rem);
@@ -73,6 +74,7 @@ export const imageEditorStyles = css`
 
   .panel {
     display: flex;
+    overscroll-behavior: contain;
     flex-direction: column;
     gap: var(--lm-space-3, 0.75rem);
     padding: var(--lm-space-3, 0.75rem);
@@ -90,7 +92,7 @@ export const imageEditorStyles = css`
   }
 
   .field select {
-    min-block-size: 2rem;
+    min-block-size: 2.75rem;
     padding: 0 var(--lm-space-2, 0.5rem);
     border: 1px solid var(--lm-editor-border, #dfe3ea);
     border-radius: var(--lm-radius-sm, 0.375rem);
@@ -114,6 +116,7 @@ export const imageEditorStyles = css`
 
   .field input[type='range'] {
     inline-size: 100%;
+    min-block-size: 2rem;
     accent-color: var(--lm-color-accent, #4666e0);
   }
 
@@ -129,6 +132,10 @@ export const imageEditorStyles = css`
   @container (max-width: 36rem) {
     .workspace {
       grid-template-columns: 1fr;
+    }
+
+    .stage {
+      min-block-size: 10rem;
     }
 
     .panel {

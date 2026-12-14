@@ -93,6 +93,11 @@ const templates: Record<string, TemplateResult> = {
   alert: html`<lm-alert tone="success" heading="Saved">Changes saved.</lm-alert>`,
   grid: html`<lm-grid><span>A</span></lm-grid>`,
   icon: html`<lm-icon name="check"></lm-icon>`,
+  'image-preview': html`<lm-image-preview
+    name="tile.svg"
+    alt="Blue tile"
+    src="data:image/svg+xml;charset=utf-8,%3Csvg%20viewBox%3D%220%200%2010%2010%22%3E%3Crect%20width%3D%2210%22%20height%3D%2210%22%2F%3E%3C%2Fsvg%3E"
+  ></lm-image-preview>`,
   'image-editor': html`<lm-image-editor
     label="Photo editor"
     .value=${{ src: 'photo.png', alt: 'Team photo' }}

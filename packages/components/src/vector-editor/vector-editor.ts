@@ -8,13 +8,23 @@ import {
   findVectorObject,
   gridPath,
   moveObject,
+  normalizeVectorDocument,
   replaceVectorObject,
   resizeObject,
   rotateObject,
+  serializeVectorDocument,
+  snapValue,
+  vectorDocumentToSvg,
   type VectorDocument,
   type VectorObject,
+  type VectorObjectType,
 } from './vector-model.js';
 import { vectorEditorStyles } from './vector-editor.styles.js';
+
+interface Point {
+  x: number;
+  y: number;
+}
 
 interface DragState {
   mode: 'move' | 'resize' | 'rotate';
@@ -38,25 +48,37 @@ function transformOf(object: VectorObject): string {
 }
 
 /**
- * A lightweight vector canvas editor with selection, transforms, snapping and
- * undo/redo history.
+ * A lightweight vector canvas editor with selection, transforms, snapping,
+ * history, property editing and JSON open/save.
  *
  * The document is plain JSON (`{ width, height, objects }`) and can be
- * rendered to SVG. Pointer drags move, resize or rotate objects; the object
- * list provides a keyboard-accessible alternative. Editing is disabled while
- * `readonly` is set. The element does not load or save anything: it emits
- * `lm-input`, `lm-change` and `lm-save` so the application owns persistence.
+ * rendered to SVG. Pointer drags move, resize or rotate objects; the add tools
+ * create rectangles, ellipses and paths; the inspector edits geometry, colors
+ * and path data. The object list and keyboard provide an accessible
+ * alternative to pointer hit-testing. Save emits `lm-save` and downloads the
+ * JSON unless the event is prevented; open reads a JSON file.
  *
- * @summary Vector object canvas editor with snapping and history.
+ * @summary Vector object canvas editor with tools, inspector and history.
  *
  * @customElement lm-vector-editor
  *
  * @part surface - The workspace wrapper.
- * @part tools - Undo, redo and delete toolbar.
+ * @part tools - Add, duplicate, delete, history, open and save toolbar.
+ * @part add-rect - Add rectangle button.
+ * @part add-ellipse - Add ellipse button.
+ * @part draw-path - Draw or finish path button.
+ * @part duplicate - Duplicate selected object button.
+ * @part delete - Delete selected object button.
+ * @part undo - Undo button.
+ * @part redo - Redo button.
+ * @part open - Open JSON document button.
+ * @part save - Save JSON document button.
+ * @part file-input - Hidden JSON file input.
  * @part canvas - Focusable pointer and keyboard canvas.
- * @part objects-panel - Object list panel.
+ * @part objects-panel - Object list and inspector panel.
  * @part objects - Object list.
  * @part object - One object selector.
+ * @part inspector - Selected object property editor.
  * @part status-info - Selected object and object count.
  *
  * @cssprop --lm-vector-bg - Canvas backdrop.
@@ -66,8 +88,9 @@ function transformOf(object: VectorObject): string {
  * @cssprop --lm-vector-selection - Selection outline and handles.
  *
  * @fires lm-input - Emitted when an edit changes the document. Detail: `{ value }`.
- * @fires lm-change - Emitted when a drag or keyboard edit commits. Detail: `{ value }`.
- * @fires lm-save - Emitted on Ctrl/Cmd+S. Detail: `{ value }`.
+ * @fires lm-change - Emitted when an edit commits. Detail: `{ value }`.
+ * @fires lm-save - Emitted on Save or Ctrl/Cmd+S. Detail: `{ value }`; cancelable to skip download.
+ * @fires lm-load - Emitted after opening a valid document. Detail: `{ value }`.
  * @fires lm-selection-change - Emitted when the selected object changes. Detail: `{ id, object }`.
  */
 export class LmVectorEditor extends EditorShellElement {
@@ -79,7 +102,10 @@ export class LmVectorEditor extends EditorShellElement {
     snap: { type: Number },
     angleSnap: { attribute: 'angle-snap', type: Number },
     grid: { type: Boolean, reflect: true },
+    filename: { type: String },
     selectedId: { state: true },
+    drawing: { state: true },
+    draftPoints: { state: true },
   };
 
   /** Current vector document. */
@@ -90,11 +116,15 @@ export class LmVectorEditor extends EditorShellElement {
   declare angleSnap: number;
   /** Shows the document grid when `snap` is positive. */
   declare grid: boolean;
+  /** Download file name used by Save and Ctrl/Cmd+S. */
+  declare filename: string;
   /** Currently selected object id, or `null`. */
   declare selectedId: string | null;
 
   private readonly history = new CommandHistory<VectorDocument>({ limit: 100 });
   private drag?: DragState;
+  private drawing = false;
+  private draftPoints: Point[] = [];
 
   constructor() {
     super();
@@ -102,6 +132,7 @@ export class LmVectorEditor extends EditorShellElement {
     this.snap = 8;
     this.angleSnap = 15;
     this.grid = true;
+    this.filename = 'vector-document.json';
     this.selectedId = null;
   }
 
@@ -120,7 +151,22 @@ export class LmVectorEditor extends EditorShellElement {
   }
 
   protected override requestSave(): void {
-    this.emit('lm-save', { value: this.value });
+    const event = this.emit('lm-save', { value: this.value }, { cancelable: true });
+    if (!event.defaultPrevented) this.downloadDocument();
+  }
+
+  private downloadDocument(): void {
+    const view = this.ownerDocument?.defaultView;
+    if (!view?.Blob || !view.URL?.createObjectURL) return;
+    const blob = new view.Blob([serializeVectorDocument(this.value)], {
+      type: 'application/json',
+    });
+    const url = view.URL.createObjectURL(blob);
+    const anchor = this.ownerDocument.createElement('a');
+    anchor.href = url;
+    anchor.download = this.filename || 'vector-document.json';
+    anchor.click();
+    view.URL.revokeObjectURL(url);
   }
 
   /** Selects an object by id, or clears selection with `null`. */
@@ -168,6 +214,184 @@ export class LmVectorEditor extends EditorShellElement {
     this.emit('lm-selection-change', { id: null, object: null });
   }
 
+  private nextId(prefix: string): string {
+    let index = 1;
+    while (this.value.objects.some((object) => object.id === `${prefix}-${index}`)) {
+      index += 1;
+    }
+    return `${prefix}-${index}`;
+  }
+
+  /** Adds a shape near the center of the document and selects it. */
+  addObject(type: VectorObjectType = 'rect'): void {
+    if (this.readonly) return;
+    const document = normalizeVectorDocument(this.value) ?? {
+      width: 320,
+      height: 200,
+      objects: [],
+    };
+    const width = type === 'ellipse' ? 80 : 96;
+    const height = type === 'path' ? 64 : 64;
+    const offset = (document.objects.length % 5) * 16;
+    const x = snapValue(
+      Math.min(Math.max(16 + offset, 0), Math.max(0, document.width - width)),
+      this.snap,
+    );
+    const y = snapValue(
+      Math.min(Math.max(16 + offset, 0), Math.max(0, document.height - height)),
+      this.snap,
+    );
+    const object: VectorObject = {
+      id: this.nextId(type === 'rect' ? 'rect' : type),
+      type,
+      x,
+      y,
+      width,
+      height,
+      ...(type === 'path' ? { path: 'M0 32L24 0L64 16L96 32L64 64L16 48Z' } : {}),
+    };
+    const before = this.value;
+    const next: VectorDocument = { ...document, objects: [...document.objects, object] };
+    this.commit(next, 'add', before);
+    this.select(object.id);
+  }
+
+  /** Duplicates the selected object offset by 16 units. */
+  duplicateSelected(): void {
+    if (this.readonly || this.selectedId === null) return;
+    const object = findVectorObject(this.value, this.selectedId);
+    if (!object) return;
+    const copy: VectorObject = {
+      ...object,
+      id: this.nextId(object.type),
+      x: snapValue(object.x + 16, this.snap),
+      y: snapValue(object.y + 16, this.snap),
+    };
+    const before = this.value;
+    const objects = [...this.value.objects];
+    const index = objects.findIndex((entry) => entry.id === object.id);
+    objects.splice(index + 1, 0, copy);
+    const next: VectorDocument = { ...this.value, objects };
+    this.commit(next, 'duplicate', before);
+    this.select(copy.id);
+  }
+
+  /** Updates one or more properties of the selected object. */
+  updateSelected(patch: Partial<VectorObject>): void {
+    if (this.readonly || this.selectedId === null) return;
+    const current = findVectorObject(this.value, this.selectedId);
+    if (!current) return;
+    const clean: Partial<VectorObject> = { ...patch };
+    if (typeof clean.x === 'number' && !Number.isFinite(clean.x)) delete clean.x;
+    if (typeof clean.y === 'number' && !Number.isFinite(clean.y)) delete clean.y;
+    if (typeof clean.width === 'number' && !Number.isFinite(clean.width)) delete clean.width;
+    if (typeof clean.height === 'number' && !Number.isFinite(clean.height)) delete clean.height;
+    if (typeof clean.rotation === 'number' && !Number.isFinite(clean.rotation)) {
+      delete clean.rotation;
+    }
+    const merged: VectorObject = { ...current, ...clean };
+    const next = normalizeVectorDocument({
+      ...this.value,
+      objects: this.value.objects.map((object) => (object.id === current.id ? merged : object)),
+    });
+    if (!next) return;
+    if (JSON.stringify(next) === JSON.stringify(normalizeVectorDocument(this.value))) return;
+    this.commit(next, 'edit', this.value);
+  }
+
+  /** Loads a document, clears history and selection and marks it clean. */
+  load(document: VectorDocument): boolean {
+    const normalized = normalizeVectorDocument(document);
+    if (!normalized) return false;
+    this.cancelPath();
+    this.drag = undefined;
+    this.value = normalized;
+    this.selectedId = null;
+    this.history.clear();
+    this.dirty = false;
+    this.error = '';
+    this.emit('lm-load', { value: normalized });
+    this.requestUpdate();
+    return true;
+  }
+
+  /** Serializes the current document as pretty JSON. */
+  toJSON(): string {
+    return serializeVectorDocument(this.value);
+  }
+
+  /** Parses and loads a JSON document. Returns false when invalid. */
+  importJSON(text: string): boolean {
+    try {
+      const parsed: unknown = JSON.parse(text);
+      const normalized = normalizeVectorDocument(parsed);
+      if (!normalized) throw new Error('invalid document');
+      return this.load(normalized);
+    } catch {
+      this.error = msg('Could not open the document', { id: 'vectorEditor.openError' });
+      this.requestUpdate();
+      return false;
+    }
+  }
+
+  /** Renders the current document as standalone SVG markup. */
+  exportSvg(): string {
+    return vectorDocumentToSvg(this.value, this.label);
+  }
+
+  /** Starts an interactive path drawing mode. */
+  startPath(): void {
+    if (this.readonly) return;
+    this.drawing = true;
+    this.draftPoints = [];
+    this.select(null);
+  }
+
+  /** Finishes the current path drawing and adds it as a path object. */
+  finishPath(): void {
+    if (!this.drawing) return;
+    const points = this.draftPoints;
+    if (points.length < 2) {
+      this.cancelPath();
+      return;
+    }
+    const xs = points.map((point) => point.x);
+    const ys = points.map((point) => point.y);
+    const minX = Math.min(...xs);
+    const minY = Math.min(...ys);
+    const maxX = Math.max(...xs);
+    const maxY = Math.max(...ys);
+    const width = Math.max(1, maxX - minX);
+    const height = Math.max(1, maxY - minY);
+    const d = points
+      .map(
+        (point, index) =>
+          `${index === 0 ? 'M' : 'L'}${round(point.x - minX)} ${round(point.y - minY)}`,
+      )
+      .join(' ');
+    const object: VectorObject = {
+      id: this.nextId('path'),
+      type: 'path',
+      x: snapValue(minX, this.snap),
+      y: snapValue(minY, this.snap),
+      width,
+      height,
+      path: d,
+    };
+    this.drawing = false;
+    this.draftPoints = [];
+    const before = this.value;
+    const next: VectorDocument = { ...this.value, objects: [...this.value.objects, object] };
+    this.commit(next, 'draw-path', before);
+    this.select(object.id);
+  }
+
+  /** Cancels the path drawing mode without creating an object. */
+  cancelPath(): void {
+    this.drawing = false;
+    this.draftPoints = [];
+  }
+
   private commit(next: VectorDocument, label: string, before: VectorDocument): void {
     this.history.execute({ label, apply: () => next, revert: () => before }, before);
     this.value = next;
@@ -177,7 +401,7 @@ export class LmVectorEditor extends EditorShellElement {
     this.requestUpdate();
   }
 
-  private pointFromEvent(event: PointerEvent): { x: number; y: number } | null {
+  private pointFromEvent(event: { clientX: number; clientY: number }): Point | null {
     const canvas = this.renderRoot.querySelector<HTMLElement>('[part="canvas"]');
     const svgElement = this.renderRoot.querySelector<SVGSVGElement>('svg');
     if (!canvas || !svgElement) return null;
@@ -194,6 +418,12 @@ export class LmVectorEditor extends EditorShellElement {
   private readonly handlePointerDown = (event: PointerEvent): void => {
     if (this.readonly) return;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
+    if (this.drawing) {
+      const point = this.pointFromEvent(event);
+      if (point) this.draftPoints = [...this.draftPoints, point];
+      event.preventDefault();
+      return;
+    }
     const target = event.target as Element | null;
     const handle = target?.closest<SVGElement>('[data-handle]')?.dataset.handle;
     const objectId =
@@ -225,7 +455,7 @@ export class LmVectorEditor extends EditorShellElement {
   };
 
   private readonly handlePointerMove = (event: PointerEvent): void => {
-    if (!this.drag || this.readonly) return;
+    if (this.drawing || !this.drag || this.readonly) return;
     const point = this.pointFromEvent(event) ?? { x: this.drag.startX, y: this.drag.startY };
     const dx = point.x - this.drag.startX;
     const dy = point.y - this.drag.startY;
@@ -284,8 +514,26 @@ export class LmVectorEditor extends EditorShellElement {
     this.requestUpdate();
   };
 
+  private readonly handleDoubleClick = (event: MouseEvent): void => {
+    if (!this.drawing) return;
+    event.preventDefault();
+    this.finishPath();
+  };
+
   private readonly handleCanvasKeyDown = (event: KeyboardEvent): void => {
     const key = event.key;
+    if (this.drawing) {
+      if (key === 'Enter') {
+        event.preventDefault();
+        this.finishPath();
+        return;
+      }
+      if (key === 'Escape') {
+        event.preventDefault();
+        this.cancelPath();
+        return;
+      }
+    }
     const mod = event.metaKey || event.ctrlKey;
     if (mod && key.toLowerCase() === 'z') {
       event.preventDefault();
@@ -327,6 +575,14 @@ export class LmVectorEditor extends EditorShellElement {
     );
     if (JSON.stringify(before) === JSON.stringify(next)) return;
     this.commit(next, 'move', before);
+  };
+
+  private readonly handleFileInput = async (event: Event): Promise<void> => {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    this.importJSON(await file.text());
   };
 
   private typeLabel(type: VectorObject['type']): string {
@@ -408,13 +664,162 @@ export class LmVectorEditor extends EditorShellElement {
     `;
   }
 
+  private renderDraft() {
+    if (!this.drawing || this.draftPoints.length === 0) return nothing;
+    const d = this.draftPoints
+      .map((point, index) => `${index === 0 ? 'M' : 'L'}${round(point.x)} ${round(point.y)}`)
+      .join(' ');
+    return svg`<g class="draft">
+      <path class="draft-path" d=${d}></path>
+      ${this.draftPoints.map(
+        (point) =>
+          svg`<circle class="draft-point" cx=${round(point.x)} cy=${round(point.y)} r="3"></circle>`,
+      )}
+    </g>`;
+  }
+
+  private renderInspector(selected: VectorObject | undefined) {
+    if (!selected) {
+      return html`<p class="empty">
+        ${msg('Select an object to edit its properties', { id: 'vectorEditor.noSelection' })}
+      </p>`;
+    }
+    const numberField = (
+      label: string,
+      key: 'x' | 'y' | 'width' | 'height' | 'rotation' | 'strokeWidth',
+      value: number,
+      min?: number,
+    ) =>
+      html`<label part="field-${key}" class="field">
+        <span>${label}</span>
+        <input
+          type="number"
+          step="1"
+          min=${min ?? nothing}
+          .value=${String(round(value))}
+          ?disabled=${this.readonly}
+          @change=${(event: Event) => {
+            const input = event.target as HTMLInputElement;
+            const number = Number(input.value);
+            if (Number.isFinite(number))
+              this.updateSelected({ [key]: number } as Partial<VectorObject>);
+          }}
+        />
+      </label>`;
+    return html`<div part="inspector" class="inspector">
+      <p class="panel-title">${msg('Properties', { id: 'vectorEditor.properties' })}</p>
+      <div class="fields">
+        ${numberField(msg('X', { id: 'vectorEditor.x' }), 'x', selected.x)}
+        ${numberField(msg('Y', { id: 'vectorEditor.y' }), 'y', selected.y)}
+        ${numberField(msg('Width', { id: 'vectorEditor.width' }), 'width', selected.width, 1)}
+        ${numberField(msg('Height', { id: 'vectorEditor.height' }), 'height', selected.height, 1)}
+        ${numberField(msg('Rotation', { id: 'vectorEditor.rotation' }), 'rotation', selected.rotation ?? 0)}
+        ${numberField(
+          msg('Stroke width', { id: 'vectorEditor.strokeWidth' }),
+          'strokeWidth',
+          selected.strokeWidth ?? 1.5,
+          0,
+        )}
+      </div>
+      <label part="field-fill" class="field">
+        <span>${msg('Fill', { id: 'vectorEditor.fill' })}</span>
+        <input
+          type="text"
+          .value=${selected.fill ?? ''}
+          ?disabled=${this.readonly}
+          @change=${(event: Event) => {
+            const value = (event.target as HTMLInputElement).value.trim();
+            this.updateSelected({ fill: value || undefined });
+          }}
+        />
+      </label>
+      <label part="field-stroke" class="field">
+        <span>${msg('Stroke', { id: 'vectorEditor.stroke' })}</span>
+        <input
+          type="text"
+          .value=${selected.stroke ?? ''}
+          ?disabled=${this.readonly}
+          @change=${(event: Event) => {
+            const value = (event.target as HTMLInputElement).value.trim();
+            this.updateSelected({ stroke: value || undefined });
+          }}
+        />
+      </label>
+      ${
+        selected.type === 'path'
+          ? html`<label part="field-path" class="field">
+              <span>${msg('Path data', { id: 'vectorEditor.pathData' })}</span>
+              <textarea
+                rows="3"
+                .value=${selected.path ?? ''}
+                ?disabled=${this.readonly}
+                @change=${(event: Event) =>
+                  this.updateSelected({ path: (event.target as HTMLTextAreaElement).value })}
+              ></textarea>
+            </label>`
+          : nothing
+      }
+    </div>`;
+  }
+
   protected override renderSurface() {
     const document = this.value ?? { width: 320, height: 200, objects: [] };
+    const selected = findVectorObject(document, this.selectedId);
     const grid = this.grid ? gridPath(document.width, document.height, this.snap) : '';
     const label = this.label || msg('Vector canvas', { id: 'vectorEditor.canvas' });
     return html`<div part="surface" class="workspace">
       <div class="stage-wrap">
         <div part="tools" class="tools">
+          <button
+            part="add-rect"
+            class="tool"
+            type="button"
+            ?disabled=${this.readonly}
+            @click=${() => this.addObject('rect')}
+          >
+            ${msg('Add rectangle', { id: 'vectorEditor.addRect' })}
+          </button>
+          <button
+            part="add-ellipse"
+            class="tool"
+            type="button"
+            ?disabled=${this.readonly}
+            @click=${() => this.addObject('ellipse')}
+          >
+            ${msg('Add ellipse', { id: 'vectorEditor.addEllipse' })}
+          </button>
+          <button
+            part="draw-path"
+            class="tool"
+            type="button"
+            aria-pressed=${this.drawing ? 'true' : 'false'}
+            ?disabled=${this.readonly}
+            @click=${() => (this.drawing ? this.finishPath() : this.startPath())}
+          >
+            ${
+              this.drawing
+                ? msg('Finish path', { id: 'vectorEditor.finishPath' })
+                : msg('Draw path', { id: 'vectorEditor.drawPath' })
+            }
+          </button>
+          <button
+            part="duplicate"
+            class="tool"
+            type="button"
+            ?disabled=${this.readonly || this.selectedId === null}
+            @click=${() => this.duplicateSelected()}
+          >
+            ${msg('Duplicate', { id: 'vectorEditor.duplicate' })}
+          </button>
+          <button
+            part="delete"
+            class="tool"
+            type="button"
+            ?disabled=${this.readonly || this.selectedId === null}
+            @click=${() => this.deleteSelected()}
+          >
+            ${msg('Delete', { id: 'vectorEditor.delete' })}
+          </button>
           <button
             part="undo"
             class="tool"
@@ -434,13 +839,24 @@ export class LmVectorEditor extends EditorShellElement {
             ${msg('Redo', { id: 'vectorEditor.redo' })}
           </button>
           <button
-            part="delete"
+            part="open"
             class="tool"
             type="button"
-            ?disabled=${this.readonly || this.selectedId === null}
-            @click=${() => this.deleteSelected()}
+            ?disabled=${this.readonly}
+            @click=${() =>
+              this.renderRoot.querySelector<HTMLInputElement>('[part="file-input"]')?.click()}
           >
-            ${msg('Delete', { id: 'vectorEditor.delete' })}
+            ${msg('Open', { id: 'vectorEditor.open' })}
+          </button>
+          <input
+            part="file-input"
+            class="file-input"
+            type="file"
+            accept="application/json,.json"
+            @change=${this.handleFileInput}
+          />
+          <button part="save" class="tool" type="button" @click=${() => this.requestSave()}>
+            ${msg('Save', { id: 'vectorEditor.save' })}
           </button>
         </div>
         <div
@@ -454,6 +870,7 @@ export class LmVectorEditor extends EditorShellElement {
           @pointermove=${this.handlePointerMove}
           @pointerup=${this.handlePointerUp}
           @pointercancel=${this.handlePointerCancel}
+          @dblclick=${this.handleDoubleClick}
         >
           <svg
             viewBox=${`0 0 ${document.width} ${document.height}`}
@@ -463,11 +880,12 @@ export class LmVectorEditor extends EditorShellElement {
           >
             ${grid ? svg`<path class="grid" d=${grid}></path>` : nothing}
             ${document.objects.map((object) => this.renderShape(object, object.id === this.selectedId))}
+            ${this.renderDraft()}
           </svg>
         </div>
       </div>
       <div part="objects-panel" class="objects-panel">
-        <p class="objects-title">${msg('Objects', { id: 'vectorEditor.objects' })}</p>
+        <p class="panel-title">${msg('Objects', { id: 'vectorEditor.objects' })}</p>
         ${
           document.objects.length > 0
             ? html`<ul
@@ -493,6 +911,7 @@ export class LmVectorEditor extends EditorShellElement {
               </ul>`
             : html`<p class="empty">${msg('No objects', { id: 'vectorEditor.empty' })}</p>`
         }
+        ${this.renderInspector(selected)}
       </div>
     </div>`;
   }

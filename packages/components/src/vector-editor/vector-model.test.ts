@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   findVectorObject,
+  normalizeVectorDocument,
+  serializeVectorDocument,
+  vectorDocumentToSvg,
   gridPath,
   hitTest,
   moveObject,
@@ -67,5 +70,32 @@ describe('vector model', () => {
     expect(findVectorObject(next, null)).toBeUndefined();
     expect(gridPath(20, 20, 10)).toBe('M10 0V20 M0 10H20');
     expect(gridPath(20, 20, 0)).toBe('');
+  });
+
+  it('normalizes untrusted JSON and renders SVG', () => {
+    expect(normalizeVectorDocument(null)).toBeNull();
+    expect(normalizeVectorDocument({ width: 0, height: 100, objects: [] })).toBeNull();
+    expect(normalizeVectorDocument({ width: 100, height: 100, objects: 'bad' })).toBeNull();
+    const document = normalizeVectorDocument({
+      width: 200,
+      height: 120,
+      objects: [
+        { id: 'a', type: 'rect', x: 10, y: 20, width: 30, height: 40, rotation: -90 },
+        { id: 'a', type: 'ellipse', x: 1, y: 2, width: 0, height: -4 },
+        { type: 'path', x: 0, y: 0, width: 10, height: 10, path: 'M0 0L10 10' },
+        { type: 'bad', x: 0, y: 0, width: 1, height: 1 },
+      ],
+    });
+    expect(document?.objects).toHaveLength(3);
+    expect(document?.objects[0]?.rotation).toBe(270);
+    expect(document?.objects[1]?.id).toBe('a-copy');
+    expect(document?.objects[2]?.id).toBe('object-3');
+    expect(serializeVectorDocument(document!)).toContain('"width": 200');
+    const svg = vectorDocumentToSvg(document!, 'Shapes');
+    expect(svg).toContain('<title>Shapes</title>');
+    expect(svg).toContain('<rect');
+    expect(svg).toContain('<ellipse');
+    expect(svg).toContain('<path');
+    expect(svg).toContain('data-object-id="a"');
   });
 });

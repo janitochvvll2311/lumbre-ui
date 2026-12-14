@@ -136,3 +136,105 @@ export function replaceVectorObject(
     objects: document.objects.map((entry) => (entry.id === object.id ? object : entry)),
   };
 }
+
+function finiteNumber(value: unknown): number | null {
+  const number = typeof value === 'number' ? value : Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
+/** Validates and normalizes untrusted JSON into a vector document. */
+export function normalizeVectorDocument(input: unknown): VectorDocument | null {
+  if (!input || typeof input !== 'object') return null;
+  const raw = input as {
+    width?: unknown;
+    height?: unknown;
+    objects?: unknown;
+  };
+  const width = finiteNumber(raw.width);
+  const height = finiteNumber(raw.height);
+  if (width === null || height === null || width <= 0 || height <= 0) return null;
+  if (!Array.isArray(raw.objects)) return null;
+  const ids = new Set<string>();
+  const objects: VectorObject[] = [];
+  raw.objects.forEach((entry, index) => {
+    if (!entry || typeof entry !== 'object') return;
+    const item = entry as Record<string, unknown>;
+    const type = item.type;
+    if (type !== 'rect' && type !== 'ellipse' && type !== 'path') return;
+    const x = finiteNumber(item.x);
+    const y = finiteNumber(item.y);
+    const objectWidth = finiteNumber(item.width);
+    const objectHeight = finiteNumber(item.height);
+    if (x === null || y === null || objectWidth === null || objectHeight === null) return;
+    let id =
+      typeof item.id === 'string' && item.id.trim() !== '' ? item.id.trim() : `object-${index + 1}`;
+    while (ids.has(id)) id = `${id}-copy`;
+    ids.add(id);
+    const object: VectorObject = {
+      id,
+      type,
+      x,
+      y,
+      width: Math.max(1, objectWidth),
+      height: Math.max(1, objectHeight),
+    };
+    const rotation = finiteNumber(item.rotation);
+    if (rotation !== null) object.rotation = ((rotation % 360) + 360) % 360;
+    if (typeof item.path === 'string') object.path = item.path;
+    if (typeof item.fill === 'string' && item.fill.trim() !== '') object.fill = item.fill;
+    if (typeof item.stroke === 'string' && item.stroke.trim() !== '') object.stroke = item.stroke;
+    const strokeWidth = finiteNumber(item.strokeWidth);
+    if (strokeWidth !== null && strokeWidth > 0) object.strokeWidth = strokeWidth;
+    objects.push(object);
+  });
+  return { width, height, objects };
+}
+
+/** Serializes a normalized document as pretty JSON. */
+export function serializeVectorDocument(document: VectorDocument): string {
+  const normalized = normalizeVectorDocument(document) ?? {
+    width: 320,
+    height: 200,
+    objects: [],
+  };
+  return JSON.stringify(normalized, null, 2);
+}
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/** Renders a document to standalone SVG markup. */
+export function vectorDocumentToSvg(document: VectorDocument, label = ''): string {
+  const normalized = normalizeVectorDocument(document) ?? {
+    width: 320,
+    height: 200,
+    objects: [],
+  };
+  const shapes = normalized.objects
+    .map((object) => {
+      const rotation = object.rotation ?? 0;
+      const transform = `translate(${object.x} ${object.y}) rotate(${rotation} ${object.width / 2} ${object.height / 2})`;
+      const attrs = [
+        `data-object-id="${escapeXml(object.id)}"`,
+        object.fill ? `fill="${escapeXml(object.fill)}"` : 'fill="none"',
+        `stroke="${escapeXml(object.stroke ?? '#16181d')}"`,
+        `stroke-width="${object.strokeWidth ?? 1.5}"`,
+      ].join(' ');
+      if (object.type === 'ellipse') {
+        return `<ellipse transform="${transform}" cx="${object.width / 2}" cy="${object.height / 2}" rx="${object.width / 2}" ry="${object.height / 2}" ${attrs} />`;
+      }
+      if (object.type === 'path') {
+        const d = escapeXml(object.path ?? '');
+        return `<path transform="${transform}" d="${d}" ${attrs} />`;
+      }
+      return `<rect transform="${transform}" width="${object.width}" height="${object.height}" ${attrs} />`;
+    })
+    .join('\n  ');
+  const title = label ? `<title>${escapeXml(label)}</title>\n  ` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${normalized.width} ${normalized.height}">\n  ${title}${shapes}\n</svg>`;
+}

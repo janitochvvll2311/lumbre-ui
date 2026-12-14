@@ -7096,6 +7096,196 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-image-preview",
+    "name": "LmImagePreview",
+    "summary": "Accessible image preview with transparency and metadata.",
+    "description": "A safe image preview with transparency checkerboard and metadata.\n\nRenders an image inside a checkerboard frame and lists the known metadata\n(dimensions, format and byte size). Natural dimensions are filled in after\nthe browser loads the image; explicit `width` and `height` props provide\ndeterministic SSR metadata. The element never interprets HTML and rejects\nactive URL schemes.",
+    "attributes": [
+      {
+        "name": "alt",
+        "type": "string",
+        "default": "''",
+        "description": "Alternative text of the image."
+      },
+      {
+        "name": "checkerboard",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the transparency checkerboard behind the image."
+      },
+      {
+        "name": "failedSrc",
+        "type": "string",
+        "default": "''",
+        "description": ""
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "default": "0",
+        "description": "Explicit height used before the image loads and during SSR."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Optional file or asset name shown in metadata."
+      },
+      {
+        "name": "naturalHeight",
+        "type": "number",
+        "default": "0",
+        "description": ""
+      },
+      {
+        "name": "naturalWidth",
+        "type": "number",
+        "default": "0",
+        "description": ""
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": "0",
+        "description": "Byte size; inferred from data URLs when omitted."
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "default": "''",
+        "description": "Image URL or data/blob URL."
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "default": "''",
+        "description": "MIME type; inferred from data URLs when omitted."
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "default": "0",
+        "description": "Explicit width used before the image loads and during SSR."
+      }
+    ],
+    "properties": [
+      {
+        "name": "alt",
+        "type": "string",
+        "default": "''",
+        "description": "Alternative text of the image."
+      },
+      {
+        "name": "checkerboard",
+        "type": "boolean",
+        "default": "true",
+        "description": "Shows the transparency checkerboard behind the image."
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "default": "0",
+        "description": "Explicit height used before the image loads and during SSR."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "''",
+        "description": "Optional file or asset name shown in metadata."
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": "0",
+        "description": "Byte size; inferred from data URLs when omitted."
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "default": "''",
+        "description": "Image URL or data/blob URL."
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "default": "''",
+        "description": "MIME type; inferred from data URLs when omitted."
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "default": "0",
+        "description": "Explicit width used before the image loads and during SSR."
+      }
+    ],
+    "events": [],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "The figure wrapper."
+      },
+      {
+        "name": "empty",
+        "type": "",
+        "default": "",
+        "description": "Empty, unsafe or load-error message."
+      },
+      {
+        "name": "frame",
+        "type": "",
+        "default": "",
+        "description": "The checkerboard image frame."
+      },
+      {
+        "name": "image",
+        "type": "",
+        "default": "",
+        "description": "The preview image."
+      },
+      {
+        "name": "metadata",
+        "type": "",
+        "default": "",
+        "description": "The metadata list."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-image-preview-bg",
+        "type": "",
+        "default": "",
+        "description": "Frame background."
+      },
+      {
+        "name": "--lm-image-preview-border",
+        "type": "",
+        "default": "",
+        "description": "Frame border color."
+      },
+      {
+        "name": "--lm-image-preview-checker-a",
+        "type": "",
+        "default": "",
+        "description": "First checkerboard color."
+      },
+      {
+        "name": "--lm-image-preview-checker-b",
+        "type": "",
+        "default": "",
+        "description": "Second checkerboard color."
+      },
+      {
+        "name": "--lm-image-preview-radius",
+        "type": "",
+        "default": "",
+        "description": "Frame corner radius."
+      }
+    ]
+  },
+  {
     "tagName": "lm-input",
     "name": "LmInput",
     "summary": "Form-associated input with validation and helper content.",
@@ -12688,8 +12878,8 @@ export const components: ComponentDoc[] = [
   {
     "tagName": "lm-svg-editor",
     "name": "LmSvgEditor",
-    "summary": "SVG source editor with sanitized preview.",
-    "description": "An SVG source editor with a sanitized live preview.\n\nThe textarea edits plain SVG markup. The preview renders a sanitized copy as\nan image data URL, so scripts, foreign objects, event handlers, inline\nstyles and external references never reach the active document. The host\nowns persistence through `lm-save`.",
+    "summary": "SVG source editor with lateral sanitized image preview.",
+    "description": "An SVG source editor composed from `lm-code-editor` and a lateral\n`lm-image-preview` panel.\n\nThe code editor edits plain XML/SVG markup with line numbers and syntax\nhighlighting. The preview receives a sanitized copy as an image data URL, so\nscripts, foreign objects, event handlers, inline styles and external\nreferences never reach the active document. The panel shows transparency\nand metadata. The host owns persistence through `lm-save`.",
     "attributes": [
       {
         "name": "dirty",
@@ -12777,7 +12967,7 @@ export const components: ComponentDoc[] = [
         "name": "lm-change",
         "type": "",
         "default": "",
-        "description": "Emitted when the textarea commits. Detail: `{ value }`."
+        "description": "Emitted when the code editor commits. Detail: `{ value }`."
       },
       {
         "name": "lm-input",
@@ -12798,53 +12988,22 @@ export const components: ComponentDoc[] = [
         "name": "preview",
         "type": "",
         "default": "",
-        "description": "The preview pane."
-      },
-      {
-        "name": "preview-empty",
-        "type": "",
-        "default": "",
-        "description": "Empty or fully stripped preview message."
-      },
-      {
-        "name": "preview-image",
-        "type": "",
-        "default": "",
-        "description": "The sanitized SVG image."
+        "description": "Lateral preview panel wrapper."
       },
       {
         "name": "source",
         "type": "",
         "default": "",
-        "description": "The SVG textarea."
+        "description": "Wrapper for the composed `lm-code-editor`."
       },
       {
         "name": "surface",
         "type": "",
         "default": "",
-        "description": "The split source and preview workspace."
+        "description": "The split editor and preview workspace."
       }
     ],
-    "cssProperties": [
-      {
-        "name": "--lm-code-font",
-        "type": "",
-        "default": "",
-        "description": "Source font family."
-      },
-      {
-        "name": "--lm-code-font-size",
-        "type": "",
-        "default": "",
-        "description": "Source font size."
-      },
-      {
-        "name": "--lm-code-line-height",
-        "type": "",
-        "default": "",
-        "description": "Source line height."
-      }
-    ]
+    "cssProperties": []
   },
   {
     "tagName": "lm-switch",
@@ -15636,8 +15795,8 @@ export const components: ComponentDoc[] = [
   {
     "tagName": "lm-vector-editor",
     "name": "LmVectorEditor",
-    "summary": "Vector object canvas editor with snapping and history.",
-    "description": "A lightweight vector canvas editor with selection, transforms, snapping and\nundo/redo history.\n\nThe document is plain JSON (`{ width, height, objects }`) and can be\nrendered to SVG. Pointer drags move, resize or rotate objects; the object\nlist provides a keyboard-accessible alternative. Editing is disabled while\n`readonly` is set. The element does not load or save anything: it emits\n`lm-input`, `lm-change` and `lm-save` so the application owns persistence.",
+    "summary": "Vector object canvas editor with tools, inspector and history.",
+    "description": "A lightweight vector canvas editor with selection, transforms, snapping,\nhistory, property editing and JSON open/save.\n\nThe document is plain JSON (`{ width, height, objects }`) and can be\nrendered to SVG. Pointer drags move, resize or rotate objects; the add tools\ncreate rectangles, ellipses and paths; the inspector edits geometry, colors\nand path data. The object list and keyboard provide an accessible\nalternative to pointer hit-testing. Save emits `lm-save` and downloads the\nJSON unless the event is prevented; open reads a JSON file.",
     "attributes": [
       {
         "name": "angle-snap",
@@ -15652,10 +15811,28 @@ export const components: ComponentDoc[] = [
         "description": "Whether the editor has unsaved changes."
       },
       {
+        "name": "draftPoints",
+        "type": "Point[]",
+        "default": "[]",
+        "description": ""
+      },
+      {
+        "name": "drawing",
+        "type": "boolean",
+        "default": "false",
+        "description": ""
+      },
+      {
         "name": "error",
         "type": "string",
         "default": "''",
         "description": "Error message shown below the surface."
+      },
+      {
+        "name": "filename",
+        "type": "string",
+        "default": "'vector-document.json'",
+        "description": "Download file name used by Save and Ctrl/Cmd+S."
       },
       {
         "name": "grid",
@@ -15714,6 +15891,12 @@ export const components: ComponentDoc[] = [
         "description": "Error message shown below the surface."
       },
       {
+        "name": "filename",
+        "type": "string",
+        "default": "'vector-document.json'",
+        "description": "Download file name used by Save and Ctrl/Cmd+S."
+      },
+      {
         "name": "grid",
         "type": "boolean",
         "default": "true",
@@ -15767,7 +15950,7 @@ export const components: ComponentDoc[] = [
         "name": "lm-change",
         "type": "",
         "default": "",
-        "description": "Emitted when a drag or keyboard edit commits. Detail: `{ value }`."
+        "description": "Emitted when an edit commits. Detail: `{ value }`."
       },
       {
         "name": "lm-input",
@@ -15776,10 +15959,16 @@ export const components: ComponentDoc[] = [
         "description": "Emitted when an edit changes the document. Detail: `{ value }`."
       },
       {
+        "name": "lm-load",
+        "type": "",
+        "default": "",
+        "description": "Emitted after opening a valid document. Detail: `{ value }`."
+      },
+      {
         "name": "lm-save",
         "type": "",
         "default": "",
-        "description": "Emitted on Ctrl/Cmd+S. Detail: `{ value }`."
+        "description": "Emitted on Save or Ctrl/Cmd+S. Detail: `{ value }`; cancelable to skip download."
       },
       {
         "name": "lm-selection-change",
@@ -15791,10 +15980,52 @@ export const components: ComponentDoc[] = [
     "slots": [],
     "parts": [
       {
+        "name": "add-ellipse",
+        "type": "",
+        "default": "",
+        "description": "Add ellipse button."
+      },
+      {
+        "name": "add-rect",
+        "type": "",
+        "default": "",
+        "description": "Add rectangle button."
+      },
+      {
         "name": "canvas",
         "type": "",
         "default": "",
         "description": "Focusable pointer and keyboard canvas."
+      },
+      {
+        "name": "delete",
+        "type": "",
+        "default": "",
+        "description": "Delete selected object button."
+      },
+      {
+        "name": "draw-path",
+        "type": "",
+        "default": "",
+        "description": "Draw or finish path button."
+      },
+      {
+        "name": "duplicate",
+        "type": "",
+        "default": "",
+        "description": "Duplicate selected object button."
+      },
+      {
+        "name": "file-input",
+        "type": "",
+        "default": "",
+        "description": "Hidden JSON file input."
+      },
+      {
+        "name": "inspector",
+        "type": "",
+        "default": "",
+        "description": "Selected object property editor."
       },
       {
         "name": "object",
@@ -15812,7 +16043,25 @@ export const components: ComponentDoc[] = [
         "name": "objects-panel",
         "type": "",
         "default": "",
-        "description": "Object list panel."
+        "description": "Object list and inspector panel."
+      },
+      {
+        "name": "open",
+        "type": "",
+        "default": "",
+        "description": "Open JSON document button."
+      },
+      {
+        "name": "redo",
+        "type": "",
+        "default": "",
+        "description": "Redo button."
+      },
+      {
+        "name": "save",
+        "type": "",
+        "default": "",
+        "description": "Save JSON document button."
       },
       {
         "name": "status-info",
@@ -15830,7 +16079,13 @@ export const components: ComponentDoc[] = [
         "name": "tools",
         "type": "",
         "default": "",
-        "description": "Undo, redo and delete toolbar."
+        "description": "Add, duplicate, delete, history, open and save toolbar."
+      },
+      {
+        "name": "undo",
+        "type": "",
+        "default": "",
+        "description": "Undo button."
       }
     ],
     "cssProperties": [
