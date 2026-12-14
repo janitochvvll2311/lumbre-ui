@@ -22,6 +22,10 @@ The repository and workflow are `lumbre-ui/lumbre-ui` and `release.yml`.
 Run this once as an npm owner with 2FA enabled. The command opens a browser to
 complete the 2FA challenge; it does not work with a 2FA-bypass token.
 
+Trust relationships are tied to the repository owner. After transferring the
+repository, rerun this command for every package so the publisher points at
+`lumbre-ui/lumbre-ui`.
+
 ```bash
 for pkg in tokens core router components react vue; do
   npm trust github "@lumbre-ui/$pkg" \
