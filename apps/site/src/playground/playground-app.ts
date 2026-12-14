@@ -37,6 +37,7 @@ import type {
   LmGrid,
   LmIcon,
   LmInput,
+  LmKeyboard,
   LmList,
   LmMarkdown,
   LmMenu,
@@ -114,6 +115,7 @@ import '@lumbre-ui/components/format-phone';
 import '@lumbre-ui/components/grid';
 import '@lumbre-ui/components/icon';
 import '@lumbre-ui/components/input';
+import '@lumbre-ui/components/keyboard';
 import '@lumbre-ui/components/phone-input';
 import '@lumbre-ui/components/list';
 import '@lumbre-ui/components/markdown';
@@ -1325,6 +1327,19 @@ const demos = `
         style="margin-block-start: var(--lm-space-4)"
       ></lm-prompt>
       <p id="prompt-status" class="muted"></p>
+    </section>
+
+    <section class="section" data-page="keyboard">
+      <h2>Keyboard</h2>
+      <lm-keyboard id="keyboard-demo" label="Numeric keypad">
+        <lm-keyboard-key value="1" label="1"></lm-keyboard-key>
+        <lm-keyboard-key value="2" label="2"></lm-keyboard-key>
+        <lm-keyboard-key value="3" label="3"></lm-keyboard-key>
+        <lm-keyboard-key value="delete" label="Del"></lm-keyboard-key>
+        <lm-keyboard-key value="shift" label="Shift" toggle></lm-keyboard-key>
+        <lm-keyboard-key value="enter" label="Enter"></lm-keyboard-key>
+      </lm-keyboard>
+      <p id="keyboard-status" class="muted"></p>
     </section>
 
     <section class="section" data-page="flag">
@@ -4654,6 +4669,7 @@ consoleClear?.addEventListener('click', () => consoleDemo?.clear());
 
 const promptDemo = document.querySelector<LmPrompt>('#prompt-demo');
 const promptStatus = document.querySelector<HTMLElement>('#prompt-status');
+
 if (promptDemo) {
   promptDemo.value = 'ls -la';
   promptDemo.addEventListener('lm-submit', (event) => {
@@ -4663,6 +4679,16 @@ if (promptDemo) {
     }
   });
 }
+
+const keyboardDemo = document.querySelector<LmKeyboard>('#keyboard-demo');
+const keyboardStatus = document.querySelector<HTMLElement>('#keyboard-status');
+
+keyboardDemo?.addEventListener('lm-key-input', (event) => {
+  if (keyboardStatus) {
+    const detail = (event as CustomEvent<{ value: string }>).detail;
+    keyboardStatus.textContent = `Key: ${detail.value.length} characters`;
+  }
+});
 
 const SVG_SAMPLE = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
   <rect width="320" height="200" rx="16" fill="#1d2433" />

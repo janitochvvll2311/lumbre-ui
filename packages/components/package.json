@@ -51,6 +51,7 @@
     "./dist/grid/index.js",
     "./dist/icon/index.js",
     "./dist/input/index.js",
+    "./dist/keyboard/index.js",
     "./dist/list/index.js",
     "./dist/markdown/index.js",
     "./dist/menu/index.js",
@@ -267,6 +268,10 @@
     "./input": {
       "types": "./dist/input/index.d.ts",
       "import": "./dist/input/index.js"
+    },
+    "./keyboard": {
+      "types": "./dist/keyboard/index.d.ts",
+      "import": "./dist/keyboard/index.js"
     },
     "./list": {
       "types": "./dist/list/index.d.ts",

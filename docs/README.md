@@ -66,6 +66,7 @@ The same pages are published by `apps/site` (`bun run dev`, route `/docs`), whic
 - [Grid](./components/grid.md)
 - [Icon](./components/icon.md)
 - [Input](./components/input.md)
+- [Keyboard](./components/keyboard.md)
 - [List](./components/list.md)
 - [Markdown](./components/markdown.md)
 - [Menu](./components/menu.md)

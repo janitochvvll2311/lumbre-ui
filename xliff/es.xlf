@@ -578,6 +578,14 @@
   <source>Command line</source>
   <target state="translated">Línea de comandos</target>
 </trans-unit>
+<trans-unit id="keyboard.space">
+  <source>Space</source>
+  <target state="translated">Espacio</target>
+</trans-unit>
+<trans-unit id="keyboard.label">
+  <source>Keyboard</source>
+  <target state="translated">Teclado</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

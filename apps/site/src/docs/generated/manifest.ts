@@ -7016,6 +7016,164 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-keyboard",
+    "name": "LmKeyboard",
+    "summary": "Roving-focus container for interactive keys.",
+    "description": "An interactive on-screen keyboard that coordinates `lm-keyboard-key`\nchildren.\n\nKeys are declared in light DOM; the keyboard manages a single roving tab stop\nand arrow, Home and End navigation, then re-emits key presses as one\n`lm-key-input` event. Layout is left to the consumer with CSS.",
+    "attributes": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the keyboard group."
+      }
+    ],
+    "properties": [
+      {
+        "name": "keys",
+        "type": "LmKeyboardKey[]",
+        "default": "",
+        "description": "Enabled keys in DOM order."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the keyboard group."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-key-input",
+        "type": "",
+        "default": "",
+        "description": "Emitted when a key is activated. Detail: `{ value, pressed? }`."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "Keyboard surface."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
+    "tagName": "lm-keyboard-key",
+    "name": "LmKeyboardKey",
+    "summary": "Button-shaped key for `lm-keyboard`.",
+    "description": "One key of an `lm-keyboard`.\n\nKeys are buttons: click, Enter or Space activate them and emit\n`lm-key-press`. Toggle keys flip `pressed` and report it in the detail.",
+    "attributes": [
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables activation and focus."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label; defaults to `value`, with a localized name for space."
+      },
+      {
+        "name": "pressed",
+        "type": "boolean",
+        "default": "false",
+        "description": "Current toggle state."
+      },
+      {
+        "name": "tabindex",
+        "type": "number",
+        "default": "-1",
+        "description": "Tab stop managed by the parent keyboard."
+      },
+      {
+        "name": "toggle",
+        "type": "boolean",
+        "default": "false",
+        "description": "Turns the key into a toggle button that flips `pressed`."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Value emitted by the key."
+      }
+    ],
+    "properties": [
+      {
+        "name": "button",
+        "type": "HTMLButtonElement | null",
+        "default": "",
+        "description": "The inner button."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables activation and focus."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Visible label; defaults to `value`, with a localized name for space."
+      },
+      {
+        "name": "pressed",
+        "type": "boolean",
+        "default": "false",
+        "description": "Current toggle state."
+      },
+      {
+        "name": "tabIndex",
+        "type": "number",
+        "default": "-1",
+        "description": "Tab stop managed by the parent keyboard."
+      },
+      {
+        "name": "toggle",
+        "type": "boolean",
+        "default": "false",
+        "description": "Turns the key into a toggle button that flips `pressed`."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Value emitted by the key."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-key-press",
+        "type": "",
+        "default": "",
+        "description": "Emitted when the key is activated. Detail: `{ value, pressed? }`."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "Button surface."
+      },
+      {
+        "name": "label",
+        "type": "",
+        "default": "",
+        "description": "Visible key label."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
     "tagName": "lm-list",
     "name": "LmList",
     "summary": "Selectable list with keyboard navigation.",
