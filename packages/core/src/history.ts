@@ -183,3 +183,77 @@ export class CommandHistory<T> {
     for (const listener of this.listeners) listener();
   }
 }
+
+/**
+ * A list of submitted lines for a prompt, shell or REPL.
+ *
+ * This is intentionally not a {@link CommandHistory}: navigation needs an
+ * ordered list, and a PTY may provide it asynchronously. Implementations can
+ * keep the list locally ({@link LocalPromptHistory}) or proxy a remote one.
+ * `lm-prompt` accepts any source and falls back to its own local list.
+ */
+export interface PromptHistory {
+  /** Submitted entries, oldest first. */
+  entries(): readonly string[] | Promise<readonly string[]>;
+  /** Records one submitted line. */
+  add(entry: string): void | Promise<void>;
+  /** Forgets every entry. */
+  clear?(): void | Promise<void>;
+  /** Notifies when the entries change externally. */
+  subscribe?(listener: () => void): () => void;
+}
+
+/** Options for {@link LocalPromptHistory}. */
+export interface LocalPromptHistoryOptions {
+  /** Maximum retained entries. Defaults to `100`; `<= 0` keeps every entry. */
+  limit?: number;
+}
+
+/** In-memory {@link PromptHistory} used when no remote source is provided. */
+export class LocalPromptHistory implements PromptHistory {
+  private readonly limit: number;
+  private readonly listeners = new Set<() => void>();
+  private items: string[] = [];
+
+  constructor(options: LocalPromptHistoryOptions = {}) {
+    const limit = options.limit ?? DEFAULT_LIMIT;
+    this.limit =
+      Number.isFinite(limit) && limit > 0
+        ? Math.max(1, Math.floor(limit))
+        : Number.POSITIVE_INFINITY;
+  }
+
+  /** Submitted entries, oldest first. */
+  entries(): readonly string[] {
+    return this.items;
+  }
+
+  /** Appends a submitted line and trims the oldest when the limit is reached. */
+  add(entry: string): void {
+    const text = String(entry);
+    if (!text) return;
+    this.items.push(text);
+    const excess = this.items.length - this.limit;
+    if (excess > 0) this.items.splice(0, excess);
+    this.notify();
+  }
+
+  /** Forgets every entry. */
+  clear(): void {
+    if (this.items.length === 0) return;
+    this.items = [];
+    this.notify();
+  }
+
+  /** Calls `listener` after every change. */
+  subscribe(listener: () => void): () => void {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  }
+
+  private notify(): void {
+    for (const listener of this.listeners) listener();
+  }
+}

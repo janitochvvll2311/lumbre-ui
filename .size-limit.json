@@ -30,6 +30,12 @@
     "ignore": ["lit", "lit/*"]
   },
   {
+    "name": "@lumbre-ui/core/repl",
+    "path": "packages/core/dist/repl.js",
+    "limit": "1 kB",
+    "ignore": ["lit", "lit/*"]
+  },
+  {
     "name": "@lumbre-ui/router",
     "path": "packages/router/dist/index.js",
     "limit": "4 kB",
@@ -348,6 +354,12 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-prompt",
+    "path": "packages/components/dist/prompt/index.js",
+    "limit": "4.2 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-radio",
     "path": "packages/components/dist/radio/index.js",
     "limit": "2.1 kB",
@@ -514,12 +526,6 @@
     "name": "lm-relative-time",
     "path": "packages/components/dist/relative-time/index.js",
     "limit": "1.5 kB",
-    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
-  },
-  {
-    "name": "lm-repl",
-    "path": "packages/components/dist/repl/index.js",
-    "limit": "14.8 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   }
 ]

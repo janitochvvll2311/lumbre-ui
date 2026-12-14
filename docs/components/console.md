@@ -7,8 +7,8 @@ results. It keeps severity per line, announces additions through a polite live
 region and scrolls to the newest line.
 
 It is not a terminal: it does not interpret ANSI escapes, host a PTY or accept
-input. For an interactive session compose it with `lm-code-editor`; `lm-repl`
-does exactly that.
+input. Compose it with `lm-prompt` (see the REPL recipe) when input is needed,
+and keep ANSI or PTY sessions in a dedicated terminal surface.
 
 ## Installation
 

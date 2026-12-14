@@ -103,12 +103,12 @@ export default defineConfig({
         'panel-group/index': fileURLToPath(new URL('./src/panel-group/index.ts', import.meta.url)),
         'popover/index': fileURLToPath(new URL('./src/popover/index.ts', import.meta.url)),
         'progress/index': fileURLToPath(new URL('./src/progress/index.ts', import.meta.url)),
+        'prompt/index': fileURLToPath(new URL('./src/prompt/index.ts', import.meta.url)),
         'radio/index': fileURLToPath(new URL('./src/radio/index.ts', import.meta.url)),
         'radio-group/index': fileURLToPath(new URL('./src/radio-group/index.ts', import.meta.url)),
         'relative-time/index': fileURLToPath(
           new URL('./src/relative-time/index.ts', import.meta.url),
         ),
-        'repl/index': fileURLToPath(new URL('./src/repl/index.ts', import.meta.url)),
         'row/index': fileURLToPath(new URL('./src/row/index.ts', import.meta.url)),
         'scrollbar/index': fileURLToPath(new URL('./src/scrollbar/index.ts', import.meta.url)),
         'select/index': fileURLToPath(new URL('./src/select/index.ts', import.meta.url)),

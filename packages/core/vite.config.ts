@@ -19,6 +19,7 @@ export default defineConfig({
         modal: fileURLToPath(new URL('./src/modal.ts', import.meta.url)),
         phone: fileURLToPath(new URL('./src/phone.ts', import.meta.url)),
         history: fileURLToPath(new URL('./src/history.ts', import.meta.url)),
+        repl: fileURLToPath(new URL('./src/repl.ts', import.meta.url)),
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,

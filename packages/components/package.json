@@ -63,10 +63,10 @@
     "./dist/panel-group/index.js",
     "./dist/popover/index.js",
     "./dist/progress/index.js",
+    "./dist/prompt/index.js",
     "./dist/radio/index.js",
     "./dist/radio-group/index.js",
     "./dist/relative-time/index.js",
-    "./dist/repl/index.js",
     "./dist/row/index.js",
     "./dist/scrollbar/index.js",
     "./dist/select/index.js",
@@ -316,6 +316,10 @@
       "types": "./dist/progress/index.d.ts",
       "import": "./dist/progress/index.js"
     },
+    "./prompt": {
+      "types": "./dist/prompt/index.d.ts",
+      "import": "./dist/prompt/index.js"
+    },
     "./radio": {
       "types": "./dist/radio/index.d.ts",
       "import": "./dist/radio/index.js"
@@ -327,10 +331,6 @@
     "./relative-time": {
       "types": "./dist/relative-time/index.d.ts",
       "import": "./dist/relative-time/index.js"
-    },
-    "./repl": {
-      "types": "./dist/repl/index.d.ts",
-      "import": "./dist/repl/index.js"
     },
     "./row": {
       "types": "./dist/row/index.d.ts",

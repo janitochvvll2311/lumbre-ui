@@ -57,7 +57,7 @@ export const TABBED_PAGE_SLUGS: ReadonlySet<string> = new Set([
   'components/radio',
   'components/radio-group',
   'components/relative-time',
-  'components/repl',
+  'components/prompt',
   'components/row',
   'components/scrollbar',
   'components/select',

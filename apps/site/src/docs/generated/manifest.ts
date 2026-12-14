@@ -9352,6 +9352,142 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-prompt",
+    "name": "LmPrompt",
+    "summary": "Highlighted single-line prompt with history.",
+    "description": "A single-line command prompt with highlighting and input history.\n\nThe prompt owns no evaluation and no output: it emits `lm-submit` and lets the\napp decide what to run and where to print. History is a\nPromptHistory, so it can be local, backed by a PTY or a mix.",
+    "attributes": [
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables editing and history navigation."
+      },
+      {
+        "name": "history-limit",
+        "type": "number",
+        "default": "100",
+        "description": "Maximum local history entries. Defaults to `100`."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the input."
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "default": "''",
+        "description": "Language used for highlighting the input."
+      },
+      {
+        "name": "prompt",
+        "type": "string",
+        "default": "''",
+        "description": "Prefix glyph or text, for example `$`."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Current input."
+      }
+    ],
+    "properties": [
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables editing and history navigation."
+      },
+      {
+        "name": "history",
+        "type": "PromptHistory | undefined",
+        "default": "undefined",
+        "description": "History source. Defaults to an internal local list."
+      },
+      {
+        "name": "historyLimit",
+        "type": "number",
+        "default": "100",
+        "description": "Maximum local history entries. Defaults to `100`."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name of the input."
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "default": "''",
+        "description": "Language used for highlighting the input."
+      },
+      {
+        "name": "prompt",
+        "type": "string",
+        "default": "''",
+        "description": "Prefix glyph or text, for example `$`."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "''",
+        "description": "Current input."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-input",
+        "type": "",
+        "default": "",
+        "description": "Emitted on every edit. Detail: `{ value }`."
+      },
+      {
+        "name": "lm-submit",
+        "type": "",
+        "default": "",
+        "description": "Emitted on Enter. Detail: `{ value }`."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "base",
+        "type": "",
+        "default": "",
+        "description": "Prompt row."
+      },
+      {
+        "name": "field",
+        "type": "",
+        "default": "",
+        "description": "Input and highlight wrapper."
+      },
+      {
+        "name": "highlight",
+        "type": "",
+        "default": "",
+        "description": "Highlighted value overlay."
+      },
+      {
+        "name": "input",
+        "type": "",
+        "default": "",
+        "description": "Native input."
+      },
+      {
+        "name": "prompt",
+        "type": "",
+        "default": "",
+        "description": "Prefix glyph."
+      }
+    ],
+    "cssProperties": []
+  },
+  {
     "tagName": "lm-radio",
     "name": "LmRadio",
     "summary": "Radio input with a label.",
@@ -9895,154 +10031,6 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "The formatted text."
-      }
-    ],
-    "cssProperties": []
-  },
-  {
-    "tagName": "lm-repl",
-    "name": "LmRepl",
-    "summary": "Evaluator-driven REPL over the code editor and console.",
-    "description": "A REPL surface composed from `lm-code-editor` and `lm-console`.\n\nThe evaluator is injected: the component ships no language runtime, worker or\nsandbox. Every run is recorded in a `CommandHistory` of value and output, so\n`undo()` restores the previous submission and its output.",
-    "attributes": [
-      {
-        "name": "busy",
-        "type": "boolean",
-        "default": "false",
-        "description": "Whether an evaluation is running."
-      },
-      {
-        "name": "label",
-        "type": "string",
-        "default": "''",
-        "description": "Accessible name for the editor and output region."
-      },
-      {
-        "name": "language",
-        "type": "string",
-        "default": "''",
-        "description": "Language passed to the editor."
-      },
-      {
-        "name": "timeout",
-        "type": "number",
-        "default": "5000",
-        "description": "Milliseconds before an evaluation is aborted; zero disables the limit."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "''",
-        "description": "Current input."
-      }
-    ],
-    "properties": [
-      {
-        "name": "busy",
-        "type": "boolean",
-        "default": "false",
-        "description": "Whether an evaluation is running."
-      },
-      {
-        "name": "canRedo",
-        "type": "boolean",
-        "default": "",
-        "description": "Whether `redo()` has a run to restore."
-      },
-      {
-        "name": "canUndo",
-        "type": "boolean",
-        "default": "",
-        "description": "Whether `undo()` has a run to restore."
-      },
-      {
-        "name": "evaluator",
-        "type": "ReplEvaluator | undefined",
-        "default": "undefined",
-        "description": "Injected evaluator. Without one, `run()` does nothing."
-      },
-      {
-        "name": "label",
-        "type": "string",
-        "default": "''",
-        "description": "Accessible name for the editor and output region."
-      },
-      {
-        "name": "language",
-        "type": "string",
-        "default": "''",
-        "description": "Language passed to the editor."
-      },
-      {
-        "name": "timeout",
-        "type": "number",
-        "default": "5000",
-        "description": "Milliseconds before an evaluation is aborted; zero disables the limit."
-      },
-      {
-        "name": "value",
-        "type": "string",
-        "default": "''",
-        "description": "Current input."
-      }
-    ],
-    "events": [
-      {
-        "name": "lm-repl-error",
-        "type": "",
-        "default": "",
-        "description": "Emitted on failure or timeout. Detail: `{ code, message, timedOut }`."
-      },
-      {
-        "name": "lm-repl-result",
-        "type": "",
-        "default": "",
-        "description": "Emitted after a successful evaluation. Detail: `{ code, value }`."
-      },
-      {
-        "name": "lm-repl-run",
-        "type": "",
-        "default": "",
-        "description": "Emitted when an evaluation starts. Detail: `{ code }`."
-      }
-    ],
-    "slots": [],
-    "parts": [
-      {
-        "name": "base",
-        "type": "",
-        "default": "",
-        "description": "Layout wrapper."
-      },
-      {
-        "name": "clear",
-        "type": "",
-        "default": "",
-        "description": "Clear button."
-      },
-      {
-        "name": "editor",
-        "type": "",
-        "default": "",
-        "description": "Input editor."
-      },
-      {
-        "name": "output",
-        "type": "",
-        "default": "",
-        "description": "Output console."
-      },
-      {
-        "name": "run",
-        "type": "",
-        "default": "",
-        "description": "Run button."
-      },
-      {
-        "name": "toolbar",
-        "type": "",
-        "default": "",
-        "description": "Action row."
       }
     ],
     "cssProperties": []

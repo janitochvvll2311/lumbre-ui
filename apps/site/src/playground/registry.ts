@@ -135,9 +135,9 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
         description: 'Salida técnica de solo lectura con niveles y auto-scroll.',
       },
       {
-        id: 'repl',
-        title: 'REPL',
-        description: 'Editor y consola con evaluador inyectado.',
+        id: 'prompt',
+        title: 'Prompt',
+        description: 'Línea de comando con resaltado e historial.',
       },
       {
         id: 'markdown',
