@@ -27,8 +27,34 @@ repository, rerun this command for every package so the publisher points at
 `lumbre-ui/lumbre-ui`.
 
 Trusted publishing requires the package to exist in the registry. If a package
-has never been published (for example `@lumbre-ui/vue`), publish its first
-version once with an npm owner token, then run the command above for it.
+has never been published, publish its first version once with an npm owner
+token, then run the command above for it.
+
+### First publish of a new package
+
+npm holds the first publish of a new public package for an automated review and
+creates a public placeholder, `0.0.0-stage` ("Temporary package placeholder for
+staged publishing"), while the real version is pending. Until the review ends
+(usually minutes, occasionally hours):
+
+- `npm view <pkg>@<version>` returns `E404`, and `dist-tags.latest` points at
+  the placeholder;
+- publishing the same version again fails with
+  `E409 Cannot publish over previously staged version "<version>"`;
+- `npm stage list` is empty, so there is no stage to approve or reject.
+
+The 409 means npm already has the version: wait, do not bump it. Poll
+`https://registry.npmjs.org/<pkg>/<version>` until it returns 200, confirm that
+`latest` moved to the real version, then deprecate the placeholder:
+
+```bash
+npm view "@lumbre-ui/<pkg>" dist-tags.latest
+npm deprecate "@lumbre-ui/<pkg>@0.0.0-stage" \
+  "Placeholder version; use <version> or later."
+```
+
+All six packages exist in the registry since `0.1.1`, so this only applies to a
+package added later.
 
 ```bash
 for pkg in tokens core router components react vue; do
