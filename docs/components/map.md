@@ -30,7 +30,6 @@ Basic map without an engine:
 With MapLibre:
 
 ```ts
-import 'maplibre-gl/dist/maplibre-gl.css';
 import '@lumbre-ui/components/map';
 import { maplibreMapAdapter } from '@lumbre-ui/components/map/maplibre';
 
@@ -40,7 +39,11 @@ map.adapter = maplibreMapAdapter({ style: 'https://example.com/style.json' });
 
 `maplibre-gl` is an optional peer. Without a style the adapter uses a minimal
 OpenStreetMap raster style and reports its attribution; production apps should
-provide their own style and attribution.
+provide their own style and attribution. The adapter injects the minimal
+MapLibre layout styles needed inside the element shadow root and resizes the
+map with a `ResizeObserver`, so no global map CSS import is required. The
+playground Map page mounts this adapter against OpenStreetMap with markers and
+a GeoJSON layer.
 
 Overlay layers use GeoJSON-like data:
 
@@ -115,6 +118,9 @@ Methods: `getView()`, `zoomIn()`, `zoomOut()`.
 
 Parts: `base`, `canvas`, `controls`, `zoom-in`, `zoom-out`, `attribution`,
 `message`, `marker-list`.
+
+Mobile uses container queries for attribution, 44px zoom controls and
+touch gesture passthrough; `--lm-map-height` defaults to `clamp(14rem, 55vh, 26rem)`.
 
 CSS custom properties: `--lm-map-height`, `--lm-map-bg`, `--lm-map-fg`,
 `--lm-map-border`, `--lm-map-radius`, `--lm-map-accent`,

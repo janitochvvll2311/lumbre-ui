@@ -8476,6 +8476,12 @@ export const components: ComponentDoc[] = [
         "description": "Fullscreen button."
       },
       {
+        "name": "loading",
+        "type": "",
+        "default": "",
+        "description": "Loading status message."
+      },
+      {
         "name": "media",
         "type": "",
         "default": "",
@@ -8494,6 +8500,12 @@ export const components: ComponentDoc[] = [
         "description": "Mute toggle."
       },
       {
+        "name": "overlay",
+        "type": "",
+        "default": "",
+        "description": "Large play button over a paused video."
+      },
+      {
         "name": "play",
         "type": "",
         "default": "",
@@ -8510,6 +8522,12 @@ export const components: ComponentDoc[] = [
         "type": "",
         "default": "",
         "description": "Streaming quality selector."
+      },
+      {
+        "name": "stage",
+        "type": "",
+        "default": "",
+        "description": "Media and overlay wrapper."
       },
       {
         "name": "time",

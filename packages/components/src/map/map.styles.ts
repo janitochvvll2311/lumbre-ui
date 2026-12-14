@@ -3,11 +3,12 @@ import { css } from 'lit';
 export const mapStyles = css`
   :host {
     display: block;
+    container-type: inline-size;
     color: var(--lm-map-fg, var(--lm-color-text, #16181d));
     font-family: var(--lm-map-font, var(--lm-font-sans, system-ui, sans-serif));
     font-size: var(--lm-text-xs-size, 0.75rem);
     line-height: var(--lm-text-xs-line, 1rem);
-    --lm-map-height: 20rem;
+    --lm-map-height: clamp(14rem, 55vh, 26rem);
     --lm-map-bg: var(--lm-color-surface-sunken, #eceff4);
     --lm-map-border: var(--lm-color-border, #dfe3ea);
     --lm-map-accent: var(--lm-color-accent, #4666e0);
@@ -17,7 +18,8 @@ export const mapStyles = css`
     position: relative;
     overflow: hidden;
     inline-size: 100%;
-    min-block-size: var(--lm-map-height, 20rem);
+    min-block-size: var(--lm-map-height, clamp(14rem, 55vh, 26rem));
+    overscroll-behavior: contain;
     border: 1px solid var(--lm-map-border, #dfe3ea);
     border-radius: var(--lm-map-radius, var(--lm-radius-md, 0.5rem));
     background: var(--lm-map-bg, #eceff4);
@@ -26,6 +28,7 @@ export const mapStyles = css`
   .canvas {
     position: absolute;
     inset: 0;
+    touch-action: none;
   }
 
   .canvas .maplibregl-map {
@@ -48,6 +51,7 @@ export const mapStyles = css`
     justify-content: center;
     inline-size: 2.75rem;
     block-size: 2.75rem;
+    touch-action: manipulation;
     padding: 0;
     border: 1px solid var(--lm-map-border, #dfe3ea);
     border-radius: var(--lm-radius-sm, 0.375rem);
@@ -114,6 +118,15 @@ export const mapStyles = css`
 
   :host([loading]) .base {
     opacity: 0.75;
+  }
+
+  @container (max-width: 28rem) {
+    .attribution {
+      max-inline-size: calc(100% - 5rem);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
   }
 
   @media (forced-colors: active) {

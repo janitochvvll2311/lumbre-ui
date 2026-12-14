@@ -3,6 +3,7 @@ import { css } from 'lit';
 export const mediaPlayerStyles = css`
   :host {
     display: block;
+    container-type: inline-size;
     color: var(--lm-media-fg, var(--lm-color-text, #16181d));
     font-family: var(--lm-media-font, var(--lm-font-sans, system-ui, sans-serif));
     font-size: var(--lm-text-sm-size, 0.8125rem);
@@ -15,6 +16,7 @@ export const mediaPlayerStyles = css`
   .base {
     display: grid;
     gap: var(--lm-space-2, 0.5rem);
+    position: relative;
     overflow: hidden;
     border: 1px solid var(--lm-media-border, #dfe3ea);
     border-radius: var(--lm-media-radius, var(--lm-radius-md, 0.5rem));
@@ -24,6 +26,12 @@ export const mediaPlayerStyles = css`
 
   :host([kind='audio']) .base {
     grid-template-columns: 1fr;
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    min-inline-size: 0;
   }
 
   .video {
@@ -41,9 +49,7 @@ export const mediaPlayerStyles = css`
   }
 
   .controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    display: grid;
     gap: var(--lm-space-2, 0.5rem);
     padding: var(--lm-space-2, 0.5rem);
     background: var(--lm-media-controls-bg, var(--lm-color-surface-raised, #fff));
@@ -51,12 +57,28 @@ export const mediaPlayerStyles = css`
     border-block-start: 1px solid var(--lm-media-border, #dfe3ea);
   }
 
+  .transport {
+    display: flex;
+    align-items: center;
+    gap: var(--lm-space-2, 0.5rem);
+    min-inline-size: 0;
+  }
+
+  .extras {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lm-space-2, 0.5rem);
+  }
+
   .control {
     display: inline-flex;
+    flex: none;
     align-items: center;
     justify-content: center;
-    min-inline-size: 2rem;
-    min-block-size: 2rem;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    touch-action: manipulation;
     padding: 0 var(--lm-space-2, 0.5rem);
     border: 1px solid transparent;
     border-radius: var(--lm-radius-sm, 0.375rem);
@@ -84,6 +106,7 @@ export const mediaPlayerStyles = css`
   }
 
   .time {
+    flex: none;
     min-inline-size: 5.5rem;
     color: var(--lm-color-text-muted, #5b6472);
     font-variant-numeric: tabular-nums;
@@ -102,6 +125,7 @@ export const mediaPlayerStyles = css`
   }
 
   select {
+    flex: 1 1 7rem;
     max-inline-size: 10rem;
     min-block-size: 2rem;
     border: 1px solid var(--lm-media-border, #dfe3ea);
@@ -118,6 +142,47 @@ export const mediaPlayerStyles = css`
     font-size: var(--lm-text-xs-size, 0.75rem);
   }
 
+  .overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: auto;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.55);
+    color: #fff;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .overlay svg {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    margin-inline-start: 0.2rem;
+    fill: currentColor;
+  }
+
+  .overlay:focus-visible {
+    outline: 2px solid var(--lm-media-accent, #4666e0);
+    outline-offset: 2px;
+  }
+
+  .loading {
+    position: absolute;
+    inset-block-end: var(--lm-space-2, 0.5rem);
+    inset-inline-start: var(--lm-space-2, 0.5rem);
+    margin: 0;
+    padding: var(--lm-space-1, 0.25rem) var(--lm-space-2, 0.5rem);
+    border-radius: var(--lm-radius-sm, 0.375rem);
+    background: rgb(0 0 0 / 0.65);
+    color: #fff;
+    font-size: var(--lm-text-xs-size, 0.75rem);
+  }
+
   .message {
     padding: var(--lm-space-2, 0.5rem);
     margin: 0;
@@ -129,11 +194,41 @@ export const mediaPlayerStyles = css`
     opacity: 0.75;
   }
 
+  @container (max-width: 30rem) {
+    .transport {
+      flex-wrap: wrap;
+    }
+
+    .progress {
+      order: 5;
+      flex-basis: 100%;
+    }
+
+    .volume {
+      display: none;
+    }
+
+    .time {
+      min-inline-size: 0;
+      flex: 1;
+    }
+
+    .extras select {
+      max-inline-size: none;
+    }
+  }
+
   @media (forced-colors: active) {
     .base,
     .control,
-    select {
+    select,
+    .overlay {
       border-color: CanvasText;
+    }
+
+    .overlay {
+      background: ButtonFace;
+      color: ButtonText;
     }
 
     .control:focus-visible,

@@ -866,6 +866,10 @@
   <source>Saturation</source>
   <target state="translated">Saturación</target>
 </trans-unit>
+<trans-unit id="media.loading">
+  <source>Loading media</source>
+  <target state="translated">Cargando contenido multimedia</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

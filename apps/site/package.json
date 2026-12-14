@@ -17,7 +17,10 @@
     "@lumbre-ui/router": "workspace:*",
     "@lumbre-ui/tokens": "workspace:*",
     "@xterm/xterm": "6.0.0",
+    "dashjs": "^5.3.0",
+    "hls.js": "^1.7.5",
     "lit": "^3.0.0",
+    "maplibre-gl": "^6.22.0",
     "marked": "^18",
     "parse5": "^8.1.1"
   }

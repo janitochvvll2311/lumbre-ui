@@ -58,6 +58,28 @@ describe('lm-sparkline', () => {
     expect(path).toContain('M');
   });
 
+  it('keeps a valid domain with inverted bounds, flat zeros and bounded area baselines', async () => {
+    const sparkline = createSparkline([0, 0, 0]);
+    await sparkline.updateComplete;
+    expect(sparkline.shadowRoot?.querySelector('path[part~="mark"]')).not.toBeNull();
+
+    sparkline.min = 30;
+    sparkline.max = 10;
+    await sparkline.updateComplete;
+    const path = sparkline.shadowRoot?.querySelector('path[part~="mark"]')?.getAttribute('d') ?? '';
+    expect(path).toBeTruthy();
+    expect(path).not.toContain('NaN');
+
+    sparkline.type = 'area';
+    sparkline.values = [12, 18, 24];
+    sparkline.min = 10;
+    sparkline.max = 30;
+    await sparkline.updateComplete;
+    const area = sparkline.shadowRoot?.querySelector('path.area')?.getAttribute('d') ?? '';
+    expect(area).toContain('30');
+    expect(area).not.toContain('NaN');
+  });
+
   it('shows empty and error states with localized defaults and overrides', async () => {
     const sparkline = createSparkline([]);
     await sparkline.updateComplete;

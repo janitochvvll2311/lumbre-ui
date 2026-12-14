@@ -2,6 +2,8 @@
 import '@lumbre-ui/components/media-player';
 import '@lumbre-ui/components/select';
 import type { LmMediaPlayer, LmSelect } from '@lumbre-ui/components';
+import { hlsMediaAdapter } from '@lumbre-ui/components/media-player/hls';
+import { dashMediaAdapter } from '@lumbre-ui/components/media-player/dash';
 
 const markup = `
     <section class="section" data-page="media-player">
@@ -40,9 +42,10 @@ const markup = `
           <option value="0.8">80%</option>
           <option value="1">100%</option>
         </lm-select>
-        <lm-select id="media-kind" label="Kind" value="audio">
-          <option value="audio">Audio</option>
-          <option value="video">Video</option>
+        <lm-select id="media-source" label="Streaming source" value="mp4">
+          <option value="mp4">MP4 (native)</option>
+          <option value="hls">HLS · hls.js</option>
+          <option value="dash">DASH · dash.js</option>
         </lm-select>
       </div>
       <lm-media-player
@@ -51,6 +54,10 @@ const markup = `
         style="margin-block-start: var(--lm-space-3); max-inline-size: 36rem"
       ></lm-media-player>
       <p id="media-demo-status" class="muted"></p>
+      <p class="muted">
+        HLS and DASH use public demo streams and need network access. The quality selector appears
+        when the adapter reports levels; errors are surfaced through <code>lm-error</code>.
+      </p>
     </section>
 
 `;
@@ -66,7 +73,7 @@ export function setup(): void {
   const mediaDemo = document.querySelector<LmMediaPlayer>('#media-demo');
   const mediaCaptions = document.querySelector<LmSelect>('#media-captions');
   const mediaVolume = document.querySelector<LmSelect>('#media-volume');
-  const mediaKind = document.querySelector<LmSelect>('#media-kind');
+  const mediaSource = document.querySelector<LmSelect>('#media-source');
   const mediaDemoStatus = document.querySelector<HTMLElement>('#media-demo-status');
 
   if (video) {
@@ -86,11 +93,51 @@ export function setup(): void {
     mediaStatus.textContent = 'native video + audio · chapters · captions · custom controls';
   }
 
+  const SOURCES: Record<
+    string,
+    { label: string; src: string; createAdapter: () => LmMediaPlayer['adapter'] }
+  > = {
+    mp4: {
+      label: 'MP4 native',
+      src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+      createAdapter: () => undefined,
+    },
+    hls: {
+      label: 'HLS · hls.js',
+      src: 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8',
+      createAdapter: () => hlsMediaAdapter(),
+    },
+    dash: {
+      label: 'DASH · dash.js',
+      src: 'https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd',
+      createAdapter: () => dashMediaAdapter(),
+    },
+  };
+
+  let currentSource = 'mp4';
+  let currentPlayback = 'paused';
+  let currentQualities = 0;
+
+  function renderMediaStatus(message?: string): void {
+    if (!mediaDemoStatus) return;
+    if (message) {
+      mediaDemoStatus.textContent = message;
+      return;
+    }
+    mediaDemoStatus.textContent = `${SOURCES[currentSource]?.label ?? currentSource} · ${currentPlayback} · ${currentQualities} qualities · volume ${Math.round(
+      (mediaDemo?.volume ?? 1) * 100,
+    )}%`;
+  }
+
   function updateMediaDemo(): void {
     if (!mediaDemo) return;
-    const kind = (mediaKind?.value ?? 'audio') as LmMediaPlayer['kind'];
-    mediaDemo.kind = kind;
-    mediaDemo.src = kind === 'audio' ? '/media/demo.wav' : '';
+    currentSource = mediaSource?.value ?? 'mp4';
+    const source = SOURCES[currentSource] ?? SOURCES.mp4!;
+    currentPlayback = 'paused';
+    currentQualities = 0;
+    mediaDemo.adapter = source.createAdapter();
+    mediaDemo.src = source.src;
+    mediaDemo.kind = 'video';
     mediaDemo.volume = Number(mediaVolume?.value ?? 0.8);
     const captions = mediaCaptions?.value !== 'off';
     mediaDemo.tracks = captions
@@ -98,16 +145,29 @@ export function setup(): void {
       : [];
     mediaDemo.chapters = [
       { start: 0, label: 'Start' },
-      { start: 0.5, label: 'Halfway' },
+      { start: 20, label: 'Next segment' },
     ];
-    if (mediaDemoStatus) {
-      mediaDemoStatus.textContent = `${kind} · ${captions ? 'captions on' : 'captions off'} · volume ${Math.round(
-        mediaDemo.volume * 100,
-      )}%`;
-    }
+    renderMediaStatus();
   }
 
-  for (const select of [mediaCaptions, mediaVolume, mediaKind]) {
+  mediaDemo?.addEventListener('lm-quality-change', () => {
+    currentQualities = mediaDemo.qualities.length;
+    renderMediaStatus();
+  });
+  mediaDemo?.addEventListener('lm-play', () => {
+    currentPlayback = 'playing';
+    renderMediaStatus();
+  });
+  mediaDemo?.addEventListener('lm-pause', () => {
+    currentPlayback = 'paused';
+    renderMediaStatus();
+  });
+  mediaDemo?.addEventListener('lm-error', (event) => {
+    const detail = (event as CustomEvent<{ message: string }>).detail;
+    renderMediaStatus(`error · ${detail.message}`);
+  });
+
+  for (const select of [mediaCaptions, mediaVolume, mediaSource]) {
     select?.addEventListener('lm-change', updateMediaDemo);
   }
   updateMediaDemo();

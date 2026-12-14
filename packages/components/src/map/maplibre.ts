@@ -18,6 +18,43 @@ export interface MapLibreAdapterOptions {
   markerColor?: string;
 }
 
+const MAP_STYLES = `
+.maplibregl-map { position: absolute; inset: 0; overflow: hidden; }
+.maplibregl-canvas-container { position: absolute; inset: 0; overflow: hidden; }
+.maplibregl-canvas { position: absolute; left: 0; top: 0; outline: none; }
+.maplibregl-canvas-container.maplibregl-interactive,
+.maplibregl-canvas-container.maplibregl-touch-zoom-rotate,
+.maplibregl-canvas-container.maplibregl-touch-drag-pan { touch-action: none; }
+.maplibregl-marker { position: absolute; top: 0; left: 0; will-change: transform; }
+`;
+
+type StyleRoot = Document | ShadowRoot;
+const styleRoots = new WeakMap<StyleRoot, { style: HTMLStyleElement; count: number }>();
+
+function retainStyles(root: StyleRoot): void {
+  const existing = styleRoots.get(root);
+  if (existing) {
+    existing.count += 1;
+    return;
+  }
+  const document = root.nodeType === 9 ? (root as Document) : (root as ShadowRoot).ownerDocument;
+  const style = document.createElement('style');
+  style.dataset.lmMaplibre = '';
+  style.textContent = MAP_STYLES;
+  if (root.nodeType === 9) document.head.append(style);
+  else (root as ShadowRoot).append(style);
+  styleRoots.set(root, { style, count: 1 });
+}
+
+function releaseStyles(root: StyleRoot): void {
+  const entry = styleRoots.get(root);
+  if (!entry) return;
+  entry.count -= 1;
+  if (entry.count > 0) return;
+  entry.style.remove();
+  styleRoots.delete(root);
+}
+
 const OSM_STYLE = {
   version: 8,
   sources: {
@@ -136,8 +173,15 @@ export function maplibreMapAdapter(options: MapLibreAdapterOptions = {}): MapAda
         attributionControl: false,
         interactive: context.interactive,
       });
+      const styleRoot = context.container.getRootNode() as StyleRoot;
+      retainStyles(styleRoot);
       if (options.attribution) context.setAttribution?.(options.attribution);
       else if (defaultStyle) context.setAttribution?.(OSM_ATTRIBUTION);
+      const observer =
+        typeof ResizeObserver !== 'undefined'
+          ? new ResizeObserver(() => map.resize?.())
+          : undefined;
+      observer?.observe(context.container);
 
       let loaded = false;
       let markers = [...context.markers];
@@ -302,11 +346,13 @@ export function maplibreMapAdapter(options: MapLibreAdapterOptions = {}): MapAda
           applyInteractive(interactive);
         },
         destroy(): void {
+          observer?.disconnect();
           for (const instance of markerInstances.values()) instance.remove();
           markerInstances.clear();
           removeLayers();
           map.remove();
           context.container.replaceChildren();
+          releaseStyles(styleRoot);
         },
       };
     },
