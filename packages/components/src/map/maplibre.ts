@@ -1,12 +1,6 @@
 import { msg } from '@lumbre-ui/core/i18n';
-import type {
-  MapAdapter,
-  MapAdapterContext,
-  MapAdapterSession,
-  MapLayer,
-  MapMarker,
-  MapView,
-} from './map-types.js';
+import type { MapAdapter, MapAdapterSession, MapLayer, MapMarker, MapView } from './map-types.js';
+import { createMapMarkerElement } from './map-marker.js';
 
 /** Options of {@link maplibreMapAdapter}. */
 export interface MapLibreAdapterOptions {
@@ -104,31 +98,6 @@ function geometryKinds(data: unknown): Set<'fill' | 'line' | 'circle'> {
   return kinds;
 }
 
-function makeMarker(context: MapAdapterContext, marker: MapMarker, color: string): HTMLElement {
-  const button = context.container.ownerDocument.createElement('button');
-  button.type = 'button';
-  button.className = 'lm-map-marker';
-  button.dataset.markerId = marker.id;
-  button.setAttribute('aria-label', marker.label ?? marker.id);
-  button.style.cssText = [
-    'display:block',
-    'inline-size:1.5rem',
-    'block-size:1.5rem',
-    'padding:0',
-    'border:2px solid #fff',
-    'border-radius:50% 50% 50% 0',
-    'background:' + color,
-    'box-shadow:0 1px 4px rgb(0 0 0 / 0.35)',
-    'cursor:pointer',
-    'rotate:-45deg',
-  ].join(';');
-  button.addEventListener('click', (event) => {
-    event.stopPropagation();
-    context.selectMarker(marker.id);
-  });
-  return button;
-}
-
 /**
  * Opt-in MapLibre GL JS adapter.
  *
@@ -205,7 +174,12 @@ export function maplibreMapAdapter(options: MapLibreAdapterOptions = {}): MapAda
         markerInstances.clear();
         for (const marker of markers) {
           if (!Number.isFinite(marker.lng) || !Number.isFinite(marker.lat)) continue;
-          const element = makeMarker(context, marker, color);
+          const element = createMapMarkerElement(
+            context.container.ownerDocument,
+            marker,
+            color,
+            (id) => context.selectMarker(id),
+          );
           const instance = new MarkerCtor({ element, anchor: 'bottom' })
             .setLngLat([marker.lng, marker.lat])
             .addTo(map);

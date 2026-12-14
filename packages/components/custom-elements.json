@@ -28151,6 +28151,58 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/map/map-marker.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "createMapMarkerElement",
+          "return": {
+            "type": {
+              "text": "HTMLButtonElement"
+            }
+          },
+          "parameters": [
+            {
+              "name": "document",
+              "type": {
+                "text": "Document"
+              }
+            },
+            {
+              "name": "marker",
+              "type": {
+                "text": "MapMarker"
+              }
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "onSelect",
+              "type": {
+                "text": "(id: string) => void"
+              }
+            }
+          ],
+          "description": "Creates the DOM button used by the MapLibre adapter for one marker.\n\nMapLibre positions marker elements by setting their inline `transform`.\nThe pin shape must therefore live in a child element: an individual CSS\n`rotate` property on the positioned element is composed with MapLibre's\ntransform and makes the pin drift away from its coordinate while zooming."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "createMapMarkerElement",
+          "declaration": {
+            "name": "createMapMarkerElement",
+            "module": "packages/components/src/map/map-marker.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/map/map-types.ts",
       "declarations": [],
       "exports": []
