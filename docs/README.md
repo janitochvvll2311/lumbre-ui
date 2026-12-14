@@ -92,6 +92,7 @@ The same pages are published by `apps/site` (`bun run dev`, route `/docs`), whic
 - [Switch](./components/switch.md)
 - [Table](./components/table.md)
 - [Tabs](./components/tabs.md)
+- [Terminal](./components/terminal.md)
 - [Textarea](./components/textarea.md)
 - [Time list](./components/time-list.md)
 - [Time picker](./components/time-picker.md)

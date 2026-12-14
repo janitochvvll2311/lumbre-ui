@@ -21027,6 +21027,14 @@
           "name": "*",
           "declaration": {
             "name": "*",
+            "module": "packages/components/src/terminal/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
             "module": "packages/components/src/textarea/index.js"
           }
         },
@@ -36083,6 +36091,401 @@
           "declaration": {
             "name": "LmTabs",
             "module": "packages/components/src/tabs/tabs.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/terminal/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTerminal",
+          "declaration": {
+            "name": "LmTerminal",
+            "module": "./terminal.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TerminalAdapter",
+          "declaration": {
+            "name": "TerminalAdapter",
+            "module": "./terminal-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TerminalAdapterContext",
+          "declaration": {
+            "name": "TerminalAdapterContext",
+            "module": "./terminal-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TerminalAdapterSession",
+          "declaration": {
+            "name": "TerminalAdapterSession",
+            "module": "./terminal-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TerminalErrorDetail",
+          "declaration": {
+            "name": "TerminalErrorDetail",
+            "module": "./terminal-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TerminalReadyDetail",
+          "declaration": {
+            "name": "TerminalReadyDetail",
+            "module": "./terminal-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TerminalTransport",
+          "declaration": {
+            "name": "TerminalTransport",
+            "module": "./terminal-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "textAdapter",
+          "declaration": {
+            "name": "textAdapter",
+            "module": "./text-adapter.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createTerminalSimulator",
+          "declaration": {
+            "name": "createTerminalSimulator",
+            "module": "./simulator.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TerminalSimulator",
+          "declaration": {
+            "name": "TerminalSimulator",
+            "module": "./simulator.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TerminalSimulatorOptions",
+          "declaration": {
+            "name": "TerminalSimulatorOptions",
+            "module": "./simulator.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/terminal/simulator.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "createTerminalSimulator",
+          "return": {
+            "type": {
+              "text": "TerminalSimulator"
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "default": "{}",
+              "type": {
+                "text": "TerminalSimulatorOptions"
+              }
+            }
+          ],
+          "description": "Creates a small, dependency-free PTY simulator.\n\nIt echoes input, supports backspace, Ctrl+C, history with ArrowUp/ArrowDown\nand a few commands, and exposes its command list as a `PromptHistory`. Use it\nto validate a terminal adaptor or a prompt without a backend."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "createTerminalSimulator",
+          "declaration": {
+            "name": "createTerminalSimulator",
+            "module": "packages/components/src/terminal/simulator.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/terminal/terminal-types.ts",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/terminal/terminal.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A thin ANSI/PTY host with an injected transport and a pluggable adapter.\n\nThe component ships no PTY, WebSocket or emulator: it forwards input to the\ntransport, output to the adapter and size changes back to the transport. The\nbuilt-in text adapter renders plain text; `@lumbre-ui/components/terminal/xterm`\nadds ANSI emulation with xterm.js as an optional peer.",
+          "name": "LmTerminal",
+          "cssParts": [
+            {
+              "description": "Outer region.",
+              "name": "base"
+            },
+            {
+              "description": "Adapter mount point.",
+              "name": "surface"
+            },
+            {
+              "description": "Text adapter output.",
+              "name": "output"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "transport",
+              "privacy": "public",
+              "type": {
+                "text": "TerminalTransport | undefined"
+              },
+              "description": "Transport that reads and writes the session.",
+              "default": "undefined"
+            },
+            {
+              "kind": "field",
+              "name": "adapter",
+              "privacy": "public",
+              "type": {
+                "text": "TerminalAdapter | undefined"
+              },
+              "description": "Adapter that renders the session. Defaults to the built-in text adapter.",
+              "default": "undefined"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the terminal region.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "session",
+              "type": {
+                "text": "TerminalAdapterSession | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "unsubscribe",
+              "type": {
+                "text": "(() => void) | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "mountToken",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "pending",
+              "type": {
+                "text": "string[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "initialUpdate",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "hasRendered",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "history",
+              "type": {
+                "text": "PromptHistory | undefined"
+              },
+              "description": "Command history exposed by the transport, if any.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "write",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "data",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Forwards raw input to the transport."
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the adapter surface."
+            },
+            {
+              "kind": "method",
+              "name": "clear",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the adapter viewport."
+            },
+            {
+              "kind": "field",
+              "name": "surface",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncTransport",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "mount",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted after an adapter mounts.",
+              "name": "lm-terminal-ready"
+            },
+            {
+              "description": "Emitted when an adapter fails to mount. Detail: `{ message }`.",
+              "name": "lm-terminal-error"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the terminal region.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-terminal",
+          "customElement": true,
+          "summary": "ANSI/PTY terminal host with injected transport and adapter."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmTerminal",
+          "declaration": {
+            "name": "LmTerminal",
+            "module": "packages/components/src/terminal/terminal.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/terminal/text-adapter.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "textAdapter",
+          "return": {
+            "type": {
+              "text": "TerminalAdapter"
+            }
+          },
+          "description": "Built-in fallback adapter: plain text, no ANSI parsing and no input.\n\nIt renders every chunk as text in a scrollable `<pre>`, so a transport can be\ninspected without pulling an emulator. Use the xterm adapter for interactive\nANSI sessions."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "textAdapter",
+          "declaration": {
+            "name": "textAdapter",
+            "module": "packages/components/src/terminal/text-adapter.ts"
           }
         }
       ]

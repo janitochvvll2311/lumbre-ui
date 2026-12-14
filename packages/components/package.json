@@ -77,6 +77,7 @@
     "./dist/switch/index.js",
     "./dist/table/index.js",
     "./dist/tabs/index.js",
+    "./dist/terminal/index.js",
     "./dist/textarea/index.js",
     "./dist/time-list/index.js",
     "./dist/time-picker/index.js",
@@ -372,6 +373,10 @@
     "./tabs": {
       "types": "./dist/tabs/index.d.ts",
       "import": "./dist/tabs/index.js"
+    },
+    "./terminal": {
+      "types": "./dist/terminal/index.d.ts",
+      "import": "./dist/terminal/index.js"
     },
     "./textarea": {
       "types": "./dist/textarea/index.d.ts",

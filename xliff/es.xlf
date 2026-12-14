@@ -586,6 +586,10 @@
   <source>Keyboard</source>
   <target state="translated">Teclado</target>
 </trans-unit>
+<trans-unit id="terminal.label">
+  <source>Terminal</source>
+  <target state="translated">Terminal</target>
+</trans-unit>
 </body>
 </file>
 </xliff>
