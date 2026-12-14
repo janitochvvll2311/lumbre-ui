@@ -137,7 +137,10 @@ async function requestJson(
 }
 
 function endpointOf(options: NominatimOptions): string {
-  return (options.endpoint ?? DEFAULT_ENDPOINT).replace(/\/+$/, '');
+  const raw = options.endpoint ?? DEFAULT_ENDPOINT;
+  let end = raw.length;
+  while (end > 0 && raw.charCodeAt(end - 1) === 47) end -= 1;
+  return raw.slice(0, end);
 }
 
 /**
