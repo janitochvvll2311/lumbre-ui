@@ -14,8 +14,8 @@ function createPrompt(options: Partial<LmPrompt> = {}): LmPrompt {
   return element;
 }
 
-function inputOf(element: LmPrompt): HTMLInputElement {
-  const input = element.shadowRoot?.querySelector<HTMLInputElement>('input');
+function inputOf(element: LmPrompt): HTMLTextAreaElement {
+  const input = element.shadowRoot?.querySelector<HTMLTextAreaElement>('textarea');
   if (!input) throw new Error('Missing input');
   return input;
 }
@@ -27,12 +27,13 @@ async function type(element: LmPrompt, value: string): Promise<void> {
   await element.updateComplete;
 }
 
-function press(element: LmPrompt, key: string): KeyboardEvent {
+function press(element: LmPrompt, key: string, init: KeyboardEventInit = {}): KeyboardEvent {
   const event = new KeyboardEvent('keydown', {
     key,
     bubbles: true,
     composed: true,
     cancelable: true,
+    ...init,
   });
   inputOf(element).dispatchEvent(event);
   return event;
@@ -85,6 +86,56 @@ describe('LmPrompt', () => {
     expect(submit).toHaveBeenCalledWith(
       expect.objectContaining({ detail: { value: 'git status' } }),
     );
+    expect(element.value).toBe('');
+    expect(inputOf(element).value).toBe('');
+  });
+
+  it('keeps the value when lm-submit is canceled', async () => {
+    const element = createPrompt();
+    await element.updateComplete;
+    element.addEventListener('lm-submit', (event) => event.preventDefault());
+
+    await type(element, 'keep me');
+    press(element, 'Enter');
+    await element.updateComplete;
+
+    expect(element.value).toBe('keep me');
+    expect(inputOf(element).value).toBe('keep me');
+  });
+
+  it('keeps Shift+Enter for a new line instead of submitting', async () => {
+    const element = createPrompt();
+    await element.updateComplete;
+    const submit = vi.fn();
+    element.addEventListener('lm-submit', submit);
+
+    await type(element, 'select 1');
+    const event = press(element, 'Enter', { shiftKey: true });
+    await element.updateComplete;
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(submit).not.toHaveBeenCalled();
+  });
+
+  it('only navigates history from the first and last lines', async () => {
+    const element = createPrompt();
+    await element.updateComplete;
+    await type(element, 'one');
+    press(element, 'Enter');
+    await element.updateComplete;
+
+    await type(element, 'select 1\nfrom items');
+    const input = inputOf(element);
+    input.setSelectionRange(input.value.length, input.value.length);
+
+    const down = press(element, 'ArrowUp');
+    await element.updateComplete;
+    expect(down.defaultPrevented).toBe(false);
+    expect(element.value).toBe('select 1\nfrom items');
+
+    input.setSelectionRange(0, 0);
+    press(element, 'ArrowUp');
+    await expect.poll(() => element.value).toBe('one');
   });
 
   it('navigates history with the arrow keys and restores the draft', async () => {

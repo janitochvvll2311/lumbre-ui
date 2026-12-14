@@ -11,10 +11,11 @@ export const promptStyles = css`
 
   .base {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--lm-space-2, 0.5rem);
     box-sizing: border-box;
     min-block-size: 2.25rem;
+    padding-block: 0.375rem;
     padding-inline: var(--lm-space-3, 0.75rem);
     border: var(--lm-prompt-border-width, 1px) solid
       var(--lm-prompt-border-color, var(--lm-color-border, #dfe3ea));
@@ -31,6 +32,7 @@ export const promptStyles = css`
 
   .prompt {
     flex: none;
+    line-height: 1.5rem;
     color: var(--lm-color-text-muted, #5b6472);
     user-select: none;
   }
@@ -39,26 +41,35 @@ export const promptStyles = css`
     position: relative;
     flex: 1;
     min-inline-size: 0;
-    block-size: 1.5rem;
+    max-block-size: var(--lm-prompt-max-height, 8rem);
   }
 
   .highlight,
   .input {
-    position: absolute;
-    inset: 0;
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     border: 0;
     font: inherit;
     line-height: 1.5rem;
-    white-space: pre;
+    tab-size: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   .highlight {
-    overflow: hidden;
+    display: block;
+    max-block-size: inherit;
+    min-block-size: 1.5rem;
+    overflow-y: auto;
+    padding-inline-end: var(--lm-prompt-scrollbar, 0px);
     color: var(--lm-color-text, #16181d);
     pointer-events: none;
+    scrollbar-width: none;
+  }
+
+  .highlight::-webkit-scrollbar {
+    display: none;
   }
 
   .highlight code {
@@ -66,11 +77,16 @@ export const promptStyles = css`
   }
 
   .input {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
     inline-size: 100%;
+    overflow-y: auto;
     background: transparent;
     color: transparent;
     caret-color: var(--lm-color-text, #16181d);
     outline: none;
+    resize: none;
   }
 
   .input::selection {
