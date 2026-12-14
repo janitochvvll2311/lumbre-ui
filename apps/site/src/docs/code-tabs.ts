@@ -13,6 +13,7 @@ export const TABBED_PAGE_SLUGS: ReadonlySet<string> = new Set([
   'components/button',
   'components/calendar',
   'components/card',
+  'components/chart',
   'components/checkbox',
   'components/code',
   'components/code-editor',

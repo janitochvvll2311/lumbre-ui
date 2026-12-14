@@ -21,6 +21,15 @@ export const SSR_FIXTURE_MANIFEST: Record<string, SsrFixtureManifest> = {
   accordion: { tag: 'lm-accordion', entry: 'accordion', entries: ['details'] },
   details: { tag: 'lm-details', entry: 'details' },
   card: { tag: 'lm-card', entry: 'card' },
+  chart: {
+    tag: 'lm-chart',
+    entry: 'chart',
+    properties: {
+      type: 'line',
+      categories: ['Q1', 'Q2', 'Q3'],
+      series: [{ id: 'alpha', label: 'Alpha', values: [10, 20, 30] }],
+    },
+  },
   checkbox: { tag: 'lm-checkbox', entry: 'checkbox' },
   code: {
     tag: 'lm-code',

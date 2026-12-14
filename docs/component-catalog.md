@@ -20,6 +20,7 @@ Decision values:
 | `lm-code`          | Read-only code block with opt-in highlighting  | Docs, file preview, editors   | Keep (experimental) |
 | `lm-code-editor`   | Text/code editor with pluggable engines        | Code, file preview, panels    | Keep (experimental) |
 | `lm-console`       | Read-only output with severity levels          | REPL, panels, docs            | Keep (experimental) |
+| `lm-chart`         | Accessible chart with opt-in renderers         | Dashboards, tables, reports   | Keep (experimental) |
 | `lm-markdown`      | Safe Markdown preview from a neutral AST       | Code, file preview, docs      | Keep (experimental) |
 | `lm-editor`        | Thin editor host for custom surfaces           | Code editor, panels, windows  | Keep (experimental) |
 | `lm-flag`          | Offline country flag by ISO code               | Phone input, lists, tables    | Keep (experimental) |

@@ -2608,6 +2608,1670 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/chart/chart-model.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "collectValues",
+          "return": {
+            "type": {
+              "text": "number[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "spec",
+              "type": {
+                "text": "ChartSpec"
+              }
+            }
+          ],
+          "description": "Extracts the finite y values of every series."
+        },
+        {
+          "kind": "function",
+          "name": "isCategorical",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "spec",
+              "type": {
+                "text": "ChartSpec"
+              }
+            }
+          ],
+          "description": "Whether the chart plots categories instead of numeric x values."
+        },
+        {
+          "kind": "function",
+          "name": "isEmptySpec",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "spec",
+              "type": {
+                "text": "ChartSpec"
+              }
+            }
+          ],
+          "description": "Whether the spec has nothing to plot."
+        },
+        {
+          "kind": "function",
+          "name": "positionCount",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "spec",
+              "type": {
+                "text": "ChartSpec"
+              }
+            }
+          ],
+          "description": "Number of x positions, taken from categories or from the longest series."
+        },
+        {
+          "kind": "function",
+          "name": "seriesId",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "series",
+              "type": {
+                "text": "ChartSeries"
+              }
+            },
+            {
+              "name": "index",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Resolves the id of a series, falling back to its position."
+        },
+        {
+          "kind": "function",
+          "name": "seriesPoints",
+          "return": {
+            "type": {
+              "text": "ChartPoint[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "series",
+              "type": {
+                "text": "ChartSeries"
+              }
+            },
+            {
+              "name": "spec",
+              "type": {
+                "text": "ChartSpec"
+              }
+            }
+          ],
+          "description": "Converts a series to points, using the category index as x."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "seriesId",
+          "declaration": {
+            "name": "seriesId",
+            "module": "packages/components/src/chart/chart-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isCategorical",
+          "declaration": {
+            "name": "isCategorical",
+            "module": "packages/components/src/chart/chart-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "seriesPoints",
+          "declaration": {
+            "name": "seriesPoints",
+            "module": "packages/components/src/chart/chart-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isEmptySpec",
+          "declaration": {
+            "name": "isEmptySpec",
+            "module": "packages/components/src/chart/chart-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "collectValues",
+          "declaration": {
+            "name": "collectValues",
+            "module": "packages/components/src/chart/chart-model.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "positionCount",
+          "declaration": {
+            "name": "positionCount",
+            "module": "packages/components/src/chart/chart-model.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/chart/chart-renderer.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "getChartRenderers",
+          "return": {
+            "type": {
+              "text": "readonly ChartRenderer[]"
+            }
+          },
+          "description": "Globally registered renderers sorted by priority, highest first."
+        },
+        {
+          "kind": "function",
+          "name": "registerChartRenderer",
+          "return": {
+            "type": {
+              "text": "() => void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "renderer",
+              "type": {
+                "text": "ChartRenderer"
+              }
+            }
+          ],
+          "description": "Registers a chart renderer for every `lm-chart` instance.\n\nImporting a renderer module never registers it: the application calls this\nfunction during startup. A later registration with the same id replaces the\nprevious one. Returns a disposer that removes this exact renderer."
+        },
+        {
+          "kind": "function",
+          "name": "resolveChartRenderer",
+          "return": {
+            "type": {
+              "text": "ChartRenderer | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "spec",
+              "type": {
+                "text": "ChartSpec"
+              }
+            },
+            {
+              "name": "instanceRenderers",
+              "default": "[]",
+              "type": {
+                "text": "readonly ChartRenderer[]"
+              }
+            }
+          ],
+          "description": "Finds the renderer for a type, preferring instance renderers."
+        },
+        {
+          "kind": "function",
+          "name": "subscribeChartRenderers",
+          "return": {
+            "type": {
+              "text": "() => void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "listener",
+              "type": {
+                "text": "() => void"
+              }
+            }
+          ],
+          "description": "Subscribes to registry changes so an element can re-render when a renderer is\nregistered or removed after it has rendered. Returns a disposer."
+        },
+        {
+          "kind": "function",
+          "name": "unregisterChartRenderer",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "id",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Removes a globally registered renderer by id."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "subscribeChartRenderers",
+          "declaration": {
+            "name": "subscribeChartRenderers",
+            "module": "packages/components/src/chart/chart-renderer.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerChartRenderer",
+          "declaration": {
+            "name": "registerChartRenderer",
+            "module": "packages/components/src/chart/chart-renderer.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "unregisterChartRenderer",
+          "declaration": {
+            "name": "unregisterChartRenderer",
+            "module": "packages/components/src/chart/chart-renderer.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getChartRenderers",
+          "declaration": {
+            "name": "getChartRenderers",
+            "module": "packages/components/src/chart/chart-renderer.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveChartRenderer",
+          "declaration": {
+            "name": "resolveChartRenderer",
+            "module": "packages/components/src/chart/chart-renderer.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/chart/chart-scale.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "axisTicks",
+          "return": {
+            "type": {
+              "text": "number[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "count",
+              "default": "5"
+            }
+          ],
+          "description": "Axis ticks inside `[min, max]`, including zero when it falls inside."
+        },
+        {
+          "kind": "function",
+          "name": "bandScaleFactory",
+          "parameters": [
+            {
+              "name": "request"
+            }
+          ],
+          "description": "Band scale that maps a category index to the start of its band."
+        },
+        {
+          "kind": "function",
+          "name": "getChartScaleFactory",
+          "return": {
+            "type": {
+              "text": "ChartScaleFactory | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "kind",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns the factory registered for `kind`."
+        },
+        {
+          "kind": "function",
+          "name": "linearScaleFactory",
+          "parameters": [
+            {
+              "name": "request"
+            }
+          ],
+          "description": "Linear scale between two numeric bounds."
+        },
+        {
+          "kind": "function",
+          "name": "niceDomain",
+          "return": {
+            "type": {
+              "text": "[number, number]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "count",
+              "default": "5"
+            }
+          ],
+          "description": "Rounds a domain outwards so every tick lands on a friendly number."
+        },
+        {
+          "kind": "function",
+          "name": "registerChartScale",
+          "return": {
+            "type": {
+              "text": "() => void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "kind",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "factory",
+              "type": {
+                "text": "ChartScaleFactory"
+              }
+            }
+          ],
+          "description": "Registers an axis scale for every `lm-chart` instance, for example `log` or\n`time`. Importing a module never registers anything: the application calls\nthis function during startup."
+        },
+        {
+          "kind": "function",
+          "name": "subscribeChartScales",
+          "return": {
+            "type": {
+              "text": "() => void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "listener",
+              "type": {
+                "text": "() => void"
+              }
+            }
+          ],
+          "description": "Subscribes to scale registry changes. Returns a disposer."
+        },
+        {
+          "kind": "function",
+          "name": "unregisterChartScale",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "kind",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Removes a registered axis scale by kind."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "niceDomain",
+          "declaration": {
+            "name": "niceDomain",
+            "module": "packages/components/src/chart/chart-scale.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "axisTicks",
+          "declaration": {
+            "name": "axisTicks",
+            "module": "packages/components/src/chart/chart-scale.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "linearScaleFactory",
+          "declaration": {
+            "name": "linearScaleFactory",
+            "module": "packages/components/src/chart/chart-scale.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "bandScaleFactory",
+          "declaration": {
+            "name": "bandScaleFactory",
+            "module": "packages/components/src/chart/chart-scale.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "subscribeChartScales",
+          "declaration": {
+            "name": "subscribeChartScales",
+            "module": "packages/components/src/chart/chart-scale.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerChartScale",
+          "declaration": {
+            "name": "registerChartScale",
+            "module": "packages/components/src/chart/chart-scale.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "unregisterChartScale",
+          "declaration": {
+            "name": "unregisterChartScale",
+            "module": "packages/components/src/chart/chart-scale.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getChartScaleFactory",
+          "declaration": {
+            "name": "getChartScaleFactory",
+            "module": "packages/components/src/chart/chart-scale.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/chart/chart.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A chart that renders its marks through registered renderers.\n\nThe element owns the frame, the axes, the legend and the accessible data\ntable. Chart types are opt-in: import a renderer module and register it with\n`registerChartRenderer`. Without a registered renderer the chart still\nexposes its data table and an explanation instead of an empty surface.",
+          "name": "LmChart",
+          "cssParts": [
+            {
+              "description": "The figure.",
+              "name": "base"
+            },
+            {
+              "description": "The drawing surface.",
+              "name": "plot"
+            },
+            {
+              "description": "One axis tick label.",
+              "name": "axis"
+            },
+            {
+              "description": "An axis title.",
+              "name": "axis-title"
+            },
+            {
+              "description": "The legend list.",
+              "name": "legend"
+            },
+            {
+              "description": "One legend entry.",
+              "name": "legend-item"
+            },
+            {
+              "description": "One data mark.",
+              "name": "mark"
+            },
+            {
+              "description": "The visually hidden data table.",
+              "name": "table"
+            },
+            {
+              "description": "Empty, loading or unsupported message.",
+              "name": "message"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Renderer id, for example `line`, `bar`, `area`, `pie` or `donut`.",
+              "default": "''",
+              "attribute": "type"
+            },
+            {
+              "kind": "field",
+              "name": "series",
+              "privacy": "public",
+              "type": {
+                "text": "readonly ChartSeries[]"
+              },
+              "description": "Series to plot.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "categories",
+              "privacy": "public",
+              "type": {
+                "text": "readonly string[]"
+              },
+              "description": "Labels of the categorical x axis.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the chart.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "xLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Title of the x axis.",
+              "default": "''",
+              "attribute": "x-label"
+            },
+            {
+              "kind": "field",
+              "name": "yLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Title of the y axis.",
+              "default": "''",
+              "attribute": "y-label"
+            },
+            {
+              "kind": "field",
+              "name": "xMin",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Lower bound of the x domain.",
+              "attribute": "x-min"
+            },
+            {
+              "kind": "field",
+              "name": "xMax",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Upper bound of the x domain.",
+              "attribute": "x-max"
+            },
+            {
+              "kind": "field",
+              "name": "yMin",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Lower bound of the y domain.",
+              "attribute": "y-min"
+            },
+            {
+              "kind": "field",
+              "name": "yMax",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Upper bound of the y domain.",
+              "attribute": "y-max"
+            },
+            {
+              "kind": "field",
+              "name": "legend",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the legend.",
+              "default": "true",
+              "attribute": "legend",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "grid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows horizontal grid lines.",
+              "default": "true",
+              "attribute": "grid",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a loading state over the plot.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "emptyText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Overrides the empty message.",
+              "default": "''",
+              "attribute": "empty-text"
+            },
+            {
+              "kind": "field",
+              "name": "formatValue",
+              "privacy": "public",
+              "type": {
+                "text": "(value: number) => string | undefined"
+              },
+              "description": "Formats axis ticks, legend values and table cells."
+            },
+            {
+              "kind": "field",
+              "name": "renderers",
+              "privacy": "public",
+              "type": {
+                "text": "readonly ChartRenderer[]"
+              },
+              "description": "Instance renderers; they take precedence over the global registry.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "formatters",
+              "privacy": "private",
+              "default": "new Map<string, Intl.NumberFormat>()"
+            },
+            {
+              "kind": "field",
+              "name": "disposers",
+              "type": {
+                "text": "Array<() => void>"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "spec",
+              "type": {
+                "text": "ChartSpec"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "format",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "colors",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "count",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "frame",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "axes",
+                  "type": {
+                    "text": "ChartAxes"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "scales",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "axes",
+                  "type": {
+                    "text": "ChartAxes"
+                  }
+                },
+                {
+                  "name": "plot",
+                  "type": {
+                    "text": "{ x: number; y: number; width: number; height: number }"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "context",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ChartRenderContext"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "axes",
+                  "type": {
+                    "text": "ChartAxes"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "legendItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "readonly ChartLegendItem[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "context",
+                  "type": {
+                    "text": "ChartRenderContext"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "patternId",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "fill",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "series",
+                  "type": {
+                    "text": "ChartSeries"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "stroke",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "series",
+                  "type": {
+                    "text": "ChartSeries"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderPatterns",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderMark",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "mark",
+                  "type": {
+                    "text": "ChartMark"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderAxes",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "context",
+                  "type": {
+                    "text": "ChartRenderContext"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderAxisLabels",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "context",
+                  "type": {
+                    "text": "ChartRenderContext"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderLegend",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "context",
+                  "type": {
+                    "text": "ChartRenderContext"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderTable",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "context",
+                  "type": {
+                    "text": "ChartRenderContext"
+                  }
+                },
+                {
+                  "name": "axes",
+                  "type": {
+                    "text": "ChartAxes"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderMessage",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "Renderer id, for example `line`, `bar`, `area`, `pie` or `donut`.",
+              "default": "''",
+              "fieldName": "type"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the chart.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "x-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Title of the x axis.",
+              "default": "''",
+              "fieldName": "xLabel"
+            },
+            {
+              "name": "y-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Title of the y axis.",
+              "default": "''",
+              "fieldName": "yLabel"
+            },
+            {
+              "name": "x-min",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Lower bound of the x domain.",
+              "fieldName": "xMin"
+            },
+            {
+              "name": "x-max",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Upper bound of the x domain.",
+              "fieldName": "xMax"
+            },
+            {
+              "name": "y-min",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Lower bound of the y domain.",
+              "fieldName": "yMin"
+            },
+            {
+              "name": "y-max",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Upper bound of the y domain.",
+              "fieldName": "yMax"
+            },
+            {
+              "name": "legend",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the legend.",
+              "default": "true",
+              "fieldName": "legend"
+            },
+            {
+              "name": "grid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows horizontal grid lines.",
+              "default": "true",
+              "fieldName": "grid"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a loading state over the plot.",
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "empty-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Overrides the empty message.",
+              "default": "''",
+              "fieldName": "emptyText"
+            }
+          ],
+          "superclass": {
+            "name": "LumbreElement",
+            "package": "@lumbre-ui/core"
+          },
+          "tagName": "lm-chart",
+          "customElement": true,
+          "summary": "Accessible chart with pluggable renderers."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmChart",
+          "declaration": {
+            "name": "LmChart",
+            "module": "packages/components/src/chart/chart.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/chart/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmChart",
+          "declaration": {
+            "name": "LmChart",
+            "module": "./chart.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerChartRenderer",
+          "declaration": {
+            "name": "registerChartRenderer",
+            "module": "./chart-renderer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "unregisterChartRenderer",
+          "declaration": {
+            "name": "unregisterChartRenderer",
+            "module": "./chart-renderer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getChartRenderers",
+          "declaration": {
+            "name": "getChartRenderers",
+            "module": "./chart-renderer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveChartRenderer",
+          "declaration": {
+            "name": "resolveChartRenderer",
+            "module": "./chart-renderer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartGeometry",
+          "declaration": {
+            "name": "ChartGeometry",
+            "module": "./chart-renderer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartHit",
+          "declaration": {
+            "name": "ChartHit",
+            "module": "./chart-renderer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartLegendItem",
+          "declaration": {
+            "name": "ChartLegendItem",
+            "module": "./chart-renderer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartMark",
+          "declaration": {
+            "name": "ChartMark",
+            "module": "./chart-renderer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartRenderContext",
+          "declaration": {
+            "name": "ChartRenderContext",
+            "module": "./chart-renderer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartRenderer",
+          "declaration": {
+            "name": "ChartRenderer",
+            "module": "./chart-renderer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartScales",
+          "declaration": {
+            "name": "ChartScales",
+            "module": "./chart-renderer.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "bandScaleFactory",
+          "declaration": {
+            "name": "bandScaleFactory",
+            "module": "./chart-scale.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "linearScaleFactory",
+          "declaration": {
+            "name": "linearScaleFactory",
+            "module": "./chart-scale.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "niceDomain",
+          "declaration": {
+            "name": "niceDomain",
+            "module": "./chart-scale.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "axisTicks",
+          "declaration": {
+            "name": "axisTicks",
+            "module": "./chart-scale.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerChartScale",
+          "declaration": {
+            "name": "registerChartScale",
+            "module": "./chart-scale.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "unregisterChartScale",
+          "declaration": {
+            "name": "unregisterChartScale",
+            "module": "./chart-scale.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getChartScaleFactory",
+          "declaration": {
+            "name": "getChartScaleFactory",
+            "module": "./chart-scale.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartScale",
+          "declaration": {
+            "name": "ChartScale",
+            "module": "./chart-scale.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartScaleFactory",
+          "declaration": {
+            "name": "ChartScaleFactory",
+            "module": "./chart-scale.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartScaleRequest",
+          "declaration": {
+            "name": "ChartScaleRequest",
+            "module": "./chart-scale.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "collectValues",
+          "declaration": {
+            "name": "collectValues",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isEmptySpec",
+          "declaration": {
+            "name": "isEmptySpec",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isCategorical",
+          "declaration": {
+            "name": "isCategorical",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "positionCount",
+          "declaration": {
+            "name": "positionCount",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "seriesId",
+          "declaration": {
+            "name": "seriesId",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "seriesPoints",
+          "declaration": {
+            "name": "seriesPoints",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartPattern",
+          "declaration": {
+            "name": "ChartPattern",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartPoint",
+          "declaration": {
+            "name": "ChartPoint",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartRect",
+          "declaration": {
+            "name": "ChartRect",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartSeries",
+          "declaration": {
+            "name": "ChartSeries",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartSpec",
+          "declaration": {
+            "name": "ChartSpec",
+            "module": "./chart-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChartFrame",
+          "declaration": {
+            "name": "ChartFrame",
+            "module": "./chart-model.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/chart/renderers/all/index.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "allChartRenderers",
+          "type": {
+            "text": "readonly ChartRenderer[]"
+          },
+          "default": "[ lineChartRenderer, barChartRenderer, areaChartRenderer, pieChartRenderer, donutChartRenderer, ]",
+          "description": "Every built-in renderer, for documentation and playgrounds only."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "allChartRenderers",
+          "declaration": {
+            "name": "allChartRenderers",
+            "module": "packages/components/src/chart/renderers/all/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "areaChartRenderer",
+          "declaration": {
+            "name": "areaChartRenderer",
+            "module": "packages/components/src/chart/renderers/all/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "barChartRenderer",
+          "declaration": {
+            "name": "barChartRenderer",
+            "module": "packages/components/src/chart/renderers/all/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "lineChartRenderer",
+          "declaration": {
+            "name": "lineChartRenderer",
+            "module": "packages/components/src/chart/renderers/all/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "donutChartRenderer",
+          "declaration": {
+            "name": "donutChartRenderer",
+            "module": "packages/components/src/chart/renderers/all/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "pieChartRenderer",
+          "declaration": {
+            "name": "pieChartRenderer",
+            "module": "packages/components/src/chart/renderers/all/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/chart/renderers/polar/index.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "donutChartRenderer",
+          "type": {
+            "text": "ChartRenderer"
+          },
+          "default": "{ id: 'donut', axes: 'polar', layout: (context) => pieGeometry(context, 0.58), hitTest: (context, _geometry, x, y) => pieHit(context, 0.58, x, y), legend: pieLegend, }",
+          "description": "Donut renderer: a pie with a hollow center."
+        },
+        {
+          "kind": "variable",
+          "name": "pieChartRenderer",
+          "type": {
+            "text": "ChartRenderer"
+          },
+          "default": "{ id: 'pie', axes: 'polar', layout: (context) => pieGeometry(context, 0), hitTest: (context, _geometry, x, y) => pieHit(context, 0, x, y), legend: pieLegend, }",
+          "description": "Pie chart renderer. Plots the first series across the categories."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "pieChartRenderer",
+          "declaration": {
+            "name": "pieChartRenderer",
+            "module": "packages/components/src/chart/renderers/polar/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "donutChartRenderer",
+          "declaration": {
+            "name": "donutChartRenderer",
+            "module": "packages/components/src/chart/renderers/polar/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/chart/renderers/xy/index.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "areaChartRenderer",
+          "type": {
+            "text": "ChartRenderer"
+          },
+          "default": "{ id: 'area', axes: 'xy', layout: (context) => lineLayout(context, true), hitTest(context, _geometry, x, y) { return hitFor(context, positionSeries(context), x, y); }, }",
+          "description": "Area chart renderer: a line closed against the plot baseline."
+        },
+        {
+          "kind": "variable",
+          "name": "barChartRenderer",
+          "type": {
+            "text": "ChartRenderer"
+          },
+          "default": "{ id: 'bar', axes: 'xy', layout: (context) => ({ marks: barGeometry(context).marks }), hitTest(context, _geometry, x, y) { const { boxes } = barGeometry(context); const match = boxes.find( (box) => x >= box.x && x <= box.x + box.width && y >= box.y && y <= box.y + box.height, ); return match ?? null; }, }",
+          "description": "Bar chart renderer with grouped series."
+        },
+        {
+          "kind": "variable",
+          "name": "height"
+        },
+        {
+          "kind": "variable",
+          "name": "index"
+        },
+        {
+          "kind": "variable",
+          "name": "lineChartRenderer",
+          "type": {
+            "text": "ChartRenderer"
+          },
+          "default": "{ id: 'line', axes: 'xy', layout: (context) => lineLayout(context, false), hitTest(context, _geometry, x, y) { return hitFor(context, positionSeries(context), x, y); }, }",
+          "description": "Line chart renderer."
+        },
+        {
+          "kind": "variable",
+          "name": "x"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "lineChartRenderer",
+          "declaration": {
+            "name": "lineChartRenderer",
+            "module": "packages/components/src/chart/renderers/xy/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "areaChartRenderer",
+          "declaration": {
+            "name": "areaChartRenderer",
+            "module": "packages/components/src/chart/renderers/xy/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "barChartRenderer",
+          "declaration": {
+            "name": "barChartRenderer",
+            "module": "packages/components/src/chart/renderers/xy/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/checkbox/checkbox.ts",
       "declarations": [
         {
@@ -20602,6 +22266,14 @@
           "declaration": {
             "name": "*",
             "module": "packages/components/src/card/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/chart/index.js"
           }
         },
         {

@@ -22,6 +22,7 @@ const SURFACES = [
     name: 'code highlighters',
     entry: 'code/index.ts',
     module: 'code/highlighters/index.ts',
+    forbidden: ['highlighters'],
     subpaths: [
       'code/highlighters',
       'code/highlighters/systems',
@@ -35,19 +36,29 @@ const SURFACES = [
     name: 'code editor diagnostics',
     entry: 'code-editor/index.ts',
     module: 'code-editor/diagnostics/index.ts',
+    forbidden: ['diagnostics'],
     subpaths: ['code-editor/diagnostics'],
   },
   {
     name: 'code editor symbols',
     entry: 'code-editor/index.ts',
     module: 'code-editor/symbols/index.ts',
+    forbidden: ['symbols'],
     subpaths: ['code-editor/symbols'],
   },
   {
     name: 'terminal xterm adapter',
     entry: 'terminal/index.ts',
     module: 'terminal/xterm.ts',
+    forbidden: ['xterm'],
     subpaths: ['terminal/xterm'],
+  },
+  {
+    name: 'chart renderers',
+    entry: 'chart/index.ts',
+    module: 'chart/renderers/xy/index.ts',
+    forbidden: ['/renderers/'],
+    subpaths: ['chart/renderers/xy', 'chart/renderers/polar', 'chart/renderers/all'],
   },
 ] as const;
 
@@ -65,12 +76,11 @@ describe('optional engine packaging', () => {
     }
   });
 
-  it.each(SURFACES)('keeps $name out of its element entry', ({ entry, module }) => {
-    const source = module.replace(/\.ts$/, '.js');
-    const fileName = module.split('/').pop()?.replace(/\.ts$/, '') ?? module;
+  it.each(SURFACES)('keeps $name out of its element entry', ({ entry, forbidden }) => {
     const element = read(entry);
-    expect(element).not.toContain(source);
-    expect(element).not.toContain(`/${fileName}`);
+    for (const fragment of forbidden) {
+      expect(element, `${entry} must not import ${fragment}`).not.toContain(fragment);
+    }
   });
 
   it.each(SURFACES)('never registers $name at import time', ({ module }) => {

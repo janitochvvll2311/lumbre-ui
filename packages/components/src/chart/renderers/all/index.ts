@@ -1,0 +1,15 @@
+import { areaChartRenderer, barChartRenderer, lineChartRenderer } from '../xy/index.js';
+import { donutChartRenderer, pieChartRenderer } from '../polar/index.js';
+import type { ChartRenderer } from '../../chart-renderer.js';
+
+/** Every built-in renderer, for documentation and playgrounds only. */
+export const allChartRenderers: readonly ChartRenderer[] = [
+  lineChartRenderer,
+  barChartRenderer,
+  areaChartRenderer,
+  pieChartRenderer,
+  donutChartRenderer,
+];
+
+export { areaChartRenderer, barChartRenderer, lineChartRenderer };
+export { donutChartRenderer, pieChartRenderer };

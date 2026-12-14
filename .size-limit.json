@@ -90,6 +90,30 @@
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
+    "name": "lm-chart",
+    "path": "packages/components/dist/chart/index.js",
+    "limit": "5.4 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-chart/renderers/xy",
+    "path": "packages/components/dist/chart/renderers/xy/index.js",
+    "limit": "1.15 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-chart/renderers/polar",
+    "path": "packages/components/dist/chart/renderers/polar/index.js",
+    "limit": "975 B",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "lm-chart/renderers/all",
+    "path": "packages/components/dist/chart/renderers/all/index.js",
+    "limit": "1.75 kB",
+    "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
     "name": "lm-date-picker",
     "path": "packages/components/dist/date-picker/index.js",
     "limit": "7.3 kB",

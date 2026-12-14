@@ -6,6 +6,8 @@ import { render } from '@lit-labs/ssr';
 import { collectResultSync } from '@lit-labs/ssr/lib/render-result.js';
 import { resetIdCounter } from '@lumbre-ui/core';
 import { SSR_FIXTURES } from '@test-utils/ssr-fixtures';
+import { registerChartRenderer, unregisterChartRenderer } from './chart/chart-renderer.js';
+import { lineChartRenderer } from './chart/renderers/xy/index.js';
 
 const cases: Array<[tag: string, template: TemplateResult]> = Object.values(SSR_FIXTURES).map(
   ({ tag, template }) => [tag, template],
@@ -44,8 +46,23 @@ describe('SSR smoke test', () => {
     expect(output).toContain('world');
   });
 
-  it('renders the code editor value in the server markup', () => {
-    const fixture = SSR_FIXTURES['code-editor'];
+  it('renders chart geometry deterministically on the server', () => {
+    const fixture = SSR_FIXTURES.chart;
+    if (!fixture) throw new Error('Missing chart fixture');
+    registerChartRenderer(lineChartRenderer);
+    resetIdCounter();
+    const first = collectResultSync(render(fixture.template));
+    resetIdCounter();
+    const second = collectResultSync(render(fixture.template));
+    unregisterChartRenderer('line');
+
+    expect(second).toBe(first);
+    expect(first).toContain('<path');
+    expect(first).toContain('<table');
+    expect(first).toContain('Alpha');
+  });
+
+  it('renders the code editor value in the server markup', () => {    const fixture = SSR_FIXTURES['code-editor'];
     if (!fixture) throw new Error('Missing code-editor fixture');
     const output = collectResultSync(render(fixture.template));
 
