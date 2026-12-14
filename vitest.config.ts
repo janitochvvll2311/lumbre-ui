@@ -17,6 +17,10 @@ export default defineConfig({
         replacement: fileURLToPath(new URL('./packages/core/src/phone.ts', import.meta.url)),
       },
       {
+        find: '@lumbre-ui/core/history',
+        replacement: fileURLToPath(new URL('./packages/core/src/history.ts', import.meta.url)),
+      },
+      {
         find: '@lumbre-ui/core',
         replacement: fileURLToPath(new URL('./packages/core/src/index.ts', import.meta.url)),
       },

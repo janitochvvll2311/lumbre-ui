@@ -24,6 +24,10 @@
       "types": "./dist/phone.d.ts",
       "import": "./dist/phone.js"
     },
+    "./history": {
+      "types": "./dist/history.d.ts",
+      "import": "./dist/history.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

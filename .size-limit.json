@@ -24,6 +24,12 @@
     "ignore": ["lit", "lit/*", "@lit/localize"]
   },
   {
+    "name": "@lumbre-ui/core/history",
+    "path": "packages/core/dist/history.js",
+    "limit": "0.6 kB",
+    "ignore": ["lit", "lit/*"]
+  },
+  {
     "name": "@lumbre-ui/router",
     "path": "packages/router/dist/index.js",
     "limit": "4 kB",
