@@ -313,6 +313,377 @@ export const components: ComponentDoc[] = [
     ]
   },
   {
+    "tagName": "lm-bitmap-editor",
+    "name": "LmBitmapEditor",
+    "summary": "Pixel bitmap editor with tools, effects and file open/save.",
+    "description": "A bitmap canvas editor with real pixel tools, effects, history and file\nopen/save.\n\nThe canvas is the source of truth: brush and eraser strokes, pixel effects,\nundo/redo and reset operate on the bitmap pixels. The application can set\n`src` or use the Open button; Save emits `lm-save` with a PNG `Blob` and\ndownloads it unless the event is prevented.",
+    "attributes": [
+      {
+        "name": "alt",
+        "type": "string",
+        "default": "''",
+        "description": "Alternative text used as the canvas accessible name."
+      },
+      {
+        "name": "brush-size",
+        "type": "number",
+        "default": "12",
+        "description": "Brush diameter in image pixels."
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "default": "'#4666e0'",
+        "description": "Brush color as a CSS color."
+      },
+      {
+        "name": "crossorigin",
+        "type": "string",
+        "default": "''",
+        "description": "CORS mode for cross-origin images."
+      },
+      {
+        "name": "dirty",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the editor has unsaved changes."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown below the surface."
+      },
+      {
+        "name": "failed",
+        "type": "boolean",
+        "default": "false",
+        "description": ""
+      },
+      {
+        "name": "filename",
+        "type": "string",
+        "default": "'bitmap.png'",
+        "description": "Download file name used by Save."
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "default": "0",
+        "description": ""
+      },
+      {
+        "name": "historyTick",
+        "type": "number",
+        "default": "0",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the editor region."
+      },
+      {
+        "name": "loaded",
+        "type": "boolean",
+        "default": "false",
+        "description": ""
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the loading overlay."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the content visible."
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "default": "''",
+        "description": "Image URL or data/blob URL to load into the canvas."
+      },
+      {
+        "name": "tool",
+        "type": "BitmapTool",
+        "default": "'brush'",
+        "description": "Active tool."
+      },
+      {
+        "name": "unsafe",
+        "type": "boolean",
+        "default": "false",
+        "description": ""
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "default": "0",
+        "description": ""
+      }
+    ],
+    "properties": [
+      {
+        "name": "alt",
+        "type": "string",
+        "default": "''",
+        "description": "Alternative text used as the canvas accessible name."
+      },
+      {
+        "name": "brushSize",
+        "type": "number",
+        "default": "12",
+        "description": "Brush diameter in image pixels."
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "default": "'#4666e0'",
+        "description": "Brush color as a CSS color."
+      },
+      {
+        "name": "crossOrigin",
+        "type": "string",
+        "default": "''",
+        "description": "CORS mode for cross-origin images."
+      },
+      {
+        "name": "dirty",
+        "type": "boolean",
+        "default": "false",
+        "description": "Whether the editor has unsaved changes."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "default": "''",
+        "description": "Error message shown below the surface."
+      },
+      {
+        "name": "filename",
+        "type": "string",
+        "default": "'bitmap.png'",
+        "description": "Download file name used by Save."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "''",
+        "description": "Accessible name for the editor region."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows the loading overlay."
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Prevents editing while keeping the content visible."
+      },
+      {
+        "name": "saveShortcut",
+        "type": "boolean",
+        "default": "true",
+        "description": "Whether Ctrl/Cmd+S emits `lm-save`. Defaults to `true`."
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "default": "''",
+        "description": "Image URL or data/blob URL to load into the canvas."
+      },
+      {
+        "name": "tool",
+        "type": "BitmapTool",
+        "default": "'brush'",
+        "description": "Active tool."
+      }
+    ],
+    "events": [
+      {
+        "name": "lm-change",
+        "type": "",
+        "default": "",
+        "description": "Emitted when a stroke, effect or history step commits."
+      },
+      {
+        "name": "lm-input",
+        "type": "",
+        "default": "",
+        "description": "Emitted when an edit changes the bitmap."
+      },
+      {
+        "name": "lm-load",
+        "type": "",
+        "default": "",
+        "description": "Emitted after a source or file loads. Detail: `{ src, width, height }`."
+      },
+      {
+        "name": "lm-save",
+        "type": "",
+        "default": "",
+        "description": "Emitted on Save or Ctrl/Cmd+S. Detail: `{ blob, width, height }`; cancelable."
+      }
+    ],
+    "slots": [],
+    "parts": [
+      {
+        "name": "blur",
+        "type": "",
+        "default": "",
+        "description": "Blur effect button."
+      },
+      {
+        "name": "brush",
+        "type": "",
+        "default": "",
+        "description": "Brush tool button."
+      },
+      {
+        "name": "canvas",
+        "type": "",
+        "default": "",
+        "description": "Drawing canvas."
+      },
+      {
+        "name": "color",
+        "type": "",
+        "default": "",
+        "description": "Stroke color input."
+      },
+      {
+        "name": "empty",
+        "type": "",
+        "default": "",
+        "description": "Empty, unsafe or load-error message."
+      },
+      {
+        "name": "eraser",
+        "type": "",
+        "default": "",
+        "description": "Eraser tool button."
+      },
+      {
+        "name": "file-input",
+        "type": "",
+        "default": "",
+        "description": "Hidden image file input."
+      },
+      {
+        "name": "grayscale",
+        "type": "",
+        "default": "",
+        "description": "Grayscale effect button."
+      },
+      {
+        "name": "invert",
+        "type": "",
+        "default": "",
+        "description": "Invert effect button."
+      },
+      {
+        "name": "open",
+        "type": "",
+        "default": "",
+        "description": "Open image button."
+      },
+      {
+        "name": "redo",
+        "type": "",
+        "default": "",
+        "description": "Redo button."
+      },
+      {
+        "name": "reset",
+        "type": "",
+        "default": "",
+        "description": "Reset button."
+      },
+      {
+        "name": "save",
+        "type": "",
+        "default": "",
+        "description": "Save PNG button."
+      },
+      {
+        "name": "sepia",
+        "type": "",
+        "default": "",
+        "description": "Sepia effect button."
+      },
+      {
+        "name": "size",
+        "type": "",
+        "default": "",
+        "description": "Brush size slider."
+      },
+      {
+        "name": "stage",
+        "type": "",
+        "default": "",
+        "description": "Canvas stage."
+      },
+      {
+        "name": "status-info",
+        "type": "",
+        "default": "",
+        "description": "Image dimensions and brush size."
+      },
+      {
+        "name": "surface",
+        "type": "",
+        "default": "",
+        "description": "The editor workspace."
+      },
+      {
+        "name": "toolbar",
+        "type": "",
+        "default": "",
+        "description": "Tool, effect and file toolbar."
+      },
+      {
+        "name": "undo",
+        "type": "",
+        "default": "",
+        "description": "Undo button."
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--lm-bitmap-bg",
+        "type": "",
+        "default": "",
+        "description": "Stage backdrop."
+      },
+      {
+        "name": "--lm-bitmap-border",
+        "type": "",
+        "default": "",
+        "description": "Border color."
+      },
+      {
+        "name": "--lm-bitmap-checker-a",
+        "type": "",
+        "default": "",
+        "description": "First transparency checker color."
+      },
+      {
+        "name": "--lm-bitmap-checker-b",
+        "type": "",
+        "default": "",
+        "description": "Second transparency checker color."
+      }
+    ]
+  },
+  {
     "tagName": "lm-breadcrumb",
     "name": "LmBreadcrumb",
     "summary": "Accessible breadcrumb navigation landmark.",

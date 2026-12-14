@@ -39,6 +39,9 @@ export default defineConfig({
         'accordion/index': fileURLToPath(new URL('./src/accordion/index.ts', import.meta.url)),
         'alert/index': fileURLToPath(new URL('./src/alert/index.ts', import.meta.url)),
         'badge/index': fileURLToPath(new URL('./src/badge/index.ts', import.meta.url)),
+        'bitmap-editor/index': fileURLToPath(
+          new URL('./src/bitmap-editor/index.ts', import.meta.url),
+        ),
         'breadcrumb/index': fileURLToPath(new URL('./src/breadcrumb/index.ts', import.meta.url)),
         'button/index': fileURLToPath(new URL('./src/button/index.ts', import.meta.url)),
         'calendar/index': fileURLToPath(new URL('./src/calendar/index.ts', import.meta.url)),

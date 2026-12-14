@@ -23,6 +23,7 @@ Decision values:
 | `lm-vector-editor` | JSON vector canvas with snapping and history   | Diagrams, drawing tools        | Keep (experimental) |
 | `lm-image-editor`  | Image transform/adjustment editor              | Media pages, avatars, docs     | Keep (experimental) |
 | `lm-image-preview` | Image preview with transparency and metadata   | SVG editor, uploads, galleries | Keep (experimental) |
+| `lm-bitmap-editor` | Pixel bitmap editor with effects and file I/O  | Photo editing, annotations     | Keep (experimental) |
 | `lm-console`       | Read-only output with severity levels          | REPL, panels, docs             | Keep (experimental) |
 | `lm-chart`         | Accessible chart with opt-in renderers         | Dashboards, tables, reports    | Keep (experimental) |
 | `lm-sparkline`     | Compact inline trend without chart chrome      | Tables, metrics, cards         | Keep (experimental) |

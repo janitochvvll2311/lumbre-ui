@@ -121,6 +121,11 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
     id: 'files',
     title: 'Ficheros y media',
     pages: [
+      {
+        id: 'bitmap-editor',
+        title: 'Bitmap editor',
+        description: 'Edición raster con pincel, efectos, historial y archivos.',
+      },
       { id: 'dropzone', title: 'Dropzone', description: 'Zona de arrastre para ficheros y datos.' },
       {
         id: 'file-picker',

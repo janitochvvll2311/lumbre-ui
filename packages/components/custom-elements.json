@@ -541,6 +541,1170 @@
     },
     {
       "kind": "javascript-module",
+      "path": "packages/components/src/bitmap-editor/bitmap-editor.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A bitmap canvas editor with real pixel tools, effects, history and file\nopen/save.\n\nThe canvas is the source of truth: brush and eraser strokes, pixel effects,\nundo/redo and reset operate on the bitmap pixels. The application can set\n`src` or use the Open button; Save emits `lm-save` with a PNG `Blob` and\ndownloads it unless the event is prevented.",
+          "name": "LmBitmapEditor",
+          "cssProperties": [
+            {
+              "description": "Stage backdrop.",
+              "name": "--lm-bitmap-bg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--lm-bitmap-border"
+            },
+            {
+              "description": "First transparency checker color.",
+              "name": "--lm-bitmap-checker-a"
+            },
+            {
+              "description": "Second transparency checker color.",
+              "name": "--lm-bitmap-checker-b"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The editor workspace.",
+              "name": "surface"
+            },
+            {
+              "description": "Tool, effect and file toolbar.",
+              "name": "toolbar"
+            },
+            {
+              "description": "Brush tool button.",
+              "name": "brush"
+            },
+            {
+              "description": "Eraser tool button.",
+              "name": "eraser"
+            },
+            {
+              "description": "Stroke color input.",
+              "name": "color"
+            },
+            {
+              "description": "Brush size slider.",
+              "name": "size"
+            },
+            {
+              "description": "Grayscale effect button.",
+              "name": "grayscale"
+            },
+            {
+              "description": "Sepia effect button.",
+              "name": "sepia"
+            },
+            {
+              "description": "Invert effect button.",
+              "name": "invert"
+            },
+            {
+              "description": "Blur effect button.",
+              "name": "blur"
+            },
+            {
+              "description": "Undo button.",
+              "name": "undo"
+            },
+            {
+              "description": "Redo button.",
+              "name": "redo"
+            },
+            {
+              "description": "Reset button.",
+              "name": "reset"
+            },
+            {
+              "description": "Open image button.",
+              "name": "open"
+            },
+            {
+              "description": "Save PNG button.",
+              "name": "save"
+            },
+            {
+              "description": "Hidden image file input.",
+              "name": "file-input"
+            },
+            {
+              "description": "Canvas stage.",
+              "name": "stage"
+            },
+            {
+              "description": "Drawing canvas.",
+              "name": "canvas"
+            },
+            {
+              "description": "Empty, unsafe or load-error message.",
+              "name": "empty"
+            },
+            {
+              "description": "Image dimensions and brush size.",
+              "name": "status-info"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "src",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Image URL or data/blob URL to load into the canvas.",
+              "default": "''",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "alt",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Alternative text used as the canvas accessible name.",
+              "default": "''",
+              "attribute": "alt"
+            },
+            {
+              "kind": "field",
+              "name": "crossOrigin",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "CORS mode for cross-origin images.",
+              "default": "''",
+              "attribute": "crossorigin"
+            },
+            {
+              "kind": "field",
+              "name": "filename",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Download file name used by Save.",
+              "default": "'bitmap.png'",
+              "attribute": "filename"
+            },
+            {
+              "kind": "field",
+              "name": "brushSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Brush diameter in image pixels.",
+              "default": "12",
+              "attribute": "brush-size"
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Brush color as a CSS color.",
+              "default": "'#4666e0'",
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "tool",
+              "privacy": "public",
+              "type": {
+                "text": "BitmapTool"
+              },
+              "description": "Active tool.",
+              "default": "'brush'",
+              "attribute": "tool",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loaded",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "loaded"
+            },
+            {
+              "kind": "field",
+              "name": "unsafe",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "unsafe"
+            },
+            {
+              "kind": "field",
+              "name": "failed",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "failed"
+            },
+            {
+              "kind": "field",
+              "name": "width",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "width"
+            },
+            {
+              "kind": "field",
+              "name": "height",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "height"
+            },
+            {
+              "kind": "field",
+              "name": "historyTick",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "historyTick"
+            },
+            {
+              "kind": "field",
+              "name": "original",
+              "type": {
+                "text": "ImageData | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "undoStack",
+              "type": {
+                "text": "ImageData[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "redoStack",
+              "type": {
+                "text": "ImageData[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "drawing",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "lastPoint",
+              "type": {
+                "text": "{ x: number; y: number } | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "loadToken",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "method",
+              "name": "shouldRenderStatus",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether the status row has content. Specialized editors may force it.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderStatusContent",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "Renders the status content.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "canvas",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLCanvasElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "context",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "CanvasRenderingContext2D | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "nextTick",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "loadSource",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "src",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Loads an image URL into the canvas, resetting history and dirty state."
+            },
+            {
+              "kind": "method",
+              "name": "pushUndo",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "markEdited",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "undo",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Reverts the last stroke or effect."
+            },
+            {
+              "kind": "method",
+              "name": "redo",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Reapplies the last undone step."
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restores the original pixels as loaded from `src`."
+            },
+            {
+              "kind": "method",
+              "name": "applyEffect",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "effect",
+                  "type": {
+                    "text": "BitmapEffect"
+                  }
+                }
+              ],
+              "description": "Applies a pixel effect to the loaded bitmap."
+            },
+            {
+              "kind": "method",
+              "name": "toDataUrl",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "type",
+                  "default": "'image/png'"
+                },
+                {
+                  "name": "quality",
+                  "optional": true,
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Exports the current canvas as a data URL."
+            },
+            {
+              "kind": "method",
+              "name": "toBlob",
+              "return": {
+                "type": {
+                  "text": "Promise<Blob | null>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "type",
+                  "default": "'image/png'"
+                },
+                {
+                  "name": "quality",
+                  "optional": true,
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Exports the current canvas as a Blob."
+            },
+            {
+              "kind": "method",
+              "name": "download",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "blob",
+                  "type": {
+                    "text": "Blob"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "requestSave",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Emits the save intent. Specialized editors add their value to the detail.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "save",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "pointFromEvent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ x: number; y: number } | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "drawStroke",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "{ x: number; y: number }"
+                  }
+                },
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "{ x: number; y: number }"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerDown",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerMove",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerUp",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handlePointerCancel",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "fileToDataUrl",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<string>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "file",
+                  "type": {
+                    "text": "File"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleFileInput",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "toolButton",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "tool",
+                  "type": {
+                    "text": "BitmapTool"
+                  }
+                },
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "effectButton",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "effect",
+                  "type": {
+                    "text": "BitmapEffect"
+                  }
+                },
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderSurface",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "Renders the editing surface. The host forwards a `surface` slot.",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the editor region.",
+              "default": "''",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the content visible.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dirty",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the editor has unsaved changes.",
+              "default": "false",
+              "attribute": "dirty",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the loading overlay.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown below the surface.",
+              "default": "''",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "saveShortcut",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether Ctrl/Cmd+S emits `lm-save`. Defaults to `true`.",
+              "default": "true",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slotState",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<string, boolean>()",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "busy",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the loading overlay is visible.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "message",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "Error message rendered below the surface.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hasSlot",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "refreshSlots",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when an edit changes the bitmap.",
+              "name": "lm-input"
+            },
+            {
+              "description": "Emitted when a stroke, effect or history step commits.",
+              "name": "lm-change"
+            },
+            {
+              "description": "Emitted after a source or file loads. Detail: `{ src, width, height }`.",
+              "name": "lm-load"
+            },
+            {
+              "description": "Emitted on Save or Ctrl/Cmd+S. Detail: `{ blob, width, height }`; cancelable.",
+              "name": "lm-save"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Image URL or data/blob URL to load into the canvas.",
+              "default": "''",
+              "fieldName": "src"
+            },
+            {
+              "name": "alt",
+              "type": {
+                "text": "string"
+              },
+              "description": "Alternative text used as the canvas accessible name.",
+              "default": "''",
+              "fieldName": "alt"
+            },
+            {
+              "name": "crossorigin",
+              "type": {
+                "text": "string"
+              },
+              "description": "CORS mode for cross-origin images.",
+              "default": "''",
+              "fieldName": "crossOrigin"
+            },
+            {
+              "name": "filename",
+              "type": {
+                "text": "string"
+              },
+              "description": "Download file name used by Save.",
+              "default": "'bitmap.png'",
+              "fieldName": "filename"
+            },
+            {
+              "name": "brush-size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Brush diameter in image pixels.",
+              "default": "12",
+              "fieldName": "brushSize"
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "description": "Brush color as a CSS color.",
+              "default": "'#4666e0'",
+              "fieldName": "color"
+            },
+            {
+              "name": "tool",
+              "type": {
+                "text": "BitmapTool"
+              },
+              "description": "Active tool.",
+              "default": "'brush'",
+              "fieldName": "tool"
+            },
+            {
+              "name": "loaded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "loaded"
+            },
+            {
+              "name": "unsafe",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "unsafe"
+            },
+            {
+              "name": "failed",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "failed"
+            },
+            {
+              "name": "width",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "width"
+            },
+            {
+              "name": "height",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "height"
+            },
+            {
+              "name": "historyTick",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "historyTick"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name for the editor region.",
+              "default": "''",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prevents editing while keeping the content visible.",
+              "default": "false",
+              "fieldName": "readonly",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "dirty",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the editor has unsaved changes.",
+              "default": "false",
+              "fieldName": "dirty",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the loading overlay.",
+              "default": "false",
+              "fieldName": "loading",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "Error message shown below the surface.",
+              "default": "''",
+              "fieldName": "error",
+              "inheritedFrom": {
+                "name": "EditorShellElement",
+                "module": "packages/components/src/editor/editor-shell.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "EditorShellElement",
+            "module": "/packages/components/src/editor/editor-shell.js"
+          },
+          "tagName": "lm-bitmap-editor",
+          "customElement": true,
+          "summary": "Pixel bitmap editor with tools, effects and file open/save."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBitmapEditor",
+          "declaration": {
+            "name": "LmBitmapEditor",
+            "module": "packages/components/src/bitmap-editor/bitmap-editor.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/bitmap-editor/bitmap-model.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "applyBitmapEffect",
+          "return": {
+            "type": {
+              "text": "Uint8ClampedArray"
+            }
+          },
+          "parameters": [
+            {
+              "name": "pixels",
+              "type": {
+                "text": "Uint8ClampedArray"
+              }
+            },
+            {
+              "name": "width",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "height",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "effect",
+              "type": {
+                "text": "BitmapEffect"
+              }
+            }
+          ],
+          "description": "Applies a pixel effect and returns a new RGBA buffer.\n\nThe input buffer is never mutated. Incomplete buffers are returned as a\ncopy so malformed image data never throws."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "applyBitmapEffect",
+          "declaration": {
+            "name": "applyBitmapEffect",
+            "module": "packages/components/src/bitmap-editor/bitmap-model.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "packages/components/src/bitmap-editor/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LmBitmapEditor",
+          "declaration": {
+            "name": "LmBitmapEditor",
+            "module": "./bitmap-editor.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "applyBitmapEffect",
+          "declaration": {
+            "name": "applyBitmapEffect",
+            "module": "./bitmap-model.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BitmapEffect",
+          "declaration": {
+            "name": "BitmapEffect",
+            "module": "./bitmap-model.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "packages/components/src/breadcrumb/breadcrumb-item.ts",
       "declarations": [
         {
@@ -24231,6 +25395,14 @@
           "declaration": {
             "name": "*",
             "module": "packages/components/src/badge/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "packages/components/src/bitmap-editor/index.js"
           }
         },
         {

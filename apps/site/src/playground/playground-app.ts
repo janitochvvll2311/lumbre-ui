@@ -110,6 +110,7 @@ const loaders: Record<string, () => Promise<SectionModule>> = {
   icon: () => import('./sections/icon.js'),
   'image-editor': () => import('./sections/image-editor.js'),
   'image-preview': () => import('./sections/image-preview.js'),
+  'bitmap-editor': () => import('./sections/bitmap-editor.js'),
   input: () => import('./sections/input.js'),
   keyboard: () => import('./sections/keyboard.js'),
   'layout-primitives': () => import('./sections/layout-primitives.js'),
