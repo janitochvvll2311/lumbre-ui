@@ -258,4 +258,11 @@ export const formFieldStyles = css`
   .help.error {
     color: var(--lm-color-danger-text, #b42333);
   }
+
+  @media (forced-colors: active) {
+    .required,
+    .help.error {
+      color: Mark;
+    }
+  }
 `;

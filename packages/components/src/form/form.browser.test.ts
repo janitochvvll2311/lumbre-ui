@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '../input/input.js';
@@ -12,6 +13,7 @@ import type { LmButton } from '../button/button.js';
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
 });
 
 describe('lm-form in the browser', () => {
@@ -63,5 +65,33 @@ describe('lm-form in the browser', () => {
     input.value = 'changed@example.com';
     form.reset();
     expect(input.value).toBe('ada@example.com');
+  });
+
+  it('supports RTL contexts and localized control validation', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    const form = document.createElement('lm-form') as LmForm;
+    const input = document.createElement('lm-input') as LmInput;
+    input.label = 'Correo';
+    input.name = 'email';
+    input.required = true;
+    form.append(input);
+    const main = document.createElement('main');
+    main.append(form);
+    document.body.append(main);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await input.updateComplete;
+
+    expect(form.matches(':dir(rtl)')).toBe(true);
+    expect(form.form?.contains(input)).toBe(true);
+    expect(form.checkValidity()).toBe(false);
+    input.reportValidity();
+    await input.updateComplete;
+    expect(input.shadowRoot?.querySelector('.help.error')?.textContent).toContain(
+      'Completa este campo.',
+    );
+    await expectAxeClean();
+
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

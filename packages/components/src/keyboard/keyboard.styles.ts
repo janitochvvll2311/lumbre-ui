@@ -15,4 +15,10 @@ export const keyboardStyles = css`
     border-radius: var(--lm-radius-md, 0.625rem);
     background: var(--lm-color-surface-sunken, #eceff4);
   }
+
+  @media (forced-colors: active) {
+    .base {
+      border-color: ButtonText;
+    }
+  }
 `;

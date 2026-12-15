@@ -106,6 +106,13 @@ Custom control:
 - Renders a real `<label>` and help/error text with generated ids.
 - Error text is announced through a live region.
 - Works with native controls and custom controls that support ARIA attributes.
+- Uses logical inline properties so labels, controls and messages follow RTL and
+  LTR; the field fills its container and the inline row stays usable on narrow
+  viewports.
+- Forced-colors mode maps required and error markers to the system `Mark` color.
+  There are no transitions or animations, so reduced motion needs no override.
+- The component has no built-in translatable copy: label, help and error text
+  come from the application, and the required marker is decorative.
 
 ## Related
 

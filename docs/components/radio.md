@@ -100,6 +100,13 @@ group's `lm-change` instead.
 - `lm-radio-group` manages the roving tabindex and arrow-key navigation.
 - `aria-invalid` and `aria-describedby` are wired when the option is invalid.
 - The visible label is associated with the native input.
+- Indicator and label use logical flex order, mirroring correctly in RTL; sizes
+  `sm`/`md`/`lg` and unchecked, checked, disabled and invalid states are covered.
+- Transitions are disabled under `prefers-reduced-motion`; forced-colors mode
+  maps borders, selection, focus and errors to system colors (`ButtonText`,
+  `Highlight`, `Mark`).
+- The component has no built-in copy; labels and slotted text are provided by
+  the application and the control adapts to its container width.
 
 ## Related
 

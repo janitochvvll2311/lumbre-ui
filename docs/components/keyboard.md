@@ -88,6 +88,15 @@ Parts: `base` (the button), `label`.
   destructive actions.
 - State is never conveyed by color alone: pressed and disabled styles also change
   the border and opacity.
+- The default group name and the Space key label are localized through `msg()`
+  (for example `Teclado` and `Espacio` in Spanish).
+- Keys wrap with flex layout and use logical properties, so RTL and narrow
+  viewports keep every key reachable.
+- Forced-colors mode keeps key borders, focus rings, pressed state and disabled
+  labels visible with system `ButtonText`, `Highlight`, `HighlightText` and
+  `GrayText` colors.
+- The keyboard has no animations or transitions, so reduced motion needs no
+  override.
 
 ## Related
 

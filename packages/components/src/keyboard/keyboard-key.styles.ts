@@ -49,4 +49,25 @@ export const keyboardKeyStyles = css`
   .label {
     white-space: nowrap;
   }
+
+  @media (forced-colors: active) {
+    .key {
+      border: 1px solid ButtonText;
+    }
+
+    .key:focus-visible {
+      outline: 2px solid Highlight;
+    }
+
+    .key:active:not(:disabled),
+    :host([pressed]) .key {
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .key:disabled {
+      color: GrayText;
+    }
+  }
 `;

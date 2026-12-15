@@ -3,6 +3,7 @@ import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/tokens/tokens.css';
 import './option.js';
 import type { LmOption } from './option.js';
+import { optionStyles } from './option.styles.js';
 
 function createOption(): LmOption {
   const main = document.createElement('main');
@@ -19,6 +20,7 @@ function createOption(): LmOption {
 
 afterEach(() => {
   document.body.replaceChildren();
+  document.documentElement.removeAttribute('dir');
 });
 
 describe('lm-option in the browser', () => {
@@ -95,5 +97,50 @@ describe('lm-option in the browser', () => {
     await option.updateComplete;
 
     expect(getComputedStyle(media).display).toBe('flex');
+  });
+
+  it('supports RTL, forced colors and selected/active/disabled states', async () => {
+    document.documentElement.dir = 'rtl';
+    const option = document.createElement('lm-option') as LmOption;
+    option.value = 'ada';
+    option.label = 'Ada Lovelace';
+    option.innerHTML = `
+      <span slot="media" style="width: 24px; height: 24px">A</span>
+      <span slot="label">Ada Lovelace</span>
+      <span slot="description">ada@example.com</span>
+    `;
+    const main = document.createElement('main');
+    main.append(option);
+    document.body.append(main);
+    await option.updateComplete;
+
+    const media = option.shadowRoot?.querySelector('.media') as HTMLElement;
+    const content = option.shadowRoot?.querySelector('.content') as HTMLElement;
+    expect(option.matches(':dir(rtl)')).toBe(true);
+    expect(media.getBoundingClientRect().left).toBeGreaterThan(
+      content.getBoundingClientRect().left,
+    );
+
+    option.selected = true;
+    await option.updateComplete;
+    expect(option.hasAttribute('selected')).toBe(true);
+    option.selected = false;
+    option.removeAttribute('selected');
+    option.setAttribute('active', '');
+    await option.updateComplete;
+    option.disabled = true;
+    await option.updateComplete;
+    expect(getComputedStyle(option).opacity).toBe('0.55');
+
+    option.disabled = false;
+    option.removeAttribute('active');
+    option.selected = true;
+    await option.updateComplete;
+
+    const styles = optionStyles.cssText;
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('min-inline-size');
+    await expectAxeClean();
   });
 });
