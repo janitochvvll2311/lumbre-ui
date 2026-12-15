@@ -31,6 +31,7 @@ describe('lm-empty-state in the browser', () => {
     for (const theme of ['light', 'dark'] as const) {
       document.documentElement.dataset.lmTheme = theme;
       await element.updateComplete;
+      await new Promise((resolve) => setTimeout(resolve, 150));
       await expectAxeClean();
     }
   });
