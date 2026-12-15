@@ -52,6 +52,52 @@ describe('lm-map', () => {
     expect(map.zoom).toBe(5);
   });
 
+  it('normalizes and clamps zoom to min/max bounds', async () => {
+    const map = createMap();
+    map.minZoom = 2;
+    map.maxZoom = 4;
+    map.zoom = 10;
+    await map.updateComplete;
+    expect(map.getView()).toMatchObject({ zoom: 4, minZoom: 2, maxZoom: 4 });
+    expect(map.shadowRoot?.querySelector<HTMLButtonElement>('[part~="zoom-in"]')?.disabled).toBe(
+      true,
+    );
+
+    map.zoomOut();
+    await map.updateComplete;
+    expect(map.zoom).toBe(3);
+
+    map.minZoom = 5;
+    map.maxZoom = 3;
+    map.zoom = 10;
+    await map.updateComplete;
+    expect(map.getView()).toMatchObject({ zoom: 5, minZoom: 3, maxZoom: 5 });
+  });
+
+  it('syncs changed zoom bounds to the active adapter', async () => {
+    const views: Array<{ zoom?: number; minZoom?: number; maxZoom?: number }> = [];
+    const adapter: MapAdapter = {
+      id: 'fake',
+      mount: async () => ({
+        setView: (view) => views.push(view),
+        setMarkers: () => undefined,
+        setLayers: () => undefined,
+        destroy: () => undefined,
+      }),
+    };
+    const map = createMap();
+    map.adapter = adapter;
+    await map.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await map.updateComplete;
+
+    map.minZoom = 2;
+    map.maxZoom = 4;
+    map.zoom = 8;
+    await map.updateComplete;
+    expect(views.at(-1)).toMatchObject({ zoom: 4, minZoom: 2, maxZoom: 4 });
+  });
+
   it('mounts an adapter, syncs markers/layers and cleans up', async () => {
     const destroy = vi.fn();
     const setView = vi.fn();

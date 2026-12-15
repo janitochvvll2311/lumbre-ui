@@ -58,11 +58,27 @@ const OSM_STYLE = {
       type: 'raster',
       tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
       tileSize: 256,
+      maxzoom: 19,
       attribution: '© OpenStreetMap contributors',
     },
   },
-  layers: [{ id: 'osm', type: 'raster', source: 'osm', minzoom: 0, maxzoom: 19 }],
+  // No layer zoom limits: the source overzooms z19 tiles, so the basemap
+  // remains visible across the map's full minZoom/maxZoom range.
+  layers: [{ id: 'osm', type: 'raster', source: 'osm' }],
 };
+
+const MIN_MAPLIBRE_ZOOM = -2;
+const MAX_MAPLIBRE_ZOOM = 24;
+
+function zoomBounds(view: MapView): { minZoom: number; maxZoom: number } {
+  const rawMin = Number.isFinite(view.minZoom) ? (view.minZoom as number) : 0;
+  const rawMax = Number.isFinite(view.maxZoom) ? (view.maxZoom as number) : 22;
+  const low = Math.min(rawMin, rawMax);
+  const high = Math.max(rawMin, rawMax);
+  const minZoom = Math.max(MIN_MAPLIBRE_ZOOM, Math.min(MAX_MAPLIBRE_ZOOM, low));
+  const maxZoom = Math.min(MAX_MAPLIBRE_ZOOM, Math.max(minZoom, high));
+  return { minZoom, maxZoom };
+}
 const OSM_ATTRIBUTION = '© OpenStreetMap contributors';
 
 interface GeometryLike {
@@ -134,14 +150,16 @@ export function maplibreMapAdapter(options: MapLibreAdapterOptions = {}): MapAda
       const MapCtor = maplibregl.Map;
       const MarkerCtor = maplibregl.Marker;
       const view = context.view;
+      const initialBounds = zoomBounds(view);
+      let { minZoom, maxZoom } = initialBounds;
       const defaultStyle = options.style === undefined;
       const map = new MapCtor({
         container: context.container,
         style: options.style ?? OSM_STYLE,
         center: [view.center[0], view.center[1]],
-        zoom: view.zoom,
-        minZoom: view.minZoom ?? 0,
-        maxZoom: view.maxZoom ?? 22,
+        zoom: Math.min(maxZoom, Math.max(minZoom, view.zoom)),
+        minZoom,
+        maxZoom,
         bearing: view.bearing ?? 0,
         pitch: view.pitch ?? 0,
         attributionControl: false,
@@ -297,17 +315,34 @@ export function maplibreMapAdapter(options: MapLibreAdapterOptions = {}): MapAda
 
       return {
         setView(next: MapView): void {
+          const bounds = zoomBounds(next);
+          if (bounds.minZoom !== minZoom || bounds.maxZoom !== maxZoom) {
+            // MapLibre validates each bound against the current opposite bound.
+            if (bounds.minZoom > maxZoom) {
+              map.setMaxZoom(bounds.maxZoom);
+              map.setMinZoom(bounds.minZoom);
+            } else if (bounds.maxZoom < minZoom) {
+              map.setMinZoom(bounds.minZoom);
+              map.setMaxZoom(bounds.maxZoom);
+            } else {
+              if (bounds.minZoom !== minZoom) map.setMinZoom(bounds.minZoom);
+              if (bounds.maxZoom !== maxZoom) map.setMaxZoom(bounds.maxZoom);
+            }
+            minZoom = bounds.minZoom;
+            maxZoom = bounds.maxZoom;
+          }
+          const zoom = Math.min(maxZoom, Math.max(minZoom, next.zoom));
           const center = map.getCenter();
           const same =
             center.lng === next.center[0] &&
             center.lat === next.center[1] &&
-            map.getZoom() === next.zoom &&
+            map.getZoom() === zoom &&
             map.getBearing() === (next.bearing ?? 0) &&
             map.getPitch() === (next.pitch ?? 0);
           if (same) return;
           map.jumpTo({
             center: [next.center[0], next.center[1]],
-            zoom: next.zoom,
+            zoom,
             bearing: next.bearing ?? 0,
             pitch: next.pitch ?? 0,
           });

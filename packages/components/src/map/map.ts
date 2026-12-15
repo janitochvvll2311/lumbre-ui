@@ -142,12 +142,12 @@ export class LmMap extends LumbreElement {
 
   /** Zooms in by one level, clamped to `maxZoom`. */
   zoomIn(): void {
-    this.applyView({ zoom: Math.min(this.maxZoom, this.zoom + 1) });
+    this.applyView({ zoom: this.currentView().zoom + 1 });
   }
 
   /** Zooms out by one level, clamped to `minZoom`. */
   zoomOut(): void {
-    this.applyView({ zoom: Math.max(this.minZoom, this.zoom - 1) });
+    this.applyView({ zoom: this.currentView().zoom - 1 });
   }
 
   protected override updated(changed: PropertyValues<this>): void {
@@ -171,14 +171,24 @@ export class LmMap extends LumbreElement {
     if (changed.has('interactive')) this.session?.setInteractive?.(this.interactive);
   }
 
+  private zoomBounds(): { minZoom: number; maxZoom: number } {
+    const min = Number.isFinite(this.minZoom) ? this.minZoom : 0;
+    const max = Number.isFinite(this.maxZoom) ? this.maxZoom : 22;
+    return min <= max ? { minZoom: min, maxZoom: max } : { minZoom: max, maxZoom: min };
+  }
+
   private currentView(): MapView {
+    const { minZoom, maxZoom } = this.zoomBounds();
+    const zoom = Number.isFinite(this.zoom)
+      ? Math.min(maxZoom, Math.max(minZoom, this.zoom))
+      : minZoom;
     return {
       center: this.center,
-      zoom: this.zoom,
+      zoom,
       bearing: this.bearing,
       pitch: this.pitch,
-      minZoom: this.minZoom,
-      maxZoom: this.maxZoom,
+      minZoom,
+      maxZoom,
     };
   }
 
@@ -194,11 +204,14 @@ export class LmMap extends LumbreElement {
 
   private applyView(partial: Partial<MapView>): void {
     const before = this.currentView();
+    const { minZoom, maxZoom } = this.zoomBounds();
     const center = partial.center
       ? ([Number(partial.center[0]), Number(partial.center[1])] as const)
       : this.center;
     const zoom =
-      typeof partial.zoom === 'number' && Number.isFinite(partial.zoom) ? partial.zoom : this.zoom;
+      typeof partial.zoom === 'number' && Number.isFinite(partial.zoom)
+        ? partial.zoom
+        : before.zoom;
     const bearing =
       typeof partial.bearing === 'number' && Number.isFinite(partial.bearing)
         ? partial.bearing
@@ -212,13 +225,13 @@ export class LmMap extends LumbreElement {
         Number.isFinite(center[0]) ? center[0] : 0,
         Number.isFinite(center[1]) ? center[1] : 0,
       ],
-      zoom: Math.min(this.maxZoom, Math.max(this.minZoom, zoom)),
+      zoom: Math.min(maxZoom, Math.max(minZoom, zoom)),
       bearing,
       pitch,
     };
-    if (this.sameView({ ...next, minZoom: this.minZoom, maxZoom: this.maxZoom }, before)) return;
+    if (this.sameView({ ...next, minZoom, maxZoom }, before)) return;
     this.center = next.center;
-    this.zoom = next.zoom ?? 1;
+    this.zoom = next.zoom ?? minZoom;
     this.bearing = next.bearing ?? 0;
     this.pitch = next.pitch ?? 0;
     this.session?.setView(this.currentView());
@@ -326,6 +339,8 @@ export class LmMap extends LumbreElement {
 
   protected render() {
     const name = this.label || msg('Map', { id: 'map.label' });
+    const { minZoom, maxZoom } = this.zoomBounds();
+    const { zoom } = this.currentView();
     return html`<div
       part="base"
       class="base"
@@ -342,7 +357,7 @@ export class LmMap extends LumbreElement {
                 class="control"
                 type="button"
                 aria-label=${msg('Zoom in', { id: 'map.zoomIn' })}
-                ?disabled=${this.zoom >= this.maxZoom}
+                ?disabled=${zoom >= maxZoom}
                 @click=${() => this.zoomIn()}
               >
                 <span aria-hidden="true">+</span>
@@ -352,7 +367,7 @@ export class LmMap extends LumbreElement {
                 class="control"
                 type="button"
                 aria-label=${msg('Zoom out', { id: 'map.zoomOut' })}
-                ?disabled=${this.zoom <= this.minZoom}
+                ?disabled=${zoom <= minZoom}
                 @click=${() => this.zoomOut()}
               >
                 <span aria-hidden="true">−</span>

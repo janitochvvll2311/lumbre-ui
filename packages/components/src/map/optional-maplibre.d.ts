@@ -29,6 +29,8 @@ declare module 'maplibre-gl' {
       bearing?: number;
       pitch?: number;
     }): void;
+    setMinZoom(zoom: number): void;
+    setMaxZoom(zoom: number): void;
     getCenter(): { lng: number; lat: number };
     getZoom(): number;
     getBearing(): number;

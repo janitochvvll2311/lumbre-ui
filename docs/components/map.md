@@ -42,7 +42,9 @@ map.adapter = maplibreMapAdapter({ style: 'https://example.com/style.json' });
 
 `maplibre-gl` is an optional peer. Without a style the adapter uses a minimal
 OpenStreetMap raster style and reports its attribution; production apps should
-provide their own style and attribution. The adapter injects the minimal
+provide their own style and attribution. The built-in layer overzooms its z19
+source tiles so it remains visible across the full `min-zoom`/`max-zoom`
+range, and zoom boundary changes are forwarded to the active adapter. The adapter injects the minimal
 MapLibre layout styles needed inside the element shadow root and resizes the
 map with a `ResizeObserver`, so no global map CSS import is required. The
 playground Map page mounts this adapter against OpenStreetMap with markers and
