@@ -169,7 +169,23 @@ normalized to lowercase hex before being written to the form.
 - Presets are buttons with `aria-pressed`; the trigger swatch is decorative.
 - `presentation="auto"` uses a sheet on mobile and a popover otherwise.
 - The sheet traps focus, locks document scroll and restores focus on close.
-- `prefers-reduced-motion` and `forced-colors` are supported.
+- Built-in labels, preset group name, area description, slider/input labels,
+  placeholders, validation errors and sheet copy are localized through `msg()`
+  (`Elegir color`, `Saturación y brillo`, `Tono`, `Alfa`, `Valor del color`,
+  `Preajustes`, `Cerrar`, `Elige un color.` in Spanish) and update live when the
+  locale changes; percentages follow the active locale.
+- Trigger and sheet structure use logical properties, so RTL mirrors the label
+  row, sliders and close control; the color plane keeps physical left-to-right
+  saturation coordinates so the thumb stays aligned with the pointer and
+  gradient, while the hue and alpha gradients mirror in RTL. The popover is
+  capped at `min(18rem, 100vw - 1rem)` and the sheet stays inside narrow
+  viewports with safe-area padding.
+- The trigger and chevron transitions are disabled under
+  `prefers-reduced-motion: reduce`, and the floating surface only transitions
+  under `prefers-reduced-motion: no-preference`.
+- Forced-colors mode maps trigger/input/button/slider borders to `ButtonText`,
+  focus outlines to `Highlight` and the floating surface border to
+  `CanvasText`.
 
 ## Contract
 

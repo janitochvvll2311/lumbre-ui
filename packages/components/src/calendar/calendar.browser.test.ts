@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './calendar.js';
 import type { LmCalendar } from './calendar.js';
+import { calendarStyles } from './calendar.styles.js';
 
 function createCalendar(): LmCalendar {
   const main = document.createElement('main');
@@ -20,6 +23,8 @@ function createCalendar(): LmCalendar {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-calendar in the browser', () => {
@@ -102,5 +107,71 @@ describe('lm-calendar in the browser', () => {
 
     const base = calendar.shadowRoot?.querySelector<HTMLElement>('[part="base"]');
     expect(base?.scrollWidth).toBeLessThanOrEqual(base?.clientWidth ?? 0);
+  });
+
+  it('updates localized labels and supports RTL, mobile widths, disabled days and CSS', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const main = document.createElement('main');
+    const calendar = document.createElement('lm-calendar') as LmCalendar;
+    calendar.locale = '';
+    calendar.label = '';
+    calendar.value = '2026-12-15';
+    calendar.min = '2026-12-10';
+    main.append(calendar);
+    document.body.append(main);
+    await calendar.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await calendar.updateComplete;
+
+    const previous = () =>
+      calendar.shadowRoot?.querySelector<HTMLButtonElement>('[part="nav-button"]:first-of-type');
+    const next = () =>
+      calendar.shadowRoot?.querySelector<HTMLButtonElement>('[part="nav-button"]:last-of-type');
+    expect(calendar.matches(':dir(rtl)')).toBe(true);
+    expect(previous()?.getAttribute('aria-label')).toBe('Mes anterior');
+    expect(next()?.getAttribute('aria-label')).toBe('Mes siguiente');
+    expect(calendar.shadowRoot?.querySelector('[role="grid"]')?.getAttribute('aria-label')).toBe(
+      'Calendario',
+    );
+    expect(calendar.shadowRoot?.querySelector('[part="month"]')?.textContent).toContain(
+      'diciembre',
+    );
+    expect(
+      calendar.shadowRoot?.querySelector('[data-date="2026-12-05"]')?.getAttribute('aria-disabled'),
+    ).toBe('true');
+    expect(calendar.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    calendar.focus();
+    await calendar.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await userEvent.keyboard('{ArrowLeft}');
+    await calendar.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(
+      calendar.shadowRoot?.querySelector('[data-date="2026-12-16"]')?.getAttribute('tabindex'),
+    ).toBe('0');
+
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await calendar.updateComplete;
+    expect(previous()?.getAttribute('aria-label')).toBe('Previous month');
+    expect(next()?.getAttribute('aria-label')).toBe('Next month');
+    expect(calendar.shadowRoot?.querySelector('[role="grid"]')?.getAttribute('aria-label')).toBe(
+      'Calendar',
+    );
+
+    const styles = calendarStyles.cssText;
+    expect(styles).toContain(':dir(rtl)');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('Highlight');
+    expect(styles).toContain('GrayText');
+    expect(styles).toContain('ButtonText');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

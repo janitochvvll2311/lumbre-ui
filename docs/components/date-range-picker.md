@@ -188,6 +188,19 @@ message with `aria-describedby`.
 - `presentation="auto"` uses a sheet on mobile and a popover otherwise.
 - The sheet traps focus, locks document scroll, closes with Escape, the backdrop
   or the close button and restores focus.
+- Sheet title, close label, placeholder and validation errors are localized
+  through `msg()` (`Elegir rango de fechas`, `Cerrar`, `Elige un rango de
+fechas`, etc. in Spanish) and update when the locale changes; displayed dates
+  and the nested calendar follow the active locale.
+- It reuses the shared date-picker styles: logical properties, safe-area
+  padding and bounded sheet/popover widths keep it inside mobile/RTL viewports,
+  and the calendar mirrors its navigation chevrons.
+- Trigger/chevron transitions are disabled under
+  `prefers-reduced-motion: reduce`, while the floating surface only transitions
+  under `prefers-reduced-motion: no-preference`.
+- Forced-colors mode maps trigger/close borders to `ButtonText`, error/required
+  text to `Mark`, the floating surface border to `CanvasText` and focus to
+  `Highlight`. A disabled trigger dims and cannot open the calendar.
 
 ## Contract
 

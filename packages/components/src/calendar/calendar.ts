@@ -297,14 +297,15 @@ export class LmCalendar extends LumbreElement {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
 
     const current = this.focusedDate || this.defaultFocusDate();
+    const rtl = this.matches(':dir(rtl)');
     let next: string;
 
     switch (event.key) {
       case 'ArrowLeft':
-        next = addDays(current, -1);
+        next = addDays(current, rtl ? 1 : -1);
         break;
       case 'ArrowRight':
-        next = addDays(current, 1);
+        next = addDays(current, rtl ? -1 : 1);
         break;
       case 'ArrowUp':
         next = addDays(current, -7);

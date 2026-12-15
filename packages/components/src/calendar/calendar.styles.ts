@@ -94,6 +94,14 @@ export const calendarStyles = css`
     transform: rotate(45deg);
   }
 
+  :host(:dir(rtl)) .chevron.previous {
+    transform: rotate(135deg);
+  }
+
+  :host(:dir(rtl)) .chevron.next {
+    transform: rotate(-45deg);
+  }
+
   .weeks {
     display: flex;
     flex-direction: column;
@@ -241,6 +249,10 @@ export const calendarStyles = css`
 
     .day.today {
       border: 1px solid CanvasText;
+    }
+
+    .day.disabled {
+      color: GrayText;
     }
 
     .nav {

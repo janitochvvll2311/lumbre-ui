@@ -24,11 +24,6 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
     title: 'Avanzado',
     pages: [
       {
-        id: 'pickers',
-        title: 'Pickers',
-        description: 'Fecha, rango, hora, zona horaria y color.',
-      },
-      {
         id: 'reorderable-list',
         title: 'Reorderable list',
         description: 'Reordenación con puntero y teclado.',

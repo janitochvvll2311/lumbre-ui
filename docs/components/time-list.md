@@ -109,7 +109,16 @@ Bounded office hours:
 - Down moves to the next slot; Up moves back; PageUp and PageDown jump one hour;
   Home and End jump to the bounds.
 - Enter confirms through `lm-confirm`.
-- Disabled slots use `aria-disabled` and are skipped.
+- Slots outside `min`/`max` are not rendered; the strip keeps only bounded
+  options visible.
+- The fallback group/listbox label is localized through `msg()` (`Hora` in
+  Spanish) and updates with the locale; an explicit `label` wins. Hour labels
+  and the 12/24-hour format follow the active locale.
+- The vertical strip uses logical properties, a stable scrollbar gutter and a
+  bounded block size, staying inside narrow RTL/LTR viewports.
+- Option transitions only run under `prefers-reduced-motion: no-preference`.
+  Forced-colors mode maps option borders to `ButtonText` and the selected
+  outline to `Highlight`.
 
 ## Contract
 

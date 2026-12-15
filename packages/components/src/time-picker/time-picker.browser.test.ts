@@ -1,12 +1,15 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { floatingStyles } from '@lumbre-ui/core';
 import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './time-picker.js';
 import type { LmTimeList } from '../time-list/time-list.js';
 import type { LmTimePicker } from './time-picker.js';
+import { timePickerStyles } from './time-picker.styles.js';
 
 function createPicker(options: { value?: string } = {}): LmTimePicker {
   const main = document.createElement('main');
@@ -23,6 +26,7 @@ afterEach(() => {
   document.body.replaceChildren();
   document.body.style.overflow = '';
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
   resetViewport();
 });
 
@@ -173,5 +177,81 @@ describe('lm-time-picker in the browser', () => {
 
     const trigger = picker.shadowRoot?.querySelector<HTMLElement>('.trigger');
     expect(trigger?.getBoundingClientRect().height).toBeGreaterThanOrEqual(39);
+  });
+
+  it('updates localized labels and supports RTL, mobile sheet, disabled state and CSS', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const picker = createPicker({ value: '09:30' });
+    picker.locale = '';
+    picker.required = true;
+    await picker.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await picker.updateComplete;
+
+    expect(picker.matches(':dir(rtl)')).toBe(true);
+    expect(picker.shadowRoot?.querySelector('[part="value"]')?.textContent).toContain('9:30');
+    picker.value = '';
+    await picker.updateComplete;
+    expect(picker.shadowRoot?.querySelector('[part="value"]')?.textContent).toContain(
+      'Elige una hora',
+    );
+    picker.reportValidity();
+    await picker.updateComplete;
+    expect(picker.shadowRoot?.querySelector('.help.error')?.textContent).toContain(
+      'Elige una hora.',
+    );
+
+    picker.click();
+    await picker.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await picker.updateComplete;
+    expect(picker.resolvedPresentation).toBe('sheet');
+    expect(picker.shadowRoot?.querySelector('.sheet-title')?.textContent).toContain('Elegir hora');
+    expect(picker.shadowRoot?.querySelector('.close')?.getAttribute('aria-label')).toBe('Cerrar');
+    const sheet = picker.shadowRoot?.querySelector<HTMLElement>('[part="sheet"]');
+    expect(sheet?.getBoundingClientRect().left).toBeGreaterThanOrEqual(-1);
+    expect(sheet?.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const list = picker.shadowRoot?.querySelector('lm-time-list') as LmTimeList;
+    await list.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await list.updateComplete;
+    expect(
+      (list.shadowRoot?.querySelector('[aria-selected="true"]')?.textContent ?? '').toLowerCase(),
+    ).not.toContain('am');
+    await expectAxeClean();
+
+    await configureLumbreLocalization({ locale: 'en' });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await picker.updateComplete;
+    await list.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await list.updateComplete;
+    expect(picker.shadowRoot?.querySelector('.sheet-title')?.textContent).toContain('Choose time');
+    expect(picker.shadowRoot?.querySelector('.close')?.getAttribute('aria-label')).toBe('Close');
+    expect(
+      (list.shadowRoot?.querySelector('[aria-selected="true"]')?.textContent ?? '').toLowerCase(),
+    ).toContain('am');
+
+    picker.shadowRoot?.querySelector<HTMLButtonElement>('.close')?.click();
+    await picker.updateComplete;
+    expect(picker.open).toBe(false);
+
+    picker.disabled = true;
+    await picker.updateComplete;
+    const trigger = picker.shadowRoot?.querySelector<HTMLButtonElement>('.trigger');
+    expect(trigger?.disabled).toBe(true);
+    expect(Number.parseFloat(getComputedStyle(trigger as HTMLElement).opacity)).toBeLessThan(1);
+
+    const styles = `${floatingStyles.cssText}\n${timePickerStyles.cssText}`;
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('prefers-reduced-motion: no-preference');
+    expect(styles).toContain('transition: none');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('ButtonText');
+    expect(styles).toContain('CanvasText');
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

@@ -195,6 +195,7 @@ export const colorPickerStyles = css`
 
   .area {
     position: relative;
+    direction: ltr;
     block-size: var(--lm-colorpicker-area-block);
     border-radius: var(--lm-radius-sm, 0.375rem);
     background-color: hsl(var(--lm-colorpicker-area-hue, 0) 100% 50%);
@@ -271,6 +272,25 @@ export const colorPickerStyles = css`
     background-size:
       100% 100%,
       8px 8px;
+  }
+
+  :host(:dir(rtl)) .hue {
+    background: linear-gradient(
+      to left,
+      #ff0000,
+      #ffff00,
+      #00ff00,
+      #00ffff,
+      #0000ff,
+      #ff00ff,
+      #ff0000
+    );
+  }
+
+  :host(:dir(rtl)) .alpha {
+    background-image:
+      linear-gradient(to left, transparent, var(--lm-colorpicker-alpha-color, #000000)),
+      repeating-conic-gradient(#d9dde6 0% 25%, #ffffff 0% 50%);
   }
 
   .hue::-webkit-slider-thumb,
@@ -398,8 +418,30 @@ export const colorPickerStyles = css`
       border: 1px solid ButtonText;
     }
 
+    .value-input,
+    .icon-button,
+    .preset {
+      border: 1px solid ButtonText;
+    }
+
+    .hue,
+    .alpha {
+      border-color: ButtonText;
+    }
+
     .close {
       border: 1px solid ButtonText;
+    }
+
+    .trigger:focus-visible,
+    .area:focus-visible,
+    .close:focus-visible,
+    .value-input:focus-visible,
+    .icon-button:focus-visible,
+    .hue:focus-visible,
+    .alpha:focus-visible,
+    .preset:focus-visible {
+      outline: 2px solid Highlight;
     }
   }
 `;

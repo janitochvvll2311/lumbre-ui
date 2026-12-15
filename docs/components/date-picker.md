@@ -181,7 +181,19 @@ announced through a persistent polite status region.
 - `presentation="auto"` uses a sheet on mobile and a popover otherwise.
 - The sheet is a modal dialog: it traps focus, locks document scroll, closes
   with Escape, the backdrop or the close button and restores focus.
-- `prefers-reduced-motion`, `forced-colors` and RTL are supported.
+- Sheet title, close label, placeholder and validation errors are localized
+  through `msg()` (`Elegir fecha`, `Cerrar`, `Elige una fecha`, etc. in Spanish)
+  and update when the locale changes; the displayed date and nested calendar
+  follow the active locale.
+- Trigger, popover and sheet use logical properties and safe-area padding; the
+  sheet stays inside narrow mobile/RTL viewports, the popover width is bounded
+  and the nested calendar mirrors its navigation chevrons.
+- Trigger/chevron transitions are disabled under
+  `prefers-reduced-motion: reduce`, while the floating surface only transitions
+  under `prefers-reduced-motion: no-preference`.
+- Forced-colors mode maps trigger/close borders to `ButtonText`, error/required
+  text to `Mark`, the floating surface border to `CanvasText` and focus to
+  `Highlight`. A disabled trigger dims and cannot open the calendar.
 
 ## Contract
 

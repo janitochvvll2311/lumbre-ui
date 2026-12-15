@@ -143,6 +143,14 @@ export const timezoneListStyles = css`
   }
 
   @media (forced-colors: active) {
+    .option {
+      border-color: ButtonText;
+    }
+
+    .option[data-focused] {
+      border-color: Highlight;
+    }
+
     .option[aria-selected='true'] {
       outline: 2px solid Highlight;
       outline-offset: -2px;
