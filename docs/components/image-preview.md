@@ -62,7 +62,15 @@ CSS custom properties: `--lm-image-preview-bg`,
   before reaching `<img src>`.
 - Natural dimensions are measured after load; explicit props keep SSR output
   deterministic.
-- `forced-colors` keeps the frame visible.
+- `forced-colors` keeps the frame visible with `CanvasText` and a solid
+  `Canvas` background.
+- Metadata labels, the empty-state message and the fallback alt text are
+  localized through `msg()` (`Metadatos de imagen`, `Sin imagen`, `Vista previa
+de imagen` in Spanish) and update with locale changes.
+- The metadata grid collapses to one column through a container query, the
+  frame scrolls internally and the figure stays within narrow RTL/LTR viewports.
+- The component adds no animations or transitions, so reduced motion needs no
+  override.
 
 ## Related
 

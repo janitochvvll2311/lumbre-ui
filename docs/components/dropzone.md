@@ -118,6 +118,14 @@ Paste files:
 - Pair it with `lm-file-picker` or a regular input for keyboard users.
 - `data-drop-active` is set on the host for styling; it is removed on leave,
   drop and disconnect.
+- The default group label and empty hint are localized through `msg()` (`Zona
+de descarte`, `Suelta archivos, enlaces o elementos aquí` in Spanish) and
+  update with locale changes; slotted content overrides the hint.
+- The centered drop surface uses logical layout and fills narrow RTL/LTR
+  containers. `disabled` applies reduced opacity and blocks pointer interaction.
+- `prefers-reduced-motion` disables the border-color transition, and
+  forced-colors keeps the dashed border and drag-active state visible with
+  `ButtonText` and `Highlight`.
 
 ## Related
 

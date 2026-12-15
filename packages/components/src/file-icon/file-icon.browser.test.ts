@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './file-icon.js';
 import type { LmFileIcon } from './file-icon.js';
+import { fileIconStyles } from './file-icon.styles.js';
 
 function file(name: string, type = ''): File {
   return new File(['content'], name, { type });
@@ -21,6 +23,8 @@ function createIcon(options: Partial<LmFileIcon> = {}): LmFileIcon {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-file-icon in the browser', () => {
@@ -121,5 +125,37 @@ describe('lm-file-icon in the browser', () => {
     const large = icon.shadowRoot?.querySelector<HTMLElement>('[part~="base"]')?.offsetWidth ?? 0;
 
     expect(large).toBeGreaterThan(small);
+  });
+
+  it('mirrors the badge in RTL and supports forced colors without motion', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const icon = createIcon({
+      file: file('data.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),
+    });
+    await icon.updateComplete;
+
+    const base = icon.shadowRoot?.querySelector<HTMLElement>('[part~="base"]');
+    const badge = icon.shadowRoot?.querySelector<HTMLElement>('[part~="extension"]');
+    const baseRect = base?.getBoundingClientRect();
+    const badgeRect = badge?.getBoundingClientRect();
+    if (!baseRect || !badgeRect) throw new Error('Missing badge geometry');
+
+    expect(icon.matches(':dir(rtl)')).toBe(true);
+    expect(badge?.textContent).toBe('XLSX');
+    expect(badgeRect.left).toBeLessThan(baseRect.left);
+    expect(badgeRect.right).toBeLessThan(baseRect.left + baseRect.width * 0.6);
+    expect(badgeRect.bottom).toBeGreaterThan(baseRect.bottom);
+    expect(icon.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = fileIconStyles.cssText;
+    expect(styles).toContain(':dir(rtl)');
+    expect(styles).toContain('inset-inline-end');
+    expect(styles).toContain('container-type: size');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+    await expectAxeClean();
   });
 });

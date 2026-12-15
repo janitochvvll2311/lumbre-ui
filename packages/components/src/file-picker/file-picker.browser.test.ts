@@ -1,11 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './file-picker.js';
 import type { LmDropzone } from '../dropzone/dropzone.js';
 import type { LmFilePicker } from './file-picker.js';
+import { filePickerStyles } from './file-picker.styles.js';
 
 function file(name: string, size = 3, type = 'text/plain'): File {
   return new File([new Uint8Array(size)], name, { type });
@@ -31,6 +34,8 @@ function select(picker: LmFilePicker, files: File[]): void {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-file-picker in the browser', () => {
@@ -142,5 +147,56 @@ describe('lm-file-picker in the browser', () => {
 
     picker.shadowRoot?.querySelector<HTMLButtonElement>('.browse')?.click();
     expect(clicked).toBe(1);
+  });
+
+  it('localizes labels/errors and supports RTL, mobile widths and forced colors', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const picker = createPicker();
+    picker.required = true;
+    await picker.updateComplete;
+
+    const browse = picker.shadowRoot?.querySelector<HTMLButtonElement>('.browse');
+    expect(browse?.textContent).toContain('Elegir archivo');
+    expect(picker.matches(':dir(rtl)')).toBe(true);
+    expect(picker.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    picker.reportValidity();
+    await picker.updateComplete;
+    expect(picker.shadowRoot?.querySelector('.help.error')?.textContent).toContain(
+      'Elige un archivo.',
+    );
+
+    select(picker, [file('ok.txt')]);
+    await picker.updateComplete;
+    expect(browse?.getAttribute('aria-invalid')).toBeNull();
+    expect(picker.shadowRoot?.querySelector('.files')?.getAttribute('aria-label')).toBe(
+      'Archivos seleccionados',
+    );
+    expect(picker.shadowRoot?.querySelector('.remove')?.getAttribute('aria-label')).toBe(
+      'Quitar ok.txt',
+    );
+
+    picker.accept = 'text/plain';
+    await picker.updateComplete;
+    select(picker, [file('photo.png', 3, 'image/png')]);
+    await picker.updateComplete;
+    expect(picker.shadowRoot?.querySelector('.rejected')?.getAttribute('aria-label')).toBe(
+      'Archivos rechazados',
+    );
+    expect(picker.shadowRoot?.querySelector('.rejected-reason')?.textContent).toContain(
+      'Tipo de archivo no admitido',
+    );
+
+    const styles = filePickerStyles.cssText;
+    expect(styles).toContain('padding-inline');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('ButtonText');
+    expect(styles).toContain('Mark');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

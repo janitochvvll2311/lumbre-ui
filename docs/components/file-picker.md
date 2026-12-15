@@ -164,6 +164,16 @@ React:
 - Files are exposed as text and size; the remove buttons include the file name
   in their accessible label.
 - The native input stays hidden and is opened programmatically.
+- Built-in copy (browse label, drop hint, validation, selected/rejected list
+  names, remove labels and rejection reasons) is localized through `msg()` and
+  updates with locale changes; file names come from the application and sizes
+  use `lm-format-bytes`.
+- Logical flex rows keep file names truncating and remove buttons reachable in
+  RTL and narrow viewports; required, invalid, disabled and rejected states are
+  visible and announced.
+- Forced-colors mode maps borders, focus rings, file metadata and rejection text
+  to `ButtonText`, `Highlight` and `Mark`. The component has no animations or
+  transitions, so reduced motion needs no override.
 
 ## Related
 

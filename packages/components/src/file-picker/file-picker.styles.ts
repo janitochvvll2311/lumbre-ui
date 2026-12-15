@@ -169,6 +169,15 @@ export const filePickerStyles = css`
       border-color: ButtonText;
     }
 
+    .file-size,
+    .remove {
+      color: ButtonText;
+    }
+
+    .rejected-file {
+      color: Mark;
+    }
+
     .browse:focus-visible,
     .remove:focus-visible {
       outline-color: Highlight;
