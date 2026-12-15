@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import axe from 'axe-core';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import './row.js';
 import type { LmRow } from './row.js';
+import { rowStyles } from './row.styles.js';
 
 function createRow(children = 3): LmRow {
   const main = document.createElement('main');
@@ -20,6 +22,8 @@ function createRow(children = 3): LmRow {
 
 afterEach(() => {
   document.body.replaceChildren();
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-row in the browser', () => {
@@ -55,5 +59,26 @@ describe('lm-row in the browser', () => {
 
     const results = await axe.run(document.body);
     expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+  });
+
+  it('supports RTL and mobile widths without adding semantics or motion', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const row = createRow();
+    const main = row.parentElement;
+    if (main) main.style.inlineSize = '100%';
+    await row.updateComplete;
+
+    expect(row.matches(':dir(rtl)')).toBe(true);
+    expect(row.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+    expect(row.getAttribute('role')).toBeNull();
+    expect(row.tabIndex).toBe(-1);
+
+    const styles = rowStyles.cssText;
+    expect(styles).toContain('flex-wrap: wrap');
+    expect(styles).toContain('container-type: inline-size');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+    expect(styles).not.toContain('color:');
   });
 });

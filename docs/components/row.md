@@ -81,6 +81,11 @@ Items wrap automatically when the container is too narrow. The host is also a si
 - The element is presentational and keeps the semantics of its children.
 - DOM order is reading order; wrapping never reorders items.
 - Do not rely on color or spacing alone to convey grouping.
+- Wrapping flex layout and logical inline sizing mirror in RTL and keep children
+  inside narrow mobile containers; the host adds no focus stop or role.
+- The primitive adds no colors, animations or transitions and no built-in copy,
+  so forced-colors and reduced-motion need no overrides and locale changes do
+  not affect layout.
 
 ## Related
 

@@ -10,7 +10,7 @@ import {
   ResizeGesture,
   type ResizeOrientation,
 } from '@lumbre-ui/core';
-import { msg } from '@lumbre-ui/core/i18n';
+import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { panelGroupStyles } from './panel-group.styles.js';
 import type { LmPanelZone } from '../panel-zone/panel-zone.js';
 import type { LmPanel } from '../panel/panel.js';
@@ -199,6 +199,7 @@ export class LmPanelGroup extends LumbreElement {
     this.autoCreated = false;
     this.minSize = 10;
     this.maxSize = 100;
+    enableLocaleUpdates(this);
   }
 
   /** Topmost group that enables relocation for the tree. */

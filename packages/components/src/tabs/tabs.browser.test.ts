@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './tabs.js';
@@ -9,6 +11,7 @@ import '../panel/panel.js';
 import type { LmTabs } from './tabs.js';
 import type { LmTab } from './tab.js';
 import type { LmPanel } from '../panel/panel.js';
+import { tabStyles, tabsStyles } from './tabs.styles.js';
 
 let lazyProbeConnections = 0;
 
@@ -51,6 +54,8 @@ async function settle(tabs: LmTabs, tabItems: LmTab[], panels: LmPanel[]): Promi
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-tabs in the browser', () => {
@@ -297,5 +302,44 @@ describe('lm-tabs in the browser', () => {
       from: 0,
       to: 2,
     });
+  });
+
+  it('updates localized labels and supports RTL, mobile, tab states and forced colors', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const { tabs, tabItems, panels } = createTabs();
+    await settle(tabs, tabItems, panels);
+    tabs.label = '';
+    await configureLumbreLocalization({ locale: 'es' });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await settle(tabs, tabItems, panels);
+
+    expect(tabs.shadowRoot?.querySelector('[role="tablist"]')?.getAttribute('aria-label')).toBe(
+      'Pestañas',
+    );
+    tabItems[0]!.closable = true;
+    tabItems[2]!.disabled = true;
+    await settle(tabs, tabItems, panels);
+
+    expect(tabItems[0]!.getAttribute('role')).toBe('tab');
+    expect(tabItems[0]!.getAttribute('aria-selected')).toBe('true');
+    expect(tabItems[2]!.getAttribute('aria-disabled')).toBe('true');
+    expect(tabItems[2]!.tabIndex).toBe(-1);
+    expect(
+      tabItems[0]!.shadowRoot?.querySelector('[part="close"]')?.getAttribute('aria-hidden'),
+    ).toBe('true');
+    expect(tabs.matches(':dir(rtl)')).toBe(true);
+    expect(tabs.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = `${tabsStyles.cssText}\n${tabStyles.cssText}`;
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('Highlight');
+    expect(styles).toContain('HighlightText');
+    expect(styles).toContain('GrayText');
+    expect(styles).toContain('CanvasText');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

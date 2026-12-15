@@ -62,6 +62,13 @@ CSS custom properties: `--lm-accordion-border`.
 - The summary is focusable and toggles with Enter or Space.
 - Arrow Down/Up and Home/End move focus between enabled summaries.
 - The sheet/accordion border and disabled state are styled with tokens.
+- The component has no built-in copy; summary labels and content come from the
+  application and its `lm-details` children.
+- Borders and spacing are logical, and summaries wrap inside narrow RTL/LTR
+  containers without overflowing.
+- Reduced motion is delegated to `lm-details`, which disables the indicator
+  transition. Forced-colors mode maps accordion/detail borders and summary focus
+  to `CanvasText` and `Highlight`; spacing stays inside the container.
 
 ## Related
 

@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '../panel/panel.js';
@@ -8,6 +10,7 @@ import '../panel-zone/panel-zone.js';
 import './panel-group.js';
 import type { LmPanelGroup } from './panel-group.js';
 import type { LmPanelZone } from '../panel-zone/panel-zone.js';
+import { panelGroupStyles } from './panel-group.styles.js';
 
 function createGroup(): { group: LmPanelGroup; zones: LmPanelZone[] } {
   const group = document.createElement('lm-panel-group') as LmPanelGroup;
@@ -71,6 +74,8 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 afterEach(() => {
   document.body.replaceChildren();
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-panel-group in the browser', () => {
@@ -1216,5 +1221,34 @@ describe('lm-panel-group in the browser', () => {
     await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
 
     await expectAxeClean();
+  });
+
+  it('updates the localized handle label and supports RTL, mobile and accessibility CSS', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const { group, zones } = createGroup();
+    group.style.inlineSize = '100%';
+    await Promise.all([group.updateComplete, ...zones.map((zone) => zone.updateComplete)]);
+
+    const handle = group.shadowRoot?.querySelector('[part~="resize-handle"]');
+    expect(handle?.getAttribute('aria-label')).toBe('Resize panels');
+    await configureLumbreLocalization({ locale: 'es' });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await group.updateComplete;
+    expect(handle?.getAttribute('aria-label')).toBe('Redimensionar paneles');
+    expect(group.matches(':dir(rtl)')).toBe(true);
+    expect(group.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = panelGroupStyles.cssText;
+    expect(styles).toContain('padding-inline-end');
+    expect(styles).toContain('inset-inline-start');
+    expect(styles).toContain('prefers-reduced-motion: no-preference');
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('transition: none');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('Highlight');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

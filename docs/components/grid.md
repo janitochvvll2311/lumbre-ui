@@ -78,6 +78,11 @@ A `min` of `16rem` gives two columns in a 640px container and three in a 960px o
 - The element is presentational and keeps the semantics of its children.
 - Visual column order matches DOM order; do not reorder with CSS in a way that changes reading order.
 - Keep focus order consistent with the DOM.
+- Auto-fit tracks use `min(100%, min)` so columns collapse cleanly in RTL and
+  narrow mobile containers; the host adds no focus stop or role.
+- The primitive adds no colors, animations or transitions and no built-in copy,
+  so forced-colors and reduced-motion need no overrides and locale changes do
+  not affect layout.
 
 ## Related
 

@@ -85,6 +85,14 @@ pagination.addEventListener('lm-change', (event) => {
 - Previous and next buttons are disabled at the limits and have localized accessible names.
 - Controls meet the 44 × 44 minimum target size through `--lm-pagination-size`.
 - Uses `Highlight`/`HighlightText` in `forced-colors`.
+- The nav label and previous/next accessible names are localized through `msg()`
+  (`Paginación`, `Página anterior`, `Página siguiente` in Spanish) and update with
+  the locale.
+- The control list wraps with logical gaps, keeping 44px targets inside narrow
+  mobile and RTL containers; disabled and ellipsis states remain readable.
+- Forced-colors mode also maps focus to `Highlight`, disabled controls to
+  `GrayText` and ellipses to `CanvasText`. There are no animations or
+  transitions, so reduced motion needs no override.
 
 ## Related
 

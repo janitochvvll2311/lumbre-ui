@@ -74,6 +74,10 @@ export const breadcrumbItemStyles = css`
       color: LinkText;
     }
 
+    a.link:focus-visible {
+      outline-color: Highlight;
+    }
+
     .link.current {
       color: CanvasText;
     }

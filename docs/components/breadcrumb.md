@@ -91,6 +91,13 @@ Per-item override:
 - `auto-current` marks the last step with `aria-current="page"`; an explicit `current` wins.
 - Separators are `aria-hidden` and the first one is hidden automatically.
 - Links keep native focus behavior and a visible focus ring.
+- The default nav label is localized through `msg()` (`Migas de pan` in Spanish)
+  and updates when the locale changes; step labels come from the application.
+- The trail wraps with logical gaps, and long labels use `overflow-wrap:
+anywhere` so narrow and RTL layouts stay inside the viewport.
+- Forced-colors mode maps links, current text and focus to `LinkText`,
+  `CanvasText` and `Highlight`. The component has no animations or transitions,
+  so reduced motion needs no override.
 
 ## Related
 

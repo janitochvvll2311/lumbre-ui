@@ -20,23 +20,6 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
     ],
   },
   {
-    id: 'layout',
-    title: 'Layout y navegación',
-    pages: [
-      {
-        id: 'layout-primitives',
-        title: 'Layout primitives',
-        description: 'Column, row y grid.',
-      },
-      { id: 'page-grid', title: 'Page grid', description: 'Columnas de página por viewport.' },
-      { id: 'breadcrumb', title: 'Breadcrumb', description: 'Ruta de navegación.' },
-      { id: 'pagination', title: 'Pagination', description: 'Navegación por páginas.' },
-      { id: 'tabs', title: 'Tabs', description: 'Pestañas simples, lazy y dinámicas.' },
-      { id: 'accordion', title: 'Accordion', description: 'Disclosure con details/summary.' },
-      { id: 'panels', title: 'Panels', description: 'Paneles, zonas y grupos redimensionables.' },
-    ],
-  },
-  {
     id: 'overlays',
     title: 'Overlays',
     pages: [

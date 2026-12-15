@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import axe from 'axe-core';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import './grid.js';
 import type { LmGrid } from './grid.js';
+import { gridStyles } from './grid.styles.js';
 
 function createGrid(children = 6): LmGrid {
   const main = document.createElement('main');
@@ -24,6 +26,8 @@ function columnCount(grid: LmGrid): number {
 
 afterEach(() => {
   document.body.replaceChildren();
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-grid in the browser', () => {
@@ -68,5 +72,26 @@ describe('lm-grid in the browser', () => {
 
     const results = await axe.run(document.body);
     expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+  });
+
+  it('supports RTL and mobile widths without adding semantics or motion', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const grid = createGrid();
+    const main = grid.parentElement;
+    if (main) main.style.inlineSize = '100%';
+    await grid.updateComplete;
+
+    expect(grid.matches(':dir(rtl)')).toBe(true);
+    expect(grid.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+    expect(grid.getAttribute('role')).toBeNull();
+    expect(grid.tabIndex).toBe(-1);
+
+    const styles = gridStyles.cssText;
+    expect(styles).toContain('minmax(min(100%');
+    expect(styles).toContain('container-type: inline-size');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+    expect(styles).not.toContain('color:');
   });
 });

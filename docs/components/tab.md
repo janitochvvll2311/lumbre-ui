@@ -81,6 +81,15 @@ With icon, actions and closable state:
 - The host is the focusable tab with role `tab` managed by `lm-tabs`.
 - Arrow keys, Home and End move focus and selection through the parent.
 - `aria-selected`, `aria-controls` and `tabindex` are kept in sync by `lm-tabs`.
+- Selected, disabled and closable states are exposed through reflected
+  attributes; the close affordance is `aria-hidden` and Delete/Backspace emits
+  `lm-close` without selecting the tab.
+- Padding, icon/actions slots and the close control use logical flex layout, so
+  the trigger mirrors in RTL and stays inside narrow tab strips.
+- Forced-colors mode maps the selected indicator, focus ring, disabled text and
+  close hover to `Highlight`, `HighlightText`, `GrayText` and `CanvasText`. The
+  trigger adds no animations, transitions or built-in copy; labels and slots are
+  supplied by the application.
 
 ## Related
 

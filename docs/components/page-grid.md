@@ -120,6 +120,11 @@ Do not use `@media` for internal page layout. The mode is inherited from `data-v
 - DOM order is reading order; do not reorder sections visually with grid placement.
 - Use semantic elements (`header`, `main`, `aside`, `section`) as direct children.
 - Spans are visual only; ensure the content remains understandable when everything stacks on mobile.
+- Logical page margins and inline gutters mirror in RTL, and mobile mode clamps
+  spans to four columns without overflowing the document.
+- The grid adds no colors, animations or transitions and no built-in copy, so
+  forced-colors and reduced-motion need no overrides and locale changes do not
+  affect layout.
 
 ## Related
 
