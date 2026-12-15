@@ -1,6 +1,6 @@
 {
   "name": "@lumbre-ui/vue",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Vue wrappers for Lumbre UI.",
   "license": "MIT",
   "homepage": "https://lumbre-ui.github.io/lumbre-ui/",
@@ -38,7 +38,7 @@
     "@lit-labs/vue-utils": "^0.1.3"
   },
   "peerDependencies": {
-    "@lumbre-ui/components": "0.1.1",
+    "@lumbre-ui/components": "0.2.0",
     "vue": ">=3.3"
   },
   "publishConfig": {
