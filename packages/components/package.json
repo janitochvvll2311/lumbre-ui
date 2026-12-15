@@ -3,6 +3,18 @@
   "version": "0.1.1",
   "description": "Web components for Lumbre UI.",
   "license": "MIT",
+  "homepage": "https://lumbre-ui.github.io/lumbre-ui/",
+  "bugs": {
+    "url": "https://github.com/lumbre-ui/lumbre-ui/issues"
+  },
+  "keywords": [
+    "lumbre",
+    "lit",
+    "web-components",
+    "ui",
+    "design-system",
+    "accessibility"
+  ],
   "type": "module",
   "files": [
     "dist",
@@ -501,7 +513,7 @@
     }
   },
   "scripts": {
-    "build": "vite build",
+    "build": "bun scripts/build-components.mjs",
     "build:flags": "node scripts/build-flags.mjs",
     "build:icons": "bun scripts/build-icons.mjs"
   },

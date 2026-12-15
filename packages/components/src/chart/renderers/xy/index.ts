@@ -88,6 +88,7 @@ function hitFor(
     best = {
       series: seriesIndex,
       index,
+      dataX: entry.point.x,
       value: rawValue(context.spec, seriesIndex, index),
       x: entry.x,
       y: entry.y,
@@ -154,15 +155,28 @@ function barGeometry(context: ChartRenderContext): {
   const categorical = isCategorical(spec);
   const stacked = (spec.stack ?? 'none') !== 'none';
   const seriesCount = spec.series.length;
-  const slot = categorical ? (x.bandwidth ?? 0) : Math.max(1, (x.step ?? 1) * 0.2);
-  const groupWidth = categorical ? (stacked ? slot : slot) : slot * seriesCount;
+  let slot = x.bandwidth ?? 0;
+  if (!categorical) {
+    const positions = [
+      ...new Set(
+        spec.series.flatMap((series) => seriesPoints(series, spec).map((point) => x.map(point.x))),
+      ),
+    ].sort((a, b) => a - b);
+    let minGap = Number.POSITIVE_INFINITY;
+    for (let index = 1; index < positions.length; index += 1) {
+      const gap = (positions[index] ?? 0) - (positions[index - 1] ?? 0);
+      if (gap > 0) minGap = Math.min(minGap, gap);
+    }
+    slot = Number.isFinite(minGap) ? minGap * 0.8 : Math.max(1, context.frame.plot.width * 0.2);
+  }
+  const groupWidth = slot;
   const barWidth = stacked
     ? Math.max(1, groupWidth)
     : Math.max(1, groupWidth / Math.max(1, seriesCount));
 
   spec.series.forEach((_, seriesIndex) => {
     stackPoints(spec, seriesIndex).forEach((point, index) => {
-      const center = categorical ? x.map(index) + (x.bandwidth ?? 0) / 2 : x.map(point.x);
+      const center = categorical ? x.map(point.x) + (x.bandwidth ?? 0) / 2 : x.map(point.x);
       const start = stacked
         ? center - barWidth / 2
         : center - groupWidth / 2 + seriesIndex * barWidth;
@@ -171,6 +185,7 @@ function barGeometry(context: ChartRenderContext): {
       boxes.push({
         series: seriesIndex,
         index,
+        dataX: point.x,
         value: rawValue(spec, seriesIndex, index),
         x: start,
         y: top,

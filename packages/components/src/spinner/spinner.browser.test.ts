@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
 import { expectAxeClean } from '@test-utils/axe';
+import { resetViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './spinner.js';
@@ -19,6 +20,8 @@ function ariaLabel(spinner: LmSpinner): string | null | undefined {
 
 afterEach(() => {
   document.body.replaceChildren();
+  document.documentElement.removeAttribute('data-lm-theme');
+  resetViewport();
 });
 
 describe('lm-spinner localization', () => {

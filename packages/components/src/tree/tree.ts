@@ -153,15 +153,20 @@ export class LmTree extends LumbreElement {
     if (index < 0) return;
 
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      const next = entries[index + (event.key === 'ArrowDown' ? 1 : -1)];
-      if (!next) return;
-      event.preventDefault();
-      this.focusItem(next.item.value);
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      for (let cursor = index + step; cursor >= 0 && cursor < entries.length; cursor += step) {
+        const candidate = entries[cursor]?.item;
+        if (!candidate || candidate.disabled) continue;
+        event.preventDefault();
+        this.focusItem(candidate.value);
+        return;
+      }
       return;
     }
 
     if (event.key === 'Home' || event.key === 'End') {
-      const target = entries[event.key === 'Home' ? 0 : entries.length - 1];
+      const enabled = entries.filter((entry) => !entry.item.disabled);
+      const target = event.key === 'Home' ? enabled[0] : enabled[enabled.length - 1];
       if (!target) return;
       event.preventDefault();
       this.focusItem(target.item.value);
@@ -169,11 +174,12 @@ export class LmTree extends LumbreElement {
     }
 
     if (event.key === 'ArrowRight') {
+      if (item.disabled) return;
       if (item.hasNestedItems && !item.expanded) {
         event.preventDefault();
         this.setExpanded(item, true);
       } else {
-        const child = this.firstChildItem(item);
+        const child = this.firstEnabledChildItem(item);
         if (child) {
           event.preventDefault();
           this.focusItem(child.value);
@@ -187,7 +193,8 @@ export class LmTree extends LumbreElement {
         event.preventDefault();
         this.setExpanded(item, false);
       } else {
-        const parent = entries[index]?.parent;
+        let parent = entries[index]?.parent;
+        while (parent?.disabled) parent = this.parentOf(parent);
         if (parent) {
           event.preventDefault();
           this.focusItem(parent.value);
@@ -215,11 +222,22 @@ export class LmTree extends LumbreElement {
     return [...item.children].some((child) => child.localName === 'lm-tree-item');
   }
 
-  private firstChildItem(item: LmTreeItem): LmTreeItem | null {
+  private firstEnabledChildItem(item: LmTreeItem): LmTreeItem | null {
     return (
-      [...item.children].find((child): child is LmTreeItem => child.localName === 'lm-tree-item') ??
-      null
+      [...item.children].find(
+        (child): child is LmTreeItem =>
+          child.localName === 'lm-tree-item' && !(child as LmTreeItem).disabled,
+      ) ?? null
     );
+  }
+
+  private parentOf(item: LmTreeItem): LmTreeItem | undefined {
+    let parent = item.parentElement;
+    while (parent) {
+      if (parent.localName === 'lm-tree-item') return parent as LmTreeItem;
+      parent = parent.parentElement;
+    }
+    return undefined;
   }
 
   private itemFromEvent(event: Event): LmTreeItem | null {

@@ -44,6 +44,23 @@ describe('lm-field', () => {
     );
   });
 
+  it('keeps label activation working after disconnecting and reconnecting', async () => {
+    const field = document.createElement('lm-field') as LmField;
+    field.label = 'Subscribe';
+    field.innerHTML = '<input type="checkbox" />';
+    document.body.append(field);
+    await field.updateComplete;
+
+    field.remove();
+    document.body.append(field);
+    await field.updateComplete;
+
+    const input = field.querySelector('input')!;
+    const label = field.shadowRoot?.querySelector<HTMLLabelElement>('[part~="label"]');
+    label?.click();
+    expect(input.checked).toBe(true);
+  });
+
   it('labels a custom element through aria-label', async () => {
     const field = document.createElement('lm-field') as LmField;
     field.label = 'Rating';

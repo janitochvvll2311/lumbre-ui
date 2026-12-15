@@ -97,10 +97,22 @@ function groupsOf(result: URLPatternResult | null): RouteParams {
   return params;
 }
 
+function trimLeadingSlashes(value: string): string {
+  let start = 0;
+  while (start < value.length && value.charCodeAt(start) === 47) start += 1;
+  return value.slice(start);
+}
+
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) end -= 1;
+  return value.slice(0, end);
+}
+
 function joinPath(parent: string, child: string): string {
   if (!child || child === '/') return parent || '/';
-  const base = parent === '/' ? '' : parent.replace(/\/+$/, '');
-  return `${base}/${child.replace(/^\/+/, '')}`;
+  const base = parent === '/' ? '' : trimTrailingSlashes(parent);
+  return `${base}/${trimLeadingSlashes(child)}`;
 }
 
 /**

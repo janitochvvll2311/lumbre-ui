@@ -32,11 +32,12 @@ bun run typecheck
 ```
 packages/tokens       Design tokens
 packages/core         Base element, controllers, utilities
-packages/components   Public components
-packages/icons        Icon modules
+packages/router       Client router with SSR support
+packages/components   Public components, icons and flags
 packages/react        React wrappers
 packages/vue          Vue wrappers
-apps/site             Documentation and playground site
+apps/site             Documentation site with embedded playgrounds
+apps/homepage         Static project homepage
 docs                  Contracts and ADRs
 ```
 
@@ -45,7 +46,7 @@ docs                  Contracts and ADRs
 1. Open or pick an issue.
 2. Create a branch from `main`.
 3. Write the change, tests and docs.
-4. Add a changeset for user-visible changes once release history starts (`1.0.0`); before that, skip it (see [versioning](./docs/versioning.md#4-changesets)).
+4. Changesets are not enabled yet; skip `.changeset` entries until post-`1.0.0` automation is enabled (see [versioning](./docs/versioning.md#4-changesets)).
 5. Sign off your commits (DCO).
 6. Open a PR with a short description and a test plan.
 
@@ -88,7 +89,7 @@ Run the full suite before opening the PR.
 ## 9. Documentation
 
 - Update the component page, CEM and examples.
-- Add or update the playground story.
+- Add or update the embedded docs playground section when applicable.
 - Document public slots, parts, CSS variables and events.
 - Add screenshots or a visual capture when the change is visual.
 
@@ -98,17 +99,15 @@ Use the checklist in [docs/api-guidelines.md](./docs/api-guidelines.md#15-defini
 
 ## 11. DCO and license
 
-- All commits must be signed off: `git commit -s`.
+- All commits must be signed off: `git commit -s` (DCO).
 - The project is licensed under MIT. See [LICENSE](./LICENSE).
-- All commits must be signed off (DCO).
 - By contributing, you confirm you have the right to submit the work.
 
 ## 12. Review and merge
 
-- `main` protection is deferred until the repository is public.
-- CI must be green: lint, typecheck, test, build and `bun pm pack`.
-- One approval is required.
-- PRs are squash-merged.
+- `main` is protected: the `ci` check must be green, history is linear and force pushes or deletions are blocked.
+- CI runs lint, typecheck, unit and browser tests, build, `check:*`, size budgets and `bun pm pack`.
+- Maintainers review and squash-merge PRs.
 - Keep PRs small and focused.
 
 ## 13. Reporting security issues
@@ -117,4 +116,4 @@ Do not open a public issue. Follow [SECURITY.md](./SECURITY.md).
 
 ## 14. Conduct
 
-Be respectful and specific. A Code of Conduct will be added before the public release.
+Be respectful and specific. Follow the [Code of Conduct](./CODE_OF_CONDUCT.md).

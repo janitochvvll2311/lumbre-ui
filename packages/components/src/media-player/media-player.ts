@@ -155,6 +155,8 @@ export class LmMediaPlayer extends LumbreElement {
   private errorMessage = '';
   private adapterSession?: MediaAdapterSession;
   private adapterToken = 0;
+  private lastQualityRequest = -1;
+  private isFullscreen = false;
 
   constructor() {
     super();
@@ -183,8 +185,16 @@ export class LmMediaPlayer extends LumbreElement {
     enableLocaleUpdates(this);
   }
 
+  override connectedCallback(): void {
+    super.connectedCallback();
+    document.addEventListener('fullscreenchange', this.handleFullscreenChange);
+    if (this.hasUpdated) void this.setupMedia();
+  }
+
   override disconnectedCallback(): void {
     super.disconnectedCallback();
+    document.removeEventListener('fullscreenchange', this.handleFullscreenChange);
+    this.isFullscreen = false;
     this.destroyAdapter();
   }
 
@@ -199,6 +209,10 @@ export class LmMediaPlayer extends LumbreElement {
     }
     if (changed.has('adapter') || changed.has('src') || changed.has('kind')) {
       void this.setupMedia();
+    }
+    if (changed.has('quality') && this.quality !== this.lastQualityRequest) {
+      this.lastQualityRequest = this.quality;
+      this.adapterSession?.selectQuality?.(this.quality);
     }
     if (changed.has('tracks') || changed.has('activeTrack')) this.syncTextTracks();
   }
@@ -235,6 +249,7 @@ export class LmMediaPlayer extends LumbreElement {
     this.errorMessage = '';
     this.qualities = [];
     this.quality = -1;
+    this.lastQualityRequest = -1;
     this.loading = false;
     this.currentTime = 0;
     this.duration = 0;
@@ -279,7 +294,10 @@ export class LmMediaPlayer extends LumbreElement {
   private applyAdapterState(token: number, state: MediaAdapterState): void {
     if (token !== this.adapterToken) return;
     if (state.qualities) this.qualities = state.qualities;
-    if (typeof state.quality === 'number') this.quality = state.quality;
+    if (typeof state.quality === 'number') {
+      this.lastQualityRequest = state.quality;
+      this.quality = state.quality;
+    }
     if (typeof state.loading === 'boolean') this.loading = state.loading;
     if (state.error) this.setError(state.error);
   }
@@ -421,6 +439,7 @@ export class LmMediaPlayer extends LumbreElement {
   };
 
   private selectQuality(index: number): void {
+    this.lastQualityRequest = index;
     this.quality = index;
     this.adapterSession?.selectQuality?.(index);
     this.dispatchEvent(
@@ -432,8 +451,22 @@ export class LmMediaPlayer extends LumbreElement {
     );
   }
 
+  private handleFullscreenChange = (): void => {
+    const base = this.renderRoot.querySelector<HTMLElement>('[part="base"]');
+    const next = Boolean(base && document.fullscreenElement === base);
+    if (next === this.isFullscreen) return;
+    this.isFullscreen = next;
+    this.requestUpdate();
+  };
+
   private toggleFullscreen(): void {
     const base = this.renderRoot.querySelector<HTMLElement>('[part="base"]');
+    if (base && document.fullscreenElement === base) {
+      if (typeof document.exitFullscreen === 'function') {
+        void document.exitFullscreen().catch(() => undefined);
+      }
+      return;
+    }
     if (base?.requestFullscreen) {
       void base.requestFullscreen().catch(() => undefined);
       return;
@@ -577,7 +610,12 @@ export class LmMediaPlayer extends LumbreElement {
                 part="fullscreen"
                 class="control"
                 type="button"
-                aria-label=${msg('Fullscreen', { id: 'media.fullscreen' })}
+                aria-label=${
+                  this.isFullscreen
+                    ? msg('Exit fullscreen', { id: 'media.exitFullscreen' })
+                    : msg('Fullscreen', { id: 'media.fullscreen' })
+                }
+                aria-pressed=${this.isFullscreen ? 'true' : 'false'}
                 @click=${() => this.toggleFullscreen()}
               >
                 ${svg`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v2H4v2H2zM10 2h4v4h-2V4h-2zM2 10h2v2h2v2H2zM12 10h2v4h-4v-2h2z" /></svg>`}

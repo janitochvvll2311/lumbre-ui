@@ -524,7 +524,7 @@
   {
     "name": "lm-svg-editor",
     "path": "packages/components/dist/svg-editor/index.js",
-    "limit": "6 kB",
+    "limit": "16 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
   },
   {
@@ -666,5 +666,15 @@
     "path": "packages/components/dist/relative-time/index.js",
     "limit": "2 kB",
     "ignore": ["lit", "lit/*", "@lumbre-ui/core", "@lumbre-ui/core/*"]
+  },
+  {
+    "name": "@lumbre-ui/tokens/tokens.css",
+    "path": "packages/tokens/dist/tokens.css",
+    "limit": "2 kB"
+  },
+  {
+    "name": "@lumbre-ui/tokens/base.css",
+    "path": "packages/tokens/dist/base.css",
+    "limit": "2 kB"
   }
 ]

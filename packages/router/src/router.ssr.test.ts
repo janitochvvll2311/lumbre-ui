@@ -1,6 +1,7 @@
 // @vitest-environment node
 
 import { describe, expect, it } from 'vitest';
+import { stripHtmlComments } from '@test-utils/ssr';
 import { html, LitElement } from 'lit';
 import { render } from '@lit-labs/ssr';
 import { collectResultSync } from '@lit-labs/ssr/lib/render-result.js';
@@ -122,7 +123,7 @@ describe('RouterController on the server', () => {
     const output = collectResultSync(
       render(html`<router-ssr-host initial-path="/projects/42"></router-ssr-host>`),
     );
-    const text = output.replace(/<!--[\s\S]*?-->/g, '');
+    const text = stripHtmlComments(output);
 
     expect(text).toContain('Project 42');
     expect(text).toContain('/projects/42');

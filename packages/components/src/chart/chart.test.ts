@@ -419,6 +419,79 @@ describe('lm-chart', () => {
     expect(widths[0]).toBeGreaterThan(0);
   });
 
+  it('draws visible bars with numeric x positions', async () => {
+    registerChartRenderer(barChartRenderer);
+    const chart = createChart();
+    chart.type = 'bar';
+    chart.series = [
+      {
+        id: 'latency',
+        label: 'Latency',
+        points: [
+          { x: 0, y: 10 },
+          { x: 5, y: 20 },
+        ],
+      },
+    ];
+    await chart.updateComplete;
+
+    const rects = [...(chart.shadowRoot?.querySelectorAll('rect[part~="mark"]') ?? [])];
+    expect(rects).toHaveLength(2);
+    for (const rect of rects) {
+      expect(Number(rect.getAttribute('width'))).toBeGreaterThan(10);
+    }
+  });
+
+  it('keeps every series in the accessible table for numeric x values', async () => {
+    registerChartRenderer(lineChartRenderer);
+    const chart = createChart();
+    chart.type = 'line';
+    chart.series = [
+      {
+        id: 'p50',
+        label: 'p50',
+        points: [
+          { x: 0, y: 12 },
+          { x: 2, y: 9 },
+        ],
+      },
+      {
+        id: 'p95',
+        label: 'p95',
+        points: [
+          { x: 0, y: 30 },
+          { x: 2, y: 27 },
+        ],
+      },
+    ];
+    await chart.updateComplete;
+
+    const headers = [...(chart.shadowRoot?.querySelectorAll('thead th') ?? [])].map((cell) =>
+      cell.textContent?.trim(),
+    );
+    expect(headers).toEqual(['Value', 'p50', 'p95']);
+    const rows = [...(chart.shadowRoot?.querySelectorAll('tbody tr') ?? [])].map((row) =>
+      [...row.children].map((cell) => cell.textContent?.trim()),
+    );
+    expect(rows).toEqual([
+      ['0', '12', '30'],
+      ['2', '9', '27'],
+    ]);
+  });
+
+  it('leaves the plot aspect ratio to CSS so the token applies', async () => {
+    registerChartRenderer(lineChartRenderer);
+    const chart = createChart();
+    chart.type = 'line';
+    chart.series = SERIES;
+    chart.categories = CATEGORIES;
+    chart.style.setProperty('--lm-chart-aspect-ratio', '3 / 1');
+    await chart.updateComplete;
+
+    const plot = chart.shadowRoot?.querySelector<HTMLElement>('.plot');
+    expect(plot?.getAttribute('style')).toBeNull();
+  });
+
   it('draws grid lines only when grid is enabled', async () => {
     const chart = createChart();
     chart.type = 'line';

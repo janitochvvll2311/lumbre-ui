@@ -56,7 +56,7 @@ Construir un conjunto propio, mantenible y accesible de Web Components basados e
 
 1. **Core propio y pequeño**: clase base, utilidades, controllers y convenciones modernas. Nada de heredar el build ni la estructura de Shoelace.
 2. **Shoelace como inspiración, no como fuente**: se estudian sus patrones de API, su enfoque de accesibilidad, la organización de componentes y la experiencia de documentación. Las ideas se reinterpretan; el código se escribe desde cero.
-3. **Sin código de terceros en los componentes**: no se copia ni se adapta implementación de Shoelace. `THIRD_PARTY_NOTICES.md` se reserva para dependencias reales (Lit, `flag-icons`, `@floating-ui/dom`, etc.).
+3. **Sin código de terceros en los componentes**: no se copia ni se adapta implementación de Shoelace. `THIRD_PARTY_NOTICES.md` se reserva para dependencias reales (Lit, `flag-icons`, `libphonenumber-js`, etc.).
 4. **Usar la plataforma antes que JavaScript**: `<dialog>` para modales, Popover API para capas flotantes, `ElementInternals` para formularios, `light-dark()` para temas.
 
 Shoelace y Web Awesome se usan como referencia conceptual y de UX, nunca como dependencia ni como origen de código. La independencia es total.
@@ -69,7 +69,7 @@ Shoelace y Web Awesome se usan como referencia conceptual y de UX, nunca como de
 - **Vitest** en modo browser con **Playwright** (Chromium, Firefox, WebKit).
 - **axe-core** para accesibilidad; Playwright para regresión visual.
 - **@lit/localize** en modo runtime para i18n, con `en` como fuente y `es` como objetivo.
-- **@floating-ui/dom** solo como fallback de posicionamiento.
+- **Posicionamiento propio** viewport-aware en `FloatingController`, sin dependencia externa de posicionamiento.
 - **Set de iconos propio** en SVG, generado a plantillas Lit y expuesto tras `lm-icon`.
 - **size-limit** para presupuestos por entry.
 - **ESLint** + `eslint-plugin-lit-a11y` + **Prettier**.
@@ -86,7 +86,7 @@ lumbre-ui/
 │  ├─ tokens/        @lumbre-ui/tokens      DTCG → CSS vars + TS
 │  ├─ core/          @lumbre-ui/core        LumbreElement, controllers, utils
 │  ├─ components/    @lumbre-ui/components  componentes publicados
-│  ├─ icons/         @lumbre-ui/icons       SVG → plantillas Lit
+│  ├─ router/        @lumbre-ui/router      Router URLPattern con SSR
 │  ├─ react/         @lumbre-ui/react       wrappers React (fase 5)
 │  └─ vue/           @lumbre-ui/vue         wrappers Vue (fase 5)
 ├─ apps/
@@ -177,7 +177,7 @@ packages/components/src/button/
 
 - `<dialog>` nativo para modales (`lm-dialog`, `lm-drawer`).
 - Popover API para tooltips, selects y menús.
-- Posicionamiento con CSS anchor positioning cuando esté disponible; fallback a `@floating-ui/dom`.
+- Posicionamiento viewport-aware propio en `FloatingController`, sin dependencia externa.
 - Gestión de foco, scroll lock, Escape y restauración de foco centralizada en `FloatingController`.
 - La elección entre popover y sheet se describe en 6.11; `lm-dialog` usa `layout` en lugar de `presentation`. Los bottom sheets son `lm-drawer placement="bottom"` (ADR 0004).
 
@@ -341,7 +341,7 @@ Se documentan antes de escribir código y viven en `docs/`:
 | `docs/i18n.md`            | Ninguna cadena visible hardcodeada                                                         |
 | `docs/versioning.md`      | SemVer, `0.x` hasta congelar la API y política de deprecación                              |
 
-Además: `THIRD_PARTY_NOTICES.md` para dependencias reales (Lit, `flag-icons`, `@floating-ui/dom`...) y la licencia del proyecto, que se decide antes del primer release público. No hay avisos de Shoelace porque no se porta su código.
+Además: `THIRD_PARTY_NOTICES.md` para dependencias reales (Lit, `flag-icons`, `libphonenumber-js`...) y la licencia del proyecto. No hay avisos de Shoelace porque no se porta su código.
 
 ### 7.2 Fundamento visual
 
@@ -697,7 +697,7 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | Combobox y date-picker son caros          | Posponerlos a Fase 4 y validar necesidad real                                   |
 | Cross-browser (Safari/Firefox)            | Matriz Playwright desde Fase 0                                                  |
 | Mantenimiento a largo plazo               | Catálogo acotado; inspiración en patrones probados con implementación propia    |
-| Regresiones visuales                      | Tests de captura y revisión en PR                                               |
+| Regresiones visuales                      | Revisión visual manual en PR; capturas automatizadas pendientes tras 1.0        |
 | API prematura                             | Mantener `0.x`, documentar deprecaciones y congelar en `1.0`                    |
 | Confusión de marca con `lumbre` sin scope | Publicar siempre bajo `@lumbre-ui/*` y registrar la org pronto                  |
 | Doble presentación popover/sheet          | Núcleo semántico compartido y suites de test por presentación                   |
@@ -760,15 +760,15 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 
 ### 15.4 Proceso, calidad y entrega
 
-| Decisión           | Detalle                                                                                                                                                                      |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gobernanza         | ADRs, RFC de componente en issue, Conventional Commits en inglés, `main` protegida cuando el repositorio sea público, CODEOWNERS y etiquetas.                                |
-| Ciclo de vida      | `experimental → beta → stable → deprecated`; `stable` solo desde `1.0`; promoción mediante checklist y DoD.                                                                  |
-| Definition of Done | CEM, variantes y estados, teclado/ARIA/axe, tests unitarios, browser y SSR, captura visual, RTL, i18n, docs, historia, presupuesto y cero warnings; changeset desde `1.0.0`. |
-| Umbrales           | Cobertura 90/85 en core y 80/100 en rutas críticas; axe 0; diff visual del 1 %; tamaño medido en Fase 0 con ratchet del 5 %; SSR y consola limpios.                          |
-| Licencia           | MIT, con `LICENSE` en la raíz y en cada paquete. DCO para contribuciones. Al no portar Shoelace no hay licencia heredada.                                                    |
-| Toolchain          | Bun 1.4+ para workspaces, scripts, tests y empaquetado; npm CLI 11.5.1+ solo en el job de publicación con OIDC/provenance.                                                   |
-| Capacidad          | Variable por ahora; sin fecha de MVP y con la calidad como prioridad. Las estimaciones se revisan al cerrar la Fase 0.                                                       |
+| Decisión           | Detalle                                                                                                                                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Gobernanza         | ADRs, RFC de componente en issue, Conventional Commits en inglés, `main` protegida cuando el repositorio sea público, CODEOWNERS y etiquetas.                                                    |
+| Ciclo de vida      | `experimental → beta → stable → deprecated`; `stable` solo desde `1.0`; promoción mediante checklist y DoD.                                                                                      |
+| Definition of Done | CEM, variantes y estados, teclado/ARIA/axe, tests unitarios, browser y SSR, revisión visual, RTL, i18n, docs, historia, presupuesto y warnings limpios; changeset cuando se active tras `1.0.0`. |
+| Umbrales           | Axe 0; presupuestos `size-limit` por entry; tests unit, browser y SSR; revisión visual manual en PR; cobertura y diff visual automatizados pendientes tras `1.0.0`.                              |
+| Licencia           | MIT, con `LICENSE` en la raíz y en cada paquete. DCO para contribuciones. Al no portar Shoelace no hay licencia heredada.                                                                        |
+| Toolchain          | Bun 1.4+ para workspaces, scripts, tests y empaquetado; npm CLI 11.5.1+ solo en el job de publicación con OIDC/provenance.                                                                       |
+| Capacidad          | Variable por ahora; sin fecha de MVP y con la calidad como prioridad. Las estimaciones se revisan al cerrar la Fase 0.                                                                           |
 
 ### 15.5 Pendientes
 
@@ -869,3 +869,9 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 4. **Release y API**: bump lockstep pendiente de `0.1.1` a `1.0.0` (incluidos peers de React/Vue); 68 componentes en `experimental`, 18 en `beta` y 0 en `stable`; validación con apps piloto y revisión nativa del catálogo español pendientes; el XLIFF está 265/265 traducido en `en`/`es`. La política de changesets desde `1.0.0` no está conectada a CI ni al workflow de release, y el script raíz `release` usa `changeset publish` frente al flujo manual de `release.yml`. El workflow de release no ejecuta lint, browser tests ni `check:*` (depende de CI en `main`).
 5. **Deriva documental**: `docs/README.md` enlaza un `components/repl.md` inexistente y omite 13 páginas de componente; `docs/versioning.md` incluye un paquete `@lumbre-ui/icons` inexistente y la limitación obsoleta de repositorio privado; `docs/browser-support.md` repite el token privado; CONTRIBUTING menciona `packages/icons`, protección diferida y DCO duplicado; README desactualizado en estado y faltan 16 componentes en la lista de paquetes; `docs/release.md` dice «all five packages» para `0.1.1`; `THIRD_PARTY_NOTICES.md` omite dependencias runtime actuales y conserva un `@floating-ui/dom` planificado. Metadatos npm sin `homepage`/`bugs`/`keywords`; `@lumbre-ui/tokens` sin presupuesto de tamaño.
 6. **Calidad pendiente**: los umbrales de cobertura y la regresión visual del PLAN no están configurados en Vitest/CI; el build del sitio emite warnings por chunks >500 kB y un import dinámico inefectivo de `code/index.js`.
+
+### Resolución (2026-12-15)
+
+- Corregidos los hallazgos de `#295`, `#300`, `#304`, `#313` y `#327`, las alertas de CodeQL, la deriva documental, los metadatos npm, los presupuestos de tokens y el workflow de release; activados secret scanning y push protection; añadido `CODE_OF_CONDUCT.md`. Changesets queda documentado como follow-up post-`1.0.0` y se retiró el script raíz `release` obsoleto.
+- Nuevos hallazgos encontrados en el camino y corregidos: el `sideEffects` de `@lumbre-ui/components` no cubría los chunks compartidos con hash generados por Vite, por lo que esbuild los ignoraba y un consumidor podía perder registros de componentes; se cambió el build de componentes a una compilación por entry (sin chunks compartidos) manteniendo `sideEffects` solo en los entries, y se recalibró el presupuesto de `lm-svg-editor` de 6 a 16 kB. También se eliminó del README la referencia al proxy interno, se actualizó el estado/listado de componentes y se documentaron los umbrales de calidad reales (cobertura y diff visual automatizados quedan como follow-up).
+- Bloqueantes externos que permanecen antes de `1.0.0`: validación con apps piloto, revisión nativa del catálogo español, promoción de estados `experimental`/`beta` a `stable`, bump lockstep a `1.0.0` y publicación. `secret_scanning_non_provider_patterns` y `secret_scanning_validity_checks` no se pudieron activar vía API (quedan desactivados). `size-limit` mantiene warnings de `empty-import-meta` al medir el entry de flags en formato IIFE.

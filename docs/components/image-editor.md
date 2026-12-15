@@ -47,7 +47,8 @@ interface ImageEditorDocument {
 
 The entry exports pure helpers: `createImageDocument`, `normalizeImageDocument`,
 `normalizeCrop`, `normalizeAdjustments`, `normalizeRotation`,
-`isSafeImageSource` and `CROP_PRESETS`.
+`isSafeImageSource`, `cropPresetKey` and `CROP_PRESETS`. `cropPresetKey`
+returns the matching preset key, or `custom` for other crop rectangles.
 
 ## API
 

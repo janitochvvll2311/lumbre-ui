@@ -433,7 +433,7 @@ export class LmChart extends LumbreElement {
       spec: this.spec,
       frame,
       scales: this.scales(axes, frame.plot),
-      colors: this.colors(this.series.length),
+      colors: this.colors(Math.max(this.series.length, this.spec.categories?.length ?? 0, 1)),
       formatValue: (value) => this.format(value),
     };
   }
@@ -495,7 +495,7 @@ export class LmChart extends LumbreElement {
     if (!series) return nothing;
     const pattern = series.pattern ?? 'solid';
     if (mark.kind === 'arc') {
-      return svg`<path part="mark" class="mark" d=${arcPath(mark)} fill=${this.fill(series, mark.series)}></path>`;
+      return svg`<path part="mark" class="mark" d=${arcPath(mark)} fill=${mark.fill ?? this.fill(series, mark.series)}></path>`;
     }
     if (mark.kind === 'rect') {
       return svg`<rect part="mark" class="mark" x=${mark.x} y=${mark.y} width=${mark.width} height=${mark.height} fill=${mark.fill ?? this.fill(series, mark.series)} opacity=${mark.opacity ?? nothing}></rect>`;
@@ -624,9 +624,9 @@ export class LmChart extends LumbreElement {
         </tbody>
       </table>`;
     }
-    const first = spec.series[0];
-    if (!first) return nothing;
-    const points = seriesPoints(first, spec);
+    const xs = [
+      ...new Set(spec.series.flatMap((entry) => seriesPoints(entry, spec).map((point) => point.x))),
+    ].sort((a, b) => a - b);
     return html`<table part="table" class="table">
       <caption>
         ${caption}
@@ -634,17 +634,22 @@ export class LmChart extends LumbreElement {
       <thead>
         <tr>
           <th scope="col">${this.xLabel || msg('Value', { id: 'chart.x' })}</th>
-          <th scope="col">${first.label}</th>
+          ${spec.series.map((entry) => html`<th scope="col">${entry.label}</th>`)}
         </tr>
       </thead>
       <tbody>
-        ${points.map(
-          (point) =>
-            html`<tr>
-              <th scope="row">${this.formatNumber(point.x)}</th>
-              <td>${this.formatNumber(point.y)}</td>
-            </tr>`,
-        )}
+        ${xs.map((x) => {
+          const points = spec.series.map((entry) =>
+            seriesPoints(entry, spec).find((point) => point.x === x),
+          );
+          return html`<tr>
+            <th scope="row">${this.formatNumber(x)}</th>
+            ${points.map((point) => {
+              const value = point?.y;
+              return html`<td>${typeof value === 'number' ? this.formatNumber(value) : ''}</td>`;
+            })}
+          </tr>`;
+        })}
       </tbody>
     </table>`;
   }
@@ -658,9 +663,11 @@ export class LmChart extends LumbreElement {
     const series = spec.series[hit.series] ?? spec.series[0];
     const parts: string[] = [];
     if (series?.label) parts.push(series.label);
-    const category = spec.categories?.[hit.index];
+    const category = spec.categories?.[hit.dataX ?? hit.index];
     if (category !== undefined) {
       parts.push(String(category));
+    } else if (hit.dataX !== undefined) {
+      parts.push(this.formatNumber(hit.dataX));
     } else {
       const point = series ? seriesPoints(series, spec)[hit.index] : undefined;
       if (point) parts.push(this.formatNumber(point.x));
@@ -765,7 +772,6 @@ export class LmChart extends LumbreElement {
         class="plot"
         data-axes=${axes}
         aria-hidden="true"
-        style=${`aspect-ratio: ${FRAME_WIDTH} / ${FRAME_HEIGHT}`}
         @pointerdown=${this.handlePointerDown}
         @pointermove=${this.handlePointerMove}
         @pointerleave=${this.handlePointerLeave}

@@ -110,7 +110,7 @@ Events: `lm-toggle` with `{ value, expanded }`.
 ## Accessibility
 
 - The tree exposes `role="tree"` and each `lm-tree-item` exposes `role="treeitem"` with `aria-level`, `aria-expanded` and `aria-selected` state managed by the parent.
-- Arrow Up/Down move the active node, Arrow Right expands or enters children, Arrow Left collapses or moves to the parent, and Home/End jump to the first or last visible node.
+- Arrow Up/Down move the active node, Arrow Right expands or enters children, Arrow Left collapses or moves to the parent, and Home/End jump to the first or last visible node; disabled items are skipped.
 - Enter and Space select in selection modes; disabled items are skipped.
 - Lazy nodes with `has-children` announce their expandable state and emit `lm-expand` before loading children.
 - Focus stays on the active tree item with a roving tabindex.

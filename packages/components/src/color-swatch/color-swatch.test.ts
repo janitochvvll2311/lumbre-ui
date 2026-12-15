@@ -32,6 +32,15 @@ describe('lm-color-swatch', () => {
     expect(chip?.getAttribute('aria-label')).toBe('Brand blue');
   });
 
+  it('exposes the disabled state without hiding the label', async () => {
+    const swatch = createSwatch({ color: '#112233', label: 'Brand blue', disabled: true });
+    await swatch.updateComplete;
+
+    const chip = swatch.shadowRoot?.querySelector<HTMLElement>('.swatch');
+    expect(chip?.getAttribute('aria-label')).toBe('Brand blue');
+    expect(chip?.getAttribute('aria-disabled')).toBe('true');
+  });
+
   it('shows the selected indicator', async () => {
     const swatch = createSwatch({ color: '#112233', selected: true });
     await swatch.updateComplete;

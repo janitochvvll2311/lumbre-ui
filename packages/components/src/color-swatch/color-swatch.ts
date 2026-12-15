@@ -62,6 +62,7 @@ export class LmColorSwatch extends LumbreElement {
         style=${`--lm-colorswatch-color: ${color}`}
         role=${this.label ? 'img' : nothing}
         aria-label=${this.label || nothing}
+        aria-disabled=${this.disabled ? 'true' : nothing}
         aria-hidden=${this.label ? nothing : 'true'}
       >
         ${this.selected ? html`<span part="check" class="check" aria-hidden="true">✓</span>` : nothing}

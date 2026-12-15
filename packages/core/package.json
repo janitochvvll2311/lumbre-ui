@@ -3,6 +3,18 @@
   "version": "0.1.1",
   "description": "Core primitives for Lumbre UI.",
   "license": "MIT",
+  "homepage": "https://lumbre-ui.github.io/lumbre-ui/",
+  "bugs": {
+    "url": "https://github.com/lumbre-ui/lumbre-ui/issues"
+  },
+  "keywords": [
+    "lumbre",
+    "lit",
+    "web-components",
+    "controllers",
+    "utilities",
+    "ssr"
+  ],
   "type": "module",
   "files": [
     "dist"

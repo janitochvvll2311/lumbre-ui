@@ -75,6 +75,6 @@ describe('image model', () => {
       expect(cropPresetKey(crop)).toBe(key);
       expect(cropPresetKey(normalizeCrop(crop))).toBe(key);
     }
-    expect(cropPresetKey({ x: 0.1, y: 0.1, width: 0.5, height: 0.5 })).toBe('full');
+    expect(cropPresetKey({ x: 0.1, y: 0.1, width: 0.5, height: 0.5 })).toBe('custom');
   });
 });

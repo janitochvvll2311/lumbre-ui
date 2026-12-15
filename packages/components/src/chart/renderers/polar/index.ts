@@ -10,25 +10,34 @@ import type {
 const TAU = Math.PI * 2;
 const START = -Math.PI / 2;
 
-function sliceValues(context: ChartRenderContext): number[] {
-  const series = context.spec.series[0];
-  if (!series) return [];
-  return seriesPoints(series, context.spec).map((point) => Math.abs(point.y));
+interface Slice {
+  x: number;
+  raw: number;
+  value: number;
 }
 
-function sliceRawValues(context: ChartRenderContext): number[] {
+function sliceEntries(context: ChartRenderContext): Slice[] {
   const series = context.spec.series[0];
   if (!series) return [];
-  return seriesPoints(series, context.spec).map((point) => point.y);
+  return seriesPoints(series, context.spec).map((point) => ({
+    x: point.x,
+    raw: point.y,
+    value: Math.abs(point.y),
+  }));
 }
 
 function sliceSeries(context: ChartRenderContext): ChartSeries | undefined {
   return context.spec.series[0];
 }
 
-function sliceLabel(context: ChartRenderContext, index: number): string {
-  if (isCategorical(context.spec)) return context.spec.categories?.[index] ?? String(index + 1);
-  return String(index + 1);
+function sliceColor(context: ChartRenderContext, index: number): string {
+  const colors = context.colors;
+  return colors[index % Math.max(1, colors.length)] ?? 'var(--lm-color-chart-1)';
+}
+
+function sliceLabel(context: ChartRenderContext, x: number): string {
+  if (isCategorical(context.spec)) return context.spec.categories?.[x] ?? String(x + 1);
+  return String(x + 1);
 }
 
 function percent(value: number, total: number): string {
@@ -37,8 +46,8 @@ function percent(value: number, total: number): string {
 }
 
 function pieGeometry(context: ChartRenderContext, innerRatio: number): ChartGeometry {
-  const values = sliceValues(context);
-  const total = values.reduce((sum, value) => sum + value, 0);
+  const slices = sliceEntries(context);
+  const total = slices.reduce((sum, slice) => sum + slice.value, 0);
   if (total <= 0) return { marks: [] };
   const { plot } = context.frame;
   const cx = plot.x + plot.width / 2;
@@ -47,9 +56,9 @@ function pieGeometry(context: ChartRenderContext, innerRatio: number): ChartGeom
   const innerRadius = outerRadius * innerRatio;
   const marks: ChartGeometry['marks'] = [];
   let angle = START;
-  values.forEach((value, index) => {
-    if (value <= 0) return;
-    const sweep = (value / total) * TAU;
+  slices.forEach((slice, index) => {
+    if (slice.value <= 0) return;
+    const sweep = (slice.value / total) * TAU;
     marks.push({
       kind: 'arc',
       cx,
@@ -59,6 +68,7 @@ function pieGeometry(context: ChartRenderContext, innerRatio: number): ChartGeom
       startAngle: angle,
       endAngle: angle + sweep,
       series: index,
+      fill: sliceColor(context, index),
     });
     angle += sweep;
   });
@@ -71,9 +81,8 @@ function pieHit(
   x: number,
   y: number,
 ): ChartHit | null {
-  const values = sliceValues(context);
-  const rawValues = sliceRawValues(context);
-  const total = values.reduce((sum, value) => sum + value, 0);
+  const slices = sliceEntries(context);
+  const total = slices.reduce((sum, slice) => sum + slice.value, 0);
   if (total <= 0) return null;
   const { plot } = context.frame;
   const cx = plot.x + plot.width / 2;
@@ -85,12 +94,12 @@ function pieHit(
   let angle = Math.atan2(y - cy, x - cx);
   if (angle < START) angle += TAU;
   let cursor = START;
-  for (let index = 0; index < values.length; index += 1) {
-    const value = values[index];
-    if (value === undefined) continue;
-    const sweep = (value / total) * TAU;
+  for (let index = 0; index < slices.length; index += 1) {
+    const slice = slices[index];
+    if (!slice) continue;
+    const sweep = (slice.value / total) * TAU;
     if (angle >= cursor && angle < cursor + sweep) {
-      return { series: index, index, value: rawValues[index] ?? value, x, y };
+      return { series: 0, index, dataX: slice.x, value: slice.raw, x, y };
     }
     cursor += sweep;
   }
@@ -100,12 +109,12 @@ function pieHit(
 function pieLegend(context: ChartRenderContext): ChartLegendItem[] {
   const series = sliceSeries(context);
   if (!series) return [];
-  const values = sliceValues(context);
-  const total = values.reduce((sum, value) => sum + value, 0);
-  return values.map((value, index) => ({
+  const slices = sliceEntries(context);
+  const total = slices.reduce((sum, slice) => sum + slice.value, 0);
+  return slices.map((slice, index) => ({
     id: `slice-${index}`,
-    label: `${sliceLabel(context, index)} · ${percent(value, total)}`,
-    color: series.color,
+    label: `${sliceLabel(context, slice.x)} · ${percent(slice.value, total)}`,
+    color: sliceColor(context, index),
   }));
 }
 

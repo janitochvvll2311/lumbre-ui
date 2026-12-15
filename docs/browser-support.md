@@ -21,7 +21,7 @@ Status: **normative**. The baseline is deliberately modern; polyfills are except
 
 Package manager: Bun. The lockfile is `bun.lock`; no other lockfiles are committed.
 
-Publishing uses npm CLI 11.5.1+ only in the release job, for OIDC and provenance. Provenance requires a public repository; while the repository is private, publishing uses a scoped token.
+Publishing uses npm CLI only in the release job, with GitHub Actions OIDC and provenance from the public repository. No long-lived npm token is stored in the repository.
 
 ## 3. Platform features
 
@@ -36,10 +36,10 @@ Allowed without polyfill:
 - Container queries.
 - `prefers-reduced-motion`, `prefers-contrast`, `forced-colors`.
 
-Used with a fallback:
-
-- CSS anchor positioning. Fallback: `@floating-ui/dom` inside the overlay controller.
-- Any feature that is not Baseline widely available at release time.
+Overlay positioning uses no external dependency: the core `FloatingController`
+computes viewport-aware positions, clamps to viewport margins and handles RTL.
+Any feature that is not Baseline widely available at release time needs a
+documented graceful fallback.
 
 ## 4. Polyfill policy
 

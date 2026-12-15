@@ -1062,6 +1062,14 @@
   <source>No image loaded</source>
   <target state="translated">No hay imagen cargada</target>
 </trans-unit>
+<trans-unit id="imageEditor.cropCustom">
+  <source>Custom</source>
+  <target state="translated">Personalizado</target>
+</trans-unit>
+<trans-unit id="media.exitFullscreen">
+  <source>Exit fullscreen</source>
+  <target state="translated">Salir de pantalla completa</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

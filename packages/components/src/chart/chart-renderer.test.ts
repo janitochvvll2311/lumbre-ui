@@ -173,6 +173,30 @@ describe.each(RENDERERS)('$id renderer contract', (renderer) => {
   });
 });
 
+describe('bar hit testing', () => {
+  it('positions sparse categorical bars by category index and keeps original values', () => {
+    const spec: ChartSpec = {
+      type: 'bar',
+      categories: ['A', 'B', 'C'],
+      series: [{ label: 'S', values: [10, Number.NaN, 30] }],
+    };
+    const ctx = context(spec, barChartRenderer);
+    const geometry = barChartRenderer.layout(ctx);
+    expect(geometry.marks).toHaveLength(2);
+    const second = geometry.marks[1];
+    expect(second?.kind).toBe('rect');
+    if (second?.kind !== 'rect') return;
+    const hit =
+      barChartRenderer.hitTest?.(
+        ctx,
+        geometry,
+        second.x + second.width / 2,
+        second.y + second.height / 2,
+      ) ?? null;
+    expect(hit).toMatchObject({ series: 0, index: 1, dataX: 2, value: 30 });
+  });
+});
+
 describe('xy hit testing', () => {
   it('finds the nearest point', () => {
     const renderer = lineChartRenderer;
@@ -267,6 +291,27 @@ describe('polar renderers', () => {
     const legend = pieChartRenderer.legend?.(ctx) ?? [];
     expect(legend).toHaveLength(4);
     expect(legend[0]?.label).toContain('%');
+  });
+
+  it('uses matching per-slice colors for marks and legend entries', () => {
+    const ctx = context(specFor(pieChartRenderer, CATEGORICAL), pieChartRenderer);
+    const geometry = pieChartRenderer.layout(ctx);
+    const legend = pieChartRenderer.legend?.(ctx) ?? [];
+    expect(geometry.marks.map((mark) => (mark.kind === 'arc' ? mark.fill : null))).toEqual(
+      legend.map((item) => item.color),
+    );
+    expect(new Set(legend.map((item) => item.color)).size).toBeGreaterThan(1);
+  });
+
+  it('keeps sparse categorical pie labels aligned with their categories', () => {
+    const spec: ChartSpec = {
+      type: 'pie',
+      categories: ['A', 'B', 'C'],
+      series: [{ label: 'S', values: [10, Number.NaN, 30] }],
+    };
+    const ctx = context(specFor(pieChartRenderer, spec), pieChartRenderer);
+    const legend = pieChartRenderer.legend?.(ctx) ?? [];
+    expect(legend.map((item) => item.label.split(' · ')[0])).toEqual(['A', 'C']);
   });
 
   it('keeps the donut hole empty', () => {

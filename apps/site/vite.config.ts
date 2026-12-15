@@ -118,4 +118,9 @@ export default defineConfig(({ command }) => ({
     strictPort: true,
     allowedHosts,
   },
+  build: {
+    // Generated docs content and opt-in media/map vendors are lazy chunks that
+    // intentionally exceed Vite's 500 kB default warning threshold.
+    chunkSizeWarningLimit: 1600,
+  },
 }));

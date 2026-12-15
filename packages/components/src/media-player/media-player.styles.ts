@@ -127,7 +127,7 @@ export const mediaPlayerStyles = css`
   select {
     flex: 1 1 7rem;
     max-inline-size: 10rem;
-    min-block-size: 2rem;
+    min-block-size: 2.75rem;
     border: 1px solid var(--lm-media-border, #dfe3ea);
     border-radius: var(--lm-radius-sm, 0.375rem);
     background: var(--lm-color-surface-raised, #fff);

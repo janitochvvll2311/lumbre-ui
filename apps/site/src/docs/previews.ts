@@ -1,6 +1,7 @@
 import type { MapAdapter } from '@lumbre-ui/components/map';
 import type { LmChart } from '@lumbre-ui/components/chart';
 import type { LmCode } from '@lumbre-ui/components/code';
+import '@lumbre-ui/components/code';
 import type { LmCodeEditor } from '@lumbre-ui/components/code-editor';
 import type { LmConsole } from '@lumbre-ui/components/console';
 import type { LmFilePreview } from '@lumbre-ui/components/file-preview';
@@ -32,7 +33,7 @@ const entries = {
   card: () => import('@lumbre-ui/components/card'),
   chart: () => import('@lumbre-ui/components/chart'),
   checkbox: () => import('@lumbre-ui/components/checkbox'),
-  code: () => import('@lumbre-ui/components/code'),
+  code: () => Promise.resolve(),
   'code-editor': () => import('@lumbre-ui/components/code-editor'),
   'color-picker': () => import('@lumbre-ui/components/color-picker'),
   'color-swatch': () => import('@lumbre-ui/components/color-swatch'),
