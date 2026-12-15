@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
+import '../button/button.js';
+import type { LmButton } from '../button/button.js';
 import './empty-state.js';
 import type { LmEmptyState } from './empty-state.js';
 
@@ -15,11 +17,16 @@ describe('lm-empty-state in the browser', () => {
     const element = document.createElement('lm-empty-state') as LmEmptyState;
     element.heading = 'No results';
     element.description = 'Try another search.';
-    element.innerHTML = '<button slot="actions" type="button">Clear filters</button>';
+    const action = document.createElement('lm-button') as LmButton;
+    action.slot = 'actions';
+    action.variant = 'outline';
+    action.textContent = 'Clear filters';
+    element.append(action);
     const main = document.createElement('main');
     main.append(element);
     document.body.append(main);
     await element.updateComplete;
+    await action.updateComplete;
 
     for (const theme of ['light', 'dark'] as const) {
       document.documentElement.dataset.lmTheme = theme;
@@ -32,13 +39,15 @@ describe('lm-empty-state in the browser', () => {
     const element = document.createElement('lm-empty-state') as LmEmptyState;
     element.heading = 'No files';
     element.compact = true;
-    element.innerHTML = '<button slot="actions" type="button">Upload</button>';
+    const action = document.createElement('lm-button') as LmButton;
+    action.slot = 'actions';
+    action.textContent = 'Upload';
+    element.append(action);
     const main = document.createElement('main');
     main.append(element);
     document.body.append(main);
     await element.updateComplete;
-
-    const action = element.querySelector<HTMLButtonElement>('[slot="actions"]');
+    await action.updateComplete;
     const fullHeight = element.getBoundingClientRect().height;
     element.compact = false;
     await element.updateComplete;
