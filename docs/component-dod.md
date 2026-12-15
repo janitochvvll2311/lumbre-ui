@@ -119,12 +119,12 @@ playground mappings.
 Mark a component with `[x]` only after the manual gates are audited. The
 checkbox state is preserved when this file is regenerated.
 
-- [ ] `lm-accordion` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
+- [x] `lm-accordion` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-alert` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-badge` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-bitmap-editor` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
-- [ ] `lm-breadcrumb` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
-- [ ] `lm-breadcrumb-item` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
+- [x] `lm-breadcrumb` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
+- [x] `lm-breadcrumb-item` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-button` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [ ] `lm-calendar` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-card` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
@@ -134,11 +134,11 @@ checkbox state is preserved when this file is regenerated.
 - [x] `lm-code-editor` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [ ] `lm-color-picker` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [ ] `lm-color-swatch` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
-- [ ] `lm-column` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
+- [x] `lm-column` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-console` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [ ] `lm-date-picker` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [ ] `lm-date-range-picker` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
-- [ ] `lm-details` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
+- [x] `lm-details` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [ ] `lm-dialog` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-divider` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [ ] `lm-drawer` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
@@ -155,7 +155,7 @@ checkbox state is preserved when this file is regenerated.
 - [x] `lm-format-date` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-format-number` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-format-phone` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
-- [ ] `lm-grid` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
+- [x] `lm-grid` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-icon` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-image-editor` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-image-preview` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
@@ -169,11 +169,11 @@ checkbox state is preserved when this file is regenerated.
 - [x] `lm-menu` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-menu-item` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-option` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
-- [ ] `lm-page-grid` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
-- [ ] `lm-pagination` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
-- [ ] `lm-panel` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
-- [ ] `lm-panel-group` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
-- [ ] `lm-panel-zone` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
+- [x] `lm-page-grid` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
+- [x] `lm-pagination` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
+- [x] `lm-panel` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
+- [x] `lm-panel-group` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
+- [x] `lm-panel-zone` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-phone-input` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [ ] `lm-popover` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-progress` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
@@ -181,7 +181,7 @@ checkbox state is preserved when this file is regenerated.
 - [x] `lm-radio` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-radio-group` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-relative-time` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
-- [ ] `lm-row` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
+- [x] `lm-row` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-scrollbar` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-select` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-skeleton` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
@@ -190,9 +190,9 @@ checkbox state is preserved when this file is regenerated.
 - [x] `lm-spinner` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-svg-editor` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-switch` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
-- [ ] `lm-tab` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
+- [x] `lm-tab` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-table` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
-- [ ] `lm-tabs` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
+- [x] `lm-tabs` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-terminal` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-textarea` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [ ] `lm-time-list` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
@@ -218,13 +218,6 @@ no entries remain, remove `/playground` and its shell/route completely.
 | Standalone playground entry | Gating components | Manual DoD |
 | --- | --- | --- |
 | `context-menu` | — (non-component demo) | removed with `/playground` |
-| `layout-primitives` | `lm-column`, `lm-grid`, `lm-row` | 0/3 |
-| `page-grid` | `lm-page-grid` | 0/1 |
-| `breadcrumb` | `lm-breadcrumb`, `lm-breadcrumb-item` | 0/2 |
-| `pagination` | `lm-pagination` | 0/1 |
-| `tabs` | `lm-tab`, `lm-tabs` | 0/2 |
-| `accordion` | `lm-accordion`, `lm-details` | 0/2 |
-| `panels` | `lm-panel`, `lm-panel-group`, `lm-panel-zone` | 0/3 |
 | `popover` | `lm-popover` | 0/1 |
 | `dialog` | `lm-dialog` | 0/1 |
 | `drawer` | `lm-drawer` | 0/1 |

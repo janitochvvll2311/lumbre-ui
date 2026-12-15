@@ -94,5 +94,20 @@ export const paginationStyles = css`
       background: Highlight;
       color: HighlightText;
     }
+
+    .button:focus-visible,
+    .nav-button:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .button:disabled,
+    .nav-button:disabled {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    .ellipsis {
+      color: CanvasText;
+    }
   }
 `;

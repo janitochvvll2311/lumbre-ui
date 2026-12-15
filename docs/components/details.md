@@ -64,6 +64,12 @@ Events: `lm-toggle` with `detail.open`.
 - `disabled` sets `aria-disabled` and removes the summary from the tab order.
 - The indicator is decorative and hidden from assistive technology.
 - `prefers-reduced-motion` disables the indicator transition.
+- The component has no built-in copy; `label`, slotted summary content and panel
+  content come from the application.
+- The indicator uses logical inline borders, and the label flexes/truncates
+  safely inside narrow RTL/LTR containers.
+- Forced-colors mode maps the divider and summary focus to `CanvasText` and
+  `Highlight`. Disabled summaries remain removed from the tab order.
 
 ## Related
 

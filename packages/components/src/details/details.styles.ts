@@ -79,5 +79,9 @@ export const detailsStyles = css`
     .base {
       border-color: CanvasText;
     }
+
+    .summary:focus-visible {
+      outline-color: Highlight;
+    }
   }
 `;

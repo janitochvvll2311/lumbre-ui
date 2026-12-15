@@ -251,6 +251,14 @@ collapsing a section animates the zone box without covering its siblings.
 - The handle label is localized.
 - Keyboard resizing is available without pointer drag.
 - Focus remains on the handle after resizing.
+- The separator label is localized through `msg()` (`Redimensionar paneles` in
+  Spanish) and updates with the locale.
+- Split/stack spacing and divider alignment use logical inline padding/inset, so
+  handles and focus stay correct in RTL and narrow containers.
+- The drag ghost animation runs only under `prefers-reduced-motion:
+no-preference`; resize-handle transitions are disabled under reduce.
+- Forced-colors mode maps the ghost, grips and focus rings to `CanvasText`,
+  `Canvas` and `Highlight`.
 
 ## Related
 

@@ -152,6 +152,19 @@ export const tabStyles = css`
       border-block-end-color: Highlight;
     }
 
+    :host(:focus-visible) {
+      outline-color: Highlight;
+    }
+
+    :host([disabled]) {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    .close {
+      color: CanvasText;
+    }
+
     .close:hover {
       background: Highlight;
       color: HighlightText;

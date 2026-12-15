@@ -163,6 +163,7 @@ export const panelStyles = css`
   }
 
   @media (prefers-reduced-motion: reduce) {
+    :host([data-relocating]) .base,
     .chevron {
       transition: none;
     }
@@ -171,6 +172,10 @@ export const panelStyles = css`
   @media (forced-colors: active) {
     .header {
       border-block-end-color: CanvasText;
+    }
+
+    .control:focus-visible {
+      outline-color: Highlight;
     }
   }
 `;

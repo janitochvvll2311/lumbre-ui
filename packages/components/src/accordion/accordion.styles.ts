@@ -14,4 +14,10 @@ export const accordionStyles = css`
   ::slotted(lm-details) {
     --lm-details-border: var(--lm-accordion-border);
   }
+
+  @media (forced-colors: active) {
+    .base {
+      border-color: CanvasText;
+    }
+  }
 `;

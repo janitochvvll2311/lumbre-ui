@@ -99,5 +99,13 @@ export const panelGroupStyles = css`
     }
   }
 
+  @media (forced-colors: active) {
+    .drag-ghost {
+      border-color: CanvasText;
+      background: Canvas;
+      color: CanvasText;
+    }
+  }
+
   ${panelResizeStyles}
 `;

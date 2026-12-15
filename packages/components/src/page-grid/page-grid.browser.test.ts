@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import axe from 'axe-core';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import './page-grid.js';
 import type { LmPageGrid } from './page-grid.js';
+import { pageGridStyles } from './page-grid.styles.js';
 
 type Viewport = 'desktop' | 'tablet' | 'mobile';
 
@@ -29,6 +31,8 @@ afterEach(() => {
   document.body.replaceChildren();
   delete document.documentElement.dataset.viewport;
   delete document.documentElement.dataset.viewportMode;
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-page-grid in the browser', () => {
@@ -111,5 +115,29 @@ describe('lm-page-grid in the browser', () => {
 
     const results = await axe.run(document.body);
     expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+  });
+
+  it('supports RTL and mobile mode without overflow or motion', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const grid = createGrid('mobile');
+    const main = grid.parentElement;
+    if (main) main.style.inlineSize = '100%';
+    await grid.updateComplete;
+
+    expect(grid.matches(':dir(rtl)')).toBe(true);
+    expect(columnCount(grid)).toBe(4);
+    expect(grid.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
+      document.documentElement.clientWidth,
+    );
+
+    const styles = pageGridStyles.cssText;
+    expect(styles).toContain('margin-inline: auto');
+    expect(styles).toContain('padding-inline');
+    expect(styles).toContain('container-type: inline-size');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+    expect(styles).not.toContain('color:');
   });
 });

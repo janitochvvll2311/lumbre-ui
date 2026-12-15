@@ -216,5 +216,39 @@ export const panelZoneStyles = css`
     --lm-panel-tab-padding-inline: var(--lm-panel-zone-tab-inset, var(--lm-space-2, 0.5rem));
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    lm-tab[data-relocating],
+    .chevron {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .base,
+    .heading,
+    .tablist-track,
+    .collapse {
+      border-color: CanvasText;
+    }
+
+    :host([data-drop-target]) .base {
+      outline-color: Highlight;
+    }
+
+    .base::after {
+      border-color: Highlight;
+      background: Highlight;
+    }
+
+    .collapse:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .empty {
+      color: CanvasText;
+      opacity: 1;
+    }
+  }
+
   ${panelResizeStyles}
 `;

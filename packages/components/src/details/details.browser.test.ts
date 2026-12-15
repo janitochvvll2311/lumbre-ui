@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './details.js';
 import type { LmDetails } from './details.js';
+import { detailsStyles } from './details.styles.js';
 
 function createDetails(label: string): LmDetails {
   const details = document.createElement('lm-details') as LmDetails;
@@ -46,6 +48,8 @@ class ExclusiveGroup {
 
 afterEach(() => {
   document.body.replaceChildren();
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-details in the browser', () => {
@@ -98,6 +102,29 @@ describe('lm-details in the browser', () => {
   it('has no axe violations', async () => {
     createDetails('Account');
     await new Promise((resolve) => requestAnimationFrame(resolve));
+    await expectAxeClean();
+  });
+
+  it('supports RTL, mobile widths, disabled semantics and accessibility CSS', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const details = createDetails('Account');
+    details.disabled = true;
+    await details.updateComplete;
+
+    const trigger = details.shadowRoot?.querySelector<HTMLElement>('summary');
+    expect(details.matches(':dir(rtl)')).toBe(true);
+    expect(details.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+    expect(details.getAttribute('aria-disabled')).toBe('true');
+    expect(trigger?.tabIndex).toBe(-1);
+
+    const styles = detailsStyles.cssText;
+    expect(styles).toContain('border-inline-end');
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('transition: none');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('Highlight');
     await expectAxeClean();
   });
 });

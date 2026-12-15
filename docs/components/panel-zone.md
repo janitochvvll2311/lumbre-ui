@@ -182,6 +182,13 @@ for 50 ms shows the focus outline; keyboard focus shows it immediately.
 - The section collapse control exposes `aria-expanded` and `aria-controls`.
 - Stack groups move focus between section collapse controls with Arrow Up/Down,
   Home and End.
+- The default tab list label (`Paneles`), section expand/collapse labels and
+  resize-handle label are localized through `msg()` and update with the locale.
+- Tab strips scroll horizontally inside narrow containers; logical inline padding
+  and borders mirror in RTL; tab relocating and chevron transitions are disabled
+  under `prefers-reduced-motion`.
+- Forced-colors mode maps zone borders, drop indicators, collapse focus and the
+  empty indicator to `CanvasText` and `Highlight`.
 
 ## Related
 

@@ -128,9 +128,14 @@ export const panelResizeStyles = css`
 
   @media (forced-colors: active) {
     :host([data-resizing]) .resize-handle .resize-grip,
-    .resize-handle:hover .resize-grip {
+    .resize-handle:hover .resize-grip,
+    .resize-handle:focus-visible .resize-grip {
       border-color: CanvasText;
       background: Canvas;
+    }
+
+    .resize-handle:focus-visible {
+      outline-color: Highlight;
     }
 
     .resize-grip::before {

@@ -177,6 +177,15 @@ Collapse is self-contained: the panel toggles locally unless a parent cancels
 - Collapse controls expose `aria-expanded`.
 - Close and detach controls have localized accessible labels.
 - Moving focus after a close, detach or collapse is the coordinator's job.
+- Collapse/expand, detach and close labels are localized through `msg()`
+  (`Contraer`/`Expandir`, `Desacoplar`, `Cerrar` in Spanish) and update with the
+  locale; headings and content come from the application.
+- Header, content and controls use logical padding and inline layout, mirroring
+  in RTL and staying inside narrow containers; collapsed panels hide content and
+  reflect `aria-expanded`.
+- `prefers-reduced-motion` disables both the chevron and relocation transitions.
+  Forced-colors mode maps header borders and control focus to `CanvasText` and
+  `Highlight`.
 
 ## Related
 

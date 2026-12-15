@@ -1,11 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './breadcrumb.js';
 import './breadcrumb-item.js';
 import type { LmBreadcrumb } from './breadcrumb.js';
 import type { LmBreadcrumbItem } from './breadcrumb-item.js';
+import { breadcrumbItemStyles, breadcrumbStyles } from './breadcrumb.styles.js';
 
 function createBreadcrumb(): { breadcrumb: LmBreadcrumb; items: LmBreadcrumbItem[] } {
   const main = document.createElement('main');
@@ -26,6 +29,8 @@ function createBreadcrumb(): { breadcrumb: LmBreadcrumb; items: LmBreadcrumbItem
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-breadcrumb in the browser', () => {
@@ -55,5 +60,33 @@ describe('lm-breadcrumb in the browser', () => {
     const link = items[0]?.shadowRoot?.querySelector<HTMLAnchorElement>('a');
     link?.focus();
     expect(items[0]?.shadowRoot?.activeElement).toBe(link);
+  });
+
+  it('updates localized labels and supports RTL, mobile widths and forced colors', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const { breadcrumb, items } = createBreadcrumb();
+    breadcrumb.label = '';
+    await configureLumbreLocalization({ locale: 'es' });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await breadcrumb.updateComplete;
+    await Promise.all(items.map((item) => item.updateComplete));
+
+    expect(breadcrumb.shadowRoot?.querySelector('nav')?.getAttribute('aria-label')).toBe(
+      'Migas de pan',
+    );
+    expect(breadcrumb.matches(':dir(rtl)')).toBe(true);
+    expect(breadcrumb.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = `${breadcrumbStyles.cssText}\n${breadcrumbItemStyles.cssText}`;
+    expect(styles).toContain('overflow-wrap: anywhere');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('LinkText');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('Highlight');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

@@ -198,6 +198,13 @@ When `selected` is empty or invalid, the first enabled tab is selected. The read
 - Closable tabs close with Delete or Backspace; move focus to another tab after removing it.
 - Reorderable tabs support pointer drag and Alt+Left/Right; the matching panel moves with the tab.
 - `lm-panel` works standalone; in tab mode its header is hidden and `lm-tabs` owns the trigger, role and selection.
+- The default tab list label is localized through `msg()` (`Pestañas` in Spanish)
+  and updates with the locale; tab and panel labels come from the application.
+- The strip scrolls horizontally with logical scroll behavior, keeping long tab
+  sets inside narrow and RTL containers instead of wrapping.
+- FLIP drag/reorder transitions are disabled when reduced motion is preferred.
+  Forced-colors mode maps focus, selected indicators, disabled tabs and close
+  controls to `Highlight`, `HighlightText`, `GrayText` and `CanvasText`.
 
 ## Related
 

@@ -1,11 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '../panel/panel.js';
 import './panel-zone.js';
 import type { LmPanel } from '../panel/panel.js';
 import type { LmPanelZone } from './panel-zone.js';
+import { panelZoneStyles } from './panel-zone.styles.js';
 
 function createZone(name = 'zone'): { zone: LmPanelZone; panels: LmPanel[] } {
   const zone = document.createElement('lm-panel-zone') as LmPanelZone;
@@ -31,6 +34,8 @@ async function settle(zone: LmPanelZone, panels: LmPanel[]): Promise<void> {
 
 afterEach(() => {
   document.body.replaceChildren();
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-panel-zone in the browser', () => {
@@ -200,5 +205,51 @@ describe('lm-panel-zone in the browser', () => {
     await settle(zone, panels);
 
     expect(zone.collapsed).toBe(false);
+  });
+
+  it('updates localized labels and supports RTL, mobile and forced-colors/reduced-motion CSS', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const { zone, panels } = createZone('zone');
+    zone.label = '';
+    zone.collapsible = true;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await settle(zone, panels);
+
+    expect(zone.shadowRoot?.querySelector('[role="tablist"]')?.getAttribute('aria-label')).toBe(
+      'Paneles',
+    );
+    expect(zone.shadowRoot?.querySelector('[part~="collapse"]')?.getAttribute('aria-label')).toBe(
+      'Contraer',
+    );
+    expect(
+      zone.shadowRoot?.querySelector('[part~="resize-handle"]')?.getAttribute('aria-label'),
+    ).toBe('Redimensionar paneles');
+    expect(zone.matches(':dir(rtl)')).toBe(true);
+    expect(zone.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    zone.collapsed = true;
+    await settle(zone, panels);
+    expect(zone.shadowRoot?.querySelector('[part~="collapse"]')?.getAttribute('aria-label')).toBe(
+      'Expandir',
+    );
+
+    const styles = panelZoneStyles.cssText;
+    expect(styles).toContain('padding-inline');
+    expect(styles).toContain('border-inline-end');
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('transition: none');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('Highlight');
+    expect(styles).not.toContain('animation:');
+
+    const main = document.createElement('main');
+    document.body.append(main);
+    main.append(zone);
+    await settle(zone, panels);
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

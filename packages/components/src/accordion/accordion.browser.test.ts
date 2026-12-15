@@ -1,12 +1,15 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './accordion.js';
 import '../details/details.js';
 import type { LmAccordion } from './accordion.js';
 import type { LmDetails } from '../details/details.js';
+import { accordionStyles } from './accordion.styles.js';
+import { detailsStyles } from '../details/details.styles.js';
 
 function createAccordion(): { accordion: LmAccordion; items: LmDetails[] } {
   const main = document.createElement('main');
@@ -35,6 +38,8 @@ function nextTask(): Promise<void> {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-accordion in the browser', () => {
@@ -82,5 +87,32 @@ describe('lm-accordion in the browser', () => {
 
     expect(items[0]!.open).toBe(false);
     expect(items[1]!.open).toBe(true);
+  });
+
+  it('supports RTL, mobile widths, multiple mode and forced-colors/reduced-motion CSS', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const { accordion, items } = createAccordion();
+    accordion.multiple = true;
+    await Promise.all([accordion.updateComplete, ...items.map((item) => item.updateComplete)]);
+
+    summary(items[0])?.click();
+    summary(items[1])?.click();
+    await Promise.all(items.map((item) => item.updateComplete));
+    await nextTask();
+
+    expect(items[0]!.open).toBe(true);
+    expect(items[1]!.open).toBe(true);
+    expect(accordion.matches(':dir(rtl)')).toBe(true);
+    expect(accordion.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = `${accordionStyles.cssText}\n${detailsStyles.cssText}`;
+    expect(styles).toContain('border-inline-end');
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('transition: none');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('Highlight');
+    await expectAxeClean();
   });
 });
