@@ -97,6 +97,8 @@ function componentSideEffects(): Plugin {
 }
 
 export default defineConfig(({ command }) => ({
+  // GitHub Pages serves the site from /lumbre-ui/; local dev and preview use /.
+  base: process.env.LM_SITE_BASE || '/',
   // The gateway also blocks /node_modules/*, so keep Vite's optimized
   // dependencies under a project-local path that the proxy allows.
   cacheDir: './vite-cache',

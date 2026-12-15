@@ -2,6 +2,7 @@ import { html, render, type TemplateResult } from 'lit';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './site.css';
+import { normalizePathname, withBase } from './routes.js';
 
 const root = document.querySelector<HTMLElement>('#site');
 if (!root) throw new Error('Missing #site root');
@@ -12,8 +13,11 @@ type Section = 'home' | 'docs' | 'not-found';
 const DOCS_PREFIXES = ['guides', 'components', 'recipes', 'adr', 'overview', 'reference'];
 
 function currentPath(): string {
-  const path = window.location.pathname.replace(/\/+$/, '');
-  return path || '/';
+  return normalizePathname(window.location.pathname, import.meta.env.BASE_URL);
+}
+
+function siteHref(route: string): string {
+  return withBase(route, import.meta.env.BASE_URL);
 }
 
 function sectionFor(path: string): Section {
@@ -28,7 +32,7 @@ function legacyRedirect(path: string): boolean {
 
   const raw = window.location.hash.slice(2);
   if (raw.startsWith('lm-')) {
-    window.location.replace(`/docs#/components/${raw.slice(3)}`);
+    window.location.replace(`${siteHref('/docs')}#/components/${raw.slice(3)}`);
     return true;
   }
 
@@ -36,50 +40,59 @@ function legacyRedirect(path: string): boolean {
     raw === '' || DOCS_PREFIXES.some((prefix) => raw === prefix || raw.startsWith(`${prefix}/`));
   if (!docs) return false;
 
-  window.location.replace(`/docs${window.location.hash}`);
+  window.location.replace(`${siteHref('/docs')}${window.location.hash}`);
   return true;
 }
 
 function topbar(section: Section): TemplateResult {
   return html`
     <header class="site-topbar">
-      <a class="site-brand" href="/">
+      <a class="site-brand" href=${siteHref('/')}>
         <span class="site-brand-mark" aria-hidden="true">L</span>
         <span>Lumbre UI</span>
       </a>
       <nav aria-label="Site">
-        <a href="/docs" aria-current=${section === 'docs' ? 'page' : undefined}>Docs</a>
+        <a href=${siteHref('/docs')} aria-current=${section === 'docs' ? 'page' : undefined}
+          >Docs</a
+        >
       </nav>
     </header>
   `;
 }
 
 function homePage(): TemplateResult {
+  const docs = siteHref('/docs');
   return html`
     <main class="site-page home">
-      <p class="site-eyebrow">Web components</p>
-      <h1>One site for the library and its documentation</h1>
+      <p class="site-eyebrow">Lumbre UI · Lit 3 web components</p>
+      <h1>Interfaces that feel built to last.</h1>
       <p class="site-lead">
-        Lumbre UI is a Lit 3 component library with design tokens, adaptive overlays, SSR and
-        framework wrappers. Read the guides, inspect the generated API reference, then try every
-        component with live controls on its documentation page.
+        Lumbre UI is a Lit 3 component library with design tokens, accessible interactions, adaptive
+        overlays, SSR and React/Vue wrappers. Read the guides, browse all 86 components with live
+        playgrounds, or inspect the generated API reference.
       </p>
 
       <div class="site-actions">
-        <a class="site-button primary" href="/docs">Open the documentation</a>
-        <a class="site-button" href="/docs#/components/button">Browse components</a>
+        <a class="site-button primary" href=${docs}>Open the documentation</a>
+        <a class="site-button" href=${`${docs}#/components/button`}>Browse components</a>
+        <a class="site-button" href=${`${docs}#/reference`}>API reference</a>
       </div>
 
       <div class="site-sections">
-        <a class="site-card" href="/docs">
-          <span class="site-card-kicker">Docs</span>
-          <strong>Guides and component pages</strong>
+        <a class="site-card" href=${`${docs}#/guides`}>
+          <span class="site-card-kicker">Guides</span>
+          <strong>Contracts and foundations</strong>
+          <span> API guidelines, accessibility, theming, responsive contracts, SSR and i18n. </span>
+        </a>
+        <a class="site-card" href=${`${docs}#/components/button`}>
+          <span class="site-card-kicker">Components</span>
+          <strong>86 elements, live playgrounds</strong>
           <span>
-            Contracts, accessibility, theming, SSR, recipes, architecture decisions and embedded
-            live playgrounds.
+            Usage, API tables, accessibility notes and interactive controls for every lm-*
+            component.
           </span>
         </a>
-        <a class="site-card" href="/docs#/reference">
+        <a class="site-card" href=${`${docs}#/reference`}>
           <span class="site-card-kicker">Reference</span>
           <strong>Generated API reference</strong>
           <span>
@@ -87,7 +100,20 @@ function homePage(): TemplateResult {
             Elements Manifest.
           </span>
         </a>
+        <a class="site-card" href=${`${docs}#/recipes/table-cards`}>
+          <span class="site-card-kicker">Recipes</span>
+          <strong>Compositions that ship</strong>
+          <span>Responsive tables and cards, REPL composition and framework integration.</span>
+        </a>
       </div>
+
+      <p class="site-meta">
+        Popular pages:
+        <a href=${`${docs}#/guides/api-guidelines`}>API guidelines</a>,
+        <a href=${`${docs}#/guides/accessibility`}>accessibility</a>,
+        <a href=${`${docs}#/guides/theming`}>theming</a> and
+        <a href=${`${docs}#/components/button`}>lm-button</a>.
+      </p>
 
       <p class="site-meta">
         Install with <code>bun add @lumbre-ui/components @lumbre-ui/core @lumbre-ui/tokens</code>
@@ -95,7 +121,6 @@ function homePage(): TemplateResult {
     </main>
   `;
 }
-
 function notFound(): TemplateResult {
   return html`
     <main class="site-page">
@@ -103,11 +128,11 @@ function notFound(): TemplateResult {
       <h1>Page not found</h1>
       <p class="site-lead">
         There is no page at <code>${window.location.pathname}</code>. The site exposes the
-        documentation at <code>/docs</code>.
+        documentation at <code>${siteHref('/docs')}</code>.
       </p>
       <div class="site-actions">
-        <a class="site-button primary" href="/">Go home</a>
-        <a class="site-button" href="/docs">Documentation</a>
+        <a class="site-button primary" href=${siteHref('/')}>Go home</a>
+        <a class="site-button" href=${siteHref('/docs')}>Documentation</a>
       </div>
     </main>
   `;

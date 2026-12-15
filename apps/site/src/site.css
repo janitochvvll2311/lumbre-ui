@@ -203,6 +203,12 @@ button.site-button.primary:hover {
   font-family: var(--lm-font-mono);
 }
 
+.site-meta a {
+  color: var(--lm-color-accent-text);
+  font-weight: var(--lm-weight-medium, 500);
+  text-underline-offset: 0.15em;
+}
+
 @media (max-width: 36rem) {
   .site-topbar {
     gap: var(--lm-space-2);
