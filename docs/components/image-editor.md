@@ -15,6 +15,8 @@ import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/image-editor';
 ```
 
+## Examples
+
 ```html
 <lm-image-editor label="Photo editor"></lm-image-editor>
 ```

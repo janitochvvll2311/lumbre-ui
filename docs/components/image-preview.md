@@ -15,6 +15,8 @@ import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/image-preview';
 ```
 
+## Examples
+
 ```html
 <lm-image-preview
   name="logo.svg"
