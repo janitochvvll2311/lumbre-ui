@@ -781,6 +781,11 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
    - `lm-activity-grid` / `lm-contribution-grid` — calendario de contribuciones tipo GitHub (semanas × días, meses, foco por celda y detalle por día). Sería un elemento propio, no un renderer de `lm-chart`, porque su estructura e interacción son de calendario; reutilizaría escalas y tabla del core.
    - Modo en vivo de `lm-sparkline` (heartbeat) — traza temporal sin ejes con ventana deslizante, pausa en pestaña oculta y `aria-live` opcional; si el ciclo de vida se complica, valorar `lm-activity-line` como elemento aparte.
    - `heatmap` con escala de color distinta a la opacidad (rampa de tokens `color.chart.*` o color-mix) y soporte de etiquetas de fila más ricas, si las apps piloto lo piden.
+7. **Tests de navegador en Alpine/musl sin capas glibc** (opciones pendientes de revisar):
+   - Playwright oficial no publica Firefox ni WebKit para musl; `gcompat` y capas de compatibilidad glibc quedan descartados para mantener el entorno nativo.
+   - `jclaveau/ci-prebuilds` publica artefactos musl parcheados para Playwright en `jclaveau/playwright-alpine-browsers` / `ghcr.io/jclaveau/playwright-alpine-browsers` (Firefox con Juggler y WebKit WPE/GTK, extraíbles con `skopeo` + `umoci`). Los tags actuales (`ff-1538`, `wk-2336`) corresponden a Playwright `1.62.1`; el proyecto usa `1.66.0` (Firefox 162 / revisión 1586 y WebKit 27.2 / revisión 2405). Hay que revisar el issue upstream `#330` o generar los artefactos de `1.66.0` antes de usarlos.
+   - Alternativa para Firefox: `firefox` y `geckodriver` de Alpine con `@vitest/browser-webdriverio` (proveedor comunitario). Cambia el proveedor de browser mode y requiere validar la suite; no cubre WebKit.
+   - WebKitGTK del sistema (`webkit2gtk-4.1` 2.48.7 + `WebKitWebDriver`) es anterior al WebKit 27.2 de Playwright 1.66, no es equivalente y necesitaría un proveedor WebDriverIO propio; `chialab/playwright-browser-images` anuncia Alpine pero su imagen final es Ubuntu.
 
 ## 16. Registro de decisiones
 
@@ -841,3 +846,26 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-14 | `geo` como renderer opt-in con proyecciones separadas      | Coropletas sobre features GeoJSON-like (`Polygon`/`MultiPolygon`); la proyección es un objeto en `chart.geo.projection` desde `chart/projections`; el mapa interactivo sigue siendo `lm-map`                                                                               |
 | 2026-12-15 | Retirada gradual del `/playground` independiente           | El playground vive embebido en cada página de componente; al completar el DoD manual en `docs/component-dod.md` se elimina la entrada correspondiente de `PLAYGROUND_GROUPS` (conservando sección y loader para docs) y cuando no queden entradas se elimina `/playground` |
 | 2026-12-15 | `/playground` independiente eliminado                      | Los 86 componentes tienen el DoD manual cerrado; se retira la ruta, el shell y los demos no asociados a componentes. Las secciones y loaders permanecen para los playgrounds embebidos en `/docs`                                                                          |
+
+## 17. Auditoría pre-1.0 (2026-12-15)
+
+### Verificación ejecutada
+
+- Unit: `bun run test:unit` en verde (150 archivos, 1471 tests).
+- Browser: Chromium en verde (99 archivos, 664 tests). Firefox y WebKit no arrancan en este host Alpine/musl (ver §15.5.7); CI los ejecuta en Ubuntu.
+- `lint`, `typecheck`, `audit` (0 vulnerabilidades), `build`, `check:*`, `size-limit` y `pack:check` en verde.
+- Registro npm: los seis paquetes están en `0.1.1`; tags `v0.1.0` y `v0.1.1`. Repositorio público con `main` protegida, CI obligatoria e historial lineal; CodeQL configurado.
+
+### Hallazgos abiertos
+
+1. **Issues de revisión post-merge sin resolver**:
+   - `#295` (`lm-chart`): barras con eje x numérico de ancho mínimo; tabla accesible numérica solo con la primera serie; color/patrón polar ligado al índice de porción; huecos categóricos desplazados; `aspect-ratio` inline pisa el token; docs con tooltip «not yet wired» y tokens inexistentes.
+   - `#300` (`lm-media-player`): `quality` programático no llega al adapter; el adapter no se remonta al reconectar; fullscreen no sale ni actualiza estado/etiqueta; select de calidad con 2rem (<44px).
+   - `#304` (`lm-image-editor`): un recorte personalizado se muestra como Full y no se puede restaurar desde el selector; sliders activos sin `src`; `cropPresetKey` omitido en docs.
+   - `#313` (`lm-tree-item`): faltan `value`, `label` y `disabled` en la tabla de API.
+   - `#327` (seguimiento): `lm-tree` enfoca nodos deshabilitados con flechas; `lm-color-swatch` no expone el estado deshabilitado en accesibilidad; `lm-field` no rebobina listeners al reconectar; `lm-spinner.browser.test.ts` no restaura tema ni llama `resetViewport()` en `afterEach`.
+2. **CodeQL**: 4 alertas abiertas de severidad alta. `js/polynomial-redos` en `packages/router/src/router.ts:102` (conviene corregirla); `js/incomplete-multi-character-sanitization` en `build-icons.mjs` y dos fixtures de test (bajo riesgo).
+3. **Configuración de GitHub vs documentación**: secret scanning, push protection y patrones non-provider están desactivados aunque README/PLAN los declaran activos; la protección de `main` exige el check `ci` pero 0 revisiones aprobatorias (CONTRIBUTING pide una); falta `CODE_OF_CONDUCT.md` pese a que el repositorio ya es público. Dependabot sin alertas abiertas.
+4. **Release y API**: bump lockstep pendiente de `0.1.1` a `1.0.0` (incluidos peers de React/Vue); 68 componentes en `experimental`, 18 en `beta` y 0 en `stable`; validación con apps piloto y revisión nativa del catálogo español pendientes; el XLIFF está 265/265 traducido en `en`/`es`. La política de changesets desde `1.0.0` no está conectada a CI ni al workflow de release, y el script raíz `release` usa `changeset publish` frente al flujo manual de `release.yml`. El workflow de release no ejecuta lint, browser tests ni `check:*` (depende de CI en `main`).
+5. **Deriva documental**: `docs/README.md` enlaza un `components/repl.md` inexistente y omite 13 páginas de componente; `docs/versioning.md` incluye un paquete `@lumbre-ui/icons` inexistente y la limitación obsoleta de repositorio privado; `docs/browser-support.md` repite el token privado; CONTRIBUTING menciona `packages/icons`, protección diferida y DCO duplicado; README desactualizado en estado y faltan 16 componentes en la lista de paquetes; `docs/release.md` dice «all five packages» para `0.1.1`; `THIRD_PARTY_NOTICES.md` omite dependencias runtime actuales y conserva un `@floating-ui/dom` planificado. Metadatos npm sin `homepage`/`bugs`/`keywords`; `@lumbre-ui/tokens` sin presupuesto de tamaño.
+6. **Calidad pendiente**: los umbrales de cobertura y la regresión visual del PLAN no están configurados en Vitest/CI; el build del sitio emite warnings por chunks >500 kB y un import dinámico inefectivo de `code/index.js`.
