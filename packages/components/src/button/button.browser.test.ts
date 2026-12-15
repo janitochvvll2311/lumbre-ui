@@ -4,6 +4,7 @@ import { expectAxeClean } from '@test-utils/axe';
 import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import './button.js';
+import { buttonStyles } from './button.styles.js';
 import type { LmButton } from './button.js';
 
 async function renderButton(content = 'Save'): Promise<LmButton> {
@@ -20,6 +21,7 @@ afterEach(() => {
   document.body.replaceChildren();
   document.head.querySelectorAll('style[data-test]').forEach((style) => style.remove());
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
   resetViewport();
 });
 
@@ -142,6 +144,30 @@ describe('lm-button in the browser', () => {
 
     expect(capture.data?.get('intent')).toBe('save');
     expect(capture.data?.get('query')).toBe('lumbre');
+  });
+
+  it('covers RTL, forced colors, motion preferences and states', async () => {
+    document.documentElement.dir = 'rtl';
+    const button = await renderButton('Guardar');
+    button.variant = 'outline';
+    button.tone = 'danger';
+    await button.updateComplete;
+    expect(button.getAttribute('variant')).toBe('outline');
+    expect(button.getAttribute('tone')).toBe('danger');
+    expect(getComputedStyle(button).direction).toBe('rtl');
+
+    button.disabled = true;
+    await button.updateComplete;
+    expect(button.shadowRoot?.querySelector('button')?.disabled).toBe(true);
+    button.disabled = false;
+
+    button.loading = true;
+    await button.updateComplete;
+    expect(button.shadowRoot?.querySelector('button')?.getAttribute('aria-busy')).toBe('true');
+    expect(buttonStyles.cssText).toContain('prefers-reduced-motion: reduce');
+    expect(buttonStyles.cssText).toContain('forced-colors: active');
+    expect(buttonStyles.cssText).toContain('ButtonText');
+    await expectAxeClean();
   });
 
   it('meets the touch target on mobile for size sm', async () => {

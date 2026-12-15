@@ -16,8 +16,6 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
     id: 'actions',
     title: 'Acciones',
     pages: [
-      { id: 'button', title: 'Button', description: 'Variantes, tonos, tamaños y estados.' },
-      { id: 'menu', title: 'Menu', description: 'Menú contextual y acciones.' },
       { id: 'context-menu', title: 'Context menu', description: 'Menú en el punto del puntero.' },
     ],
   },
