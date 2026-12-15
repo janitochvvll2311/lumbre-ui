@@ -108,6 +108,15 @@ table.columns = [
 - Uses a native `<table>` with `<th scope="col">`.
 - The caption is rendered as a native `<caption>`.
 - Sortable headers are buttons with the current `aria-sort` on the header cell.
+- The table fallback label and empty text are localized through `msg()`
+  (`Tabla`, `Sin datos` in Spanish); captions, columns and cells come from the
+  application.
+- Alignment uses logical `start`/`end`, sticky headers use block-start, and
+  horizontal scrolling stays inside the themed scroll container so mobile
+  viewports never overflow the document.
+- Forced-colors mode maps borders, header backgrounds, focus rings and empty text
+  to `CanvasText`, `Canvas` and `Highlight`. The table has no animations or
+  transitions, so reduced motion needs no override.
 
 ## Related
 

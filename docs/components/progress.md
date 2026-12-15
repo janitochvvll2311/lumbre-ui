@@ -48,8 +48,14 @@ CSS custom properties: `--lm-progress-height`, `--lm-progress-size`,
 - Renders `role="progressbar"` with `aria-valuemin`, `aria-valuemax` and
   `aria-valuenow`.
 - Indeterminate mode omits `aria-valuenow`.
-- The label or the localized `Loading` fallback provides the accessible name.
-- `prefers-reduced-motion` disables the indeterminate animations.
+- The label or the localized `Loading` fallback (`Cargando` in Spanish)
+  provides the accessible name.
+- `prefers-reduced-motion` disables the indeterminate animations and the bar and
+  indicator transitions.
+- The linear row and value label mirror in RTL and fill the available width on
+  narrow viewports; circular indicators keep their intrinsic size.
+- Forced-colors mode maps the track, bar and indicator to `CanvasText` and
+  `Highlight`. Linear, circular, indeterminate and tone states are covered.
 
 ## Related
 

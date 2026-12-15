@@ -1,10 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './table.js';
 import type { LmTable } from './table.js';
+import type { LmScrollbar } from '../scrollbar/scrollbar.js';
+import { tableStyles } from './table.styles.js';
 
 function createTable(): LmTable {
   const main = document.createElement('main');
@@ -27,6 +31,8 @@ function createTable(): LmTable {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-table in the browser', () => {
@@ -64,5 +70,33 @@ describe('lm-table in the browser', () => {
     sort?.focus();
     await userEvent.keyboard('{Enter}');
     expect(sorts[1]).toEqual({ key: 'name', direction: 'desc' });
+  });
+
+  it('supports RTL, localized defaults, empty states and forced-colors CSS on mobile', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const table = createTable();
+    table.caption = '';
+    table.rows = [];
+    await table.updateComplete;
+
+    const scroll = table.shadowRoot?.querySelector('lm-scrollbar') as LmScrollbar;
+    expect(scroll.label).toBe('Tabla');
+    expect(table.shadowRoot?.querySelector('tbody .empty')?.textContent).toContain('Sin datos');
+    expect(table.matches(':dir(rtl)')).toBe(true);
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
+      document.documentElement.clientWidth,
+    );
+
+    const styles = tableStyles.cssText;
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('Highlight');
+    expect(styles).toContain('text-align: start');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

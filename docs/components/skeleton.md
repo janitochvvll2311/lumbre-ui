@@ -63,7 +63,14 @@ CSS custom properties: `--lm-skeleton-width`, `--lm-skeleton-height`,
 - With `label`, it becomes a `role="status"` with an accessible name.
 - Use `aria-busy` on the region that is loading and announce completion with a
   live region.
-- `prefers-reduced-motion` disables shimmer and pulse.
+- `prefers-reduced-motion` disables shimmer and pulse, and no other transition
+  runs.
+- Logical sizing and the row/column flex direction keep skeletons responsive in
+  RTL and narrow containers.
+- Forced-colors mode draws each placeholder with a `CanvasText` border on a
+  `Canvas` background and hides the shimmer overlay.
+- There is no built-in copy: the optional loading label is supplied by the
+  application.
 
 ## Related
 

@@ -1,11 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
 import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './chart.js';
 import { registerChartRenderer, unregisterChartRenderer } from './chart-renderer.js';
 import type { LmChart } from './chart.js';
+import { chartStyles } from './chart.styles.js';
 import { areaChartRenderer, barChartRenderer, lineChartRenderer } from './renderers/xy/index.js';
 import { donutChartRenderer, pieChartRenderer } from './renderers/polar/index.js';
 
@@ -230,5 +232,90 @@ describe('lm-chart in the browser', () => {
     expect(chart.shadowRoot?.querySelectorAll('[part~="mark"]')).toHaveLength(0);
     expect(chart.shadowRoot?.querySelector('[part~="message"]')).not.toBeNull();
     await expectAxeClean();
+  });
+
+  it('supports RTL, localized messages and forced-colors CSS', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    const chart = createChart('line');
+    chart.label = '';
+    await chart.updateComplete;
+    await chart.updateComplete;
+
+    expect(chart.shadowRoot?.querySelector('[part~="message"]')?.textContent).toContain(
+      'Registra un renderer de gráfico',
+    );
+
+    chart.loading = true;
+    await chart.updateComplete;
+    expect(chart.shadowRoot?.querySelector('[part~="message"]')?.textContent).toContain(
+      'Cargando datos del gráfico',
+    );
+
+    chart.loading = false;
+    chart.series = [];
+    chart.categories = [];
+    await chart.updateComplete;
+    expect(chart.shadowRoot?.querySelector('[part~="message"]')?.textContent).toContain(
+      'Sin datos',
+    );
+
+    chart.series = SERIES;
+    chart.categories = CATEGORIES;
+    registerChartRenderer(lineChartRenderer);
+    await chart.updateComplete;
+    await chart.updateComplete;
+    expect(chart.shadowRoot?.querySelector('[part~="legend"]')?.getAttribute('aria-label')).toBe(
+      'Leyenda',
+    );
+    expect(chart.shadowRoot?.querySelector('table caption')?.textContent).toContain(
+      'Datos del gráfico',
+    );
+    expect(chart.matches(':dir(rtl)')).toBe(true);
+
+    const styles = chartStyles.cssText;
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('inset-inline-start');
+    expect(styles).not.toContain('animation:');
+    await configureLumbreLocalization({ locale: 'en' });
+  });
+
+  it('disables mark animation when reduced motion is requested', async () => {
+    const original = window.matchMedia;
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      writable: true,
+      value: (query: string) =>
+        query === '(prefers-reduced-motion: reduce)'
+          ? ({ matches: true, media: query } as MediaQueryList)
+          : original.call(window, query),
+    });
+    try {
+      registerChartRenderer(barChartRenderer);
+      const chart = createChart('bar');
+      chart.style.setProperty('--lm-chart-animation-ms', '400');
+      await chart.updateComplete;
+      await chart.updateComplete;
+
+      const height = (): number =>
+        Number(chart.shadowRoot?.querySelector('rect[part~="mark"]')?.getAttribute('height'));
+      const before = height();
+      chart.series = [
+        { id: 'alpha', label: 'Alpha', values: [30, 10, 25, 20] },
+        { id: 'beta', label: 'Beta', values: [5, 20, 10, 30] },
+      ];
+      await chart.updateComplete;
+      const start = height();
+      expect(start).not.toBeCloseTo(before, 1);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      expect(height()).toBeCloseTo(start, 1);
+    } finally {
+      Object.defineProperty(window, 'matchMedia', {
+        configurable: true,
+        writable: true,
+        value: original,
+      });
+    }
   });
 });

@@ -66,8 +66,14 @@ CSS custom properties: `--lm-sparkline-width`, `--lm-sparkline-height`,
   or table; pair it with visible text when the trend carries information.
 - Empty and error messages are visible text; the error state uses
   `role="alert"`.
-- `forced-colors` uses system colors.
-- No motion is required for the component to work; there are no animations.
+- `forced-colors` uses system colors (`CanvasText`) for marks.
+- The fallback accessible name, empty message and error message are localized
+  through `msg()` (`Minigráfico`, `Sin datos`, `No se pudo renderizar` in
+  Spanish); explicit labels and values come from the application.
+- Empty and error messages are visible text and the error state uses
+  `role="alert"`; the SVG stays non-interactive.
+- No motion is required for the component to work; there are no animations or
+  transitions, and the compact layout stays within narrow RTL or LTR containers.
 
 ## Related
 

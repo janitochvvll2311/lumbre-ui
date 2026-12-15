@@ -64,6 +64,13 @@ Lazy node:
 - `lm-tree` assigns `role="treeitem"`, `aria-expanded` and `aria-level` and manages the roving tabindex.
 - Arrow keys navigate and expand or collapse nodes; Enter and Space select.
 - Lazy nodes request children with `lm-expand`.
+- The toggle button exposes a localized `Expand`/`Collapse` name
+  (`Expandir`/`Contraer` in Spanish); node labels are supplied by the application.
+- Row padding and indentation use logical properties for RTL, and the label
+  truncates with ellipsis in narrow containers.
+- `prefers-reduced-motion` removes the toggle rotation transition; forced-colors
+  mode maps selected, focused and disabled states to `Highlight`,
+  `HighlightText` and `GrayText`.
 
 ## Related
 

@@ -306,6 +306,16 @@ The tooltip, legend and data table read the target values immediately.
 - Sequential scales such as `heatmap` never rely on color alone: the legend
   shows the scale and the accessible table lists every raw cell value.
 - `apps/site` runs axe over every chart type in light, dark, mobile and RTL.
+- Default accessible copy (legend name, data-table caption, category/value
+  headers, loading, empty and unsupported messages) is localized through
+  `msg()`, and numeric labels use the active locale.
+- Axis and tooltip layout uses logical inline positions and the 2:1 frame
+  scales inside narrow containers without document overflow; RTL keeps the plot
+  inside the viewport.
+- The chart has no CSS animations; mark animation is driven by
+  `requestAnimationFrame` and is disabled entirely under
+  `prefers-reduced-motion: reduce`.
+- Forced-colors mode maps grid lines, marks and legend swatches to `CanvasText`.
 
 ## Extending it
 

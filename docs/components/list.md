@@ -106,6 +106,13 @@ Parts: `base`, `media`, `content`.
   the buffer clears after 500 ms. Typeahead moves focus without changing the
   selection.
 - Disabled items are skipped by keyboard navigation.
+- The default accessible name is localized (`Lista` in Spanish); item labels
+  come from the application.
+- Option rows and scroll layout use logical properties and mirror in RTL; the
+  list fills its container and stays within narrow viewports.
+- Forced-colors mode keeps the list border visible with `CanvasText`. The list
+  has no animations or transitions, so reduced motion needs no override;
+  selected, active and disabled row states come from `lm-option`.
 
 ## Related
 

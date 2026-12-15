@@ -100,4 +100,25 @@ export const tableStyles = css`
     color: var(--lm-color-text-muted, #5b6472);
     text-align: center;
   }
+
+  @media (forced-colors: active) {
+    .scroll,
+    th,
+    td {
+      border-color: CanvasText;
+    }
+
+    th {
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    .sort:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .empty {
+      color: CanvasText;
+    }
+  }
 `;

@@ -1,13 +1,18 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './progress.js';
 import type { LmProgress } from './progress.js';
+import { progressStyles } from './progress.styles.js';
 
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-progress in the browser', () => {
@@ -37,5 +42,35 @@ describe('lm-progress in the browser', () => {
     expect(
       indeterminate.shadowRoot?.querySelector('[part~="base"]')?.hasAttribute('aria-valuenow'),
     ).toBe(false);
+  });
+
+  it('supports RTL, localized fallback label, tones and forced-colors/motion CSS', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const main = document.createElement('main');
+    const progress = document.createElement('lm-progress') as LmProgress;
+    progress.type = 'circular';
+    progress.tone = 'danger';
+    progress.value = 75;
+    main.append(progress);
+    document.body.append(main);
+    await progress.updateComplete;
+
+    const base = progress.shadowRoot?.querySelector('[part="base"]') as Element;
+    expect(base.getAttribute('aria-label')).toBe('Cargando');
+    expect(base.getAttribute('aria-valuenow')).toBe('75');
+    expect(progress.matches(':dir(rtl)')).toBe(true);
+    expect(progress.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = progressStyles.cssText;
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('transition: none');
+    expect(styles).toContain('animation: none');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('Highlight');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

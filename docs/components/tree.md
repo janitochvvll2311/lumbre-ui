@@ -113,7 +113,16 @@ Events: `lm-toggle` with `{ value, expanded }`.
 - Arrow Up/Down move the active node, Arrow Right expands or enters children, Arrow Left collapses or moves to the parent, and Home/End jump to the first or last visible node.
 - Enter and Space select in selection modes; disabled items are skipped.
 - Lazy nodes with `has-children` announce their expandable state and emit `lm-expand` before loading children.
-- Focus stays on the active tree item with a roving tabindex, and the tree respects RTL direction and reduced motion.
+- Focus stays on the active tree item with a roving tabindex.
+- The default tree name and expand/collapse toggle labels are localized through
+  `msg()` (`Árbol`, `Expandir`, `Contraer` in Spanish); node labels come from the
+  application.
+- Row padding and nested group indentation use logical properties, so the tree
+  mirrors in RTL and truncates long labels on narrow viewports.
+- `prefers-reduced-motion` disables the toggle rotation transition.
+- Forced-colors mode maps selected rows, focus rings and disabled nodes to
+  `Highlight`, `HighlightText` and `GrayText`.
+- Lazy-loading nodes expose their expandable state before children arrive.
 
 ## Related
 

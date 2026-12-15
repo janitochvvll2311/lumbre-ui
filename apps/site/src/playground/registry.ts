@@ -20,35 +20,6 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
     ],
   },
   {
-    id: 'data',
-    title: 'Datos',
-    pages: [
-      { id: 'list', title: 'List', description: 'Lista seleccionable con medios y descripciones.' },
-      { id: 'tree', title: 'Tree', description: 'Árbol expandible y navegable.' },
-      { id: 'table', title: 'Table', description: 'Tabla con columnas, orden y sticky header.' },
-      { id: 'chart', title: 'Chart', description: 'Gráficos accesibles con renderers opt-in.' },
-      {
-        id: 'map',
-        title: 'Map',
-        description: 'Mapa agnóstico con marcadores, capas y adapter MapLibre opt-in.',
-      },
-      {
-        id: 'sparkline',
-        title: 'Sparkline',
-        description: 'Tendencia compacta inline con estados de vacío y error.',
-      },
-      { id: 'card', title: 'Card', description: 'Superficie con cabecera, cuerpo y pie.' },
-      { id: 'empty-state', title: 'Empty state', description: 'Estado vacío con acciones.' },
-      { id: 'skeleton', title: 'Skeleton', description: 'Placeholders de carga.' },
-      { id: 'alert', title: 'Alert', description: 'Mensajes con tono y acciones.' },
-      {
-        id: 'progress',
-        title: 'Progress',
-        description: 'Progreso lineal, circular e indeterminado.',
-      },
-    ],
-  },
-  {
     id: 'formats',
     title: 'Formatos',
     pages: [

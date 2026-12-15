@@ -47,6 +47,13 @@ Events: `lm-close` when dismissed.
 - Warning and danger tones use `role="alert"`; other tones use `role="status"`.
 - The dismiss button has a localized accessible name.
 - The icon is decorative; provide text for the message.
+- The dismiss button name is localized through `msg()` (`Descartar` in
+  Spanish); all other copy is supplied by the application.
+- The accent border uses logical `border-inline-start`, so it mirrors in RTL,
+  while actions wrap and the alert stays within narrow viewports.
+- Forced-colors mode maps borders and the dismiss focus ring to `CanvasText`
+  and `Highlight`. The alert has no animations or transitions, so reduced
+  motion needs no override.
 
 ## Related
 

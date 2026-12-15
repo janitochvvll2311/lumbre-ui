@@ -70,6 +70,13 @@ import '@lumbre-ui/components/card';
 - Provide meaningful `alt` text for `media` images, or `alt=""` when decorative.
 - If the whole card is clickable, wrap it in a single link or button instead of adding click handlers to the surface.
 - Footer actions must remain real buttons or links with keyboard support.
+- Padding, borders and block sizing use logical properties, and the card fills
+  its container without overflowing narrow or RTL layouts.
+- Forced-colors mode maps the card and footer borders to `CanvasText`; default,
+  elevated and filled variants remain distinguishable without relying on shadow.
+- The card has no animations or transitions, so reduced motion needs no override,
+  and it contains no built-in copy: header, body, media and footer content are
+  supplied and localized by the application.
 
 ## Related
 

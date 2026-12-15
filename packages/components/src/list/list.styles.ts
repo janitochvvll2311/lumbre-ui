@@ -28,4 +28,10 @@ export const listStyles = css`
   ::slotted(lm-option) {
     margin: 0;
   }
+
+  @media (forced-colors: active) {
+    .scroll {
+      border-color: CanvasText;
+    }
+  }
 `;

@@ -1,10 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
 import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './sparkline.js';
 import type { LmSparkline } from './sparkline.js';
+import { sparklineStyles } from './sparkline.styles.js';
 
 function createSparkline(type: LmSparkline['type'] = 'line'): LmSparkline {
   const sparkline = document.createElement('lm-sparkline') as LmSparkline;
@@ -59,5 +61,36 @@ describe('lm-sparkline in the browser', () => {
     const svg = sparkline.shadowRoot?.querySelector('svg');
     expect(svg?.getAttribute('aria-label')).toBe('Revenue up 20% to 30');
     expect(sparkline.getBoundingClientRect().width).toBeGreaterThan(0);
+  });
+
+  it('localizes fallback labels/messages and supports forced colors', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    const sparkline = createSparkline('line');
+    sparkline.label = '';
+    sparkline.valueLabel = '';
+    await sparkline.updateComplete;
+    expect(sparkline.shadowRoot?.querySelector('svg')?.getAttribute('aria-label')).toBe(
+      'Minigráfico',
+    );
+
+    sparkline.values = [];
+    await sparkline.updateComplete;
+    expect(sparkline.shadowRoot?.querySelector('[part~="message"]')?.textContent).toContain(
+      'Sin datos',
+    );
+
+    sparkline.error = true;
+    await sparkline.updateComplete;
+    const message = sparkline.shadowRoot?.querySelector('[part~="message"]');
+    expect(message?.getAttribute('role')).toBe('alert');
+    expect(message?.textContent).toContain('No se pudo renderizar');
+
+    const styles = sparklineStyles.cssText;
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });
