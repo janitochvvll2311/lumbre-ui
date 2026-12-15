@@ -5,6 +5,25 @@ enabled = true
 # for the complete review instead of waking on CI progress.
 wait_for_ci = true
 
+[modules.pr-maintainer]
+enabled = true
+
+[modules.baseline]
+enabled = true
+
+[modules.repo-auditor]
+enabled = true
+
+[modules.cleanup]
+enabled = true
+dry_run = false
+older_than_days = 7
+worktrees = true
+history = true
+sessions = true
+session_ttl_days = 7
+auto_on_merge = true
+
 [policy]
 # Clean automated reviews are the approval source until a formal reviewer
 # workflow exists; the reviewed head must still have zero findings.
