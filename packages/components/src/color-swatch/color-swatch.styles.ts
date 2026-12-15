@@ -66,5 +66,14 @@ export const colorSwatchStyles = css`
     .swatch {
       border-color: CanvasText;
     }
+
+    :host([selected]) .swatch {
+      outline-color: Highlight;
+    }
+
+    .check {
+      color: HighlightText;
+      text-shadow: none;
+    }
   }
 `;

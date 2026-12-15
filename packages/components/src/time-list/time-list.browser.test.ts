@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './time-list.js';
 import type { LmTimeList } from './time-list.js';
+import { timeListStyles } from './time-list.styles.js';
 
 function createList(): LmTimeList {
   const main = document.createElement('main');
@@ -20,6 +23,8 @@ function createList(): LmTimeList {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-time-list in the browser', () => {
@@ -50,5 +55,56 @@ describe('lm-time-list in the browser', () => {
     expect(list.value).toBe('09:45');
     expect(changes).toEqual(['09:45']);
     expect(list.shadowRoot?.querySelector('[aria-selected="true"]')?.textContent).toContain('9:45');
+  });
+
+  it('updates localized labels and supports RTL, mobile widths, bounds and CSS', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const list = createList();
+    list.locale = '';
+    list.label = '';
+    await list.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await list.updateComplete;
+
+    expect(list.matches(':dir(rtl)')).toBe(true);
+    expect(list.shadowRoot?.querySelector('[role="group"]')?.getAttribute('aria-label')).toBe(
+      'Hora',
+    );
+    expect(list.shadowRoot?.querySelector('[role="listbox"]')?.getAttribute('aria-label')).toBe(
+      'Hora',
+    );
+    expect(list.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    list.min = '09:00';
+    list.max = '10:00';
+    list.step = 30;
+    await list.updateComplete;
+    const options = Array.from(
+      list.shadowRoot?.querySelectorAll<HTMLElement>('[role="option"]') ?? [],
+    );
+    expect(options.length).toBeGreaterThan(0);
+    expect(options[0]?.getAttribute('data-value')).toBe('09:00');
+    expect(options.at(-1)?.getAttribute('data-value')).toBe('10:00');
+    expect(
+      list.shadowRoot?.querySelector('[aria-selected="true"]')?.getAttribute('data-value'),
+    ).toBe('09:30');
+
+    await configureLumbreLocalization({ locale: 'en' });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await list.updateComplete;
+    expect(list.shadowRoot?.querySelector('[role="group"]')?.getAttribute('aria-label')).toBe(
+      'Time',
+    );
+
+    const styles = timeListStyles.cssText;
+    expect(styles).toContain('prefers-reduced-motion: no-preference');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('ButtonText');
+    expect(styles).toContain('Highlight');
+    expect(styles).not.toContain('animation:');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

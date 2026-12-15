@@ -542,7 +542,6 @@ export class LmDatePicker extends LumbreFormControl {
           aria-controls=${this.dialogId}
           aria-label=${this.ariaLabel || nothing}
           aria-invalid=${invalid ? 'true' : nothing}
-          aria-required=${this.required ? 'true' : nothing}
           aria-describedby=${describedBy || nothing}
           ?disabled=${this.isDisabled}
           @click=${this.handleTriggerClick}

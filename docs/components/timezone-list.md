@@ -103,6 +103,15 @@ Offsets at a fixed instant, with city-only labels:
 - Enter activates the focused option; clicking also activates it.
 - Arrow navigation only moves focus; it does not change the value until the
   user activates an option.
+- The fallback group/listbox label and empty message are localized through
+  `msg()` (`Zona horaria`, `Sin zonas horarias` in Spanish) and update when the
+  locale changes; an explicit `label` wins. Zone offsets follow the active
+  locale while IANA identifiers stay stable.
+- The vertical list uses logical properties, a stable scrollbar gutter and a
+  bounded block size, staying inside narrow RTL/LTR viewports.
+- Option transitions only run under `prefers-reduced-motion: no-preference`.
+  Forced-colors mode maps option borders to `ButtonText`, the focused option
+  to `Highlight` and the selected outline to `Highlight`.
 
 ## Contract
 

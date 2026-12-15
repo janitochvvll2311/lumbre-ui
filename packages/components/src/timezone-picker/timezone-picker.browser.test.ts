@@ -1,12 +1,15 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { floatingStyles } from '@lumbre-ui/core';
 import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './timezone-picker.js';
 import type { LmTimeZoneList } from '../timezone-list/timezone-list.js';
 import type { LmTimeZonePicker } from './timezone-picker.js';
+import { timezonePickerStyles } from './timezone-picker.styles.js';
 
 function createPicker(options: { value?: string } = {}): LmTimeZonePicker {
   const main = document.createElement('main');
@@ -25,6 +28,7 @@ afterEach(() => {
   document.body.replaceChildren();
   document.body.style.overflow = '';
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
   resetViewport();
 });
 
@@ -164,5 +168,71 @@ describe('lm-timezone-picker in the browser', () => {
 
     const trigger = picker.shadowRoot?.querySelector<HTMLElement>('.trigger');
     expect(trigger?.getBoundingClientRect().height).toBeGreaterThanOrEqual(39);
+  });
+
+  it('updates localized labels and supports RTL, mobile sheet, disabled state and CSS', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const picker = createPicker();
+    picker.locale = '';
+    picker.required = true;
+    await picker.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await picker.updateComplete;
+
+    expect(picker.matches(':dir(rtl)')).toBe(true);
+    expect(picker.shadowRoot?.querySelector('[part="value"]')?.textContent).toContain(
+      'Elige una zona horaria',
+    );
+    picker.reportValidity();
+    await picker.updateComplete;
+    expect(picker.shadowRoot?.querySelector('.help.error')?.textContent).toContain(
+      'Elige una zona horaria.',
+    );
+
+    picker.click();
+    await picker.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await picker.updateComplete;
+    expect(picker.resolvedPresentation).toBe('sheet');
+    expect(picker.shadowRoot?.querySelector('.sheet-title')?.textContent).toContain(
+      'Elegir zona horaria',
+    );
+    expect(picker.shadowRoot?.querySelector('.close')?.getAttribute('aria-label')).toBe('Cerrar');
+    const sheet = picker.shadowRoot?.querySelector<HTMLElement>('[part="sheet"]');
+    expect(sheet?.getBoundingClientRect().left).toBeGreaterThanOrEqual(-1);
+    expect(sheet?.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+    await expectAxeClean();
+
+    await configureLumbreLocalization({ locale: 'en' });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await picker.updateComplete;
+    expect(picker.shadowRoot?.querySelector('.sheet-title')?.textContent).toContain(
+      'Choose time zone',
+    );
+    expect(picker.shadowRoot?.querySelector('.close')?.getAttribute('aria-label')).toBe('Close');
+
+    picker.shadowRoot?.querySelector<HTMLButtonElement>('.close')?.click();
+    await picker.updateComplete;
+    expect(picker.open).toBe(false);
+    expect(picker.shadowRoot?.querySelector('[part="value"]')?.textContent).toContain(
+      'Choose a time zone',
+    );
+
+    picker.disabled = true;
+    await picker.updateComplete;
+    const trigger = picker.shadowRoot?.querySelector<HTMLButtonElement>('.trigger');
+    expect(trigger?.disabled).toBe(true);
+    expect(Number.parseFloat(getComputedStyle(trigger as HTMLElement).opacity)).toBeLessThan(1);
+
+    const styles = `${floatingStyles.cssText}\n${timezonePickerStyles.cssText}`;
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('prefers-reduced-motion: no-preference');
+    expect(styles).toContain('transition: none');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('ButtonText');
+    expect(styles).toContain('CanvasText');
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

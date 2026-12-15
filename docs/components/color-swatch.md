@@ -59,6 +59,13 @@ import '@lumbre-ui/components/color-swatch';
 - Disabled swatches dim the chip and expose their unavailable state without removing the accessible label.
 - Wrap the swatch in a native button or `lm-button` when it must be selectable; the swatch itself is non-interactive.
 - Transparency uses a checkerboard background so translucent colors remain distinguishable in light and dark themes.
+- The component has no built-in copy, so it needs no localization; the `label`
+  is application-provided and updates with the host property.
+- Sizing and the checkerboard are direction-agnostic and stay inside narrow
+  viewports in RTL and LTR.
+- The swatch has no animations or transitions, so reduced motion needs no
+  override. Forced-colors mode maps the chip border to `CanvasText`, the
+  selected outline to `Highlight` and the check contrast to `HighlightText`.
 
 ## Related
 

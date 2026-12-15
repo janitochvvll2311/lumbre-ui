@@ -190,7 +190,19 @@ written to the form.
 - `presentation="auto"` uses a sheet on mobile and a popover otherwise.
 - The sheet is a modal dialog: it traps focus, locks document scroll, closes
   with Escape, the backdrop or the close button and restores focus.
-- `prefers-reduced-motion`, `forced-colors` and RTL are supported.
+- Sheet title, close label, placeholder and validation errors are localized
+  through `msg()` (`Elegir hora`, `Cerrar`, `Elige una hora`, etc. in Spanish)
+  and update when the locale changes; the nested time list follows the active
+  locale and hour format.
+- Trigger, popover and sheet use logical properties and safe-area padding; the
+  popover is capped at `min(18rem, 100vw - 1rem)`, the sheet stays inside narrow
+  viewports and the list is centered on sheets.
+- Trigger/chevron transitions are disabled under
+  `prefers-reduced-motion: reduce`, while the floating surface only transitions
+  under `prefers-reduced-motion: no-preference`.
+- Forced-colors mode maps trigger/close borders to `ButtonText`, error/required
+  text to `Mark`, the floating surface border to `CanvasText` and focus to
+  `Highlight`. A disabled trigger dims and cannot open the picker.
 
 ## Contract
 

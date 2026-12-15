@@ -121,7 +121,16 @@ Highlight a range. When `range-end` is empty, hovering previews the period from
 - Days outside `min`/`max` remain reachable by keyboard but are marked
   `aria-disabled="true"` and cannot be selected.
 - The first weekday follows `Intl.Locale.weekInfo`, with Sunday as the fallback.
-- `prefers-reduced-motion`, `forced-colors` and RTL are supported.
+- Previous/next month labels and the fallback grid label are localized through
+  `msg()` (`Mes anterior`, `Mes siguiente`, `Calendario` in Spanish) and update
+  when the locale changes; month, weekday and full day names follow the active
+  locale.
+- Header and range bands use logical properties; navigation chevrons mirror in
+  RTL and Left/Right arrow keys follow the visual direction of the grid.
+- The calendar has no animations or transitions, so reduced motion needs no
+  override. Forced-colors mode maps selected endpoints to
+  `Highlight`/`HighlightText`, today cells to `CanvasText` borders, disabled
+  days to `GrayText` and navigation buttons to `ButtonText`.
 
 ## Contract
 
