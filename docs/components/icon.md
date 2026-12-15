@@ -72,7 +72,7 @@ The package ships an original **Lumbre UI** icon set generated into the bundle:
 `database`, `file`, `file-archive`, `file-audio`, `file-box`,
 `file-chart-column`, `file-code`, `file-cog`, `file-database`, `file-image`,
 `file-json`, `file-key`, `file-pen`, `file-spreadsheet`, `file-text`,
-`file-type`, `file-video`, `film`, `folder`, `globe`, `image`, `info`, `key-round`, `link`, `loader`,
+`file-type`, `file-video`, `film`, `folder`, `globe`, `grip-vertical`, `image`, `info`, `key-round`, `link`, `loader`,
 `menu`, `minus`, `music`, `palette`, `plus`, `presentation`, `search`,
 `square-code`, `square-terminal`, `table`, `terminal`, `text`, `triangle-alert`, `type`,
 `x`.
@@ -101,6 +101,11 @@ The build validates the grid, stroke and fill contract before writing
 
 - Decorative icons set `aria-hidden="true"`.
 - Icons with `label` set `role="img"` and `aria-label`.
+- `lm-icon` is presentational and not focusable; keyboard and focus stay on the
+  surrounding control.
+- In RTL layouts, pass `flip` for directional icons such as chevrons.
+- The icon has no animation or transitions; `forced-colors` keeps `currentColor`
+  mapped to `CanvasText`.
 - Do not use an icon as the only label of a button without an accessible name.
 
 ## Related
