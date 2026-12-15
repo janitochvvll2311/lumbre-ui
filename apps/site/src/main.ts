@@ -117,6 +117,8 @@ function homePage(): TemplateResult {
 
       <p class="site-meta">
         Install with <code>bun add @lumbre-ui/components @lumbre-ui/core @lumbre-ui/tokens</code>
+        or
+        <code>npm install @lumbre-ui/components @lumbre-ui/core @lumbre-ui/tokens</code>
       </p>
     </main>
   `;

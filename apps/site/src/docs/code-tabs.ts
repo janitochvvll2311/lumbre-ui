@@ -99,21 +99,21 @@ export function isTabbedPage(slug: string | undefined): boolean {
   return slug !== undefined && TABBED_PAGE_SLUGS.has(slug);
 }
 
-/**
- * Builds an accessible tab list around the framework variants of one example.
- *
- * The first variant (HTML) is selected. Tabs use roving tabindex and automatic
- * activation: arrow keys, Home and End move both focus and the visible panel.
- */
-export function createCodeGroup(source: string, sequence: number): HTMLElement {
-  const variants = generateVariants(source);
+interface TabVariant {
+  id: string;
+  label: string;
+  code: string;
+  language: string;
+}
+
+function createTabGroup(variants: TabVariant[], sequence: number, label: string): HTMLElement {
   const group = document.createElement('div');
   group.className = 'code-group';
 
   const tablist = document.createElement('div');
   tablist.className = 'code-group-tabs';
   tablist.setAttribute('role', 'tablist');
-  tablist.setAttribute('aria-label', 'Framework');
+  tablist.setAttribute('aria-label', label);
 
   const panels = document.createElement('div');
   panels.className = 'code-group-panels';
@@ -142,7 +142,7 @@ export function createCodeGroup(source: string, sequence: number): HTMLElement {
 
     const code = document.createElement('lm-code') as LmCode;
     code.code = variant.code;
-    code.language = variant.id === 'react' ? 'tsx' : variant.id;
+    code.language = variant.language;
     code.copy = true;
     code.lineNumbers = true;
 
@@ -155,6 +155,42 @@ export function createCodeGroup(source: string, sequence: number): HTMLElement {
   bindTabs(group);
 
   return group;
+}
+
+/**
+ * Builds an accessible tab list around the framework variants of one example.
+ *
+ * The first variant (HTML) is selected. Tabs use roving tabindex and automatic
+ * activation: arrow keys, Home and End move both focus and the visible panel.
+ */
+export function createCodeGroup(source: string, sequence: number): HTMLElement {
+  const variants = generateVariants(source).map((variant) => ({
+    ...variant,
+    language: variant.id === 'react' ? 'tsx' : variant.id,
+  }));
+  return createTabGroup(variants, sequence, 'Framework');
+}
+
+/** Returns true when a shell fence is a Bun package installation command. */
+export function isInstallCommand(source: string): boolean {
+  return /^\s*bun add(?:\s|$)/m.test(source);
+}
+
+/** Builds Bun and npm tabs around an installation command. */
+export function createInstallGroup(source: string, sequence: number): HTMLElement {
+  return createTabGroup(
+    [
+      { id: 'bun', label: 'Bun', code: source, language: 'bash' },
+      {
+        id: 'npm',
+        label: 'npm',
+        code: source.replace(/^(\s*)bun add\b/gm, '$1npm install'),
+        language: 'bash',
+      },
+    ],
+    sequence,
+    'Package manager',
+  );
 }
 
 function bindTabs(group: HTMLElement): void {
