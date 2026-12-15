@@ -3,6 +3,7 @@
 [![CI](https://github.com/lumbre-ui/lumbre-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/lumbre-ui/lumbre-ui/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/@lumbre-ui/components?label=npm)](https://www.npmjs.com/package/@lumbre-ui/components)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/janitochvvll2311)
 
 Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 
@@ -66,6 +67,16 @@ Site HMR is disabled by default: mobile browsers suspend the page while the nati
 - `@lumbre-ui/components` — componentes publicados; incluye `lm-accordion`, `lm-alert`, `lm-badge`, `lm-bitmap-editor`, `lm-breadcrumb`, `lm-breadcrumb-item`, `lm-button`, `lm-calendar`, `lm-card`, `lm-chart`, `lm-checkbox`, `lm-code`, `lm-code-editor`, `lm-color-picker`, `lm-color-swatch`, `lm-column`, `lm-console`, `lm-date-picker`, `lm-date-range-picker`, `lm-details`, `lm-dialog`, `lm-divider`, `lm-drawer`, `lm-dropzone`, `lm-editor`, `lm-empty-state`, `lm-field`, `lm-file-icon`, `lm-file-picker`, `lm-file-preview`, `lm-flag`, `lm-form`, `lm-format-bytes`, `lm-format-date`, `lm-format-number`, `lm-format-phone`, `lm-grid`, `lm-icon`, `lm-image-editor`, `lm-image-preview`, `lm-input`, `lm-keyboard`, `lm-keyboard-key`, `lm-list`, `lm-map`, `lm-markdown`, `lm-media-player`, `lm-menu`, `lm-menu-item`, `lm-option`, `lm-page-grid`, `lm-pagination`, `lm-panel`, `lm-panel-group`, `lm-panel-zone`, `lm-phone-input`, `lm-popover`, `lm-progress`, `lm-prompt`, `lm-radio`, `lm-radio-group`, `lm-relative-time`, `lm-row`, `lm-scrollbar`, `lm-select`, `lm-skeleton`, `lm-slider`, `lm-sparkline`, `lm-spinner`, `lm-svg-editor`, `lm-switch`, `lm-tab`, `lm-table`, `lm-tabs`, `lm-terminal`, `lm-textarea`, `lm-time-list`, `lm-time-picker`, `lm-timezone-list`, `lm-timezone-picker`, `lm-toast`, `lm-tooltip`, `lm-tree`, `lm-tree-item`, `lm-vector-editor`, `lm-window`.
 - `@lumbre-ui/react` — wrappers React generados desde el Custom Elements Manifest, con props tipadas y eventos `onLm*`.
 - `@lumbre-ui/vue` — wrappers Vue generados desde el Custom Elements Manifest, con slots nativos y eventos `@lm-*`.
+
+## Patrocinio
+
+Lumbre UI se desarrolla en abierto y se mantiene con una gate de CI completo,
+pruebas de accesibilidad y releases en lockstep. Si tu equipo lo usa en
+producción o quieres apoyar el mantenimiento continuo, la accesibilidad y las
+próximas releases, puedes patrocinar el proyecto en
+[GitHub Sponsors](https://github.com/sponsors/janitochvvll2311).
+
+[![Patrocinar Lumbre UI](https://img.shields.io/badge/Patrocinar-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/janitochvvll2311)
 
 ## Licencia
 
