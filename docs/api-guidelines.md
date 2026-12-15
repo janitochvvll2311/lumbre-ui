@@ -169,6 +169,6 @@ A component is done when:
 - [ ] RTL, `prefers-reduced-motion` and both locales are checked.
 - [ ] Responsive behavior is tested in the three viewport modes and a narrow container.
 - [ ] Overlay components are tested in both presentations.
-- [ ] Docs, examples and a playground story exist.
+- [ ] Docs page with default preview, examples and the embedded playground zone exist.
 - [ ] Size budget is present; a changeset is present once release history starts (`1.0.0`).
 - [ ] The console is clean.

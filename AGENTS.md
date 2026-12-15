@@ -14,7 +14,10 @@ lockfile is `bun.lock` and Bun is the only package manager.
 - `packages/react` — React wrappers generated from the Custom Elements Manifest.
 - `packages/vue` — Vue wrappers generated from the Custom Elements Manifest.
 - `packages/router` — router package.
-- `apps/site` — unified documentation and playground site (port 5179). Routes: `/`, `/docs`, `/playground`.
+- `apps/site` — unified documentation site (port 5179). Routes: `/`, `/docs`.
+  Each component docs page embeds its live default preview and configuration
+  playground; the standalone `/playground` route is being retired entry by entry
+  as components complete their DoD in `docs/component-dod.md`.
 - `apps/homepage` — static project homepage deployed to GitHub Pages (no docs/playground).
 
 Normative contracts live in `docs/` (English). `PLAN.md` and ADRs are Spanish.
@@ -39,9 +42,9 @@ bun run pack:check     # bun pm pack --dry-run for every package
 CI (`.github/workflows/ci.yml`) runs all of the above plus `bun audit` and every
 `check:*` script; keep it green before merging.
 
-Playground HMR is intentionally off because mobile browsers suspend the page
-while the file picker is open. Use `bun run --cwd apps/site dev:hmr` only
-on desktop.
+Standalone playground HMR is intentionally off because mobile browsers suspend
+the page while the file picker is open. Use `bun run --cwd apps/site dev:hmr`
+only on desktop.
 
 Browser tests need Playwright engines once:
 `bun x playwright install chromium firefox webkit`. On hosts where Playwright's
@@ -87,11 +90,20 @@ Do not edit these by hand; regenerate and commit them with the source change:
 `check:cem`, `check:docs`, `check:i18n`, `check:react`, `check:vue`, `check:icons`
 and `check:flags` regenerate into the working tree and fail via
 `git diff --exit-code` on drift — commit regenerated output with the source.
+`check:component-dod` validates `docs/component-dod.md` and fails when a
+standalone playground entry whose components completed the manual DoD checklist
+still remains in `PLAYGROUND_GROUPS`.
 
 Adding a public component also means updating the manual entry lists in
 `packages/components/vite.config.ts`, `packages/components/package.json`
 (`exports` and `sideEffects`), `packages/components/src/index.ts`, the docs page,
-the site playground registry/story, and a `.size-limit.json` budget.
+the docs preview/playground mapping (`apps/site/src/docs/previews.ts` and
+`apps/site/src/docs/component-pages.ts`), and a `.size-limit.json` budget.
+Do not add new standalone `/playground` entries: live demos belong in the
+component docs page, and existing standalone entries are removed once their
+components complete the manual DoD checklist. Keep the section module/loader
+while the docs page still embeds it; when `PLAYGROUND_PAGES` is empty, remove
+`/playground` completely.
 
 ## Conventions and gotchas
 

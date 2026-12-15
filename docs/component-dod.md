@@ -116,6 +116,9 @@ playground mappings.
 
 ## Manual audit checklist
 
+Mark a component with `[x]` only after the manual gates are audited. The
+checkbox state is preserved when this file is regenerated.
+
 - [ ] `lm-accordion` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [ ] `lm-alert` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [ ] `lm-badge` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
@@ -202,3 +205,83 @@ playground mappings.
 - [ ] `lm-tree-item` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [ ] `lm-vector-editor` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [ ] `lm-window` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
+
+## Playground retirement
+
+The live playground is part of every component page under `/docs`. The
+standalone `/playground` route is transitional: as soon as all components
+backing one of its entries complete the manual checklist, remove that entry from
+`PLAYGROUND_GROUPS` in `apps/site/src/playground/registry.ts`. Keep the
+section module and loader because the docs page still embeds that section. When
+no entries remain, remove `/playground` and its shell/route completely.
+
+| Standalone playground entry | Gating components | Manual DoD |
+| --- | --- | --- |
+| `icon` | `lm-icon` | 0/1 |
+| `badge` | `lm-badge` | 0/1 |
+| `divider` | `lm-divider` | 0/1 |
+| `scrollbar` | `lm-scrollbar` | 0/1 |
+| `flag` | `lm-flag` | 0/1 |
+| `spinner` | `lm-spinner` | 0/1 |
+| `button` | `lm-button` | 0/1 |
+| `menu` | `lm-menu`, `lm-menu-item` | 0/2 |
+| `context-menu` | — (non-component demo) | removed with `/playground` |
+| `field-form` | `lm-field`, `lm-form` | 0/2 |
+| `input` | `lm-input` | 0/1 |
+| `keyboard` | `lm-keyboard`, `lm-keyboard-key` | 0/2 |
+| `phone-input` | `lm-phone-input` | 0/1 |
+| `textarea` | `lm-textarea` | 0/1 |
+| `checkbox` | `lm-checkbox` | 0/1 |
+| `switch` | `lm-switch` | 0/1 |
+| `radio-group` | `lm-radio`, `lm-radio-group` | 0/2 |
+| `select` | `lm-option`, `lm-select` | 0/2 |
+| `slider` | `lm-slider` | 0/1 |
+| `list` | `lm-list` | 0/1 |
+| `tree` | `lm-tree`, `lm-tree-item` | 0/2 |
+| `table` | `lm-table` | 0/1 |
+| `chart` | `lm-chart` | 0/1 |
+| `map` | `lm-map` | 0/1 |
+| `sparkline` | `lm-sparkline` | 0/1 |
+| `card` | `lm-card` | 0/1 |
+| `empty-state` | `lm-empty-state` | 0/1 |
+| `skeleton` | `lm-skeleton` | 0/1 |
+| `alert` | `lm-alert` | 0/1 |
+| `progress` | `lm-progress` | 0/1 |
+| `format-number` | `lm-format-number` | 0/1 |
+| `format-bytes` | `lm-format-bytes` | 0/1 |
+| `format-date` | `lm-format-date` | 0/1 |
+| `format-relative` | `lm-relative-time` | 0/1 |
+| `format-phone` | `lm-format-phone` | 0/1 |
+| `bitmap-editor` | `lm-bitmap-editor` | 0/1 |
+| `dropzone` | `lm-dropzone` | 0/1 |
+| `file-picker` | `lm-file-picker` | 0/1 |
+| `file-icon` | `lm-file-icon` | 0/1 |
+| `file-preview` | `lm-file-preview` | 0/1 |
+| `image-editor` | `lm-image-editor` | 0/1 |
+| `image-preview` | `lm-image-preview` | 0/1 |
+| `media-player` | `lm-media-player` | 0/1 |
+| `code` | `lm-code` | 0/1 |
+| `editors` | `lm-code-editor`, `lm-editor` | 0/2 |
+| `vector-editor` | `lm-vector-editor` | 0/1 |
+| `svg-editor` | `lm-svg-editor` | 0/1 |
+| `console` | `lm-console` | 0/1 |
+| `prompt` | `lm-prompt` | 0/1 |
+| `terminal` | `lm-terminal` | 0/1 |
+| `markdown` | `lm-markdown` | 0/1 |
+| `layout-primitives` | `lm-column`, `lm-grid`, `lm-row` | 0/3 |
+| `page-grid` | `lm-page-grid` | 0/1 |
+| `breadcrumb` | `lm-breadcrumb`, `lm-breadcrumb-item` | 0/2 |
+| `pagination` | `lm-pagination` | 0/1 |
+| `tabs` | `lm-tab`, `lm-tabs` | 0/2 |
+| `accordion` | `lm-accordion`, `lm-details` | 0/2 |
+| `panels` | `lm-panel`, `lm-panel-group`, `lm-panel-zone` | 0/3 |
+| `popover` | `lm-popover` | 0/1 |
+| `dialog` | `lm-dialog` | 0/1 |
+| `drawer` | `lm-drawer` | 0/1 |
+| `toast` | `lm-toast` | 0/1 |
+| `tooltip` | `lm-tooltip` | 0/1 |
+| `floating-window` | `lm-window` | 0/1 |
+| `pickers` | `lm-calendar`, `lm-color-picker`, `lm-color-swatch`, `lm-date-picker`, `lm-date-range-picker`, `lm-time-list`, `lm-time-picker`, `lm-timezone-list`, `lm-timezone-picker` | 0/9 |
+| `reorderable-list` | — (non-component demo) | removed with `/playground` |
+| `router` | — (non-component demo) | removed with `/playground` |
+| `primitives` | — (non-component demo) | removed with `/playground` |
