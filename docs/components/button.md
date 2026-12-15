@@ -104,7 +104,9 @@ Component properties fall back to semantic tokens, so a theme override at the ap
 - `loading` sets `aria-busy="true"` and blocks activation.
 - Icon-only buttons must set `aria-label`.
 - Focus uses a 2 px ring with a 2 px offset.
-- Respects `prefers-reduced-motion` and `forced-colors`.
+- Uses logical properties so icon/label order follows RTL.
+- Respects `prefers-reduced-motion` (transitions disabled, spinner slows) and
+  `forced-colors` (system border/focus colors).
 
 ## Forms
 

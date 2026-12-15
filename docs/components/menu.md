@@ -129,6 +129,12 @@ another floating surface.
 - After the pointer leaves the trigger, there is a 50 ms grace period. Crossing sibling items during it does not switch or close the submenu.
 - The safe loop between the pointer origin and the submenu surface keeps it open beyond the grace while the pointer travels towards it; leaving the loop closes it.
 - Sheet presentation traps focus and uses the modal backdrop.
+- Layout and submenu placement use logical properties; RTL contexts keep the
+  surface inside the viewport and readable.
+- The surface has no transition when `prefers-reduced-motion: reduce`, and
+  `forced-colors` keeps item outlines and menu borders visible.
+- Menu labels and back actions are localized through `msg()`; no user-facing
+  copy is hardcoded.
 
 ## Related
 

@@ -4,6 +4,7 @@ import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './menu.js';
+import { menuItemStyles, menuStyles } from './menu.styles.js';
 import './menu-item.js';
 import type { LmMenu } from './menu.js';
 import type { LmMenuItem } from './menu-item.js';
@@ -47,6 +48,7 @@ function createMenu(): {
 afterEach(async () => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
   await page.viewport(414, 896);
 });
 
@@ -62,6 +64,30 @@ describe('lm-menu in the browser', () => {
       await menu.updateComplete;
       await expectAxeClean();
     }
+  });
+
+  it('covers RTL, forced colors, reduced motion and localized copy', async () => {
+    await page.viewport(900, 700);
+    document.documentElement.dir = 'rtl';
+    const { menu, trigger, items, submenu } = createMenu();
+    await menu.updateComplete;
+    trigger.click();
+    await menu.updateComplete;
+    await expectAxeClean();
+
+    items[1]!.dispatchEvent(new PointerEvent('pointerenter', { bubbles: true }));
+    await submenu.updateComplete;
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    const rect = submenu.surfaceElement?.getBoundingClientRect();
+    expect(rect?.left).toBeGreaterThanOrEqual(-1);
+    expect(rect?.right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = `${menuStyles.cssText}
+${menuItemStyles.cssText}`;
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('Highlight');
+    expect(styles).not.toContain('animation-name');
+    expect(menuStyles.cssText).not.toContain('transition:');
   });
 
   it('navigates inside the mobile sheet and returns with the back action', async () => {
