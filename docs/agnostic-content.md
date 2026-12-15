@@ -109,7 +109,8 @@ import { typescriptHighlighter } from '@lumbre-ui/components/code/highlighters';
 registerCodeHighlighter(typescriptHighlighter);
 ```
 
-The site does this in `apps/site/src/playground/playground-app.ts` and
+The site does this per playground section in
+`apps/site/src/playground/sections/chart.ts`, `editors.ts` and `code.ts`, plus
 `apps/site/src/docs/code-blocks.ts`. That is the only place where a catalog is
 registered wholesale, and it is application code, not library code.
 

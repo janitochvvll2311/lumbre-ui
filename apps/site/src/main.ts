@@ -7,7 +7,7 @@ const root = document.querySelector<HTMLElement>('#site');
 if (!root) throw new Error('Missing #site root');
 const site: HTMLElement = root;
 
-type Section = 'home' | 'docs' | 'playground' | 'not-found';
+type Section = 'home' | 'docs' | 'not-found';
 
 const DOCS_PREFIXES = ['guides', 'components', 'recipes', 'adr', 'overview', 'reference'];
 
@@ -18,7 +18,6 @@ function currentPath(): string {
 
 function sectionFor(path: string): Section {
   if (path === '/docs' || path.startsWith('/docs/')) return 'docs';
-  if (path === '/playground' || path.startsWith('/playground/')) return 'playground';
   if (path === '/') return 'home';
   return 'not-found';
 }
@@ -35,17 +34,13 @@ function legacyRedirect(path: string): boolean {
 
   const docs =
     raw === '' || DOCS_PREFIXES.some((prefix) => raw === prefix || raw.startsWith(`${prefix}/`));
-  const destination = docs ? '/docs' : '/playground';
+  if (!docs) return false;
 
-  window.location.replace(`${destination}${window.location.hash}`);
+  window.location.replace(`/docs${window.location.hash}`);
   return true;
 }
 
 function topbar(section: Section): TemplateResult {
-  const link = (target: Section, href: string, label: string): TemplateResult => html`
-    <a href=${href} aria-current=${section === target ? 'page' : undefined}>${label}</a>
-  `;
-
   return html`
     <header class="site-topbar">
       <a class="site-brand" href="/">
@@ -53,7 +48,7 @@ function topbar(section: Section): TemplateResult {
         <span>Lumbre UI</span>
       </a>
       <nav aria-label="Site">
-        ${link('docs', '/docs', 'Docs')} ${link('playground', '/playground', 'Playground')}
+        <a href="/docs" aria-current=${section === 'docs' ? 'page' : undefined}>Docs</a>
       </nav>
     </header>
   `;
@@ -63,32 +58,33 @@ function homePage(): TemplateResult {
   return html`
     <main class="site-page home">
       <p class="site-eyebrow">Web components</p>
-      <h1>One site for the library and its playground</h1>
+      <h1>One site for the library and its documentation</h1>
       <p class="site-lead">
         Lumbre UI is a Lit 3 component library with design tokens, adaptive overlays, SSR and
         framework wrappers. Read the guides, inspect the generated API reference, then try every
-        component with live controls.
+        component with live controls on its documentation page.
       </p>
 
       <div class="site-actions">
         <a class="site-button primary" href="/docs">Open the documentation</a>
-        <a class="site-button" href="/playground">Open the playground</a>
+        <a class="site-button" href="/docs#/components/button">Browse components</a>
       </div>
 
       <div class="site-sections">
         <a class="site-card" href="/docs">
           <span class="site-card-kicker">Docs</span>
-          <strong>Guides and API reference</strong>
+          <strong>Guides and component pages</strong>
           <span>
-            Contracts, accessibility, theming, SSR, component pages, recipes and architecture
-            decisions.
+            Contracts, accessibility, theming, SSR, recipes, architecture decisions and embedded
+            live playgrounds.
           </span>
         </a>
-        <a class="site-card" href="/playground">
-          <span class="site-card-kicker">Playground</span>
-          <strong>Live component workbench</strong>
+        <a class="site-card" href="/docs#/reference">
+          <span class="site-card-kicker">Reference</span>
+          <strong>Generated API reference</strong>
           <span>
-            Variants, states, themes and viewport modes with real controls and copyable markup.
+            Attributes, properties, events, slots, parts and CSS custom properties from the Custom
+            Elements Manifest.
           </span>
         </a>
       </div>
@@ -106,13 +102,12 @@ function notFound(): TemplateResult {
       <p class="site-eyebrow">404</p>
       <h1>Page not found</h1>
       <p class="site-lead">
-        There is no page at <code>${window.location.pathname}</code>. The site only exposes the
-        documentation and the playground.
+        There is no page at <code>${window.location.pathname}</code>. The site exposes the
+        documentation at <code>/docs</code>.
       </p>
       <div class="site-actions">
         <a class="site-button primary" href="/">Go home</a>
         <a class="site-button" href="/docs">Documentation</a>
-        <a class="site-button" href="/playground">Playground</a>
       </div>
     </main>
   `;
@@ -184,8 +179,6 @@ async function boot(): Promise<void> {
 
   if (section === 'docs') {
     await import('./docs/docs-app.js');
-  } else if (section === 'playground') {
-    await import('./playground/playground-app.js');
   }
   writeReloadFlag(false);
 }

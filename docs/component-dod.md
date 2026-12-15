@@ -206,18 +206,9 @@ checkbox state is preserved when this file is regenerated.
 - [x] `lm-vector-editor` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 - [x] `lm-window` — keyboard/focus, screen reader/ARIA, RTL, reduced motion, forced colors, locales, visual states and responsive viewports.
 
-## Playground retirement
+## Playground
 
-The live playground is part of every component page under `/docs`. The
-standalone `/playground` route is transitional: as soon as all components
-backing one of its entries complete the manual checklist, remove that entry from
-`PLAYGROUND_GROUPS` in `apps/site/src/playground/registry.ts`. Keep the
-section module and loader because the docs page still embeds that section. When
-no entries remain, remove `/playground` and its shell/route completely.
-
-| Standalone playground entry | Gating components | Manual DoD |
-| --- | --- | --- |
-| `context-menu` | — (non-component demo) | removed with `/playground` |
-| `reorderable-list` | — (non-component demo) | removed with `/playground` |
-| `router` | — (non-component demo) | removed with `/playground` |
-| `primitives` | — (non-component demo) | removed with `/playground` |
+The standalone `/playground` route has been removed. Live configuration
+playgrounds are embedded in each component page under `/docs`, mapped in
+`apps/site/src/docs/component-pages.ts` and loaded lazily through
+`apps/site/src/playground/loaders.ts`.
