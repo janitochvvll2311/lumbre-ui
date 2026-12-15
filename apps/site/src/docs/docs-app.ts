@@ -1,10 +1,12 @@
 import { html, nothing, render, type TemplateResult } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import './styles.css';
+import '../playground/sections.css';
 import { components, type ApiRow, type ComponentDoc } from './generated/manifest.js';
 import { groups, pages, type DocPage } from './generated/docs.js';
 import { renderMarkdown } from './markdown.js';
 import { hydrateCodeBlocks } from './code-blocks.js';
+import { componentSlugOf, injectComponentSlots, mountComponentPage } from './component-pages.js';
 
 const REPOSITORY = 'https://github.com/lumbre-ui/lumbre-ui';
 const root = document.querySelector<HTMLElement>('#app');
@@ -155,10 +157,13 @@ function editLink(page: DocPage): TemplateResult {
 function docPage(page: DocPage): TemplateResult {
   const tag = [...tagToSlug.entries()].find(([, slug]) => slug === page.slug)?.[0];
   const component = tag ? componentByTag.get(tag) : undefined;
+  const slug = componentSlugOf(page.slug);
+  const rendered = renderMarkdown(page);
+  const markdown = slug ? injectComponentSlots(rendered) : rendered;
 
   return html`
     <article class="doc">
-      <div class="markdown">${unsafeHTML(renderMarkdown(page))}</div>
+      <div class="markdown">${unsafeHTML(markdown)}</div>
       ${
         component
           ? html`
@@ -341,8 +346,11 @@ function filterNavigation(input: HTMLInputElement): void {
   }
 }
 
+let pageToken = 0;
+
 function renderApp(): void {
   const route = readRoute();
+  const token = ++pageToken;
 
   document.title =
     route.slug === 'home' ? 'Docs — Lumbre UI' : `${titleOf(route)} — Lumbre UI Docs`;
@@ -366,9 +374,27 @@ function renderApp(): void {
   const main = app.querySelector('main');
   if (main) hydrateCodeBlocks(main, { page: route.slug });
 
+  const page = pageBySlug.get(route.slug);
+  const componentSlug = page ? componentSlugOf(page.slug) : undefined;
+  const mounted =
+    main && page && componentSlug
+      ? mountComponentPage(main, componentSlug, () => token === pageToken).catch((error) => {
+          if (token !== pageToken) return;
+          console.error(`[docs] Failed to mount "${page.slug}".`, error);
+          const previewSlot = main.querySelector<HTMLElement>('[data-component-preview]');
+          if (previewSlot) {
+            previewSlot.innerHTML =
+              '<p class="muted">This example could not be loaded. Check the console and reload.</p>';
+          }
+        })
+      : Promise.resolve();
+
   if (route.anchor) {
-    requestAnimationFrame(() => {
-      document.getElementById(route.anchor ?? '')?.scrollIntoView();
+    void mounted.then(() => {
+      if (token !== pageToken) return;
+      requestAnimationFrame(() => {
+        document.getElementById(route.anchor ?? '')?.scrollIntoView();
+      });
     });
   } else {
     window.scrollTo({ top: 0 });

@@ -37,6 +37,7 @@ const GUIDE_ORDER = [
   'form-controls.md',
   'framework-tabs.md',
   'component-catalog.md',
+  'component-dod.md',
   'visual-direction.md',
 ];
 

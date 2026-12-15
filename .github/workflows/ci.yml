@@ -67,6 +67,9 @@ jobs:
       - name: Check docs manifest
         run: bun run check:docs
 
+      - name: Check component DoD checklist
+        run: bun run check:component-dod
+
       - name: Check i18n
         run: bun run check:i18n
 

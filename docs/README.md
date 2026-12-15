@@ -21,6 +21,7 @@ The same pages are published by `apps/site` (`bun run dev`, route `/docs`), whic
 ## Guides
 
 - [Component catalog](./component-catalog.md) — usage, composition and keep/drop review.
+- [Component DoD checklist](./component-dod.md) — evidence matrix and manual audit checklist for every public custom element.
 - [Markdown conformance](./markdown-conformance.md) — L1 scope and the L2/L3 roadmap.
 - [Table ↔ cards recipe](./recipes/table-cards.md) — responsive switch from a table to cards.
 - [REPL recipe](./recipes/repl.md) — prompt, console and an injected evaluator.
@@ -37,6 +38,7 @@ The same pages are published by `apps/site` (`bun run dev`, route `/docs`), whic
 - [Alert](./components/alert.md)
 - [Badge](./components/badge.md)
 - [Breadcrumb](./components/breadcrumb.md)
+- [Breadcrumb item](./components/breadcrumb-item.md)
 - [Button](./components/button.md)
 - [Calendar](./components/calendar.md)
 - [Card](./components/card.md)
@@ -67,9 +69,11 @@ The same pages are published by `apps/site` (`bun run dev`, route `/docs`), whic
 - [Icon](./components/icon.md)
 - [Input](./components/input.md)
 - [Keyboard](./components/keyboard.md)
+- [Keyboard key](./components/keyboard-key.md)
 - [List](./components/list.md)
 - [Markdown](./components/markdown.md)
 - [Menu](./components/menu.md)
+- [Menu item](./components/menu-item.md)
 - [Option](./components/option.md)
 - [Page grid](./components/page-grid.md)
 - [Pagination](./components/pagination.md)
@@ -92,6 +96,7 @@ The same pages are published by `apps/site` (`bun run dev`, route `/docs`), whic
 - [Switch](./components/switch.md)
 - [Table](./components/table.md)
 - [Tabs](./components/tabs.md)
+- [Tab](./components/tab.md)
 - [Terminal](./components/terminal.md)
 - [Textarea](./components/textarea.md)
 - [Time list](./components/time-list.md)
@@ -101,6 +106,7 @@ The same pages are published by `apps/site` (`bun run dev`, route `/docs`), whic
 - [Toast](./components/toast.md)
 - [Tooltip](./components/tooltip.md)
 - [Tree](./components/tree.md)
+- [Tree item](./components/tree-item.md)
 - [Window](./components/window.md)
 
 ## Design
