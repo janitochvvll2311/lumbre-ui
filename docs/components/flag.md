@@ -72,6 +72,8 @@ the center.
 - Without `label`, the flag is decorative and hidden from assistive technology.
 - With `label`, it renders `role="img"` and the given accessible name.
 - Use the country name as visible text when the flag is part of a row or list.
+- The flag is not focusable or interactive and has no motion; `forced-colors` keeps an outline and placeholder text visible.
+- The placeholder uses uppercase LATAM-neutral country codes and needs no localized copy.
 
 ## Assets
 

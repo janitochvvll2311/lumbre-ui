@@ -23,6 +23,8 @@ function createScrollbar(): LmScrollbar {
 
 afterEach(() => {
   document.body.replaceChildren();
+  document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
 });
 
 describe('lm-scrollbar in the browser', () => {
@@ -41,10 +43,37 @@ describe('lm-scrollbar in the browser', () => {
     expect(viewport.scrollTop).toBeGreaterThan(0);
   });
 
-  it('has no axe violations', async () => {
+  it('supports Home/End, ignores keys when not focusable and follows RTL', async () => {
     const scrollbar = createScrollbar();
     await scrollbar.updateComplete;
-    await expectAxeClean();
+    const viewport = scrollbar.shadowRoot?.querySelector<HTMLElement>('[part="viewport"]');
+    if (!viewport) throw new Error('Missing viewport');
+
+    viewport.focus();
+    await userEvent.keyboard('{End}');
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    expect(viewport.scrollTop).toBeGreaterThan(0);
+
+    await userEvent.keyboard('{Home}');
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    expect(viewport.scrollTop).toBe(0);
+
+    scrollbar.focusable = false;
+    await scrollbar.updateComplete;
+    expect(viewport.tabIndex).toBe(-1);
+
+    document.documentElement.dir = 'rtl';
+    await scrollbar.updateComplete;
+    expect(getComputedStyle(viewport).direction).toBe('rtl');
+  });
+
+  it('has no axe violations in both themes', async () => {
+    const scrollbar = createScrollbar();
+    await scrollbar.updateComplete;
+    for (const theme of ['light', 'dark'] as const) {
+      document.documentElement.dataset.lmTheme = theme;
+      await expectAxeClean();
+    }
   });
 
   it('defines native scrollbar theming for both engines', () => {
@@ -52,5 +81,8 @@ describe('lm-scrollbar in the browser', () => {
     expect(styles).toContain('scrollbar-color');
     expect(styles).toContain('::-webkit-scrollbar');
     expect(styles).toContain('scrollbar-gutter');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).not.toContain('animation');
+    expect(styles).not.toContain('transition');
   });
 });

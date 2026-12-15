@@ -52,7 +52,8 @@ import '@lumbre-ui/components/divider';
 
 - The host exposes `role="separator"` and `aria-orientation` matching `vertical`.
 - `decorative` switches the role to `presentation` and removes the orientation.
-- The line uses `CanvasText` in `forced-colors`.
+- The line uses logical borders, so horizontal and vertical dividers follow RTL direction.
+- The line uses `CanvasText` in `forced-colors` and has no motion.
 
 ## Related
 

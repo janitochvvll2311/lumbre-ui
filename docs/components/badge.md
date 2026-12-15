@@ -58,6 +58,7 @@ import '@lumbre-ui/components/badge';
 - Do not use color alone to convey status: include text.
 - Badges are not focusable or clickable. Use a button or link when the label needs an action.
 - Solid tones use the light/dark pairing from the token palette to keep text contrast.
+- The badge has no animation or transitions; `forced-colors` keeps its border visible.
 
 ## Related
 
