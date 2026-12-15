@@ -64,6 +64,17 @@ import '@lumbre-ui/components/format-date';
 
 The component renders plain text. It does not change semantics or focus.
 
+- Dates, weekdays, months, eras and time-zone names are localized with
+  `Intl.DateTimeFormat` using the active Lumbre locale or the `locale` override;
+  locale changes re-render the value.
+- `hour-format`, `time-zone` and the selected date parts are applied before
+  formatting, while invalid dates render an empty string.
+- The host is inline and non-focusable with `white-space: nowrap`, keeping a
+  formatted date together on narrow and RTL layouts.
+- The component adds no colors, animations or transitions: inherited text color
+  works in forced-colors mode and reduced motion needs no override. There is no
+  hardcoded copy beyond `Intl` output.
+
 ## Related
 
 - [Relative time](./relative-time.md)

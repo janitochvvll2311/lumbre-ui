@@ -52,6 +52,16 @@ import '@lumbre-ui/components/format-number';
 
 The component renders plain text. It does not change semantics or focus.
 
+- Output is localized with `Intl.NumberFormat` using the active Lumbre locale
+  or the `locale` override; switching the active locale re-renders the value.
+- No copy is hardcoded by the component, so number/currency text follows the
+  selected locale.
+- The host is inline, non-focusable and `white-space: nowrap`, keeping the
+  formatted value together on mobile and in RTL contexts.
+- The component adds no colors, animations or transitions: inherited text color
+  works in forced-colors mode and reduced motion needs no override. Invalid
+  options or a currency format without a currency render an empty string.
+
 ## Related
 
 - [Format bytes](./format-bytes.md)

@@ -49,6 +49,17 @@ import '@lumbre-ui/components/format-bytes';
 The component renders plain text in the light accessible tree. It does not
 change semantics or focus.
 
+- Byte and bit unit names are localized with `Intl.NumberFormat` using the
+  active Lumbre locale or the `locale` override; locale changes re-render the
+  value.
+- The host is inline and non-focusable with `white-space: nowrap`, so compact
+  values stay together in narrow and RTL layouts.
+- The component adds no colors, animations or transitions: inherited text color
+  works in forced-colors mode and reduced motion needs no override. Invalid
+  values render an empty string.
+- There is no hardcoded copy; all labels come from the locale's unit
+  formatting.
+
 ## Related
 
 - [Format number](./format-number.md)

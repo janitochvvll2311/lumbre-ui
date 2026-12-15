@@ -20,33 +20,6 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
     ],
   },
   {
-    id: 'formats',
-    title: 'Formatos',
-    pages: [
-      {
-        id: 'format-number',
-        title: 'Format number',
-        description: 'Números, porcentajes y moneda.',
-      },
-      {
-        id: 'format-bytes',
-        title: 'Format bytes',
-        description: 'Tamaños legibles en bytes y bits.',
-      },
-      { id: 'format-date', title: 'Format date', description: 'Fechas localizadas.' },
-      {
-        id: 'format-relative',
-        title: 'Format relative time',
-        description: 'Tiempo relativo localizado.',
-      },
-      {
-        id: 'format-phone',
-        title: 'Format phone',
-        description: 'Teléfonos nacionales, internacionales, E.164 y RFC 3966.',
-      },
-    ],
-  },
-  {
     id: 'files',
     title: 'Ficheros y media',
     pages: [

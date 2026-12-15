@@ -80,6 +80,16 @@ isPhoneNumber('+34 600 123 456');
 
 The component renders plain text. It does not change semantics or focus.
 
+- Formatting follows international numbering-plan rules rather than locale
+  copy: `e164` and `rfc3966` are canonical across locales, and national/
+  international grouping comes from the numbering plan.
+- Unparseable values are rendered as provided, trimmed; an empty value renders
+  empty text.
+- The host is inline and non-focusable with `white-space: nowrap`, keeping the
+  number together on narrow and RTL layouts.
+- The component adds no colors, animations or transitions: inherited text color
+  works in forced-colors mode and reduced motion needs no override.
+
 ## Related
 
 - [Format number](./format-number.md)
