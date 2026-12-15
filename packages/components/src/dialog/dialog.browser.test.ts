@@ -32,6 +32,12 @@ function deepActive(): Element | null {
   return active;
 }
 
+async function finishAnimations(element: Element): Promise<void> {
+  await Promise.all(
+    element.getAnimations().map((animation) => animation.finished.catch(() => undefined)),
+  );
+}
+
 afterEach(() => {
   document.body.replaceChildren();
   document.body.style.overflow = '';
@@ -162,6 +168,8 @@ describe('lm-dialog in the browser', () => {
     dialog.show();
     await dialog.updateComplete;
 
+    const native = dialog.shadowRoot?.querySelector('dialog') as HTMLDialogElement;
+    await finishAnimations(native);
     await expectAxeClean();
   });
 
@@ -196,6 +204,7 @@ describe('lm-dialog in the browser', () => {
     expect(styles).toContain('CanvasText');
     expect(styles).toContain('Highlight');
     expect(styles).toContain("data-layout='fullscreen'");
+    await finishAnimations(native);
     await expectAxeClean();
     await userEvent.keyboard('{Escape}');
     await dialog.updateComplete;

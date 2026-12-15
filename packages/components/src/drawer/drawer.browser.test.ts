@@ -10,6 +10,12 @@ import './drawer.js';
 import type { LmDrawer } from './drawer.js';
 import { drawerStyles } from './drawer.styles.js';
 
+async function finishAnimations(element: Element): Promise<void> {
+  await Promise.all(
+    element.getAnimations().map((animation) => animation.finished.catch(() => undefined)),
+  );
+}
+
 function createDrawer(): { drawer: LmDrawer; trigger: HTMLButtonElement } {
   const main = document.createElement('main');
   const trigger = document.createElement('button');
@@ -115,6 +121,8 @@ describe('lm-drawer in the browser', () => {
     drawer.show();
     await drawer.updateComplete;
 
+    const native = drawer.shadowRoot?.querySelector('dialog') as HTMLDialogElement;
+    await finishAnimations(native);
     await expectAxeClean();
   });
 
@@ -157,7 +165,7 @@ describe('lm-drawer in the browser', () => {
     );
     expect(drawer.matches(':dir(rtl)')).toBe(true);
     const native = drawer.shadowRoot?.querySelector('dialog') as HTMLDialogElement;
-    await new Promise((resolve) => setTimeout(resolve, 250));
+    await finishAnimations(native);
     const rect = native.getBoundingClientRect();
     expect(rect.left).toBeGreaterThanOrEqual(-1);
     expect(rect.right).toBeLessThanOrEqual(window.innerWidth + 1);
