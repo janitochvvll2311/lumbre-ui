@@ -86,7 +86,10 @@ for (const tag of sortedTags) {
   );
   const browserFiles = testFiles.filter((file) => file.endsWith('.browser.test.ts'));
   const browser = browserFiles.length > 0;
-  const axe = browserFiles.some((file) => read(join(sourceDir, file)).includes('expectAxeClean'));
+  const axe = browserFiles.some((file) => {
+    const source = read(join(sourceDir, file));
+    return source.includes('expectAxeClean') || source.includes('axe.run');
+  });
   const ssr = ssrFixtureSource.includes(`tag: '${tag}'`);
   const ownBudget = sizeBudgets.has(tag);
   const parentTag = `lm-${basename(sourceDir)}`;
@@ -167,7 +170,7 @@ manual box means the audit still needs a human pass before \`1.0\`.
 | Playground | Configuration playground mapped in \`apps/site/src/docs/component-pages.ts\` and rendered before related links. |
 | Unit | Unit test file next to the component source. |
 | Browser | Browser test file next to the component source. |
-| Axe | Browser test runs \`expectAxeClean()\`. |
+| Axe | Browser test runs \`expectAxeClean()\` or \`axe.run()\`. |
 | SSR | Fixture entry in \`test-utils/ssr-fixture-manifest.ts\`. |
 | Size | Budget in \`.size-limit.json\` (subcomponents may inherit the parent entry budget). |
 | Wrappers | React and Vue wrappers generated for the element. |

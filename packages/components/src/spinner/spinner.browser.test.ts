@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { expectAxeClean } from '@test-utils/axe';
+import '@lumbre-ui/tokens/tokens.css';
+import '@lumbre-ui/tokens/base.css';
 import './spinner.js';
 import type { LmSpinner } from './spinner.js';
 
@@ -40,5 +43,22 @@ describe('lm-spinner localization', () => {
 
     expect(ariaLabel(spinner)).toBe('Guardando');
     await configureLumbreLocalization({ locale: 'en' });
+  });
+});
+
+describe('lm-spinner axe coverage', () => {
+  it('has no axe violations in both themes and sizes', async () => {
+    const spinner = createSpinner();
+    spinner.label = 'Loading accounts';
+    await spinner.updateComplete;
+    for (const theme of ['light', 'dark'] as const) {
+      document.documentElement.dataset.lmTheme = theme;
+      for (const size of ['sm', 'md', 'lg'] as const) {
+        spinner.size = size;
+        await spinner.updateComplete;
+        await expectAxeClean();
+      }
+    }
+    document.documentElement.removeAttribute('data-lm-theme');
   });
 });
