@@ -5,6 +5,7 @@ import { html, type TemplateResult } from 'lit';
 import { render } from '@lit-labs/ssr';
 import { collectResultSync } from '@lit-labs/ssr/lib/render-result.js';
 import { resetIdCounter } from '@lumbre-ui/core';
+import { stripHtmlComments } from '@test-utils/ssr';
 import { SSR_FIXTURES } from '@test-utils/ssr-fixtures';
 import { registerChartRenderer, unregisterChartRenderer } from './chart/chart-renderer.js';
 import { lineChartRenderer } from './chart/renderers/xy/index.js';
@@ -62,7 +63,8 @@ describe('SSR smoke test', () => {
     expect(first).toContain('Alpha');
   });
 
-  it('renders the code editor value in the server markup', () => {    const fixture = SSR_FIXTURES['code-editor'];
+  it('renders the code editor value in the server markup', () => {
+    const fixture = SSR_FIXTURES['code-editor'];
     if (!fixture) throw new Error('Missing code-editor fixture');
     const output = collectResultSync(render(fixture.template));
 
@@ -94,7 +96,7 @@ describe('SSR smoke test', () => {
 
     expect(output).toContain('role="combobox"');
     expect(output).toContain('aria-expanded="false"');
-    const text = output.replace(/<!--[\s\S]*?-->/g, '');
+    const text = stripHtmlComments(output);
     expect(text).toMatch(/value-fallback[^>]*>\s*a\s*</);
     expect(output).not.toContain('Select an option');
     expect(output).not.toContain('role="listbox"');

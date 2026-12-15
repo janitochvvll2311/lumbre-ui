@@ -96,7 +96,7 @@ playground mappings.
 | `lm-slider` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-sparkline` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-spinner` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
-| `lm-svg-editor` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |
+| `lm-svg-editor` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 16 kB | ✓ | — |
 | `lm-switch` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-tab` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB (parent) | ✓ | — |
 | `lm-table` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |

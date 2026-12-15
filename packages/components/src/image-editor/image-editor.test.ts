@@ -71,6 +71,33 @@ describe('lm-image-editor', () => {
     });
   });
 
+  it('distinguishes custom crops and lets the selector restore a preset', async () => {
+    const editor = createEditor();
+    await editor.updateComplete;
+    editor.setCrop({ x: 0.1, y: 0.1, width: 0.5, height: 0.5 });
+    await editor.updateComplete;
+    const select = editor.shadowRoot?.querySelector<HTMLSelectElement>('[part~="crop"] select');
+    expect(select?.value).toBe('custom');
+
+    if (select) {
+      select.value = 'full';
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    await editor.updateComplete;
+    expect(editor.value.crop).toEqual({ x: 0, y: 0, width: 1, height: 1 });
+    expect(select?.value).toBe('full');
+  });
+
+  it('disables adjustment sliders when there is no image source', async () => {
+    const editor = createEditor();
+    editor.value = { src: '' };
+    await editor.updateComplete;
+    for (const part of ['zoom', 'brightness', 'contrast', 'saturation']) {
+      const input = editor.shadowRoot?.querySelector<HTMLInputElement>(`[part~="${part}"] input`);
+      expect(input?.disabled).toBe(true);
+    }
+  });
+
   it('shows empty, unsafe and failed states and respects readonly', async () => {
     const editor = createEditor();
     editor.value = { src: '' };

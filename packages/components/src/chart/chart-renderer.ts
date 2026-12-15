@@ -35,6 +35,8 @@ export type ChartMark =
       startAngle: number;
       endAngle: number;
       series: number;
+      /** Overrides the series fill; used by polar slices. */
+      fill?: string;
     };
 
 /** Deterministic output of a renderer. Never contains markup or text. */
@@ -65,6 +67,8 @@ export interface ChartHit {
   series: number;
   /** Point index inside the series. */
   index: number;
+  /** Data-space x value of the hit point. */
+  dataX?: number;
   value: number;
   /** Position in frame coordinates. */
   x: number;

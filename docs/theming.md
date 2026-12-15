@@ -53,7 +53,7 @@ Use kebab-case and no abbreviations beyond the established scale names.
   - `tokens.js` and `tokens.d.ts` with typed values.
   - Documentation tables generated from the same source.
 - The build validates references and fails on missing tokens.
-- Tokens are reviewed like code; changes need a changeset once release history starts (`1.0.0`).
+- Tokens are reviewed like code; changes need a changeset once changeset enforcement is enabled after `1.0.0`.
 
 ## 5. Light and dark
 

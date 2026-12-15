@@ -71,6 +71,9 @@ describe('lm-color-swatch in the browser', () => {
       swatch.shadowRoot?.querySelector('[part="swatch"]')?.getBoundingClientRect().width,
     ).toBeGreaterThan(32);
     expect(Number.parseFloat(getComputedStyle(swatch).opacity)).toBeLessThan(1);
+    expect(swatch.shadowRoot?.querySelector('[part="swatch"]')?.getAttribute('aria-disabled')).toBe(
+      'true',
+    );
 
     const styles = colorSwatchStyles.cssText;
     expect(styles).toContain('forced-colors: active');

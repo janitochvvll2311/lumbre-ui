@@ -83,6 +83,12 @@ export class LmField extends LumbreElement {
     this.htmlFor = '';
   }
 
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.wireLabel();
+    this.wireControl();
+  }
+
   override disconnectedCallback(): void {
     this.labelElement?.removeEventListener('click', this.handleLabelClick);
     this.labelElement

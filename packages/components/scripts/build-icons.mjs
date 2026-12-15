@@ -6,9 +6,25 @@ const outputPath = fileURLToPath(
   new globalThis.URL('../src/icon/icons.generated.ts', import.meta.url),
 );
 
+function stripComments(value) {
+  let output = '';
+  let cursor = 0;
+  while (cursor < value.length) {
+    const start = value.indexOf('<!--', cursor);
+    if (start === -1) {
+      output += value.slice(cursor);
+      break;
+    }
+    output += value.slice(cursor, start);
+    const end = value.indexOf('-->', start + 4);
+    if (end === -1) break;
+    cursor = end + 3;
+  }
+  return output;
+}
+
 function normalize(svg) {
-  return svg
-    .replace(/<!--[\s\S]*?-->/g, '')
+  return stripComments(svg)
     .replace(/<\?xml[^>]*\?>/g, '')
     .replace(/\sxmlns="[^"]*"/, '')
     .replace(/\sclass="[^"]*"/, '')

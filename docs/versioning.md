@@ -4,7 +4,7 @@ Status: **normative**. All packages move together.
 
 ## 1. Packages
 
-`@lumbre-ui/tokens`, `@lumbre-ui/core`, `@lumbre-ui/components`, `@lumbre-ui/icons`, `@lumbre-ui/react` and `@lumbre-ui/vue` share a single version. A change in one package bumps all of them.
+`@lumbre-ui/tokens`, `@lumbre-ui/core`, `@lumbre-ui/router`, `@lumbre-ui/components`, `@lumbre-ui/react` and `@lumbre-ui/vue` share a single version. A change in one package bumps all of them.
 
 Why: the packages are tightly coupled, and independent versions create a compatibility matrix the team cannot maintain.
 
@@ -28,9 +28,13 @@ Changes to these surfaces follow SemVer. Internal DOM, classes, controllers and 
 
 ## 4. Changesets
 
-Current policy: **changesets and generated changelogs are deferred until `1.0.0`**. Before that, PRs do not add `.changeset` entries; the version is bumped manually in lockstep for each published `0.x` release and the API may change without a migration note. `.changeset` keeps only its configuration until `1.0.0`.
+Current policy: **changesets and generated changelogs are deferred**. PRs do
+not add `.changeset` entries yet; `.changeset` keeps only its configuration.
+The version is bumped manually in lockstep in release PRs and published through
+the Release workflow. Changeset enforcement (PR check, automated version bumps
+and changelog generation) is planned as a post-`1.0.0` follow-up.
 
-From `1.0.0` onward:
+When changesets are enabled after `1.0.0`:
 
 - Every PR with a user-visible change includes a changeset.
 - Types: `patch`, `minor`, `major`.
@@ -53,21 +57,9 @@ The flow is documented in [release.md](./release.md):
 5. Install the published packages in a clean directory.
 6. Create and push the `vX.Y.Z` tag.
 
-From `1.0.0` onward Changesets will also generate the version bump and changelog.
-The equivalent local scripts are:
-
-```json
-{
-  "scripts": {
-    "version-packages": "changeset version && bun update",
-    "pack-packages": "for dir in packages/*; do (cd \"$dir\" && bun pm pack --destination ../../.pack); done",
-    "publish-packages": "for tgz in .pack/*.tgz; do npm publish \"$tgz\" --provenance --access public; done",
-    "release": "bun run build && bun run pack-packages && bun run publish-packages && changeset tag"
-  }
-}
-```
-
-`bun pm pack` is the step that replaces `workspace:*` with the real version; npm CLI is only the publishing client.
+Version bumps and release notes are manual until changeset automation is
+enabled after `1.0.0`. `bun pm pack` is the step that replaces `workspace:*`
+with the real version; npm CLI is only the publishing client.
 
 Releases are on demand, not on a fixed calendar.
 
@@ -121,7 +113,7 @@ A breaking change requires:
 
 **Bun and provenance:** `bun publish` does not support npm OIDC or provenance as of Bun 1.4.x. The release job therefore packs with `bun pm pack` and publishes the tarballs with npm CLI. This keeps Bun as the package manager and the toolchain, while npm CLI is only the publishing client.
 
-**Private repository limitation:** npm only generates provenance from public repositories. While this repository is private, publish with `bun publish --recursive` and a scoped token (or `npm publish --no-provenance`); enable OIDC and provenance when the repository becomes public. `bun publish --recursive` resolves `workspace:*` and skips private or already-published packages.
+**Provenance:** npm only generates provenance from public repositories. The repository is public and the Release workflow publishes with npm OIDC and provenance; no long-lived token is stored in the repository.
 
 ## 12. Hotfixes
 

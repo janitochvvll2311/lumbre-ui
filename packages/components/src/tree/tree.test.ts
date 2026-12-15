@@ -85,6 +85,38 @@ describe('lm-tree', () => {
     expect(document.activeElement).toBe(child);
   });
 
+  it('skips disabled items during keyboard navigation', async () => {
+    const tree = document.createElement('lm-tree') as LmTree;
+    tree.label = 'Files';
+    tree.innerHTML = `
+      <lm-tree-item value="root" label="root" expanded>
+        <lm-tree-item value="disabled" label="disabled" disabled></lm-tree-item>
+        <lm-tree-item value="child" label="child"></lm-tree-item>
+      </lm-tree-item>
+      <lm-tree-item value="last" label="last"></lm-tree-item>
+    `;
+    document.body.append(tree);
+    await tree.updateComplete;
+    const root = tree.querySelector('lm-tree-item[value="root"]') as LmTreeItem;
+    const child = tree.querySelector('lm-tree-item[value="child"]') as LmTreeItem;
+    const last = tree.querySelector('lm-tree-item[value="last"]') as LmTreeItem;
+    const disabled = tree.querySelector('lm-tree-item[value="disabled"]') as LmTreeItem;
+
+    root.focus();
+    root.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    await tree.updateComplete;
+    expect(document.activeElement).toBe(child);
+    expect(disabled.tabIndex).toBe(-1);
+
+    child.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    await tree.updateComplete;
+    expect(document.activeElement).toBe(last);
+
+    last.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    await tree.updateComplete;
+    expect(document.activeElement).toBe(root);
+  });
+
   it('emits lm-expand for lazy nodes', async () => {
     const tree = document.createElement('lm-tree') as LmTree;
     tree.innerHTML = '<lm-tree-item value="lazy" label="Lazy" has-children></lm-tree-item>';

@@ -24820,7 +24820,7 @@
               }
             }
           ],
-          "description": "Returns the preset key matching a crop rectangle, or `full` for custom crops."
+          "description": "Returns the preset key matching a crop rectangle, or `custom` for other crops."
         },
         {
           "kind": "function",
@@ -29742,6 +29742,24 @@
               "default": "0"
             },
             {
+              "kind": "field",
+              "name": "lastQualityRequest",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "isFullscreen",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
               "kind": "method",
               "name": "mediaElement",
               "privacy": "private",
@@ -29951,6 +29969,11 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "field",
+              "name": "handleFullscreenChange",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -51043,11 +51066,29 @@
             },
             {
               "kind": "method",
-              "name": "firstChildItem",
+              "name": "firstEnabledChildItem",
               "privacy": "private",
               "return": {
                 "type": {
                   "text": "LmTreeItem | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "LmTreeItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "parentOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LmTreeItem | undefined"
                 }
               },
               "parameters": [

@@ -14,7 +14,7 @@ Shoelace es MIT, así que legalmente se podría forkear o portar código. Sin em
 
 Lumbre se implementa desde cero. Shoelace se usa como referencia conceptual y de UX —patrones de API, enfoque de accesibilidad, organización de componentes y documentación—, pero no se copia ni se adapta su código.
 
-`THIRD_PARTY_NOTICES.md` se reserva para dependencias reales: Lit, Lucide, `@floating-ui/dom`, etc.
+`THIRD_PARTY_NOTICES.md` se reserva para dependencias reales como Lit, `@lit/localize`, `libphonenumber-js` o `urlpattern-polyfill`.
 
 ## Alternativas consideradas
 

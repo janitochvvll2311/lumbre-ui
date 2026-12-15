@@ -89,7 +89,8 @@ days or it expires. Do not configure it long before a release.
 The workflow:
 
 - verifies it runs from `main` and that all versions match;
-- runs typecheck, unit tests, build and the size budget;
+- runs lint, typecheck, unit and browser tests, build, the `check:*` drift
+  checks and the size budget;
 - packs in dependency order with `bun pm pack`;
 - publishes each tarball with `npm publish --provenance` using OIDC;
 - checks that `latest` (or the chosen tag) points at the released version.
@@ -130,9 +131,11 @@ git push origin vX.Y.Z
 ## Release history
 
 `0.1.0` was published manually with the scoped npm token while the repository
-was private. `0.1.1` was the first release from the OIDC workflow: all five
-packages were published with provenance and the SLSA attestations were verified
-in the registry.
+was private. `0.1.1` was the first release from the OIDC workflow: `tokens`,
+`core`, `router`, `components` and `react` were published with provenance and
+the SLSA attestations were verified in the registry. `@lumbre-ui/vue` completed
+its first manual `0.1.1` publish and trusted-publisher setup after that, so all
+six packages are now published in lockstep at `0.1.1` with OIDC.
 
 The manual token path is retired. Do not add the token to CI and do not use it
 for new releases.

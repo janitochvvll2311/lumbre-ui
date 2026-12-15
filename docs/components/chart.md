@@ -258,10 +258,12 @@ series.
 | `table`       | The visually hidden data table        |
 | `message`     | Empty, loading or unsupported message |
 
-Component tokens: `--lm-chart-aspect-ratio`, `--lm-chart-animation-ms`, `--lm-chart-height`,
+Component tokens: `--lm-chart-aspect-ratio`, `--lm-chart-animation-ms`,
 `--lm-chart-gap`, `--lm-chart-fg`, `--lm-chart-font`, `--lm-chart-grid`,
-`--lm-chart-axis`, `--lm-chart-surface`, `--lm-chart-swatch-color` and
-`--lm-chart-series-1` … `--lm-chart-series-6` via the `color.chart.*` tokens.
+`--lm-chart-axis`, `--lm-chart-surface` and `--lm-chart-swatch-color`. Series
+colors use the `color.chart.*` tokens (`--lm-color-chart-1` …
+`--lm-color-chart-6`). Pie and donut slices cycle through the chart palette and
+their legend entries use the same per-slice colors.
 
 ## Tooltip
 
@@ -373,12 +375,6 @@ tiles, pan and zoom is a separate element; see
 
 ## Next increments
 
-- **Tooltip and legend toggling.** `hitTest()` is already part of the contract
-  and used by tests but not yet wired to a pointer surface; the tooltip will be
-  an enhancement on top of the table, never its replacement.
-- **Geographic charts.** A `geo` renderer plus opt-in projections in
-  `chart/projections`; an interactive map with tiles, pan and zoom stays a
-  separate element, as [ADR 0008](../adr/0008-graficos-extensibles.md) explains.
 - **Extra scales.** Time and logarithmic axes register through
   `registerChartScale`, so the renderer contract does not change.
 

@@ -37,6 +37,9 @@ Lazy node:
 
 | Attribute      | Property      | Type      | Default | Description                                       |
 | -------------- | ------------- | --------- | ------- | ------------------------------------------------- |
+| `value`        | `value`       | `string`  | `""`    | Value identifying the node                        |
+| `label`        | `label`       | `string`  | `""`    | Node label                                        |
+| `disabled`     | `disabled`    | `boolean` | `false` | Disables the node                                 |
 | `expanded`     | `expanded`    | `boolean` | `false` | Whether the node is expanded                      |
 | `has-children` | `hasChildren` | `boolean` | `false` | Whether the node may have children not loaded yet |
 | `selected`     | `selected`    | `boolean` | `false` | Selected state, managed by `lm-tree`              |

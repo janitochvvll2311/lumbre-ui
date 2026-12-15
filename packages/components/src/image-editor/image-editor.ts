@@ -107,7 +107,7 @@ export class LmImageEditor extends EditorShellElement {
 
   /** Applies a crop preset by name, or a custom normalized crop. */
   setCrop(crop: string | Partial<ImageCrop>): void {
-    if (this.readonly) return;
+    if (this.readonly || crop === 'custom') return;
     const document = normalizeImageDocument(this.value);
     const next =
       typeof crop === 'string' ? (CROP_PRESETS[crop] ?? CROP_PRESETS.full!) : normalizeCrop(crop);
@@ -261,6 +261,9 @@ export class LmImageEditor extends EditorShellElement {
             .value=${cropPresetKey(crop)}
             @change=${(event: Event) => this.setCrop((event.target as HTMLSelectElement).value)}
           >
+            <option value="custom" disabled ?selected=${cropPresetKey(crop) === 'custom'}>
+              ${msg('Custom', { id: 'imageEditor.cropCustom' })}
+            </option>
             <option value="full" ?selected=${cropPresetKey(crop) === 'full'}>
               ${msg('Full', { id: 'imageEditor.cropFull' })}
             </option>
@@ -340,7 +343,7 @@ export class LmImageEditor extends EditorShellElement {
         max=${max}
         step=${step}
         .value=${String(value)}
-        ?disabled=${this.readonly}
+        ?disabled=${this.readonly || !this.value?.src}
         aria-label=${label}
         @input=${(event: Event) => onChange(Number((event.target as HTMLInputElement).value))}
       />

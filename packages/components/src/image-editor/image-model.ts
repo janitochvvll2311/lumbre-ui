@@ -112,7 +112,7 @@ export function isSafeImageSource(src: string): boolean {
   );
 }
 
-/** Returns the preset key matching a crop rectangle, or `full` for custom crops. */
+/** Returns the preset key matching a crop rectangle, or `custom` for other crops. */
 export function cropPresetKey(crop: ImageCrop): string {
   for (const [key, preset] of Object.entries(CROP_PRESETS)) {
     if (
@@ -124,7 +124,7 @@ export function cropPresetKey(crop: ImageCrop): string {
       return key;
     }
   }
-  return 'full';
+  return 'custom';
 }
 
 /** Returns a normalized copy of a document. */

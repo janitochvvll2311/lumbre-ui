@@ -50,7 +50,7 @@ Out of scope:
 - No `eval`, `new Function` or inline event handlers.
 - CSP-friendly output; components do not inject scripts.
 - Overlays use native top-layer elements.
-- Dependencies are kept to a minimum: Lit, `@lit/*` and a temporary icon set.
+- Dependencies are kept to a minimum: Lit, `@lit/localize`, `libphonenumber-js`, `urlpattern-polyfill` and generated original icons and flags.
 
 Consumers are responsible for their own CSP. If SSR requires nonces for styles, document it in the integration.
 

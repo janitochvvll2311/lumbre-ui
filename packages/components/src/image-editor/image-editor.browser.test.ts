@@ -78,8 +78,7 @@ describe('lm-image-editor in the browser', () => {
       'Brillo',
     );
     expect(
-      editor.shadowRoot?.querySelector<HTMLSelectElement>('[part~="crop"] select option')
-        ?.textContent,
+      editor.shadowRoot?.querySelector<HTMLSelectElement>('[part~="crop"] select')?.textContent,
     ).toContain('Completo');
 
     editor.readonly = true;

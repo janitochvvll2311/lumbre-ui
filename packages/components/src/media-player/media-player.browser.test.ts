@@ -22,11 +22,12 @@ function createPlayer(kind: LmMediaPlayer['kind'] = 'video'): LmMediaPlayer {
   return player;
 }
 
-afterEach(() => {
+afterEach(async () => {
   resetViewport();
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
   document.documentElement.removeAttribute('dir');
+  await configureLumbreLocalization({ locale: 'en' });
 });
 
 describe('lm-media-player in the browser', () => {
@@ -116,6 +117,8 @@ describe('lm-media-player in the browser', () => {
     expect(styles).toContain('forced-colors: active');
     expect(styles).toContain('CanvasText');
     expect(styles).toContain('Highlight');
+    expect(styles).toContain('min-block-size: 2.75rem');
+    expect(styles).not.toContain('min-block-size: 2rem;');
     expect(styles).not.toContain('animation:');
     expect(styles).not.toContain('transition:');
     await expectAxeClean();
