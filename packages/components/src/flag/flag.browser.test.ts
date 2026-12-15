@@ -3,6 +3,7 @@ import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './flag.js';
+import { flagStyles } from './flag.styles.js';
 import type { LmFlag } from './flag.js';
 
 function createFlag(options: Partial<LmFlag> = {}): LmFlag {
@@ -44,6 +45,33 @@ describe('lm-flag in the browser', () => {
     await image?.decode().catch(() => undefined);
 
     expect(image?.naturalWidth).toBeGreaterThan(0);
+  });
+
+  it('supports sizes, fallback placeholder and forced-colors rules', async () => {
+    const flag = createFlag({ country: 'es', label: 'Spain' });
+    await flag.updateComplete;
+    const sizes = { sm: 0, md: 0, lg: 0 };
+    for (const size of ['sm', 'md', 'lg'] as const) {
+      flag.size = size;
+      await flag.updateComplete;
+      sizes[size] = flag.getBoundingClientRect().height;
+    }
+    expect(sizes.lg).toBeGreaterThan(sizes.md);
+    expect(sizes.md).toBeGreaterThan(sizes.sm);
+    document.body.replaceChildren();
+
+    const fallback = createFlag({ country: 'zz', label: 'Unknown' });
+    await fallback.updateComplete;
+    expect(fallback.shadowRoot?.querySelector('[part~="fallback"]')?.textContent).toBe('zz');
+    expect(fallback.shadowRoot?.querySelector('[part~="base"]')?.getAttribute('aria-label')).toBe(
+      'Unknown',
+    );
+    await expectAxeClean();
+
+    const styles = flagStyles.cssText;
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).not.toContain('animation');
+    expect(styles).not.toContain('transition');
   });
 
   it('uses a 4:3 rectangle and a 1:1 circle', async () => {

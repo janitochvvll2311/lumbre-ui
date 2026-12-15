@@ -13,17 +13,6 @@ export interface PlaygroundGroup {
 
 export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
   {
-    id: 'foundations',
-    title: 'Fundamentos',
-    pages: [
-      { id: 'badge', title: 'Badge', description: 'Etiquetas compactas de estado o conteo.' },
-      { id: 'divider', title: 'Divider', description: 'Separadores horizontales y verticales.' },
-      { id: 'scrollbar', title: 'Scrollbar', description: 'Contenedor con scroll temático.' },
-      { id: 'flag', title: 'Flag', description: 'Banderas offline por código ISO.' },
-      { id: 'spinner', title: 'Spinner', description: 'Indicadores de carga.' },
-    ],
-  },
-  {
     id: 'actions',
     title: 'Acciones',
     pages: [

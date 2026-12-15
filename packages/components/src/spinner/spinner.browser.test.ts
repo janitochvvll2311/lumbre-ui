@@ -4,6 +4,7 @@ import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './spinner.js';
+import { spinnerStyles } from './spinner.styles.js';
 import type { LmSpinner } from './spinner.js';
 
 function createSpinner(): LmSpinner {
@@ -33,6 +34,25 @@ describe('lm-spinner localization', () => {
     await configureLumbreLocalization({ locale: 'en' });
     await spinner.updateComplete;
     expect(ariaLabel(spinner)).toBe('Loading');
+  });
+
+  it('scales sizes and honors reduced motion and forced colors', async () => {
+    const spinner = createSpinner();
+    await spinner.updateComplete;
+    for (const [size, expected] of [
+      ['sm', 16],
+      ['md', 24],
+      ['lg', 32],
+    ] as const) {
+      spinner.size = size;
+      await spinner.updateComplete;
+      expect(getComputedStyle(spinner).inlineSize).toBe(`${expected}px`);
+      expect(getComputedStyle(spinner).blockSize).toBe(`${expected}px`);
+    }
+    const styles = spinnerStyles.cssText;
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
   });
 
   it('keeps an explicit label over the translated default', async () => {

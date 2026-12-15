@@ -102,6 +102,7 @@ Set a height or max-height on the host to constrain the scroll area:
 - Keep interactive children reachable in DOM order; the scroll container does
   not trap focus or change tab order.
 - Avoid nested scrollbars unless the inner area is independently scrollable.
+- The component has no motion of its own; `forced-colors` falls back to system scrollbar colors.
 
 ## Related
 

@@ -44,7 +44,8 @@ import '@lumbre-ui/components/spinner';
 
 - The internal element has `role="status"` and an `aria-label`.
 - Provide a specific label when the context is not obvious.
-- Animation slows down with `prefers-reduced-motion`.
+- Animation stops (static ring) with `prefers-reduced-motion`.
+- The spinner is not focusable; the surrounding control or region announces loading.
 - Uses `CanvasText` in `forced-colors`.
 
 ## Related
