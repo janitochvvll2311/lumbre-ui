@@ -847,6 +847,8 @@ Del MVP, `lm-select` es el único que usa `presentation`; `lm-dialog` usa `layou
 | 2026-12-15 | Retirada gradual del `/playground` independiente           | El playground vive embebido en cada página de componente; al completar el DoD manual en `docs/component-dod.md` se elimina la entrada correspondiente de `PLAYGROUND_GROUPS` (conservando sección y loader para docs) y cuando no queden entradas se elimina `/playground` |
 | 2026-12-15 | `/playground` independiente eliminado                      | Los 86 componentes tienen el DoD manual cerrado; se retira la ruta, el shell y los demos no asociados a componentes. Las secciones y loaders permanecen para los playgrounds embebidos en `/docs`                                                                          |
 
+| 2026-12-15 | Próxima release `0.2.0` en lockstep | Release menor previa a `1.0.0` con los seis paquetes y peers de React/Vue alineados; se publica con el workflow manual y etiqueta `v0.2.0` |
+
 ## 17. Auditoría pre-1.0 (2026-12-15)
 
 ### Verificación ejecutada
