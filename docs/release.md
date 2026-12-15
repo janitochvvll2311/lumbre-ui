@@ -90,7 +90,7 @@ The workflow:
 
 - verifies it runs from `main` and that all versions match;
 - runs lint, typecheck, unit and browser tests, build, the `check:*` drift
-  checks and the size budget;
+  checks, the size budget and the clean npm consumer check (`test:packages`);
 - packs in dependency order with `bun pm pack`;
 - publishes each tarball with `npm publish --provenance` using OIDC;
 - checks that `latest` (or the chosen tag) points at the released version.

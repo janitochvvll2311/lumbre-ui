@@ -102,6 +102,9 @@ jobs:
       - name: Check size budget
         run: bun x size-limit
 
+      - name: Test npm packages
+        run: bun run test:packages
+
       - name: Pack
         run: |
           rm -rf .pack

@@ -121,3 +121,18 @@ the number reflects the component code that ships.
   fractional values, to leave headroom for routine changes.
 - Raise a limit only with a justification in the PR; do not add entries without
   a budget.
+
+## Package consumer check
+
+`bun run test:packages` verifies the published package boundary rather than the
+source aliases used by the rest of the suite. It packs all six packages, checks
+tarball metadata and export targets, installs the tarballs in an isolated npm
+project outside the workspace, imports every public non-optional subpath,
+renders the React and Vue wrappers on the server, resolves the CSS token
+exports, and typechecks every public declaration with both `NodeNext` and
+`Bundler` resolution, `strict: true` and `skipLibCheck: false`.
+
+The check also enforces the ESM-only contract: every package declares
+`"type": "module"` and its `exports` provide `types` and `import` conditions
+without a CommonJS `require` condition. CI and the Release workflow run this
+check after the build and before publishing.

@@ -24,6 +24,11 @@ jobs:
         with:
           bun-version: 1.4.4
 
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
       - name: Install
         run: bun install --frozen-lockfile
 
@@ -60,6 +65,9 @@ jobs:
 
       - name: Build
         run: bun run build
+
+      - name: Test npm packages
+        run: bun run test:packages
 
       - name: Check CEM
         run: bun run check:cem

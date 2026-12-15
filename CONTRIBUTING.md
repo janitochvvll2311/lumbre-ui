@@ -105,7 +105,7 @@ Use the checklist in [docs/api-guidelines.md](./docs/api-guidelines.md#15-defini
 ## 12. Review and merge
 
 - `main` is protected: the `ci` check must be green, history is linear and force pushes or deletions are blocked.
-- CI runs lint, typecheck, unit and browser tests, build, `check:*`, size budgets and `bun pm pack`.
+- CI runs lint, typecheck, unit and browser tests, build, `check:*`, size budgets, the clean npm consumer check (`test:packages`) and `bun pm pack`.
 - Maintainers review and squash-merge PRs.
 - Keep PRs small and focused.
 

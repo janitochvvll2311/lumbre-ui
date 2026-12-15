@@ -8,6 +8,8 @@ Status: **normative**. All packages move together.
 
 Why: the packages are tightly coupled, and independent versions create a compatibility matrix the team cannot maintain.
 
+The packages are ESM-only: each package declares `"type": "module"` and its `exports` expose `import` and `types` conditions, not CommonJS `require`. Consumers in CommonJS projects must use dynamic `import()` or a bundler.
+
 ## 2. SemVer
 
 - Before `1.0`: breaking changes may ship in a minor, always documented with a migration note.
