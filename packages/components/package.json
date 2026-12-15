@@ -23,7 +23,6 @@
   ],
   "sideEffects": [
     "./dist/index.js",
-    "./dist/*-*.js",
     "./dist/accordion/index.js",
     "./dist/alert/index.js",
     "./dist/badge/index.js",
@@ -514,7 +513,7 @@
     }
   },
   "scripts": {
-    "build": "vite build",
+    "build": "bun scripts/build-components.mjs",
     "build:flags": "node scripts/build-flags.mjs",
     "build:icons": "bun scripts/build-icons.mjs"
   },
