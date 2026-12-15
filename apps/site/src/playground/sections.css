@@ -1,0 +1,205 @@
+.section {
+  margin-block: var(--lm-space-8);
+}
+
+.section:first-of-type {
+  margin-block-start: 0;
+}
+
+.section h2 {
+  margin: 0 0 var(--lm-space-3);
+  font-size: var(--lm-text-lg-size);
+  line-height: var(--lm-text-lg-line);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lm-space-3);
+}
+
+.fields {
+  display: grid;
+  gap: var(--lm-space-4);
+  max-width: 24rem;
+}
+
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--lm-space-3);
+}
+
+.demo-controls lm-select {
+  inline-size: min(100%, 19rem);
+}
+
+.divider-stage {
+  display: grid;
+  gap: var(--lm-space-2);
+  align-items: center;
+  min-block-size: 3rem;
+  margin-block-start: var(--lm-space-3);
+}
+
+.divider-stage[data-orientation='vertical'] {
+  display: flex;
+  gap: var(--lm-space-3);
+}
+
+.divider-stage[data-orientation='vertical'] lm-divider {
+  align-self: stretch;
+}
+
+.muted {
+  color: var(--lm-color-text-muted);
+  font-size: var(--lm-text-sm-size);
+}
+
+.window-heading {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--lm-space-2);
+  min-inline-size: 0;
+}
+
+.demo-item {
+  padding: var(--lm-space-3);
+  border: 1px solid var(--lm-color-border);
+  border-radius: var(--lm-radius-sm);
+  background: var(--lm-color-surface-raised);
+  font-size: var(--lm-text-sm-size);
+}
+
+.context-zone {
+  display: grid;
+  place-items: center;
+  min-block-size: 8rem;
+  padding: var(--lm-space-4);
+  border: 1px dashed var(--lm-color-border-strong);
+  border-radius: var(--lm-radius-md);
+  background: var(--lm-color-surface-sunken);
+  color: var(--lm-color-text-muted);
+  font-size: var(--lm-text-sm-size);
+  cursor: context-menu;
+  user-select: none;
+}
+
+.context-zone:focus-visible {
+  outline: 2px solid var(--lm-color-focus);
+  outline-offset: 2px;
+}
+
+.scroll-demo {
+  max-inline-size: 24rem;
+  border: 1px solid var(--lm-color-border);
+  border-radius: var(--lm-radius-md);
+  background: var(--lm-color-surface-raised);
+  --lm-scrollbar-size: 0.5rem;
+  --lm-scrollbar-track: transparent;
+  --lm-scrollbar-thumb: var(--lm-color-border-strong);
+  --lm-scrollbar-gutter: stable;
+}
+
+.scroll-demo p {
+  margin: 0;
+  padding: var(--lm-space-2) var(--lm-space-3);
+  border-block-end: 1px solid var(--lm-color-border);
+  font-size: var(--lm-text-sm-size);
+}
+
+.scroll-demo p:last-child {
+  border-block-end: 0;
+}
+
+.reorder-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lm-space-1);
+  max-inline-size: 20rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reorder-item {
+  display: flex;
+  align-items: center;
+  gap: var(--lm-space-2);
+  padding: var(--lm-space-2) var(--lm-space-3);
+  border: 1px solid var(--lm-color-border);
+  border-radius: var(--lm-radius-sm);
+  background: var(--lm-color-surface-raised);
+  cursor: grab;
+}
+
+.reorder-item:focus-visible {
+  outline: 2px solid var(--lm-color-focus);
+  outline-offset: 2px;
+}
+
+.reorder-list[data-reordering] .reorder-item {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.reorder-handle {
+  flex: none;
+  color: var(--lm-color-text-muted);
+  cursor: grab;
+  touch-action: none;
+}
+
+.card-media {
+  block-size: 6rem;
+  background: linear-gradient(135deg, var(--lm-color-accent-soft), var(--lm-color-accent));
+}
+
+.demo-page-grid {
+  --lm-content-max: 100%;
+  --lm-page-gutter: 0;
+}
+
+.avatar {
+  display: inline-grid;
+  place-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--lm-color-accent);
+  color: var(--lm-color-on-accent);
+  font-size: var(--lm-text-sm-size);
+  font-weight: var(--lm-weight-semibold);
+}
+
+.tabbed-window::part(body) {
+  display: flex;
+  padding: 0;
+  overflow: hidden;
+}
+
+.tabbed-window lm-panel-group {
+  flex: 1;
+  min-block-size: 0;
+}
+
+.window-panel-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lm-space-2);
+  min-inline-size: 0;
+}
+
+.window-panel-heading > * {
+  min-inline-size: 0;
+}
+
+.zone-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lm-space-1);
+  min-inline-size: 0;
+}

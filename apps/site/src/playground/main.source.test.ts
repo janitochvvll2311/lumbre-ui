@@ -12,6 +12,7 @@ const sectionSources = new Map(
   sectionFiles.map((file) => [file, readFileSync(resolve(sectionsDirectory, file), 'utf8')]),
 );
 const bootSource = readFileSync(resolve(root, 'playground-app.ts'), 'utf8');
+const loadersSource = readFileSync(resolve(root, 'loaders.ts'), 'utf8');
 
 function markupOf(source: string): string {
   const start = source.indexOf('const markup = `');
@@ -30,12 +31,13 @@ describe('playground source', () => {
     const missing = PLAYGROUND_PAGES.filter((page) => !modules.has(page.id)).map((page) => page.id);
     expect(missing).toEqual([]);
     for (const page of PLAYGROUND_PAGES) {
-      expect(bootSource).toContain(`import('./sections/${page.id}.js')`);
+      expect(loadersSource).toContain(`import('./sections/${page.id}.js')`);
     }
   });
 
   it('keeps component imports out of the shell boot', () => {
     expect(bootSource).not.toContain('@lumbre-ui/components');
+    expect(loadersSource).not.toContain('@lumbre-ui/components');
     const staticImports = [...bootSource.matchAll(/^import [^;]*from '([^']+)';/gm)].map(
       (match) => match[1]!,
     );
