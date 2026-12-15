@@ -116,6 +116,33 @@ describe('hydrateCodeBlocks', () => {
     expect(container.querySelector('lm-code')?.language).toBe('html');
   });
 
+  it('creates Bun/npm tabs for installation commands on any page', () => {
+    const container = renderInto('```bash\nbun add @lumbre-ui/components @lumbre-ui/core lit\n```');
+
+    hydrateCodeBlocks(container, { page: 'guides/react' });
+
+    const group = container.querySelector('.code-group');
+    expect(group).not.toBeNull();
+    expect(
+      [...(group?.querySelectorAll('[role="tab"]') ?? [])].map((tab) => tab.textContent),
+    ).toEqual(['Bun', 'npm']);
+    const codes = [...(group?.querySelectorAll('lm-code') ?? [])];
+    expect(codes.map((code) => code.code)).toEqual([
+      'bun add @lumbre-ui/components @lumbre-ui/core lit',
+      'npm install @lumbre-ui/components @lumbre-ui/core lit',
+    ]);
+    expect(codes.every((code) => code.language === 'bash')).toBe(true);
+  });
+
+  it('keeps other shell commands as single blocks', () => {
+    const container = renderInto('```bash\nbun run test\n```');
+
+    hydrateCodeBlocks(container, { page: 'guides/react' });
+
+    expect(container.querySelector('.code-group')).toBeNull();
+    expect(container.querySelector('lm-code')?.language).toBe('bash');
+  });
+
   it('keeps HTML fences without component usage as single blocks', () => {
     const container = renderInto('```html\n<div class="demo">Static</div>\n```');
 

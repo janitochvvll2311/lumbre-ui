@@ -1,6 +1,11 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createCodeGroup, isTabbedPage } from './code-tabs.js';
+import {
+  createCodeGroup,
+  createInstallGroup,
+  isInstallCommand,
+  isTabbedPage,
+} from './code-tabs.js';
 
 function setup(source = '<lm-button>Save</lm-button>'): HTMLElement {
   const group = createCodeGroup(source, 1);
@@ -88,6 +93,31 @@ describe('createCodeGroup', () => {
 
     first?.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
     expect(last?.getAttribute('aria-selected')).toBe('true');
+  });
+});
+
+describe('createInstallGroup', () => {
+  it('renders Bun and npm tabs with equivalent install commands', () => {
+    const group = createInstallGroup('bun add @lumbre-ui/components @lumbre-ui/core lit', 2);
+    document.body.append(group);
+
+    expect(tabs(group).map((tab) => tab.textContent)).toEqual(['Bun', 'npm']);
+    expect(group.querySelector('[role="tablist"]')?.getAttribute('aria-label')).toBe(
+      'Package manager',
+    );
+    const codes = panels(group).map((panel) => panel.querySelector('lm-code')?.code);
+    expect(codes).toEqual([
+      'bun add @lumbre-ui/components @lumbre-ui/core lit',
+      'npm install @lumbre-ui/components @lumbre-ui/core lit',
+    ]);
+    expect(panels(group).map((panel) => panel.hidden)).toEqual([false, true]);
+  });
+
+  it('only treats bun add commands as install commands', () => {
+    expect(isInstallCommand('bun add @lumbre-ui/components')).toBe(true);
+    expect(isInstallCommand('bun add \\\n  @lumbre-ui/components')).toBe(true);
+    expect(isInstallCommand('bun run test')).toBe(false);
+    expect(isInstallCommand('npm install @lumbre-ui/components')).toBe(false);
   });
 });
 

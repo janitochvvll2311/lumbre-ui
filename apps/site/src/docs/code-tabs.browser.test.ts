@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
 import '@lumbre-ui/components/code';
-import { createCodeGroup } from './code-tabs.js';
+import { createCodeGroup, createInstallGroup } from './code-tabs.js';
 
 function setup(): HTMLElement {
   const group = createCodeGroup('<lm-button>Save</lm-button>', 1);
@@ -49,6 +49,14 @@ describe('framework code tabs', () => {
 
     expect(panels.map((panel) => panel.hidden)).toEqual([false, true, true, true]);
     expect(panels[0]?.querySelector('lm-code')).not.toBeNull();
+  });
+
+  it('is axe clean with Bun/npm installation tabs', async () => {
+    const group = createInstallGroup('bun add @lumbre-ui/components @lumbre-ui/core lit', 2);
+    document.body.append(group);
+
+    await expectAxeClean(group);
+    expect(tabs(group).map((tab) => tab.textContent)).toEqual(['Bun', 'npm']);
   });
 
   it('reverses arrow navigation in RTL containers', () => {

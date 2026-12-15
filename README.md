@@ -21,8 +21,16 @@ Conjunto propio de Web Components basados en [Lit](https://lit.dev).
 
 ## Instalación
 
+Con Bun:
+
 ```bash
 bun add @lumbre-ui/components @lumbre-ui/tokens
+```
+
+Con npm:
+
+```bash
+npm install @lumbre-ui/components @lumbre-ui/tokens
 ```
 
 ```ts

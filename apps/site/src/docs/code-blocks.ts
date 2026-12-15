@@ -1,7 +1,12 @@
 import { registerCodeHighlighter } from '@lumbre-ui/components/code';
 import { allHighlighters } from '@lumbre-ui/components/code/highlighters/all';
 import type { LmCode } from '@lumbre-ui/components/code';
-import { createCodeGroup, isTabbedPage } from './code-tabs.js';
+import {
+  createCodeGroup,
+  createInstallGroup,
+  isInstallCommand,
+  isTabbedPage,
+} from './code-tabs.js';
 import { isTabbedExample } from './frameworks.js';
 
 /**
@@ -22,7 +27,8 @@ for (const highlighter of allHighlighters) {
  * copy and line numbers live.
  *
  * On pages opted into framework tabs, HTML fences that actually use a component
- * become a four-panel code group instead of a single block.
+ * become a four-panel code group instead of a single block. Shell fences that
+ * install packages with `bun add` become Bun/npm package-manager tabs.
  *
  * @param root Container to upgrade. The whole main region works as well as a
  * single documentation article.
@@ -44,6 +50,13 @@ export function hydrateCodeBlocks(root: ParentNode, options: { page?: string } =
 
     if (language === 'html' && isTabbedPage(options.page) && isTabbedExample(source)) {
       pre.replaceWith(createCodeGroup(source, groups));
+      groups += 1;
+      upgraded += 1;
+      continue;
+    }
+
+    if (language === 'bash' && isInstallCommand(source)) {
+      pre.replaceWith(createInstallGroup(source, groups));
       groups += 1;
       upgraded += 1;
       continue;

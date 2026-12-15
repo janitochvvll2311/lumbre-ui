@@ -1,7 +1,9 @@
 # Framework tabs
 
 Status: **guide**. The component guides on the documentation site show most
-usage examples as four tabs: **HTML**, **Lit**, **React** and **Vue**.
+usage examples as four tabs: **HTML**, **Lit**, **React** and **Vue**. Package
+installation commands are shown as **Bun** and **npm** tabs using the same tab
+group.
 
 ## How it works
 
@@ -15,6 +17,11 @@ into a code group:
   JSX props, and uses fragments for multiple roots.
 - **Vue** maps tags to `@lumbre-ui/vue` wrappers and converts native `slot`
   attributes into `<template #name>`.
+
+Installation fences authored as `bash` commands starting with `bun add` become
+two tabs: **Bun** keeps the authored command and **npm** replaces `bun add` with
+`npm install`. This applies to guide and component pages as well as the
+documentation home. Other shell commands stay as single blocks.
 
 The generator lives in `apps/site/src/docs/frameworks.ts`; the accessible tab
 list lives in `apps/site/src/docs/code-tabs.ts`. The generated variants are
@@ -43,7 +50,8 @@ variant:
 - Examples with an inline `<script>` that opens overlays, assigns element
   properties or listens to events. React and Vue need different refs,
   effects and property wiring.
-- API payloads, configuration snippets and shell commands.
+- API payloads, configuration snippets and shell commands other than package
+  installations.
 - Markup that shows rendered output rather than component usage.
 - Examples with no custom element.
 
