@@ -56,4 +56,11 @@ export const emptyStateStyles = css`
   .actions:empty {
     display: none;
   }
+
+  @media (forced-colors: active) {
+    .icon,
+    .description {
+      color: CanvasText;
+    }
+  }
 `;

@@ -1,11 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
 import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './map.js';
 import type { LmMap } from './map.js';
 import type { MapAdapter } from './map-types.js';
+import { mapStyles } from './map.styles.js';
 
 function createMap(): LmMap {
   const map = document.createElement('lm-map') as LmMap;
@@ -81,5 +83,43 @@ describe('lm-map in the browser', () => {
       document.documentElement.clientWidth,
     );
     expect(map.getBoundingClientRect().width).toBeLessThanOrEqual(320);
+  });
+
+  it('supports RTL, localized copy, loading state and forced-colors CSS', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    const map = createMap();
+    map.label = '';
+    map.loading = true;
+    await map.updateComplete;
+
+    const base = map.shadowRoot?.querySelector('.base');
+    expect(base?.getAttribute('aria-label')).toBe('Mapa');
+    expect(base?.getAttribute('aria-busy')).toBe('true');
+    expect(map.matches(':dir(rtl)')).toBe(true);
+    expect(map.shadowRoot?.querySelector('[part~="zoom-in"]')?.getAttribute('aria-label')).toBe(
+      'Acercar',
+    );
+    expect(map.shadowRoot?.querySelector('[part~="zoom-out"]')?.getAttribute('aria-label')).toBe(
+      'Alejar',
+    );
+    expect(map.shadowRoot?.querySelector('[part~="message"]')?.textContent).toContain(
+      'Asigna un adaptador de mapa',
+    );
+
+    const styles = mapStyles.cssText;
+    expect(styles).toContain('container-type: inline-size');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('Highlight');
+    expect(styles).toContain('inset-inline-end');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+
+    map.loading = false;
+    await map.updateComplete;
+    expect(base?.getAttribute('aria-busy')).toBe('false');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

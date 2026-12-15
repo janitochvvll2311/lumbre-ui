@@ -102,9 +102,32 @@ export const progressStyles = css`
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .bar,
+    .indicator {
+      transition: none;
+    }
+
     :host([indeterminate]) .bar,
     :host([indeterminate]) .indicator {
       animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .base {
+      border: 1px solid CanvasText;
+    }
+
+    .bar {
+      background: Highlight;
+    }
+
+    .track {
+      stroke: CanvasText;
+    }
+
+    .indicator {
+      stroke: Highlight;
     }
   }
 `;

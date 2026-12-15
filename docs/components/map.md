@@ -147,8 +147,15 @@ Events:
 - Markers are exposed in a visually hidden list, and adapters create focusable
   marker buttons with labels.
 - The element never relies on hover; controls are keyboard operable.
-- `forced-colors` keeps borders and focus visible.
-- RTL uses logical properties.
+- `forced-colors` keeps borders, controls and focus visible with `CanvasText`
+  and `Highlight`.
+- RTL uses logical properties; the controls and attribution stay inside the
+  viewport and a container query truncates the attribution on narrow maps.
+- Default region, zoom, unsupported and error copy is localized through `msg()`
+  (`Mapa`, `Acercar`, `Alejar` in Spanish).
+- The component has no CSS animations or transitions, so reduced motion needs no
+  override; camera motion belongs to the map adapter. `loading` exposes
+  `aria-busy` while an adapter mounts.
 
 ## Related
 

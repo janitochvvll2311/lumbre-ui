@@ -49,6 +49,13 @@ Parts: `base`, `icon`, `heading`, `description`, `actions`.
 - Slotted actions keep their native semantics and keyboard behavior; the component adds no hidden focus stops.
 - Decorative icons belong in the `icon` slot with `aria-hidden="true"` or an appropriate label on the icon itself.
 - Compact mode only reduces spacing; names, roles and reading order stay identical.
+- The centered layout, `40ch` description measure and wrapping actions use
+  logical properties, keeping the empty state usable in RTL and narrow
+  viewports.
+- Forced-colors mode renders the icon and description with `CanvasText`. There
+  are no animations or transitions, so reduced motion needs no override.
+- The component has no built-in copy: heading, description, icon and actions
+  are supplied and localized by the application.
 
 ## Related
 

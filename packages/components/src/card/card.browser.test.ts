@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './card.js';
 import type { LmCard } from './card.js';
+import { cardStyles } from './card.styles.js';
 
 function createCard(variant: LmCard['variant'] = 'default'): LmCard {
   const main = document.createElement('main');
@@ -22,6 +24,8 @@ function createCard(variant: LmCard['variant'] = 'default'): LmCard {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-card in the browser', () => {
@@ -68,5 +72,30 @@ describe('lm-card in the browser', () => {
     const base = card.shadowRoot?.querySelector<HTMLElement>('[part="base"]');
     expect(media && getComputedStyle(media).display).toBe('block');
     expect(base && getComputedStyle(base).boxShadow).not.toBe('none');
+  });
+
+  it('supports RTL, variants, forced colors and mobile widths', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const card = createCard('filled');
+    await card.updateComplete;
+    await card.updateComplete;
+
+    expect(card.matches(':dir(rtl)')).toBe(true);
+    expect(card.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const base = card.shadowRoot?.querySelector('.base') as HTMLElement;
+    expect(getComputedStyle(base).boxShadow).toBe('none');
+    card.variant = 'elevated';
+    await card.updateComplete;
+    expect(getComputedStyle(base).boxShadow).not.toBe('none');
+
+    const styles = cardStyles.cssText;
+    expect(styles).toContain('padding-inline');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+    await expectAxeClean();
   });
 });

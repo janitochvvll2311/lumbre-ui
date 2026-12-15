@@ -130,4 +130,15 @@ export const alertStyles = css`
     outline: 2px solid var(--lm-color-focus, #4666e0);
     outline-offset: 1px;
   }
+
+  @media (forced-colors: active) {
+    .base {
+      border-color: CanvasText;
+      border-inline-start-color: Highlight;
+    }
+
+    .close:focus-visible {
+      outline-color: Highlight;
+    }
+  }
 `;

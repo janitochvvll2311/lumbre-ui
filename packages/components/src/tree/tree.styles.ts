@@ -96,6 +96,33 @@ export const treeItemStyles = css`
   .group[hidden] {
     display: none;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toggle::before {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :host([disabled]) {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    :host([selected]) .row {
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    :host(:focus-visible) .row {
+      outline-color: Highlight;
+    }
+
+    .toggle:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 1px;
+    }
+  }
 `;
 
 export const treeStyles = css`

@@ -91,4 +91,15 @@ export const skeletonStyles = css`
       animation: none;
     }
   }
+
+  @media (forced-colors: active) {
+    .skeleton {
+      border: 1px solid CanvasText;
+      background: Canvas;
+    }
+
+    .skeleton[data-animation='shimmer']::after {
+      display: none;
+    }
+  }
 `;
