@@ -124,6 +124,17 @@ the application assigns `src` and optionally an adapter.
   in RTL.
 - `forced-colors` keeps borders and focus visible.
 - No essential information depends on hover or color alone.
+- Built-in control names, loading text and playback-error messages are localized
+  through `msg()` (`Reproducir`, `Buscar`, `Capítulos`, `Subtítulos`,
+  `Cargando contenido multimedia` in Spanish) and update when the locale changes.
+- `loading` sets `aria-busy` and shows a localized status; playback errors use
+  `role="alert"`.
+- Container queries wrap transport controls and hide the volume slider on narrow
+  containers; controls meet the touch target and use logical properties for RTL.
+- Forced-colors mode maps borders, focus, overlay and loading controls to
+  `CanvasText`, `ButtonFace`, `ButtonText` and `Highlight`. The component has no
+  CSS animations or transitions, so reduced motion needs no override; native
+  media motion is controlled by the browser.
 
 ## Related
 

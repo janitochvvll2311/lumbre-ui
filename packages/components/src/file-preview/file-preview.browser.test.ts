@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './file-preview.js';
 import type { LmFileIcon } from '../file-icon/file-icon.js';
 import type { LmFilePreview } from './file-preview.js';
+import { filePreviewStyles } from './file-preview.styles.js';
 
 const PNG = Uint8Array.from(
   atob(
@@ -29,6 +32,8 @@ function createPreview(options: Partial<LmFilePreview> = {}): LmFilePreview {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-file-preview in the browser', () => {
@@ -77,5 +82,41 @@ describe('lm-file-preview in the browser', () => {
     const badge = icon?.shadowRoot?.querySelector<HTMLElement>('[part~="extension"]');
     const badgeFontSize = badge ? parseFloat(getComputedStyle(badge).fontSize) : 0;
     expect(badgeFontSize).toBeGreaterThan(16);
+  });
+
+  it('localizes renderer errors and supports RTL, mobile widths and forced colors', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const preview = createPreview({
+      file: file('notes.txt', 'text/plain', 'hello'),
+      renderers: [
+        {
+          id: 'broken',
+          test: () => true,
+          render: () => {
+            throw new Error('broken renderer');
+          },
+        },
+      ],
+      renderer: 'broken',
+    });
+    await preview.updateComplete;
+
+    const error = preview.shadowRoot?.querySelector('[part~="error"]');
+    expect(error?.getAttribute('role')).toBe('alert');
+    expect(error?.textContent).toContain('Vista previa no disponible');
+    expect(preview.matches(':dir(rtl)')).toBe(true);
+    expect(preview.tabIndex).toBe(-1);
+    expect(preview.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = filePreviewStyles.cssText;
+    expect(styles).toContain('container-type: size');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

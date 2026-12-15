@@ -216,6 +216,13 @@ lm-file-icon {
 - The extension badge is decorative; the file name must remain available as
   text or through the accessible name.
 - The icon inherits `currentColor`, so it respects the surrounding theme.
+- The extension badge uses logical inset positioning and mirrors its overhang to
+  the bottom-left in RTL. Its font-size uses container query units, so it scales
+  with `size` and externally expanded hosts.
+- Forced-colors mode maps the icon and badge to `CanvasText`/`Canvas`; the
+  component has no animations or transitions.
+- There is no built-in copy: the accessible `label` and optional file name are
+  supplied by the application.
 
 ## Related
 

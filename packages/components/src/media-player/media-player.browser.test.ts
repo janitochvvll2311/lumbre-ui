@@ -1,10 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
 import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './media-player.js';
 import type { LmMediaPlayer } from './media-player.js';
+import { mediaPlayerStyles } from './media-player.styles.js';
 
 function createPlayer(kind: LmMediaPlayer['kind'] = 'video'): LmMediaPlayer {
   const player = document.createElement('lm-media-player') as LmMediaPlayer;
@@ -65,5 +67,71 @@ describe('lm-media-player in the browser', () => {
     play?.focus();
     expect(player.shadowRoot?.activeElement).toBe(play);
     expect(player.getBoundingClientRect().width).toBeGreaterThan(0);
+  });
+
+  it('localizes controls, exposes loading/error states and supports forced colors', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const player = createPlayer('video');
+    player.label = '';
+    player.loading = true;
+    await player.updateComplete;
+
+    const base = player.shadowRoot?.querySelector('.base');
+    expect(base?.getAttribute('aria-label')).toBe('Reproductor multimedia');
+    expect(base?.getAttribute('aria-busy')).toBe('true');
+    expect(player.shadowRoot?.querySelector('[part~="loading"]')?.textContent).toContain(
+      'Cargando contenido multimedia',
+    );
+    expect(player.shadowRoot?.querySelector('[part~="play"]')?.getAttribute('aria-label')).toBe(
+      'Reproducir',
+    );
+    expect(player.shadowRoot?.querySelector('[part~="mute"]')?.getAttribute('aria-label')).toBe(
+      'Silenciar',
+    );
+    expect(player.shadowRoot?.querySelector('[part~="progress"]')?.getAttribute('aria-label')).toBe(
+      'Buscar',
+    );
+    expect(player.shadowRoot?.querySelector('[part~="volume"]')?.getAttribute('aria-label')).toBe(
+      'Volumen',
+    );
+    expect(
+      player.shadowRoot?.querySelector('[part~="fullscreen"]')?.getAttribute('aria-label'),
+    ).toBe('Pantalla completa');
+    expect(player.shadowRoot?.querySelector('[part~="chapters"]')?.getAttribute('aria-label')).toBe(
+      'Capítulos',
+    );
+    const captions = player.shadowRoot?.querySelector<HTMLSelectElement>('[part~="captions"]');
+    expect(captions?.getAttribute('aria-label')).toBe('Subtítulos');
+    expect(captions?.options[0]?.textContent).toContain('Subtítulos desactivados');
+    expect(player.matches(':dir(rtl)')).toBe(true);
+    expect(player.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    player.loading = false;
+    await player.updateComplete;
+    const styles = mediaPlayerStyles.cssText;
+    expect(styles).toContain('container-type: inline-size');
+    expect(styles).toContain('@container');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('Highlight');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+    await expectAxeClean();
+
+    const video = player.shadowRoot?.querySelector('video');
+    if (video) {
+      Object.defineProperty(video, 'error', {
+        configurable: true,
+        value: { code: 0, message: '' },
+      });
+      video.dispatchEvent(new Event('error'));
+    }
+    await player.updateComplete;
+    const alert = player.shadowRoot?.querySelector('[part~="message"]');
+    expect(alert?.getAttribute('role')).toBe('alert');
+    expect(alert?.textContent).toContain('Falló la reproducción multimedia.');
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

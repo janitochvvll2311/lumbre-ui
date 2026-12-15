@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
 import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './bitmap-editor.js';
 import type { LmBitmapEditor } from './bitmap-editor.js';
+import { bitmapEditorStyles } from './bitmap-editor.styles.js';
+import { editorShellStyles } from '../editor/editor-shell.styles.js';
 
 const SOURCE =
   'data:image/svg+xml;charset=utf-8,' +
@@ -127,5 +130,49 @@ describe('lm-bitmap-editor in the browser', () => {
     );
     const brush = editor.shadowRoot?.querySelector<HTMLButtonElement>('[part~="brush"]');
     expect(brush?.getBoundingClientRect().height ?? 0).toBeGreaterThanOrEqual(44);
+  });
+
+  it('localizes controls/status and exposes empty, loading and unsafe states', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    const editor = document.createElement('lm-bitmap-editor') as LmBitmapEditor;
+    const main = document.createElement('main');
+    main.append(editor);
+    document.body.append(main);
+    await editor.updateComplete;
+
+    expect(editor.matches(':dir(rtl)')).toBe(true);
+    expect(editor.shadowRoot?.querySelector('canvas')?.getAttribute('aria-label')).toBe(
+      'Lienzo de mapa de bits',
+    );
+    expect(editor.shadowRoot?.querySelector('[part~="empty"]')?.textContent).toContain(
+      'No hay imagen cargada',
+    );
+    expect(editor.shadowRoot?.querySelector('[part~="status-info"]')?.textContent).toContain(
+      'Sin imagen',
+    );
+    expect(editor.shadowRoot?.querySelector('[part~="brush"]')?.textContent).toContain('Pincel');
+    expect(
+      editor.shadowRoot?.querySelector('[aria-label="Herramientas de dibujo"]'),
+    ).not.toBeNull();
+
+    editor.loading = true;
+    await editor.updateComplete;
+    expect(editor.shadowRoot?.querySelector('[role="status"]')?.textContent).toContain('Cargando');
+    editor.loading = false;
+    await editor.updateComplete;
+
+    await editor.loadSource('javascript:alert(1)');
+    await editor.updateComplete;
+    const alert = editor.shadowRoot?.querySelector('[role="alert"]');
+    expect(alert?.textContent).toContain('Origen de imagen no compatible');
+
+    const styles = `${editorShellStyles.cssText}\n${bitmapEditorStyles.cssText}`;
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('container-type: inline-size');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

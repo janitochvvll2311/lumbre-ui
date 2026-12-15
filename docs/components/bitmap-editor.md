@@ -81,6 +81,15 @@ pure RGBA buffer helper.
 - The canvas has a localized accessible name; pixel drawing itself is a
   pointer interaction, while all effects, files and history are keyboard
   reachable.
+- Toolbar groups, tool/effect/file labels, empty/error states, loading text and
+  the status row are localized through `msg()` (`Pincel`, `Borrador`, `Efectos`,
+  `Lienzo de mapa de bits` in Spanish) and update when the active locale changes.
+- Logical padding/borders and container queries keep the toolbar wrapped in RTL
+  and narrow layouts; disabled/readonly states disable editing controls while
+  keeping the canvas visible.
+- `prefers-reduced-motion` slows the editor-shell spinner, and forced-colors mode
+  maps toolbar/canvas borders and editor chrome to `CanvasText`/`Highlight`.
+  File open/save and effect/history shortcuts remain keyboard operable.
 
 ## Related
 

@@ -97,5 +97,9 @@ export const filePreviewStyles = css`
     .preview {
       outline: 1px solid CanvasText;
     }
+
+    .error {
+      color: CanvasText;
+    }
   }
 `;

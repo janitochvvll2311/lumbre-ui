@@ -172,7 +172,15 @@ available surface.
 - Audio and video previews have native controls and an accessible label.
 - The textual preview keeps the file content selectable and scrollable.
 - Renderer failures show the icon plus a visible “Preview unavailable” message
-  with `role="alert"`.
+  with `role="alert"`; that message is localized through `msg()` and updates
+  with locale changes.
+- The preview surface fills its container and scales the fallback icon through
+  container queries, keeping narrow and RTL layouts inside the viewport.
+- Forced-colors mode gives the preview an outline and keeps fallback error text
+  readable with `CanvasText`. The component adds no animations or transitions,
+  so reduced motion needs no override.
+- Audio/video previews keep native controls and accessible names; the text
+  preview remains selectable and scrollable within the preview area.
 
 ## Resource lifecycle
 

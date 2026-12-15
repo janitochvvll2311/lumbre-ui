@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './dropzone.js';
 import type { LmDropzone } from './dropzone.js';
 import type { DropResult } from '@lumbre-ui/core';
+import { dropzoneStyles } from './dropzone.styles.js';
 
 function createDropzone(): LmDropzone {
   const main = document.createElement('main');
@@ -35,6 +38,8 @@ async function settle(): Promise<void> {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-dropzone in the browser', () => {
@@ -91,5 +96,40 @@ describe('lm-dropzone in the browser', () => {
     const result = (onDrop.mock.lastCall?.[0] as CustomEvent<DropResult>).detail;
     expect(result.files).toHaveLength(0);
     expect(result.rejected[0]?.reason).toBe('type');
+  });
+
+  it('localizes default copy and supports RTL, disabled and reduced-motion states', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const zone = document.createElement('lm-dropzone') as LmDropzone;
+    const main = document.createElement('main');
+    main.append(zone);
+    document.body.append(main);
+    await zone.updateComplete;
+
+    const base = zone.shadowRoot?.querySelector('.base');
+    expect(base?.getAttribute('role')).toBe('group');
+    expect(base?.getAttribute('aria-label')).toBe('Zona de descarte');
+    expect(base?.textContent).toContain('Suelta archivos, enlaces o elementos aquí');
+    expect(zone.matches(':dir(rtl)')).toBe(true);
+    expect(zone.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    zone.disabled = true;
+    await zone.updateComplete;
+    expect(getComputedStyle(zone).pointerEvents).toBe('none');
+    expect(getComputedStyle(zone).opacity).toBe('0.55');
+
+    const styles = dropzoneStyles.cssText;
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('transition: none');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('ButtonText');
+    expect(styles).toContain('Highlight');
+
+    zone.disabled = false;
+    await zone.updateComplete;
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

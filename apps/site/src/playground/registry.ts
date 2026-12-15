@@ -20,40 +20,6 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
     ],
   },
   {
-    id: 'files',
-    title: 'Ficheros y media',
-    pages: [
-      {
-        id: 'bitmap-editor',
-        title: 'Bitmap editor',
-        description: 'Edición raster con pincel, efectos, historial y archivos.',
-      },
-      { id: 'dropzone', title: 'Dropzone', description: 'Zona de arrastre para ficheros y datos.' },
-      {
-        id: 'file-picker',
-        title: 'File picker',
-        description: 'Selección de ficheros con validación.',
-      },
-      { id: 'file-icon', title: 'File icon', description: 'Icono por MIME y extensión.' },
-      { id: 'file-preview', title: 'File preview', description: 'Vista previa con renderers.' },
-      {
-        id: 'image-editor',
-        title: 'Image editor',
-        description: 'Transformaciones, recorte y ajustes de imagen.',
-      },
-      {
-        id: 'image-preview',
-        title: 'Image preview',
-        description: 'Vista previa con transparencias y metadatos.',
-      },
-      {
-        id: 'media-player',
-        title: 'Media player',
-        description: 'Audio y vídeo con controles, capítulos y streaming opt-in.',
-      },
-    ],
-  },
-  {
     id: 'code',
     title: 'Código',
     pages: [

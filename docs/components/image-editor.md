@@ -83,6 +83,17 @@ including slider input), `lm-save` (`{ value }`).
 - Layout uses container queries and logical properties for RTL; motion respects
   `prefers-reduced-motion`; `forced-colors` keeps controls visible.
 - The preview is rendered with Lit attributes only, never `innerHTML`.
+- All tool labels, adjustment names, crop presets, empty/error states and
+  loading text are localized through `msg()` (`Girar a la izquierda`, `Ajustes`,
+  `Brillo` in Spanish) and update when the locale changes.
+- `readonly` disables editing controls while keeping the preview; empty, unsafe
+  and load-error states are visible and errors use `role="alert"`.
+- Container queries collapse the workspace to a single column on narrow
+  containers, logical borders keep RTL correct, and controls meet the touch
+  target.
+- `prefers-reduced-motion` removes the preview transform transition;
+  forced-colors mode maps tools, selectors, panel and shell borders/spinner to
+  `CanvasText`/`Highlight`.
 
 ## Related
 

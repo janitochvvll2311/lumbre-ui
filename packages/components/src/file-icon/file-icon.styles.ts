@@ -74,6 +74,10 @@ export const fileIconStyles = css`
     transform: translate(18%, 18%);
   }
 
+  :host(:dir(rtl)) .extension {
+    transform: translate(-18%, 18%);
+  }
+
   @media (forced-colors: active) {
     .icon {
       color: CanvasText;
