@@ -52,6 +52,14 @@ import '@lumbre-ui/components/color-swatch';
 - The swatch is presentational; selection and keyboard behavior belong to the
   parent control.
 
+## Accessibility
+
+- The chip is decorative (`aria-hidden="true"`) unless `label` is set, in which case it exposes `role="img"` and the label.
+- Selection uses a visible check glyph with an `aria-hidden` indicator, so selection is never conveyed by color alone.
+- Disabled swatches dim the chip and expose their unavailable state without removing the accessible label.
+- Wrap the swatch in a native button or `lm-button` when it must be selectable; the swatch itself is non-interactive.
+- Transparency uses a checkerboard background so translucent colors remain distinguishable in light and dark themes.
+
 ## Related
 
 - [Color picker](./color-picker.md)

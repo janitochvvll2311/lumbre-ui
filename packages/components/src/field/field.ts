@@ -7,8 +7,6 @@ import {
   renderFormField,
 } from '@lumbre-ui/core';
 
-const LABELABLE = 'input, select, textarea, button, meter, progress, output';
-
 /**
  * A field wrapper that adds a label, help text and validation message to an
  * arbitrary slotted control.
@@ -72,6 +70,7 @@ export class LmField extends LumbreElement {
   private controlId = '';
   private describedId = '';
   private readonly controlListeners = new WeakSet<HTMLElement>();
+  private labelElement: HTMLLabelElement | null = null;
 
   constructor() {
     super();
@@ -84,9 +83,19 @@ export class LmField extends LumbreElement {
     this.htmlFor = '';
   }
 
+  override disconnectedCallback(): void {
+    this.labelElement?.removeEventListener('click', this.handleLabelClick);
+    this.labelElement
+      ?.querySelector('slot')
+      ?.removeEventListener('slotchange', this.handleLabelSlotChange);
+    this.labelElement = null;
+    super.disconnectedCallback();
+  }
+
   protected override updated(changed: PropertyValues<this>): void {
     super.updated(changed);
     this.syncControlFromSlot();
+    this.wireLabel();
     this.wireControl();
   }
 
@@ -102,6 +111,45 @@ export class LmField extends LumbreElement {
   private readonly handleSlotChange = (): void => {
     this.syncControlFromSlot();
   };
+
+  private readonly handleLabelSlotChange = (): void => {
+    this.wireControl();
+  };
+
+  private readonly handleLabelClick = (event: MouseEvent): void => {
+    const label = event.currentTarget as HTMLLabelElement | null;
+    if (!label || !this.control) return;
+    if (label.control) return;
+    event.preventDefault();
+    if (this.control.matches('input[type="checkbox"], input[type="radio"]')) {
+      this.control.click();
+    } else {
+      this.control.focus();
+    }
+  };
+
+  private wireLabel(): void {
+    const label = this.shadowRoot?.querySelector<HTMLLabelElement>('[part~="label"]') ?? null;
+    if (label === this.labelElement) return;
+    this.labelElement?.removeEventListener('click', this.handleLabelClick);
+    this.labelElement
+      ?.querySelector('slot')
+      ?.removeEventListener('slotchange', this.handleLabelSlotChange);
+    this.labelElement = label;
+    label?.addEventListener('click', this.handleLabelClick);
+    label?.querySelector('slot')?.addEventListener('slotchange', this.handleLabelSlotChange);
+  }
+
+  private labelText(): string {
+    const slot = this.shadowRoot?.querySelector<HTMLSlotElement>('[part~="label"] slot');
+    const slotted =
+      slot
+        ?.assignedNodes({ flatten: true })
+        .map((node) => node.textContent ?? '')
+        .join('')
+        .trim() ?? '';
+    return slotted || this.label || '';
+  }
 
   private syncControlFromSlot(): void {
     const slot = this.shadowRoot?.querySelector<HTMLSlotElement>('slot:not([name])');
@@ -136,8 +184,13 @@ export class LmField extends LumbreElement {
     if (!control.id) control.id = controlId;
     this.controlId = controlId;
 
-    if (!control.matches(LABELABLE)) {
-      control.setAttribute('aria-labelledby', this.field.labelId);
+    // Labels inside a shadow root cannot label slotted controls across the
+    // boundary, so expose the visible label as the control's accessible name.
+    const label = this.labelText();
+    if (label) control.setAttribute('aria-label', label);
+    else control.removeAttribute('aria-label');
+    if (control.getAttribute('aria-labelledby') === this.field.labelId) {
+      control.removeAttribute('aria-labelledby');
     }
 
     if (this.describedId) {

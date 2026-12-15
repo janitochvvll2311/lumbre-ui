@@ -43,6 +43,13 @@ Parts: `base`, `icon`, `heading`, `description`, `actions`.
 - Empty heading, description, icon, actions and default content are hidden.
 - The heading renders as an `<h3>` so it fits inside most section hierarchies.
 
+## Accessibility
+
+- The heading is a real heading element, and the description is a paragraph so assistive technology announces a clear structure.
+- Slotted actions keep their native semantics and keyboard behavior; the component adds no hidden focus stops.
+- Decorative icons belong in the `icon` slot with `aria-hidden="true"` or an appropriate label on the icon itself.
+- Compact mode only reduces spacing; names, roles and reading order stay identical.
+
 ## Related
 
 - [Skeleton](./skeleton.md)

@@ -13,7 +13,7 @@ manual box means the audit still needs a human pass before `1.0`.
 | Playground | Configuration playground mapped in `apps/site/src/docs/component-pages.ts` and rendered before related links. |
 | Unit | Unit test file next to the component source. |
 | Browser | Browser test file next to the component source. |
-| Axe | Browser test runs `expectAxeClean()`. |
+| Axe | Browser test runs `expectAxeClean()` or `axe.run()`. |
 | SSR | Fixture entry in `test-utils/ssr-fixture-manifest.ts`. |
 | Size | Budget in `.size-limit.json` (subcomponents may inherit the parent entry budget). |
 | Wrappers | React and Vue wrappers generated for the element. |
@@ -21,14 +21,14 @@ manual box means the audit still needs a human pass before `1.0`.
 
 ## Automated evidence matrix
 
-`47/86` components have no automated gaps. Regenerate this
+`74/86` components have no automated gaps. Regenerate this
 file with `node scripts/component-dod.mjs` after changing tests, docs or
 playground mappings.
 
 | Component | Docs | Preview | Playground | Unit | Browser | Axe | SSR | Size | Wrappers | Pending |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `lm-accordion` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
-| `lm-alert` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 2 kB | ✓ | browser test |
+| `lm-alert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-badge` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-bitmap-editor` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 10 kB | ✓ | docs: examples |
 | `lm-breadcrumb` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
@@ -37,12 +37,12 @@ playground mappings.
 | `lm-calendar` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-card` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-chart` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | docs: related |
-| `lm-checkbox` | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ 4 kB | ✓ | axe coverage |
+| `lm-checkbox` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-code` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |
 | `lm-code-editor` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 14 kB | ✓ | — |
 | `lm-color-picker` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | — |
-| `lm-color-swatch` | — | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 4 kB | ✓ | docs: accessibility; browser test |
-| `lm-column` | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ 2 kB | ✓ | axe coverage |
+| `lm-color-swatch` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
+| `lm-column` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-console` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-date-picker` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | — |
 | `lm-date-range-picker` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | — |
@@ -52,64 +52,64 @@ playground mappings.
 | `lm-drawer` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-dropzone` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-editor` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
-| `lm-empty-state` | — | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 2 kB | ✓ | docs: accessibility; browser test |
-| `lm-field` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 2 kB | ✓ | browser test |
+| `lm-empty-state` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
+| `lm-field` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-file-icon` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |
 | `lm-file-picker` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | — |
 | `lm-file-preview` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | docs: related |
 | `lm-flag` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
-| `lm-form` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 2 kB | ✓ | browser test |
-| `lm-format-bytes` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 2 kB | ✓ | browser test |
-| `lm-format-date` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 2 kB | ✓ | browser test |
-| `lm-format-number` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 2 kB | ✓ | browser test |
-| `lm-format-phone` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 2 kB | ✓ | browser test |
-| `lm-grid` | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ 2 kB | ✓ | axe coverage |
+| `lm-form` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
+| `lm-format-bytes` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
+| `lm-format-date` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
+| `lm-format-number` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
+| `lm-format-phone` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
+| `lm-grid` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-icon` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-image-editor` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | docs: examples |
 | `lm-image-preview` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | docs: examples |
-| `lm-input` | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ 4 kB | ✓ | axe coverage |
+| `lm-input` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-keyboard` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-keyboard-key` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB (parent) | ✓ | — |
-| `lm-list` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 4 kB | ✓ | browser test |
+| `lm-list` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-map` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | docs: examples |
 | `lm-markdown` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 10 kB | ✓ | — |
 | `lm-media-player` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | docs: examples |
 | `lm-menu` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |
 | `lm-menu-item` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB (parent) | ✓ | — |
 | `lm-option` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
-| `lm-page-grid` | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ 2 kB | ✓ | axe coverage |
+| `lm-page-grid` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-pagination` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-panel` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-panel-group` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 10 kB | ✓ | — |
 | `lm-panel-zone` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | — |
 | `lm-phone-input` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 10 kB | ✓ | — |
-| `lm-popover` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 4 kB | ✓ | browser test |
-| `lm-progress` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 2 kB | ✓ | browser test |
+| `lm-popover` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
+| `lm-progress` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-prompt` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |
-| `lm-radio` | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ 4 kB | ✓ | axe coverage |
-| `lm-radio-group` | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ 4 kB | ✓ | axe coverage |
-| `lm-relative-time` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 2 kB | ✓ | browser test |
-| `lm-row` | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ 2 kB | ✓ | axe coverage |
+| `lm-radio` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
+| `lm-radio-group` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
+| `lm-relative-time` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
+| `lm-row` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-scrollbar` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-select` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |
-| `lm-skeleton` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 2 kB | ✓ | browser test |
-| `lm-slider` | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ 4 kB | ✓ | axe coverage |
+| `lm-skeleton` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
+| `lm-slider` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-sparkline` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
-| `lm-spinner` | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ 2 kB | ✓ | axe coverage |
+| `lm-spinner` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-svg-editor` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | docs: examples |
-| `lm-switch` | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ 4 kB | ✓ | axe coverage |
+| `lm-switch` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-tab` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB (parent) | ✓ | — |
 | `lm-table` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 4 kB | ✓ | browser test |
 | `lm-tabs` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |
 | `lm-terminal` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
-| `lm-textarea` | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ 4 kB | ✓ | axe coverage |
-| `lm-time-list` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 6 kB | ✓ | browser test |
+| `lm-textarea` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
+| `lm-time-list` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |
 | `lm-time-picker` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | — |
 | `lm-timezone-list` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |
 | `lm-timezone-picker` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | — |
 | `lm-toast` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-tooltip` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
-| `lm-tree` | — | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 4 kB | ✓ | docs: accessibility; browser test |
+| `lm-tree` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 4 kB | ✓ | browser test |
 | `lm-tree-item` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 4 kB (parent) | ✓ | browser test |
 | `lm-vector-editor` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 10 kB | ✓ | docs: examples |
 | `lm-window` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |

@@ -92,8 +92,11 @@ Custom control:
 - The first slotted element becomes the control.
 - If the control has no `id`, the field assigns one.
 - The label's `for` points to that id.
-- Native labelable controls use the native label association; custom elements
-  receive `aria-labelledby`.
+- The visible label text is exposed as `aria-label` on the slotted control,
+  because a label inside a shadow root cannot associate across the shadow
+  boundary. Custom controls receive the same accessible name.
+- Clicking the label focuses the control, or toggles it when it is a checkbox
+  or radio input.
 - `aria-describedby`, `aria-invalid` and `aria-required` are kept in sync.
 - Blur and `invalid` events mark the field as touched.
 - The field does not submit, reset or validate the slotted control.

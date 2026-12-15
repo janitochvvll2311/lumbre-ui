@@ -24,6 +24,7 @@ describe('lm-field', () => {
     const label = field.shadowRoot?.querySelector<HTMLLabelElement>('[part~="label"]');
     expect(input.id).not.toBe('');
     expect(label?.htmlFor).toBe(input.id);
+    expect(input.getAttribute('aria-label')).toBe('Email');
     expect(input.getAttribute('aria-describedby')).toContain('lm-field-');
   });
 
@@ -43,7 +44,7 @@ describe('lm-field', () => {
     );
   });
 
-  it('labels a custom element through aria-labelledby', async () => {
+  it('labels a custom element through aria-label', async () => {
     const field = document.createElement('lm-field') as LmField;
     field.label = 'Rating';
     field.innerHTML = '<div role="slider"></div>';
@@ -52,8 +53,6 @@ describe('lm-field', () => {
 
     const control = field.querySelector<HTMLElement>('[role="slider"]')!;
     expect(control.id).not.toBe('');
-    expect(control.getAttribute('aria-labelledby')).toBe(
-      field.shadowRoot?.querySelector('[part~="label"]')?.id,
-    );
+    expect(control.getAttribute('aria-label')).toBe('Rating');
   });
 });
