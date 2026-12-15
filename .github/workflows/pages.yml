@@ -52,6 +52,8 @@ jobs:
           mkdir -p .pages
           cp -R apps/site/dist/. .pages/
           cp .pages/index.html .pages/404.html
+          mkdir -p .pages/docs
+          cp .pages/index.html .pages/docs/index.html
           touch .pages/.nojekyll
 
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
