@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './phone-input.js';
 import type { LmPopover } from '../popover/popover.js';
 import type { LmPhoneInput } from './phone-input.js';
+import { phoneInputStyles } from './phone-input.styles.js';
 
 function createPhone(options: Partial<LmPhoneInput> = {}): LmPhoneInput {
   const main = document.createElement('main');
@@ -24,6 +27,8 @@ function input(phone: LmPhoneInput): HTMLInputElement {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-phone-input in the browser', () => {
@@ -160,5 +165,39 @@ describe('lm-phone-input in the browser', () => {
       await phone.updateComplete;
       await expectAxeClean();
     }
+  });
+
+  it('supports RTL, forced colors, reduced motion and localized copy on mobile', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const phone = createPhone();
+    await phone.updateComplete;
+
+    const trigger = phone.shadowRoot?.querySelector('.country-trigger') as HTMLElement;
+    const inputElement = input(phone);
+    expect(phone.matches(':dir(rtl)')).toBe(true);
+    expect(trigger.getAttribute('aria-label')).toContain('País');
+    expect(trigger.getBoundingClientRect().left).toBeGreaterThan(
+      inputElement.getBoundingClientRect().left,
+    );
+    expect(phone.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    inputElement.value = '123';
+    inputElement.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
+    inputElement.dispatchEvent(new FocusEvent('blur'));
+    await phone.updateComplete;
+    expect(phone.shadowRoot?.querySelector('[part~="help-text"]')?.textContent).toContain(
+      'Introduce un número de teléfono válido',
+    );
+    await expectAxeClean();
+
+    const styles = phoneInputStyles.cssText;
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('transition: none');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('ButtonText');
+    expect(styles).toContain('Mark');
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

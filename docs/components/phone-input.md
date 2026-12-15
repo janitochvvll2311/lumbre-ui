@@ -132,6 +132,13 @@ React:
 - The flags are decorative. Each country option combines the country name and
   calling code in its accessible label.
 - Required, invalid and described-by state are exposed on the native input.
+- The country trigger label and invalid message are localized through `msg()`
+  (for example `País` and `Introduce un número de teléfono válido` in Spanish).
+- Logical layout mirrors the country selector and input in RTL, and the mobile
+  presentation keeps the list within the viewport while respecting safe areas.
+- `prefers-reduced-motion` disables control transitions, while forced-colors
+  maps borders, focus and errors to `ButtonText`, `Highlight` and `Mark`.
+- Disabled, readonly, invalid and size states are covered.
 
 ## Related
 

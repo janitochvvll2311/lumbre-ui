@@ -77,6 +77,11 @@ applications can listen to them directly.
 
 - Native validation messages stay available.
 - `lm-form` adds no ARIA role; use headings and fieldsets inside the form.
+- The wrapper adds no visuals or motion of its own, so it inherits RTL and
+  forced-colors behavior from its form controls and fills the available inline
+  size.
+- Validation errors come from the child controls and follow their localized
+  messages (`msg()`), including required and invalid states.
 
 ## Related
 

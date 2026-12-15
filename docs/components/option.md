@@ -85,6 +85,14 @@ If `label` is empty, the option uses its text content and falls back to `value`.
 - Decorative images inside `media` should use `alt=""`.
 - Avoid interactive controls inside an option; the option itself is the interactive target.
 - The parent listbox or menu owns the ARIA role and selected/checked state.
+- Media and content use logical flex order, mirroring in RTL, and labels truncate
+  with ellipsis instead of overflowing narrow containers.
+- Forced-colors mode keeps description text readable with `CanvasText`, while
+  selected, active and disabled states remain distinguishable through system
+  colors and opacity.
+- The row has no animations or transitions, so reduced motion needs no override,
+  and it contains no built-in copy: labels and slots are supplied by the host or
+  application.
 
 ## Related
 

@@ -1,11 +1,16 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import axe from 'axe-core';
+import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import { userEvent } from 'vitest/browser';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './radio-group.js';
 import type { LmRadio } from '../radio/radio.js';
 import type { LmRadioGroup } from './radio-group.js';
+import { radioGroupStyles } from './radio-group.styles.js';
+import { radioStyles } from '../radio/radio.styles.js';
 
 function createGroup(options = { disabledTeam: false }): LmRadioGroup {
   const main = document.createElement('main');
@@ -28,6 +33,8 @@ function radio(group: LmRadioGroup, value: string): LmRadio {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-radio-group in the browser', () => {
@@ -372,5 +379,37 @@ describe('lm-radio-group in the browser', () => {
 
     expect(group.shadowRoot?.querySelector('.help.error')).toBeNull();
     expect(group.shadowRoot?.querySelector('fieldset')?.getAttribute('aria-invalid')).toBeNull();
+  });
+
+  it('supports RTL, responsive wrapping, motion/forced-color CSS and localized errors', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const group = createGroup();
+    group.orientation = 'horizontal';
+    group.required = true;
+    await group.updateComplete;
+
+    group.reportValidity();
+    await group.updateComplete;
+
+    const fieldset = group.shadowRoot?.querySelector('fieldset') as HTMLElement;
+    const options = group.shadowRoot?.querySelector('.options') as HTMLElement;
+    expect(group.matches(':dir(rtl)')).toBe(true);
+    expect(getComputedStyle(options).flexDirection).toBe('row');
+    expect(group.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+    expect(fieldset.getAttribute('aria-invalid')).toBe('true');
+    expect(group.shadowRoot?.querySelector('.help.error')?.textContent).toContain(
+      'Selecciona una opción.',
+    );
+
+    const styles = `${radioGroupStyles.cssText}\n${radioStyles.cssText}`;
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('transition: none');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('Mark');
+    expect(styles).toContain('Highlight');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

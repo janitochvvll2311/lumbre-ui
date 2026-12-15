@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import axe from 'axe-core';
 import { userEvent } from 'vitest/browser';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { formFieldStyles } from '@lumbre-ui/core';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './slider.js';
@@ -21,6 +24,7 @@ afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
   document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-slider in the browser', () => {
@@ -273,5 +277,32 @@ describe('lm-slider in the browser', () => {
 
     const input = slider.shadowRoot?.querySelector('input') as HTMLInputElement;
     expect(input.style.getPropertyValue('--lm-slider-progress').trim()).toBe('25%');
+  });
+
+  it('supports localized errors, mobile widths and forced-colors CSS', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    setViewport('mobile');
+    const slider = createSlider('25');
+    slider.showValue = true;
+    await slider.updateComplete;
+
+    expect(slider.getBoundingClientRect().width).toBeGreaterThan(200);
+    expect(slider.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    slider.invalid = true;
+    slider.reportValidity();
+    await slider.updateComplete;
+    expect(slider.shadowRoot?.querySelector('.help.error')?.textContent).toContain(
+      'Valor no válido',
+    );
+
+    const styles = `${formFieldStyles.cssText}\n${sliderStyles.cssText}`;
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('ButtonText');
+    expect(styles).toContain('Mark');
+    expect(styles).toContain('Highlight');
+    expect(sliderStyles.cssText).not.toContain('animation:');
+    expect(sliderStyles.cssText).not.toContain('transition:');
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

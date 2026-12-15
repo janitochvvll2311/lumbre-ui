@@ -119,7 +119,13 @@ Validation covers `required` and custom errors from `setCustomValidity()`. Inval
 - Space toggles the checkbox; focus stays on the native input.
 - Help text and errors are connected with `aria-describedby`.
 - The required marker is decorative; the checkbox is programmatically required.
-- `prefers-reduced-motion`, `forced-colors` and RTL are supported.
+- Inline spacing follows RTL through logical properties, and the control fills
+  its container without losing its touch target.
+- `prefers-reduced-motion` disables transitions; forced-colors mode maps borders,
+  checked/indeterminate state, focus and errors to `ButtonText`, `Highlight`,
+  `HighlightText` and `Mark`.
+- Required and custom validation messages are localized through `msg()`;
+  checked, unchecked, indeterminate, disabled and invalid states are covered.
 
 ## Contract
 

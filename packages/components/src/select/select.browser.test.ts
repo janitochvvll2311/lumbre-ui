@@ -2,11 +2,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
 import { resetViewport, setViewport } from '@test-utils/viewport';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './select.js';
 import '../option/option.js';
 import type { LmSelect } from './select.js';
+import { selectStyles } from './select.styles.js';
 
 function createSelect(options?: { placeholder?: string; value?: string }): LmSelect {
   const main = document.createElement('main');
@@ -28,6 +30,7 @@ afterEach(() => {
   document.body.replaceChildren();
   document.body.style.overflow = '';
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
   resetViewport();
 });
 
@@ -559,5 +562,50 @@ describe('lm-select in the browser', () => {
 
     expect(select.shadowRoot?.querySelector('.help.error')).toBeNull();
     expect(select.shadowRoot?.querySelector('.trigger')?.getAttribute('aria-invalid')).toBeNull();
+  });
+
+  it('supports RTL, localized copy, responsive popover and accessibility CSS', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const select = createSelect();
+    select.required = true;
+    await select.updateComplete;
+    select.value = '';
+    await select.updateComplete;
+
+    const trigger = select.shadowRoot?.querySelector('.trigger') as HTMLElement;
+    const value = select.shadowRoot?.querySelector('.value') as HTMLElement;
+    const chevron = select.shadowRoot?.querySelector('.chevron') as HTMLElement;
+    expect(select.matches(':dir(rtl)')).toBe(true);
+    expect(value.textContent).toContain('Selecciona una opción');
+    expect(value.getBoundingClientRect().left).toBeGreaterThan(
+      chevron.getBoundingClientRect().left,
+    );
+
+    select.reportValidity();
+    await select.updateComplete;
+    expect(trigger.getAttribute('aria-invalid')).toBe('true');
+    expect(select.shadowRoot?.querySelector('.help.error')?.textContent).toContain(
+      'Selecciona una opción.',
+    );
+
+    select.presentation = 'popover';
+    select.click();
+    await select.updateComplete;
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    const popover = select.shadowRoot?.querySelector('.popover') as HTMLElement;
+    expect(popover.getBoundingClientRect().left).toBeGreaterThanOrEqual(-1);
+    expect(popover.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+    select.click();
+    await select.updateComplete;
+
+    const styles = selectStyles.cssText;
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('transition: none');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('HighlightText');
+    expect(styles).toContain('Mark');
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

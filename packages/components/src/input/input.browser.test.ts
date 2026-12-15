@@ -2,11 +2,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import axe from 'axe-core';
 import { userEvent } from 'vitest/browser';
 import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import '../icon/index.js';
 import './input.js';
 import type { LmInput } from './input.js';
+import { inputStyles } from './input.styles.js';
 
 function createInput(): LmInput {
   const main = document.createElement('main');
@@ -20,6 +22,8 @@ function createInput(): LmInput {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-input in the browser', () => {
@@ -202,5 +206,48 @@ describe('lm-input in the browser', () => {
     );
 
     await configureLumbreLocalization({ locale: 'en' });
+  });
+
+  it('supports RTL layout, responsive widths, states and accessibility CSS', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const input = createInput();
+    const prefix = document.createElement('span');
+    prefix.slot = 'prefix';
+    prefix.textContent = '+';
+    const suffix = document.createElement('span');
+    suffix.slot = 'suffix';
+    suffix.textContent = '@';
+    input.append(prefix, suffix);
+    input.helpText = 'Ayuda';
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    const native = input.shadowRoot?.querySelector('input') as HTMLInputElement;
+    input.disabled = true;
+    input.setAttribute('invalid', '');
+    input.errorMessage = 'Error';
+    await input.updateComplete;
+
+    expect(input.matches(':dir(rtl)')).toBe(true);
+    expect(native.disabled).toBe(true);
+    expect(input.getBoundingClientRect().width).toBeGreaterThan(200);
+    expect(input.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+    expect(prefix.getBoundingClientRect().left).toBeGreaterThan(
+      suffix.getBoundingClientRect().left,
+    );
+
+    input.disabled = false;
+    input.readonly = true;
+    await input.updateComplete;
+    expect(native.readOnly).toBe(true);
+    expect(native.getAttribute('aria-invalid')).toBe('true');
+    expect(input.shadowRoot?.querySelector('.help.error')?.textContent).toBe('Error');
+
+    const styles = inputStyles.cssText;
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('ButtonText');
+    expect(styles).toContain('Mark');
+    expect(styles).toContain('padding-inline');
   });
 });

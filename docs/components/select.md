@@ -166,7 +166,13 @@ Values that do not match any option are cleared rather than submitted silently. 
 - The trigger uses `role="combobox"` with `aria-expanded`, `aria-controls` and `aria-activedescendant`.
 - `presentation="auto"` uses a sheet on mobile and a popover otherwise.
 - The sheet is a modal dialog: it traps focus, locks document scroll, closes with Escape or the backdrop and restores focus to the trigger.
-- `prefers-reduced-motion`, `forced-colors` and RTL are supported.
+- Trigger content and chevron use logical order, mirroring in RTL, and the
+  popover stays inside the viewport; mobile presentation uses the sheet.
+- `prefers-reduced-motion` disables trigger and chevron transitions;
+  forced-colors maps borders, active/selected options and errors to
+  `ButtonText`, `Highlight`, `HighlightText` and `Mark`.
+- Placeholder, empty-state, required and invalid messages are localized through
+  `msg()`, and disabled, invalid, rich-option and size states are covered.
 
 ## Contract
 

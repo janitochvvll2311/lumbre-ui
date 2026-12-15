@@ -20,34 +20,6 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
     ],
   },
   {
-    id: 'forms',
-    title: 'Formularios',
-    pages: [
-      {
-        id: 'field-form',
-        title: 'Field & Form',
-        description: 'Etiquetas, ayuda, errores y coordinación de formularios.',
-      },
-      { id: 'input', title: 'Input', description: 'Entrada de texto y tipos nativos.' },
-      {
-        id: 'keyboard',
-        title: 'Keyboard',
-        description: 'Teclado interactivo con foco móvil y teclas declarativas.',
-      },
-      {
-        id: 'phone-input',
-        title: 'Phone input',
-        description: 'Teléfono internacional con selector de país y valor E.164.',
-      },
-      { id: 'textarea', title: 'Textarea', description: 'Entrada de varias líneas.' },
-      { id: 'checkbox', title: 'Checkbox', description: 'Selección booleana o múltiple.' },
-      { id: 'switch', title: 'Switch', description: 'Ajustes booleanos inmediatos.' },
-      { id: 'radio-group', title: 'Radio group', description: 'Selección única entre opciones.' },
-      { id: 'select', title: 'Select', description: 'Selector cerrado con opciones ricas.' },
-      { id: 'slider', title: 'Slider', description: 'Rango numérico con pasos.' },
-    ],
-  },
-  {
     id: 'data',
     title: 'Datos',
     pages: [

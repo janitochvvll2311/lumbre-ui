@@ -125,7 +125,12 @@ Validation covers `required`, native type constraints (`min`, `max`, `step`), `p
 - The required marker is decorative; the input is programmatically required.
 - Focus is delegated to the native input, and the control shows a visible focus ring.
 - The error message does not rely on color alone.
-- `prefers-reduced-motion`, `forced-colors` and RTL are supported.
+- Prefix and suffix slots use logical flex order and mirror in RTL; the control
+  fills its container and stays usable on narrow viewports.
+- `prefers-reduced-motion` disables border and focus transitions, and
+  `forced-colors` uses `ButtonText`, `Highlight` and `Mark` system colors.
+- Required and invalid messages are localized through `msg()`, and disabled,
+  readonly, invalid and size states are covered.
 
 ## Contract
 

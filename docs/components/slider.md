@@ -181,7 +181,13 @@ When sticky points are configured, the native input uses `step="any"` so off-gri
 - With sticky points, keyboard adjustments also snap through the same thresholds, including off-grid points.
 - The native range exposes its value to assistive technology; the visible number is decorative.
 - The label is associated with the input and help/error text uses `aria-describedby`.
-- `prefers-reduced-motion`, `forced-colors` and RTL are supported.
+- The slider has no animations or transitions, so reduced motion needs no
+  override; forced-colors maps the track, thumb and errors to `ButtonText`,
+  `Highlight`, `Canvas` and `Mark`.
+- RTL mirrors the track fill and swaps the Arrow Left/Right direction, and the
+  control fills its container on narrow viewports.
+- Invalid messages are localized through `msg()`, and sizes, disabled, invalid
+  and sticky-point states are covered.
 
 ## Contract
 

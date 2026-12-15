@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import axe from 'axe-core';
+import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
 import { userEvent } from 'vitest/browser';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './checkbox.js';
 import type { LmCheckbox } from './checkbox.js';
+import { checkboxStyles } from './checkbox.styles.js';
 
 function createCheckbox(): LmCheckbox {
   const main = document.createElement('main');
@@ -18,6 +21,7 @@ function createCheckbox(): LmCheckbox {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
 });
 
 describe('lm-checkbox in the browser', () => {
@@ -242,5 +246,34 @@ describe('lm-checkbox in the browser', () => {
 
     expect(checkbox.shadowRoot?.querySelector('.help.error')).toBeNull();
     expect(checkbox.shadowRoot?.querySelector('input')?.getAttribute('aria-invalid')).toBeNull();
+  });
+
+  it('supports RTL, forced colors, reduced motion and localized errors', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    const checkbox = createCheckbox();
+    checkbox.required = true;
+    checkbox.size = 'lg';
+    await checkbox.updateComplete;
+
+    checkbox.reportValidity();
+    await checkbox.updateComplete;
+
+    const native = checkbox.shadowRoot?.querySelector('input') as HTMLInputElement;
+    expect(checkbox.matches(':dir(rtl)')).toBe(true);
+    expect(native.required).toBe(true);
+    expect(native.getAttribute('aria-invalid')).toBe('true');
+    expect(checkbox.shadowRoot?.querySelector('.help.error')?.textContent).toContain(
+      'Marca esta casilla.',
+    );
+
+    const styles = checkboxStyles.cssText;
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('transition: none');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('HighlightText');
+    expect(styles).toContain('Mark');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

@@ -116,7 +116,13 @@ Validation covers `required` and custom errors from `setCustomValidity()`. Inval
 - The visible label is a native `<label>` associated with the control.
 - Help text and errors are connected with `aria-describedby`.
 - The required marker is decorative; the switch is programmatically required.
-- `prefers-reduced-motion`, `forced-colors` and RTL are supported.
+- Thumb travel and label spacing use logical properties, so the switch mirrors in
+  RTL, while the control fills its container on narrow viewports.
+- `prefers-reduced-motion` disables track and thumb transitions;
+  forced-colors mode maps track, thumb, focus and errors to `ButtonText`,
+  `Highlight`, `HighlightText` and `Mark`.
+- Required and custom validation messages are localized through `msg()`;
+  checked, unchecked, disabled and invalid states are covered.
 
 ## Contract
 

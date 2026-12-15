@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import axe from 'axe-core';
+import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
 import { userEvent } from 'vitest/browser';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './switch.js';
 import type { LmSwitch } from './switch.js';
+import { switchStyles } from './switch.styles.js';
 
 function createSwitch(): LmSwitch {
   const main = document.createElement('main');
@@ -18,6 +21,7 @@ function createSwitch(): LmSwitch {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
 });
 
 describe('lm-switch in the browser', () => {
@@ -197,5 +201,35 @@ describe('lm-switch in the browser', () => {
 
     expect(element.shadowRoot?.querySelector('.help.error')).toBeNull();
     expect(element.shadowRoot?.querySelector('input')?.getAttribute('aria-invalid')).toBeNull();
+  });
+
+  it('supports RTL, forced colors, reduced motion and localized errors', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    const element = createSwitch();
+    element.required = true;
+    element.size = 'lg';
+    await element.updateComplete;
+
+    element.reportValidity();
+    await element.updateComplete;
+
+    const native = element.shadowRoot?.querySelector('input') as HTMLInputElement;
+    expect(element.matches(':dir(rtl)')).toBe(true);
+    expect(native.getAttribute('role')).toBe('switch');
+    expect(native.getAttribute('aria-invalid')).toBe('true');
+    expect(element.shadowRoot?.querySelector('.help.error')?.textContent).toContain(
+      'Activa este interruptor.',
+    );
+
+    const styles = switchStyles.cssText;
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('transition: none');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('HighlightText');
+    expect(styles).toContain('Mark');
+    expect(styles).toContain('inset-inline-start');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

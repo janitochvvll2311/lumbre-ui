@@ -168,7 +168,12 @@ Clicking the selected option again clears the selection and emits `lm-change` wi
 - Disabled options are skipped and removed from the tab order.
 - The fieldset/legend relationship provides the group name; options are native radio inputs.
 - When the group is invalid, focused radios use the danger focus ring.
-- `prefers-reduced-motion`, `forced-colors` and RTL are supported.
+- Required and invalid messages are localized through `msg()`.
+- Horizontal groups use flex wrapping and logical properties, so RTL flips the
+  option order and narrow viewports wrap instead of overflowing.
+- Radios disable their transitions under `prefers-reduced-motion`;
+  forced-colors mode maps borders, selection, focus and errors to `Mark`,
+  `Highlight` and `HighlightText`. The group itself has no animations.
 
 ## Contract
 

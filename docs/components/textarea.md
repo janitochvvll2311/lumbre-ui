@@ -128,7 +128,12 @@ Validation covers `required`, `minlength` and `maxlength`, plus custom errors fr
 - The required marker is decorative; the textarea is programmatically required.
 - Focus is delegated to the native textarea, and the control shows a visible focus ring.
 - The error message does not rely on color alone.
-- `prefers-reduced-motion`, `forced-colors` and RTL are supported.
+- The control uses logical properties and fills its container, keeping native
+  resize and text flow usable in RTL and on narrow viewports.
+- `prefers-reduced-motion` disables border and focus transitions, and
+  `forced-colors` uses `ButtonText`, `Highlight` and `Mark` system colors.
+- Required and invalid messages are localized through `msg()`, and disabled,
+  readonly, invalid, resize and size states are covered.
 
 ## Contract
 

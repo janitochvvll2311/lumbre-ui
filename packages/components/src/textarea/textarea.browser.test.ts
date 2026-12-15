@@ -6,6 +6,8 @@ import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './textarea.js';
 import type { LmTextarea } from './textarea.js';
+import { textareaStyles } from './textarea.styles.js';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 
 function createTextarea(): LmTextarea {
   const main = document.createElement('main');
@@ -19,6 +21,8 @@ function createTextarea(): LmTextarea {
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-textarea in the browser', () => {
@@ -176,5 +180,38 @@ describe('lm-textarea in the browser', () => {
     );
 
     await configureLumbreLocalization({ locale: 'en' });
+  });
+
+  it('supports RTL layout, responsive widths, states and accessibility CSS', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const textarea = createTextarea();
+    textarea.helpText = 'Markdown supported.';
+    await textarea.updateComplete;
+
+    const native = textarea.shadowRoot?.querySelector('textarea') as HTMLTextAreaElement;
+    textarea.disabled = true;
+    textarea.invalid = true;
+    textarea.errorMessage = 'Add a note.';
+    await textarea.updateComplete;
+
+    expect(textarea.matches(':dir(rtl)')).toBe(true);
+    expect(native.disabled).toBe(true);
+    expect(textarea.getBoundingClientRect().width).toBeGreaterThan(200);
+    expect(textarea.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+    expect(native.getAttribute('aria-invalid')).toBe('true');
+    expect(textarea.shadowRoot?.querySelector('.help.error')?.textContent).toBe('Add a note.');
+
+    textarea.disabled = false;
+    textarea.readonly = true;
+    await textarea.updateComplete;
+    expect(native.readOnly).toBe(true);
+
+    const styles = textareaStyles.cssText;
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('ButtonText');
+    expect(styles).toContain('Mark');
+    expect(styles).toContain('padding');
   });
 });
