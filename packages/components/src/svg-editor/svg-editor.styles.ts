@@ -61,6 +61,7 @@ export const svgEditorStyles = css`
   }
 
   @media (forced-colors: active) {
+    .editor-pane,
     .preview-pane {
       border-color: CanvasText;
     }

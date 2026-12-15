@@ -203,6 +203,14 @@ with xterm there would be two inputs and a duplicated prompt. For a REPL, use
 - The text adapter exposes its output as a polite `log`.
 - The xterm adapter enables xterm's screen-reader mode by default and keeps a
   focusable surface; `screenReaderMode: false` opts out.
+- The fallback region label and the xterm missing-dependency error are localized
+  through `msg()` and update with locale changes.
+- Output wraps with `pre-wrap`/`overflow-wrap: anywhere` inside the scrollable
+  surface, keeping text inside narrow and RTL containers; adapter failures
+  replace the surface with a visible message and emit `lm-terminal-error`.
+- Forced-colors mode maps borders and focus to `CanvasText`/`Highlight`. The
+  host has no CSS animations or transitions, so reduced motion needs no
+  override; transport/adapter content owns its own presentation.
 
 ## Related
 

@@ -1,9 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './editor.js';
 import type { LmEditor } from './editor.js';
+import { editorShellStyles } from './editor-shell.styles.js';
+import { editorStyles } from './editor.styles.js';
 
 function createEditor(): LmEditor {
   const main = document.createElement('main');
@@ -38,6 +42,7 @@ afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
   document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-editor in the browser', () => {
@@ -92,5 +97,37 @@ describe('lm-editor in the browser', () => {
     await editor.updateComplete;
 
     await expectAxeClean();
+  });
+
+  it('localizes loading state and supports RTL, mobile widths and shell accessibility CSS', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const editor = createEditor();
+    const main = editor.parentElement;
+    if (main) main.style.inlineSize = '100%';
+    editor.loading = true;
+    editor.error = 'Fallo del motor';
+    await editor.updateComplete;
+
+    expect(editor.matches(':dir(rtl)')).toBe(true);
+    expect(editor.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+    expect(editor.shadowRoot?.querySelector('[part~="loading"]')?.textContent).toContain(
+      'Cargando',
+    );
+    const alert = editor.shadowRoot?.querySelector('[part~="message"]');
+    expect(alert?.getAttribute('role')).toBe('alert');
+    expect(alert?.textContent).toContain('Fallo del motor');
+
+    const shell = editorShellStyles.cssText;
+    expect(shell).toContain('padding-inline');
+    expect(shell).toContain('margin-inline-start');
+    expect(shell).toContain('prefers-reduced-motion: reduce');
+    expect(shell).toContain('forced-colors: active');
+    expect(shell).toContain('CanvasText');
+    expect(shell).toContain('Highlight');
+    expect(editorStyles.cssText).toContain('padding: var(--lm-editor-padding)');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

@@ -2,7 +2,7 @@ import { html, nothing, type PropertyValues } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { createId, defineElement, LumbreElement } from '@lumbre-ui/core';
 import { LocalPromptHistory, type PromptHistory } from '@lumbre-ui/core/history';
-import { msg } from '@lumbre-ui/core/i18n';
+import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { resolveCodeLanguage } from '../code/language.js';
 import { renderTokenLines, tokenizeCode } from '../code/surface.js';
 import { codeDiagnosticStyles } from '../code/diagnostic.styles.js';
@@ -120,6 +120,7 @@ export class LmPrompt extends LumbreElement {
     this.historyLimit = 100;
     this.diagnostics = undefined;
     this.disabled = false;
+    enableLocaleUpdates(this);
   }
 
   /** Resolved canonical language id. */

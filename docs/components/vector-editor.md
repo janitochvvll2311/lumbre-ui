@@ -107,8 +107,16 @@ cancelable to skip the built-in JSON download), `lm-load` (`{ value }`) and
   button finishes it, Escape cancels.
 - The inspector edits x, y, width, height, rotation, stroke width, fill, stroke
   and path data with native inputs.
-- `forced-colors` keeps shapes, selection and controls visible; layout uses
-  container queries and logical properties for RTL.
+- `forced-colors` keeps shapes, selection and controls visible with
+  `CanvasText`/`Highlight`; layout uses container queries and logical properties
+  for RTL.
+- Tool, panel, inspector, status and empty/no-selection labels are localized
+  through `msg()` (`Lienzo vectorial`, `Añadir rectángulo`, `Sin objetos`,
+  `Selecciona un objeto para editar sus propiedades` in Spanish) and update with
+  the locale.
+- The workspace stacks into one column on narrow containers and stays within
+  mobile viewports; shared editor shell motion and forced-colors rules cover
+  loading/error/readonly states.
 
 ## Related
 

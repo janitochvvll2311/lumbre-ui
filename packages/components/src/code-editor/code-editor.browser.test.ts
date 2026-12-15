@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import {
@@ -11,6 +13,8 @@ import { withDocumentSymbols } from './document-symbols.js';
 import { syntaxDiagnostics } from './diagnostics/syntax.js';
 import './code-editor.js';
 import type { LmCodeEditor } from './code-editor.js';
+import { codeEditorStyles } from './code-editor.styles.js';
+import { editorShellStyles } from '../editor/editor-shell.styles.js';
 
 function createEditor(options: Partial<LmCodeEditor> = {}): LmCodeEditor {
   const main = document.createElement('main');
@@ -50,6 +54,7 @@ afterEach(() => {
   document.documentElement.removeAttribute('data-lm-theme');
   document.documentElement.removeAttribute('dir');
   for (const entry of getCodeHighlighters()) unregisterCodeHighlighter(entry.id);
+  resetViewport();
 });
 
 describe('lm-code-editor in the browser', () => {
@@ -305,5 +310,52 @@ describe('lm-code-editor in the browser', () => {
     expect(editor.shadowRoot?.querySelector('.editor')?.getAttribute('aria-expanded')).toBe(
       'false',
     );
+  });
+
+  it('localizes status controls and supports RTL, mobile widths and forced colors', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const editor = createEditor({
+      value: 'const answer = (1;',
+      language: 'typescript',
+      lineNumbers: true,
+      dirty: true,
+      diagnostics: (context) => syntaxDiagnostics(context.value, context.language),
+    });
+    const main = editor.parentElement;
+    if (main) main.style.inlineSize = '100%';
+    await editor.updateComplete;
+    await vi.waitFor(() =>
+      expect(editor.shadowRoot?.querySelector('.diagnostic-error')).not.toBeNull(),
+    );
+    editor.dirty = true;
+    await editor.updateComplete;
+
+    const textarea = textareaOf(editor);
+    expect(textarea.getAttribute('aria-label')).toBe('Editor de código');
+    expect(
+      editor.shadowRoot?.querySelector('[part~="status-eol"]')?.getAttribute('aria-label'),
+    ).toBe('Fin de línea');
+    expect(
+      editor.shadowRoot?.querySelector('[part~="status-indent"]')?.getAttribute('aria-label'),
+    ).toBe('Ancho de indentación');
+    expect(editor.shadowRoot?.querySelector('.status-dirty')?.textContent).toContain(
+      'Cambios sin guardar',
+    );
+    expect(editor.shadowRoot?.querySelector('.status-diagnostic')?.textContent).toContain(
+      'Errores: 1',
+    );
+    expect(editor.matches(':dir(rtl)')).toBe(true);
+    expect(editor.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const editorStyles = codeEditorStyles.cssText;
+    expect(editorStyles).toContain('padding-inline');
+    expect(editorStyles).toContain('forced-colors: active');
+    expect(editorStyles).toContain('CanvasText');
+    expect(editorStyles).toContain('HighlightText');
+    expect(editorShellStyles.cssText).toContain('prefers-reduced-motion: reduce');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

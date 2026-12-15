@@ -172,6 +172,14 @@ history with a local fallback, implement the merge in the source and pass it in.
   `aria-describedby` at the summary while diagnostics exist.
 - Focus is visible on the wrapper and the caret remains visible over the
   highlight overlay.
+- The fallback input label and diagnostic count summaries are localized through
+  `msg()` (`Línea de comandos`, `Errores`, `Advertencias`, `Información` in
+  Spanish) and update when the locale changes.
+- Padding, scrollbar compensation and the prompt/input row use logical
+  properties, keeping the mirrored overlay aligned in RTL and narrow containers.
+- Forced-colors mode maps the border, focus ring, text, caret and selection to
+  `CanvasText`/`Highlight`/`HighlightText`. The component has no animations or
+  transitions, so reduced motion needs no override.
 
 ## Related
 
