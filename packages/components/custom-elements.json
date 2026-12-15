@@ -28499,6 +28499,16 @@
             },
             {
               "kind": "method",
+              "name": "zoomBounds",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ minZoom: number; maxZoom: number }"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "currentView",
               "privacy": "private",
               "return": {
