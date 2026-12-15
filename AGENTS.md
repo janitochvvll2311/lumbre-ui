@@ -30,6 +30,7 @@ bun install
 bun run dev            # builds tokens, then the site at :5179 (source aliases)
 bun run test           # alias for test:unit (happy-dom)
 bun run test:browser   # builds tokens, then Chromium + Firefox + WebKit
+bun run test:packages  # packs and installs tarballs in a clean npm consumer
 bun run typecheck
 bun run lint
 bun run format
@@ -37,6 +38,10 @@ bun run build          # ordered full build
 bun run size           # builds everything, then size-limit
 bun run pack:check     # bun pm pack --dry-run for every package
 ```
+
+Packages are ESM-only (`"type": "module"`, `exports` with `import` + `types`,
+no CommonJS `require`). `test:packages` enforces this along with tarball
+metadata, runtime imports and strict consumer typechecking.
 
 CI (`.github/workflows/ci.yml`) runs all of the above plus `bun audit` and every
 `check:*` script; keep it green before merging.

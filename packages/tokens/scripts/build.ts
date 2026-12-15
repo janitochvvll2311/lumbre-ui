@@ -45,9 +45,7 @@ function resolveString(value: string, stack: string[] = []): string {
 }
 
 function lightValue(token: Token): string {
-  return typeof token.$value === 'string'
-    ? resolveString(token.$value)
-    : String(token.$value);
+  return typeof token.$value === 'string' ? resolveString(token.$value) : String(token.$value);
 }
 
 function darkValue(token: Token): string {
@@ -63,24 +61,34 @@ function cssName(path: string): string {
   return parts.join('-');
 }
 
-function varName(path: string): string {
-  return `--lm-${cssName(path)}`;
+type Entry = {
+  name: string;
+  value: string;
+  light: string;
+  dark: string;
+};
+
+/**
+ * Primitive and semantic tokens can resolve to the same CSS variable (for
+ * example `color.success.text` and `semantic.success-text`). Keep the last
+ * declaration, matching the CSS cascade, and emit each key only once so the
+ * generated TypeScript declarations stay valid.
+ */
+const entries = new Map<string, Entry>();
+for (const [path, token] of tokens) {
+  const light = lightValue(token);
+  const dark = darkValue(token);
+  const name = cssName(path);
+  const value = token.$type === 'color' && dark !== light ? `light-dark(${light}, ${dark})` : light;
+  entries.set(name, { name, value, light, dark });
 }
 
 const cssLines: string[] = [];
 const jsEntries: string[] = [];
 const dtsEntries: string[] = [];
 
-for (const [path, token] of tokens) {
-  const light = lightValue(token);
-  const dark = darkValue(token);
-  const name = cssName(path);
-  const value =
-    token.$type === 'color' && dark !== light
-      ? `light-dark(${light}, ${dark})`
-      : light;
-
-  cssLines.push(`  ${varName(path)}: ${value};`);
+for (const { name, value, light, dark } of entries.values()) {
+  cssLines.push(`  --lm-${name}: ${value};`);
   jsEntries.push(
     `  ${JSON.stringify(name)}: { light: ${JSON.stringify(light)}, dark: ${JSON.stringify(dark)} },`,
   );
@@ -166,4 +174,4 @@ await Promise.all([
   writeFile(new URL('base.css', DIST), await readFile(BASE, 'utf8'), 'utf8'),
 ]);
 
-console.log(`Built ${tokens.size} tokens and ${Object.keys(modes).length} viewport modes.`);
+console.log(`Built ${entries.size} tokens and ${Object.keys(modes).length} viewport modes.`);

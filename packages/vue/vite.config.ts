@@ -13,6 +13,8 @@ export default defineConfig({
     dts({
       include: ['src'],
       exclude: ['**/*.test.ts'],
+      entryRoot: 'src',
+      pathsToAliases: false,
       outDir: 'dist',
       insertTypesEntry: true,
     }),
