@@ -16,7 +16,6 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
     id: 'foundations',
     title: 'Fundamentos',
     pages: [
-      { id: 'icon', title: 'Icon', description: 'Iconos disponibles y tamaños.' },
       { id: 'badge', title: 'Badge', description: 'Etiquetas compactas de estado o conteo.' },
       { id: 'divider', title: 'Divider', description: 'Separadores horizontales y verticales.' },
       { id: 'scrollbar', title: 'Scrollbar', description: 'Contenedor con scroll temático.' },
