@@ -50,6 +50,16 @@ import '@lumbre-ui/components/relative-time';
 The component renders plain text. With `sync`, screen readers are not notified
 on every refresh; announce important changes from the application when needed.
 
+- Relative text is localized with `Intl.RelativeTimeFormat` using the active
+  Lumbre locale or the `locale` override; locale changes re-render the value.
+- `format` and `numeric` control the wording, and invalid dates render an empty
+  string.
+- The host is inline and non-focusable with `white-space: nowrap`, keeping the
+  phrase together on narrow and RTL layouts.
+- The component adds no colors, animations or transitions: inherited text color
+  works in forced-colors mode and reduced motion needs no override. The periodic
+  `sync` refresh is a timer update, not an animation.
+
 ## Related
 
 - [Format date](./format-date.md)
