@@ -1,10 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
+import { modalStyles } from '@lumbre-ui/core/modal';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './drawer.js';
 import type { LmDrawer } from './drawer.js';
+import { drawerStyles } from './drawer.styles.js';
 
 function createDrawer(): { drawer: LmDrawer; trigger: HTMLButtonElement } {
   const main = document.createElement('main');
@@ -22,6 +26,8 @@ function createDrawer(): { drawer: LmDrawer; trigger: HTMLButtonElement } {
 afterEach(() => {
   document.body.replaceChildren();
   document.body.style.overflow = '';
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-drawer in the browser', () => {
@@ -130,5 +136,42 @@ describe('lm-drawer in the browser', () => {
     expect(body.clientHeight).toBeGreaterThan(0);
     expect(footerRect.bottom).toBeLessThanOrEqual(dialogRect.bottom + 1);
     await userEvent.keyboard('{Escape}');
+  });
+
+  it('updates the localized close label and supports RTL, mobile and reduced-motion/forced-colors CSS', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const { drawer } = createDrawer();
+    await drawer.updateComplete;
+    drawer.show();
+    await drawer.updateComplete;
+
+    expect(drawer.shadowRoot?.querySelector('[part="close"]')?.getAttribute('aria-label')).toBe(
+      'Close',
+    );
+    await configureLumbreLocalization({ locale: 'es' });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await drawer.updateComplete;
+    expect(drawer.shadowRoot?.querySelector('[part="close"]')?.getAttribute('aria-label')).toBe(
+      'Cerrar',
+    );
+    expect(drawer.matches(':dir(rtl)')).toBe(true);
+    const native = drawer.shadowRoot?.querySelector('dialog') as HTMLDialogElement;
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    const rect = native.getBoundingClientRect();
+    expect(rect.left).toBeGreaterThanOrEqual(-1);
+    expect(rect.right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = `${modalStyles.cssText}\n${drawerStyles.cssText}`;
+    expect(styles).toContain('inset-inline-end');
+    expect(styles).toContain('border-inline-end');
+    expect(styles).toContain('prefers-reduced-motion: no-preference');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('Highlight');
+    await expectAxeClean();
+    await userEvent.keyboard('{Escape}');
+    await drawer.updateComplete;
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

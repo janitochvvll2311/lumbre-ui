@@ -217,6 +217,16 @@ reordering. Docking and detaching remain host-composed behaviors.
 - Provide `heading` or `aria-label` so the dialog has a name.
 - Resize handles are pointer affordances with `aria-hidden`; keyboard users
   resize through the application or preset sizes.
+- The fallback dialog name and minimize/maximize/restore/close labels are
+  localized through `msg()` (`Ventana`, `Minimizar`, `Maximizar`, `Restaurar`,
+  `Cerrar` in Spanish) and update with the locale; headings come from the
+  application.
+- Window positioning, header padding and resize-handle insets use logical
+  properties, mirroring in RTL. On mobile the window maximizes to the viewport
+  and disables drag/resize without overflow.
+- Forced-colors mode maps borders, control colors and focus rings to
+  `CanvasText`/`Highlight`. The window has no animations or transitions, so
+  reduced motion needs no override; drag/resize state changes remain instant.
 
 ## Related
 

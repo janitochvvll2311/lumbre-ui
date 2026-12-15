@@ -1,7 +1,7 @@
 import type { PropertyValues } from 'lit';
 import { defineElement } from '@lumbre-ui/core';
 import { LumbreModalElement, modalStyles } from '@lumbre-ui/core/modal';
-import { msg } from '@lumbre-ui/core/i18n';
+import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { drawerStyles } from './drawer.styles.js';
 
 export type DrawerPlacement = 'start' | 'end' | 'top' | 'bottom';
@@ -51,6 +51,7 @@ export class LmDrawer extends LumbreModalElement {
     super();
     this.placement = 'end';
     this.size = 'md';
+    enableLocaleUpdates(this);
   }
 
   protected override get closeLabel(): string {

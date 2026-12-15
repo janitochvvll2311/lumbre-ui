@@ -20,22 +20,6 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
     ],
   },
   {
-    id: 'overlays',
-    title: 'Overlays',
-    pages: [
-      { id: 'popover', title: 'Popover', description: 'Contenido flotante anclado.' },
-      { id: 'dialog', title: 'Dialog', description: 'Diálogos modales y de tarea.' },
-      { id: 'drawer', title: 'Drawer', description: 'Paneles laterales y bottom sheet.' },
-      { id: 'toast', title: 'Toast', description: 'Notificaciones temporales.' },
-      { id: 'tooltip', title: 'Tooltip', description: 'Ayuda contextual al enfocar o pasar.' },
-      {
-        id: 'floating-window',
-        title: 'Floating window',
-        description: 'Ventanas flotantes y docking.',
-      },
-    ],
-  },
-  {
     id: 'advanced',
     title: 'Avanzado',
     pages: [

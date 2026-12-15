@@ -1,11 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { modalStyles } from '@lumbre-ui/core/modal';
 import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './dialog.js';
 import type { LmDialog } from './dialog.js';
+import { dialogStyles } from './dialog.styles.js';
 
 function createDialog(layout: 'dialog' | 'task' | 'fullscreen' = 'dialog'): {
   dialog: LmDialog;
@@ -32,6 +35,7 @@ function deepActive(): Element | null {
 afterEach(() => {
   document.body.replaceChildren();
   document.body.style.overflow = '';
+  document.documentElement.removeAttribute('dir');
   resetViewport();
 });
 
@@ -159,5 +163,42 @@ describe('lm-dialog in the browser', () => {
     await dialog.updateComplete;
 
     await expectAxeClean();
+  });
+
+  it('updates the localized close label and supports RTL, mobile fullscreen and accessibility CSS', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const { dialog } = createDialog('task');
+    await dialog.updateComplete;
+    dialog.show();
+    await dialog.updateComplete;
+
+    expect(dialog.resolvedLayout).toBe('fullscreen');
+    expect(dialog.shadowRoot?.querySelector('[part="close"]')?.getAttribute('aria-label')).toBe(
+      'Close',
+    );
+    await configureLumbreLocalization({ locale: 'es' });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await dialog.updateComplete;
+    expect(dialog.shadowRoot?.querySelector('[part="close"]')?.getAttribute('aria-label')).toBe(
+      'Cerrar',
+    );
+    expect(dialog.matches(':dir(rtl)')).toBe(true);
+    const native = dialog.shadowRoot?.querySelector('dialog') as HTMLDialogElement;
+    const rect = native.getBoundingClientRect();
+    expect(rect.left).toBeGreaterThanOrEqual(-1);
+    expect(rect.right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = `${modalStyles.cssText}\n${dialogStyles.cssText}`;
+    expect(styles).toContain('padding: 0 var(--lm-modal-padding)');
+    expect(styles).toContain('prefers-reduced-motion: no-preference');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('Highlight');
+    expect(styles).toContain("data-layout='fullscreen'");
+    await expectAxeClean();
+    await userEvent.keyboard('{Escape}');
+    await dialog.updateComplete;
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

@@ -1,6 +1,6 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { defineElement, LumbreElement } from '@lumbre-ui/core';
-import { msg } from '@lumbre-ui/core/i18n';
+import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { toastRegionStyles } from './toast-region.styles.js';
 import { toastStyles } from './toast.styles.js';
 
@@ -71,6 +71,7 @@ export class LmToastItem extends LumbreElement {
     this.dismissible = true;
     this.message = '';
     this.action = null;
+    enableLocaleUpdates(this);
   }
 
   override connectedCallback(): void {
@@ -251,6 +252,7 @@ export class LmToast extends LumbreElement {
     this.max = 4;
     this.duration = 5000;
     this.label = '';
+    enableLocaleUpdates(this);
   }
 
   /** Visible toasts, oldest first. */

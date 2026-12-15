@@ -1,7 +1,7 @@
 import type { PropertyValues } from 'lit';
 import { defineElement, ViewportController } from '@lumbre-ui/core';
 import { LumbreModalElement, modalStyles } from '@lumbre-ui/core/modal';
-import { msg } from '@lumbre-ui/core/i18n';
+import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import { dialogStyles } from './dialog.styles.js';
 
 export type DialogLayout = 'dialog' | 'task' | 'fullscreen';
@@ -54,6 +54,7 @@ export class LmDialog extends LumbreModalElement {
   constructor() {
     super();
     this.layout = 'dialog';
+    enableLocaleUpdates(this);
   }
 
   /** Effective layout after the mobile/container fallback. */

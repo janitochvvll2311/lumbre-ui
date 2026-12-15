@@ -73,7 +73,13 @@ Events: `lm-open` and `lm-close`, both with `detail.presentation`.
 - Escape and outside clicks close it; focus returns to the trigger.
 - The sheet presentation is modal and traps focus.
 - `forced-colors` and `prefers-reduced-motion` are respected by the shared
-  floating styles.
+  floating styles: surfaces get a `CanvasText` border, and transitions only run
+  under `prefers-reduced-motion: no-preference`.
+- The fallback dialog name is localized through `msg()` (`Diálogo` in Spanish)
+  and updates with the locale; trigger text and `aria-label` are application
+  provided.
+- The sheet surface uses logical insets and viewport-bounded max sizes, staying
+  inside narrow mobile/RTL viewports while trapping focus.
 
 ## Related
 

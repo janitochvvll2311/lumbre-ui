@@ -125,6 +125,9 @@ describe('lm-file-picker in the browser', () => {
   it('moves focus to the browse button', async () => {
     const picker = createPicker();
     await picker.updateComplete;
+    const next = document.createElement('button');
+    next.textContent = 'Next';
+    picker.parentElement?.append(next);
 
     const browse = picker.shadowRoot?.querySelector<HTMLButtonElement>('.browse');
     picker.focus();
@@ -132,6 +135,7 @@ describe('lm-file-picker in the browser', () => {
 
     await userEvent.keyboard('{Tab}');
     expect(picker.shadowRoot?.activeElement).not.toBe(browse);
+    expect(document.activeElement).toBe(next);
   });
 
   it('opens the native picker from the browse button', async () => {

@@ -96,6 +96,14 @@ Rich content:
 - With `trigger="click"`, pressing outside the trigger or the tooltip closes it.
 - Use `trigger="manual"` when the application owns the visibility.
 - Do not put interactive controls inside a tooltip.
+- The component has no built-in copy; tooltip content and trigger labels come
+  from the application and are localized there.
+- Content wraps with `overflow-wrap: anywhere` and a max inline size of `18rem`,
+  while the shared floating surface uses logical insets and viewport-bounded
+  sizes to stay inside narrow RTL/LTR mobile viewports.
+- Entry animation runs only under `prefers-reduced-motion: no-preference`;
+  forced-colors mode draws a `CanvasText` border around the surface. The
+  tooltip itself is non-focusable; focus stays on the trigger.
 
 ## Related
 

@@ -1,11 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
 import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './window.js';
 import type { LmWindow } from './window.js';
+import { windowStyles } from './window.styles.js';
 
 function createWindow(x = 20, y = 20): LmWindow {
   const windowElement = document.createElement('lm-window') as LmWindow;
@@ -28,6 +30,7 @@ async function settledFrames(): Promise<void> {
 
 afterEach(async () => {
   document.body.replaceChildren();
+  document.documentElement.removeAttribute('dir');
   resetViewport();
   await page.viewport(414, 896);
 });
@@ -214,5 +217,43 @@ describe('lm-window in the browser', () => {
     const windowElement = createWindow();
     await windowElement.updateComplete;
     await expectAxeClean();
+  });
+
+  it('updates localized labels and supports RTL, mobile sizing and forced-colors CSS', async () => {
+    await page.viewport(900, 700);
+    document.documentElement.dir = 'rtl';
+    const windowElement = createWindow();
+    windowElement.heading = '';
+    windowElement.label = '';
+    await windowElement.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await windowElement.updateComplete;
+    await configureLumbreLocalization({ locale: 'es' });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await windowElement.updateComplete;
+
+    const surface = windowElement.shadowRoot?.querySelector<HTMLElement>('[part~="window"]');
+    expect(surface?.getAttribute('aria-label')).toBe('Ventana');
+    expect(
+      windowElement.shadowRoot?.querySelector('[part~="minimize"]')?.getAttribute('aria-label'),
+    ).toBe('Minimizar');
+    expect(
+      windowElement.shadowRoot?.querySelector('[part~="maximize"]')?.getAttribute('aria-label'),
+    ).toBe('Maximizar');
+    expect(
+      windowElement.shadowRoot?.querySelector('[part~="close"]')?.getAttribute('aria-label'),
+    ).toBe('Cerrar');
+    expect(windowElement.matches(':dir(rtl)')).toBe(true);
+    expect(surface?.getBoundingClientRect().right ?? 0).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = windowStyles.cssText;
+    expect(styles).toContain('padding-inline');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('Highlight');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });
