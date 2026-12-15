@@ -36,8 +36,7 @@ packages/router       Client router with SSR support
 packages/components   Public components, icons and flags
 packages/react        React wrappers
 packages/vue          Vue wrappers
-apps/site             Documentation site with embedded playgrounds
-apps/homepage         Static project homepage
+apps/site             Documentation site with embedded playgrounds (GitHub Pages)
 docs                  Contracts and ADRs
 ```
 

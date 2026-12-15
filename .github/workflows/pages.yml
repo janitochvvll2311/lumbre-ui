@@ -5,8 +5,13 @@ on:
     branches:
       - main
     paths:
-      - 'apps/homepage/**'
-      - 'packages/tokens/**'
+      - 'apps/site/**'
+      - 'docs/**'
+      - 'packages/**'
+      - 'scripts/**'
+      - 'custom-elements-manifest.config.mjs'
+      - 'package.json'
+      - 'bun.lock'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -22,7 +27,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -33,14 +38,20 @@ jobs:
         with:
           bun-version: 1.4.4
 
-      - name: Build tokens
-        run: bun run build:tokens
+      - name: Install
+        run: bun install --frozen-lockfile
 
-      - name: Assemble homepage
+      - name: Build site
+        env:
+          LM_SITE_BASE: /lumbre-ui/
+        run: bun run build
+
+      - name: Assemble Pages
         run: |
+          rm -rf .pages
           mkdir -p .pages
-          cp apps/homepage/index.html apps/homepage/styles.css apps/homepage/favicon.svg .pages/
-          cp packages/tokens/dist/tokens.css packages/tokens/dist/base.css .pages/
+          cp -R apps/site/dist/. .pages/
+          cp .pages/index.html .pages/404.html
           touch .pages/.nojekyll
 
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5

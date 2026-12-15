@@ -2,6 +2,7 @@ import { html, render, type TemplateResult } from 'lit';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './site.css';
+import { normalizePathname, withBase } from './routes.js';
 
 const root = document.querySelector<HTMLElement>('#site');
 if (!root) throw new Error('Missing #site root');
@@ -12,8 +13,11 @@ type Section = 'home' | 'docs' | 'not-found';
 const DOCS_PREFIXES = ['guides', 'components', 'recipes', 'adr', 'overview', 'reference'];
 
 function currentPath(): string {
-  const path = window.location.pathname.replace(/\/+$/, '');
-  return path || '/';
+  return normalizePathname(window.location.pathname, import.meta.env.BASE_URL);
+}
+
+function siteHref(route: string): string {
+  return withBase(route, import.meta.env.BASE_URL);
 }
 
 function sectionFor(path: string): Section {
@@ -28,7 +32,7 @@ function legacyRedirect(path: string): boolean {
 
   const raw = window.location.hash.slice(2);
   if (raw.startsWith('lm-')) {
-    window.location.replace(`/docs#/components/${raw.slice(3)}`);
+    window.location.replace(`${siteHref('/docs')}#/components/${raw.slice(3)}`);
     return true;
   }
 
@@ -36,19 +40,21 @@ function legacyRedirect(path: string): boolean {
     raw === '' || DOCS_PREFIXES.some((prefix) => raw === prefix || raw.startsWith(`${prefix}/`));
   if (!docs) return false;
 
-  window.location.replace(`/docs${window.location.hash}`);
+  window.location.replace(`${siteHref('/docs')}${window.location.hash}`);
   return true;
 }
 
 function topbar(section: Section): TemplateResult {
   return html`
     <header class="site-topbar">
-      <a class="site-brand" href="/">
+      <a class="site-brand" href=${siteHref('/')}>
         <span class="site-brand-mark" aria-hidden="true">L</span>
         <span>Lumbre UI</span>
       </a>
       <nav aria-label="Site">
-        <a href="/docs" aria-current=${section === 'docs' ? 'page' : undefined}>Docs</a>
+        <a href=${siteHref('/docs')} aria-current=${section === 'docs' ? 'page' : undefined}
+          >Docs</a
+        >
       </nav>
     </header>
   `;
@@ -66,12 +72,14 @@ function homePage(): TemplateResult {
       </p>
 
       <div class="site-actions">
-        <a class="site-button primary" href="/docs">Open the documentation</a>
-        <a class="site-button" href="/docs#/components/button">Browse components</a>
+        <a class="site-button primary" href=${siteHref('/docs')}>Open the documentation</a>
+        <a class="site-button" href=${`${siteHref('/docs')}#/components/button`}>
+          Browse components
+        </a>
       </div>
 
       <div class="site-sections">
-        <a class="site-card" href="/docs">
+        <a class="site-card" href=${siteHref('/docs')}>
           <span class="site-card-kicker">Docs</span>
           <strong>Guides and component pages</strong>
           <span>
@@ -79,7 +87,7 @@ function homePage(): TemplateResult {
             live playgrounds.
           </span>
         </a>
-        <a class="site-card" href="/docs#/reference">
+        <a class="site-card" href=${`${siteHref('/docs')}#/reference`}>
           <span class="site-card-kicker">Reference</span>
           <strong>Generated API reference</strong>
           <span>
@@ -103,11 +111,11 @@ function notFound(): TemplateResult {
       <h1>Page not found</h1>
       <p class="site-lead">
         There is no page at <code>${window.location.pathname}</code>. The site exposes the
-        documentation at <code>/docs</code>.
+        documentation at <code>${siteHref('/docs')}</code>.
       </p>
       <div class="site-actions">
-        <a class="site-button primary" href="/">Go home</a>
-        <a class="site-button" href="/docs">Documentation</a>
+        <a class="site-button primary" href=${siteHref('/')}>Go home</a>
+        <a class="site-button" href=${siteHref('/docs')}>Documentation</a>
       </div>
     </main>
   `;

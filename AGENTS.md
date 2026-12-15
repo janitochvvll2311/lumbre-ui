@@ -16,8 +16,8 @@ lockfile is `bun.lock` and Bun is the only package manager.
 - `packages/router` — router package.
 - `apps/site` — unified documentation site (port 5179). Routes: `/`, `/docs`.
   Each component docs page embeds its live default preview and configuration
-  playground; the standalone `/playground` route has been removed.
-- `apps/homepage` — static project homepage deployed to GitHub Pages (no docs/playground).
+  playground; the standalone `/playground` route has been removed. It is built
+  and deployed to GitHub Pages under `/lumbre-ui/` by `pages.yml`.
 
 Normative contracts live in `docs/` (English). `PLAN.md` and ADRs are Spanish.
 Read `docs/api-guidelines.md`, `docs/accessibility.md`, `docs/testing.md`,
