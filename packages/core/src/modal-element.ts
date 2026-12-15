@@ -173,6 +173,10 @@ export const modalStyles = css`
     .dialog {
       border: 1px solid CanvasText;
     }
+
+    .close:focus-visible {
+      outline-color: Highlight;
+    }
   }
 `;
 

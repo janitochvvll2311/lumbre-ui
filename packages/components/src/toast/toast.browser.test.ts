@@ -1,10 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './toast.js';
 import type { LmToast } from './toast.js';
+import { toastRegionStyles } from './toast-region.styles.js';
+import { toastStyles } from './toast.styles.js';
 
 function createRegion(): LmToast {
   const region = document.createElement('lm-toast') as LmToast;
@@ -14,6 +18,8 @@ function createRegion(): LmToast {
 
 afterEach(() => {
   document.body.replaceChildren();
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-toast in the browser', () => {
@@ -147,5 +153,37 @@ describe('lm-toast in the browser', () => {
     await region.updateComplete;
 
     await expectAxeClean();
+  });
+
+  it('updates localized region/close labels and supports RTL, mobile and forced-colors/reduced-motion CSS', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const region = createRegion();
+    await region.updateComplete;
+    await configureLumbreLocalization({ locale: 'es' });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await region.updateComplete;
+
+    expect(region.shadowRoot?.querySelector('[part="region"]')?.getAttribute('aria-label')).toBe(
+      'Notificaciones',
+    );
+    const item = region.show({ message: 'Guardado', duration: 0 });
+    await item.updateComplete;
+    expect(item.shadowRoot?.querySelector('[part="close"]')?.getAttribute('aria-label')).toBe(
+      'Cerrar',
+    );
+    expect(region.matches(':dir(rtl)')).toBe(true);
+    expect(region.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = `${toastRegionStyles.cssText}\n${toastStyles.cssText}`;
+    expect(styles).toContain('inset-inline-start');
+    expect(styles).toContain('border-inline-start');
+    expect(styles).toContain('prefers-reduced-motion: no-preference');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('LinkText');
+    expect(styles).toContain('Highlight');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

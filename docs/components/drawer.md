@@ -101,7 +101,15 @@ Reasons: `escape`, `backdrop`, `close` (button) or `api` (`hide()`/`open=false`)
 - Escape, the backdrop and the close button emit `lm-before-close` first.
 - Body scroll is locked while open.
 - Use `label` or `header` content so the drawer has an accessible name.
-- `prefers-reduced-motion` removes the slide animation.
+- The close button label is localized through `msg()` (`Cerrar` in Spanish) and
+  updates when the locale changes; drawer titles/content are application
+  provided.
+- Edge placement uses logical inline insets and borders, so start/end mirror in
+  RTL; inline size is capped at `92vw` and bottom/top drawers respect the max
+  block height on mobile.
+- Slide animations run only under `prefers-reduced-motion: no-preference`;
+  forced-colors mode maps dialog borders and close focus to `CanvasText` and
+  `Highlight`.
 
 ## Related
 

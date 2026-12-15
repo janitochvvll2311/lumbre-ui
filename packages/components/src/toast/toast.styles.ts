@@ -127,5 +127,19 @@ export const toastStyles = css`
     .indicator {
       background: CanvasText;
     }
+
+    .content ::slotted(a) {
+      color: LinkText;
+    }
+
+    .action,
+    .close {
+      color: CanvasText;
+    }
+
+    .action:focus-visible,
+    .close:focus-visible {
+      outline-color: Highlight;
+    }
   }
 `;

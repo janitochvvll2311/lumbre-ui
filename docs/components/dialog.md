@@ -120,6 +120,15 @@ Reasons: `escape`, `backdrop`, `close` (button) or `api` (`hide()`/`open=false`)
 - Escape, the backdrop and the close button emit `lm-before-close` first.
 - Body scroll is locked while open, reference-counted for nested overlays.
 - Use `label` or `header` content so the dialog has an accessible name.
+- The close button label is localized through `msg()` (`Cerrar` in Spanish) and
+  updates when the locale changes; titles/body/footer copy is application
+  provided.
+- `task` resolves to fullscreen on mobile or narrow containers, and logical
+  inset/width rules keep dialog/fullscreen layouts inside RTL and small
+  viewports; long bodies scroll while the footer stays visible.
+- Entry animation runs only under `prefers-reduced-motion: no-preference`;
+  forced-colors mode maps dialog borders and close focus to `CanvasText` and
+  `Highlight`.
 
 ## Related
 

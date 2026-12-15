@@ -131,6 +131,15 @@ Reasons: `timeout`, `close`, `action`, `api` or `queue`.
 - Safe-area insets are respected on mobile.
 - `prefers-reduced-motion` removes the entry animation.
 - Close and action controls meet the 44 × 44 minimum target size.
+- The region label and close button name are localized through `msg()`
+  (`Notificaciones`, `Cerrar` in Spanish) and update with the locale; message,
+  action and rich-content copy come from the application.
+- Stack positions use logical inline insets/margins and safe-area padding, and
+  the region width is capped at `min(24rem, 100vw - 2rem)` so mobile and RTL
+  layouts stay inside the viewport.
+- Entry animation runs only under `prefers-reduced-motion: no-preference`.
+  Forced-colors mode maps borders, indicator, links, action/close controls and
+  focus to `CanvasText`, `LinkText` and `Highlight`.
 
 ### Toasts inside modals
 

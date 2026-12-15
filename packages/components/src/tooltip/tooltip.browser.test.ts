@@ -1,9 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { resetViewport, setViewport } from '@test-utils/viewport';
+import { floatingStyles } from '@lumbre-ui/core';
 import '@lumbre-ui/tokens/tokens.css';
 import './tooltip.js';
 import type { LmTooltip } from './tooltip.js';
+import { tooltipStyles } from './tooltip.styles.js';
 import '../button/button.js';
 import type { LmButton } from '../button/button.js';
 
@@ -40,6 +43,8 @@ function descriptionOf(element: HTMLElement): Element | null {
 
 afterEach(() => {
   document.body.replaceChildren();
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-tooltip in the browser', () => {
@@ -126,5 +131,31 @@ describe('lm-tooltip in the browser', () => {
     await tooltip.updateComplete;
 
     await expectAxeClean();
+  });
+
+  it('keeps long content inside RTL mobile viewports and uses forced-colors/reduced-motion CSS', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const { tooltip, button } = createTooltip();
+    tooltip.content =
+      'A long tooltip description that wraps across several lines without overflowing a narrow mobile viewport';
+    await tooltip.updateComplete;
+    tooltip.show(button);
+    await tooltip.updateComplete;
+
+    const surface = tooltip.shadowRoot?.querySelector<HTMLElement>('[part="tooltip"]');
+    expect(surface?.getAttribute('role')).toBe('tooltip');
+    expect(tooltip.matches(':dir(rtl)')).toBe(true);
+    const rect = surface?.getBoundingClientRect();
+    expect(rect?.left ?? 0).toBeGreaterThanOrEqual(-1);
+    expect(rect?.right ?? 0).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = `${floatingStyles.cssText}\n${tooltipStyles.cssText}`;
+    expect(styles).toContain('max-inline-size: 18rem');
+    expect(styles).toContain('overflow-wrap: anywhere');
+    expect(styles).toContain('prefers-reduced-motion: no-preference');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    tooltip.hide();
   });
 });

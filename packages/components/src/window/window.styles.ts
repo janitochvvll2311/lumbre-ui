@@ -235,5 +235,16 @@ export const windowStyles = css`
     .header {
       border-block-end-color: CanvasText;
     }
+
+    .header:focus-visible,
+    .control:focus-visible,
+    .close:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .control,
+    .close {
+      color: CanvasText;
+    }
   }
 `;

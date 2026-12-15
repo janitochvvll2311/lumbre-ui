@@ -1,11 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { floatingStyles } from '@lumbre-ui/core';
 import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './popover.js';
 import type { LmPopover } from './popover.js';
+import { popoverStyles } from './popover.styles.js';
 
 function createPopover(): {
   popover: LmPopover;
@@ -29,6 +32,7 @@ afterEach(() => {
   document.body.replaceChildren();
   document.body.style.overflow = '';
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
   resetViewport();
 });
 
@@ -75,5 +79,37 @@ describe('lm-popover in the browser', () => {
     expect(popover.resolvedPresentation).toBe('sheet');
     expect(popover.shadowRoot?.querySelector('[part~="backdrop"]')).not.toBeNull();
     await userEvent.keyboard('{Escape}');
+  });
+
+  it('localizes the fallback dialog name and supports RTL, mobile sheet and floating CSS', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const { popover, trigger } = createPopover();
+    trigger.textContent = '';
+    trigger.setAttribute('aria-label', 'Filters');
+    await popover.updateComplete;
+    await configureLumbreLocalization({ locale: 'es' });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await popover.updateComplete;
+    trigger.click();
+    await popover.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    const dialog = popover.shadowRoot?.querySelector('[part~="dialog"]');
+    expect(dialog?.getAttribute('aria-label')).toBe('Diálogo');
+    expect(popover.matches(':dir(rtl)')).toBe(true);
+    expect(popover.resolvedPresentation).toBe('sheet');
+    expect(popover.shadowRoot?.querySelector('[part~="backdrop"]')).not.toBeNull();
+
+    const styles = `${floatingStyles.cssText}\n${popoverStyles.cssText}`;
+    expect(styles).toContain('padding: var(--lm-popover-padding)');
+    expect(styles).toContain('min-inline-size');
+    expect(styles).toContain('max-inline-size');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('prefers-reduced-motion: no-preference');
+    expect(styles).not.toContain('animation:');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });
