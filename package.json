@@ -3,6 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/janitochvvll2311"
+  },
   "type": "module",
   "packageManager": "bun@1.4.4",
   "workspaces": [

@@ -4,6 +4,10 @@
   "description": "A small client router for Lit and Lumbre UI.",
   "license": "MIT",
   "homepage": "https://lumbre-ui.github.io/lumbre-ui/",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/janitochvvll2311"
+  },
   "bugs": {
     "url": "https://github.com/lumbre-ui/lumbre-ui/issues"
   },

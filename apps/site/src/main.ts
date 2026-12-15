@@ -55,6 +55,12 @@ function topbar(section: Section): TemplateResult {
         <a href=${siteHref('/docs')} aria-current=${section === 'docs' ? 'page' : undefined}
           >Docs</a
         >
+        <a
+          href="https://github.com/sponsors/janitochvvll2311"
+          target="_blank"
+          rel="noreferrer noopener"
+          >Sponsor</a
+        >
       </nav>
     </header>
   `;
