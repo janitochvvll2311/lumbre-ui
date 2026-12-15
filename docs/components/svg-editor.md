@@ -64,8 +64,14 @@ that need the same allowlist outside the element.
   internal `#id` references remain.
 - The preview is rendered as an image data URL, never as raw HTML or
   `innerHTML`, and the sanitizer is DOM-free so SSR stays deterministic.
-- Shared editor shell shell provides focus rings, loading/error roles and
-  reduced-motion handling.
+- The preview fallback alt (`Vista previa SVG` in Spanish), editor labels and
+  metadata are localized through `msg()` and update with the locale.
+- Shared editor shell provides focus rings, loading/error roles, localized
+  loading text and reduced-motion handling.
+- The split workspace uses a container query to stack panes on narrow
+  containers, logical borders for RTL, and forced-colors borders for the editor
+  and preview panes (shared shell and preview frame map to
+  `CanvasText`/`Highlight`).
 
 ## Related
 

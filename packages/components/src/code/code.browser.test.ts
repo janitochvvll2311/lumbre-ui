@@ -1,11 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './code.js';
 import { registerCodeHighlighter, unregisterCodeHighlighter } from './tokens.js';
 import { typescriptHighlighter } from './highlighters/js-ts.js';
 import type { LmCode } from './code.js';
+import { codeStyles } from './code.styles.js';
 
 let disposeHighlighter: (() => void) | undefined;
 
@@ -38,6 +41,7 @@ afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
   document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-code in the browser', () => {
@@ -177,5 +181,35 @@ describe('lm-code in the browser', () => {
 
     await expectAxeClean();
     expect(code.shadowRoot?.querySelectorAll('.gutter-line')).toHaveLength(1);
+  });
+
+  it('localizes copy controls and supports RTL, mobile widths and forced colors', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const code = createCode({
+      code: 'const answer = 42;',
+      language: 'typescript',
+      lineNumbers: true,
+      copy: true,
+    });
+    await code.updateComplete;
+
+    const copy = code.shadowRoot?.querySelector<HTMLButtonElement>('.copy');
+    expect(copy?.getAttribute('aria-label')).toBe('Copiar código');
+    expect(copy?.textContent).toContain('Copiar');
+    expect(code.matches(':dir(rtl)')).toBe(true);
+    expect(code.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = codeStyles.cssText;
+    expect(styles).toContain('padding-inline');
+    expect(styles).toContain('inset-inline-start');
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('transition: none');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('Highlight');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

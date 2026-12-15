@@ -1,6 +1,6 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { defineElement, LumbreElement } from '@lumbre-ui/core';
-import { msg } from '@lumbre-ui/core/i18n';
+import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import '../scrollbar/scrollbar.js';
 import type { LmScrollbar } from '../scrollbar/scrollbar.js';
 import { consoleStyles } from './console.styles.js';
@@ -65,6 +65,7 @@ export class LmConsole extends LumbreElement {
     this.autoScroll = true;
     this.label = '';
     this.empty = '';
+    enableLocaleUpdates(this);
   }
 
   /** Appends one line, trimming the oldest when `maxLines` is reached. */

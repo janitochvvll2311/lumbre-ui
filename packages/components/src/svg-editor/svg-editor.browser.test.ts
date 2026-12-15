@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
 import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './svg-editor.js';
 import type { LmSvgEditor } from './svg-editor.js';
+import { svgEditorStyles } from './svg-editor.styles.js';
+import { editorShellStyles } from '../editor/editor-shell.styles.js';
 
 function createEditor(): LmSvgEditor {
   const editor = document.createElement('lm-svg-editor') as LmSvgEditor;
@@ -60,5 +63,32 @@ describe('lm-svg-editor in the browser', () => {
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
       document.documentElement.clientWidth,
     );
+  });
+
+  it('localizes the fallback preview name and supports RTL and shell accessibility CSS', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const editor = createEditor();
+    const main = editor.parentElement;
+    if (main) main.style.inlineSize = '100%';
+    editor.label = '';
+    await editor.updateComplete;
+
+    const preview = editor.shadowRoot?.querySelector('lm-image-preview') as
+      (HTMLElement & { updateComplete: Promise<unknown> }) | null;
+    await preview?.updateComplete;
+    expect(preview?.shadowRoot?.querySelector('img')?.getAttribute('alt')).toBe('Vista previa SVG');
+    expect(editor.matches(':dir(rtl)')).toBe(true);
+    expect(editor.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = `${editorShellStyles.cssText}\n${svgEditorStyles.cssText}`;
+    expect(styles).toContain('container-type: inline-size');
+    expect(styles).toContain('border-inline-end');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

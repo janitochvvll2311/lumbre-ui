@@ -1,13 +1,18 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
+import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './prompt.js';
 import type { LmPrompt } from './prompt.js';
+import { promptStyles } from './prompt.styles.js';
 
 afterEach(() => {
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-lm-theme');
+  document.documentElement.removeAttribute('dir');
+  resetViewport();
 });
 
 describe('lm-prompt in the browser', () => {
@@ -122,5 +127,47 @@ describe('lm-prompt in the browser', () => {
       new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, composed: true }),
     );
     await expect.poll(() => prompt.value).toBe('one');
+  });
+
+  it('updates localized labels/status and supports RTL, disabled and forced-colors styling', async () => {
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const main = document.createElement('main');
+    document.body.append(main);
+    const prompt = document.createElement('lm-prompt') as LmPrompt;
+    main.append(prompt);
+    await prompt.updateComplete;
+
+    const input = prompt.shadowRoot?.querySelector('textarea');
+    expect(input?.getAttribute('aria-label')).toBe('Command line');
+
+    await configureLumbreLocalization({ locale: 'es' });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await prompt.updateComplete;
+    expect(input?.getAttribute('aria-label')).toBe('Línea de comandos');
+
+    prompt.value = 'select *';
+    prompt.diagnostics = () => [{ message: 'Unknown column', start: 0, end: 6 }];
+    prompt.refreshDiagnostics();
+    await expect
+      .poll(() => prompt.shadowRoot?.querySelector('.status')?.textContent ?? '')
+      .toContain('Errores');
+    expect(input?.getAttribute('aria-invalid')).toBe('true');
+    expect(prompt.matches(':dir(rtl)')).toBe(true);
+    expect(prompt.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    prompt.disabled = true;
+    await prompt.updateComplete;
+    expect(input?.disabled).toBe(true);
+
+    const styles = promptStyles.cssText;
+    expect(styles).toContain('padding-inline');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('Highlight');
+    expect(styles).not.toContain('animation:');
+    expect(styles).not.toContain('transition:');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });

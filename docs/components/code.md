@@ -346,6 +346,15 @@ declarations; type annotations (`const total: number`) and labels
   state through its label.
 - Line numbers are decorative and hidden from assistive technology.
 - Raw source is escaped; no HTML from the code is injected.
+- Copy and copied labels are localized through `msg()` (`Copiar código`,
+  `Copiar`, `Copiado` in Spanish) and update when the locale changes.
+- The gutter uses logical inset, border and padding properties, keeping line
+  numbers aligned in RTL; long lines scroll inside `lm-scrollbar` on narrow
+  containers.
+- `prefers-reduced-motion` disables copy transitions, and forced-colors mode
+  maps borders, gutter and focus to `CanvasText`/`Highlight`. Syntax tokens keep
+  AA contrast in light and dark themes and never rely on color alone for
+  meaning.
 
 ## Related
 

@@ -1,6 +1,6 @@
 import { html, type PropertyValues } from 'lit';
 import { defineElement, LumbreElement } from '@lumbre-ui/core';
-import { msg } from '@lumbre-ui/core/i18n';
+import { enableLocaleUpdates, msg } from '@lumbre-ui/core/i18n';
 import type {
   TerminalAdapter,
   TerminalAdapterSession,
@@ -75,6 +75,7 @@ export class LmTerminal extends LumbreElement {
     this.transport = undefined;
     this.adapter = undefined;
     this.label = '';
+    enableLocaleUpdates(this);
   }
 
   /** Forwards raw input to the transport. */

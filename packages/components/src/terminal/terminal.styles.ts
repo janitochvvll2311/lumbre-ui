@@ -46,4 +46,15 @@ export const terminalStyles = css`
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
+
+  @media (forced-colors: active) {
+    .base {
+      border-color: CanvasText;
+    }
+
+    .surface:focus-visible,
+    .surface :focus-visible {
+      outline-color: Highlight;
+    }
+  }
 `;

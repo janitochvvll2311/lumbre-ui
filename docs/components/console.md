@@ -80,7 +80,16 @@ Events: `lm-clear` after `clear()` empties the output.
 - The output region uses `role="log"` with `aria-live="polite"`.
 - Non-info lines include a visible localized prefix (`Warning:`, `Error:`), so
   severity is not encoded by color alone.
-- `label` names the region; the default is "Console output".
+- `label` names the region; the default "Console output" is localized through
+  `msg()` and updates with locale changes (`Salida de consola` in Spanish).
+- Empty-state text and level prefixes are localized too (`Sin salida todavía`,
+  `Éxito`, `Aviso`, `Error`, `Información`); line text itself is application
+  data rendered as text.
+- Lines wrap with `pre-wrap` and `overflow-wrap: anywhere`, so output stays
+  readable in narrow and RTL containers while `lm-scrollbar` remains focusable.
+- Forced-colors mode maps borders, focus and line/empty text to
+  `CanvasText`/`Highlight`. The component has no animations or transitions, so
+  reduced motion needs no override.
 
 ## Related
 

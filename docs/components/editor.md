@@ -126,6 +126,13 @@ Empty header, toolbar and status rows are hidden.
 - Error messages use `role="alert"`.
 - The surface is provided by the application and must carry its own accessible
   name and keyboard behavior.
+- Loading text is localized through `msg()` (`Cargando` in Spanish) and updates
+  with the locale; error messages use `role="alert"`.
+- Header, toolbar, status and action layout use logical padding and inline
+  margins, filling narrow and RTL containers without overflow.
+- `prefers-reduced-motion` slows the loading spinner, and forced-colors mode maps
+  borders and spinner to `CanvasText`/`Highlight`. The shell adds no other copy
+  or animation.
 
 ## Related
 

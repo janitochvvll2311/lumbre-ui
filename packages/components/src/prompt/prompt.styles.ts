@@ -108,4 +108,28 @@ export const promptStyles = css`
   :host([disabled]) .base {
     opacity: 0.6;
   }
+
+  @media (forced-colors: active) {
+    .base {
+      border-color: CanvasText;
+    }
+
+    .base:focus-within {
+      outline-color: Highlight;
+    }
+
+    .prompt,
+    .highlight {
+      color: CanvasText;
+    }
+
+    .input {
+      caret-color: CanvasText;
+    }
+
+    .input::selection {
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
 `;

@@ -20,52 +20,6 @@ export const PLAYGROUND_GROUPS: readonly PlaygroundGroup[] = [
     ],
   },
   {
-    id: 'code',
-    title: 'Código',
-    pages: [
-      {
-        id: 'code',
-        title: 'Code',
-        description: 'Bloque de código con detección de lenguaje y resaltado opt-in.',
-      },
-      {
-        id: 'editors',
-        title: 'Editors',
-        description: 'Host de edición y editor de código con motores enchufables.',
-      },
-      {
-        id: 'vector-editor',
-        title: 'Vector editor',
-        description: 'Lienzo vectorial con selección, transforms, snapping e historial.',
-      },
-      {
-        id: 'svg-editor',
-        title: 'SVG editor',
-        description: 'Fuente SVG con vista previa saneada.',
-      },
-      {
-        id: 'console',
-        title: 'Console',
-        description: 'Salida técnica de solo lectura con niveles y auto-scroll.',
-      },
-      {
-        id: 'prompt',
-        title: 'Prompt',
-        description: 'Línea de comando con resaltado e historial.',
-      },
-      {
-        id: 'terminal',
-        title: 'Terminal',
-        description: 'Host ANSI/PTY con transporte y simulador.',
-      },
-      {
-        id: 'markdown',
-        title: 'Markdown',
-        description: 'Preview seguro de Markdown con parser propio L1.',
-      },
-    ],
-  },
-  {
     id: 'layout',
     title: 'Layout y navegación',
     pages: [

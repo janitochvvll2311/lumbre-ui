@@ -434,6 +434,14 @@ adapters win over the global registry.
   title. Underlines never rely on color alone.
 - The line-ending and indentation selectors are native `<select>` elements with a
   localized accessible name, keyboard support and a visible focus ring.
+- The fallback editor name, completion listbox name, status labels, dirty text
+  and localized diagnostic counts/messages update when the active locale changes.
+- Gutter padding and borders use logical properties; wrapping hides the gutter
+  and overlay, and the completion list stays inside the editor on narrow and RTL
+  layouts.
+- Forced-colors mode maps surfaces, gutter, textarea, completion list and active
+  option to `CanvasText`, `Canvas`, `Highlight` and `HighlightText`; the shared
+  editor shell respects `prefers-reduced-motion`.
 
 ## Related
 

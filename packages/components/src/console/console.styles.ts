@@ -63,4 +63,19 @@ export const consoleStyles = css`
     color: var(--lm-color-text-muted, #5b6472);
     font-style: italic;
   }
+
+  @media (forced-colors: active) {
+    .base {
+      border-color: CanvasText;
+    }
+
+    .base:focus-within {
+      outline-color: Highlight;
+    }
+
+    .line[data-level],
+    .empty {
+      color: CanvasText;
+    }
+  }
 `;

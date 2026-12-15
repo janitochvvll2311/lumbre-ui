@@ -141,6 +141,16 @@ None.
 - Fenced code uses the keyboard-scrollable `lm-code` surface.
 - Pass `label` to expose the preview as a named region.
 - The preview has no automatic focus management; it is content, not a widget.
+- The component has no built-in copy; headings, links, alt text and code come
+  from the Markdown source and are supplied/localized by the application.
+- Lists, blockquotes and inline/fenced code use logical inline margins,
+  padding and borders for RTL; `overflow-wrap: anywhere`, responsive images and
+  `lm-code` keep narrow mobile containers inside the viewport.
+- Forced-colors mode maps text, headings, links, quote borders and code blocks
+  to `CanvasText`/`Canvas`. There are no animations or transitions, so reduced
+  motion needs no override.
+- A custom parser failure falls back to the raw source as escaped text, emits
+  `lm-error`, and never injects HTML.
 
 ## Related
 

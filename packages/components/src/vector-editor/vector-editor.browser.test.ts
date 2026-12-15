@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectAxeClean } from '@test-utils/axe';
+import { configureLumbreLocalization } from '@lumbre-ui/core/i18n';
 import { resetViewport, setViewport } from '@test-utils/viewport';
 import '@lumbre-ui/tokens/tokens.css';
 import '@lumbre-ui/tokens/base.css';
 import './vector-editor.js';
 import type { LmVectorEditor } from './vector-editor.js';
+import { vectorEditorStyles } from './vector-editor.styles.js';
+import { editorShellStyles } from '../editor/editor-shell.styles.js';
 
 function createEditor(): LmVectorEditor {
   const editor = document.createElement('lm-vector-editor') as LmVectorEditor;
@@ -70,5 +73,42 @@ describe('lm-vector-editor in the browser', () => {
       document.documentElement.clientWidth,
     );
     expect(editor.getBoundingClientRect().width).toBeLessThanOrEqual(320);
+  });
+
+  it('localizes tools and empty/no-selection states in RTL', async () => {
+    await configureLumbreLocalization({ locale: 'es' });
+    document.documentElement.dir = 'rtl';
+    setViewport('mobile');
+    const editor = createEditor();
+    editor.label = '';
+    editor.value = { width: 320, height: 200, objects: [] };
+    await editor.updateComplete;
+
+    expect(editor.matches(':dir(rtl)')).toBe(true);
+    expect(editor.shadowRoot?.querySelector('[part~="canvas"]')?.getAttribute('aria-label')).toBe(
+      'Lienzo vectorial',
+    );
+    expect(editor.shadowRoot?.querySelector('[part~="add-rect"]')?.textContent).toContain(
+      'Añadir rectángulo',
+    );
+    expect(editor.shadowRoot?.querySelector('[part~="objects-panel"]')?.textContent).toContain(
+      'Sin objetos',
+    );
+    expect(editor.shadowRoot?.querySelector('[part~="objects-panel"]')?.textContent).toContain(
+      'Selecciona un objeto para editar sus propiedades',
+    );
+    expect(editor.shadowRoot?.querySelector('[part~="status-info"]')?.textContent).toContain(
+      'Objetos:',
+    );
+    expect(editor.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth + 1);
+
+    const styles = `${editorShellStyles.cssText}\n${vectorEditorStyles.cssText}`;
+    expect(styles).toContain('container-type: inline-size');
+    expect(styles).toContain('border-inline-start');
+    expect(styles).toContain('forced-colors: active');
+    expect(styles).toContain('CanvasText');
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    await expectAxeClean();
+    await configureLumbreLocalization({ locale: 'en' });
   });
 });
