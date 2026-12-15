@@ -21,7 +21,7 @@ manual box means the audit still needs a human pass before `1.0`.
 
 ## Automated evidence matrix
 
-`74/86` components have no automated gaps. Regenerate this
+`86/86` components have no automated gaps. Regenerate this
 file with `node scripts/component-dod.mjs` after changing tests, docs or
 playground mappings.
 
@@ -30,13 +30,13 @@ playground mappings.
 | `lm-accordion` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-alert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-badge` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
-| `lm-bitmap-editor` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 10 kB | ✓ | docs: examples |
+| `lm-bitmap-editor` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 10 kB | ✓ | — |
 | `lm-breadcrumb` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-breadcrumb-item` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB (parent) | ✓ | — |
 | `lm-button` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-calendar` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-card` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
-| `lm-chart` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | docs: related |
+| `lm-chart` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | — |
 | `lm-checkbox` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-code` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |
 | `lm-code-editor` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 14 kB | ✓ | — |
@@ -56,7 +56,7 @@ playground mappings.
 | `lm-field` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-file-icon` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |
 | `lm-file-picker` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | — |
-| `lm-file-preview` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | docs: related |
+| `lm-file-preview` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | — |
 | `lm-flag` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-form` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-format-bytes` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
@@ -65,15 +65,15 @@ playground mappings.
 | `lm-format-phone` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-grid` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-icon` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
-| `lm-image-editor` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | docs: examples |
-| `lm-image-preview` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | docs: examples |
+| `lm-image-editor` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | — |
+| `lm-image-preview` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-input` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-keyboard` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
 | `lm-keyboard-key` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB (parent) | ✓ | — |
 | `lm-list` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
-| `lm-map` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | docs: examples |
+| `lm-map` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | — |
 | `lm-markdown` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 10 kB | ✓ | — |
-| `lm-media-player` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | docs: examples |
+| `lm-media-player` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | — |
 | `lm-menu` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |
 | `lm-menu-item` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB (parent) | ✓ | — |
 | `lm-option` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
@@ -96,10 +96,10 @@ playground mappings.
 | `lm-slider` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-sparkline` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-spinner` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 2 kB | ✓ | — |
-| `lm-svg-editor` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | docs: examples |
+| `lm-svg-editor` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |
 | `lm-switch` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-tab` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB (parent) | ✓ | — |
-| `lm-table` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 4 kB | ✓ | browser test |
+| `lm-table` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-tabs` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |
 | `lm-terminal` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-textarea` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
@@ -109,9 +109,9 @@ playground mappings.
 | `lm-timezone-picker` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 8 kB | ✓ | — |
 | `lm-toast` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
 | `lm-tooltip` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
-| `lm-tree` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 4 kB | ✓ | browser test |
-| `lm-tree-item` | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ 4 kB (parent) | ✓ | browser test |
-| `lm-vector-editor` | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 10 kB | ✓ | docs: examples |
+| `lm-tree` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB | ✓ | — |
+| `lm-tree-item` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 4 kB (parent) | ✓ | — |
+| `lm-vector-editor` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 10 kB | ✓ | — |
 | `lm-window` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ 6 kB | ✓ | — |
 
 ## Manual audit checklist

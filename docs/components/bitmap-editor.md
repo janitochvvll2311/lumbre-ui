@@ -16,6 +16,8 @@ import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/bitmap-editor';
 ```
 
+## Examples
+
 ```html
 <lm-bitmap-editor alt="Team photo" src="/media/team.png"></lm-bitmap-editor>
 ```

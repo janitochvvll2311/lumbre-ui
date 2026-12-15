@@ -16,6 +16,8 @@ import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/map';
 ```
 
+## Examples
+
 Basic map without an engine:
 
 ```html

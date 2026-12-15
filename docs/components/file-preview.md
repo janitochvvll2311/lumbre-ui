@@ -181,3 +181,10 @@ available surface.
 - `readText()` reads at most `max-text-length` bytes and caches the result.
 - Changing `max-text-length` clears the cached text.
 - A renderer that throws, rejects or calls `fail()` falls back to the icon.
+
+## Related
+
+- [File picker](./file-picker.md)
+- [File icon](./file-icon.md)
+- [Image preview](./image-preview.md)
+- [API guidelines](../api-guidelines.md)

@@ -371,3 +371,10 @@ tiles, pan and zoom is a separate element; see
   separate element, as [ADR 0008](../adr/0008-graficos-extensibles.md) explains.
 - **Extra scales.** Time and logarithmic axes register through
   `registerChartScale`, so the renderer contract does not change.
+
+## Related
+
+- [Map](./map.md)
+- [Sparkline](./sparkline.md)
+- [Table](./table.md)
+- [API guidelines](../api-guidelines.md)

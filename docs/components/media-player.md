@@ -15,6 +15,8 @@ import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/media-player';
 ```
 
+## Examples
+
 Basic video:
 
 ```html

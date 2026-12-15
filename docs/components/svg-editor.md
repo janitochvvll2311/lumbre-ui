@@ -16,6 +16,8 @@ import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/svg-editor';
 ```
 
+## Examples
+
 ```html
 <lm-svg-editor label="Icon source">
   <span slot="header">Icon.svg</span>

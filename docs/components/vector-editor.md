@@ -17,6 +17,8 @@ import '@lumbre-ui/tokens/base.css';
 import '@lumbre-ui/components/vector-editor';
 ```
 
+## Examples
+
 ```html
 <lm-vector-editor label="Shapes" snap="8" angle-snap="15"></lm-vector-editor>
 ```
