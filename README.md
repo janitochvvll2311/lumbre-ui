@@ -46,9 +46,9 @@ bun run build
 
 El proceso de release está en [docs/release.md](./docs/release.md).
 
-The site is served at `http://0.0.0.0:5179` and through the HTTPS proxy at `https://lumbre.kolibsoftware.com/` (VPN only). It exposes `/` as the landing index and `/docs` for guides, component pages, recipes, ADRs and the generated API reference. Each component page includes its live default example and embedded configuration playground. The standalone `/playground` route is transitional: entries are retired as their components complete the DoD in docs, and the route will be removed once none remain. Each legacy entry keeps a direct hash route while active, for example `http://0.0.0.0:5179/playground#/format-phone`.
+The site is served at `http://0.0.0.0:5179` and through the HTTPS proxy at `https://lumbre.kolibsoftware.com/` (VPN only). It exposes `/` as the landing index and `/docs` for guides, component pages, recipes, ADRs and the generated API reference. Each component page includes its live default example and embedded configuration playground. The standalone `/playground` route has been retired; the playground lives inside the documentation pages.
 
-Playground HMR is disabled by default: mobile browsers suspend the page while the native file picker is open, and reconnecting HMR can reload it when the user returns. Use `bun run --cwd apps/site dev:hmr` when hot reload is needed on desktop.
+Site HMR is disabled by default: mobile browsers suspend the page while the native file picker is open, and reconnecting HMR can reload it when the user returns. Use `bun run --cwd apps/site dev:hmr` when hot reload is needed on desktop.
 
 ## Paquetes
 

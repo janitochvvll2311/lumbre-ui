@@ -57,41 +57,6 @@ const checkedManual = new Set(
   [...existingDod.matchAll(/^- \[x\] `(lm-[^`]+)`/gm)].map((match) => match[1]),
 );
 
-function extractPlaygroundPages(source) {
-  const pages = [];
-  let index = 0;
-  while ((index = source.indexOf('pages:', index)) !== -1) {
-    const start = source.indexOf('[', index);
-    if (start === -1) break;
-    let depth = 0;
-    let end = start;
-    for (let cursor = start; cursor < source.length; cursor += 1) {
-      if (source[cursor] === '[') depth += 1;
-      else if (source[cursor] === ']') {
-        depth -= 1;
-        if (depth === 0) {
-          end = cursor;
-          break;
-        }
-      }
-    }
-    const block = source.slice(start + 1, end);
-    for (const match of block.matchAll(/id:\s*'([^']+)'/g)) pages.push(match[1]);
-    index = end + 1;
-  }
-  return pages;
-}
-
-const registrySource = read('apps/site/src/playground/registry.ts');
-const activePlaygroundPages = extractPlaygroundPages(registrySource);
-const sectionComponents = new Map();
-for (const [slug, section] of playgroundMap) {
-  const tags = sectionComponents.get(section) ?? [];
-  tags.push(`lm-${slug}`);
-  sectionComponents.set(section, tags);
-}
-for (const tags of sectionComponents.values()) tags.sort();
-
 const REQUIRED_DOC_SECTIONS = [
   ['status', /Status:\s*\*\*(experimental|beta|stable|deprecated)\*\*/],
   ['examples', /^## Example(?:s)?\b/m],
@@ -195,27 +160,6 @@ const manual = manualRows
 const incomplete = rows.filter((row) => row.pending.length > 0);
 const complete = rows.length - incomplete.length;
 
-const retirementRows = activePlaygroundPages.map((pageId) => {
-  const components = sectionComponents.get(pageId) ?? [];
-  const done = components.filter((tag) => checkedManual.has(tag)).length;
-  return {
-    pageId,
-    components,
-    done,
-    ready: components.length > 0 && done === components.length,
-  };
-});
-const readyToRetire = retirementRows.filter((row) => row.ready).map((row) => row.pageId);
-const retirementTable = [
-  '| Standalone playground entry | Gating components | Manual DoD |',
-  '| --- | --- | --- |',
-  ...retirementRows.map((row) =>
-    row.components.length === 0
-      ? `| \`${row.pageId}\` | — (non-component demo) | removed with \`/playground\` |`
-      : `| \`${row.pageId}\` | ${row.components.map((tag) => `\`${tag}\``).join(', ')} | ${row.done}/${row.components.length} |`,
-  ),
-].join('\n');
-
 const markdown = `# Component Definition of Done checklist
 
 Status: **audit**. Each row records the repository evidence for one public custom
@@ -252,16 +196,12 @@ checkbox state is preserved when this file is regenerated.
 
 ${manual}
 
-## Playground retirement
+## Playground
 
-The live playground is part of every component page under \`/docs\`. The
-standalone \`/playground\` route is transitional: as soon as all components
-backing one of its entries complete the manual checklist, remove that entry from
-\`PLAYGROUND_GROUPS\` in \`apps/site/src/playground/registry.ts\`. Keep the
-section module and loader because the docs page still embeds that section. When
-no entries remain, remove \`/playground\` and its shell/route completely.
-
-${retirementTable}
+The standalone \`/playground\` route has been removed. Live configuration
+playgrounds are embedded in each component page under \`/docs\`, mapped in
+\`apps/site/src/docs/component-pages.ts\` and loaded lazily through
+\`apps/site/src/playground/loaders.ts\`.
 `;
 
 const outputPath = join(root, 'docs/component-dod.md');
@@ -271,21 +211,8 @@ if (checkOnly) {
     console.error('docs/component-dod.md is out of date. Run "node scripts/component-dod.mjs".');
     process.exit(1);
   }
-  if (readyToRetire.length > 0) {
-    console.error(
-      `Remove completed entries from PLAYGROUND_GROUPS: ${readyToRetire.join(', ')}. ` +
-        'Their docs pages already include the embedded playground.',
-    );
-    process.exit(1);
-  }
   console.log(`Component DoD checklist is up to date (${complete}/${rows.length} automated).`);
 } else {
   writeFileSync(outputPath, markdown);
   console.log(`Generated docs/component-dod.md (${complete}/${rows.length} automated).`);
-  if (readyToRetire.length > 0) {
-    console.warn(
-      `Playground entries ready to retire: ${readyToRetire.join(', ')}. ` +
-        'Remove them from PLAYGROUND_GROUPS and rerun this script.',
-    );
-  }
 }

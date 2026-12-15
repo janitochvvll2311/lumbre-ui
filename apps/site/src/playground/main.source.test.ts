@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PLAYGROUND_PAGES } from './registry.js';
+import { SECTION_LOADERS } from './loaders.js';
 
 const root = resolve(process.cwd(), 'apps/site/src/playground');
 const sectionsDirectory = resolve(root, 'sections');
@@ -11,8 +11,8 @@ const sectionFiles = readdirSync(sectionsDirectory).filter(
 const sectionSources = new Map(
   sectionFiles.map((file) => [file, readFileSync(resolve(sectionsDirectory, file), 'utf8')]),
 );
-const bootSource = readFileSync(resolve(root, 'playground-app.ts'), 'utf8');
 const loadersSource = readFileSync(resolve(root, 'loaders.ts'), 'utf8');
+const siteMainSource = readFileSync(resolve(process.cwd(), 'apps/site/src/main.ts'), 'utf8');
 
 function markupOf(source: string): string {
   const start = source.indexOf('const markup = `');
@@ -25,23 +25,26 @@ function idsOf(markup: string): string[] {
   return [...markup.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]!);
 }
 
-describe('playground source', () => {
-  it('gives every registered page a lazy section module', () => {
+describe('playground sections', () => {
+  it('gives every docs section module a lazy loader and keeps no orphaned standalone demos', () => {
     const modules = new Set(sectionFiles.map((file) => file.replace(/\.ts$/, '')));
-    const missing = PLAYGROUND_PAGES.filter((page) => !modules.has(page.id)).map((page) => page.id);
+    const loaderIds = Object.keys(SECTION_LOADERS);
+    const missing = loaderIds.filter((id) => !modules.has(id));
+    const orphaned = [...modules].filter((id) => !(id in SECTION_LOADERS));
     expect(missing).toEqual([]);
-    for (const page of PLAYGROUND_PAGES) {
-      expect(loadersSource).toContain(`import('./sections/${page.id}.js')`);
+    expect(orphaned).toEqual([]);
+    for (const id of loaderIds) {
+      expect(loadersSource).toContain(`import('./sections/${id}.js')`);
     }
   });
 
-  it('keeps component imports out of the shell boot', () => {
-    expect(bootSource).not.toContain('@lumbre-ui/components');
+  it('keeps component imports out of the loader', () => {
     expect(loadersSource).not.toContain('@lumbre-ui/components');
-    const staticImports = [...bootSource.matchAll(/^import [^;]*from '([^']+)';/gm)].map(
-      (match) => match[1]!,
-    );
-    expect(staticImports.filter((specifier) => specifier.includes('/sections/'))).toEqual([]);
+  });
+
+  it('does not expose the retired standalone /playground route', () => {
+    expect(siteMainSource).not.toContain('/playground');
+    expect(siteMainSource).not.toContain('playground-app');
   });
 
   it('uses unique element ids inside each section', () => {

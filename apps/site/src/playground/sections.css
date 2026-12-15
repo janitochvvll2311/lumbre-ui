@@ -74,25 +74,6 @@
   font-size: var(--lm-text-sm-size);
 }
 
-.context-zone {
-  display: grid;
-  place-items: center;
-  min-block-size: 8rem;
-  padding: var(--lm-space-4);
-  border: 1px dashed var(--lm-color-border-strong);
-  border-radius: var(--lm-radius-md);
-  background: var(--lm-color-surface-sunken);
-  color: var(--lm-color-text-muted);
-  font-size: var(--lm-text-sm-size);
-  cursor: context-menu;
-  user-select: none;
-}
-
-.context-zone:focus-visible {
-  outline: 2px solid var(--lm-color-focus);
-  outline-offset: 2px;
-}
-
 .scroll-demo {
   max-inline-size: 24rem;
   border: 1px solid var(--lm-color-border);
@@ -113,44 +94,6 @@
 
 .scroll-demo p:last-child {
   border-block-end: 0;
-}
-
-.reorder-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lm-space-1);
-  max-inline-size: 20rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.reorder-item {
-  display: flex;
-  align-items: center;
-  gap: var(--lm-space-2);
-  padding: var(--lm-space-2) var(--lm-space-3);
-  border: 1px solid var(--lm-color-border);
-  border-radius: var(--lm-radius-sm);
-  background: var(--lm-color-surface-raised);
-  cursor: grab;
-}
-
-.reorder-item:focus-visible {
-  outline: 2px solid var(--lm-color-focus);
-  outline-offset: 2px;
-}
-
-.reorder-list[data-reordering] .reorder-item {
-  cursor: grabbing;
-  user-select: none;
-}
-
-.reorder-handle {
-  flex: none;
-  color: var(--lm-color-text-muted);
-  cursor: grab;
-  touch-action: none;
 }
 
 .card-media {
